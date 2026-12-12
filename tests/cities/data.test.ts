@@ -10,7 +10,7 @@ import { MAPPING_ID } from "../../pipeline/census/mapping.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { checkCityFile } from "../../pipeline/cities/invariants.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
-import { CITY_ONLY_ITEMS, REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
+import { REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -91,6 +91,17 @@ describe("city records", () => {
     }
   });
 
+  it("say on the record when per-person figures use a county's population", () => {
+    for (const c of list.cities) {
+      const said = record(c.id).notes.some((n) =>
+        /^This government serves all of .+, so per-person figures use the county's population\.$/.test(
+          n,
+        ),
+      );
+      expect(said, c.name).toBe(c.population.basis === "counties");
+    }
+  });
+
   it("are plausible per person, which a 1,000x unit slip would break", () => {
     for (const c of list.cities) {
       const r = record(c.id);
@@ -141,20 +152,14 @@ describe("city records", () => {
     }
   });
 
-  it("point receipts to the shared mapping, which lists every item except city-only ones", () => {
+  it("point receipts to the shared mapping, which lists exactly the items summed", () => {
     const table = validateMapping(readJson(`data/mappings/${MAPPING_ID}.json`), MAPPING_ID);
     const fields = [
       ...Object.entries(REVENUE_FIELDS).map(([k, f]) => [`revenue.bySource.${k}`, f] as const),
       ...Object.entries(SPENDING_FIELDS).map(([k, f]) => [`spending.byFunction.${k}`, f] as const),
     ];
     for (const [path, field] of fields) {
-      const listed = new Set(table[path]?.items ?? []);
-      const missing = field.items.filter((code) => !listed.has(code));
-      const cityOnly = (CITY_ONLY_ITEMS as Record<string, string[] | undefined>)[path] ?? [];
-      expect(
-        missing.filter((code) => !cityOnly.includes(code)),
-        path,
-      ).toEqual([]);
+      expect(table[path]?.items, path).toEqual([...field.items]);
       for (const f of files.values()) {
         const ref = f.records[0]!.receipts[path]!;
         expect(ref.mapping).toBe(MAPPING_ID);

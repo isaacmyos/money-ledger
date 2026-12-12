@@ -4,7 +4,6 @@ import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
 import { REVENUE_MAPPING, SPENDING_MAPPING } from "../../pipeline/census/mapping.ts";
 import { COUNTY_LEVEL_GOVERNMENTS } from "../../pipeline/cities/governments.ts";
 import {
-  CITY_ONLY_ITEMS,
   isGeneralExpenditureItem,
   isGeneralRevenueItem,
   KNOWN_ITEMS,
@@ -73,15 +72,11 @@ describe("Census directory and item files", () => {
 });
 
 describe("the city mapping", () => {
-  it("uses the state mapping's items, plus only the documented city-only items", () => {
-    for (const k of REVENUE_SOURCES) {
+  it("uses the state mapping's items, which include the local-only L89", () => {
+    for (const k of REVENUE_SOURCES)
       expect(REVENUE_FIELDS[k].items).toEqual(REVENUE_MAPPING[k].items);
-    }
     for (const k of SPENDING_FUNCTIONS) {
-      const extra = CITY_ONLY_ITEMS[`spending.byFunction.${k}`] ?? [];
-      expect(SPENDING_FIELDS[k].items).toEqual([
-        ...new Set([...SPENDING_MAPPING[k].items, ...extra]),
-      ]);
+      expect(SPENDING_FIELDS[k].items).toEqual(SPENDING_MAPPING[k].items);
     }
     expect(SPENDING_FIELDS.other.items).toContain("L89");
   });

@@ -1,9 +1,8 @@
 // The state Census mapping (pipeline/census/mapping.ts), applied to a city government.
 //
 // Cities use the same item lists, so a city's police or property tax means exactly what a state's
-// does. Three things differ, and they are the only additions here:
-// - L89 (intergovernmental expenditure to the state government) appears only for local
-//   governments. Census counts it in general expenditure, so it goes to "other".
+// does (the shared list includes L89, payments to the state, which only local governments report).
+// Two things differ:
 // - Aid from the state (C codes) and from other local governments (D codes) are both real
 //   revenue for a city, so neither is outside the basis.
 // - Fire protection is a city function, so it is never structurally absent.
@@ -32,12 +31,6 @@ export interface CityField {
   note?: string;
 }
 
-/** Item codes that only local governments report, by the field they belong to. */
-export const CITY_ONLY_ITEMS: Partial<Record<`spending.byFunction.${SpendingFunction}`, string[]>> =
-  {
-    "spending.byFunction.other": ["L89"],
-  };
-
 /**
  * Notes that only apply to a city. The general note for each field (what it holds, why a field is
  * outside the basis) is in the shared mapping table the receipt points to.
@@ -51,30 +44,26 @@ const CITY_NOTES: Partial<Record<RevenueSource | SpendingFunction, string>> = {
     "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city.",
   higher_education:
     "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19).",
-  other:
-    "Also includes L89, payments to the state government, an item only local governments report.",
 };
 
 function cityField(
-  path: string,
   key: RevenueSource | SpendingFunction,
   base: { items: readonly string[]; outsideBasis?: true },
 ): CityField {
-  const extra = (CITY_ONLY_ITEMS as Record<string, string[] | undefined>)[path] ?? [];
   const note = CITY_NOTES[key];
   return {
-    items: [...new Set([...base.items, ...extra])],
+    items: base.items,
     outsideBasis: base.outsideBasis === true,
     ...(note ? { note } : {}),
   };
 }
 
 export const REVENUE_FIELDS = Object.fromEntries(
-  REVENUE_SOURCES.map((k) => [k, cityField(`revenue.bySource.${k}`, k, REVENUE_MAPPING[k])]),
+  REVENUE_SOURCES.map((k) => [k, cityField(k, REVENUE_MAPPING[k])]),
 ) as Record<RevenueSource, CityField>;
 
 export const SPENDING_FIELDS = Object.fromEntries(
-  SPENDING_FUNCTIONS.map((k) => [k, cityField(`spending.byFunction.${k}`, k, SPENDING_MAPPING[k])]),
+  SPENDING_FUNCTIONS.map((k) => [k, cityField(k, SPENDING_MAPPING[k])]),
 ) as Record<SpendingFunction, CityField>;
 
 export { DEBT_ITEMS };

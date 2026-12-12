@@ -16,7 +16,8 @@ export interface CountyLevelGovernment {
   counties: readonly string[];
   /** Whose residents per-person figures use. */
   population: "place" | "counties";
-  /** Shown on the record, in plain English. */
+  /** Shown on the record, in plain English. With population "counties", the run adds the
+   *  standard per-person sentence after it. */
   note: string;
 }
 
@@ -49,25 +50,25 @@ export const COUNTY_LEVEL_GOVERNMENTS: readonly CountyLevelGovernment[] = [
     placeId: "1235000",
     counties: ["12031"],
     population: "counties",
-    note: "The City of Jacksonville is consolidated with Duval County and serves as its county government, including in the county's four other cities. Census reports it as one city government, so per-person figures use Duval County's population.",
+    note: "The City of Jacksonville is consolidated with Duval County and serves as its county government, including in the county's four other cities. Census reports it as one city government.",
   },
   {
     placeId: "1517000",
     counties: ["15003"],
     population: "counties",
-    note: "The City and County of Honolulu governs all of Honolulu County. Hawaii has no incorporated cities; Census reports the City and County as a city government, so per-person figures use Honolulu County's population.",
+    note: "The City and County of Honolulu governs all of Honolulu County. Hawaii has no incorporated cities; Census reports the City and County as a city government.",
   },
   {
     placeId: "1836000",
     counties: ["18097"],
     population: "counties",
-    note: "Indianapolis and Marion County have a consolidated government, and Census lists no separate Marion County government, so the city's finances include county services for all of Marion County. Per-person figures use Marion County's population.",
+    note: "Indianapolis and Marion County have a consolidated government, and Census lists no separate Marion County government, so the city's finances include county services for all of Marion County.",
   },
   {
     placeId: "2148003",
     counties: ["21111"],
     population: "counties",
-    note: "Louisville/Jefferson County Metro Government is consolidated with Jefferson County and serves the whole county, including its smaller cities. Census reports it as one city government, so per-person figures use Jefferson County's population.",
+    note: "Louisville/Jefferson County Metro Government is consolidated with Jefferson County and serves the whole county, including its smaller cities. Census reports it as one city government.",
   },
   {
     placeId: "2255000",
@@ -109,7 +110,7 @@ export const COUNTY_LEVEL_GOVERNMENTS: readonly CountyLevelGovernment[] = [
     placeId: "4752004",
     counties: ["47037"],
     population: "counties",
-    note: "The Metropolitan Government of Nashville and Davidson County serves the whole county, including its smaller cities. Census reports it as one city government, so per-person figures use Davidson County's population.",
+    note: "The Metropolitan Government of Nashville and Davidson County serves the whole county, including its smaller cities. Census reports it as one city government.",
   },
   {
     placeId: "5182000",

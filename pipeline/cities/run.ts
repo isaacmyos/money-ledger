@@ -306,6 +306,11 @@ async function main() {
       `Census reports these figures for ${titleCase(unit.name)} (Census government ID ${unit.id}).`,
     ];
     if (gov) notes.push(gov.note);
+    if (gov?.population === "counties") {
+      notes.push(
+        `This government serves all of ${listOf(popRows.map((r) => r.name))}, so per-person figures use the county's population.`,
+      );
+    }
     const schools = CITY_SCHOOL_SYSTEMS[c.id];
     if (schools) {
       const names = schools.systems.map((id) => titleCase(dependentById.get(id)!.name));
