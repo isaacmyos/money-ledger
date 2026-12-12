@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3651000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 109104788703,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "The City's Expense Budget as OMB publishes it on NYC Open Data (Expense Budget dataset, the Financial Plan Amount of the budget year's rows in this edition): every agency and every funding source (City funds; State, federal and other categorical grants; inter-fund agreements; intra-City sales). Intra-City purchases, one agency's payment to another, count once in the buying agency and again in the selling one. The Capital Budget is separate and not included. A budget is a plan, not spending."
+      },
+      "census": {
+        "amount": 136292559000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.801,
+      "differences": [
+        "Plan versus spending: the Adopted Budget is OMB's plan for the year, set before it starts; Census counts what the City spent.",
+        "Intra-City purchases: the expense budget counts $1,990,253,503 of intra-City sales (one agency's purchases from another) in both agencies (Expense Budget Funding - All Source, Intra-City Sales Funds, Fiscal 2024 Adopted edition); Census counts each dollar once.",
+        "Capital: the Capital Budget is adopted separately and is not in this total, while Census general expenditure includes the City's capital outlay.",
+        "Public hospitals: Census's figure for the City includes $10,801,476,000 of hospital spending for fiscal 2024; the City's public hospitals (NYC Health + Hospitals) budget outside the expense budget, which holds only the City's payments to them."
+      ]
+    }
+  ],
+  "unavailable": null
+}

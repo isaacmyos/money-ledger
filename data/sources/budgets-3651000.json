@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "budgets-3651000-fy2027-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "f7ee635571b5d8930f9ee72f795b2e2aab9bea154f7cea6acf1af04298084f33",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "7b60df7e713613384b315c9a95c6fb8acb2c02cd9aaf564500d95b3210876221",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "cdad7fdf8a78d8a0e35f8e38fb2d46af0e317410b95ac0da4a7276bc96af6bce",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "dc949fc1b526f12897955fac17f81554ef966bf390f1f53ac35a3d6cb5cc943f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "70908f7b9fadbe7a19cd4ec0d6bb3a8ac0be9550e3dbe4064e3549aa0c932b66",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 20260217: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20260217'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "7cc056b386da9043313713e952d6af43564a57520521fcd74a8410f6a72a07cd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 2026 02 17: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2002%2017'%20AND%20yr1_fy%3D'2026'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "250ec67393a1997bc7cd533517f63f37d851e27e9dc4220b1a92df23c8e71cdb",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 2026 02 17: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2002%2017'%20AND%20yr1_fy%3D'2026'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "b6f82287e54c421c2b4c9c8b97ec599978208dc0a2c4587696d71a6769ccdedd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Preliminary Budget (proposed) edition, publication date 2026 02 17: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2002%2017'%20AND%20yr1_fy%3D'2026'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "2fc3d61bf4042f50da6f8e30ac588e127801cd1ead47aaed350d8eb5ac28fea4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "fd4e63d929dda7ac0a32ef5b4a9a3561f2db2e1150cf0f19a5591e99717294fe",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "64082aaca0b067d38b3aa1e76850dc3d59a7a80932c652bb89e3e486af5ad177",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "56a847a0a214bd080bb7c1d8da19b3221a24efb81252bdff578c9848dfe2e7b6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "775b8bb6dcc2dbab2420bd62cfcbb5683c77222f8edc608c7a03f7e74f4f0ff0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "f9f9512c7be1385b49b64075681ba82fa738476f2916678d4ba7665e3db18932",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2027 Executive Budget (proposed) edition, publication date 20260512: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20260512'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "122d798cd830749d1324f15cf6654d197a1610b869bbe1ad5c0f82c54b0b3a42",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Executive Budget (proposed) edition, publication date 2026 05 12: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2005%2012'%20AND%20yr1_fy%3D'2026'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "d00ff501cd99e4d8874e977d7587c8b18d9888422956d04b7faaf4439fe99566",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Executive Budget (proposed) edition, publication date 2026 05 12: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2005%2012'%20AND%20yr1_fy%3D'2026'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "bd8227f5ca4a87db66c0bc7ca43a2a15ff3b20c8bc4366dfeacd3a51909b1f57",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Executive Budget (proposed) edition, publication date 2026 05 12: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2005%2012'%20AND%20yr1_fy%3D'2026'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "56a847a0a214bd080bb7c1d8da19b3221a24efb81252bdff578c9848dfe2e7b6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Adopted Budget edition, publication date 20260630: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "8705ee76472caac43ed188d9c0b9860df50e3d3ad01426b4074bf8c0bbb8f3d9",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Adopted Budget edition, publication date 20260630: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "475e43a5348b0277ae5a52ddb4023824f7ec722032b0a0d17afdc22aa0619e10",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Adopted Budget edition, publication date 20260630: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "8c90ca9dc6b45206023e815218ee85dfaa2e86f6eaf48f4df54fd70dddd28fc1",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Adopted Budget edition, publication date 20260630: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "f111c18298cd2c01d1c5071daa5a83cc9725b47084d440e7847aa01446127b78",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2027 Adopted Budget edition, publication date 20260630: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "40139aef78ff6c4d6b61f7ea12866f854be856a821764cd5f597ca952db105df",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2027 Adopted Budget edition, publication date 20260630: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20260630'%20AND%20fiscal_year%3D'2027'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "3785e3997861b946438f65711f918119bf560f97b58b7cd7641bad5699f7727a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Adopted Budget edition, publication date 2026 06 30: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2006%2030'%20AND%20yr1_fy%3D'2026'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "fc89da16000c5febefb6e545f3dee9be9f193df855e9608389c598629d1816cc",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Adopted Budget edition, publication date 2026 06 30: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2006%2030'%20AND%20yr1_fy%3D'2026'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "69d041961f55f515a14cd987cf4f7914a62b7d4e91c56384ca696faca2cfaed2",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2027-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2027 Adopted Budget edition, publication date 2026 06 30: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2026%2006%2030'%20AND%20yr1_fy%3D'2026'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "7109fe9fba7fd28426d7add6b151982cbe5e183b38b0e1b899c1ecd58236ad8f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "6cb893b28aee93443219b09f83740f9bdb8a296194e25f86c81e1b5f0c6232b1",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "49e7f0c0942dc35ad18a8227cb604343b85831cb01250b3ce298872be00ca3da",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "be6b1849d4cfd4d8e50fc1a350b9c01bd68ce8863992f02ee682816afc863b0e",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "adc6fa31079ad5cb75fcecae38bee0996746e4470a5cd4e123f937236ea0e8ff",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "dbe11311f66ce67eb611643dfa1880839afe697792c9bc37c4b2ba421ba13a1f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 20250116: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20250116'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "841947242488b588c933f8fddd8e0c1ddc2ae5f0e9d9480e2a74a2d471278152",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 2025 01 16: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2001%2016'%20AND%20yr1_fy%3D'2025'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "af8c01241f9e02ef5d87d28598e586d494b28819ec77ab3ee8e20714af67446a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 2025 01 16: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2001%2016'%20AND%20yr1_fy%3D'2025'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "624f2ec4f05ac0a84a28635cd383ebea2b5680f79c0bdaaf603e5b72da9627e8",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Preliminary Budget (proposed) edition, publication date 2025 01 16: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2001%2016'%20AND%20yr1_fy%3D'2025'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "be6b1849d4cfd4d8e50fc1a350b9c01bd68ce8863992f02ee682816afc863b0e",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "36867b663bcca7afb0160050fa4c2bc1c2f0e331c7e8ee3e96d00b8e93970aef",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "65db8a2b04044a14914d300137789f14384bc1343e4497ac00f7f42442e71b1f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "d17139817c2868d47d838055c9e34088f5bacc7eb51f97a32942b28b7ecf241a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "8085c644b7a14bdc1007b626ff82dd1e18845eb19e770569112941722ecf2dd8",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "c94aec9f4c7cc9792a4e4037e1df09adcc1d61b6237316d9fbab28c3a5abf67d",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2026 Executive Budget (proposed) edition, publication date 20250501: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20250501'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "e955f7f778056b5656686fe94e8a5c009e93036e2bdefbcb1f2eddd38a04be71",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Executive Budget (proposed) edition, publication date 2025 05 01: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2005%2001'%20AND%20yr1_fy%3D'2025'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "b10358b11b3c87673a32ec2a12fff73092a8d9803f6bfc8230127a8f731d5c27",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Executive Budget (proposed) edition, publication date 2025 05 01: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2005%2001'%20AND%20yr1_fy%3D'2025'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "de05f03afa0dbd8e8983fb95fd2ba51c1358f2bef2218abceb4c8c028222093c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Executive Budget (proposed) edition, publication date 2025 05 01: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2005%2001'%20AND%20yr1_fy%3D'2025'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "ec1ed9c456637ec58b36b8ee05405a40d630cf77af479e3c4d6441d003fe6734",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Adopted Budget edition, publication date 20250630: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "4602c4664a4e373685fc817d106f25cc1374ab77681248c61c1a3153d84482e2",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Adopted Budget edition, publication date 20250630: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "71c8160ce2b81efbe185c95015fb8487675c18f2f5ff2f1c318bbbce95984da6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Adopted Budget edition, publication date 20250630: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "3ffcdcdbd878997141d2b802d0b764f16b3a04f30dc68d20aeee861199834e6f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Adopted Budget edition, publication date 20250630: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "6d66698e7ed8324a10c50f3a79bb0eb4f9c0e6f73992d9f8230dbfbade7e54e0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2026 Adopted Budget edition, publication date 20250630: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "f1f9ee96faaac7dacf2dde046483ffa60a64977209e5089434d14fdeb642033a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2026 Adopted Budget edition, publication date 20250630: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20250630'%20AND%20fiscal_year%3D'2026'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "d694cc8f6e5bbc27557dec374f786b027a94d816553ad1bb4d910b7455419600",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Adopted Budget edition, publication date 2025 06 30: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2006%2030'%20AND%20yr1_fy%3D'2025'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "a5248be3c28051b7decddbd11351f662afc92bc4368b43e1f9d3f25faa33dee5",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Adopted Budget edition, publication date 2025 06 30: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2006%2030'%20AND%20yr1_fy%3D'2025'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "a5100e9dcf5ce0120a3e0d9d58d9e9dd319f364cd4a026b93fc1b0754b14d446",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2026-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2026 Adopted Budget edition, publication date 2025 06 30: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2025%2006%2030'%20AND%20yr1_fy%3D'2025'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "7ee2ca0162cc915f040106dc7306fcd0ead79074b309daf8126ebf5200a4958c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "6c6bacfbafef24ec081aa0f7e64f5fe2d1f964255b4551d8e930709a965e81c0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "60843602107d76b1f1b2a055b48f67b11797bd2f82de37415d7294fec375caf7",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "5d1fc080679b320c64e295a93f6ffe780b7a3322d4e3530555887437a97f4557",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "09d9bef8a8602a2aaa6114f4889709a6f6887a4d8f792b5c7f7172892a8aa796",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "72ddf9a20d2401dbf6d273040db62226e988f530075744b16a26bb2d822d68b1",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 20240116: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20240116'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "fb5da32d21f696e70d06d208381855fe6ba6aec199ca69263da36623d47aebc4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 2024 01 16: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2001%2016'%20AND%20yr1_fy%3D'2024'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "85c08ec74e7e64d98b4924feecac5cc605139b8dadd11b79156b955e4545d846",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 2024 01 16: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2001%2016'%20AND%20yr1_fy%3D'2024'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "a8e2f7f36bd7fccc6c18b2ef1d14c193be5edab83a1a48e018482ef5f4f9808b",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Preliminary Budget (proposed) edition, publication date 2024 01 16: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2001%2016'%20AND%20yr1_fy%3D'2024'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "5d1fc080679b320c64e295a93f6ffe780b7a3322d4e3530555887437a97f4557",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "bc9d1f23c3f581bde9570b7d64eb7f82bc583571f97528191434d80cbe500279",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "fffd88700a81fd35a9c9847cedf16523c995d2e040b350393f67142c4bcc9faf",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "ea2b772bf0de56610edcca5cfa7da2550e9d3d01458607c896bbbb37c706bda9",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "7d21f804f5ef626dba078f4bb43f0d9cfd8bb59a6efd8ffbf80eadc83c0b2a12",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "31cc9dc74f1539dad735dc70b2c2bd6cb7e267f4f00e6a23a1dd7767fc86edeb",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2025 Executive Budget (proposed) edition, publication date 20240424: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20240424'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "e0c904f15b3d36e3b16486862d6c504c526ecb0089f657b0d09af904f16c7856",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Executive Budget (proposed) edition, publication date 2024 04 24: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2004%2024'%20AND%20yr1_fy%3D'2024'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "0d9830c730af04f3d62a4606bd8070bfe47029342d8893fcb8249c89fbfd2a4d",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Executive Budget (proposed) edition, publication date 2024 04 24: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2004%2024'%20AND%20yr1_fy%3D'2024'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "d03dff406ededadece0f3732e8f644502f0c717d4291bfed40dc07fa4bc61c33",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Executive Budget (proposed) edition, publication date 2024 04 24: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2004%2024'%20AND%20yr1_fy%3D'2024'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "01a9bdf552e22bebe90f9a39c727174b5cf938231ed4fe6a27b2782bfd58a75f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Adopted Budget edition, publication date 20240630: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "17fdcbe0bc80a6a4e7f59a86229751f28d2108f794b534bca5449024642b56ac",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Adopted Budget edition, publication date 20240630: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "509d3b56f3e9bc4934f03fafdc78187cab8eda2f28eec4390fc8b3bba50ebc6b",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Adopted Budget edition, publication date 20240630: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "bf54c8bfa0ffc0b1c1307746853438eadcb318f408d16bc0f63040e4d4c88622",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Adopted Budget edition, publication date 20240630: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "934709cf5ab7759a5bcd2317f85c6dba03aed5f4496b4723b4a6396b6e171cfb",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2025 Adopted Budget edition, publication date 20240630: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "f2eb66387ebf412930b249025bccef1bb3f369c5972ad8d0ea0042c820d080b1",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2025 Adopted Budget edition, publication date 20240630: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20240630'%20AND%20fiscal_year%3D'2025'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "5e30a4bc47c30f40eba7f39b39d5747a965ae7d8d48d85799b990f6a0db611ed",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Adopted Budget edition, publication date 2024 07 02: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2007%2002'%20AND%20yr1_fy%3D'2024'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "327591ab070abbfe975b33cc291e540c9016eb603449e7dbbf92203b57f9a387",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Adopted Budget edition, publication date 2024 07 02: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2007%2002'%20AND%20yr1_fy%3D'2024'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "43b72abca81b04ffaee9a962495730ca6d6bc14b16abb3c23eabba21162923a2",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2025-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2025 Adopted Budget edition, publication date 2024 07 02: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2024%2007%2002'%20AND%20yr1_fy%3D'2024'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "bf54c8bfa0ffc0b1c1307746853438eadcb318f408d16bc0f63040e4d4c88622",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "c79097986316c508f16e5948974ffbdad6de8b7a56041a29f108a6f956920fc5",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "03fd0d1844661875154cbcbd5a612e0582f4845344c32db1fa4fe3d3bffec5dd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "0b3c43528618dce6dc454f958ca6dbd40fa4512c3e5f1fc21180bbcaa0499ee0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "97bbee62962ccf9cacd361f29c371b982e76fbe2966143d9b7839bdd66a5f3c9",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "ddf41989e6d4bfd47ed54843d8a8558378511135823313a301820e8785da2086",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 20230112: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20230112'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "3a052864d6f0804714eb0c820c66e2bc1a72c58d6ad29db36e7a5da0d18635f8",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 2023 01 12: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2001%2012'%20AND%20yr1_fy%3D'2023'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "c87412800349177ab8de35e64a8cc340557195fa36c5b6bd87a8ff81517c1789",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 2023 01 12: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2001%2012'%20AND%20yr1_fy%3D'2023'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "70b4614eeade25754ddb8e62876a5fd45d09e995096377366c2cede3068120af",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Preliminary Budget (proposed) edition, publication date 2023 01 12: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2001%2012'%20AND%20yr1_fy%3D'2023'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "0b3c43528618dce6dc454f958ca6dbd40fa4512c3e5f1fc21180bbcaa0499ee0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "8747fe4f53027a4bd8cb0739c5736e75c149fd9230f7ac3e4e20ac4ac578e2ae",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "d1ca57491c5558e41f87d3727b3a2ab682eb132d62186e56e501824a98187760",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "5cce2bc65c4c8b1f2040bc0167ae5965fc44d012eeabc05b55b7e41923d91d15",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "dc487e6130d71b6b6071991b8c55440bc81a7426a85aba50a6efde1e3b2f70c4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "a39face3be82408683aa753ecf136b94cd7699a572257b1c179b266a33435fa0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2024 Executive Budget (proposed) edition, publication date 20230426: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20230426'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "79da4ddea2ccaa89d0ab88b636deef01f34bf62421de4ecfa965c05c5191a664",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Executive Budget (proposed) edition, publication date 2023 04 26: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2004%2026'%20AND%20yr1_fy%3D'2023'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "86949a26dde30297261506d853b25434734d74763ccad6fe3131dfe4e721dcad",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Executive Budget (proposed) edition, publication date 2023 04 26: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2004%2026'%20AND%20yr1_fy%3D'2023'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "7ba3f38d8b2398a425dd69aa63480f869691b6c61af3294197711091518a8f69",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Executive Budget (proposed) edition, publication date 2023 04 26: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2004%2026'%20AND%20yr1_fy%3D'2023'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "8f4392d1f6eaeabb4a636a1d0e2a1f521ccef43f070a01d18f9d68dd4244c6fc",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Adopted Budget edition, publication date 20230630: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "20e52098745f49c1c3984dea50b40e8f4027b091bba6a257e6cfd95ff0d89d9a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Adopted Budget edition, publication date 20230630: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "154c0671e12d9c9ed3f8713b394acdd58fd9bc87b7b3179df21f03eaac901eb5",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Adopted Budget edition, publication date 20230630: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "167f0abe3429be9e1629d300b3587e4564515cc46867a1be895c5db215480bde",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Adopted Budget edition, publication date 20230630: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "968c3c9d97469e55276cfa735a89f0befb6d33eee6fad4275b4ef79c2083dbdb",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2024 Adopted Budget edition, publication date 20230630: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "246ef7dc8a640fe92e01d160ba169e97463347d3a9b2624d12a6ef41124ca7ca",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2024 Adopted Budget edition, publication date 20230630: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20230630'%20AND%20fiscal_year%3D'2024'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "0175cf2c0ea4f4fc27dc8bb1e5dfefde33cd60fd23e5fbded68297aae320dffe",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Adopted Budget edition, publication date 2023 06 30: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2006%2030'%20AND%20yr1_fy%3D'2023'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "e5815411b65c03a3d503ec438cb1ebede243b86e76d443f0cfa84e087a252c4c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Adopted Budget edition, publication date 2023 06 30: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2006%2030'%20AND%20yr1_fy%3D'2023'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "997c1ce04bd9c28bc7b441ce2a3551e6d5a102549730ecc36a3896147e8f1642",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2024-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2024 Adopted Budget edition, publication date 2023 06 30: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2023%2006%2030'%20AND%20yr1_fy%3D'2023'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "167f0abe3429be9e1629d300b3587e4564515cc46867a1be895c5db215480bde",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "dd72cab97416bf2ca3ce965d42bfad6ec4cfbc0f00f57ba1afca17d70854adf9",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "df4a3fc1a31535018cde2aa1e03534eb44a9a4e3a0366cb0c21830b9195d4c6c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "ec49dfce29a73e9dd70433028e7d642fae1fbba6bb404f5c9c874c124b36dbfd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "4aed0a52ca5c54e248efb56e0d681612aab969dc836f670b601c6d86350bb5f6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "e54c3d51bfa5cdb73cf9cc5dc8c21eab30f6c35711f20b6c63bffcbe84d769d5",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 20220216: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20220216'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "6cf20fb4121f894518399b028aaad4d2d35f572a7cc3d024a851cb7ccf573396",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 2022 02 16: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2002%2016'%20AND%20yr1_fy%3D'2022'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "725d72911ac8d4577e3c92513ea40b79d685384e9d4aa01054f1f9565362e4c6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 2022 02 16: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2002%2016'%20AND%20yr1_fy%3D'2022'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "67d178b2bd95c9be76cde701a2b6955f9bc962bbb33ddfd6052d95886b569a77",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Preliminary Budget (proposed) edition, publication date 2022 02 16: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2002%2016'%20AND%20yr1_fy%3D'2022'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "a50b971bf14ec3bde7744fc4b37163331daff6e32efa1c27b6493b4899238c1f",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "1a14309951b9abbb1f33f15b320be56adf485199732edb9ed8167cd9406d91e7",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "3a9ff991d68d8017740036f9dbc7bd0e89ed0299ca70a18bc929a48731d7d0b4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "4459a97fcb9fc8b0296cc876a228ecc6d36ca4261923617560a775ab031c2497",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "9638f545350f8aa971bebfd1251ddaa87c53b376761cc4bdc45132f881874ea4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "a2d73266fd1fe2ff258654a5f8b78be5ae7c1f2b3c84cd8179f289e765082b1b",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2023 Executive Budget (proposed) edition, publication date 20220426: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20220426'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "bb743f93e05afc254eb992e6528be7b2afbca03be4bfdd471823a5ac2c32169a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Executive Budget (proposed) edition, publication date 2022 04 26: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2004%2026'%20AND%20yr1_fy%3D'2022'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "899a76a0050cc187fdb8173bf0387211165d9b90b270d42412b402a1dd6b7c5e",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Executive Budget (proposed) edition, publication date 2022 04 26: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2004%2026'%20AND%20yr1_fy%3D'2022'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "8152642a019fe83bc99dfd1ac213b695e5ece2f1875a84b7e1d4d3a2a5aabf29",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Executive Budget (proposed) edition, publication date 2022 04 26: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2004%2026'%20AND%20yr1_fy%3D'2022'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "6af08882154ab3248ff3ceb86955f3489dfbbef170921b87f9c941d4623389bd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Adopted Budget edition, publication date 20220614: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "764fc328ad8d0c247bba5c44a9d2a09a82b3049678eca7b5a2ff9d4a89e0e776",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Adopted Budget edition, publication date 20220614: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "fd0d7c2e7f3e3c45e949620e568aa3ec4bf8b67fe78669ad0045369f72b4b293",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Adopted Budget edition, publication date 20220614: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "c7663b947711b30cbc264a1898024fbc1d9f495d0ae35b963560567bc1310979",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Adopted Budget edition, publication date 20220614: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "e52a102e5e7379fc27774ec21439705d0357e9240030dadefd4de7f4012403d9",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2023 Adopted Budget edition, publication date 20220614: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "72333e7a06ad8ecdf345ae2e6c4d6547fd6f1bf6634df559435376d75cafd7d5",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2023 Adopted Budget edition, publication date 20220614: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20220614'%20AND%20fiscal_year%3D'2023'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "2d908deef3617551686cf39212fc1a8abe5412a4f66aeb1b029a9311e5d45679",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Adopted Budget edition, publication date 2022 06 14: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2006%2014'%20AND%20yr1_fy%3D'2022'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "e0861bbc92dba95c21d7ac3dbcc513f5c9b5b0edc94bbb1052e5852c5d7fbf53",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Adopted Budget edition, publication date 2022 06 14: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2006%2014'%20AND%20yr1_fy%3D'2022'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "6d71413e24044badb5995bb117ddb2157394d190a6ffebbd593d138880c9de47",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2023-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2023 Adopted Budget edition, publication date 2022 06 14: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2022%2006%2014'%20AND%20yr1_fy%3D'2022'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "c7663b947711b30cbc264a1898024fbc1d9f495d0ae35b963560567bc1310979",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "7eb1600940389b33548ea88d23781b2bcc06139b3e137d0cf00e346d8560cb71",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "e104bfc7ab5e23fc9e2bd09cd190df754f2837ca9177b65015639573dc730ef4",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "cb1a68842fb42f47b6495c5117e4bd5ba29b52008bb0702749ccb7315a39b09c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "6eed6b65466ad1a7e8acb92c18a42e529d9a3c51a1cef7718602d092fbfc9193",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "0f32fda21f4b3f922afd63281e392c4b1dba32de6cfd2f1e5069aabf4e8de1de",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 20210114: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20210114'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "6a23d7f2d77c3a7353ae857ab0d58abb8302648fc519d42cc1bd1bb0f4f3f7d2",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 2021 01 14: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2001%2014'%20AND%20yr1_fy%3D'2021'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "b8ee8236ce22dcbc5b6594fe0a012fb3d5ade33e320e61eb1f2e060b2f8562dd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 2021 01 14: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2001%2014'%20AND%20yr1_fy%3D'2021'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "a5791f0624a8d9f82d453739cb877e1d7460cba846a911dc59190088a6150fd6",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-preliminary-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Preliminary Budget (proposed) edition, publication date 2021 01 14: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2001%2014'%20AND%20yr1_fy%3D'2021'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "bad59742052aca962217bd57f96782ccda68a0ecc70bed2012dfc2bd0b2aca52",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "c63df7f315d3d11f601d6c5c77e4493d12dfe347436287e63e5fc26c3c317353",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "ded699592a79acba210e1682108fe04af0ce1b14c9c2c0880b5ab4b4a7ccf74a",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "66e35958f431a7f53b88ee5b1ed3c2f24567b1be753633f67efeabea429cb053",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "586bbb8d338a3006ea88f61f67e1db60cdcf8250dc1629c516b7b59b707d870d",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "3f4762463e9548146a1d2af90f4775b428c587cb870bab0a8ba64b77b260e8d0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2022 Executive Budget (proposed) edition, publication date 20210426: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20210426'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "8bf1e9f4edd7ffe9ea4b99e213cbbf1ca6492dcc51f54d4131773dcc4e731291",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Executive Budget (proposed) edition, publication date 2021 04 26: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2004%2026'%20AND%20yr1_fy%3D'2021'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "93816705de076237d28833f992e2f3e818cd2e29149cbcb34fe14374bb3e052c",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Executive Budget (proposed) edition, publication date 2021 04 26: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2004%2026'%20AND%20yr1_fy%3D'2021'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "fe134386802ad20c994c4ceb3ee603eef662812829503b9b9ec223a884444bdd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-executive-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Executive Budget (proposed) edition, publication date 2021 04 26: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2004%2026'%20AND%20yr1_fy%3D'2021'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "aad713854f6bb34510f6170221f7cfe229ec0d94ff25fe958cca8ae233083993",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-expense-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Adopted Budget edition, publication date 20210630: sum of Financial Plan Amount by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "09f8a1d4c5c41a24ec431895e752506f865de9689daa1b5a9e9959b7c35f1c50",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-expense-by-ps-otps",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Adopted Budget edition, publication date 20210630: sum of Financial Plan Amount by Personal Service/Other Than Personal Service Indicator (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=personal_service_other_than_personal_service_indicator%2C%20sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'&$group=personal_service_other_than_personal_service_indicator&$order=personal_service_other_than_personal_service_indicator&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "de1f05128191a18e1dbc1eee03f686ebdb3063eda060dde1ad39d6d87b76e738",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-expense-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Adopted Budget edition, publication date 20210630: sum of Financial Plan Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_amount)%20AS%20amount&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "8eb926b73cc539568c87c3f2ce6cbeee6c0fae8c7bba117cf451083eaf870a21",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-positions-by-agency",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Adopted Budget edition, publication date 20210630: sum of Financial Plan Position by Agency Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=agency_name%2C%20sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "24bcbb3b1a29e18a1efb3838e2331c340fd5d7971c6f8cfbb744bd2ce1bb488b",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-positions-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget (NYC Open Data mwzb-yiwb), Fiscal 2022 Adopted Budget edition, publication date 20210630: sum of Financial Plan Position, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/mwzb-yiwb.json?$select=sum(financial_plan_position)%20AS%20positions&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "44d99e101affeb56e73d6af08f31fe6638d663012d8a9f90f24fe05ea6060393",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-funding",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Expense Budget Funding - All Source (NYC Open Data 39g5-gbp3), Fiscal 2022 Adopted Budget edition, publication date 20210630: sums of the Financial Plan Amount columns, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/39g5-gbp3.json?$select=sum(total_financial_plan_amount)%20AS%20total%2C%20sum(city_funds_financial_plan_amount)%20AS%20city%2C%20sum(federal_funds_financial_plan_amount)%20AS%20federal%2C%20sum(state_funds_financial_plan_amount)%20AS%20state%2C%20sum(other_categorical_funds_financial_plan_amount)%20AS%20other_categorical%2C%20sum(inter_fund_agreement_funds_financial_plan_amount)%20AS%20inter_fund%2C%20sum(intra_city_sales_funds_financial_plan_amount)%20AS%20intra_city%2C%20sum(community_development_funds_financial_plan_amount)%20AS%20community_development&$where=publication_date%3D'20210630'%20AND%20fiscal_year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "5c55cff0e79bb9cca02b003341159ff404685581f562c169fbc86cda879c6546",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-revenue-by-group",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Adopted Budget edition, publication date 2021 06 30: sum of Year 2 Revenue Amount by FPS Group Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fps_group_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2006%2030'%20AND%20yr1_fy%3D'2021'&$group=fps_group_name&$order=fps_group_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "526fed97fb16c0806939ce72dd4ca46aced426f8c2b511a9b9e9d89e2d46f0f0",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-revenue-by-source",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Adopted Budget edition, publication date 2021 06 30: sum of Year 2 Revenue Amount by Fundind Source Name (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=fundind_source_name%2C%20sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2006%2030'%20AND%20yr1_fy%3D'2021'&$group=fundind_source_name&$order=fundind_source_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "98b10c2972a19c25a455780484ef70f46d023dfacfd5b6b6db5fdb2502fcb0dd",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-fy2022-adopted-revenue-total",
+    "name": "New York City Office of Management and Budget (NYC Open Data)",
+    "dataset": "Revenue Budget & Financial Plan -- Exec\\Adpt\\Prel (NYC Open Data ugzk-a6x4), Fiscal 2022 Adopted Budget edition, publication date 2021 06 30: sum of Year 2 Revenue Amount, all rows (NYC Open Data query)",
+    "url": "https://data.cityofnewyork.us/resource/ugzk-a6x4.json?$select=sum(year_2_revenue_amount)%20AS%20amount&$where=publication_date%3D'2021%2006%2030'%20AND%20yr1_fy%3D'2021'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "79ba6c212355f5e0a3a884b465dbd778d102785e8a1f36d038cfd197d753c3dc",
+    "terms": "Open data published by the City of New York on NYC Open Data, under the NYC Open Data Terms of Use; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2027-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal Year 2027 Preliminary Budget Response (April 1, 2026)",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/04/Fiscal-Year-2027-Preliminary-Budget-Response-2.pdf",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "590213482daa54a283bcfb12861c1359ae88743cc593ccfb6e75617ea15a97df",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2026-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal 2026 Preliminary Budget Response",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2025/04/Fiscal-2026-Preliminary-Budget-Response-8.pdf",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "1a4ee8041b6e195a723faa41aeaef1fa62fe490797f57b5253c5b3e19d027707",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2025-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal 2025 Preliminary Budget Response",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2024/06/Fiscal-2025-Preliminary-Budget-Response.pdf",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "8f23dec2e9bdc98dffc858fbf8b38feb59867ced70961cc2eed332e9cbea77bc",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2024-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal Year 2024 Preliminary Budget Response",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2023/04/Fiscal-2024-Preliminary-Budget-Response-Final-1.pdf",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "ee55082fb922f40f91f17dbae576da73f7a9e768e35e81c18d4aefa2ed051663",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2024-executive-overview",
+    "name": "New York City Council",
+    "dataset": "New York City Council Finance Division, Fiscal 2024 Executive Financial Plan Overview",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2023/05/FY24-Executive-Financial-Plan-Overview-1.pdf",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "ae1ff037ff01758c39a6630a49f0b6ac93757ce0cc89f78baf0223ff630e79e4",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2023-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal 2023 Preliminary Budget Response",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2022/04/Fiscal-2023-Preliminary-Budget-Response-1-3.pdf",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "5b8ccb5786e534a7909c23aaaa20f2ec67c7a2a407bd5568ec38f09b3848ff46",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2023-executive-report",
+    "name": "New York City Council",
+    "dataset": "New York City Council Finance Division, Fiscal 2023 Executive Plan Report",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2022/05/FY23-Exec-Plan-Report.pdf",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "9a5b3dc8d5c0107e414011d6f29553db71ef6cd2417bbaf82629c0a1684b3eb8",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-fy2022-preliminary-response",
+    "name": "New York City Council",
+    "dataset": "New York City Council, Fiscal 2022 Preliminary Budget Response",
+    "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2021/04/Fiscal-2022-Preliminary-Budget-Response-1.pdf",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "2bf8771694c8a74eb68371db94cfcf5e52becce755dc1b3a324083e848edd9bc",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2026-06-30-adopted",
+    "name": "New York City Council",
+    "dataset": "New York City Council Adopts Fiscal Year 2027 Budget (press release, June 30, 2026)",
+    "url": "https://council.nyc.gov/press/2026/06/30/3166/",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "2141da6eb5421d59b8254649994e3ad04cec971eb515876656e36d8f369f1a30",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2025-06-30-adopted",
+    "name": "New York City Council",
+    "dataset": "New York City Council Votes to Adopt the Fiscal Year 2026 Budget (press release, June 30, 2025)",
+    "url": "https://council.nyc.gov/press/2025/06/30/2916/",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "55d0b3a57b3ac0d503aacebdf66900b9244adb22aabdde2c09b81503d4f4ac73",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2025-05-30-hearing",
+    "name": "New York City Council",
+    "dataset": "Speaker Adrienne Adams Delivers Opening Remarks at the Council's Final Fiscal Year 2026 Executive Budget Hearing (press release, May 30, 2025)",
+    "url": "https://council.nyc.gov/press/2025/05/30/2891/",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "0086abdf5494590bb460186d7bcc9d5ab19ec218142c4d0c30cd38b608b6ffb2",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2025-05-01-executive",
+    "name": "New York City Council",
+    "dataset": "Joint Statement from Speaker Adrienne Adams and Finance Chair Justin Brannan on the Mayor's Fiscal Year 2026 Executive Budget (May 1, 2025)",
+    "url": "https://council.nyc.gov/press/2025/05/01/2858/",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "44b6a529cd2a4a77197b06fa8324f93af7de78bbd219816ffaa3ae392926b6da",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2024-06-30-adopted",
+    "name": "New York City Council",
+    "dataset": "New York City Council Adopts the Fiscal Year 2025 Budget (press release, June 30, 2024)",
+    "url": "https://council.nyc.gov/press/2024/06/30/2639/",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "2c0e61786130d71e535c10907b625bb5ddfc488691ac9e30c0b2fa03cf1c357a",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2024-05-22-hearing",
+    "name": "New York City Council",
+    "dataset": "NYC Council Calls for Budget Restorations and Investments ... at Final Executive Budget Hearing (press release, May 22, 2024)",
+    "url": "https://council.nyc.gov/press/2024/05/22/2620/",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "6545387acd73477d97e7345d319d36e37f58348b38e4278626bf545b43523221",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2024-04-24-executive",
+    "name": "New York City Council",
+    "dataset": "Joint Statement from Speaker Adrienne Adams and Finance Chair Justin Brannan on the Mayor's Fiscal Year 2025 Executive Budget (April 24, 2024)",
+    "url": "https://council.nyc.gov/press/2024/04/24/2596/",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "a39458fe01bf308c7e8739e195b0ef2129e59249da5aa84094003fadd7ff2b3d",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2023-06-30-adopted",
+    "name": "New York City Council",
+    "dataset": "New York City Council Votes to Adopt the Fiscal Year 2024 Budget (press release, June 30, 2023)",
+    "url": "https://council.nyc.gov/press/2023/06/30/2440/",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "bc3e953e0b4284f19442f8a6e5aa2d41465b9bb283781b7bbd9072d6341e4973",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2022-06-14-adopted",
+    "name": "New York City Council",
+    "dataset": "New York City Council Votes to Adopt the FY 2023 Budget (press release, June 14, 2022)",
+    "url": "https://council.nyc.gov/press/2022/06/14/2197/",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "b9bdd20e121fdf82883cf102fd68fa61c8cf238c0b149c8e0d5462cc22518b32",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-council-press-2021-06-30-agreement",
+    "name": "New York City Council",
+    "dataset": "Speaker Corey Johnson ... and Mayor Bill de Blasio Announce Agreement on FY 2022 Budget (press release, June 30, 2021)",
+    "url": "https://council.nyc.gov/press/2021/06/30/2096/",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "8866d9f225a209d78b11e0954da9cee4030d359532e16231c1dba5ff87a1b241",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-comptroller-2026-05-12-executive",
+    "name": "Office of the New York City Comptroller",
+    "dataset": "New York City Comptroller Mark Levine Statement on FY2027 Executive Budget Proposal (May 12, 2026)",
+    "url": "https://comptroller.nyc.gov/newsroom/press-releases/new-york-city-comptroller-mark-levine-statement-on-fy2027-executive-budget-proposal/",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "46c0613eaf55a67386d11118af41ccaba53b31dbe93fcf1432ae5d9a61546db0",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-3651000-comptroller-2021-04-26-executive",
+    "name": "Office of the New York City Comptroller",
+    "dataset": "Statement from New York City Comptroller Scott M. Stringer on the FY 2022 Executive Budget (April 26, 2021)",
+    "url": "https://comptroller.nyc.gov/newsroom/statement-from-new-york-city-comptroller-scott-m-stringer-on-the-fy-2022-executive-budget/",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "092d54c9c4524bdf423c4e98fbcac6c59b2cbafc48c5020c4772e6cc411c220e",
+    "terms": "Public record published by the City of New York; reused with attribution"
+  }
+]
