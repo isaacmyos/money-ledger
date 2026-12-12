@@ -114,6 +114,17 @@ export const STAGE_ALIASES: readonly StageAlias[] = [
     meaning:
       "The budget year's column of a table in the Governor's Executive Budget (the Governor's proposal to the General Assembly), or a fund column of its Department Funding Summary",
   },
+  // Illinois's Governor's Operating Budget book heads the budget year's column of Table I-A
+  // "FY 2027 Recommended Appropriation": the Governor's recommendation, before the General
+  // Assembly acts. The general words read "Appropriation" as the adopted stage, so the header
+  // names both. The prior years' columns in the same table read "FY 2026 Enacted Appropriation".
+  {
+    pattern: /^FY (19|20)\d{2} Recommended Appropriation$/,
+    stage: "proposed",
+    publisher: "Illinois Governor's Office of Management and Budget",
+    meaning:
+      "The Governor's recommended appropriation for the fiscal year, in Table I-A of the proposed Operating Budget book",
+  },
 ];
 
 /** The stage a column header names through an approved alias, or null. */
