@@ -6,10 +6,12 @@
 // Budget Office's General Revenue Fund statement (a wrapped label, deductions in parentheses).
 // Fixture lines are copied from the bills and Executive Budgets the place file reads.
 import { describe, expect, it } from "vitest";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import {
   readClaims,
   readGeneralRevenue,
   readSectionTotals,
+  revenueBySourceColumn,
   statementLine,
   stripLineNumber,
 } from "../../pipeline/budgets/wv/bill.ts";
@@ -189,5 +191,37 @@ describe("statementLine", () => {
   });
   it("requires exactly one matching line", () => {
     expect(() => statementLine(page, /Appropriations/)).toThrow(/expected 1/);
+  });
+});
+
+describe("revenue by source (the approved alias)", () => {
+  const VOL1 = "Governor's Recommended FY 2027 Budget: Executive Budget, Volume I Budget Report";
+  const TABLE = "General Revenue Fund Statement of Revenues by Source";
+  it("reads the budget year's Estimate column of the Governor's Executive Budget as proposed", () => {
+    expect(aliasStage(`${VOL1}: ${TABLE}: FY 2027 Estimate`)).toBe("proposed");
+  });
+  it("matches no other year's column, no spending column and no enrolled-bill column", () => {
+    for (const column of [
+      `${VOL1}: ${TABLE}: FY 2026 Estimate`, // the current year's estimate in the same table
+      `${VOL1}: ${TABLE}: FY 2028 Estimate`,
+      `${VOL1}: ${TABLE}: FY 2025 Actual Collections`,
+      "Governor's Proposed Budget Bill FY 2027: General Revenue Fund",
+      "Governor's Proposed Budget Bill FY 2027: Total TITLE II",
+      "Enrolled Committee Substitute for Senate Bill 250 (2026 Regular Session), Title II – Appropriations: General Revenue Fund",
+      `Enrolled Committee Substitute for Senate Bill 250 (2026 Regular Session), Title II – Appropriations: ${TABLE}: FY 2027 Estimate`,
+      "FY 2026 Appropriations (FY 2026 Budget Bill) (HB 2026) (2025 Regular Session)",
+      "FY 2027 Estimate",
+    ])
+      expect(aliasStage(column), column).toBeNull();
+  });
+  const page = [
+    "                                                    FY 2018       FY 2019       FY 2020",
+    "                                     FY 2018 Through FY 2026",
+    "                                                       Actual        Actual        Actual     FY 2021      FY 2022     FY 2023      FY 2024       FY 2025       FY 2026",
+    "Source of Revenue                                 Collections   Collections   Collections     Estimate     Estimate    Estimate     Estimate      Estimate      Estimate",
+  ].join("\n");
+  it("finds the budget year in the fifth column, ignoring the subtitle's years", () => {
+    expect(revenueBySourceColumn(page, 2022)).toBe(4);
+    expect(() => revenueBySourceColumn(page, 2023)).toThrow(/not FY 2019 to FY 2027/);
   });
 });

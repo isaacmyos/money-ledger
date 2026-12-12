@@ -34,9 +34,12 @@
 // Bill_Status: introduction, each chamber's passage, the concurrence vote and the Governor's
 // approval) and the enrolled bill's definition of the fiscal year.
 //
-// Not recorded: revenue by source (Volume I's "General Revenue Fund Statement of Revenues by Source"
-// heads its budget-year column "FY 2027 Estimate", which needs a stage alias; requested in
-// docs/budgets-requests.md); positions (the bill appropriates no positions; Volume I's FTE schedules
+// Revenue by source: Volume I's "General Revenue Fund Statement of Revenues by Source" (thousands),
+// the budget year's column ("FY 2027" over "Estimate"), labeled "Budgeted revenue estimate (...)";
+// the stage comes from the edition through the alias the lead approved (./aliases.ts). The enacted
+// bill adopts no revenue, so adopted snapshots have none.
+//
+// Not recorded: positions (the bill appropriates no positions; Volume I's FTE schedules
 // are not read); the Governor's adjustment letters (amendments to the proposal during the session);
 // supplemental appropriations (later acts amending the budget); nonappropriated special revenue
 // and federal funds, which are outside the bill.
@@ -49,12 +52,13 @@ import type {
   BudgetTotal,
   BudgetValue,
 } from "../../../schema/budgets.ts";
-import { quotedEvent } from "../lib/build.ts";
+import { layoutTable, quotedEvent } from "../lib/build.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import {
   readGeneralRevenue,
   readSectionTotals,
+  revenueBySourceColumn,
   statementLine,
   wholeDocumentPages,
   type BillFigure,
@@ -383,6 +387,47 @@ function statementFigure(
   return { ...line, value };
 }
 
+const REVENUE_TABLE = "General Revenue Fund Statement of Revenues by Source";
+
+/** Volume I's General Revenue Fund revenue by source, the budget year's "Estimate" column. */
+function revenueBySource(ctx: PlaceContext, y: Year): BudgetTable {
+  const doc = id.volume1(y);
+  const pages = pagesOf(ctx, doc);
+  const found = pages
+    .map((p, i) =>
+      /^\s*Sources? of Revenue\s+Collections/m.test(p) && /Personal Income Tax/.test(p) ? i + 1 : 0,
+    )
+    .filter((p) => p > 0);
+  const page = found[0];
+  if (found.length !== 1 || page === undefined)
+    throw new Error(
+      `${doc}: ${found.length} pages print the General Revenue Fund revenue by source`,
+    );
+  const column = revenueBySourceColumn(ctx.pageText(doc, page), y.fy);
+  return layoutTable(ctx, {
+    id: "general-revenue-by-source",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: REVENUE_BASIS_KEY,
+    precision: 1000,
+    scale: 1000,
+    doc,
+    page,
+    pageLabel: folio(pages, page),
+    title: `Budgeted revenue estimate (${REVENUE_TABLE})`,
+    layout: {
+      start: /^\s*Sources? of Revenue\s+Collections/,
+      end: /^Total$/,
+      columns: 9,
+      // A footnote mark printed alone on its line (FY 2021 to 2023 books).
+      skip: /^\s*\d\s*$/,
+    },
+    column,
+    columnLabel: `${volume1Title(y)}: ${REVENUE_TABLE}: FY ${y.fy} Estimate`,
+  });
+}
+
 function proposedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
   const r = readBill(ctx, id.proposed(y), proposedTitle(y));
   const gr = grTable(r, "proposed");
@@ -419,7 +464,7 @@ function proposedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     role: "budget_year",
     columnLabel: `${proposedTitle(y)}: General Revenue Fund`,
     totals: [grTotal(gr), all, revenueTotal],
-    tables: [gr, sections],
+    tables: [gr, sections, revenueBySource(ctx, y)],
     notes: [
       `The Governor's Budget Bill as the State Budget Office posts it with the Executive Budget. Its general revenue total equals the recommended FY ${y.fy} appropriations in the Executive Budget's ${STATEMENT_TABLE} (Volume I, PDF page ${y.statementPage}).`,
       "The all-funds figure adds the bill's Title II section totals, which the bill prints without a grand total; transfers between funds are counted in both funds.",

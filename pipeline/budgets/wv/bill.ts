@@ -298,3 +298,26 @@ export function statementLine(
     .trim();
   return { label, amount: amountOf(m[1] as string), deduction: figure.includes("(") };
 }
+
+/**
+ * Where Volume I's "General Revenue Fund Statement of Revenues by Source" prints the budget year:
+ * its nine columns run three years of actual collections, then estimates from the current year
+ * on, so fiscal year `fy` (the edition's budget year) is the fifth column (index 4), headed
+ * "FY <fy>" over "Estimate". Throws unless the page prints exactly that.
+ */
+export function revenueBySourceColumn(pageText: string, fy: number): number {
+  const lines = pageText.split("\n");
+  const at = lines.findIndex((l) => /^\s*Sources? of Revenue\s+Collections/.test(l));
+  if (at < 0) throw new Error("the revenue-by-source header is not on the page");
+  const words = (lines[at] as string).trim().split(/\s+/).slice(-9);
+  const years = lines
+    .slice(Math.max(0, at - 4), at)
+    .filter((l) => !/Through/.test(l)) // the table's subtitle "FY 2018 Through FY 2026"
+    .flatMap((l) => [...l.matchAll(/FY (\d{4})/g)].map((m) => Number(m[1])));
+  const want = ["Collections", "Collections", "Collections", ...Array(6).fill("Estimate")];
+  if (JSON.stringify(words) !== JSON.stringify(want) || years.length !== 9 || years[4] !== fy)
+    throw new Error(
+      `the revenue-by-source columns are not FY ${fy - 4} to FY ${fy + 4} as expected`,
+    );
+  return 4;
+}
