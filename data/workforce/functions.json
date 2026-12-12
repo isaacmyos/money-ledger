@@ -1,0 +1,242 @@
+{
+  "description": "Census ASPEP function lines in data/workforce records: Census's label, unit-file item code, published-table AGG_DESC code, and the site's spending function each belongs to (docs/workforce-method.md).",
+  "labels": {
+    "functionLines": "byFunction.lines: ft full-time employees, pt part-time employees, fte full-time equivalent (null: not reported), ftPay and ptPay full-time and part-time March payroll in whole dollars. A function Census doesn't list for a government is a recorded zero.",
+    "payPeriod": "Employees and payroll are for the pay period that includes March 12 of the year (Census Annual Survey of Public Employment & Payroll).",
+    "marchPayroll": "March payroll: gross pay for one 31-day month (March), in whole dollars, as Census publishes it. It is not annual pay, and Census does not annualize it.",
+    "fullTimeEquivalent": "Full-time equivalent: Census's estimate of full-time employees plus part-time employees converted to full-time terms. From 2019 Census computes it with a model instead of from part-time hours, so 2019 on isn't strictly comparable with earlier years.",
+    "employeesPer10kResidents": "Full-time plus part-time employees per 10,000 residents, using Census's July 1 population estimate for the same calendar year. One decimal place.",
+    "fullTimeEquivalentPer10kResidents": "Full-time equivalent employees per 10,000 residents, same-year July 1 population estimate. One decimal place.",
+    "averageFullTimeMarchPay": "Average full-time pay for March: full-time March payroll divided by full-time employees, in whole dollars. One month's pay, not an annual salary.",
+    "state_government": "The state government alone: all its agencies, universities and hospitals.",
+    "state_and_local": "The state government plus every local government in the state (counties, cities, townships, special districts and school districts). Census estimates local governments from a sample except in years ending in 2 and 7.",
+    "city_government": "The city government alone, as Census reports it in its Individual Unit Files. Separate school districts, transit and housing authorities and other special districts are not included."
+  },
+  "functions": [
+    {
+      "id": "financial_administration",
+      "label": "Financial Administration",
+      "item": "023",
+      "aggDesc": "EP0045",
+      "spendingFunction": "government_administration"
+    },
+    {
+      "id": "other_government_administration",
+      "label": "Other Government Administration",
+      "item": "029",
+      "aggDesc": "EP0085",
+      "spendingFunction": "government_administration"
+    },
+    {
+      "id": "judicial_legal",
+      "label": "Judicial and Legal",
+      "item": "025",
+      "aggDesc": "EP0125",
+      "spendingFunction": "government_administration"
+    },
+    {
+      "id": "police_officers",
+      "label": "Police Protection - Persons with Power of Arrest",
+      "item": "062",
+      "aggDesc": "EP0205",
+      "spendingFunction": "police"
+    },
+    {
+      "id": "police_other",
+      "label": "Police Protection - Other",
+      "item": "162",
+      "aggDesc": "EP0245",
+      "spendingFunction": "police"
+    },
+    {
+      "id": "firefighters",
+      "label": "Fire Protection - Firefighters",
+      "item": "024",
+      "aggDesc": "EP0325",
+      "spendingFunction": "fire"
+    },
+    {
+      "id": "fire_other",
+      "label": "Fire Protection - Other",
+      "item": "124",
+      "aggDesc": "EP0365",
+      "spendingFunction": "fire"
+    },
+    {
+      "id": "corrections",
+      "label": "Corrections",
+      "item": "005",
+      "aggDesc": "EP0405",
+      "spendingFunction": "corrections"
+    },
+    {
+      "id": "highways",
+      "label": "Highways",
+      "item": "044",
+      "aggDesc": "EP0445",
+      "spendingFunction": "highways"
+    },
+    {
+      "id": "air_transportation",
+      "label": "Air Transportation",
+      "item": "001",
+      "aggDesc": "EP0485",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "sea_inland_ports",
+      "label": "Sea and Inland Port Facilities",
+      "item": "087",
+      "aggDesc": "EP0525",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "public_welfare",
+      "label": "Public Welfare",
+      "item": "079",
+      "aggDesc": "EP0565",
+      "spendingFunction": "public_welfare"
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "item": "032",
+      "aggDesc": "EP0605",
+      "spendingFunction": "health"
+    },
+    {
+      "id": "hospitals",
+      "label": "Hospitals",
+      "item": "040",
+      "aggDesc": "EP0645",
+      "spendingFunction": "hospitals"
+    },
+    {
+      "id": "social_insurance_administration",
+      "label": "Social Insurance Administration",
+      "item": "022",
+      "aggDesc": "EP0685",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "solid_waste",
+      "label": "Solid Waste Management",
+      "item": "081",
+      "aggDesc": "EP0725",
+      "spendingFunction": "sewerage_solid_waste"
+    },
+    {
+      "id": "sewerage",
+      "label": "Sewerage",
+      "item": "080",
+      "aggDesc": "EP0765",
+      "spendingFunction": "sewerage_solid_waste"
+    },
+    {
+      "id": "parks_recreation",
+      "label": "Parks and Recreation",
+      "item": "061",
+      "aggDesc": "EP0805",
+      "spendingFunction": "parks_recreation"
+    },
+    {
+      "id": "housing_community_development",
+      "label": "Housing and Community Development",
+      "item": "050",
+      "aggDesc": "EP0845",
+      "spendingFunction": "housing_community_development"
+    },
+    {
+      "id": "natural_resources",
+      "label": "Natural Resources",
+      "item": "059",
+      "aggDesc": "EP0885",
+      "spendingFunction": "natural_resources"
+    },
+    {
+      "id": "water_supply",
+      "label": "Water Supply",
+      "item": "091",
+      "aggDesc": "EP0925",
+      "spendingFunction": "utilities"
+    },
+    {
+      "id": "electric_power",
+      "label": "Electric Power",
+      "item": "092",
+      "aggDesc": "EP0965",
+      "spendingFunction": "utilities"
+    },
+    {
+      "id": "gas_supply",
+      "label": "Gas Supply",
+      "item": "093",
+      "aggDesc": "EP1005",
+      "spendingFunction": "utilities"
+    },
+    {
+      "id": "transit",
+      "label": "Transit",
+      "item": "094",
+      "aggDesc": "EP1045",
+      "spendingFunction": "transit"
+    },
+    {
+      "id": "k12_instruction",
+      "label": "Education - Elementary and Secondary Instructional",
+      "item": "012",
+      "aggDesc": "EP1165",
+      "spendingFunction": "k12_education"
+    },
+    {
+      "id": "k12_other",
+      "label": "Education - Elementary and Secondary Other",
+      "item": "112",
+      "aggDesc": "EP1205",
+      "spendingFunction": "k12_education"
+    },
+    {
+      "id": "higher_education_instruction",
+      "label": "Education - Higher Education Instructional",
+      "item": "018",
+      "aggDesc": "EP1285",
+      "spendingFunction": "higher_education"
+    },
+    {
+      "id": "higher_education_other",
+      "label": "Education - Higher Education Other",
+      "item": "016",
+      "aggDesc": "EP1325",
+      "spendingFunction": "higher_education"
+    },
+    {
+      "id": "education_other",
+      "label": "Education - Other",
+      "item": "021",
+      "aggDesc": "EP1365",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "item": "052",
+      "aggDesc": "EP1405",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "state_liquor_stores",
+      "label": "State liquor stores",
+      "item": "090",
+      "aggDesc": "EP1445",
+      "spendingFunction": "other"
+    },
+    {
+      "id": "all_other",
+      "label": "All other and unallocable",
+      "item": "089",
+      "aggDesc": "EP1485",
+      "spendingFunction": "other"
+    }
+  ],
+  "noWorkforceLine": ["interest_on_debt"]
+}

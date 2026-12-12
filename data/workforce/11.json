@@ -1,0 +1,2224 @@
+{
+  "schemaVersion": 1,
+  "place": { "id": "11", "kind": "state", "name": "District of Columbia", "stateId": null },
+  "records": [
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2012,
+      "payPeriod": "March 2012",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2012,
+      "payPeriod": "March 2012",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 41843 },
+        "partTimeEmployees": { "kind": "value", "amount": 3363 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 44377 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 264677663 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 7977009 },
+        "totalEmployees": { "kind": "value", "amount": 45206 },
+        "totalMarchPayroll": { "kind": "value", "amount": 272654672 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 1785,
+            "pt": 0,
+            "fte": 1785,
+            "ftPay": 12755143,
+            "ptPay": 0
+          },
+          "other_government_administration": {
+            "ft": 1220,
+            "pt": 29,
+            "fte": 1237,
+            "ftPay": 7405225,
+            "ptPay": 61347
+          },
+          "judicial_legal": {
+            "ft": 2108,
+            "pt": 31,
+            "fte": 2127,
+            "ftPay": 17675527,
+            "ptPay": 139099
+          },
+          "police_officers": { "ft": 3797, "pt": 0, "fte": 3797, "ftPay": 27256112, "ptPay": 0 },
+          "police_other": { "ft": 589, "pt": 0, "fte": 589, "ftPay": 3394684, "ptPay": 0 },
+          "firefighters": { "ft": 1759, "pt": 0, "fte": 1759, "ftPay": 10674990, "ptPay": 0 },
+          "fire_other": { "ft": 94, "pt": 0, "fte": 94, "ftPay": 651314, "ptPay": 0 },
+          "corrections": { "ft": 1269, "pt": 2, "fte": 1271, "ftPay": 6922083, "ptPay": 8616 },
+          "highways": { "ft": 718, "pt": 175, "fte": 817, "ftPay": 4087421, "ptPay": 229584 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 1965,
+            "pt": 11,
+            "fte": 1972,
+            "ftPay": 11637637,
+            "ptPay": 23841
+          },
+          "health": { "ft": 711, "pt": 10, "fte": 717, "ftPay": 4331174, "ptPay": 28378 },
+          "hospitals": { "ft": 1391, "pt": 22, "fte": 1406, "ftPay": 8564153, "ptPay": 117297 },
+          "social_insurance_administration": {
+            "ft": 462,
+            "pt": 0,
+            "fte": 462,
+            "ftPay": 2519625,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1276, "pt": 0, "fte": 1276, "ftPay": 5764926, "ptPay": 0 },
+          "sewerage": { "ft": 679, "pt": 0, "fte": 679, "ftPay": 4334387, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 599,
+            "pt": 106,
+            "fte": 663,
+            "ftPay": 2781661,
+            "ptPay": 169415
+          },
+          "housing_community_development": {
+            "ft": 941,
+            "pt": 6,
+            "fte": 946,
+            "ftPay": 5485029,
+            "ptPay": 14805
+          },
+          "natural_resources": { "ft": 43, "pt": 0, "fte": 43, "ftPay": 272977, "ptPay": 0 },
+          "water_supply": { "ft": 398, "pt": 0, "fte": 398, "ftPay": 2536803, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 10355, "pt": 138, "fte": 10421, "ftPay": 68590788, "ptPay": 368723 },
+          "k12_instruction": {
+            "ft": 5873,
+            "pt": 916,
+            "fte": 6613,
+            "ftPay": 36813175,
+            "ptPay": 2184415
+          },
+          "k12_other": { "ft": 982, "pt": 132, "fte": 1040, "ftPay": 4313931, "ptPay": 215202 },
+          "higher_education_instruction": {
+            "ft": 252,
+            "pt": 357,
+            "fte": 309,
+            "ftPay": 1645482,
+            "ptPay": 201682
+          },
+          "higher_education_other": {
+            "ft": 478,
+            "pt": 48,
+            "fte": 513,
+            "ftPay": 2548930,
+            "ptPay": 137514
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 382, "pt": 28, "fte": 401, "ftPay": 1921872, "ptPay": 71165 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1717, "pt": 1352, "fte": 3042, "ftPay": 9792614, "ptPay": 4005926 }
+        }
+      },
+      "population": { "count": 630643, "year": 2012, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 716.8 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 703.7 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 6325 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2013,
+      "payPeriod": "March 2013",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2013,
+      "payPeriod": "March 2013",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 42985 },
+        "partTimeEmployees": { "kind": "value", "amount": 3749 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 45898 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 275643420 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9228874 },
+        "totalEmployees": { "kind": "value", "amount": 46734 },
+        "totalMarchPayroll": { "kind": "value", "amount": 284872294 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 1785,
+            "pt": 14,
+            "fte": 1795,
+            "ftPay": 13063309,
+            "ptPay": 60771
+          },
+          "other_government_administration": {
+            "ft": 1238,
+            "pt": 37,
+            "fte": 1259,
+            "ftPay": 7661914,
+            "ptPay": 88877
+          },
+          "judicial_legal": {
+            "ft": 2153,
+            "pt": 23,
+            "fte": 2168,
+            "ftPay": 17677464,
+            "ptPay": 119536
+          },
+          "police_officers": { "ft": 3903, "pt": 0, "fte": 3903, "ftPay": 27512927, "ptPay": 0 },
+          "police_other": { "ft": 574, "pt": 2, "fte": 575, "ftPay": 3351255, "ptPay": 3543 },
+          "firefighters": { "ft": 1744, "pt": 0, "fte": 1744, "ftPay": 11013990, "ptPay": 0 },
+          "fire_other": { "ft": 96, "pt": 0, "fte": 96, "ftPay": 583245, "ptPay": 0 },
+          "corrections": { "ft": 1298, "pt": 26, "fte": 1320, "ftPay": 7223877, "ptPay": 98959 },
+          "highways": { "ft": 726, "pt": 176, "fte": 823, "ftPay": 4273755, "ptPay": 235002 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2024,
+            "pt": 12,
+            "fte": 2032,
+            "ftPay": 12124062,
+            "ptPay": 29417
+          },
+          "health": { "ft": 706, "pt": 8, "fte": 712, "ftPay": 4354712, "ptPay": 29180 },
+          "hospitals": { "ft": 1380, "pt": 18, "fte": 1394, "ftPay": 8610693, "ptPay": 120612 },
+          "social_insurance_administration": {
+            "ft": 437,
+            "pt": 0,
+            "fte": 437,
+            "ftPay": 2441367,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1258, "pt": 0, "fte": 1258, "ftPay": 6044531, "ptPay": 0 },
+          "sewerage": { "ft": 666, "pt": 21, "fte": 676, "ftPay": 4580456, "ptPay": 32683 },
+          "parks_recreation": { "ft": 433, "pt": 31, "fte": 454, "ftPay": 1730989, "ptPay": 56712 },
+          "housing_community_development": {
+            "ft": 744,
+            "pt": 15,
+            "fte": 755,
+            "ftPay": 4183209,
+            "ptPay": 37100
+          },
+          "natural_resources": { "ft": 32, "pt": 0, "fte": 32, "ftPay": 191106, "ptPay": 0 },
+          "water_supply": { "ft": 389, "pt": 0, "fte": 389, "ftPay": 2680820, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11144, "pt": 119, "fte": 11207, "ftPay": 73397852, "ptPay": 357428 },
+          "k12_instruction": {
+            "ft": 5353,
+            "pt": 1139,
+            "fte": 6331,
+            "ftPay": 34325160,
+            "ptPay": 2692979
+          },
+          "k12_other": { "ft": 1081, "pt": 103, "fte": 1134, "ftPay": 5765796, "ptPay": 165374 },
+          "higher_education_instruction": {
+            "ft": 247,
+            "pt": 355,
+            "fte": 363,
+            "ftPay": 1823066,
+            "ptPay": 408795
+          },
+          "higher_education_other": {
+            "ft": 540,
+            "pt": 169,
+            "fte": 636,
+            "ftPay": 2648884,
+            "ptPay": 263713
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 412, "pt": 51, "fte": 435, "ftPay": 2005527, "ptPay": 68769 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 2622, "pt": 1430, "fte": 3970, "ftPay": 16373454, "ptPay": 4359424 }
+        }
+      },
+      "population": { "count": 644203, "year": 2013, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 725.5 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 712.5 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 6413 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2014,
+      "payPeriod": "March 2014",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2014,
+      "payPeriod": "March 2014",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 44651 },
+        "partTimeEmployees": { "kind": "value", "amount": 3570 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 47466 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 292205191 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 8829501 },
+        "totalEmployees": { "kind": "value", "amount": 48221 },
+        "totalMarchPayroll": { "kind": "value", "amount": 301034692 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 1853,
+            "pt": 20,
+            "fte": 1867,
+            "ftPay": 13946194,
+            "ptPay": 90090
+          },
+          "other_government_administration": {
+            "ft": 1284,
+            "pt": 42,
+            "fte": 1308,
+            "ftPay": 8324981,
+            "ptPay": 92090
+          },
+          "judicial_legal": {
+            "ft": 1949,
+            "pt": 56,
+            "fte": 1988,
+            "ftPay": 15689036,
+            "ptPay": 279684
+          },
+          "police_officers": { "ft": 3960, "pt": 0, "fte": 3960, "ftPay": 27978738, "ptPay": 0 },
+          "police_other": { "ft": 631, "pt": 0, "fte": 631, "ftPay": 3969041, "ptPay": 0 },
+          "firefighters": { "ft": 1726, "pt": 0, "fte": 1726, "ftPay": 11017143, "ptPay": 0 },
+          "fire_other": { "ft": 106, "pt": 0, "fte": 106, "ftPay": 652092, "ptPay": 0 },
+          "corrections": { "ft": 1322, "pt": 25, "fte": 1345, "ftPay": 7950242, "ptPay": 103872 },
+          "highways": { "ft": 732, "pt": 160, "fte": 820, "ftPay": 4677464, "ptPay": 220510 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2179,
+            "pt": 11,
+            "fte": 2186,
+            "ftPay": 13543435,
+            "ptPay": 27579
+          },
+          "health": { "ft": 717, "pt": 5, "fte": 720, "ftPay": 4683338, "ptPay": 19182 },
+          "hospitals": { "ft": 1403, "pt": 11, "fte": 1413, "ftPay": 9260495, "ptPay": 79287 },
+          "social_insurance_administration": {
+            "ft": 445,
+            "pt": 0,
+            "fte": 445,
+            "ftPay": 2579302,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1272, "pt": 0, "fte": 1272, "ftPay": 6868542, "ptPay": 0 },
+          "sewerage": { "ft": 702, "pt": 0, "fte": 702, "ftPay": 4972916, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 613,
+            "pt": 121,
+            "fte": 707,
+            "ftPay": 2721235,
+            "ptPay": 265307
+          },
+          "housing_community_development": {
+            "ft": 907,
+            "pt": 0,
+            "fte": 907,
+            "ftPay": 5507954,
+            "ptPay": 0
+          },
+          "natural_resources": { "ft": 34, "pt": 0, "fte": 34, "ftPay": 221889, "ptPay": 0 },
+          "water_supply": { "ft": 410, "pt": 0, "fte": 410, "ftPay": 2910517, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11692, "pt": 108, "fte": 11746, "ftPay": 78286796, "ptPay": 315662 },
+          "k12_instruction": {
+            "ft": 5329,
+            "pt": 1060,
+            "fte": 6242,
+            "ftPay": 33630476,
+            "ptPay": 2462698
+          },
+          "k12_other": { "ft": 1375, "pt": 122, "fte": 1460, "ftPay": 7872966, "ptPay": 273610 },
+          "higher_education_instruction": {
+            "ft": 239,
+            "pt": 347,
+            "fte": 337,
+            "ftPay": 1750324,
+            "ptPay": 344103
+          },
+          "higher_education_other": {
+            "ft": 466,
+            "pt": 162,
+            "fte": 570,
+            "ftPay": 2652985,
+            "ptPay": 214694
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 513, "pt": 115, "fte": 576, "ftPay": 2539892, "ptPay": 172371 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 2792, "pt": 1205, "fte": 3988, "ftPay": 17997198, "ptPay": 3868762 }
+        }
+      },
+      "population": { "count": 653986, "year": 2014, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 737.3 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 725.8 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 6544 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2015,
+      "payPeriod": "March 2015",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2015,
+      "payPeriod": "March 2015",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 44368 },
+        "partTimeEmployees": { "kind": "value", "amount": 3535 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 47383 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 303429846 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9219541 },
+        "totalEmployees": { "kind": "value", "amount": 47903 },
+        "totalMarchPayroll": { "kind": "value", "amount": 312649387 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 1620,
+            "pt": 22,
+            "fte": 1639,
+            "ftPay": 13183895,
+            "ptPay": 112904
+          },
+          "other_government_administration": {
+            "ft": 1123,
+            "pt": 47,
+            "fte": 1155,
+            "ftPay": 7869939,
+            "ptPay": 115409
+          },
+          "judicial_legal": {
+            "ft": 2007,
+            "pt": 14,
+            "fte": 2020,
+            "ftPay": 15333614,
+            "ptPay": 95794
+          },
+          "police_officers": { "ft": 3939, "pt": 0, "fte": 3939, "ftPay": 30662286, "ptPay": 0 },
+          "police_other": { "ft": 537, "pt": 1, "fte": 538, "ftPay": 3575006, "ptPay": 2471 },
+          "firefighters": { "ft": 1700, "pt": 0, "fte": 1700, "ftPay": 11752685, "ptPay": 0 },
+          "fire_other": { "ft": 131, "pt": 0, "fte": 131, "ftPay": 858197, "ptPay": 0 },
+          "corrections": { "ft": 1327, "pt": 25, "fte": 1357, "ftPay": 7644573, "ptPay": 98051 },
+          "highways": { "ft": 744, "pt": 156, "fte": 831, "ftPay": 4960824, "ptPay": 231216 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2297,
+            "pt": 12,
+            "fte": 2306,
+            "ftPay": 14778951,
+            "ptPay": 37388
+          },
+          "health": { "ft": 731, "pt": 5, "fte": 737, "ftPay": 5002211, "ptPay": 27924 },
+          "hospitals": { "ft": 1431, "pt": 12, "fte": 1441, "ftPay": 9891013, "ptPay": 83253 },
+          "social_insurance_administration": {
+            "ft": 499,
+            "pt": 0,
+            "fte": 499,
+            "ftPay": 2972816,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1302, "pt": 70, "fte": 1367, "ftPay": 6557388, "ptPay": 142700 },
+          "sewerage": { "ft": 706, "pt": 11, "fte": 712, "ftPay": 5321360, "ptPay": 19271 },
+          "parks_recreation": {
+            "ft": 677,
+            "pt": 154,
+            "fte": 844,
+            "ftPay": 3372072,
+            "ptPay": 443136
+          },
+          "housing_community_development": {
+            "ft": 942,
+            "pt": 6,
+            "fte": 957,
+            "ftPay": 5856994,
+            "ptPay": 48309
+          },
+          "natural_resources": { "ft": 31, "pt": 0, "fte": 31, "ftPay": 196119, "ptPay": 0 },
+          "water_supply": { "ft": 412, "pt": 0, "fte": 412, "ftPay": 3114453, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12020, "pt": 106, "fte": 12070, "ftPay": 81869760, "ptPay": 299223 },
+          "k12_instruction": {
+            "ft": 4909,
+            "pt": 992,
+            "fte": 5814,
+            "ftPay": 34504021,
+            "ptPay": 2672816
+          },
+          "k12_other": { "ft": 1220, "pt": 77, "fte": 1254, "ftPay": 8600117, "ptPay": 117594 },
+          "higher_education_instruction": {
+            "ft": 240,
+            "pt": 344,
+            "fte": 336,
+            "ftPay": 1805909,
+            "ptPay": 335580
+          },
+          "higher_education_other": {
+            "ft": 468,
+            "pt": 160,
+            "fte": 570,
+            "ftPay": 2737235,
+            "ptPay": 209376
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 508, "pt": 116, "fte": 571, "ftPay": 2660770, "ptPay": 183031 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 2847, "pt": 1205, "fte": 4152, "ftPay": 18347638, "ptPay": 3944095 }
+        }
+      },
+      "population": { "count": 665135, "year": 2015, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 720.2 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 712.4 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 6839 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2016,
+      "payPeriod": "March 2016",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2016,
+      "payPeriod": "March 2016",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 44582 },
+        "partTimeEmployees": { "kind": "value", "amount": 3876 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 47698 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 314425609 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9660739 },
+        "totalEmployees": { "kind": "value", "amount": 48458 },
+        "totalMarchPayroll": { "kind": "value", "amount": 324086348 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 1695,
+            "pt": 34,
+            "fte": 1719,
+            "ftPay": 14027673,
+            "ptPay": 141435
+          },
+          "other_government_administration": {
+            "ft": 1175,
+            "pt": 73,
+            "fte": 1216,
+            "ftPay": 8373620,
+            "ptPay": 144571
+          },
+          "judicial_legal": {
+            "ft": 1967,
+            "pt": 58,
+            "fte": 2018,
+            "ftPay": 14777603,
+            "ptPay": 370494
+          },
+          "police_officers": { "ft": 3766, "pt": 0, "fte": 3766, "ftPay": 28821515, "ptPay": 0 },
+          "police_other": { "ft": 583, "pt": 1, "fte": 584, "ftPay": 3826286, "ptPay": 2659 },
+          "firefighters": { "ft": 1693, "pt": 0, "fte": 1693, "ftPay": 12782181, "ptPay": 0 },
+          "fire_other": { "ft": 130, "pt": 0, "fte": 130, "ftPay": 881828, "ptPay": 0 },
+          "corrections": { "ft": 1335, "pt": 24, "fte": 1358, "ftPay": 8674876, "ptPay": 103978 },
+          "highways": { "ft": 743, "pt": 156, "fte": 853, "ftPay": 5127958, "ptPay": 255221 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2406,
+            "pt": 17,
+            "fte": 2426,
+            "ftPay": 15958804,
+            "ptPay": 67633
+          },
+          "health": { "ft": 749, "pt": 6, "fte": 758, "ftPay": 5278357, "ptPay": 26443 },
+          "hospitals": { "ft": 1466, "pt": 14, "fte": 1476, "ftPay": 10437047, "ptPay": 78840 },
+          "social_insurance_administration": {
+            "ft": 558,
+            "pt": 0,
+            "fte": 558,
+            "ftPay": 3394095,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1322, "pt": 92, "fte": 1446, "ftPay": 6809659, "ptPay": 277696 },
+          "sewerage": { "ft": 745, "pt": 0, "fte": 745, "ftPay": 5597785, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 735,
+            "pt": 121,
+            "fte": 825,
+            "ftPay": 3925723,
+            "ptPay": 240128
+          },
+          "housing_community_development": {
+            "ft": 932,
+            "pt": 8,
+            "fte": 949,
+            "ftPay": 6028382,
+            "ptPay": 56243
+          },
+          "natural_resources": { "ft": 30, "pt": 0, "fte": 30, "ftPay": 189897, "ptPay": 0 },
+          "water_supply": { "ft": 435, "pt": 0, "fte": 435, "ftPay": 3276237, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12123, "pt": 95, "fte": 12167, "ftPay": 83852932, "ptPay": 288665 },
+          "k12_instruction": {
+            "ft": 4753,
+            "pt": 1384,
+            "fte": 5717,
+            "ftPay": 36759441,
+            "ptPay": 2847529
+          },
+          "k12_other": { "ft": 1256, "pt": 109, "fte": 1290, "ftPay": 9162280, "ptPay": 125280 },
+          "higher_education_instruction": {
+            "ft": 280,
+            "pt": 347,
+            "fte": 381,
+            "ftPay": 1879362,
+            "ptPay": 353462
+          },
+          "higher_education_other": {
+            "ft": 404,
+            "pt": 141,
+            "fte": 504,
+            "ftPay": 2635306,
+            "ptPay": 206632
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 501, "pt": 59, "fte": 545, "ftPay": 2820353, "ptPay": 115061 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 2800, "pt": 1137, "fte": 4109, "ftPay": 19126409, "ptPay": 3958769 }
+        }
+      },
+      "population": { "count": 673428, "year": 2016, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 719.6 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 708.3 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7053 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2017,
+      "payPeriod": "March 2017",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2017,
+      "payPeriod": "March 2017",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 50210 },
+        "partTimeEmployees": { "kind": "value", "amount": 3214 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 52862 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 356735725 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 8988215 },
+        "totalEmployees": { "kind": "value", "amount": 53424 },
+        "totalMarchPayroll": { "kind": "value", "amount": 365723940 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2349,
+            "pt": 27,
+            "fte": 2369,
+            "ftPay": 18916534,
+            "ptPay": 94313
+          },
+          "other_government_administration": {
+            "ft": 686,
+            "pt": 78,
+            "fte": 740,
+            "ftPay": 5250468,
+            "ptPay": 157777
+          },
+          "judicial_legal": {
+            "ft": 1981,
+            "pt": 12,
+            "fte": 1993,
+            "ftPay": 15577489,
+            "ptPay": 96055
+          },
+          "police_officers": { "ft": 4206, "pt": 0, "fte": 4206, "ftPay": 34394152, "ptPay": 0 },
+          "police_other": { "ft": 605, "pt": 1, "fte": 606, "ftPay": 4767638, "ptPay": 2960 },
+          "firefighters": { "ft": 1756, "pt": 0, "fte": 1756, "ftPay": 13685645, "ptPay": 0 },
+          "fire_other": { "ft": 127, "pt": 1, "fte": 128, "ftPay": 944546, "ptPay": 16012 },
+          "corrections": { "ft": 1557, "pt": 9, "fte": 1567, "ftPay": 10929807, "ptPay": 35251 },
+          "highways": { "ft": 774, "pt": 167, "fte": 867, "ftPay": 5613353, "ptPay": 262736 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2483,
+            "pt": 15,
+            "fte": 2503,
+            "ftPay": 17217068,
+            "ptPay": 72828
+          },
+          "health": { "ft": 2218, "pt": 16, "fte": 2248, "ftPay": 16316487, "ptPay": 89685 },
+          "hospitals": { "ft": 1452, "pt": 23, "fte": 1463, "ftPay": 7981966, "ptPay": 60294 },
+          "social_insurance_administration": {
+            "ft": 577,
+            "pt": 10,
+            "fte": 586,
+            "ftPay": 3685300,
+            "ptPay": 28237
+          },
+          "solid_waste": { "ft": 1272, "pt": 53, "fte": 1366, "ftPay": 7308319, "ptPay": 181213 },
+          "sewerage": { "ft": 1002, "pt": 0, "fte": 1002, "ftPay": 7228704, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 738,
+            "pt": 115,
+            "fte": 813,
+            "ftPay": 3827428,
+            "ptPay": 222388
+          },
+          "housing_community_development": {
+            "ft": 941,
+            "pt": 7,
+            "fte": 956,
+            "ftPay": 6307409,
+            "ptPay": 53092
+          },
+          "natural_resources": { "ft": 32, "pt": 0, "fte": 32, "ftPay": 216562, "ptPay": 0 },
+          "water_supply": { "ft": 892, "pt": 28, "fte": 905, "ftPay": 6567304, "ptPay": 88627 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12457, "pt": 83, "fte": 12499, "ftPay": 89233197, "ptPay": 274908 },
+          "k12_instruction": {
+            "ft": 6326,
+            "pt": 1141,
+            "fte": 7278,
+            "ftPay": 40745587,
+            "ptPay": 2720777
+          },
+          "k12_other": { "ft": 1413, "pt": 111, "fte": 1447, "ftPay": 10155826, "ptPay": 119704 },
+          "higher_education_instruction": {
+            "ft": 300,
+            "pt": 150,
+            "fte": 352,
+            "ftPay": 2023776,
+            "ptPay": 195350
+          },
+          "higher_education_other": {
+            "ft": 432,
+            "pt": 61,
+            "fte": 469,
+            "ftPay": 2837810,
+            "ptPay": 114202
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 486, "pt": 55, "fte": 517, "ftPay": 2780162, "ptPay": 111469 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 3148, "pt": 1051, "fte": 4194, "ftPay": 22223188, "ptPay": 3990337 }
+        }
+      },
+      "population": { "count": 680670, "year": 2017, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 784.9 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 776.6 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7105 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2018,
+      "payPeriod": "March 2018",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2018,
+      "payPeriod": "March 2018",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 50728 },
+        "partTimeEmployees": { "kind": "value", "amount": 3345 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 53436 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 363724068 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9300560 },
+        "totalEmployees": { "kind": "value", "amount": 54073 },
+        "totalMarchPayroll": { "kind": "value", "amount": 373024628 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2360,
+            "pt": 32,
+            "fte": 2385,
+            "ftPay": 19509139,
+            "ptPay": 132131
+          },
+          "other_government_administration": {
+            "ft": 754,
+            "pt": 46,
+            "fte": 790,
+            "ftPay": 5848746,
+            "ptPay": 104439
+          },
+          "judicial_legal": {
+            "ft": 2016,
+            "pt": 10,
+            "fte": 2027,
+            "ftPay": 14051456,
+            "ptPay": 91927
+          },
+          "police_officers": { "ft": 3823, "pt": 0, "fte": 3823, "ftPay": 29701680, "ptPay": 0 },
+          "police_other": { "ft": 747, "pt": 3, "fte": 750, "ftPay": 5021852, "ptPay": 10453 },
+          "firefighters": { "ft": 1781, "pt": 0, "fte": 1781, "ftPay": 14131452, "ptPay": 0 },
+          "fire_other": { "ft": 134, "pt": 1, "fte": 135, "ftPay": 1057691, "ptPay": 16012 },
+          "corrections": { "ft": 1581, "pt": 6, "fte": 1588, "ftPay": 11806408, "ptPay": 23164 },
+          "highways": { "ft": 777, "pt": 203, "fte": 891, "ftPay": 5764094, "ptPay": 332134 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2462,
+            "pt": 17,
+            "fte": 2485,
+            "ftPay": 17742004,
+            "ptPay": 88390
+          },
+          "health": { "ft": 2209, "pt": 20, "fte": 2235, "ftPay": 17107266, "ptPay": 78005 },
+          "hospitals": { "ft": 1452, "pt": 23, "fte": 1464, "ftPay": 8226214, "ptPay": 62139 },
+          "social_insurance_administration": {
+            "ft": 612,
+            "pt": 10,
+            "fte": 621,
+            "ftPay": 3787443,
+            "ptPay": 29295
+          },
+          "solid_waste": { "ft": 1267, "pt": 46, "fte": 1354, "ftPay": 7183296, "ptPay": 156160 },
+          "sewerage": { "ft": 1013, "pt": 0, "fte": 1013, "ftPay": 7733657, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 768,
+            "pt": 105,
+            "fte": 843,
+            "ftPay": 4191793,
+            "ptPay": 229807
+          },
+          "housing_community_development": {
+            "ft": 942,
+            "pt": 6,
+            "fte": 945,
+            "ftPay": 6540363,
+            "ptPay": 25927
+          },
+          "natural_resources": { "ft": 38, "pt": 0, "fte": 38, "ftPay": 265493, "ptPay": 0 },
+          "water_supply": { "ft": 930, "pt": 29, "fte": 947, "ftPay": 7975952, "ptPay": 107636 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12714, "pt": 97, "fte": 12768, "ftPay": 89304351, "ptPay": 365866 },
+          "k12_instruction": {
+            "ft": 6315,
+            "pt": 1144,
+            "fte": 7267,
+            "ftPay": 43814822,
+            "ptPay": 2638893
+          },
+          "k12_other": { "ft": 1421, "pt": 111, "fte": 1455, "ftPay": 10920833, "ptPay": 119704 },
+          "higher_education_instruction": {
+            "ft": 303,
+            "pt": 210,
+            "fte": 359,
+            "ftPay": 2057316,
+            "ptPay": 219502
+          },
+          "higher_education_other": {
+            "ft": 437,
+            "pt": 85,
+            "fte": 477,
+            "ftPay": 2884840,
+            "ptPay": 128320
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 494, "pt": 51, "fte": 525, "ftPay": 2861087, "ptPay": 112674 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 3378, "pt": 1090, "fte": 4470, "ftPay": 24234820, "ptPay": 4227982 }
+        }
+      },
+      "population": { "count": 685476, "year": 2018, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 788.8 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 779.5 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7170 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2019,
+      "payPeriod": "March 2019",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2019,
+      "payPeriod": "March 2019",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 48352 },
+        "partTimeEmployees": { "kind": "value", "amount": 3634 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 50910 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 345431418 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9569249 },
+        "totalEmployees": { "kind": "value", "amount": 51986 },
+        "totalMarchPayroll": { "kind": "value", "amount": 355000667 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2118,
+            "pt": 26,
+            "fte": 2137,
+            "ftPay": 18544180,
+            "ptPay": 108616
+          },
+          "other_government_administration": {
+            "ft": 1290,
+            "pt": 101,
+            "fte": 1353,
+            "ftPay": 10365627,
+            "ptPay": 241718
+          },
+          "judicial_legal": { "ft": 2019, "pt": 8, "fte": 2026, "ftPay": 16451822, "ptPay": 68262 },
+          "police_officers": { "ft": 4474, "pt": 1, "fte": 4474, "ftPay": 34641387, "ptPay": 3243 },
+          "police_other": { "ft": 314, "pt": 0, "fte": 314, "ftPay": 2484204, "ptPay": 0 },
+          "firefighters": { "ft": 1827, "pt": 0, "fte": 1827, "ftPay": 14659995, "ptPay": 0 },
+          "fire_other": { "ft": 202, "pt": 4, "fte": 206, "ftPay": 1492243, "ptPay": 16011 },
+          "corrections": { "ft": 1700, "pt": 6, "fte": 1706, "ftPay": 11313144, "ptPay": 25956 },
+          "highways": { "ft": 1605, "pt": 1148, "fte": 2247, "ftPay": 10949841, "ptPay": 3993311 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": {
+            "ft": 2276,
+            "pt": 11,
+            "fte": 2287,
+            "ftPay": 16696591,
+            "ptPay": 56978
+          },
+          "health": { "ft": 2157, "pt": 40, "fte": 2207, "ftPay": 17292784, "ptPay": 171157 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 614,
+            "pt": 310,
+            "fte": 893,
+            "ftPay": 4209945,
+            "ptPay": 441090
+          },
+          "solid_waste": { "ft": 1266, "pt": 14, "fte": 1285, "ftPay": 7259899, "ptPay": 57168 },
+          "sewerage": { "ft": 93, "pt": 0, "fte": 93, "ftPay": 804844, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 798,
+            "pt": 137,
+            "fte": 925,
+            "ftPay": 4815149,
+            "ptPay": 290136
+          },
+          "housing_community_development": {
+            "ft": 1036,
+            "pt": 2,
+            "fte": 1040,
+            "ftPay": 7528173,
+            "ptPay": 532
+          },
+          "natural_resources": { "ft": 357, "pt": 4, "fte": 357, "ftPay": 2625369, "ptPay": 12047 },
+          "water_supply": { "ft": 1080, "pt": 2, "fte": 1081, "ftPay": 9077732, "ptPay": 6621 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11441, "pt": 83, "fte": 11481, "ftPay": 72668328, "ptPay": 281382 },
+          "k12_instruction": {
+            "ft": 6711,
+            "pt": 1286,
+            "fte": 7800,
+            "ftPay": 45938218,
+            "ptPay": 3102256
+          },
+          "k12_other": { "ft": 2004, "pt": 94, "fte": 2039, "ftPay": 15234363, "ptPay": 185034 },
+          "higher_education_instruction": {
+            "ft": 309,
+            "pt": 205,
+            "fte": 367,
+            "ftPay": 2183050,
+            "ptPay": 207956
+          },
+          "higher_education_other": {
+            "ft": 446,
+            "pt": 83,
+            "fte": 499,
+            "ftPay": 3061150,
+            "ptPay": 121570
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 498, "pt": 46, "fte": 525, "ftPay": 2935611, "ptPay": 108670 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1717, "pt": 23, "fte": 1741, "ftPay": 12197769, "ptPay": 69535 }
+        }
+      },
+      "population": { "count": 687320, "year": 2019, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 756.4 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 740.7 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7144 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2020int", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2020,
+      "payPeriod": "March 2020",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2020,
+      "payPeriod": "March 2020",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 48176 },
+        "partTimeEmployees": { "kind": "value", "amount": 3282 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 50468 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 365174770 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9824613 },
+        "totalEmployees": { "kind": "value", "amount": 51458 },
+        "totalMarchPayroll": { "kind": "value", "amount": 374999383 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2159,
+            "pt": 18,
+            "fte": 2172,
+            "ftPay": 19553555,
+            "ptPay": 109508
+          },
+          "other_government_administration": {
+            "ft": 1308,
+            "pt": 41,
+            "fte": 1334,
+            "ftPay": 11096754,
+            "ptPay": 108695
+          },
+          "judicial_legal": {
+            "ft": 2037,
+            "pt": 35,
+            "fte": 2069,
+            "ftPay": 17454857,
+            "ptPay": 250415
+          },
+          "police_officers": { "ft": 4484, "pt": 1, "fte": 4484, "ftPay": 36917475, "ptPay": 3349 },
+          "police_other": { "ft": 305, "pt": 0, "fte": 305, "ftPay": 2583793, "ptPay": 0 },
+          "firefighters": { "ft": 1831, "pt": 0, "fte": 1831, "ftPay": 15262934, "ptPay": 0 },
+          "fire_other": { "ft": 200, "pt": 0, "fte": 200, "ftPay": 1534084, "ptPay": 0 },
+          "corrections": { "ft": 1716, "pt": 5, "fte": 1721, "ftPay": 12595144, "ptPay": 23414 },
+          "highways": { "ft": 1625, "pt": 1132, "fte": 2259, "ftPay": 11330865, "ptPay": 4489509 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2374, "pt": 6, "fte": 2380, "ftPay": 17860327, "ptPay": 33147 },
+          "health": { "ft": 2157, "pt": 35, "fte": 2201, "ftPay": 18224239, "ptPay": 163072 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 636,
+            "pt": 8,
+            "fte": 643,
+            "ftPay": 4508484,
+            "ptPay": 18916
+          },
+          "solid_waste": { "ft": 1247, "pt": 30, "fte": 1287, "ftPay": 7442903, "ptPay": 110511 },
+          "sewerage": { "ft": 194, "pt": 0, "fte": 194, "ftPay": 1660070, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 819,
+            "pt": 171,
+            "fte": 977,
+            "ftPay": 5120250,
+            "ptPay": 373524
+          },
+          "housing_community_development": {
+            "ft": 1027,
+            "pt": 1,
+            "fte": 1029,
+            "ftPay": 7936272,
+            "ptPay": 518
+          },
+          "natural_resources": { "ft": 358, "pt": 5, "fte": 358, "ftPay": 2756707, "ptPay": 13187 },
+          "water_supply": { "ft": 897, "pt": 0, "fte": 897, "ftPay": 8140786, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11293, "pt": 76, "fte": 11330, "ftPay": 79044743, "ptPay": 264299 },
+          "k12_instruction": {
+            "ft": 6593,
+            "pt": 1263,
+            "fte": 7662,
+            "ftPay": 48365857,
+            "ptPay": 3150567
+          },
+          "k12_other": { "ft": 1934, "pt": 66, "fte": 1959, "ftPay": 14444758, "ptPay": 126531 },
+          "higher_education_instruction": {
+            "ft": 307,
+            "pt": 203,
+            "fte": 364,
+            "ftPay": 2232559,
+            "ptPay": 212672
+          },
+          "higher_education_other": {
+            "ft": 443,
+            "pt": 82,
+            "fte": 495,
+            "ftPay": 3130574,
+            "ptPay": 124327
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 495, "pt": 49, "fte": 523, "ftPay": 3065359, "ptPay": 112362 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1737, "pt": 55, "fte": 1794, "ftPay": 12911421, "ptPay": 136090 }
+        }
+      },
+      "population": { "count": 670958, "year": 2020, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 766.9 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 752.2 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7580 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2021,
+      "payPeriod": "March 2021",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2021,
+      "payPeriod": "March 2021",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 48774 },
+        "partTimeEmployees": { "kind": "value", "amount": 2730 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 50679 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 373429728 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 8568074 },
+        "totalEmployees": { "kind": "value", "amount": 51504 },
+        "totalMarchPayroll": { "kind": "value", "amount": 381997802 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2166,
+            "pt": 11,
+            "fte": 2174,
+            "ftPay": 19899508,
+            "ptPay": 55829
+          },
+          "other_government_administration": {
+            "ft": 1276,
+            "pt": 18,
+            "fte": 1287,
+            "ftPay": 10708132,
+            "ptPay": 60159
+          },
+          "judicial_legal": {
+            "ft": 2031,
+            "pt": 39,
+            "fte": 2066,
+            "ftPay": 17537388,
+            "ptPay": 194469
+          },
+          "police_officers": { "ft": 4291, "pt": 1, "fte": 4291, "ftPay": 37749815, "ptPay": 3032 },
+          "police_other": { "ft": 317, "pt": 2, "fte": 319, "ftPay": 2657453, "ptPay": 5184 },
+          "firefighters": { "ft": 1859, "pt": 0, "fte": 1859, "ftPay": 16982039, "ptPay": 0 },
+          "fire_other": { "ft": 200, "pt": 0, "fte": 200, "ftPay": 1625771, "ptPay": 0 },
+          "corrections": { "ft": 1601, "pt": 6, "fte": 1607, "ftPay": 12321544, "ptPay": 23607 },
+          "highways": { "ft": 1617, "pt": 1106, "fte": 2236, "ftPay": 11134428, "ptPay": 3939807 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2390, "pt": 5, "fte": 2395, "ftPay": 18604798, "ptPay": 29164 },
+          "health": { "ft": 2434, "pt": 38, "fte": 2482, "ftPay": 19911121, "ptPay": 185709 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 761,
+            "pt": 2,
+            "fte": 763,
+            "ftPay": 5416432,
+            "ptPay": 7175
+          },
+          "solid_waste": { "ft": 1247, "pt": 68, "fte": 1339, "ftPay": 7613256, "ptPay": 252727 },
+          "sewerage": { "ft": 194, "pt": 0, "fte": 194, "ftPay": 1750404, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 820,
+            "pt": 104,
+            "fte": 916,
+            "ftPay": 4897895,
+            "ptPay": 275100
+          },
+          "housing_community_development": {
+            "ft": 1036,
+            "pt": 1,
+            "fte": 1038,
+            "ftPay": 7838759,
+            "ptPay": 350
+          },
+          "natural_resources": { "ft": 386, "pt": 2, "fte": 386, "ftPay": 2988592, "ptPay": 6840 },
+          "water_supply": { "ft": 899, "pt": 0, "fte": 899, "ftPay": 8583772, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11319, "pt": 77, "fte": 11356, "ftPay": 79214971, "ptPay": 264868 },
+          "k12_instruction": {
+            "ft": 6972,
+            "pt": 958,
+            "fte": 7783,
+            "ftPay": 51065521,
+            "ptPay": 2831761
+          },
+          "k12_other": { "ft": 1983, "pt": 40, "fte": 1998, "ftPay": 14589238, "ptPay": 158124 },
+          "higher_education_instruction": {
+            "ft": 306,
+            "pt": 136,
+            "fte": 344,
+            "ftPay": 1714532,
+            "ptPay": 61711
+          },
+          "higher_education_other": {
+            "ft": 442,
+            "pt": 55,
+            "fte": 477,
+            "ftPay": 2404178,
+            "ptPay": 36077
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 474, "pt": 45, "fte": 500, "ftPay": 2921692, "ptPay": 115166 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1753, "pt": 16, "fte": 1770, "ftPay": 13298489, "ptPay": 61215 }
+        }
+      },
+      "population": { "count": 669637, "year": 2021, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 769.1 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 756.8 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 7656 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": []
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2022,
+      "payPeriod": "March 2022",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2022,
+      "payPeriod": "March 2022",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 48662 },
+        "partTimeEmployees": { "kind": "value", "amount": 2711 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 50563 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 394329526 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 8996281 },
+        "totalEmployees": { "kind": "value", "amount": 51373 },
+        "totalMarchPayroll": { "kind": "value", "amount": 403325807 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2075,
+            "pt": 11,
+            "fte": 2083,
+            "ftPay": 20044061,
+            "ptPay": 66429
+          },
+          "other_government_administration": {
+            "ft": 1234,
+            "pt": 28,
+            "fte": 1252,
+            "ftPay": 11076990,
+            "ptPay": 78726
+          },
+          "judicial_legal": {
+            "ft": 2075,
+            "pt": 45,
+            "fte": 2116,
+            "ftPay": 18785226,
+            "ptPay": 240337
+          },
+          "police_officers": { "ft": 4092, "pt": 0, "fte": 4092, "ftPay": 43567112, "ptPay": 0 },
+          "police_other": { "ft": 311, "pt": 0, "fte": 311, "ftPay": 2738218, "ptPay": 0 },
+          "firefighters": { "ft": 1852, "pt": 0, "fte": 1852, "ftPay": 17254928, "ptPay": 0 },
+          "fire_other": { "ft": 206, "pt": 0, "fte": 206, "ftPay": 1710565, "ptPay": 0 },
+          "corrections": { "ft": 1529, "pt": 5, "fte": 1534, "ftPay": 12586992, "ptPay": 23995 },
+          "highways": { "ft": 1621, "pt": 1000, "fte": 2181, "ftPay": 11880215, "ptPay": 3942557 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2406, "pt": 6, "fte": 2412, "ftPay": 19078182, "ptPay": 36963 },
+          "health": { "ft": 2263, "pt": 18, "fte": 2281, "ftPay": 19447511, "ptPay": 59324 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 714,
+            "pt": 0,
+            "fte": 714,
+            "ftPay": 5458579,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1216, "pt": 40, "fte": 1256, "ftPay": 7971030, "ptPay": 182934 },
+          "sewerage": { "ft": 193, "pt": 0, "fte": 193, "ftPay": 1810561, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 766,
+            "pt": 216,
+            "fte": 966,
+            "ftPay": 5065761,
+            "ptPay": 584438
+          },
+          "housing_community_development": {
+            "ft": 1041,
+            "pt": 1,
+            "fte": 1042,
+            "ftPay": 8157985,
+            "ptPay": 434
+          },
+          "natural_resources": { "ft": 380, "pt": 1, "fte": 380, "ftPay": 3057588, "ptPay": 2938 },
+          "water_supply": { "ft": 896, "pt": 0, "fte": 896, "ftPay": 8878777, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 11945, "pt": 81, "fte": 11984, "ftPay": 84587863, "ptPay": 282833 },
+          "k12_instruction": {
+            "ft": 6890,
+            "pt": 947,
+            "fte": 7692,
+            "ftPay": 53207456,
+            "ptPay": 2950539
+          },
+          "k12_other": { "ft": 1991, "pt": 37, "fte": 2005, "ftPay": 15413861, "ptPay": 160261 },
+          "higher_education_instruction": {
+            "ft": 286,
+            "pt": 147,
+            "fte": 327,
+            "ftPay": 2130314,
+            "ptPay": 85153
+          },
+          "higher_education_other": {
+            "ft": 412,
+            "pt": 59,
+            "fte": 450,
+            "ftPay": 2987202,
+            "ptPay": 49780
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 525, "pt": 48, "fte": 553, "ftPay": 3364712, "ptPay": 134545 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1743, "pt": 21, "fte": 1764, "ftPay": 14067836, "ptPay": 114094 }
+        }
+      },
+      "population": { "count": 674501, "year": 2022, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 761.6 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 749.6 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 8103 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": [
+        "Census's total full-time equivalent (50,563) is 21 more than the sum of its functions; Census estimates the total separately. Both are shown as published."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2023,
+      "payPeriod": "March 2023",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2023,
+      "payPeriod": "March 2023",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 49848 },
+        "partTimeEmployees": { "kind": "value", "amount": 2619 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 51635 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 421449033 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 9319684 },
+        "totalEmployees": { "kind": "value", "amount": 52467 },
+        "totalMarchPayroll": { "kind": "value", "amount": 430768717 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2085,
+            "pt": 16,
+            "fte": 2097,
+            "ftPay": 20627347,
+            "ptPay": 121622
+          },
+          "other_government_administration": {
+            "ft": 1287,
+            "pt": 25,
+            "fte": 1303,
+            "ftPay": 11995051,
+            "ptPay": 87929
+          },
+          "judicial_legal": {
+            "ft": 2073,
+            "pt": 48,
+            "fte": 2116,
+            "ftPay": 19485910,
+            "ptPay": 258009
+          },
+          "police_officers": {
+            "ft": 3979,
+            "pt": 18,
+            "fte": 3979,
+            "ftPay": 40666436,
+            "ptPay": 16970
+          },
+          "police_other": { "ft": 306, "pt": 1, "fte": 307, "ftPay": 2883016, "ptPay": 3584 },
+          "firefighters": { "ft": 1838, "pt": 0, "fte": 1838, "ftPay": 18521893, "ptPay": 0 },
+          "fire_other": { "ft": 210, "pt": 0, "fte": 210, "ftPay": 1936511, "ptPay": 0 },
+          "corrections": { "ft": 1441, "pt": 5, "fte": 1446, "ftPay": 13013710, "ptPay": 27220 },
+          "highways": { "ft": 1726, "pt": 955, "fte": 2260, "ftPay": 13074732, "ptPay": 3996929 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2424, "pt": 3, "fte": 2427, "ftPay": 20396352, "ptPay": 13229 },
+          "health": { "ft": 2214, "pt": 14, "fte": 2228, "ftPay": 20497337, "ptPay": 131324 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 755,
+            "pt": 0,
+            "fte": 755,
+            "ftPay": 5652018,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1230, "pt": 18, "fte": 1248, "ftPay": 8069592, "ptPay": 74011 },
+          "sewerage": { "ft": 198, "pt": 0, "fte": 198, "ftPay": 1947163, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 848,
+            "pt": 115,
+            "fte": 955,
+            "ftPay": 5728308,
+            "ptPay": 336091
+          },
+          "housing_community_development": {
+            "ft": 1139,
+            "pt": 1,
+            "fte": 1140,
+            "ftPay": 9151680,
+            "ptPay": 536
+          },
+          "natural_resources": { "ft": 403, "pt": 2, "fte": 403, "ftPay": 3392297, "ptPay": 7661 },
+          "water_supply": { "ft": 918, "pt": 0, "fte": 918, "ftPay": 9548653, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12309, "pt": 84, "fte": 12350, "ftPay": 91151760, "ptPay": 304780 },
+          "k12_instruction": {
+            "ft": 7272,
+            "pt": 1000,
+            "fte": 8119,
+            "ftPay": 61847229,
+            "ptPay": 3429645
+          },
+          "k12_other": { "ft": 2091, "pt": 41, "fte": 2106, "ftPay": 17583179, "ptPay": 187709 },
+          "higher_education_instruction": {
+            "ft": 307,
+            "pt": 157,
+            "fte": 351,
+            "ftPay": 2304440,
+            "ptPay": 92113
+          },
+          "higher_education_other": {
+            "ft": 441,
+            "pt": 64,
+            "fte": 482,
+            "ftPay": 3231368,
+            "ptPay": 53849
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 533, "pt": 43, "fte": 558, "ftPay": 3486443, "ptPay": 139482 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1821, "pt": 9, "fte": 1830, "ftPay": 15256608, "ptPay": 36991 }
+        }
+      },
+      "population": { "count": 682559, "year": 2023, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 768.7 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 756.5 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 8455 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": [
+        "Census's total full-time equivalent (51,635) is 11 more than the sum of its functions; Census estimates the total separately. Both are shown as published."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2024,
+      "payPeriod": "March 2024",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2024,
+      "payPeriod": "March 2024",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 50812 },
+        "partTimeEmployees": { "kind": "value", "amount": 2736 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 52727 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 447462408 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 10305429 },
+        "totalEmployees": { "kind": "value", "amount": 53548 },
+        "totalMarchPayroll": { "kind": "value", "amount": 457767837 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2168,
+            "pt": 11,
+            "fte": 2176,
+            "ftPay": 21786565,
+            "ptPay": 76142
+          },
+          "other_government_administration": {
+            "ft": 1274,
+            "pt": 22,
+            "fte": 1288,
+            "ftPay": 11542805,
+            "ptPay": 75524
+          },
+          "judicial_legal": {
+            "ft": 2104,
+            "pt": 54,
+            "fte": 2153,
+            "ftPay": 21510057,
+            "ptPay": 321410
+          },
+          "police_officers": {
+            "ft": 3978,
+            "pt": 13,
+            "fte": 3978,
+            "ftPay": 44819447,
+            "ptPay": 10967
+          },
+          "police_other": { "ft": 328, "pt": 0, "fte": 328, "ftPay": 2941809, "ptPay": 0 },
+          "firefighters": { "ft": 1994, "pt": 0, "fte": 1994, "ftPay": 19554546, "ptPay": 0 },
+          "fire_other": { "ft": 163, "pt": 0, "fte": 163, "ftPay": 1443703, "ptPay": 0 },
+          "corrections": { "ft": 1453, "pt": 5, "fte": 1458, "ftPay": 13907100, "ptPay": 27471 },
+          "highways": { "ft": 1820, "pt": 920, "fte": 2335, "ftPay": 14155989, "ptPay": 4147460 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2453, "pt": 2, "fte": 2455, "ftPay": 21049162, "ptPay": 12715 },
+          "health": { "ft": 2240, "pt": 12, "fte": 2252, "ftPay": 22285611, "ptPay": 158485 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 714,
+            "pt": 1,
+            "fte": 715,
+            "ftPay": 5509849,
+            "ptPay": 6327
+          },
+          "solid_waste": { "ft": 1226, "pt": 22, "fte": 1248, "ftPay": 8054424, "ptPay": 80716 },
+          "sewerage": { "ft": 204, "pt": 0, "fte": 204, "ftPay": 2093924, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 831,
+            "pt": 172,
+            "fte": 990,
+            "ftPay": 6141823,
+            "ptPay": 689802
+          },
+          "housing_community_development": {
+            "ft": 1127,
+            "pt": 1,
+            "fte": 1128,
+            "ftPay": 9249940,
+            "ptPay": 668
+          },
+          "natural_resources": { "ft": 430, "pt": 5, "fte": 430, "ftPay": 3625610, "ptPay": 24916 },
+          "water_supply": { "ft": 944, "pt": 0, "fte": 944, "ftPay": 10268351, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12122, "pt": 83, "fte": 12162, "ftPay": 95104420, "ptPay": 317996 },
+          "k12_instruction": {
+            "ft": 7841,
+            "pt": 1078,
+            "fte": 8754,
+            "ftPay": 67426426,
+            "ptPay": 3739031
+          },
+          "k12_other": { "ft": 2235, "pt": 45, "fte": 2252, "ftPay": 19049734, "ptPay": 214083 },
+          "higher_education_instruction": {
+            "ft": 294,
+            "pt": 151,
+            "fte": 336,
+            "ftPay": 2429688,
+            "ptPay": 97120
+          },
+          "higher_education_other": {
+            "ft": 423,
+            "pt": 61,
+            "fte": 462,
+            "ftPay": 3406995,
+            "ptPay": 56776
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 550, "pt": 37, "fte": 571, "ftPay": 3730990, "ptPay": 111193 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1896, "pt": 41, "fte": 1937, "ftPay": 16373440, "ptPay": 136627 }
+        }
+      },
+      "population": { "count": 691310, "year": 2024, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 774.6 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 762.7 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 8806 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": [
+        "Census's total full-time equivalent (52,727) is 14 more than the sum of its functions; Census estimates the total separately. Both are shown as published."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_government",
+      "year": 2025,
+      "payPeriod": "March 2025",
+      "totals": {
+        "fullTimeEmployees": { "kind": "not_applicable" },
+        "partTimeEmployees": { "kind": "not_applicable" },
+        "fullTimeEquivalent": { "kind": "not_applicable" },
+        "fullTimeMarchPayroll": { "kind": "not_applicable" },
+        "partTimeMarchPayroll": { "kind": "not_applicable" },
+        "totalEmployees": { "kind": "not_applicable" },
+        "totalMarchPayroll": { "kind": "not_applicable" }
+      },
+      "byFunction": { "kind": "not_applicable" },
+      "population": null,
+      "derived": {
+        "employeesPer10kResidents": { "kind": "not_applicable" },
+        "fullTimeEquivalentPer10kResidents": { "kind": "not_applicable" },
+        "averageFullTimeMarchPay": { "kind": "not_applicable" }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp02", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp02",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": null
+      },
+      "notes": [
+        "Not applicable: this survey files the District of Columbia's government as a municipal (local) government, so Census's state government table has no figures for DC. Its employees are in the state-and-local figures."
+      ]
+    },
+    {
+      "placeId": "11",
+      "scope": "state_and_local",
+      "year": 2025,
+      "payPeriod": "March 2025",
+      "totals": {
+        "fullTimeEmployees": { "kind": "value", "amount": 50799 },
+        "partTimeEmployees": { "kind": "value", "amount": 2828 },
+        "fullTimeEquivalent": { "kind": "value", "amount": 52834 },
+        "fullTimeMarchPayroll": { "kind": "value", "amount": 465981082 },
+        "partTimeMarchPayroll": { "kind": "value", "amount": 10989414 },
+        "totalEmployees": { "kind": "value", "amount": 53627 },
+        "totalMarchPayroll": { "kind": "value", "amount": 476970496 }
+      },
+      "byFunction": {
+        "kind": "value",
+        "lines": {
+          "financial_administration": {
+            "ft": 2166,
+            "pt": 15,
+            "fte": 2177,
+            "ftPay": 22168782,
+            "ptPay": 122124
+          },
+          "other_government_administration": {
+            "ft": 1246,
+            "pt": 16,
+            "fte": 1256,
+            "ftPay": 11710468,
+            "ptPay": 50100
+          },
+          "judicial_legal": {
+            "ft": 2140,
+            "pt": 53,
+            "fte": 2188,
+            "ftPay": 21476541,
+            "ptPay": 308708
+          },
+          "police_officers": {
+            "ft": 3907,
+            "pt": 21,
+            "fte": 3907,
+            "ftPay": 44804097,
+            "ptPay": 21252
+          },
+          "police_other": { "ft": 316, "pt": 0, "fte": 316, "ftPay": 2937183, "ptPay": 0 },
+          "firefighters": { "ft": 1972, "pt": 0, "fte": 1972, "ftPay": 20352189, "ptPay": 0 },
+          "fire_other": { "ft": 212, "pt": 0, "fte": 212, "ftPay": 1937283, "ptPay": 0 },
+          "corrections": { "ft": 1492, "pt": 6, "fte": 1498, "ftPay": 14093380, "ptPay": 30844 },
+          "highways": { "ft": 1798, "pt": 871, "fte": 2285, "ftPay": 14394826, "ptPay": 3907435 },
+          "air_transportation": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "sea_inland_ports": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "public_welfare": { "ft": 2359, "pt": 1, "fte": 2360, "ftPay": 20650643, "ptPay": 9429 },
+          "health": { "ft": 2203, "pt": 15, "fte": 2218, "ftPay": 21802509, "ptPay": 207767 },
+          "hospitals": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "social_insurance_administration": {
+            "ft": 673,
+            "pt": 0,
+            "fte": 673,
+            "ftPay": 5438411,
+            "ptPay": 0
+          },
+          "solid_waste": { "ft": 1272, "pt": 75, "fte": 1347, "ftPay": 8526558, "ptPay": 193509 },
+          "sewerage": { "ft": 203, "pt": 0, "fte": 203, "ftPay": 2210612, "ptPay": 0 },
+          "parks_recreation": {
+            "ft": 804,
+            "pt": 241,
+            "fte": 1027,
+            "ftPay": 6389189,
+            "ptPay": 1029837
+          },
+          "housing_community_development": {
+            "ft": 1121,
+            "pt": 1,
+            "fte": 1122,
+            "ftPay": 9839447,
+            "ptPay": 715
+          },
+          "natural_resources": { "ft": 431, "pt": 8, "fte": 431, "ftPay": 3805671, "ptPay": 55478 },
+          "water_supply": { "ft": 942, "pt": 0, "fte": 942, "ftPay": 10840574, "ptPay": 0 },
+          "electric_power": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "gas_supply": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "transit": { "ft": 12153, "pt": 83, "fte": 12193, "ftPay": 102315031, "ptPay": 342106 },
+          "k12_instruction": {
+            "ft": 7986,
+            "pt": 1098,
+            "fte": 8916,
+            "ftPay": 73692004,
+            "ptPay": 4086721
+          },
+          "k12_other": { "ft": 2277, "pt": 42, "fte": 2293, "ftPay": 20468608, "ptPay": 220965 },
+          "higher_education_instruction": {
+            "ft": 290,
+            "pt": 149,
+            "fte": 332,
+            "ftPay": 2489861,
+            "ptPay": 99525
+          },
+          "higher_education_other": {
+            "ft": 417,
+            "pt": 60,
+            "fte": 455,
+            "ftPay": 3491371,
+            "ptPay": 58182
+          },
+          "education_other": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "libraries": { "ft": 546, "pt": 32, "fte": 564, "ftPay": 3834503, "ptPay": 89517 },
+          "state_liquor_stores": { "ft": 0, "pt": 0, "fte": 0, "ftPay": 0, "ptPay": 0 },
+          "all_other": { "ft": 1873, "pt": 41, "fte": 1914, "ftPay": 16311341, "ptPay": 155200 }
+        }
+      },
+      "population": { "count": 693645, "year": 2025, "area": "District of Columbia" },
+      "derived": {
+        "employeesPer10kResidents": { "kind": "value", "amount": 773.1 },
+        "fullTimeEquivalentPer10kResidents": { "kind": "value", "amount": 761.7 },
+        "averageFullTimeMarchPay": { "kind": "value", "amount": 9173 }
+      },
+      "receipts": {
+        "totals": { "sourceId": "workforce-aspep-gs00emp01", "items": ["EP0005"] },
+        "byFunction": {
+          "sourceId": "workforce-aspep-gs00emp01",
+          "items": ["data/workforce/functions.json aggDesc"]
+        },
+        "population": { "sourceId": "workforce-census-popest-sub-est2025", "items": ["040 11"] }
+      },
+      "notes": [
+        "Census's total full-time equivalent (52,834) is 33 more than the sum of its functions; Census estimates the total separately. Both are shown as published."
+      ]
+    }
+  ]
+}
