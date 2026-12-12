@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { build as bundle, transform } from "esbuild";
 import { validateIndex } from "../schema/validate.ts";
 import { exists, loadSiteData } from "./load.ts";
+import { provenance } from "./provenance.ts";
 import { deriveIndex } from "./pages/index-data.ts";
 import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
 import { uiCss, uiJs } from "./ui/assets.ts";
@@ -82,6 +83,17 @@ async function writeAssets(): Promise<void> {
 
 async function build(): Promise<void> {
   const started = performance.now();
+  const origin = provenance(ROOT);
+  if (origin.uncommitted.length > 0) {
+    const list = origin.uncommitted.slice(0, 5).join(", ");
+    const more = origin.uncommitted.length > 5 ? ` and ${origin.uncommitted.length - 5} more` : "";
+    if (process.env["CI"]) {
+      throw new Error(`CI builds only from a clean checkout; uncommitted: ${list}${more}`);
+    }
+    console.warn(
+      `Warning: building with ${origin.uncommitted.length} uncommitted input files (${list}${more}). This dist/ can't be reproduced from ${origin.commit?.slice(0, 7) ?? "HEAD"}; build a clean checkout for review or deploy.`,
+    );
+  }
   const data = await loadSiteData(DATA);
 
   await rm(DIST, { recursive: true, force: true });
@@ -106,6 +118,10 @@ async function build(): Promise<void> {
     await writeFile(join(DIST, extra.path), extra.body);
   }
   await checkPageWeight(pages);
+  await writeFile(
+    join(DIST, "build-info.json"),
+    `${JSON.stringify({ commit: origin.commit, clean: origin.uncommitted.length === 0, uncommitted: origin.uncommitted }, null, 2)}\n`,
+  );
 
   const ms = performance.now() - started;
   console.log(`Built ${pages.length} pages in ${(ms / 1000).toFixed(2)} s`);

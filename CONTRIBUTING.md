@@ -15,6 +15,7 @@ Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITEC
 - WCAG 2.1 AA. Every chart has an equivalent table.
 - No third-party trackers, outside fonts or external scripts.
 - Stay in the folders you own. For anything outside them, add a line to `docs/requests.md`.
+- Build for review or deploy only from a clean checkout. `dist/build-info.json` records the commit and any uncommitted inputs; CI refuses to build with uncommitted inputs, and a local build warns. While others are editing the working tree, build a clean copy: `git worktree add ../ml-clean HEAD`, then `npm ci && npm run build` there.
 
 ## Neutrality rules
 
