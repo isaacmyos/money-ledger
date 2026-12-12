@@ -686,8 +686,21 @@ const adopted = (
 
 const RESPONSE = "Preliminary Budget Response, Executive Summary";
 
-const prelimHearingNote = (fy: number, date: string, doc: string, page: number) =>
-  `The Council's Committee on Finance held its first hearing on the Fiscal ${fy} Preliminary Budget on ${date} (${doc}, PDF page ${page}). Hearings on the Preliminary Budget come before the Executive Budget is released, so they are not recorded as events: the timeline check orders every hearing after every proposal (docs/budgets-requests.md, New York City).`;
+const prelimHearing = (
+  ctx: PlaceContext,
+  fy: number,
+  date: string,
+  doc: string,
+  page: number,
+  quote: string,
+): BudgetEvent =>
+  quotedEvent(ctx, {
+    kind: "hearing",
+    date,
+    label: `The Committee on Finance holds the Council's first hearing on the Fiscal ${fy} Preliminary Budget`,
+    status: "held",
+    receipt: pdfCite(doc, page, 1, RESPONSE, quote),
+  });
 
 const SAME_DAY_NOTE =
   "The Executive Budget's release is dated by a statement on it published the same day, which matches the publication date of OMB's Executive Budget edition on NYC Open Data.";
@@ -707,6 +720,14 @@ const CYCLES: CycleSpec[] = [
           RESPONSE,
           "released by the Mamdani Administration and submitted to the City Council on February 17, 2026",
         ),
+      ),
+      prelimHearing(
+        ctx,
+        2027,
+        "2026-03-11",
+        "council-fy2027-preliminary-response",
+        5,
+        "On March 11, 2026, the City Council’s Finance Committee held the first of 32 Council hearings on the budgets of 51 agencies as presented in the Preliminary Plan.",
       ),
       executive(
         ctx,
@@ -729,14 +750,7 @@ const CYCLES: CycleSpec[] = [
         ),
       ),
     ],
-    notes: [
-      prelimHearingNote(
-        2027,
-        "March 11, 2026",
-        "Council's Fiscal Year 2027 Preliminary Budget Response",
-        5,
-      ),
-    ],
+    notes: [],
   },
   {
     fiscalYear: 2026,
@@ -752,6 +766,14 @@ const CYCLES: CycleSpec[] = [
           RESPONSE,
           "On January 16, 2025, the Mayor submitted his Preliminary Plan for Fiscals 2025 to 2029.",
         ),
+      ),
+      prelimHearing(
+        ctx,
+        2026,
+        "2025-03-05",
+        "council-fy2026-preliminary-response",
+        4,
+        "On March 5, 2025, the City Council’s Committee on Finance held the first oversight hearing on the Preliminary Plan",
       ),
       executive(
         ctx,
@@ -786,15 +808,7 @@ const CYCLES: CycleSpec[] = [
         ),
       ),
     ],
-    notes: [
-      prelimHearingNote(
-        2026,
-        "March 5, 2025",
-        "Council's Fiscal 2026 Preliminary Budget Response",
-        4,
-      ),
-      SAME_DAY_NOTE,
-    ],
+    notes: [SAME_DAY_NOTE],
   },
   {
     fiscalYear: 2025,
@@ -810,6 +824,14 @@ const CYCLES: CycleSpec[] = [
           RESPONSE,
           "On January 16, 2024, the Mayor submitted his Preliminary Financial Plan for Fiscals 2024 to 2028 (Preliminary Plan) including $109.44 billion in Fiscal 2025.",
         ),
+      ),
+      prelimHearing(
+        ctx,
+        2025,
+        "2024-03-04",
+        "council-fy2025-preliminary-response",
+        5,
+        "On March 4, 2024, the City Council’s Committee on Finance held the first oversight hearing on the Preliminary Plan",
       ),
       executive(
         ctx,
@@ -845,12 +867,6 @@ const CYCLES: CycleSpec[] = [
       ),
     ],
     notes: [
-      prelimHearingNote(
-        2025,
-        "March 4, 2024",
-        "Council's Fiscal 2025 Preliminary Budget Response",
-        5,
-      ),
       SAME_DAY_NOTE,
       "The Revenue Budget dataset dates this cycle's Adopted edition July 2, 2024; the Expense Budget datasets date it June 30, 2024.",
     ],
@@ -869,6 +885,14 @@ const CYCLES: CycleSpec[] = [
           RESPONSE,
           "On January 12, 2023, Mayor Eric Adams submitted his proposal for a $102.7 billion Preliminary Budget.",
         ),
+      ),
+      prelimHearing(
+        ctx,
+        2024,
+        "2023-03-06",
+        "council-fy2024-preliminary-response",
+        4,
+        "On March 6, 2023, the City Council’s Committee on Finance held the Council’s first oversight hearing on the Preliminary Budget",
       ),
       executive(
         ctx,
@@ -893,14 +917,7 @@ const CYCLES: CycleSpec[] = [
         ),
       ),
     ],
-    notes: [
-      prelimHearingNote(
-        2024,
-        "March 6, 2023",
-        "Council's Fiscal Year 2024 Preliminary Budget Response",
-        4,
-      ),
-    ],
+    notes: [],
   },
   {
     fiscalYear: 2023,
@@ -916,6 +933,14 @@ const CYCLES: CycleSpec[] = [
           RESPONSE,
           "On February 16, 2022, Mayor Eric Adams presented a $98.5 billion Fiscal 2023 Preliminary Budget.",
         ),
+      ),
+      prelimHearing(
+        ctx,
+        2023,
+        "2022-03-02",
+        "council-fy2023-preliminary-response",
+        4,
+        "On March 2, 2022, the Committee on Finance held the Council’s first oversight hearing on the Preliminary Budget",
       ),
       executive(
         ctx,
@@ -944,12 +969,6 @@ const CYCLES: CycleSpec[] = [
       ),
     ],
     notes: [
-      prelimHearingNote(
-        2023,
-        "March 2, 2022",
-        "Council's Fiscal 2023 Preliminary Budget Response",
-        4,
-      ),
       "Adoption is dated to the month only: the Council's press release saying it voted to adopt the budget \"today\" is dated June 14, 2022, while the Council's Schedule C (Fiscal Year 2023 Adopted Expense Budget Adjustment Summary) is dated June 13, 2022. OMB's Adopted edition on NYC Open Data is dated June 14, 2022.",
     ],
   },

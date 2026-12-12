@@ -28,8 +28,16 @@ export type DocumentBytes = ReadonlyMap<string, { format: string; sha256: string
 export function pdfFigures(
   snapshots: Figures[],
   docs: DocumentBytes,
-): { doc: string; sha256: string; page: number; amount: number; where: string }[] {
-  const out: { doc: string; sha256: string; page: number; amount: number; where: string }[] = [];
+): {
+  doc: string;
+  sha256: string;
+  page: number;
+  amount: number;
+  where: string;
+  table: string;
+  row: string | null;
+}[] {
+  const out: ReturnType<typeof pdfFigures> = [];
   for (const s of snapshots) {
     const values = [
       ...s.totals.map((t) => t.value),
@@ -45,6 +53,8 @@ export function pdfFigures(
         page: r.page,
         amount: v.amount,
         where: `${s.id} ${r.table} / ${r.row}`,
+        table: r.table,
+        row: r.row,
       });
     }
   }

@@ -9,6 +9,7 @@ import type {
   BudgetEvent,
   BudgetSnapshot,
 } from "../../../schema/budgets.ts";
+import type { SecondReadingAlternate } from "./alternate-reading.ts";
 
 export interface DocumentSpec {
   id: string;
@@ -70,6 +71,13 @@ export interface PlaceBudgetSpec {
    * not the pages (lib/fingerprint.ts). For places whose books are too large to read twice in a test.
    */
   secondReadingFingerprint?: boolean;
+  /**
+   * Tables whose figures pdfplumber cannot confirm (it spaces the digits of some small figures),
+   * confirmed instead by an exact pdftotext -raw re-read of the same row (lib/alternate-reading.ts).
+   * Documented on the cycle's "second-reading-alternate" check. Not for places that keep a
+   * fingerprint: the fingerprint skips the reading the check is recorded from.
+   */
+  secondReadingAlternates?: SecondReadingAlternate[];
   cycles(ctx: PlaceContext): CycleDraft[];
   census: { comparisons: CensusComparisonSpec[]; unavailable: string | null };
 }

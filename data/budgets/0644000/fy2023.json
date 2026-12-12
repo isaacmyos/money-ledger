@@ -168,6 +168,40 @@
               "column": "Total"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "la-available-balances",
+          "basis": "Available Balances in Exhibit B: the balances of the special funds carried into the year (not revenue of the year, and not a receipt in the sense of General or Special Receipts); General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget",
+          "value": {
+            "amount": 857757615,
+            "receipt": {
+              "doc": "fy2023-proposed-budget",
+              "page": 47,
+              "pageLabel": "printed page 33",
+              "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+              "row": "Total Available Balances",
+              "column": "Total"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "la-regular-position-authorities",
+          "basis": "Regular position authorities in the General City Budget, by department, as Exhibit C lists them (support departments' positions shown as one line); resolution authorities and commissioners are not counted (Exhibit F), and these are authorized positions, not full-time equivalents",
+          "value": {
+            "amount": 34392,
+            "receipt": {
+              "doc": "fy2023-proposed-budget",
+              "page": 48,
+              "pageLabel": "printed page 34",
+              "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+              "row": "Total",
+              "column": "Authorized Positions"
+            }
+          }
         }
       ],
       "tables": [
@@ -2084,12 +2118,1134 @@
               }
             }
           ]
+        },
+        {
+          "id": "available-balances-by-fund",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "la-available-balances",
+          "precision": 1,
+          "title": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+          "total": {
+            "amount": 857757615,
+            "receipt": {
+              "doc": "fy2023-proposed-budget",
+              "page": 47,
+              "pageLabel": "printed page 33",
+              "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+              "row": "Total Available Balances",
+              "column": "Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "sewer-construction-and-maintenance-fund",
+              "name": "Sewer Construction and Maintenance Fund",
+              "original": "Sewer Construction and Maintenance Fund",
+              "amount": 78229405,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Sewer Construction and Maintenance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "proposition-a-local-transit-assistance-fund",
+              "name": "Proposition A Local Transit Assistance Fund",
+              "original": "Proposition A Local Transit Assistance Fund",
+              "amount": 129280215,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Proposition A Local Transit Assistance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "proposition-c-anti-gridlock-transit-improvement-fund",
+              "name": "Proposition C Anti-Gridlock Transit Improvement Fund",
+              "original": "Prop. C Anti-Gridlock Transit Improvement Fund",
+              "amount": 13583317,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Prop. C Anti-Gridlock Transit Improvement Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "special-parking-revenue-fund",
+              "name": "Special Parking Revenue Fund",
+              "original": "Special Parking Revenue Fund",
+              "amount": 26336749,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Special Parking Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "l-a-convention-and-visitors-bureau-fund",
+              "name": "L.A. Convention and Visitors Bureau Fund",
+              "original": "L.A. Convention and Visitors Bureau Fund",
+              "amount": 2178745,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "L.A. Convention and Visitors Bureau Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "solid-waste-resources-revenue-fund",
+              "name": "Solid Waste Resources Revenue Fund",
+              "original": "Solid Waste Resources Revenue Fund",
+              "amount": 31112410,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Solid Waste Resources Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "forfeited-assets-trust-fund",
+              "name": "Forfeited Assets Trust Fund",
+              "original": "Forfeited Assets Trust Fund",
+              "amount": 3415701,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Forfeited Assets Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "traffic-safety-fund",
+              "name": "Traffic Safety Fund",
+              "original": "Traffic Safety Fund",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Traffic Safety Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "housing-department-affordable-housing-trust-fund",
+              "name": "Housing Department Affordable Housing Trust Fund",
+              "original": "Housing Department Affordable Housing Trust Fund",
+              "amount": 12300850,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Housing Department Affordable Housing Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "stormwater-pollution-abatement-fund",
+              "name": "Stormwater Pollution Abatement Fund",
+              "original": "Stormwater Pollution Abatement Fund",
+              "amount": 3510645,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Stormwater Pollution Abatement Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "mobile-source-air-pollution-reduction-fund",
+              "name": "Mobile Source Air Pollution Reduction Fund",
+              "original": "Mobile Source Air Pollution Reduction Fund",
+              "amount": 2510481,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Mobile Source Air Pollution Reduction Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "convention-center-revenue-fund",
+              "name": "Convention Center Revenue Fund",
+              "original": "Convention Center Revenue Fund",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Convention Center Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "local-public-safety-fund",
+              "name": "Local Public Safety Fund",
+              "original": "Local Public Safety Fund",
+              "amount": 6392551,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Local Public Safety Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "neighborhood-empowerment-fund",
+              "name": "Neighborhood Empowerment Fund",
+              "original": "Neighborhood Empowerment Fund",
+              "amount": 223884,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Neighborhood Empowerment Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "street-lighting-maintenance-asmt-fund",
+              "name": "Street Lighting Maintenance Asmt. Fund",
+              "original": "Street Lighting Maintenance Asmt. Fund",
+              "amount": 5114014,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Street Lighting Maintenance Asmt. Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "telecommunications-and-peg-development",
+              "name": "Telecommunications and PEG Development",
+              "original": "Telecommunications and PEG Development",
+              "amount": 2328399,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Telecommunications and PEG Development",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "rent-stabilization-trust-fund",
+              "name": "Rent Stabilization Trust Fund",
+              "original": "Rent Stabilization Trust Fund",
+              "amount": 24202812,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Rent Stabilization Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "arts-and-cultural-facilities-and-services-fund",
+              "name": "Arts and Cultural Facilities and Services Fund",
+              "original": "Arts and Cultural Facilities and Services Fund",
+              "amount": 1505930,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Arts and Cultural Facilities and Services Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "arts-development-fee-trust-fund",
+              "name": "Arts Development Fee Trust Fund",
+              "original": "Arts Development Fee Trust Fund",
+              "amount": 295553,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Arts Development Fee Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-employees-ridesharing-fund",
+              "name": "City Employees Ridesharing Fund",
+              "original": "City Employees Ridesharing Fund",
+              "amount": 3748031,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Employees Ridesharing Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-ethics-commission-fund",
+              "name": "City Ethics Commission Fund",
+              "original": "City Ethics Commission Fund",
+              "amount": 497331,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Ethics Commission Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "staples-arena-special-fund",
+              "name": "Staples Arena Special Fund",
+              "original": "Staples Arena Special Fund",
+              "amount": 5992196,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Staples Arena Special Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "citywide-recycling-fund",
+              "name": "Citywide Recycling Fund",
+              "original": "Citywide Recycling Fund",
+              "amount": 16049485,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Citywide Recycling Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "cannabis-regulation-special-revenue-trust-fund",
+              "name": "Cannabis Regulation Special Revenue Trust Fund",
+              "original": "Cannabis Regulation Special Revenue Trust Fund",
+              "amount": 13669221,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Cannabis Regulation Special Revenue Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "local-transportation-fund",
+              "name": "Local Transportation Fund",
+              "original": "Local Transportation Fund",
+              "amount": 1566,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Local Transportation Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "planning-case-processing-revenue-fund",
+              "name": "Planning Case Processing Revenue Fund",
+              "original": "Planning Case Processing Revenue Fund",
+              "amount": 3537937,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Planning Case Processing Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "disaster-assistance-trust-fund",
+              "name": "Disaster Assistance Trust Fund",
+              "original": "Disaster Assistance Trust Fund",
+              "amount": 27721909,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Disaster Assistance Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "accessible-housing-fund",
+              "name": "Accessible Housing Fund",
+              "original": "Accessible Housing Fund",
+              "amount": 6825893,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 46,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Accessible Housing Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "household-hazardous-waste-special-fund",
+              "name": "Household Hazardous Waste Special Fund",
+              "original": "Household Hazardous Waste Special Fund",
+              "amount": 2628879,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Household Hazardous Waste Special Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "building-and-safety-enterprise-fund",
+              "name": "Building and Safety Enterprise Fund",
+              "original": "Building and Safety Enterprise Fund",
+              "amount": 310379969,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Building and Safety Enterprise Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "code-enforcement-trust-fund",
+              "name": "Code Enforcement Trust Fund",
+              "original": "Code Enforcement Trust Fund",
+              "amount": 22819903,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Code Enforcement Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "el-pueblo-revenue-fund",
+              "name": "El Pueblo Revenue Fund",
+              "original": "El Pueblo Revenue Fund",
+              "amount": 1370667,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "El Pueblo Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "zoo-enterprise-trust-fund",
+              "name": "Zoo Enterprise Trust Fund",
+              "original": "Zoo Enterprise Trust Fund",
+              "amount": 12748,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Zoo Enterprise Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "central-recycling-and-transfer-fund",
+              "name": "Central Recycling and Transfer Fund",
+              "original": "Central Recycling and Transfer Fund",
+              "amount": 5711605,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Central Recycling and Transfer Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "supplemental-law-enforcement-services-fund",
+              "name": "Supplemental Law Enforcement Services Fund",
+              "original": "Supplemental Law Enforcement Services Fund",
+              "amount": 627756,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Supplemental Law Enforcement Services Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "street-damage-restoration-fee-fund",
+              "name": "Street Damage Restoration Fee Fund",
+              "original": "Street Damage Restoration Fee Fund",
+              "amount": 13125238,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Street Damage Restoration Fee Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "municipal-housing-finance-fund",
+              "name": "Municipal Housing Finance Fund",
+              "original": "Municipal Housing Finance Fund",
+              "amount": 16179543,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Municipal Housing Finance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-r-traffic-relief-and-rail-expansion-fund",
+              "name": "Measure R Traffic Relief and Rail Expansion Fund",
+              "original": "Measure R Traffic Relief and Rail Expansion Fund",
+              "amount": 11729154,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure R Traffic Relief and Rail Expansion Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "multi-family-bulky-item-fund",
+              "name": "Multi-Family Bulky Item Fund",
+              "original": "Multi-Family Bulky Item Fund",
+              "amount": 6718564,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Multi-Family Bulky Item Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "sidewalk-repair-fund",
+              "name": "Sidewalk Repair Fund",
+              "original": "Sidewalk Repair Fund",
+              "amount": 954313,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Sidewalk Repair Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-m-local-return-fund",
+              "name": "Measure M Local Return Fund",
+              "original": "Measure M Local Return Fund",
+              "amount": 14089642,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure M Local Return Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "code-compliance-fund",
+              "name": "Code Compliance Fund",
+              "original": "Code Compliance Fund",
+              "amount": 47991,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Code Compliance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "road-maintenance-and-rehabilitation-fund",
+              "name": "Road Maintenance and Rehabilitation Fund",
+              "original": "Road Maintenance and Rehabilitation Fund",
+              "amount": 8693353,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Road Maintenance and Rehabilitation Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-w-local-return-fund",
+              "name": "Measure W Local Return Fund",
+              "original": "Measure W Local Return Fund",
+              "amount": 4175584,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure W Local Return Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "planning-long-range-planning-fund",
+              "name": "Planning Long-Range Planning Fund",
+              "original": "Planning Long-Range Planning Fund",
+              "amount": 3450758,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Planning Long-Range Planning Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-planning-system-development-fund",
+              "name": "City Planning System Development Fund",
+              "original": "City Planning System Development Fund",
+              "amount": 9276718,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 47,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Planning System Development Fund",
+                "column": "Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "authorized-positions-by-department",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "la-regular-position-authorities",
+          "precision": 1,
+          "title": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+          "total": {
+            "amount": 34392,
+            "receipt": {
+              "doc": "fy2023-proposed-budget",
+              "page": 48,
+              "pageLabel": "printed page 34",
+              "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+              "row": "Total",
+              "column": "Authorized Positions"
+            }
+          },
+          "lines": [
+            {
+              "key": "animal-services",
+              "name": "Animal Services",
+              "original": "Animal Services",
+              "amount": 343,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Animal Services",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "building-and-safety",
+              "name": "Building and Safety",
+              "original": "Building and Safety",
+              "amount": 933,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Building and Safety",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "cannabis-regulation",
+              "name": "Cannabis Regulation",
+              "original": "Cannibis Regulation",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Cannibis Regulation",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-administrative-officer",
+              "name": "City Administrative Officer",
+              "original": "City Administrative Officer",
+              "amount": 134,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Administrative Officer",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 895,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Attorney",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 116,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Clerk",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-planning",
+              "name": "City Planning",
+              "original": "City Planning",
+              "amount": 390,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Planning",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-tourism",
+              "name": "City Tourism",
+              "original": "City Tourism",
+              "amount": 12,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Tourism",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "civil-human-rights-and-equity",
+              "name": "Civil, Human Rights and Equity",
+              "original": "Civil, Human Rights, and Equity",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Civil, Human Rights, and Equity",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "community-investment-for-families",
+              "name": "Community Investment for Families",
+              "original": "Community Investment for Families",
+              "amount": 35,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Community Investment for Families",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "controller",
+              "name": "Controller",
+              "original": "Controller",
+              "amount": 158,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Controller",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 108,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Council",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "cultural-affairs",
+              "name": "Cultural Affairs",
+              "original": "Cultural Affairs",
+              "amount": 72,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Cultural Affairs",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "economic-and-workforce-development",
+              "name": "Economic and Workforce Development",
+              "original": "Economic and Workforce Development",
+              "amount": 88,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Economic and Workforce Development",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "el-pueblo",
+              "name": "El Pueblo",
+              "original": "El Pueblo",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "El Pueblo",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 27,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Emergency Management",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 340,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Finance",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 3902,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Fire",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "housing",
+              "name": "Housing",
+              "original": "Housing",
+              "amount": 514,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Housing",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 94,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Mayor",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "neighborhood-empowerment",
+              "name": "Neighborhood Empowerment",
+              "original": "Neighborhood Empowerment",
+              "amount": 33,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Neighborhood Empowerment",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 13849,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Police",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "public-accountability",
+              "name": "Public Accountability",
+              "original": "Public Accountability",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Public Accountability",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "public-works-street-services-sanitation-etc",
+              "name": "Public Works (Street Services, Sanitation, etc.)",
+              "original": "Public Works (Street Services, Sanitation, etc.)",
+              "amount": 5461,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Public Works (Street Services, Sanitation, etc.)",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 1432,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Transportation",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "youth-development",
+              "name": "Youth Development",
+              "original": "Youth Development",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Youth Development",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "Zoo",
+              "amount": 264,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Zoo",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "other-budgetary-departments",
+              "name": "Other budgetary departments",
+              "original": "Other budgetary departments",
+              "amount": 113,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Other budgetary departments",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 1138,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Library",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 1567,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Recreation and Parks",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "support-department-costs-allocated-to-line-departments",
+              "name": "Support department costs allocated to line departments",
+              "original": "Support department costs allocated to line departments",
+              "amount": 2327,
+              "receipt": {
+                "doc": "fy2023-proposed-budget",
+                "page": 48,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Support department costs allocated to line departments",
+                "column": "Authorized Positions"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "General Fund spending is not recorded: the funding-source page of the Proposed Budget heads its budget-year column \"Budget Appropriation 2022-23\", which the shared stage check reads as an adopted column. Its Total General Fund equals Total General Receipts in Exhibit B, recorded here as General Fund revenue.",
-        "Authorized positions are not recorded for this book: pdfplumber reads Exhibit C's two-digit figures with a space inside them (\"2 6\" for 26), so the second reading cannot confirm them (see docs/budgets-requests.md).",
-        "Revenue is Exhibit B's General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B's third part, Available Balances (special fund balances carried into the year), is not recorded: it is not revenue of the year, and some of its figures are too small for the second reading to confirm (pdfplumber reads \"690\" as \"6 90\"). Exhibit B's Total Receipts, the three parts together, equals the General City Budget."
+        "Revenue is Exhibit B's General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B's third part, Available Balances (special fund balances carried into the year), is recorded as its own table and total on its own basis: it is not revenue of the year. General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget.",
+        "pdfplumber spaces the digits of some small figures in Exhibit B's Available Balances and Exhibit C's positions (\"6 90\" for 690, \"2 6\" for 26), so the second reading cannot confirm them; the cycle's second-reading-alternate check confirms each of those figures by an exact pdftotext -raw re-read of its row instead."
       ]
     },
     {
@@ -2165,6 +3321,40 @@
               "table": "Exhibit B, Budget Summary: Receipts (Special Receipts)",
               "row": "Total Special Receipts",
               "column": "Total"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "basisKey": "la-available-balances",
+          "basis": "Available Balances in Exhibit B: the balances of the special funds carried into the year (not revenue of the year, and not a receipt in the sense of General or Special Receipts); General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget",
+          "value": {
+            "amount": 858927465,
+            "receipt": {
+              "doc": "fy2023-adopted-budget",
+              "page": 192,
+              "pageLabel": "printed page 33",
+              "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+              "row": "Total Available Balances",
+              "column": "Total"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "la-regular-position-authorities",
+          "basis": "Regular position authorities in the General City Budget, by department, as Exhibit C lists them (support departments' positions shown as one line); resolution authorities and commissioners are not counted (Exhibit F), and these are authorized positions, not full-time equivalents",
+          "value": {
+            "amount": 34421,
+            "receipt": {
+              "doc": "fy2023-adopted-budget",
+              "page": 193,
+              "pageLabel": "printed page 34",
+              "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+              "row": "Total",
+              "column": "Authorized Positions"
             }
           }
         }
@@ -4715,11 +5905,1133 @@
               }
             }
           ]
+        },
+        {
+          "id": "available-balances-by-fund",
+          "measure": "revenue",
+          "scope": "non_general_fund",
+          "dimension": "fund",
+          "basisKey": "la-available-balances",
+          "precision": 1,
+          "title": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+          "total": {
+            "amount": 858927465,
+            "receipt": {
+              "doc": "fy2023-adopted-budget",
+              "page": 192,
+              "pageLabel": "printed page 33",
+              "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+              "row": "Total Available Balances",
+              "column": "Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "sewer-construction-and-maintenance-fund",
+              "name": "Sewer Construction and Maintenance Fund",
+              "original": "Sewer Construction and Maintenance Fund",
+              "amount": 78229405,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Sewer Construction and Maintenance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "proposition-a-local-transit-assistance-fund",
+              "name": "Proposition A Local Transit Assistance Fund",
+              "original": "Proposition A Local Transit Assistance Fund",
+              "amount": 129280215,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Proposition A Local Transit Assistance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "proposition-c-anti-gridlock-transit-improvement-fund",
+              "name": "Proposition C Anti-Gridlock Transit Improvement Fund",
+              "original": "Prop. C Anti-Gridlock Transit Improvement Fund",
+              "amount": 13583317,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Prop. C Anti-Gridlock Transit Improvement Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "special-parking-revenue-fund",
+              "name": "Special Parking Revenue Fund",
+              "original": "Special Parking Revenue Fund",
+              "amount": 26336749,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Special Parking Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "l-a-convention-and-visitors-bureau-fund",
+              "name": "L.A. Convention and Visitors Bureau Fund",
+              "original": "L.A. Convention and Visitors Bureau Fund",
+              "amount": 2178745,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "L.A. Convention and Visitors Bureau Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "solid-waste-resources-revenue-fund",
+              "name": "Solid Waste Resources Revenue Fund",
+              "original": "Solid Waste Resources Revenue Fund",
+              "amount": 31112410,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Solid Waste Resources Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "forfeited-assets-trust-fund",
+              "name": "Forfeited Assets Trust Fund",
+              "original": "Forfeited Assets Trust Fund",
+              "amount": 3415701,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Forfeited Assets Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "traffic-safety-fund",
+              "name": "Traffic Safety Fund",
+              "original": "Traffic Safety Fund",
+              "amount": 200000,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Traffic Safety Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "housing-department-affordable-housing-trust-fund",
+              "name": "Housing Department Affordable Housing Trust Fund",
+              "original": "Housing Department Affordable Housing Trust Fund",
+              "amount": 12300850,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Housing Department Affordable Housing Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "stormwater-pollution-abatement-fund",
+              "name": "Stormwater Pollution Abatement Fund",
+              "original": "Stormwater Pollution Abatement Fund",
+              "amount": 3510645,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Stormwater Pollution Abatement Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "mobile-source-air-pollution-reduction-fund",
+              "name": "Mobile Source Air Pollution Reduction Fund",
+              "original": "Mobile Source Air Pollution Reduction Fund",
+              "amount": 2510481,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Mobile Source Air Pollution Reduction Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "convention-center-revenue-fund",
+              "name": "Convention Center Revenue Fund",
+              "original": "Convention Center Revenue Fund",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Convention Center Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "local-public-safety-fund",
+              "name": "Local Public Safety Fund",
+              "original": "Local Public Safety Fund",
+              "amount": 6392551,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Local Public Safety Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "neighborhood-empowerment-fund",
+              "name": "Neighborhood Empowerment Fund",
+              "original": "Neighborhood Empowerment Fund",
+              "amount": 223884,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Neighborhood Empowerment Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "street-lighting-maintenance-asmt-fund",
+              "name": "Street Lighting Maintenance Asmt. Fund",
+              "original": "Street Lighting Maintenance Asmt. Fund",
+              "amount": 5114014,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Street Lighting Maintenance Asmt. Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "telecommunications-and-peg-development",
+              "name": "Telecommunications and PEG Development",
+              "original": "Telecommunications and PEG Development",
+              "amount": 2370399,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Telecommunications and PEG Development",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "rent-stabilization-trust-fund",
+              "name": "Rent Stabilization Trust Fund",
+              "original": "Rent Stabilization Trust Fund",
+              "amount": 24202812,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Rent Stabilization Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "arts-and-cultural-facilities-and-services-fund",
+              "name": "Arts and Cultural Facilities and Services Fund",
+              "original": "Arts and Cultural Facilities and Services Fund",
+              "amount": 1505930,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Arts and Cultural Facilities and Services Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "arts-development-fee-trust-fund",
+              "name": "Arts Development Fee Trust Fund",
+              "original": "Arts Development Fee Trust Fund",
+              "amount": 384158,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Arts Development Fee Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-employees-ridesharing-fund",
+              "name": "City Employees Ridesharing Fund",
+              "original": "City Employees Ridesharing Fund",
+              "amount": 3748031,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Employees Ridesharing Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-ethics-commission-fund",
+              "name": "City Ethics Commission Fund",
+              "original": "City Ethics Commission Fund",
+              "amount": 497331,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Ethics Commission Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "staples-arena-special-fund",
+              "name": "Staples Arena Special Fund",
+              "original": "Staples Arena Special Fund",
+              "amount": 5992196,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Staples Arena Special Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "citywide-recycling-fund",
+              "name": "Citywide Recycling Fund",
+              "original": "Citywide Recycling Fund",
+              "amount": 16049485,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Citywide Recycling Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "cannabis-regulation-special-revenue-trust-fund",
+              "name": "Cannabis Regulation Special Revenue Trust Fund",
+              "original": "Cannabis Regulation Special Revenue Trust Fund",
+              "amount": 13669221,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Cannabis Regulation Special Revenue Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "local-transportation-fund",
+              "name": "Local Transportation Fund",
+              "original": "Local Transportation Fund",
+              "amount": 1566,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Local Transportation Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "planning-case-processing-revenue-fund",
+              "name": "Planning Case Processing Revenue Fund",
+              "original": "Planning Case Processing Revenue Fund",
+              "amount": 3537937,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Planning Case Processing Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "disaster-assistance-trust-fund",
+              "name": "Disaster Assistance Trust Fund",
+              "original": "Disaster Assistance Trust Fund",
+              "amount": 27721909,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Disaster Assistance Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "accessible-housing-fund",
+              "name": "Accessible Housing Fund",
+              "original": "Accessible Housing Fund",
+              "amount": 6825893,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 191,
+                "pageLabel": "printed page 32",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Accessible Housing Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "household-hazardous-waste-special-fund",
+              "name": "Household Hazardous Waste Special Fund",
+              "original": "Household Hazardous Waste Special Fund",
+              "amount": 2628879,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Household Hazardous Waste Special Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "building-and-safety-enterprise-fund",
+              "name": "Building and Safety Enterprise Fund",
+              "original": "Building and Safety Enterprise Fund",
+              "amount": 310379969,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Building and Safety Enterprise Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "code-enforcement-trust-fund",
+              "name": "Code Enforcement Trust Fund",
+              "original": "Code Enforcement Trust Fund",
+              "amount": 22819903,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Code Enforcement Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "el-pueblo-revenue-fund",
+              "name": "El Pueblo Revenue Fund",
+              "original": "El Pueblo Revenue Fund",
+              "amount": 1370667,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "El Pueblo Revenue Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "zoo-enterprise-trust-fund",
+              "name": "Zoo Enterprise Trust Fund",
+              "original": "Zoo Enterprise Trust Fund",
+              "amount": 1051993,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Zoo Enterprise Trust Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "central-recycling-and-transfer-fund",
+              "name": "Central Recycling and Transfer Fund",
+              "original": "Central Recycling and Transfer Fund",
+              "amount": 5711605,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Central Recycling and Transfer Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "supplemental-law-enforcement-services-fund",
+              "name": "Supplemental Law Enforcement Services Fund",
+              "original": "Supplemental Law Enforcement Services Fund",
+              "amount": 627756,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Supplemental Law Enforcement Services Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "street-damage-restoration-fee-fund",
+              "name": "Street Damage Restoration Fee Fund",
+              "original": "Street Damage Restoration Fee Fund",
+              "amount": 13125238,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Street Damage Restoration Fee Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "municipal-housing-finance-fund",
+              "name": "Municipal Housing Finance Fund",
+              "original": "Municipal Housing Finance Fund",
+              "amount": 16179543,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Municipal Housing Finance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-r-traffic-relief-and-rail-expansion-fund",
+              "name": "Measure R Traffic Relief and Rail Expansion Fund",
+              "original": "Measure R Traffic Relief and Rail Expansion Fund",
+              "amount": 11729154,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure R Traffic Relief and Rail Expansion Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "multi-family-bulky-item-fund",
+              "name": "Multi-Family Bulky Item Fund",
+              "original": "Multi-Family Bulky Item Fund",
+              "amount": 6718564,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Multi-Family Bulky Item Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "sidewalk-repair-fund",
+              "name": "Sidewalk Repair Fund",
+              "original": "Sidewalk Repair Fund",
+              "amount": 954313,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Sidewalk Repair Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-m-local-return-fund",
+              "name": "Measure M Local Return Fund",
+              "original": "Measure M Local Return Fund",
+              "amount": 14089642,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure M Local Return Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "code-compliance-fund",
+              "name": "Code Compliance Fund",
+              "original": "Code Compliance Fund",
+              "amount": 47991,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Code Compliance Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "road-maintenance-and-rehabilitation-fund",
+              "name": "Road Maintenance and Rehabilitation Fund",
+              "original": "Road Maintenance and Rehabilitation Fund",
+              "amount": 8693353,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Road Maintenance and Rehabilitation Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "measure-w-local-return-fund",
+              "name": "Measure W Local Return Fund",
+              "original": "Measure W Local Return Fund",
+              "amount": 4175584,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Measure W Local Return Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "planning-long-range-planning-fund",
+              "name": "Planning Long-Range Planning Fund",
+              "original": "Planning Long-Range Planning Fund",
+              "amount": 3450758,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "Planning Long-Range Planning Fund",
+                "column": "Total"
+              }
+            },
+            {
+              "key": "city-planning-system-development-fund",
+              "name": "City Planning System Development Fund",
+              "original": "City Planning System Development Fund",
+              "amount": 9276718,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 192,
+                "pageLabel": "printed page 33",
+                "table": "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+                "row": "City Planning System Development Fund",
+                "column": "Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "authorized-positions-by-department",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "la-regular-position-authorities",
+          "precision": 1,
+          "title": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+          "total": {
+            "amount": 34421,
+            "receipt": {
+              "doc": "fy2023-adopted-budget",
+              "page": 193,
+              "pageLabel": "printed page 34",
+              "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+              "row": "Total",
+              "column": "Authorized Positions"
+            }
+          },
+          "lines": [
+            {
+              "key": "animal-services",
+              "name": "Animal Services",
+              "original": "Animal Services",
+              "amount": 343,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Animal Services",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "building-and-safety",
+              "name": "Building and Safety",
+              "original": "Building and Safety",
+              "amount": 933,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Building and Safety",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "cannabis-regulation",
+              "name": "Cannabis Regulation",
+              "original": "Cannibis Regulation",
+              "amount": 26,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Cannibis Regulation",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-administrative-officer",
+              "name": "City Administrative Officer",
+              "original": "City Administrative Officer",
+              "amount": 134,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Administrative Officer",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 896,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Attorney",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 116,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Clerk",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-planning",
+              "name": "City Planning",
+              "original": "City Planning",
+              "amount": 390,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Planning",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "city-tourism",
+              "name": "City Tourism",
+              "original": "City Tourism",
+              "amount": 12,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "City Tourism",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "civil-human-rights-and-equity",
+              "name": "Civil, Human Rights and Equity",
+              "original": "Civil, Human Rights, and Equity",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Civil, Human Rights, and Equity",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "community-investment-for-families",
+              "name": "Community Investment for Families",
+              "original": "Community Investment for Families",
+              "amount": 35,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Community Investment for Families",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "controller",
+              "name": "Controller",
+              "original": "Controller",
+              "amount": 158,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Controller",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "council",
+              "name": "Council",
+              "original": "Council",
+              "amount": 108,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Council",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "cultural-affairs",
+              "name": "Cultural Affairs",
+              "original": "Cultural Affairs",
+              "amount": 72,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Cultural Affairs",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "economic-and-workforce-development",
+              "name": "Economic and Workforce Development",
+              "original": "Economic and Workforce Development",
+              "amount": 88,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Economic and Workforce Development",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "el-pueblo",
+              "name": "El Pueblo",
+              "original": "El Pueblo",
+              "amount": 10,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "El Pueblo",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 27,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Emergency Management",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 339,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Finance",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 3902,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Fire",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "housing",
+              "name": "Housing",
+              "original": "Housing",
+              "amount": 514,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Housing",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 94,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Mayor",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "neighborhood-empowerment",
+              "name": "Neighborhood Empowerment",
+              "original": "Neighborhood Empowerment",
+              "amount": 33,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Neighborhood Empowerment",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 13849,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Police",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "public-accountability",
+              "name": "Public Accountability",
+              "original": "Public Accountability",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Public Accountability",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "public-works-street-services-sanitation-etc",
+              "name": "Public Works (Street Services, Sanitation, etc.)",
+              "original": "Public Works (Street Services, Sanitation, etc.)",
+              "amount": 5462,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Public Works (Street Services, Sanitation, etc.)",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 1432,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Transportation",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "youth-development",
+              "name": "Youth Development",
+              "original": "Youth Development",
+              "amount": 1,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Youth Development",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "Zoo",
+              "amount": 264,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Zoo",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "other-budgetary-departments",
+              "name": "Other budgetary departments",
+              "original": "Other budgetary departments",
+              "amount": 113,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Other budgetary departments",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 1139,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Library",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 1590,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Recreation and Parks",
+                "column": "Authorized Positions"
+              }
+            },
+            {
+              "key": "support-department-costs-allocated-to-line-departments",
+              "name": "Support department costs allocated to line departments",
+              "original": "Support department costs allocated to line departments",
+              "amount": 2331,
+              "receipt": {
+                "doc": "fy2023-adopted-budget",
+                "page": 193,
+                "pageLabel": "printed page 34",
+                "table": "Exhibit C, Total 2022-23 City Government: II. General City Budget",
+                "row": "Support department costs allocated to line departments",
+                "column": "Authorized Positions"
+              }
+            }
+          ]
         }
       ],
       "notes": [
-        "Authorized positions are not recorded for this book: pdfplumber reads Exhibit C's two-digit figures with a space inside them (\"2 6\" for 26), so the second reading cannot confirm them (see docs/budgets-requests.md).",
-        "Revenue is Exhibit B's General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B's third part, Available Balances (special fund balances carried into the year), is not recorded: it is not revenue of the year, and some of its figures are too small for the second reading to confirm (pdfplumber reads \"690\" as \"6 90\"). Exhibit B's Total Receipts, the three parts together, equals the General City Budget."
+        "Revenue is Exhibit B's General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B's third part, Available Balances (special fund balances carried into the year), is recorded as its own table and total on its own basis: it is not revenue of the year. General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget.",
+        "pdfplumber spaces the digits of some small figures in Exhibit B's Available Balances and Exhibit C's positions (\"6 90\" for 690, \"2 6\" for 26), so the second reading cannot confirm them; the cycle's second-reading-alternate check confirms each of those figures by an exact pdftotext -raw re-read of its row instead."
       ]
     }
   ],
@@ -4752,6 +7064,26 @@
     {
       "id": "total-fy2023-proposed-revenue-special-funds-by-source",
       "description": "fy2023-proposed: the total of \"Exhibit B, Budget Summary: Receipts (Special Receipts)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-available-balances-by-fund",
+      "description": "fy2023-proposed: the 46 lines of \"Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)\" add up to its stated total of 857,757,615 (within the book's rounding, 23.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-available-balances-by-fund",
+      "description": "fy2023-proposed: the total of \"Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-authorized-positions-by-department",
+      "description": "fy2023-proposed: the 31 lines of \"Exhibit C, Total 2022-23 City Government: II. General City Budget\" add up to its stated total of 34,392 (within the book's rounding, 16)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-authorized-positions-by-department",
+      "description": "fy2023-proposed: the total of \"Exhibit C, Total 2022-23 City Government: II. General City Budget\" equals the snapshot's authorized_positions all funds total on the same basis",
       "passed": true
     },
     {
@@ -4815,6 +7147,26 @@
       "passed": true
     },
     {
+      "id": "sum-fy2023-adopted-available-balances-by-fund",
+      "description": "fy2023-adopted: the 46 lines of \"Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)\" add up to its stated total of 858,927,465 (within the book's rounding, 23.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-available-balances-by-fund",
+      "description": "fy2023-adopted: the total of \"Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)\" equals the snapshot's revenue non general_fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-authorized-positions-by-department",
+      "description": "fy2023-adopted: the 31 lines of \"Exhibit C, Total 2022-23 City Government: II. General City Budget\" add up to its stated total of 34,421 (within the book's rounding, 16)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-authorized-positions-by-department",
+      "description": "fy2023-adopted: the total of \"Exhibit C, Total 2022-23 City Government: II. General City Budget\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2023-adopted-spending",
       "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -4842,6 +7194,11 @@
     {
       "id": "second-reading",
       "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "16 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber reads Exhibit C's two-digit position counts with a space inside them (\"2 6\" for 26)",
       "passed": true
     }
   ],

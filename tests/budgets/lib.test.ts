@@ -341,6 +341,60 @@ describe("budget checks", () => {
     expect(problems).toMatch(/not whole dollars/);
   });
 
+  describe("timeline with two proposals", () => {
+    const quote = { ...cite("x"), column: null, quote: "q" };
+    const ev = (kind: BudgetCycleFile["events"][number]["kind"], date: string) => ({
+      kind,
+      date,
+      label: `${kind} ${date}`,
+      status: "held" as const,
+      receipt: quote,
+    });
+    const problemsOf = (events: BudgetCycleFile["events"]) =>
+      failures(checkCycle(cycle([snapshot()], events))).filter((p) => /comes after/.test(p));
+
+    it("lets a hearing on the first proposal come before a later proposed revision", () => {
+      expect(
+        problemsOf([
+          ev("proposed_released", "2026-02-17"),
+          ev("hearing", "2026-03-11"),
+          ev("proposed_released", "2026-05-12"),
+          ev("hearing", "2026-05-30"),
+          ev("adopted", "2026-06-30"),
+        ]),
+      ).toEqual([]);
+    });
+
+    it("still blocks a hearing before the first proposal, or after adoption", () => {
+      expect(
+        problemsOf([
+          ev("hearing", "2026-01-10"),
+          ev("proposed_released", "2026-02-17"),
+          ev("proposed_released", "2026-05-12"),
+        ]).join("\n"),
+      ).toMatch(
+        /hearing 2026-01-10.*comes after|proposed_released 2026-02-17.*comes after hearing/,
+      );
+      expect(
+        problemsOf([
+          ev("proposed_released", "2026-02-17"),
+          ev("adopted", "2026-06-30"),
+          ev("hearing", "2026-07-02"),
+        ]).join("\n"),
+      ).toMatch(/adopted 2026-06-30 .* comes after|comes after/);
+    });
+
+    it("blocks a later proposal released after adoption", () => {
+      expect(
+        problemsOf([
+          ev("proposed_released", "2026-02-17"),
+          ev("proposed_released", "2026-07-12"),
+          ev("adopted", "2026-06-30"),
+        ]).length,
+      ).toBeGreaterThan(0);
+    });
+  });
+
   it("reject receipts that cite an unknown document", () => {
     const s = snapshot();
     const t = s.tables[0] as BudgetTable;

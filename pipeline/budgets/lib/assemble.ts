@@ -7,6 +7,7 @@ import {
   type BudgetCycleFile,
   type BudgetDocument,
 } from "../../../schema/budgets.ts";
+import { rawConfirms, type SecondReadingAlternate } from "./alternate-reading.ts";
 import { checkCycle, failures, type CheckOutcome } from "./checks.ts";
 import { figureFingerprint, pdfFigures, type DocumentBytes } from "./fingerprint.ts";
 import { pdfplumberNumbers } from "./pdf.ts";
@@ -29,16 +30,27 @@ function documentBytes(docs: Map<string, LoadedDocument>): DocumentBytes {
   );
 }
 
-/** Every PDF figure, confirmed among the numbers pdfplumber reads on the same page. */
+const ALTERNATE_READING = { id: "second-reading-alternate" };
+
+/**
+ * Every PDF figure, confirmed among the numbers pdfplumber reads on the same page. A figure
+ * pdfplumber does not confirm may be confirmed by a declared alternate (alternate-reading.ts); each
+ * one that was is pushed on `used`. Any other figure pdfplumber misses is a problem.
+ */
 export function secondReading(
   draft: CycleDraft,
   docs: Map<string, LoadedDocument>,
+  alternates: readonly SecondReadingAlternate[] = [],
+  used: { alternate: SecondReadingAlternate }[] = [],
 ): CheckOutcome | null {
-  const wanted = new Map<string, { page: number; amount: number; what: string }[]>();
+  const wanted = new Map<
+    string,
+    { page: number; amount: number; what: string; table: string; row: string | null }[]
+  >();
   const snapshots = draftSnapshots(draft);
   for (const f of pdfFigures(snapshots, documentBytes(docs))) {
     const list = wanted.get(f.doc) ?? [];
-    list.push({ page: f.page, amount: f.amount, what: f.where });
+    list.push({ page: f.page, amount: f.amount, what: f.where, table: f.table, row: f.row });
     wanted.set(f.doc, list);
   }
   if (wanted.size === 0) return null;
@@ -50,8 +62,19 @@ export function secondReading(
       const found = numbers.get(x.page) ?? [];
       // A table printed in thousands or millions holds dollars; its printed figure is the scaled one.
       const printed = [1, 1e3, 1e6].map((unit) => Math.abs(x.amount) / unit);
-      if (!found.some((n) => printed.some((p) => Math.abs(Math.abs(n) - p) < 1e-6)))
+      if (found.some((n) => printed.some((p) => Math.abs(Math.abs(n) - p) < 1e-6))) continue;
+      const alternate = alternates.find((a) => a.doc === docId && a.table === x.table);
+      if (!alternate)
         problems.push(`${x.what}: ${x.amount} not read by pdfplumber on ${docId} p${x.page}`);
+      else if (
+        x.row !== null &&
+        rawConfirms(docs.get(docId)?.absPath as string, x.page, x.row, x.amount)
+      )
+        used.push({ alternate });
+      else
+        problems.push(
+          `${x.what}: ${x.amount} not read by pdfplumber on ${docId} p${x.page}, and the pdftotext -raw re-read of its row does not print it`,
+        );
     }
   }
   return { ...SECOND_READING, problems };
@@ -104,14 +127,26 @@ export function assembleCycles(
       ? figureFingerprint(draftSnapshots(draft), documentBytes(docs))
       : null;
     let second: CheckOutcome | null;
+    const alternates = spec.secondReadingAlternates ?? [];
+    const usedAlternates: { alternate: SecondReadingAlternate }[] = [];
+    if (fingerprint !== null && alternates.length > 0)
+      throw new Error(`${spec.placeId}: secondReadingAlternates cannot be used with a fingerprint`);
     if (fingerprint !== null && trusted.get(draft.cycle) === fingerprint)
       second = { ...SECOND_READING, problems: [], fingerprint };
     else {
-      second = secondReader ? secondReading(draft, docs) : null;
+      second = secondReader ? secondReading(draft, docs, alternates, usedAlternates) : null;
       if (second && fingerprint !== null && second.problems.length === 0)
         second.fingerprint = fingerprint;
     }
     if (second) outcomes.push(second);
+    if (usedAlternates.length > 0) {
+      const reasons = [...new Set(usedAlternates.map((u) => u.alternate.reason))];
+      outcomes.push({
+        ...ALTERNATE_READING,
+        description: `${usedAlternates.length} figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: ${reasons.join("; ")}`,
+        problems: [],
+      });
+    }
     const problems = failures(outcomes);
     if (problems.length > 0)
       throw new Error(

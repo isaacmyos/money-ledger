@@ -64,11 +64,6 @@ interface Book {
   exhibitA: [number, number] | null;
   exhibitB: [number, number, number];
   exhibitC: number;
-  /**
-   * Exhibit C's positions are left out where pdfplumber reads the page's two-digit figures with a
-   * space inside them ("2 6" for 26), so the second reading cannot confirm them.
-   */
-  positionsUnconfirmed?: true;
   /** "Expenditures and Appropriations by Funding Source" (adopted books). */
   fundingSource?: [number, number];
   /** Exhibit D, read only where Exhibit A cannot be. */
@@ -233,7 +228,6 @@ const YEARS: Year[] = [
       exhibitA: [43, 44],
       exhibitB: [45, 46, 47],
       exhibitC: 48,
-      positionsUnconfirmed: true,
       titlePage: { page: 3, month: "2022-04", quote: "City Administrative Officer — April 2022" },
     },
     adopted: {
@@ -241,7 +235,6 @@ const YEARS: Year[] = [
       exhibitA: [188, 189],
       exhibitB: [190, 191, 192],
       exhibitC: 193,
-      positionsUnconfirmed: true,
       fundingSource: [514, 515],
       resolution: 8,
       councilAction: 151,
@@ -272,7 +265,6 @@ const YEARS: Year[] = [
       exhibitA: [190, 191],
       exhibitB: [192, 193, 194],
       exhibitC: 195,
-      positionsUnconfirmed: true,
       fundingSource: [512, 513],
       resolution: 8,
       councilAction: 155,
@@ -321,6 +313,7 @@ const BASIS_KEY = {
   specialReceipts: "la-special-receipts",
   generalFund: "la-general-fund-appropriations",
   positions: "la-regular-position-authorities",
+  availableBalances: "la-available-balances",
 } as const;
 
 const BASIS = {
@@ -333,6 +326,8 @@ const BASIS = {
     "General Receipts in Exhibit B: the General Fund's revenue for the year, including transfers to it from other funds (such as the Power Revenue Transfer) and departmental receipts",
   generalFund:
     "General Fund appropriations as the funding-source page totals them, including the General Fund's appropriations to special funds",
+  availableBalances:
+    "Available Balances in Exhibit B: the balances of the special funds carried into the year (not revenue of the year, and not a receipt in the sense of General or Special Receipts); General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget",
   positions:
     "Regular position authorities in the General City Budget, by department, as Exhibit C lists them (support departments' positions shown as one line); resolution authorities and commissioners are not counted (Exhibit F), and these are authorized positions, not full-time equivalents",
 } as const;
@@ -400,6 +395,7 @@ function exhibitBTables(ctx: PlaceContext, y: Year, stage: Stage): BudgetTable[]
   const where = `${doc} Exhibit B`;
   const generalTotal = onlyRow(rows, /^Total General Receipts$/, where);
   const specialTotal = onlyRow(rows, /^Total Special Receipts$/, where);
+  const balancesTotal = onlyRow(rows, /^Total Available Balances$/, where);
   const items = rows.filter((r) => !/^Total /.test(r.label));
   for (const r of items)
     if (!r.section) throw new Error(`${where}: "${r.label}" is printed under no section heading`);
@@ -437,7 +433,24 @@ function exhibitBTables(ctx: PlaceContext, y: Year, stage: Stage): BudgetTable[]
     "trail",
     0,
   );
-  return [general, special];
+  const balances = bookTable(
+    ctx,
+    {
+      ...base,
+      id: "available-balances-by-fund",
+      scope: "non_general_fund",
+      dimension: "fund",
+      basisKey: BASIS_KEY.availableBalances,
+      title: `${title} (Available Balances, carried into the year)`,
+      column: "Total",
+      aliases: ALIASES,
+    },
+    items.filter((r) => r.section === "Available Balances:"),
+    balancesTotal,
+    "trail",
+    0,
+  );
+  return [general, special, balances];
 }
 
 function exhibitCTable(ctx: PlaceContext, y: Year, stage: Stage): BudgetTable {
@@ -597,22 +610,25 @@ function snapshot(ctx: PlaceContext, y: Year, stage: Stage): BudgetSnapshot {
       `General Fund spending is not recorded: the funding-source page of the Proposed Budget heads its budget-year column "Budget Appropriation ${y.label}", which the shared stage check reads as an adopted column. Its Total General Fund equals Total General Receipts in Exhibit B, recorded here as General Fund revenue.`,
     );
 
-  const [revGeneral, revSpecial] = exhibitBTables(ctx, y, stage) as [BudgetTable, BudgetTable];
-  tables.push(revGeneral, revSpecial);
-  totals.push(total(revGeneral, BASIS.generalReceipts), total(revSpecial, BASIS.specialReceipts));
+  const [revGeneral, revSpecial, balances] = exhibitBTables(ctx, y, stage) as [
+    BudgetTable,
+    BudgetTable,
+    BudgetTable,
+  ];
+  tables.push(revGeneral, revSpecial, balances);
+  totals.push(
+    total(revGeneral, BASIS.generalReceipts),
+    total(revSpecial, BASIS.specialReceipts),
+    total(balances, BASIS.availableBalances),
+  );
 
-  if (book.positionsUnconfirmed)
-    notes.push(
-      `Authorized positions are not recorded for this book: pdfplumber reads Exhibit C's two-digit figures with a space inside them ("2 6" for 26), so the second reading cannot confirm them (see docs/budgets-requests.md).`,
-    );
-  else {
-    const positions = exhibitCTable(ctx, y, stage);
-    tables.push(positions);
-    totals.push(total(positions, BASIS.positions));
-  }
+  const positions = exhibitCTable(ctx, y, stage);
+  tables.push(positions);
+  totals.push(total(positions, BASIS.positions));
 
   notes.push(
-    'Revenue is Exhibit B\'s General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B\'s third part, Available Balances (special fund balances carried into the year), is not recorded: it is not revenue of the year, and some of its figures are too small for the second reading to confirm (pdfplumber reads "690" as "6 90"). Exhibit B\'s Total Receipts, the three parts together, equals the General City Budget.',
+    "Revenue is Exhibit B's General Receipts (the General Fund) and Special Receipts (special funds). Exhibit B's third part, Available Balances (special fund balances carried into the year), is recorded as its own table and total on its own basis: it is not revenue of the year. General Receipts, Special Receipts and Available Balances together equal Exhibit B's Total Receipts, which equals the General City Budget.",
+    'pdfplumber spaces the digits of some small figures in Exhibit B\'s Available Balances and Exhibit C\'s positions ("6 90" for 690, "2 6" for 26), so the second reading cannot confirm them; the cycle\'s second-reading-alternate check confirms each of those figures by an exact pdftotext -raw re-read of its row instead.',
   );
   return {
     id: `fy${y.fiscalYear}-${stage}`,
@@ -716,6 +732,24 @@ export const LOS_ANGELES: PlaceBudgetSpec = {
   placeName: "Los Angeles",
   fiscalYearStartMonth: 7,
   documents: DOCUMENTS,
+  secondReadingAlternates: YEARS.flatMap((y) =>
+    (["proposed", "adopted"] as const).flatMap((stage) => [
+      {
+        doc: docId(y, stage),
+        table: `Exhibit C, Total ${y.label} City Government: II. General City Budget`,
+        method: "pdftotext-raw" as const,
+        reason:
+          'pdfplumber reads Exhibit C\'s two-digit position counts with a space inside them ("2 6" for 26)',
+      },
+      {
+        doc: docId(y, stage),
+        table: "Exhibit B, Budget Summary: Receipts (Available Balances, carried into the year)",
+        method: "pdftotext-raw" as const,
+        reason:
+          'pdfplumber reads some small Available Balances with a space inside them ("6 90" for 690)',
+      },
+    ]),
+  ),
   cycles: (ctx) => YEARS.map((y) => cycle(ctx, y)),
   census: {
     comparisons: [

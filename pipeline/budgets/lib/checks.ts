@@ -224,10 +224,20 @@ const EVENT_RANK: Partial<Record<BudgetCycleFile["events"][number]["kind"], numb
 function timeline(file: CycleInput): CheckOutcome {
   const problems: string[] = [];
   const held = file.events.filter((e) => EVENT_RANK[e.kind] !== undefined);
+  const rank = (e: (typeof held)[number]) => EVENT_RANK[e.kind] ?? 0;
+  const isProposal = (e: (typeof held)[number]) => rank(e) <= 1;
+  const proposals = held.filter(isProposal);
+  // Dates may be a month only; compare at the shorter precision.
+  const later = (a: string, b: string) => a.slice(0, b.length) > b.slice(0, a.length);
   for (const a of held)
     for (const b of held) {
-      const before = (EVENT_RANK[a.kind] ?? 0) < (EVENT_RANK[b.kind] ?? 0);
-      if (before && a.date.slice(0, b.date.length) > b.date.slice(0, a.date.length))
+      if (rank(a) >= rank(b)) continue;
+      // A cycle may hold several proposed snapshots (a preliminary budget, then an executive one)
+      // with hearings between them. A notice, hearing, report or vote must follow the proposal it
+      // reviews and may come before a later revision of the proposal, so such an event is ordered
+      // against the cycle's first proposal only. Every proposal still precedes adoption.
+      if (isProposal(a) && rank(b) < 4 && proposals.some((p) => later(a.date, p.date))) continue;
+      if (later(a.date, b.date))
         problems.push(`${a.label} (${a.date}) comes after ${b.label} (${b.date})`);
     }
   return {
