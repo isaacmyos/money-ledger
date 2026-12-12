@@ -1,0 +1,141 @@
+{
+  "placeId": "26",
+  "name": "Michigan",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://sigmai.michigan.gov/EI360TransparencyApp/jsp/searchPayments",
+      "format": "SAP BusinessObjects reports (web viewer) with Bulk Download of Checkbook Information report; XLSX for FY2011-2017",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2011-FY2027; data through 2026-11-30",
+      "update_frequency": "monthly",
+      "notes": "Check-level rows (date, vendor, amount, department, category); payroll, pension, public assistance and protected payments excluded. Bulk page: https://sigmai.michigan.gov/EI360TransparencyApp/jsp/bulkCheckbookDownload embeds a BO OpenDocument report in an iframe that needs a browser session, so bulk files were not fetched from the workspace (page itself returns 200). Prior-year XLSX on State Payments page.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.michigan.gov/budget/budget-documents/final-signed-budget-bills",
+      "format": "PDF (enacted omnibus bills)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026, FY2027 (General Omnibus SB 878 = PA 21 of 2026; Education Omnibus HB 5630 = PA 25 of 2026)",
+      "update_frequency": "annual",
+      "notes": "Line-item appropriations in bill PDFs, not machine-readable. Senate Fiscal Agency (https://sfa.senate.michigan.gov/, reachable) publishes analyses; House Fiscal Agency site (www.house.mi.gov/hfa) timed out from the workspace.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.michigan.gov/budget/budget-documents/executive-budget-and-associated-documents",
+      "format": "PDF (FY27 Budget Book, General Omnibus, Education Omnibus, presentation, press release)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 executive recommendation posted; FY2028 expected Feb 2027",
+      "update_frequency": "annual",
+      "notes": "Governor presents the executive budget early in the calendar year (FY2028 proposal expected February 2027; date not confirmed). Then appropriations subcommittee hearings and enactment, normally by July 1 (the state's fiscal year starts October 1).",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://mcsc.state.mi.us/MCSCJobSpecifications/JobSpecMain.aspx",
+      "format": "HTML job specification and pay schedule lookups",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "No employee-level or job-title payroll dataset found on the Open Michigan transparency site or the ArcGIS Hub portal. Civil Service Commission job specs carry pay ranges by classification; headcount by agency not found. Needs a browser check of the Civil Service workforce reports.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Michigan checkbook includes grant payments by category but no standalone grants-with-recipients dataset was found. EGLE Grants and Loans Dashboard (FY2020-2025) and Water Infrastructure Funding grants dashboards exist on data.michigan.gov (one department each).",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.michigan.gov/dtmb/procurement/contractconnect/contract-list",
+      "format": "HTML contract list (ContractConnect, SIGMA)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current contracts",
+      "update_frequency": "continuous",
+      "notes": "Contract list pages reachable; format and bulk availability not determined.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://data.michigan.gov/",
+      "format": "ArcGIS Hub datasets (Form F-65 local unit finance by county, city, village, township)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2020-FY2026",
+      "update_frequency": "annual",
+      "notes": "State levies a statewide property tax (State Education Tax and school operating); Treasury F-65 datasets give local unit finance, not the state levy by taxing body. Treasury pages for levies not verified.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not found on the budget pages checked; Michigan Department of Treasury bureau of investments and debt pages returned 404 on the guessed URLs. ACFR holds debt schedules and ratings.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not located in this pass. Candidate sources: Treasury Office of Revenue and Tax Analysis monthly reports and the Senate Fiscal Agency; not verified.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2025-09-GSAFAC-0000408805",
+      "format": "Prior verification on data/transparency/26.json cites a 185-page ACFR; direct ACFR URL not re-checked",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "The www.michigan.gov DTMB financial reports guess returned 404; use the URL recorded in data/transparency/26.json.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.michigan.gov/",
+      "format": "ArcGIS Hub (not Socrata); DCAT feed https://data.michigan.gov/api/feed/dcat-us/1.1.json (7.5 MB)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Catalog is dominated by environmental, transportation and economic indicator layers. No state checkbook, budget or payroll tables there. Treasury local-government F-65 finance tables (county, city, village, township, FY2020-FY2026) are the notable fiscal datasets.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://sfa.senate.michigan.gov/",
+      "format": "HTML and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Senate Fiscal Agency budget analyses and bill summaries; Open Michigan site ties the checkbook, contracts and legislative links. Executive budget also on https://www.michigan.gov/budget.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Michigan's checkbook is monthly and check-level with bulk reports but sits behind an interactive BusinessObjects viewer, its budgets are PDF only, and no payroll table was found."
+}

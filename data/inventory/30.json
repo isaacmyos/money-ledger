@@ -1,0 +1,141 @@
+{
+  "placeId": "30",
+  "name": "Montana",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSCheckbookAccountsPayable/AccountsPayableDashboard",
+      "format": "Tableau dashboard (embed) with CSV export of the filtered view; separate credit card checkbook https://tableau-ext.mt.gov/t/DOA/views/SABHRSCheckbookCreditCardPayments/CreditCardPaymentDashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2013 onward (15 years per prior check)",
+      "update_frequency": "unknown",
+      "notes": "Searchable by fiscal year, agency, keyword and category. No bulk file or API; the Tableau host answers 200 (a JavaScript shell). Builders would script the Tableau export per agency and year in a browser.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://www.legmt.gov/lfd/interactive-tools/",
+      "format": "Legislative Fiscal Division interactive tools and PDFs; HB 2 documents",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 biennium",
+      "update_frequency": "biennial",
+      "notes": "Enacted figures via the LFD tools and Executive Budget summary tables (All Funds HB2 Budget Summary https://gov.mt.gov/_docs/budget_budget2029/AllFundsHB2BudgetSummary.pdf is the proposal). Historical budgets: https://budget.mt.gov/Budgets/HistoricalBudgets/index. Machine-readable appropriation tables not seen.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.mt.gov/Budgets/index",
+      "format": "PDF (2029 Biennium Executive Budget, posted)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2029 biennium (FY2028-29)",
+      "update_frequency": "biennial",
+      "notes": "Already posted: Governor's letter, Biennial Balance Sheet, Sections A (General Government), B1 (Public Health and Human Services), C (Natural Resources and Transportation), D (Judicial, Law Enforcement and Justice), E (Education), Unified Education Budget, Section F (Long-Range Planning), P (Proprietary Funds), R (Reference), Statutory Appropriations Summary, all under https://gov.mt.gov/_docs/budget_budget2029/ (all reachable). The 2027 session begins January 2027 (date not confirmed). Budget memos: https://budget.mt.gov/Budgets/BudgetMemos.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSStateEmployeeData/EmployeeDataDashboard",
+      "format": "Tableau dashboard (State Employee Data)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Dashboard on the Transparency in Government portal; fields and export not read from the workspace. Aggregate by agency and title only.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants-awards dataset found; checkbook categories cover grant payments.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://transparency.mt.gov/contracts",
+      "format": "HTML page linking contract resources",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Page reachable (200); format not read in detail.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://revenue.mt.gov/dor-publications/biennial-reports",
+      "format": "PDF (Department of Revenue biennial reports) and local government dashboards",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "biennial",
+      "update_frequency": "biennial",
+      "notes": "Montana levies state mills (school equalization, university). Tableau dashboards on the transparency page: Local Government (SABHRSLocalGovernment, SABHRSLocalGovernmentTax) and Special Purpose District financial information. Not re-read.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://gov.mt.gov/_docs/budget_budget2029/2029BOBPPFBook.pdf",
+      "format": "PDF (Section F Long-Range Planning in the executive budget)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2029 biennium",
+      "update_frequency": "biennial",
+      "notes": "Long-range building and bonding in the executive budget; debt schedules and ratings in the ACFR.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://revenue.mt.gov/dor-publications/biennial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "biennial",
+      "update_frequency": "biennial",
+      "notes": "Tax expenditure reports are linked from transparency.mt.gov. The executive budget's Biennial Balance Sheet gives revenue by source in PDF.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://doa.mt.gov/_docs/sfsd/sab/Montana-ACFR-2025-sig-on-file1.pdf",
+      "format": "PDF (14.5 MB, 248 pages per prior check)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://data.mt.gov/Datasets",
+      "format": "Custom portal (not Socrata; no catalog API); mostly labor market and business data",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The Montana Data Portal lists Business, Government, Labor Market, Property datasets; fiscal data lives in the Tableau dashboards on https://transparency.mt.gov/.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.legmt.gov/lfd/interactive-tools/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legislative Fiscal Division interactive budget tools; state transparency portal also links the Montana Office of Budget and Program Planning.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Montana has a checkbook and employee dashboards only as Tableau views with filtered CSV export, but its 2029 biennium executive budget is already posted as reachable PDFs."
+}

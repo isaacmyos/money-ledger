@@ -1,0 +1,141 @@
+{
+  "placeId": "28",
+  "name": "Mississippi",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://boe.magic.ms.gov/Transparency/AVXFJs06_thHjAH84iLYV7g",
+      "format": "SAP BusinessObjects reports with export; legacy whole-year XLSX for FY2009-2014",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2009-FY2027; refreshed 2026-12-11",
+      "update_frequency": "daily",
+      "notes": "Statewide expenditures by agency, function, expense item and vendor. The front site www.transparency.ms.gov returns 403 (Cloudflare) from the workspace, so the download page https://www.transparency.ms.gov/expenditures/statewideExpendituresDownload.aspx was not read this pass; the boe.magic.ms.gov report host returned 200 (a redirecting viewer needing a browser).",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://www.lbo.ms.gov/Home/Publications",
+      "format": "PDF (Legislative Budget Office publications: Legislative Session Budget Summaries, Appropriations Bulletins, Budget Book)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "annual; FY2027 session summary",
+      "update_frequency": "annual",
+      "notes": "Enacted appropriations are in LBO session summaries and the JLBC Appropriations Bulletin (April/May) as PDFs. Machine-readable appropriation tables not seen.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.lbo.ms.gov/Home/BudgetProcessCycle",
+      "format": "PDF (Legislative Budget Recommendation, 'Budget Book', and the Memorandum)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "annual",
+      "update_frequency": "annual",
+      "notes": "Timeline from LBO: agencies submit requests August 1; Joint Legislative Budget Committee hears them in September; in November JLBC considers the Legislative Budget Recommendation and adopts revenue projections; in December JLBC adopts the Recommendation and the Memorandum and Legislative Budget Book are published (so the FY2028 recommendation is due this month); session January to March/April; appropriations bills near the end; LBO session summary April/May. Budget request system: https://www.lbo.ms.gov/Home/BudgetRequestSystem.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.transparency.ms.gov/workforce/salaryStatistics.aspx",
+      "format": "HTML report on Transparency Mississippi (salary statistics)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Prior verification confirmed salary data exists; the host returns 403 to the workspace so fields and export options were not read. Aggregate by agency and job title only.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://boe.magic.ms.gov/Transparency/ASAfYCSn8hJAsSLSdwd.FDs",
+      "format": "SAP BusinessObjects report",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Listed in data/transparency/28.json as the grants view; MAGIC e-Grants portal exists at https://www.dfa.ms.gov/magics-e-grants-portal (grantee registration). Format and years not re-read.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://boe.magic.ms.gov/Transparency/AW9dZsVzAG5Bm3B5Eojpab8",
+      "format": "SAP BusinessObjects report",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Contract view per data/transparency/28.json. Personal service contracts review: https://www.dfa.ms.gov/personal-service-contract-review.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The state does not levy a general property tax; local ad valorem data is held by the Department of Revenue (not checked).",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not located in this pass; the ACFR and the Treasurer are the likely sources.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.lbo.ms.gov/Home/Publications",
+      "format": "PDF (Monthly State General Fund Revenue Reports)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 to FY2027 (July 2024 through November 2026 on the page)",
+      "update_frequency": "monthly",
+      "notes": "Files such as https://www.lbo.ms.gov/pdfs/fy27_revrpt_november_2026.pdf (reachable, 837 KB, application/pdf). Revenue by tax source in PDF tables.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.dfa.ms.gov/sites/default/files/Financial%20Reporting%20Home/Publications/ACFR/FY25%20ACFR%20Final%20.pdf",
+      "format": "PDF (529 pages per prior verification)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "Use the exact URL recorded in data/transparency/28.json (my trailing-space variant returned 404). Index: https://www.dfa.ms.gov/financial-reporting.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://www.its.ms.gov/policies",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No general open data portal (data.ms.gov did not resolve). Transparency Mississippi plus MAGIC reports are the portal.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.lbo.ms.gov/",
+      "format": "HTML and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legislative Budget Office: JLBC hearing videos, Results First performance budgeting, budget terminology. PEER (legislative watchdog) reports not checked.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Mississippi has a daily checkbook and clear budget-process dates, but the transparency front end is behind Cloudflare and exports are via BusinessObjects viewers; revenue is monthly PDF."
+}

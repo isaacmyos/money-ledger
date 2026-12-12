@@ -1,0 +1,159 @@
+{
+  "placeId": "29",
+  "name": "Missouri",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://mapyourtaxes.mo.gov/MAP/Expenditures/Agencies/Default.aspx",
+      "format": "Pipe-delimited text files per fiscal year (2003-2027 listed; 2000 onward per prior check) via ASP.NET postback on https://mapyourtaxes.mo.gov/MAP/Download/Default.aspx; Socrata yearly tables of agency, category, detail and vendor totals",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2000 to FY2027 (current as of close of business 2026-12-10)",
+      "update_frequency": "daily",
+      "notes": "Vendor payment totals by agency and category (not individual payments with dates). Socrata copies at data.mo.gov: fzgp-ixr3 is '2025 State Expenditures' with fiscal_year, agency_name, category_description, detail_description, vendor_name, payments_total (108,334 rows); one dataset per year (e.g. 27js-tn42 for 2000, bumc-k7z5 for 2015, c9pi-83hm for 2022, p27p-ab3w for 2021). Files download by postback, so builders need a scripted form post or the Socrata API.",
+      "dataset_ids": [
+        "fzgp-ixr3",
+        "c9pi-83hm",
+        "p27p-ab3w",
+        "bumc-k7z5",
+        "27js-tn42"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budplan.oa.mo.gov/appropriation-bills-fiscal-year-2027",
+      "format": "PDF (appropriation bills), HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (earlier years linked)",
+      "update_frequency": "annual",
+      "notes": "Also FY2027 veto list and July 1 restrictions at https://budplan.oa.mo.gov/media/pdf/fiscal-year-2027-veto-listpdf and .../fiscal-year-2027-restrictions-july-1-1. Older state-budget-restriction tables are on Socrata (y84f-xfv7, pfgn-6b4z). House Budget Committee page https://house.mo.gov/budget.aspx reachable.",
+      "dataset_ids": [
+        "y84f-xfv7",
+        "pfgn-6b4z"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budplan.oa.mo.gov/budget-information/fy2028",
+      "format": "PDF and HTML (department budget requests, FY2028 fund financial summaries, FY2027 supplemental requests)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2028 department requests posted; Governor Kehoe's FY2028 recommendations expected in January 2027",
+      "update_frequency": "annual",
+      "notes": "Missouri flow: departments submit requests in autumn (posted here), the Governor files recommendations with the legislature in January (FY2027 version: https://budplan.oa.mo.gov/budget-information/fy2027/dept-requests-gov-rec and 'Fiscal Year 2027 Budget and Legislative Priorities'), House Budget Committee then Senate Appropriations, truly agreed bill passed by mid-May, signing and vetoes by June 30. Session dates and hearings not confirmed.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://mapyourtaxes.mo.gov/MAP/Employees/HomePage.aspx",
+      "format": "Pipe-delimited text files per calendar year (Employee 2007-2026 on https://mapyourtaxes.mo.gov/MAP/Download/Default.aspx) and Socrata yearly tables",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "calendar years 2007-2026; Socrata 2018, 2022, 2024, 2025 and others",
+      "update_frequency": "periodic (Socrata 2025 updated 2026-01-05)",
+      "notes": "Fields: agency, position title, employee name, gross pay (year to date, last pay cycle). Names are present in the source; aggregate by agency and title only. Socrata przm-8aj2 (2025), nkgr-ek2r (2024), 7m33-xh7t (2022), g8g2-6fyn (2018).",
+      "dataset_ids": [
+        "przm-8aj2",
+        "nkgr-ek2r",
+        "7m33-xh7t",
+        "g8g2-6fyn"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://mapyourtaxes.mo.gov/MAP/Download/Default.aspx",
+      "format": "Within expenditures files (category descriptions); older federal grants tables on Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "federal grants 2015 and earlier on Socrata",
+      "update_frequency": "unknown",
+      "notes": "No current grants-awards dataset found; 55pd-epiy is 2015 Federal Grants Data. Derive from expenditures categories.",
+      "dataset_ids": [
+        "55pd-epiy"
+      ]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://purch.oa.mo.gov/bidding-and-contracts-contracts/awarded-bid-contract-document-search",
+      "format": "HTML search of awarded contracts (Purchasing and Materials Management)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current awards",
+      "update_frequency": "continuous",
+      "notes": "MAP also has a contracts section; guessed URL returned an error page, so only the purchasing search was confirmed.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Missouri levies a small state property tax only through local assessment; no state levy dataset located.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://data.mo.gov/",
+      "format": "Socrata; the ACFR PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2014 public bonds table on Socrata (3hue-nw7e)",
+      "update_frequency": "unknown",
+      "notes": "No current CIP or debt schedule found; the ACFR carries schedules and ratings.",
+      "dataset_ids": [
+        "3hue-nw7e"
+      ]
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not located. Missouri Department of Revenue and the Budget and Planning general revenue reports are the likely sources; not verified.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://acct.oa.mo.gov/sites/g/files/zuston241/files/2026-02/2025%20ACFR%20Final.pdf",
+      "format": "PDF (3.7 MB, 235 pages per prior check)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.mo.gov/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Catalog API: https://data.mo.gov/api/catalog/v1?domains=data.mo.gov&search_context=data.mo.gov&q=... (the plain q search returns other portals' datasets; always pass domains). State Expenditures, State Employee Pay, Public Bonds and budget restrictions are published.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://mapyourtaxes.mo.gov/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Missouri Accountability Portal (MAP). 'Who is not paying' tax delinquency site also linked. State Auditor (https://auditor.mo.gov) audit reports not checked.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Missouri gives bulk vendor expenditure and employee pay files back to 2000 and 2007 plus Socrata copies and posts FY2028 department requests, but files are aggregated by vendor and download through ASP.NET postbacks."
+}

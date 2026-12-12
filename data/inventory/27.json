@@ -1,0 +1,152 @@
+{
+  "placeId": "27",
+  "name": "Minnesota",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FPayments",
+      "format": "Oracle Analytics dashboard; export of each view (PDF, Excel, data); no bulk file or API found",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "budget years 2012-2027; run time 2026-12-11",
+      "update_frequency": "nightly",
+      "notes": "Existing deep site uses it: 'MN Open Checkbook: State Payments (MMB)' for the payee, agency and trend pages, drawn as payments by fiscal year since 2012, and 'Purchase Orders' view (https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FPurchase Orders). The portal page returns 200 but is a dynamic app. The existing site stores aggregated payee totals in public/payees-all.json and public/agency-payees-2026.json.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb-stat/documents/budget/operating-budget/enacted/2026/eos26-fba-summary.pdf",
+      "format": "PDF (General Fund balance analysis); State Budgets view of Open Checkbook (https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FBudgets) for fund, program and activity detail",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "2026-27 biennium with end of 2026 session update",
+      "update_frequency": "annual / per session",
+      "notes": "Existing site cites the General Fund balance analysis and the Open Checkbook State Budgets view. mn.gov pages are behind a Radware bot check from the workspace (captcha), so they were not read; the dashboard host transparency.systems.state.mn.us is reachable. Do not bypass; builders need a browser.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb/budget/current-budget/previous-budget-recommendations/fy2026-2027.jsp",
+      "format": "PDF and HTML budget recommendations",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2026-27 on file; FY2028-29 Governor's recommendation due early 2027",
+      "update_frequency": "biennial (odd years)",
+      "notes": "mn.gov blocked from the workspace (Radware captcha). Biennial budget recommendation comes in January of odd-numbered years (2027 for FY2028-29), preceded by the November forecast (not verified this pass). House Fiscal Services (https://www.house.mn.gov/fiscal/) is reachable.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb/transparency-mn/payrolldata.jsp",
+      "format": "Downloadable payroll data from MMB transparency pages",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Existing site cites 'State payroll data (MMB)' for its Workforce page. mn.gov blocked from the workspace so format and fields not re-read. Aggregate by job title only; the existing site does not show individuals.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb/transparency-mn/contracts-grants.jsp",
+      "format": "Open Checkbook views and PDF reports",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Existing site has a Grants page ('Grants to nonprofits'). Related sources it uses: DEED Business Assistance Report (https://mn.gov/deed/government/business-subsidy/legislative-reports/) and Legacy Amendment projects CSV (https://www.legacy.mn.gov/projects). Statewide grants management portal (https://mn.gov/mmb/grants-management/) blocked.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.lrl.mn.gov/docs/2026/mandated/261264.pdf",
+      "format": "PDF (Dept. of Administration Professional/Technical Contracts Report FY2026, 6.9 MB, reachable)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026",
+      "update_frequency": "annual",
+      "notes": "Existing site uses this report plus the Open Checkbook Purchase Orders view. mn.gov/mmb contracts page blocked.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.revenue.state.mn.us/minnesota-tax-handbooks",
+      "format": "HTML and PDF tax handbook",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 collections",
+      "update_frequency": "annual",
+      "notes": "Existing site uses the Dept. of Revenue State Tax Collections (Tax Handbook) and Tax Expenditure Summary List (https://www.revenue.state.mn.us/tax-expenditure-reports). Local levies: State Auditor city (2023), county (2021) and town (2023) finance pages https://www.osa.state.mn.us/reports-data-analysis/local-government/.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb-stat/debt-management/bonding/debt-capacity-reports/2025/DCF-November-2025-Final.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "Nov 2025 forecast; 2026 enacted capital budget listing",
+      "update_frequency": "annual",
+      "notes": "Existing site uses the Debt Capacity Forecast, the 2026 Enacted Capital Budget approved-projects list (https://mn.gov/mmb-stat/documents/budget/capital-budget/2026-enacted-listing-of-approved-projects.pdf, reachable), and GASB 67 pension reports via https://www.lcpr.mn.gov/.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.revenue.state.mn.us/minnesota-tax-handbooks",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "Tax handbook collections by tax; budget reserve report https://mn.gov/mmb-stat/000/az/forecast/budget-reserve/report-2026.pdf is also used.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://mn.gov/mmb-stat/documents/accounting/acfr/2025-ACFR.pdf",
+      "format": "PDF (reachable, 2.6 MB)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 (171 pages) per data/transparency/27.json",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://gis.data.mn.gov/",
+      "format": "ArcGIS Hub (geospatial); data.mn.gov did not respond",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "MN Geospatial Commons style catalog; no fiscal tables seen. The Open Checkbook (Oracle Analytics) is the real fiscal portal.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.auditor.leg.state.mn.us/allreports.htm",
+      "format": "HTML and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2021-2026 reports",
+      "update_frequency": "continuous",
+      "notes": "Existing site's audit pages rest on the Office of the Legislative Auditor: reports index, special reviews (sreview), program evaluations (ped), law compliance. Its other sources: USAspending state profile (https://www.usaspending.gov/state/minnesota/latest), Federal Audit Clearinghouse, ProPublica nonprofit data and Secretary of State business filings (used in the Closer look pipeline scripts/review), Census school finance and population, BLS CPI-U.",
+      "dataset_ids": []
+    },
+    "existing_site_sources": {
+      "exists": "yes",
+      "url": "/home/claude/minnesota-money-ledger/public/index.html (SRC table)",
+      "format": "summary",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "The Minnesota site's declared sources: MN Open Checkbook Payments, Budgets and Purchase Orders (MMB); State payroll data (MMB); MMB General Fund balance analysis (EOS 2026); MMB Budget Reserve Report 2026; MMB Debt Capacity Forecast Nov 2025; Pension GASB 67 reports (LCPR); Revenue Tax Expenditure Summary List and Tax Handbook; Dept. of Administration Professional/Technical Contracts Report FY2026; State Auditor City/County/Town finances; Census school finances, population estimates; BLS CPI-U; USAspending; Office of the Legislative Auditor reports 2021-2026; MMB 2026 Enacted Capital Budget approved projects; MMB ACFR FY2025; DEED Business Assistance Report; Legacy Amendment projects CSV; plus Federal Audit Clearinghouse, ProPublica and Secretary of State in scripts/review.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Minnesota publishes a nightly checkbook (export only, no bulk file) and PDF budgets, but mn.gov is behind a bot check that blocks the workspace, so only the dashboard host, the ACFR and the legislature's PDFs were reachable."
+}

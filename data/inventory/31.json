@@ -1,0 +1,141 @@
+{
+  "placeId": "31",
+  "name": "Nebraska",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://statespending.nebraska.gov/FiscalYearExpenditures.aspx",
+      "format": "HTML search (ASP.NET) with Download CSV of each search; no bulk file or API seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2006-07 to FY2026-27; data through 2026-11-30",
+      "update_frequency": "monthly",
+      "notes": "Fields include fiscal year, payee, agency, account, amount, date, purchase order. Excludes aid and retirement payments to individuals and certain law enforcement payments. Historical totals at https://statespending.nebraska.gov/HistoricalExpenditures.aspx. Builders must script the form per year and agency.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://statespending.nebraska.gov/CurrentFiscalYearBudget.aspx",
+      "format": "HTML with Budget by Agency and Fund and Download CSV; PDFs at https://das.nebraska.gov/budget/publications.html (2026 Agency, Program and Functional General Fund appropriation summaries)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 (biennium 2025-27)",
+      "update_frequency": "annual",
+      "notes": "Machine-readable CSV by agency and fund on statespending; PDFs for the 2025-2027 biennium and 2026 session summaries. Legislative Fiscal Office: https://nebraskalegislature.gov/divisions/fiscal.php (reachable).",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://das.nebraska.gov/budget/publications.html",
+      "format": "PDF (2027-2029 Biennial Budget Request Summaries: Statewide General Fund, Agency General Fund Operations and Aid, by Fund Type, Capital Construction); XLSX templates",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-2029 biennium requests posted",
+      "update_frequency": "biennial",
+      "notes": "Agency requests are posted now; the Governor's recommendation follows in January 2027 (new session), then Appropriations Committee hearings in the winter and passage by about April-June. Dates not confirmed. Also Governor Pillen's Fiscal Restraint Memo (July 8, 2026): https://das.nebraska.gov/budget/nbrrs/docs/2027-29/GovernorPillenFiscalRestraintMemoFY2026-27.pdf.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://das.nebraska.gov/personnel/classcomp/payplan.html",
+      "format": "HTML pay plan (classification pay ranges)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Pay ranges by classification are public; no employee payroll or headcount table found on statespending.nebraska.gov (its menu has no payroll page). University of Nebraska spending page exists at https://statespending.nebraska.gov/UniversityOfNebraskaSpending.aspx.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants dataset found; grants appear as payments in the checkbook by account.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://statecontracts.nebraska.gov/",
+      "format": "HTML search of the DAS state contracts database",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "continuous",
+      "notes": "Also https://statespending.nebraska.gov/StateContracts.aspx. Bulk export not verified.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The state levies no general property tax; school and local budgets are listed at https://statespending.nebraska.gov/SchoolAndLocalBudget.aspx and in the Property Tax Administrator's reports (not checked).",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://das.nebraska.gov/budget/publications.html",
+      "format": "PDF (Agency Capital Construction Request Summary for 2027-2029)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-2029",
+      "update_frequency": "biennial",
+      "notes": "Debt schedules and ratings in the ACFR. State Investment Council data at https://statespending.nebraska.gov/StateInvestmentCouncil.aspx.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://statespending.nebraska.gov/SourceOfStateFunds.aspx",
+      "format": "HTML (Source of State Funds) and Tax Incentives and Tax Expenditures page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current fiscal year",
+      "update_frequency": "unknown",
+      "notes": "Revenue by source on the Treasurer's site; Department of Revenue monthly reports not checked.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://das.nebraska.gov/accounting/docs/NE_DAS_Accounting-Annual_Reports_Annual_Comprehensive_Financial_Repor",
+      "format": "PDF (170 pages per prior check); use the exact URL in data/transparency/31.json",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://www.nebraskamap.gov/",
+      "format": "ArcGIS Hub (geospatial)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No Socrata or fiscal data portal; fiscal data lives on https://statespending.nebraska.gov/ (State Treasurer).",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://statespending.nebraska.gov/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Nebraska State Spending site also covers School and Local Budgets, University of Nebraska spending, State Records Board and tax incentives.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Nebraska's State Treasurer checkbook runs monthly since FY2006 with CSV per search, the current-year budget is a CSV by agency and fund, and the 2027-2029 biennial requests are posted."
+}

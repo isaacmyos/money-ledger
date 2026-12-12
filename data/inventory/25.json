@@ -1,0 +1,181 @@
+{
+  "placeId": "25",
+  "name": "Massachusetts",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://cthruspending.mass.gov/",
+      "format": "Socrata dataset with SODA API and CSV; CTHRU front end",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010-FY2027 (49.5 million rows; latest transaction 2026-12-07)",
+      "update_frequency": "daily to weekly (dataset updated 2026-12-08)",
+      "notes": "Payment-level: fiscal year, period, date, cabinet secretariat, department, appropriation, object class and code, fund, vendor, vendor id, amount, payment id and method, vendor city/state/zip. SODA query example: https://cthru.data.socrata.com/resource/pegc-naaa.json?$select=...",
+      "dataset_ids": [
+        "pegc-naaa (main spending)",
+        "f7y8-q6ex and 2bxs-ytms (other Comptroller spending copies)",
+        "tq8s-u87j and gpqz-7ppn (settlements and judgments)"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.digital.mass.gov/summary/fy27/enacted/",
+      "format": "HTML plus XLSX downloads (gaa1.xlsx, gaaspend.xlsx, gaabudgets.xlsx, sect3.xlsx, fy27_compare.xlsx) at https://budget.digital.mass.gov/summary/fy27/downloads; also Socrata budget-to-actual",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2027 enacted (GAA); earlier years on same site and in Socrata",
+      "update_frequency": "annual; Socrata budget-to-actual updated weekly",
+      "notes": "Appropriation-level (line item by department and fund). Socrata kv7m-35wn has original enacted budget, supplementals, transfers, total available and expenses by appropriation (fiscal_year, fund, secretariat, department, appropriation). cqdr-v9ez is budget-to-actual for budgeted funds. Legislature copy: https://malegislature.gov/Budget/FY2027 (reachable).",
+      "dataset_ids": [
+        "kv7m-35wn",
+        "cqdr-v9ez",
+        "vys2-y3d6 (CTHRU Budgets; non-tabular view, no row API)",
+        "wfvi-ywrj",
+        "bwca-qkra (pension contributions)",
+        "2pjv-vqie (Medicaid)",
+        "uumy-eci5 (direct local aid)",
+        "ic7y-gy58 (group health)",
+        "2fg9-qdpt (Fair Share surtax)"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.digital.mass.gov/govbudget/fy27",
+      "format": "HTML plus XLSX/PDF (FY27 House 2: house2.xlsx, h2spend.xlsx, h2gaa.xlsx, fy2027h2.pdf, budget briefs)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2027 Governor's recommendation published; FY2028 not yet posted (budget.digital.mass.gov/govbudget/fy28 returned 403 on 2026-12-12)",
+      "update_frequency": "annual",
+      "notes": "Process: Governor files House 2 (H.2) in January (FY2028 due late January 2027), then House Ways and Means, House debate, Senate Ways and Means, Senate debate, conference, Governor's signature and vetoes. Legislature page https://malegislature.gov/Budget/FY2028 already has a Governor's Budget section; check for H.2 filing date and hearing dates there.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://cthrupayroll.mass.gov/",
+      "format": "Socrata dataset with SODA API and CSV; CTHRU Payroll front end",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Calendar years 2009-2026 (2.7 million rows)",
+      "update_frequency": "weekly (updated 2026-12-08)",
+      "notes": "Columns include year, department/division, position title, position type, base, overtime, buyout and total pay, annual rate, bargaining group, department code. Rows carry employee names; we must aggregate by department and position title only. Quasi-government payroll also published (tc5d-8ckm, k5ub-he65, v6ig-nmbz). New Hires dataset pnz5-htzq.",
+      "dataset_ids": [
+        "9ttk-7vz6 (Commonwealth Payroll v4)",
+        "tc5d-8ckm",
+        "k5ub-he65",
+        "v6ig-nmbz",
+        "pnz5-htzq"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://cthruspending.mass.gov/",
+      "format": "Within the spending dataset (appropriation types and object classes for subsidies and grants); no separate grants-with-recipients file seen",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010-FY2027",
+      "update_frequency": "daily to weekly",
+      "notes": "Grants must be derived from pegc-naaa by object class (e.g. subsidies) and vendor. Direct local aid is separate in uumy-eci5. No dedicated grants awards database confirmed.",
+      "dataset_ids": [
+        "pegc-naaa",
+        "uumy-eci5"
+      ]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.commbuys.com/bso/view/search/external/advancedSearchContractBlanket.xhtml?view=activeContracts",
+      "format": "HTML search (COMMBUYS); no bulk download seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "active contracts",
+      "update_frequency": "continuous",
+      "notes": "Contract awards with vendor, dates and values via COMMBUYS search. CTHRU also has encumbrance ids in the spending data. Bulk export not verified.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Massachusetts state government does not levy property tax; local levies are reported by the Department of Revenue Division of Local Services (not reachable via mass.gov from the workspace, which returns 403).",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://budget.digital.mass.gov/capital/fy27",
+      "format": "HTML plus PDF Capital Investment Plan site",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 CIP (and earlier years)",
+      "update_frequency": "annual",
+      "notes": "State Treasurer and Executive Office of Administration and Finance publish debt affordability and CIP material; mass.gov pages return 403 to the workspace so those were not verified. Treasurer and Comptroller ACFR carry debt schedules and ratings.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://cthru.data.socrata.com/d/kcy7-ivxi",
+      "format": "Socrata datasets with API and CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multiple years (monthly)",
+      "update_frequency": "monthly (updated 2026-11-18)",
+      "notes": "Tax collections by tax type: total (me5t-fei2), commonwealth revenue collections (kcy7-ivxi), sales (akmj-hq65), personal income (qvfy-nkvy), withholding (3xkb-8ik2), corporate (83xt-mdue), motor fuels, cigarette, rooms, insurance, deeds excise, estate, marijuana, gaming, local option, PFML.",
+      "dataset_ids": [
+        "me5t-fei2",
+        "kcy7-ivxi",
+        "akmj-hq65",
+        "qvfy-nkvy",
+        "3xkb-8ik2",
+        "83xt-mdue",
+        "a2dp-e6as",
+        "fgkc-jd8d",
+        "29ja-fbxe",
+        "wmge-sr8n",
+        "tiua-mker",
+        "7yqv-8654",
+        "vbc7-hk93",
+        "4e3c-dgjq",
+        "tzsv-9n8f",
+        "yhea-2gia"
+      ]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.macomptroller.org/wp-content/uploads/acfr_fy-2025.pdf",
+      "format": "PDF (23.8 MB)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest; earlier on https://www.macomptroller.org/annual-comprehensive-financial-reports/",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://cthru.data.socrata.com/",
+      "format": "Socrata (CTHRU) plus data.mass.gov (Drupal catalog, no CKAN API at /api/3)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Catalog API works: https://cthru.data.socrata.com/api/catalog/v1?domains=cthru.data.socrata.com. About 50 datasets: spending, payroll, budgets, revenue, rainy day fund, retirement benefits, settlements, quasi-government financials.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://cthru.data.socrata.com/d/eqrd-tdvi",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "weekly",
+      "notes": "Stabilization (rainy day) fund datasets (eqrd-tdvi, 5v4s-nq74, b3jr-nhhr), Retirement Benefits (pni4-392n), non-budgeted special revenue funds (p7hv-rwxq, uaqe-2tpk), quasi-government financials (j7hg-9qyq). mass.gov (www.mass.gov) pages return 403 to the workspace.",
+      "dataset_ids": []
+    }
+  },
+  "summary": "Massachusetts publishes payment-level spending, payroll, enacted and proposed budgets and tax collections as fully reachable Socrata and XLSX files, among the best of any state."
+}
