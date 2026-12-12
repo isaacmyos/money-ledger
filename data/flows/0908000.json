@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0908000",
+  "placeKind": "city",
+  "name": "Bridgeport",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 152273 },
+  "byType": {
+    "grants": 55344834,
+    "direct_payments": 86178234,
+    "loans": 0,
+    "contracts": 20770674,
+    "other_financial_assistance": 13384,
+    "total": 162307126
+  },
+  "perPerson": {
+    "grants": 363.46,
+    "direct_payments": 565.95,
+    "loans": 0,
+    "contracts": 136.4,
+    "other_financial_assistance": 0.09,
+    "total": 1065.9
+  },
+  "grants": {
+    "total": 55344834,
+    "byAgency": {
+      "rows": [
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 36943848
+        },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 14671137 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 977095 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 944420 },
+        { "code": "ED", "name": "Department of Education", "amount": 818016 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 410000 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 400000 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 219429 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 0 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 0 }
+      ],
+      "other": -39111,
+      "total": 55344834
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 16714441 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 9148724 },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 8563898 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 6651805 },
+        {
+          "code": "14.218",
+          "name": "Community Development Block Grants/Entitlement Grants",
+          "amount": 3202555
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 2499002
+        },
+        {
+          "code": "14.249",
+          "name": "Section 8 Moderate Rehabilitation Single Room Occupancy",
+          "amount": 1162339
+        },
+        {
+          "code": "93.145",
+          "name": "HIV-Related Training and Technical Assistance",
+          "amount": 1035530
+        },
+        {
+          "code": "93.527",
+          "name": "Grants for New and Expanded Services under the Health Center Program",
+          "amount": 1000000
+        },
+        { "code": "16.839", "name": "STOP School Violence", "amount": 999939 },
+        {
+          "code": "93.732",
+          "name": "Mental and Behavioral Health Education and Training Grants ",
+          "amount": 987881
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 619093 },
+        {
+          "code": "20.940",
+          "name": "Reconnecting Communities Pilot (RCP) Discretionary Grant Program",
+          "amount": 600000
+        },
+        {
+          "code": "14.870",
+          "name": "Resident Opportunity and Supportive Services - Service Coordinators",
+          "amount": 544500
+        },
+        { "code": "11.805", "name": "MBDA Business Center Program", "amount": 410000 }
+      ],
+      "other": 1205127,
+      "total": 55344834
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": -11436,
+        "local_government": 5663975,
+        "tribal_government": 102795,
+        "territory_government": 0,
+        "regional_organization": 1000000,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 48589500
+      },
+      "total": 55344834,
+      "stateGovernmentShare": null,
+      "localGovernmentShare": 0.1023,
+      "memoPublicHigherEducation": 199629
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4827000",
+  "placeKind": "city",
+  "name": "Fort Worth",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 1028117 },
+  "byType": {
+    "grants": 99195440,
+    "direct_payments": 270942305,
+    "loans": 5488444,
+    "contracts": 32406301649,
+    "other_financial_assistance": 720905,
+    "total": 32782648743
+  },
+  "perPerson": {
+    "grants": 96.48,
+    "direct_payments": 263.53,
+    "loans": 5.34,
+    "contracts": 31520.05,
+    "other_financial_assistance": 0.7,
+    "total": 31886.11
+  },
+  "grants": {
+    "total": 99195440,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 54415087 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 22657830
+        },
+        { "code": "ED", "name": "Department of Education", "amount": 6958026 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 4523389 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 3326986 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 2377625 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 2035637 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 1344581 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 1254270 },
+        { "code": "IMLS", "name": "Institute of Museum and Library Services", "amount": 249543 }
+      ],
+      "other": 52466,
+      "total": 99195440
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "93.866", "name": "Aging Research", "amount": 33701826 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 19016671 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 9628451
+        },
+        {
+          "code": "12.420",
+          "name": "Military Medical Research and Development",
+          "amount": 4523389
+        },
+        { "code": "93.224", "name": "Health Center Program", "amount": 3338706 },
+        { "code": "10.618", "name": "Regional Agricultural Promotion Program", "amount": 3000000 },
+        { "code": "84.047", "name": "TRIO Upward Bound", "amount": 2803429 },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 2377625
+        },
+        {
+          "code": "93.307",
+          "name": "Minority Health and Health Disparities Research ",
+          "amount": 2000000
+        },
+        { "code": "93.867", "name": "Vision Research", "amount": 1987268 },
+        { "code": "93.279", "name": "Drug Use and Addiction Research Programs", "amount": 1733497 },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 1489467 },
+        { "code": "97.044", "name": "Assistance to Firefighters Grant", "amount": 1429674 },
+        { "code": "84.044", "name": "TRIO Talent Search", "amount": 1286538 },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 1240471 }
+      ],
+      "other": 9638428,
+      "total": 99195440
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 52822,
+        "local_government": 13936409,
+        "tribal_government": 847807,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 84358402
+      },
+      "total": 99195440,
+      "stateGovernmentShare": 0.0005,
+      "localGovernmentShare": 0.1405,
+      "memoPublicHigherEducation": 42654567
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

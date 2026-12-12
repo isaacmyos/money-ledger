@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4659020",
+  "placeKind": "city",
+  "name": "Sioux Falls",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 213748 },
+  "byType": {
+    "grants": 35606927,
+    "direct_payments": 52029536,
+    "loans": -9279073,
+    "contracts": 137237804,
+    "other_financial_assistance": 40339,
+    "total": 215635533
+  },
+  "perPerson": {
+    "grants": 166.58,
+    "direct_payments": 243.42,
+    "loans": -43.41,
+    "contracts": 642.05,
+    "other_financial_assistance": 0.19,
+    "total": 1008.83
+  },
+  "grants": {
+    "total": 35606927,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 22493446 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 7648000 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 3050638 },
+        { "code": "HUD", "name": "Department of Housing and Urban Development", "amount": 897790 },
+        { "code": "ED", "name": "Department of Education", "amount": 655070 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 451117 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 210232 },
+        { "code": "IMLS", "name": "Institute of Museum and Library Services", "amount": 99512 },
+        { "code": "SBA", "name": "Small Business Administration", "amount": 93082 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 8040 }
+      ],
+      "other": 0,
+      "total": 35606927
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "66.442",
+          "name": "Water Infrastructure Improvements for the Nation Small and Underserved Communities Emerging Contaminants Grant Program",
+          "amount": 7648000
+        },
+        { "code": "93.310", "name": "Trans-NIH Research Support", "amount": 5232574 },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 3303296
+        },
+        { "code": "93.224", "name": "Health Center Program", "amount": 2308789 },
+        { "code": "93.129", "name": "Technical Assistance for Health Centers", "amount": 2274545 },
+        { "code": "93.912", "name": "Rural Healthcare Services Programs", "amount": 1599663 },
+        {
+          "code": "93.865",
+          "name": "Child Health and Human Development Extramural Research",
+          "amount": 1469241
+        },
+        {
+          "code": "93.732",
+          "name": "Mental and Behavioral Health Education and Training Grants ",
+          "amount": 1115000
+        },
+        { "code": "93.926", "name": "Healthy Start Initiative", "amount": 1100000 },
+        {
+          "code": "16.589",
+          "name": "Rural Domestic Violence, Dating Violence, Sexual Assault, and Stalking Assistance Program",
+          "amount": 950000
+        },
+        {
+          "code": "93.359",
+          "name": "Nurse Education, Practice Quality and Retention Grants",
+          "amount": 947063
+        },
+        { "code": "16.524", "name": "Legal Assistance for Victims", "amount": 750000 },
+        {
+          "code": "16.587",
+          "name": "Violence Against Women Discretionary Grants for Indian Tribal Governments",
+          "amount": 750000
+        },
+        {
+          "code": "93.847",
+          "name": "Diabetes, Digestive, and Kidney Diseases Extramural Research",
+          "amount": 736054
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 710539
+        }
+      ],
+      "other": 4712163,
+      "total": 35606927
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 7871712,
+        "local_government": 2102785,
+        "tribal_government": 122732,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 25509698
+      },
+      "total": 35606927,
+      "stateGovernmentShare": 0.2211,
+      "localGovernmentShare": 0.0591,
+      "memoPublicHigherEducation": 0
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

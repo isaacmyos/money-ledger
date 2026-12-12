@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0627000",
+  "placeKind": "city",
+  "name": "Fresno",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 555549 },
+  "byType": {
+    "grants": 150979345,
+    "direct_payments": 399734276,
+    "loans": 1322269,
+    "contracts": 111580168,
+    "other_financial_assistance": 1418561,
+    "total": 665034619
+  },
+  "perPerson": {
+    "grants": 271.77,
+    "direct_payments": 719.53,
+    "loans": 2.38,
+    "contracts": 200.85,
+    "other_financial_assistance": 2.55,
+    "total": 1197.08
+  },
+  "grants": {
+    "total": 150979345,
+    "byAgency": {
+      "rows": [
+        { "code": "DOT", "name": "Department of Transportation", "amount": 51609675 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 32279750
+        },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 17215875 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 13819285 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 12221351 },
+        { "code": "ED", "name": "Department of Education", "amount": 8636346 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 4950214 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 3666913 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 2545986 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 2280000 }
+      ],
+      "other": 1753950,
+      "total": 150979345
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 51117114
+        },
+        { "code": "93.224", "name": "Health Center Program", "amount": 13254279 },
+        { "code": "64.015", "name": "Veterans State Nursing Home Care", "amount": 11216997 },
+        {
+          "code": "14.218",
+          "name": "Community Development Block Grants/Entitlement Grants",
+          "amount": 10304207
+        },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 8785983 },
+        { "code": "10.618", "name": "Regional Agricultural Promotion Program", "amount": 7350000 },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 4798395 },
+        { "code": "14.239", "name": "Home Investment Partnerships Program", "amount": 4117171 },
+        {
+          "code": "10.754",
+          "name": "Higher Blends Infrastructure Incentive Program",
+          "amount": 3731250
+        },
+        {
+          "code": "66.448",
+          "name": "Drinking Water System Infrastructure Resilience and Sustainability Program – SDWA 1459A(l)",
+          "amount": 3700214
+        },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 3485731 },
+        { "code": "64.014", "name": "Veterans State Domiciliary Care", "amount": 2592488 },
+        { "code": "12.400", "name": "Military Construction, National Guard", "amount": 2280000 },
+        { "code": "84.042", "name": "TRIO Student Support Services", "amount": 2030256 },
+        { "code": "16.833", "name": "National Sexual Assault Kit Initiative", "amount": 1996599 }
+      ],
+      "other": 20218661,
+      "total": 150979345
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 15088707,
+        "local_government": 75644027,
+        "tribal_government": 322522,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 59924089
+      },
+      "total": 150979345,
+      "stateGovernmentShare": 0.0999,
+      "localGovernmentShare": 0.501,
+      "memoPublicHigherEducation": 7227403
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

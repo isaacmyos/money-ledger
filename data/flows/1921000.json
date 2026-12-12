@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1921000",
+  "placeKind": "city",
+  "name": "Des Moines",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 212086 },
+  "byType": {
+    "grants": 1162520334,
+    "direct_payments": 54674879,
+    "loans": -5854443,
+    "contracts": 107821667,
+    "other_financial_assistance": -13046,
+    "total": 1319149391
+  },
+  "perPerson": {
+    "grants": 5481.36,
+    "direct_payments": 257.8,
+    "loans": -27.6,
+    "contracts": 508.39,
+    "other_financial_assistance": -0.06,
+    "total": 6219.88
+  },
+  "grants": {
+    "total": 1162520334,
+    "byAgency": {
+      "rows": [
+        { "code": "DOC", "name": "Department of Commerce", "amount": 418773442 },
+        { "code": "ED", "name": "Department of Education", "amount": 381143296 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 244900814
+        },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 52309310 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 34019166 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 20827620 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 4107463 },
+        { "code": "IMLS", "name": "Institute of Museum and Library Services", "amount": 2208804 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 1347416 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 1237452 }
+      ],
+      "other": 1645551,
+      "total": 1162520334
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "11.035",
+          "name": "Broadband Equity, Access, and Deployment Program",
+          "amount": 410331313
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 183064422
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 146175935 },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 111393992
+        },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 43498520
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 42584617
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 16280673
+        },
+        { "code": "14.239", "name": "Home Investment Partnerships Program", "amount": 15573534 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 15437565 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 15395421
+        },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 12206052 },
+        {
+          "code": "93.959",
+          "name": "Block Grants for Prevention and Treatment of Substance Abuse",
+          "amount": 11529145
+        },
+        { "code": "84.282", "name": "Charter Schools", "amount": 10756475 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 8649822 },
+        {
+          "code": "11.032",
+          "name": "State Digital Equity Planning and Capacity Grant",
+          "amount": 8442130
+        }
+      ],
+      "other": 111200718,
+      "total": 1162520334
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 1001673472,
+        "local_government": 51935910,
+        "tribal_government": 1129087,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 107781865
+      },
+      "total": 1162520334,
+      "stateGovernmentShare": 0.8616,
+      "localGovernmentShare": 0.0447,
+      "memoPublicHigherEducation": 0
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

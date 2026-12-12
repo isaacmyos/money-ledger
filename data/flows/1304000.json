@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1304000",
+  "placeKind": "city",
+  "name": "Atlanta",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 529110 },
+  "byType": {
+    "grants": 5501644163,
+    "direct_payments": 1427615747,
+    "loans": 138770548,
+    "contracts": 2390195464,
+    "other_financial_assistance": 25244991,
+    "total": 9483470913
+  },
+  "perPerson": {
+    "grants": 10397.92,
+    "direct_payments": 2698.15,
+    "loans": 262.27,
+    "contracts": 4517.39,
+    "other_financial_assistance": 47.71,
+    "total": 17923.44
+  },
+  "grants": {
+    "total": 5501644163,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 1473780737 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 1336059748 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 935404474 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 672979189 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 541536128
+        },
+        { "code": "DOE", "name": "Department of Energy", "amount": 196727124 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 155530119 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 66371778 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 29673304 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 26247184 }
+      ],
+      "other": 67334378,
+      "total": 5501644163
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "11.035",
+          "name": "Broadband Equity, Access, and Deployment Program",
+          "amount": 1302214377
+        },
+        {
+          "code": "97.036",
+          "name": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+          "amount": 862215331
+        },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 622602242
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 417660981 },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 360250975
+        },
+        {
+          "code": "81.254",
+          "name": "Grid Infrastructure Deployment and Resilience",
+          "amount": 160296888
+        },
+        {
+          "code": "93.855",
+          "name": "Allergy and Infectious Diseases Research",
+          "amount": 87602666
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 75505631
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 58824066 },
+        {
+          "code": "93.825",
+          "name": "National Ebola Training and Education Center (NETEC)",
+          "amount": 52500000
+        },
+        { "code": "93.866", "name": "Aging Research", "amount": 52207801 },
+        {
+          "code": "47.070",
+          "name": "Computer and Information Science and Engineering",
+          "amount": 49892395
+        },
+        {
+          "code": "93.959",
+          "name": "Block Grants for Prevention and Treatment of Substance Abuse",
+          "amount": 49109132
+        },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 47647976 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 46338815
+        }
+      ],
+      "other": 1256774887,
+      "total": 5501644163
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 4136669691,
+        "local_government": 15647702,
+        "tribal_government": 681240,
+        "territory_government": 0,
+        "regional_organization": 200000,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 1348445530
+      },
+      "total": 5501644163,
+      "stateGovernmentShare": 0.7519,
+      "localGovernmentShare": 0.0028,
+      "memoPublicHigherEducation": 231513189
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

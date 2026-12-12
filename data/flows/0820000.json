@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0820000",
+  "placeKind": "city",
+  "name": "Denver",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 740613 },
+  "byType": {
+    "grants": 1482284901,
+    "direct_payments": 707563738,
+    "loans": 34004325,
+    "contracts": 1572202925,
+    "other_financial_assistance": 411965,
+    "total": 3796467854
+  },
+  "perPerson": {
+    "grants": 2001.43,
+    "direct_payments": 955.38,
+    "loans": 45.91,
+    "contracts": 2122.84,
+    "other_financial_assistance": 0.56,
+    "total": 5126.12
+  },
+  "grants": {
+    "total": 1482284901,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 547215287 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 224764398 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 149746163 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 125486066 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 109579180
+        },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 89322569 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 66969743 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 65652766 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 39394323 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 38689406 }
+      ],
+      "other": 25465000,
+      "total": 1482284901
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "66.046", "name": "Climate Pollution Reduction Grants", "amount": 199705797 },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 197112239 },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 181295389
+        },
+        { "code": "10.758", "name": "Affordable Rural Cooperative", "amount": 100542101 },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 63740314
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 60630460
+        },
+        { "code": "11.033", "name": "Middle Mile (Broadband) Grant Program", "amount": 41026066 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 37037686 },
+        {
+          "code": "81.117",
+          "name": "Energy Efficiency and Renewable Energy Information Dissemination, Outreach, Training and Technical Analysis/Assistance",
+          "amount": 36500000
+        },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 33722587 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 25903076
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 25807118
+        },
+        { "code": "10.618", "name": "Regional Agricultural Promotion Program", "amount": 24150000 },
+        { "code": "97.067", "name": "Homeland Security Grant Program", "amount": 23089619 },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 22014416 }
+      ],
+      "other": 410008033,
+      "total": 1482284901
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 721608746,
+        "local_government": 271105609,
+        "tribal_government": 442071,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 489128475
+      },
+      "total": 1482284901,
+      "stateGovernmentShare": 0.4868,
+      "localGovernmentShare": 0.1829,
+      "memoPublicHigherEducation": 8696677
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

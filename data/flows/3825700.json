@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3825700",
+  "placeKind": "city",
+  "name": "Fargo",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 136275 },
+  "byType": {
+    "grants": 64591153,
+    "direct_payments": 39499679,
+    "loans": -2123164,
+    "contracts": 321283029,
+    "other_financial_assistance": 3995269,
+    "total": 427245966
+  },
+  "perPerson": {
+    "grants": 473.98,
+    "direct_payments": 289.85,
+    "loans": -15.58,
+    "contracts": 2357.61,
+    "other_financial_assistance": 29.32,
+    "total": 3135.17
+  },
+  "grants": {
+    "total": 64591153,
+    "byAgency": {
+      "rows": [
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 17928596 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 14777040 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 10817187 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 10279054 },
+        { "code": "HUD", "name": "Department of Housing and Urban Development", "amount": 4833168 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 3199928 },
+        { "code": "ED", "name": "Department of Education", "amount": 951548 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 583976 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 571229 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 524539 }
+      ],
+      "other": 124888,
+      "total": 64591153
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "12.431", "name": "Basic Scientific Research", "amount": 7700000 },
+        {
+          "code": "10.001",
+          "name": "Agricultural Research Basic and Applied Research",
+          "amount": 6877771
+        },
+        { "code": "47.084", "name": "Technology, Innovation, and Partnerships", "amount": 6000000 },
+        { "code": "47.041", "name": "Engineering", "amount": 4438559 },
+        { "code": "10.511", "name": "Smith-Lever Extension Funding", "amount": 3710075 },
+        {
+          "code": "10.203",
+          "name": "Payments to Agricultural Experiment Stations Under the Hatch Act",
+          "amount": 3165875
+        },
+        {
+          "code": "12.401",
+          "name": "National Guard Military Operations and Maintenance (O&M) Projects",
+          "amount": 3117188
+        },
+        { "code": "93.224", "name": "Health Center Program", "amount": 2920260 },
+        {
+          "code": "20.701",
+          "name": "University Transportation Centers Program",
+          "amount": 2829545
+        },
+        {
+          "code": "10.310",
+          "name": "Agriculture and Food Research Initiative (AFRI) ",
+          "amount": 2678185
+        },
+        { "code": "47.083", "name": "Integrative Activities", "amount": 2319131 },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 2234587
+        },
+        { "code": "93.866", "name": "Aging Research", "amount": 1920890 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 1774532
+        },
+        {
+          "code": "47.076",
+          "name": "STEM Education (formerly Education and Human Resources)",
+          "amount": 1456665
+        }
+      ],
+      "other": 11447890,
+      "total": 64591153
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 3701164,
+        "local_government": 1108539,
+        "tribal_government": 20632,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 59760818
+      },
+      "total": 64591153,
+      "stateGovernmentShare": 0.0573,
+      "localGovernmentShare": 0.0172,
+      "memoPublicHigherEducation": 41591614
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

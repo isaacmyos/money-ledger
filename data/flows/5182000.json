@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5182000",
+  "placeKind": "city",
+  "name": "Virginia Beach",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 453737 },
+  "byType": {
+    "grants": 23220974,
+    "direct_payments": 148038444,
+    "loans": -771000,
+    "contracts": 7062086465,
+    "other_financial_assistance": 473245,
+    "total": 7233048128
+  },
+  "perPerson": {
+    "grants": 51.18,
+    "direct_payments": 326.26,
+    "loans": -1.7,
+    "contracts": 15564.27,
+    "other_financial_assistance": 1.04,
+    "total": 15941.06
+  },
+  "grants": {
+    "total": 23220974,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 11435706 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 6584587 },
+        { "code": "HUD", "name": "Department of Housing and Urban Development", "amount": 1804155 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 1499676 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 616428 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 555998 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 418550 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 258121 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 221992 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 50476 }
+      ],
+      "other": -224715,
+      "total": 23220974
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "84.041", "name": "Impact Aid", "amount": 9874900 },
+        {
+          "code": "97.025",
+          "name": "National Urban Search and Rescue (US&R) Response System",
+          "amount": 6516916
+        },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 1564005 },
+        { "code": "15.622", "name": "Sportfishing and Boating Safety Act", "amount": 1499676 },
+        { "code": "84.422", "name": "American History and Civics Education", "amount": 980000 },
+        {
+          "code": "10.334",
+          "name": "Enhancing Agricultural Opportunities for Military Veterans Competitive Grants Program",
+          "amount": 616428
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 580806 },
+        {
+          "code": "47.076",
+          "name": "STEM Education (formerly Education and Human Resources)",
+          "amount": 555998
+        },
+        {
+          "code": "81.128",
+          "name": "Energy Efficiency and Conservation Block Grant Program (EECBG) ",
+          "amount": 418550
+        },
+        {
+          "code": "12.031",
+          "name": "Improvement of Navy Ship Repair or Alterations Capability",
+          "amount": 221992
+        },
+        {
+          "code": "11.620",
+          "name": "Science, Technology, Business and/or Education Outreach",
+          "amount": 200000
+        },
+        {
+          "code": "14.249",
+          "name": "Section 8 Moderate Rehabilitation Single Room Occupancy",
+          "amount": 163837
+        },
+        { "code": "14.896", "name": "Family Self-Sufficiency Program", "amount": 70538 },
+        { "code": "11.457", "name": "Chesapeake Bay Studies", "amount": 58121 },
+        {
+          "code": "16.738",
+          "name": "Edward Byrne Memorial Justice Assistance Grant Program",
+          "amount": 51570
+        }
+      ],
+      "other": -152363,
+      "total": 23220974
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 1499676,
+        "local_government": 7135146,
+        "tribal_government": 37188,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 14548964
+      },
+      "total": 23220974,
+      "stateGovernmentShare": 0.0646,
+      "localGovernmentShare": 0.3073,
+      "memoPublicHigherEducation": 0
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

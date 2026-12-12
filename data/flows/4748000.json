@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4748000",
+  "placeKind": "city",
+  "name": "Memphis",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 609647 },
+  "byType": {
+    "grants": 338914893,
+    "direct_payments": 391931044,
+    "loans": -179670,
+    "contracts": 727378253,
+    "other_financial_assistance": 1066769,
+    "total": 1459111289
+  },
+  "perPerson": {
+    "grants": 555.92,
+    "direct_payments": 642.88,
+    "loans": -0.29,
+    "contracts": 1193.11,
+    "other_financial_assistance": 1.75,
+    "total": 2393.37
+  },
+  "grants": {
+    "total": 338914893,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 181307209 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 51275095 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 41238191
+        },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 20061791 },
+        { "code": "ED", "name": "Department of Education", "amount": 14650742 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 9472577 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 7719238 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 4461500 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 2883471 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 2440998 }
+      ],
+      "other": 3404081,
+      "total": 338914893
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 48576935
+        },
+        {
+          "code": "93.855",
+          "name": "Allergy and Infectious Diseases Research",
+          "amount": 31237549
+        },
+        {
+          "code": "66.616",
+          "name": "Environmental and Climate Justice Community Change Grants Program",
+          "amount": 19996791
+        },
+        { "code": "93.393", "name": "Cancer Cause and Prevention Research", "amount": 17399645 },
+        { "code": "93.395", "name": "Cancer Treatment Research", "amount": 15703603 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 14016892 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 12041998 },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 11874002
+        },
+        { "code": "93.396", "name": "Cancer Biology Research", "amount": 10550115 },
+        {
+          "code": "93.853",
+          "name": "Extramural Research Programs in the Neurosciences and Neurological Disorders",
+          "amount": 10153231
+        },
+        { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 9692563 },
+        {
+          "code": "14.218",
+          "name": "Community Development Block Grants/Entitlement Grants",
+          "amount": 7253210
+        },
+        {
+          "code": "93.847",
+          "name": "Diabetes, Digestive, and Kidney Diseases Extramural Research",
+          "amount": 7218359
+        },
+        { "code": "93.397", "name": "Cancer Centers Support Grants", "amount": 6702609 },
+        {
+          "code": "12.401",
+          "name": "National Guard Military Operations and Maintenance (O&M) Projects",
+          "amount": 5549423
+        }
+      ],
+      "other": 110947968,
+      "total": 338914893
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 6942327,
+        "local_government": 63743276,
+        "tribal_government": 132185,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 268097105
+      },
+      "total": 338914893,
+      "stateGovernmentShare": 0.0205,
+      "localGovernmentShare": 0.1881,
+      "memoPublicHigherEducation": 49233873
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

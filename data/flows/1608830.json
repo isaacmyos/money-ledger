@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1608830",
+  "placeKind": "city",
+  "name": "Boise",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 238429 },
+  "byType": {
+    "grants": 420680699,
+    "direct_payments": 132337013,
+    "loans": -47773490,
+    "contracts": 856137040,
+    "other_financial_assistance": 443326,
+    "total": 1361824588
+  },
+  "perPerson": {
+    "grants": 1764.39,
+    "direct_payments": 555.04,
+    "loans": -200.37,
+    "contracts": 3590.74,
+    "other_financial_assistance": 1.86,
+    "total": 5711.66
+  },
+  "grants": {
+    "total": 420680699,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 236162166 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 41071084
+        },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 31698587 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 28659319 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 15322919 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 12426490 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 12404009 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 11686084 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 9583432 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 8505083 }
+      ],
+      "other": 13161526,
+      "total": 420680699
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 63693008 },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 63673608
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 31349172
+        },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 26140287
+        },
+        {
+          "code": "47.076",
+          "name": "STEM Education (formerly Education and Human Resources)",
+          "amount": 13908336
+        },
+        { "code": "84.282", "name": "Charter Schools", "amount": 13585900 },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 10825506
+        },
+        { "code": "11.438", "name": "Pacific Salmon Treaty Program", "amount": 10241286 },
+        { "code": "64.015", "name": "Veterans State Nursing Home Care", "amount": 9907614 },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 8658249
+        },
+        {
+          "code": "93.959",
+          "name": "Block Grants for Prevention and Treatment of Substance Abuse",
+          "amount": 8338659
+        },
+        {
+          "code": "84.215",
+          "name": "Innovative Approaches to Literacy; Promise Neighborhoods; Full-Service Community Schools; and Congressionally Directed Spending for Elementary and Secondary Education Community Projects",
+          "amount": 8307073
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 8084228
+        },
+        { "code": "93.352", "name": "Construction Support", "amount": 8000000 },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 7728488 }
+      ],
+      "other": 128239285,
+      "total": 420680699
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 258640994,
+        "local_government": 40380188,
+        "tribal_government": 739319,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 120920198
+      },
+      "total": 420680699,
+      "stateGovernmentShare": 0.6148,
+      "localGovernmentShare": 0.096,
+      "memoPublicHigherEducation": 55436004
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4752004",
+  "placeKind": "city",
+  "name": "Nashville",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 745904 },
+  "byType": {
+    "grants": 2297588867,
+    "direct_payments": 509549419,
+    "loans": -6770843,
+    "contracts": 708744078,
+    "other_financial_assistance": 5438816,
+    "total": 3514550337
+  },
+  "perPerson": {
+    "grants": 3080.27,
+    "direct_payments": 683.13,
+    "loans": -9.08,
+    "contracts": 950.18,
+    "other_financial_assistance": 7.29,
+    "total": 4711.8
+  },
+  "grants": {
+    "total": 2297588867,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 936152257 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 654116955 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 368424528 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 83314119 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 74000499
+        },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 55138556 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 41517444 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 26772795 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 17686485 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 15976192 }
+      ],
+      "other": 24489037,
+      "total": 2297588867
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 350369797
+        },
+        {
+          "code": "97.036",
+          "name": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+          "amount": 310024343
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 288362763 },
+        { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 69522642 },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 67923945
+        },
+        { "code": "93.866", "name": "Aging Research", "amount": 53743748 },
+        {
+          "code": "93.855",
+          "name": "Allergy and Infectious Diseases Research",
+          "amount": 50166676
+        },
+        {
+          "code": "93.847",
+          "name": "Diabetes, Digestive, and Kidney Diseases Extramural Research",
+          "amount": 47089355
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 46456479
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 44238696 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 39059985
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 36945525
+        },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 34536281
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 27472066
+        },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 26601721 }
+      ],
+      "other": 805074845,
+      "total": 2297588867
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 1459009117,
+        "local_government": 49306562,
+        "tribal_government": 623424,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 788649764
+      },
+      "total": 2297588867,
+      "stateGovernmentShare": 0.635,
+      "localGovernmentShare": 0.0215,
+      "memoPublicHigherEducation": 33906180
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4513330",
+  "placeKind": "city",
+  "name": "Charleston",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 159423 },
+  "byType": {
+    "grants": 195555347,
+    "direct_payments": 141826640,
+    "loans": 875554,
+    "contracts": 423594829,
+    "other_financial_assistance": 1127336,
+    "total": 762979706
+  },
+  "perPerson": {
+    "grants": 1226.64,
+    "direct_payments": 889.62,
+    "loans": 5.49,
+    "contracts": 2657.05,
+    "other_financial_assistance": 7.07,
+    "total": 4785.88
+  },
+  "grants": {
+    "total": 195555347,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 139206186 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 26214465
+        },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 10000000 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 5772962 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 4538931 },
+        { "code": "ED", "name": "Department of Education", "amount": 3847409 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 1519149 },
+        {
+          "code": "NASA",
+          "name": "National Aeronautics and Space Administration",
+          "amount": 1381918
+        },
+        { "code": "DOD", "name": "Department of Defense", "amount": 1312457 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 924134 }
+      ],
+      "other": 837736,
+      "total": 195555347
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "93.279",
+          "name": "Drug Use and Addiction Research Programs",
+          "amount": 15619578
+        },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 14826596
+        },
+        { "code": "93.393", "name": "Cancer Cause and Prevention Research", "amount": 11341159 },
+        { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 10762954 },
+        { "code": "20.933", "name": "National Infrastructure Investments ", "amount": 10000000 },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 9426036 },
+        {
+          "code": "93.847",
+          "name": "Diabetes, Digestive, and Kidney Diseases Extramural Research",
+          "amount": 8571475
+        },
+        { "code": "93.273", "name": "Alcohol Research Programs", "amount": 8172622 },
+        { "code": "93.866", "name": "Aging Research", "amount": 6709201 },
+        {
+          "code": "93.865",
+          "name": "Child Health and Human Development Extramural Research",
+          "amount": 6637833
+        },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 5763849 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 5548429 },
+        {
+          "code": "47.076",
+          "name": "STEM Education (formerly Education and Human Resources)",
+          "amount": 5522110
+        },
+        { "code": "93.310", "name": "Trans-NIH Research Support", "amount": 5510427 },
+        { "code": "93.396", "name": "Cancer Biology Research", "amount": 5441026 }
+      ],
+      "other": 65702052,
+      "total": 195555347
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 7774094,
+        "local_government": 12321667,
+        "tribal_government": 420855,
+        "territory_government": 0,
+        "regional_organization": 210000,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 174828731
+      },
+      "total": 195555347,
+      "stateGovernmentShare": 0.0398,
+      "localGovernmentShare": 0.063,
+      "memoPublicHigherEducation": 137300248
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

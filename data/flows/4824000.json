@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4824000",
+  "placeKind": "city",
+  "name": "El Paso",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 683012 },
+  "byType": {
+    "grants": 39724697,
+    "direct_payments": 292807649,
+    "loans": 2534748,
+    "contracts": 909874611,
+    "other_financial_assistance": 598936,
+    "total": 1245540641
+  },
+  "perPerson": {
+    "grants": 58.16,
+    "direct_payments": 428.7,
+    "loans": 3.71,
+    "contracts": 1332.15,
+    "other_financial_assistance": 0.88,
+    "total": 1823.6
+  },
+  "grants": {
+    "total": 39724697,
+    "byAgency": {
+      "rows": [
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 21295568
+        },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 18222830 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 14911662 },
+        { "code": "ED", "name": "Department of Education", "amount": 13183054 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 11971505 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 3065931 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 1513116 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 1489756 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 1012000 },
+        {
+          "code": "NASA",
+          "name": "National Aeronautics and Space Administration",
+          "amount": 675536
+        }
+      ],
+      "other": -47616261,
+      "total": 39724697
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "64.015", "name": "Veterans State Nursing Home Care", "amount": 18222830 },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 11936258
+        },
+        { "code": "84.041", "name": "Impact Aid", "amount": 6978541 },
+        {
+          "code": "14.218",
+          "name": "Community Development Block Grants/Entitlement Grants",
+          "amount": 6441184
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 5090669
+        },
+        {
+          "code": "93.307",
+          "name": "Minority Health and Health Disparities Research ",
+          "amount": 4180880
+        },
+        { "code": "14.867", "name": "Indian Housing Block Grants", "amount": 4048062 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 3818699 },
+        { "code": "14.239", "name": "Home Investment Partnerships Program", "amount": 2727334 },
+        {
+          "code": "97.083",
+          "name": "Staffing for Adequate Fire and Emergency Response (SAFER)",
+          "amount": 2624613
+        },
+        { "code": "47.050", "name": "Geosciences", "amount": 2223858 },
+        {
+          "code": "93.104",
+          "name": "Comprehensive Community Mental Health Services for Children with Serious Emotional Disturbances (SED)",
+          "amount": 1945368
+        },
+        {
+          "code": "16.838",
+          "name": "Comprehensive Opioid, Stimulant, and Substance Use Program",
+          "amount": 1585504
+        },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 1424125 },
+        { "code": "93.859", "name": "Biomedical Research and Research Training", "amount": 1407851 }
+      ],
+      "other": -34931079,
+      "total": 39724697
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 18892415,
+        "local_government": -18287380,
+        "tribal_government": 4249326,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 34870336
+      },
+      "total": 39724697,
+      "stateGovernmentShare": 0.4756,
+      "localGovernmentShare": null,
+      "memoPublicHigherEducation": 5597777
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

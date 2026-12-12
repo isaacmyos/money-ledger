@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0137000",
+  "placeKind": "city",
+  "name": "Huntsville",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 233627 },
+  "byType": {
+    "grants": 148995578,
+    "direct_payments": 52577443,
+    "loans": 160554,
+    "contracts": 12681537973,
+    "other_financial_assistance": 470488,
+    "total": 12883742036
+  },
+  "perPerson": {
+    "grants": 637.75,
+    "direct_payments": 225.05,
+    "loans": 0.69,
+    "contracts": 54281.13,
+    "other_financial_assistance": 2.01,
+    "total": 55146.63
+  },
+  "grants": {
+    "total": 148995578,
+    "byAgency": {
+      "rows": [
+        {
+          "code": "NASA",
+          "name": "National Aeronautics and Space Administration",
+          "amount": 45363162
+        },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 24044911 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 23207865 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 19184872 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 14649980
+        },
+        { "code": "ED", "name": "Department of Education", "amount": 12415622 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 5186367 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 1629013 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 1412248 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 1368623 }
+      ],
+      "other": 532915,
+      "total": 148995578
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "43.001", "name": "Science", "amount": 44107357 },
+        { "code": "64.015", "name": "Veterans State Nursing Home Care", "amount": 24044911 },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 22214626
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 9878142 },
+        { "code": "47.083", "name": "Integrative Activities", "amount": 7207673 },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 6602637 },
+        { "code": "14.872", "name": "Public Housing Capital Fund", "amount": 5522146 },
+        { "code": "47.050", "name": "Geosciences", "amount": 5441099 },
+        {
+          "code": "47.070",
+          "name": "Computer and Information Science and Engineering",
+          "amount": 3240747
+        },
+        {
+          "code": "47.076",
+          "name": "STEM Education (formerly Education and Human Resources)",
+          "amount": 1457876
+        },
+        {
+          "code": "14.218",
+          "name": "Community Development Block Grants/Entitlement Grants",
+          "amount": 1375783
+        },
+        { "code": "84.047", "name": "TRIO Upward Bound", "amount": 1300390 },
+        {
+          "code": "20.930",
+          "name": "Payments for Small Community Air Service Development",
+          "amount": 1000000
+        },
+        {
+          "code": "93.696",
+          "name": "Certified Community Behavioral Health Clinic Expansion Grants",
+          "amount": 997738
+        },
+        {
+          "code": "93.213",
+          "name": "Research and Training in Complementary and Integrative Health",
+          "amount": 970285
+        }
+      ],
+      "other": 13634168,
+      "total": 148995578
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 24494893,
+        "local_government": 24457238,
+        "tribal_government": 426843,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 99616604
+      },
+      "total": 148995578,
+      "stateGovernmentShare": 0.1644,
+      "localGovernmentShare": 0.1641,
+      "memoPublicHigherEducation": 23577509
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0203000",
+  "placeKind": "city",
+  "name": "Anchorage",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 287155 },
+  "byType": {
+    "grants": 342191873,
+    "direct_payments": 130972919,
+    "loans": -2468102,
+    "contracts": 1657015472,
+    "other_financial_assistance": 56479,
+    "total": 2127768641
+  },
+  "perPerson": {
+    "grants": 1191.66,
+    "direct_payments": 456.11,
+    "loans": -8.6,
+    "contracts": 5770.46,
+    "other_financial_assistance": 0.2,
+    "total": 7409.83
+  },
+  "grants": {
+    "total": 342191873,
+    "byAgency": {
+      "rows": [
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 107593366 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 65546623
+        },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 33738140 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 31372058 },
+        { "code": "ED", "name": "Department of Education", "amount": 30874436 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 23671425 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 14683602 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 11712075 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 8340583 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 7017454 }
+      ],
+      "other": 7642111,
+      "total": 342191873
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "10.855",
+          "name": "Distance Learning and Telemedicine Grants",
+          "amount": 74878174
+        },
+        { "code": "14.867", "name": "Indian Housing Block Grants", "amount": 41443810 },
+        {
+          "code": "10.760",
+          "name": "Water and Waste Disposal Systems for Rural Communities",
+          "amount": 23890000
+        },
+        { "code": "20.823", "name": "Port Infrastructure Development Program", "amount": 19779425 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 15121883 },
+        { "code": "11.472", "name": "Cooperative Research Program", "amount": 15035027 },
+        {
+          "code": "81.087",
+          "name": "Renewable Energy Research and Development",
+          "amount": 14600000
+        },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 10673964 },
+        { "code": "84.356", "name": "Alaska Native Educational Programs", "amount": 10449346 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 9797000
+        },
+        {
+          "code": "97.083",
+          "name": "Staffing for Adequate Fire and Emergency Response (SAFER)",
+          "amount": 6825908
+        },
+        {
+          "code": "10.859",
+          "name": "Assistance to High Energy Cost Communities",
+          "amount": 6570857
+        },
+        { "code": "11.441", "name": "Regional Fishery Management Councils", "amount": 6270320 },
+        { "code": "66.202", "name": "Congressionally Mandated Projects", "amount": 6100000 },
+        {
+          "code": "84.411",
+          "name": "Education Innovation and Research (formerly Investing in Innovation (i3) Fund)",
+          "amount": 5812228
+        }
+      ],
+      "other": 74943931,
+      "total": 342191873
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 22678353,
+        "local_government": 22593763,
+        "tribal_government": 76379698,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 220540059
+      },
+      "total": 342191873,
+      "stateGovernmentShare": 0.0663,
+      "localGovernmentShare": 0.066,
+      "memoPublicHigherEducation": 9509889
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

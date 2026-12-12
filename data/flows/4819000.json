@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4819000",
+  "placeKind": "city",
+  "name": "Dallas",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 1329491 },
+  "byType": {
+    "grants": 628032064,
+    "direct_payments": 731475174,
+    "loans": -24904647,
+    "contracts": 849008534,
+    "other_financial_assistance": 1009924,
+    "total": 2184621049
+  },
+  "perPerson": {
+    "grants": 472.39,
+    "direct_payments": 550.19,
+    "loans": -18.73,
+    "contracts": 638.6,
+    "other_financial_assistance": 0.76,
+    "total": 1643.2
+  },
+  "grants": {
+    "total": 628032064,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 363253001 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 119085993 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 65329792
+        },
+        { "code": "ED", "name": "Department of Education", "amount": 29698996 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 15661100 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 11987460 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 8662181 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 7660179 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 5183781 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 2184164 }
+      ],
+      "other": -674583,
+      "total": 628032064
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 119130117
+        },
+        { "code": "93.600", "name": "Head Start", "amount": 61582378 },
+        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 35275668 },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 33394461
+        },
+        {
+          "code": "93.855",
+          "name": "Allergy and Infectious Diseases Research",
+          "amount": 26443207
+        },
+        { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 25349705 },
+        {
+          "code": "93.847",
+          "name": "Diabetes, Digestive, and Kidney Diseases Extramural Research",
+          "amount": 20177377
+        },
+        { "code": "14.850", "name": "Public Housing Operating Fund", "amount": 19653572 },
+        {
+          "code": "93.853",
+          "name": "Extramural Research Programs in the Neurosciences and Neurological Disorders",
+          "amount": 18916505
+        },
+        { "code": "93.866", "name": "Aging Research", "amount": 17086960 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 14934172 },
+        { "code": "93.395", "name": "Cancer Treatment Research", "amount": 14002896 },
+        {
+          "code": "84.411",
+          "name": "Education Innovation and Research (formerly Investing in Innovation (i3) Fund)",
+          "amount": 13990544
+        },
+        { "code": "93.396", "name": "Cancer Biology Research", "amount": 13940904 },
+        {
+          "code": "93.255",
+          "name": "Children's Hospitals Graduate Medical Education Payment Program",
+          "amount": 13611475
+        }
+      ],
+      "other": 180542123,
+      "total": 628032064
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 8739381,
+        "local_government": 131634723,
+        "tribal_government": 1106686,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 486551274
+      },
+      "total": 628032064,
+      "stateGovernmentShare": 0.0139,
+      "localGovernmentShare": 0.2096,
+      "memoPublicHigherEducation": 259721977
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

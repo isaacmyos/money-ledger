@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0541000",
+  "placeKind": "city",
+  "name": "Little Rock",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 206427 },
+  "byType": {
+    "grants": 1785545829,
+    "direct_payments": 97922883,
+    "loans": 1766363,
+    "contracts": 61541808,
+    "other_financial_assistance": 473220,
+    "total": 1947250103
+  },
+  "perPerson": {
+    "grants": 8649.77,
+    "direct_payments": 474.37,
+    "loans": 8.56,
+    "contracts": 298.13,
+    "other_financial_assistance": 2.29,
+    "total": 9433.12
+  },
+  "grants": {
+    "total": 1785545829,
+    "byAgency": {
+      "rows": [
+        { "code": "DOC", "name": "Department of Commerce", "amount": 1031038632 },
+        { "code": "ED", "name": "Department of Education", "amount": 482373886 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 67687817 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 61526655 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 60452204
+        },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 24175019 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 12517879 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 11173210 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 10857463 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 8782488 }
+      ],
+      "other": 14960576,
+      "total": 1785545829
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "11.035",
+          "name": "Broadband Equity, Access, and Deployment Program",
+          "amount": 1019303995
+        },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 175299239
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 137906908 },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 45392926
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 41328155
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 40286298
+        },
+        { "code": "84.282", "name": "Charter Schools", "amount": 30990882 },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 23479922
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 17450476
+        },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 15853503
+        },
+        {
+          "code": "84.424",
+          "name": "Student Support and Academic Enrichment Program",
+          "amount": 12881397
+        },
+        { "code": "64.015", "name": "Veterans State Nursing Home Care", "amount": 12517878 },
+        {
+          "code": "84.287",
+          "name": "Twenty-First Century Community Learning Centers",
+          "amount": 12260912
+        },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 11653036 },
+        { "code": "81.086", "name": "Conservation Research and Development", "amount": 11250000 }
+      ],
+      "other": 177690302,
+      "total": 1785545829
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 1567516201,
+        "local_government": 87858305,
+        "tribal_government": 0,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 130171323
+      },
+      "total": 1785545829,
+      "stateGovernmentShare": 0.8779,
+      "localGovernmentShare": 0.0492,
+      "memoPublicHigherEducation": 55090941
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

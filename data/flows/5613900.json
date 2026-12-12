@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5613900",
+  "placeKind": "city",
+  "name": "Cheyenne",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 66507 },
+  "byType": {
+    "grants": 188544108,
+    "direct_payments": 30179186,
+    "loans": 269742,
+    "contracts": 136836970,
+    "other_financial_assistance": 200554,
+    "total": 356030560
+  },
+  "perPerson": {
+    "grants": 2834.95,
+    "direct_payments": 453.77,
+    "loans": 4.06,
+    "contracts": 2057.48,
+    "other_financial_assistance": 3.02,
+    "total": 5353.28
+  },
+  "grants": {
+    "total": 188544108,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 137437197 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 22476113 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 7350919 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 6648083 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 5251486 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 4430705 },
+        { "code": "HUD", "name": "Department of Housing and Urban Development", "amount": 3184885 },
+        { "code": "IMLS", "name": "Institute of Museum and Library Services", "amount": 1219133 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 445927 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 178916 }
+      ],
+      "other": -79256,
+      "total": 188544108
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 46410843
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 39319361 },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 12000000
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 10809220
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 7102374
+        },
+        {
+          "code": "84.424",
+          "name": "Student Support and Academic Enrichment Program",
+          "amount": 6715072
+        },
+        {
+          "code": "84.287",
+          "name": "Twenty-First Century Community Learning Centers",
+          "amount": 6546004
+        },
+        { "code": "97.067", "name": "Homeland Security Grant Program", "amount": 6000628 },
+        {
+          "code": "11.032",
+          "name": "State Digital Equity Planning and Capacity Grant",
+          "amount": 5251486
+        },
+        { "code": "84.371", "name": "Comprehensive Literacy Development", "amount": 4890603 },
+        {
+          "code": "97.137",
+          "name": "State and Local Cybersecurity Grant Program Tribal Cybersecurity Grant Program",
+          "amount": 4454510
+        },
+        {
+          "code": "93.959",
+          "name": "Block Grants for Prevention and Treatment of Substance Abuse",
+          "amount": 3819421
+        },
+        {
+          "code": "84.369",
+          "name": "Grants for State Assessments and Related Activities",
+          "amount": 3370825
+        },
+        { "code": "97.008", "name": "Non-Profit Security Program", "amount": 3264595 },
+        { "code": "20.600", "name": "State and Community Highway Safety", "amount": 3017025 }
+      ],
+      "other": 25572141,
+      "total": 188544108
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 179241419,
+        "local_government": 1400633,
+        "tribal_government": 0,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 7902056
+      },
+      "total": 188544108,
+      "stateGovernmentShare": 0.9507,
+      "localGovernmentShare": 0.0074,
+      "memoPublicHigherEducation": -119085
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

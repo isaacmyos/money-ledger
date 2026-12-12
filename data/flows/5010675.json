@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5010675",
+  "placeKind": "city",
+  "name": "Burlington",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 44019 },
+  "byType": {
+    "grants": 96725942,
+    "direct_payments": 64470367,
+    "loans": 0,
+    "contracts": 24493153,
+    "other_financial_assistance": 213716,
+    "total": 185903178
+  },
+  "perPerson": {
+    "grants": 2197.37,
+    "direct_payments": 1464.6,
+    "loans": 0,
+    "contracts": 556.42,
+    "other_financial_assistance": 4.86,
+    "total": 4223.25
+  },
+  "grants": {
+    "total": 96725942,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 35642569 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 21351876 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 18504085 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 8922951 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 3000000 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 1839541 },
+        {
+          "code": "NASA",
+          "name": "National Aeronautics and Space Administration",
+          "amount": 1511940
+        },
+        { "code": "USAID", "name": "Agency for International Development", "amount": 1500000 },
+        { "code": "ED", "name": "Department of Education", "amount": 1469481 },
+        { "code": "HUD", "name": "Department of Housing and Urban Development", "amount": 1245780 }
+      ],
+      "other": 1737719,
+      "total": 96725942
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "10.215",
+          "name": "Sustainable Agriculture Research and Education",
+          "amount": 10809727
+        },
+        {
+          "code": "12.420",
+          "name": "Military Medical Research and Development",
+          "amount": 8491997
+        },
+        { "code": "47.083", "name": "Integrative Activities", "amount": 8490860 },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 6489640
+        },
+        {
+          "code": "10.001",
+          "name": "Agricultural Research Basic and Applied Research",
+          "amount": 5381349
+        },
+        { "code": "93.279", "name": "Drug Use and Addiction Research Programs", "amount": 5203212 },
+        { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 4195111 },
+        { "code": "93.393", "name": "Cancer Cause and Prevention Research", "amount": 3551131 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 3489641 },
+        { "code": "93.855", "name": "Allergy and Infectious Diseases Research", "amount": 3426789 },
+        { "code": "66.202", "name": "Congressionally Mandated Projects", "amount": 3000000 },
+        { "code": "93.866", "name": "Aging Research", "amount": 2197304 },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 2195037
+        },
+        { "code": "47.074", "name": "Biological Sciences", "amount": 2067070 },
+        { "code": "10.511", "name": "Smith-Lever Extension Funding", "amount": 2059041 }
+      ],
+      "other": 25678033,
+      "total": 96725942
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": -2532746,
+        "local_government": 2301143,
+        "tribal_government": 171420,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 96786125
+      },
+      "total": 96725942,
+      "stateGovernmentShare": null,
+      "localGovernmentShare": 0.0238,
+      "memoPublicHigherEducation": 73405808
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

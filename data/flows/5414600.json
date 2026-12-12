@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5414600",
+  "placeKind": "city",
+  "name": "Charleston",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 46117 },
+  "byType": {
+    "grants": 522366407,
+    "direct_payments": 106624065,
+    "loans": -1505263,
+    "contracts": 46827535,
+    "other_financial_assistance": 1364656,
+    "total": 675677400
+  },
+  "perPerson": {
+    "grants": 11326.98,
+    "direct_payments": 2312.03,
+    "loans": -32.64,
+    "contracts": 1015.41,
+    "other_financial_assistance": 29.59,
+    "total": 14651.37
+  },
+  "grants": {
+    "total": 522366407,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 275705415 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 71003968 },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 64600439 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 41300646
+        },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 22084093 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 20823358 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 9011588 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 5614345 },
+        { "code": "NSF", "name": "National Science Foundation", "amount": 4124132 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 3905142 }
+      ],
+      "other": 4193281,
+      "total": 522366407
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 112320913
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 90101617 },
+        {
+          "code": "97.036",
+          "name": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+          "amount": 42902546
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 34399587
+        },
+        { "code": "93.788", "name": "Opioid STR", "amount": 20109269 },
+        {
+          "code": "84.126",
+          "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
+          "amount": 17894700
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 15974472
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 15684007
+        },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 12678360
+        },
+        {
+          "code": "11.032",
+          "name": "State Digital Equity Planning and Capacity Grant",
+          "amount": 9011588
+        },
+        {
+          "code": "84.424",
+          "name": "Student Support and Academic Enrichment Program",
+          "amount": 8704809
+        },
+        {
+          "code": "84.287",
+          "name": "Twenty-First Century Community Learning Centers",
+          "amount": 8218131
+        },
+        {
+          "code": "93.959",
+          "name": "Block Grants for Prevention and Treatment of Substance Abuse",
+          "amount": 7791125
+        },
+        { "code": "97.039", "name": "Hazard Mitigation Grant", "amount": 7162562 },
+        {
+          "code": "16.838",
+          "name": "Comprehensive Opioid, Stimulant, and Substance Use Program",
+          "amount": 6970541
+        }
+      ],
+      "other": 112442180,
+      "total": 522366407
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 462239512,
+        "local_government": 21690296,
+        "tribal_government": 58588,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 38378011
+      },
+      "total": 522366407,
+      "stateGovernmentShare": 0.8849,
+      "localGovernmentShare": 0.0415,
+      "memoPublicHigherEducation": 3510000
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

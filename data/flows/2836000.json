@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2836000",
+  "placeKind": "city",
+  "name": "Jackson",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 141196 },
+  "byType": {
+    "grants": 847986872,
+    "direct_payments": 114194657,
+    "loans": 279327,
+    "contracts": 85236035,
+    "other_financial_assistance": 947068,
+    "total": 1048643959
+  },
+  "perPerson": {
+    "grants": 6005.74,
+    "direct_payments": 808.77,
+    "loans": 1.98,
+    "contracts": 603.67,
+    "other_financial_assistance": 6.71,
+    "total": 7426.87
+  },
+  "grants": {
+    "total": 847986872,
+    "byAgency": {
+      "rows": [
+        { "code": "ED", "name": "Department of Education", "amount": 505664352 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 182462721
+        },
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 42410076 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 18656845 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 18302406 },
+        { "code": "DOJ", "name": "Department of Justice", "amount": 17507548 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 14248668 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 12341054 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 10193126 },
+        { "code": "VA", "name": "Department of Veterans Affairs", "amount": 8461198 }
+      ],
+      "other": 17738878,
+      "total": 847986872
+    },
+    "byProgram": {
+      "rows": [
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 236385009
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 159041947
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 144452859 },
+        { "code": "93.600", "name": "Head Start", "amount": 31715274 },
+        {
+          "code": "84.367",
+          "name": "Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants)",
+          "amount": 29047304
+        },
+        { "code": "84.031", "name": "Higher Education Institutional Aid", "amount": 20463597 },
+        {
+          "code": "84.424",
+          "name": "Student Support and Academic Enrichment Program",
+          "amount": 17570262
+        },
+        {
+          "code": "84.287",
+          "name": "Twenty-First Century Community Learning Centers",
+          "amount": 16725996
+        },
+        {
+          "code": "81.042",
+          "name": "Weatherization Assistance for Low-Income Persons",
+          "amount": 14039493
+        },
+        {
+          "code": "93.243",
+          "name": "Substance Abuse and Mental Health Services Projects of Regional and National Significance",
+          "amount": 11815089
+        },
+        {
+          "code": "11.032",
+          "name": "State Digital Equity Planning and Capacity Grant",
+          "amount": 10752091
+        },
+        {
+          "code": "93.859",
+          "name": "Biomedical Research and Research Training",
+          "amount": 9736320
+        },
+        { "code": "16.575", "name": "Crime Victim Assistance", "amount": 9593587 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 9317388 },
+        { "code": "14.239", "name": "Home Investment Partnerships Program", "amount": 9055977 }
+      ],
+      "other": 118274679,
+      "total": 847986872
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 683393543,
+        "local_government": 11550883,
+        "tribal_government": 394395,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 152648051
+      },
+      "total": 847986872,
+      "stateGovernmentShare": 0.8059,
+      "localGovernmentShare": 0.0136,
+      "memoPublicHigherEducation": 56690988
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
+  ]
+}

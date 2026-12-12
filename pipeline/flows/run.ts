@@ -74,13 +74,21 @@ async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
   return out;
 }
 
+/**
+ * USAspending's place-of-performance city where it differs from our city name. Awards in New
+ * York City are recorded as "New York" (and some under borough or neighborhood names, which are
+ * missed; see the city note).
+ */
+const AWARD_CITY_NAMES: Record<string, string> = { "3651000": "New York" };
+
+const awardCity = (place: PlaceRef): string =>
+  AWARD_CITY_NAMES[place.id] ?? place.name.replace(/ (city|town|village|CDP)$/, "");
+
 const location = (place: PlaceRef): NonNullable<Filters["place_of_performance_locations"]> => [
   {
     country: "USA",
     state: place.stateCode,
-    ...(place.kind === "city"
-      ? { city: place.name.replace(/ (city|town|village|CDP)$/i, "") }
-      : {}),
+    ...(place.kind === "city" ? { city: awardCity(place) } : {}),
   },
 ];
 
@@ -248,6 +256,9 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[]): Promise<void>
       );
       typeCents[type] = sumOf(rows.map((row) => row.cents));
     }
+    // A name USAspending doesn't know returns nothing rather than an error.
+    if (typeCents.grants <= 0)
+      throw new Error(`${city.name}: no grants match "${awardCity(city)}"`);
     const detail = await grantsDetail(ctx, city, typeCents.grants);
     const recipientCents = {} as TagCents;
     for (const [group, tag] of Object.entries(GOVERNMENT_TAGS)) {
