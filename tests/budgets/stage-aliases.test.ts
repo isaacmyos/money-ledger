@@ -134,6 +134,21 @@ describe("stage-label aliases", () => {
     expect(aliasStage("Revised Budget 2026-27")).toBeNull();
   });
 
+  it("read a Connecticut budget act's year column as adopted, and only with the act named", () => {
+    expect(aliasStage("Public Act No. 25-168: 2025-2026")).toBe("adopted");
+    expect(aliasStage("Special Act No. 21-15: 2022-2023")).toBe("adopted");
+    expect(stageProblems("adopted", "Public Act No. 25-168: 2025-2026")).toEqual([]);
+    expect(stageProblems("proposed", "Public Act No. 25-168: 2025-2026").join("\n")).toMatch(
+      /does not name the proposed stage/,
+    );
+    // The bare header is the same in the Governor's bill and the act, and names no stage.
+    expect(aliasStage("2025-2026")).toBeNull();
+    expect(aliasStage("Public Act No. 25-168: Actual 2024-2025")).toBeNull();
+    // The Governor's bill is named by the general stage words, without an alias.
+    expect(aliasStage("Governor's Budget, Section C: 2025-2026")).toBeNull();
+    expect(stageProblems("proposed", "Governor's Budget, Section C: 2025-2026")).toEqual([]);
+  });
+
   it("name only their own stage", () => {
     expect(stageProblems("adopted", "Governor's Rec 2026").join("\n")).toMatch(
       /is not a adopted column/,

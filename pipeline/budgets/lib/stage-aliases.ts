@@ -69,6 +69,16 @@ export const STAGE_ALIASES: readonly StageAlias[] = [
     meaning:
       "The Governor's May Revision of the proposed budget, before the Legislature acts (not a revised enacted budget)",
   },
+  // Connecticut's budget acts head their two columns with the bare fiscal year ("2025-2026"). The
+  // Connecticut place file records each column as "<act>: <column header>"; a bill receives a Public
+  // Act or Special Act number only once both chambers have passed it, so the act names the stage.
+  {
+    pattern: /^(Public|Special) Act No\. \d{2}-\d{1,3}: (19|20)\d{2}-(19|20)\d{2}$/,
+    stage: "adopted",
+    publisher: "Connecticut General Assembly",
+    meaning:
+      "A fiscal year's column of the appropriation sections of an enacted Connecticut budget act (public or special act)",
+  },
 ];
 
 /** The stage a column header names through an approved alias, or null. */

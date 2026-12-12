@@ -467,13 +467,14 @@ function lineFrom(original: string, name: string, amount: number, receipt: Budge
 function derivedTotal(stage: Stage, what: string, lines: BudgetLine[]): BudgetValue {
   const amount = lines.reduce((sum, l) => sum + l.amount, 0);
   const first = lines[0];
-  if (!first) throw new Error(`${what}: no lines`);
+  const last = lines.at(-1);
+  if (!first || !last) throw new Error(`${what}: no lines`);
   return {
     amount,
     receipt: {
       doc: first.receipt.doc,
-      page: null,
-      pageLabel: "sum of the fund totals printed in the bill",
+      page: first.receipt.page,
+      pageLabel: `sum of the fund totals printed from ${first.receipt.pageLabel} to ${last.receipt.pageLabel}`,
       table: what,
       row: null,
       column: first.receipt.column,
