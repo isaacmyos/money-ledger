@@ -1,5 +1,6 @@
 // Plain words for every field. One place, so the same category is named the same way on every
 // page. "list" is the label in a list; "phrase" is the lower-case form used inside a sentence.
+import { possessive } from "./names.ts";
 import type {
   FederalFunction,
   RevenueSource,
@@ -36,7 +37,10 @@ export const SPENDING_LABELS: Record<SpendingFunction, Label> = {
   utilities: l("Utilities", "utilities"),
   interest_on_debt: l("Interest on debt", "interest on debt"),
   government_administration: l("Administration and courts", "administration and courts"),
-  other: l("Other", "other services"),
+  other: l(
+    "Other: airports, libraries, general aid to local governments and more",
+    "other services",
+  ),
 };
 
 export const REVENUE_LABELS: Record<RevenueSource, Label> = {
@@ -44,14 +48,17 @@ export const REVENUE_LABELS: Record<RevenueSource, Label> = {
   sales_tax: l("General sales taxes", "sales taxes"),
   individual_income_tax: l("Individual income taxes", "income taxes"),
   corporate_income_tax: l("Corporate income taxes", "corporate income taxes"),
-  other_taxes: l("Other taxes: fuel, tobacco, licenses and more", "other taxes"),
+  other_taxes: l(
+    "Other taxes: fuel, tobacco, oil and gas, licenses and more",
+    "fuel, license and other taxes",
+  ),
   federal_aid: l("Federal aid paid directly", "federal aid"),
-  state_aid: l("Aid from the state", "aid from the state"),
+  state_aid: l("Aid from the state", "state aid"),
   local_aid: l("Payments from local governments", "payments from local governments"),
   charges_fees: l("Charges and fees: tuition, tolls and more", "charges and fees"),
   utility_revenue: l("Utility revenue", "utility revenue"),
   insurance_trust_revenue: l("Pension and insurance funds", "pension and insurance funds"),
-  other_revenue: l("Other revenue: interest, lottery and more", "other revenue"),
+  other_revenue: l("Other revenue: interest, rents, fines and more", "interest and other revenue"),
 };
 
 /**
@@ -59,10 +66,28 @@ export const REVENUE_LABELS: Record<RevenueSource, Label> = {
  * different kinds (Minneapolis's other taxes are lodging, entertainment and franchise taxes).
  */
 const CITY_REVENUE_LABELS: Partial<Record<RevenueSource, Label>> = {
-  other_taxes: l("Other taxes: hotel, utility, franchise and more", "other taxes"),
+  other_taxes: l(
+    "Other taxes: hotel, utility, franchise and more",
+    "hotel, franchise and other taxes",
+  ),
   charges_fees: l("Charges and fees: sewer, trash, parking and more", "charges and fees"),
-  other_revenue: l("Other revenue: interest, fines, rents and more", "other revenue"),
+  other_revenue: l("Other revenue: interest, fines, rents and more", "interest and other revenue"),
 };
+
+/**
+ * Spending labels written for states that don't fit a city: no city runs Medicaid, and a city
+ * runs jails, not prisons.
+ */
+const CITY_SPENDING_LABELS: Partial<Record<SpendingFunction, Label>> = {
+  public_welfare: l("Public welfare and social services", "welfare and social services"),
+  corrections: l("Jails and corrections", "jails and corrections"),
+  // Census's "other" for a city includes its airport, where it runs one (Dallas, Charlotte).
+  other: l("Other: airports, libraries, parking and more", "other services"),
+};
+
+export function spendingLabel(fn: SpendingFunction, kind: "state" | "city" | "federal"): Label {
+  return (kind === "city" ? CITY_SPENDING_LABELS[fn] : undefined) ?? SPENDING_LABELS[fn];
+}
 
 export function revenueLabel(source: RevenueSource, kind: "state" | "city" | "federal"): Label {
   return (kind === "city" ? CITY_REVENUE_LABELS[source] : undefined) ?? REVENUE_LABELS[source];
@@ -152,13 +177,16 @@ export function sentenceCase(name: string): string {
 export const SCOPE_LABELS: Record<Scope, { short: string; who: (name: string) => string }> = {
   state_government: {
     short: "State government",
-    who: (name) => `${name}'s state government`,
+    who: (name) => `${possessive(name)} state government`,
   },
   state_and_local: {
     short: "State and local",
-    who: (name) => `${name}'s state and local governments`,
+    who: (name) => `${possessive(name)} state and local governments`,
   },
-  city_government: { short: "City government", who: (name) => `${name}'s city government` },
+  city_government: {
+    short: "City government",
+    who: (name) => `${possessive(name)} city government`,
+  },
   federal: { short: "Federal government", who: () => "The federal government" },
 };
 
@@ -197,7 +225,7 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
   "debt-outstanding": {
     term: "debt outstanding",
     definition:
-      "Everything a government owed on its bonds and other borrowing at the end of the fiscal year, including debt of the utilities and transit systems it runs. It doesn't include promises like future pensions.",
+      "Everything a government owed on its bonds and other borrowing at the end of the fiscal year, including debt of any utilities or transit systems it runs. It doesn't include promises like future pensions.",
   },
   "debt-held-by-the-public": {
     term: "debt held by the public",

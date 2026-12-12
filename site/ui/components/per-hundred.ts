@@ -1,7 +1,8 @@
 // "Of every $100": one whole split into its biggest parts. Six named parts and "Everything else",
-// in whole dollars that always add up to exactly $100. Geometry uses exact shares; only the
-// words are rounded.
-import { dollarsOfHundred, splitTop, type Part } from "../categories.ts";
+// in whole dollars that always add up to exactly $100, rounded the same way as the category list
+// (categories.ts), so the two never show different numbers for one row. Geometry uses exact
+// shares; only the words are rounded.
+import { splitTop, type Part } from "../categories.ts";
 import { esc, heading, num, pct, type HeadingLevel } from "../html.ts";
 import { splitNotes } from "./split-notes.ts";
 
@@ -25,18 +26,22 @@ export function perHundredBar(p: PerHundredProps): string {
   const items = split.top.map((s, i) => ({
     label: s.label,
     share: s.share,
+    whole: s.whole,
     tone: `seg-${i + 1}`,
     note: "",
   }));
-  if (split.restShare !== null) {
+  // "Everything else" that rounds to no dollars at all (one tiny leftover) stays out of the bar:
+  // the six rows already make $100, and the list below names it.
+  if (split.restShare !== null && (split.restWhole ?? 0) > 0) {
     items.push({
       label: "Everything else",
       share: split.restShare,
+      whole: split.restWhole ?? 0,
       tone: "seg-rest",
       note: split.restNote,
     });
   }
-  const whole = dollarsOfHundred(items.map((i) => i.share));
+  const whole = items.map((i) => i.whole);
   let start = 0;
   const rects: string[] = [];
   const gaps: string[] = [];

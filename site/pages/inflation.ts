@@ -4,7 +4,12 @@
 import { fiscalYearIndex, type FiscalYearShape } from "../../pipeline/prices/schema.ts";
 import type { Amount } from "../../schema/types.ts";
 import { dollarsToggle } from "../ui/components/dollars-toggle.ts";
-import { trendChart, type TrendPoint } from "../ui/components/trend-chart.ts";
+import {
+  chartNotes,
+  trendChart,
+  type ChartNote,
+  type TrendPoint,
+} from "../ui/components/trend-chart.ts";
 import { compare, date, fiscalYear, money, type Comparison, MONTHS } from "../ui/format.ts";
 import type { HeadingLevel } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
@@ -95,6 +100,10 @@ export interface TrendPairProps {
   description?: string;
   fy: FiscalYearShape;
   level?: HeadingLevel;
+  /** Notes on years shown: marked on the chart and listed under it. */
+  notes?: readonly ChartNote[];
+  /** Trusted HTML under the chart in place of the notes list, such as a pointer to it. */
+  after?: string;
 }
 
 /**
@@ -112,17 +121,20 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
     points: p.points,
     valueLabel: p.valueLabel,
     level: p.level ?? 3,
+    notes: p.notes,
   });
+  const under = p.after ?? chartNotes(p.notes);
   const d = deflator(data, p.fy, last);
   if (d === null) {
-    return trendChart({
+    return `${trendChart({
       id: p.id,
       title: p.title,
       description: `${lead}In each year's dollars, not adjusted for inflation.`,
       points: p.points,
       valueLabel: p.valueLabel,
       level: p.level ?? 3,
-    });
+      notes: p.notes,
+    })}${under}`;
   }
   // The full story of a month BLS never published lives in the prices receipt, once; under each
   // chart title it is one short clause, so a page of charts doesn't repeat a paragraph.
@@ -137,13 +149,14 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
     })),
     valueLabel: `${p.valueLabel}, ${d.label}`,
     level: p.level ?? 3,
+    notes: p.notes,
   });
-  return dollarsToggle({
+  return `${dollarsToggle({
     adjusted,
     actual,
     adjustedLabel: `In ${d.label}`,
     note: d.chip(d.gapNote(years)),
-  });
+  })}${under}`;
 }
 
 export interface Dated {
@@ -162,14 +175,16 @@ export function realChange(
   now: Dated,
   before: Dated,
   baselineLabel: string,
+  /** What is compared, when the words around it don't say: "per resident". */
+  measure?: string,
 ): Comparison | null {
-  const nominal = compare(now.amount, before.amount, baselineLabel);
+  const nominal = compare(now.amount, before.amount, baselineLabel, measure);
   const d = deflator(data, fy, now.year);
   const adjusted = d?.adjust({ kind: "value", amount: before.amount }, before.year);
   if (d === null || adjusted?.kind !== "value") {
     return nominal === null ? null : { ...nominal, text: `${nominal.text}, before inflation` };
   }
-  return withDetail(compare(now.amount, adjusted.amount, baselineLabel), nominal, {
+  return withDetail(compare(now.amount, adjusted.amount, baselineLabel, measure), nominal, {
     baselineLabel,
     now: now.amount,
     before: before.amount,

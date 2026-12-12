@@ -223,7 +223,14 @@ describe("state evidence pages", () => {
         expect(html.match(/<li class="tr-item/g), path).toHaveLength(16);
         const dated = (html.match(/Checked <time/g) ?? []).length;
         const volcker = (html.match(/From the Volcker Alliance's 2021 report/g) ?? []).length;
-        expect(dated + volcker, path).toBe(16);
+        // A criterion we haven't checked, with nothing to link, carries no check date (QA states-a).
+        const unchecked = html
+          .split('<li class="tr-item')
+          .slice(1)
+          .filter(
+            (item) => item.includes("tr-item--unknown") && !item.includes("tr-item-receipt"),
+          ).length;
+        expect(dated + volcker + unchecked, path).toBe(16);
       }
     });
   }

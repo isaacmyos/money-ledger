@@ -79,3 +79,23 @@ export function receiptWords(e: Evidence): string {
 
 /** "Washington", but "the District" in running text. */
 export const subject = (name: string): string => (/^District\b/.test(name) ? "the District" : name);
+
+/**
+ * How much we could answer, in words that never count a "No" as a gap or as a "Yes": "We could
+ * answer 15 of the 16 criteria; 2 of the answers are no." (reviews states-b P2, states-c 3).
+ */
+export function answeredWords(evidence: readonly Evidence[]): string {
+  const answered = evidence.filter((e) => e.value !== "unknown").length;
+  const no = evidence.filter((e) => e.value === "no").length;
+  const of =
+    answered === evidence.length
+      ? `all ${evidence.length}`
+      : `${answered} of the ${evidence.length}`;
+  const noWords =
+    no === 0
+      ? "none of the answers is no"
+      : no === 1
+        ? "1 of the answers is no"
+        : `${no} of the answers are no`;
+  return `We could answer ${of} criteria; ${noWords}.`;
+}

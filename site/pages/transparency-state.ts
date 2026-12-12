@@ -11,6 +11,8 @@ import {
 import type { PlaceScore } from "../../pipeline/transparency/scores-schema.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
+import { goDeeper } from "../ui/components/go-deeper.ts";
+import { deepLinkFor } from "./deep-links.ts";
 import { linkList, pageIntro, section } from "../ui/components/layout.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { date } from "../ui/format.ts";
@@ -24,7 +26,9 @@ import {
   miniBar,
   TRANSPARENCY_CSS_PATH,
 } from "./transparency-parts.ts";
+import { capitalFirst, possessive, possessiveName } from "./names.ts";
 import {
+  answeredWords,
   bandLabel,
   NOT_CHECKED,
   ofWords,
@@ -38,17 +42,22 @@ import {
 
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
-function lede(name: string, p: PlaceScore, t: TransparencyData): string {
+function lede(
+  name: string,
+  p: PlaceScore,
+  t: TransparencyData,
+  evidence: readonly Evidence[],
+): string {
   const who = subject(name);
-  const evidence = `We found evidence for ${p.known} of the 16 criteria.`;
+  const answered = `${answeredWords(evidence)} Each answer links to its source.`;
   if (p.score === null) return `We couldn't confirm any criterion for ${who} yet.`;
   if (!t.publishScores)
-    return `What ${who}'s government publishes about its money: every criterion, with what we found, a note, a link to the official page that shows it and the date we checked. ${evidence}`;
+    return `What ${possessive(who)} government publishes about its money: every criterion, with what we found, a note, a link to the page that shows it and the date we checked. ${answered}`;
   const ranked = t.scores.rankedCount;
   const all = t.scores.places;
   if (p.rank === null)
     return `${capital(who)} scores ${scoreText(p.score)} of 100 on what we could check. Not ranked yet: we checked ${p.known} of 16 criteria. Criteria we couldn't confirm are left out rather than counted against ${who}, so we rank a place once we've checked at least 14.`;
-  return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, all)} of ${ranked}. ${evidence}`;
+  return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, all)} of ${ranked}. ${answered}`;
 }
 
 function summary(p: PlaceScore, publish: boolean): string {
@@ -71,8 +80,17 @@ function item(e: Evidence, points: number | null, data: TransparencyData, fips: 
   const audit = e.criterion === 11 ? latestStateAudit(data.fac, fips) : undefined;
   const unknown = e.value === "unknown";
   const volcker = isVolcker(e);
+  // When the note already has our own check of the state's pages, the line under it says whose the
+  // answer is rather than that we haven't checked (review states-c 4).
+  const ownCheck = /\bOur own check\b/i.test(e.note);
   const stale = volcker
-    ? `<p class="tr-flag">${icon("info", "icon")}<span>${data.publishScores ? "Older than our own checks, so it counts half until we check the state's own pages." : "Older than our own checks; we haven't checked the state's own pages for this yet."}</span></p>`
+    ? `<p class="tr-flag">${icon("info", "icon")}<span>${
+        ownCheck
+          ? `The answer is still the Volcker Alliance's, from fiscal 2019: our own check, in the note above, couldn't settle it from the state's pages${data.publishScores ? ", so it counts half" : ""}.`
+          : data.publishScores
+            ? "Older than our own checks, so it counts half until we check the state's own pages."
+            : "Older than our own checks; we haven't checked the state's own pages for this yet."
+      }</span></p>`
     : "";
   const stamp =
     e.flags?.includes("updated-stamp") === true
@@ -87,13 +105,20 @@ function item(e: Evidence, points: number | null, data: TransparencyData, fips: 
     : "";
   // A Volcker value is from fiscal 2019 whatever day we read it, so it carries its report, not a
   // check date that would read as if it were checked today (review M9).
+  // An unanswered criterion with nothing to link was not checked, so it carries no check date.
   const when = volcker
     ? "<span>From the Volcker Alliance's 2021 report (fiscal 2019)</span>"
-    : `<span>Checked <time datetime="${esc(e.checked)}">${esc(date(e.checked))}</time></span>`;
+    : unknown && e.url === ""
+      ? ""
+      : `<span>Checked <time datetime="${esc(e.checked)}">${esc(date(e.checked))}</time></span>`;
+  const foot =
+    receipt === "" && when === ""
+      ? ""
+      : `<p class="tr-item-receipt">${when === "" ? receipt.replace(/<span aria-hidden="true"> · <\/span>$/, "") : `${receipt}${when}`}</p>`;
   return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}">
-<div class="tr-item-head"><h3 class="tr-item-title"><span class="tr-item-num">${e.criterion}.</span> ${esc(c.name)}</h3><p class="tr-item-value"><strong>${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
+<div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong>${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
 <p class="tr-item-note">${noteHtml(e.note)}</p>${stale}${stamp}
-<p class="tr-item-receipt">${receipt}${when}</p>
+${foot}
 </li>`;
 }
 
@@ -129,10 +154,18 @@ export function renderTransparencyState(
   }).join("\n");
   const links = linkList({
     items: [
-      { label: `${name}'s revenue, spending and debt`, href: `/${file.place.slug}/` },
+      {
+        label: `${capitalFirst(possessiveName(name))} revenue, spending and debt`,
+        href: `/${file.place.slug}/`,
+      },
       ...(findingsHref === undefined
         ? []
-        : [{ label: `What auditors found in ${name}'s federal programs`, href: findingsHref }]),
+        : [
+            {
+              label: `What auditors found in ${possessiveName(name)} federal programs`,
+              href: findingsHref,
+            },
+          ]),
       t.publishScores
         ? { label: "Every state's transparency score", href: "/transparency/" }
         : { label: "Every state's evidence", href: "/transparency/" },
@@ -142,15 +175,21 @@ export function renderTransparencyState(
     ],
     label: "More",
   });
-  const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t) })}
+  const deep = deepLinkFor(file.place.id);
+  const deeper =
+    deep?.transparency === undefined
+      ? ""
+      : goDeeper({ name: deep.name, href: deep.href, line: deep.transparency, level: 2 });
+  const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t, evidence) })}
 ${t.publishScores ? "" : evidenceFirst()}
 ${summary(p, t.publishScores)}
 ${groups}
+${deeper}
 <section class="section" aria-label="More">${links}</section>
 ${correctionsNote()}`;
   return page({
     title: `${name}: transparency`,
-    description: `What ${name}'s government publishes about its money: 16 criteria, each with its value, a note and a link to the official page.`,
+    description: `What ${possessiveName(name)} government publishes about its money: 16 criteria, each with its value, a note and a link to its source.`,
     body,
     current: "transparency",
     cssHref: TRANSPARENCY_CSS_PATH,

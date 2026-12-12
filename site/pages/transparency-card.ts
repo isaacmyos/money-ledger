@@ -11,7 +11,15 @@ import type { SiteData } from "./data.ts";
 import { GLOSSARY } from "./labels.ts";
 import { transparencyOf } from "./transparency-data.ts";
 import { statePath } from "./transparency-parts.ts";
-import { bandLabel, EVIDENCE_FIRST, rankWords, scoreText, subject } from "./transparency-words.ts";
+import { possessive } from "./names.ts";
+import {
+  answeredWords,
+  bandLabel,
+  EVIDENCE_FIRST,
+  rankWords,
+  scoreText,
+  subject,
+} from "./transparency-words.ts";
 
 function stateBlock(data: SiteData, file: PlaceFile): string {
   const t = transparencyOf(data);
@@ -19,8 +27,9 @@ function stateBlock(data: SiteData, file: PlaceFile): string {
   if (t === null || p === undefined || p.score === null) return "";
   const who = subject(file.place.name);
   const capital = who.charAt(0).toUpperCase() + who.slice(1);
+  const evidence = t.evidence.get(file.place.id) ?? [];
   const line = !t.publishScores
-    ? `We checked what ${who}'s government publishes about its money against 16 criteria and found evidence for ${p.known} of them, each linked to the official page. ${EVIDENCE_FIRST}`
+    ? `We checked what ${possessive(who)} government publishes about its money against 16 criteria. ${answeredWords(evidence)} ${EVIDENCE_FIRST}`
     : p.rank === null
       ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far. ${bandLabel(p)}; unknowns are left out, not counted against it.`
       : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, t.scores.places)} of ${t.scores.rankedCount}.`;

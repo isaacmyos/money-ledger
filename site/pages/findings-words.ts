@@ -4,6 +4,7 @@
 // so the words report what the audit says and never judge it.
 import type { Audit, AuditCounts, Finding, PlaceFindings } from "../../schema/findings.ts";
 import { NBSP, MONTHS } from "../ui/format.ts";
+import { governmentNoun } from "./names.ts";
 
 /** The finding types a reader can filter by, in the order they are listed. */
 export const FILTERS = [
@@ -88,7 +89,17 @@ export function auditPeriod(a: Pick<Audit, "fiscalYearStart" | "fiscalYearEnd">)
 /** Whose audit it is, in a sentence: "the state government's", "the city government's". */
 export function whose(file: Pick<PlaceFindings, "placeKind" | "placeId">): string {
   if (file.placeId === "11") return "the District government's";
-  return file.placeKind === "city" ? "the city government's" : "the state government's";
+  return file.placeKind === "city"
+    ? `the ${governmentNoun(file.placeId)}'s`
+    : "the state government's";
+}
+
+/** True when a state's audit is one department's, not the whole government's. */
+export function partOfGovernment(
+  file: Pick<PlaceFindings, "placeKind">,
+  audit: Pick<Audit, "auditee">,
+): boolean {
+  return file.placeKind === "state" && /,\s*(Department|Division|Office)\b/i.test(audit.auditee);
 }
 
 /**
@@ -112,7 +123,11 @@ export function auditSentence(
   const period = auditPeriod(audit);
   const c = audit.counts;
   const both = period.twoYears ? ", one audit covering both years," : ",";
-  const opening = `In ${whose(file)} ${t("single-audit", "single audit")} of its federal programs for ${period.short}${both}`;
+  // One department's audit (Hawaii's departments file their own) isn't the state government's:
+  // it is "this single audit", and the file's note says whose (review states-a, Hawaii).
+  const opening = partOfGovernment(file, audit)
+    ? `In this ${t("single-audit", "single audit")}, of federal programs for ${period.short}${both}`
+    : `In ${whose(file)} ${t("single-audit", "single audit")} of its federal programs for ${period.short}${both}`;
   if (c.findings === 0) return `${opening} the auditor reported no ${t("finding", "findings")}.`;
   const reported = `${opening} the auditor reported ${c.findings.toLocaleString("en-US")} ${t("finding", c.findings === 1 ? "finding" : "findings")}`;
   return `${reported}${weaknessClause(c, t)}${repeatClause(c)}.`;
@@ -164,7 +179,14 @@ export function auditDetail(audit: Audit, t: TermWriter = plainTerms): string {
   if (sd === 0) return costs === "" ? "" : `${capitalize(costs)}.`;
   if (sd === c.findings)
     return `${c.findings === 2 ? "Both" : `All ${sd.toLocaleString("en-US")}`} were ${sdWords}${tail}`;
-  return `Of the ${c.findings.toLocaleString("en-US")}, ${sd.toLocaleString("en-US")} ${sd === 1 ? "was a" : "were"} ${sdWords}${tail}`;
+  // Every finding is accounted for: the ones neither a material weakness nor a significant
+  // deficiency are named too (review states-a, Iowa).
+  const others = Math.max(0, c.findings - c.materialWeaknesses - sd);
+  const rest =
+    others === 0
+      ? ""
+      : ` and ${others.toLocaleString("en-US")} ${others === 1 ? "was another finding" : "were other findings"}`;
+  return `Of the ${c.findings.toLocaleString("en-US")}, ${sd.toLocaleString("en-US")} ${sd === 1 ? "was a" : "were"} ${sdWords}${rest}${tail}`;
 }
 
 function capitalize(text: string): string {
@@ -194,7 +216,7 @@ export function findingTags(f: Finding): Tag[] {
   if (t.modifiedOpinion)
     tags.push({ label: "Modified opinion", kind: "type", glossary: "modified-opinion" });
   if (tags.length === 0 && (t.otherMatters || t.otherFindings))
-    tags.push({ label: "Other matter", kind: "type" });
+    tags.push({ label: "Other finding", kind: "type" });
   if (t.repeatFinding) {
     const prior = f.priorReferenceNumbers;
     tags.push({
@@ -215,23 +237,224 @@ export interface ProgramGroup {
 }
 
 /**
- * Findings grouped by the program the auditor named, most findings first; findings keep the
- * auditor's order within a group.
+ * Federal program clusters (2 CFR 200 and the Compliance Supplement), by Assistance Listing number,
+ * each with a plain gloss. A finding filed under a cluster, or under a program in a cluster the
+ * same audit also names, is grouped with the cluster, so one program never splits into groups by
+ * how the auditor happened to list it (review states-b pattern 7).
  */
-export function byProgram(findings: readonly Finding[]): ProgramGroup[] {
-  const groups = new Map<string, ProgramGroup>();
+const CLUSTERS: readonly { name: RegExp; title: string; gloss: string; alns: readonly string[] }[] =
+  [
+    {
+      name: /^Medicaid Cluster$/i,
+      title: "Medicaid Cluster",
+      gloss: "Medicaid and its fraud control and survey programs",
+      alns: ["93.775", "93.777", "93.778"],
+    },
+    {
+      name: /^Aging Cluster$/i,
+      title: "Aging Cluster",
+      gloss: "services and meals for older adults under the Older Americans Act",
+      alns: ["93.044", "93.045", "93.053"],
+    },
+    {
+      name: /^CCDF Cluster$/i,
+      title: "CCDF Cluster",
+      gloss: "child care assistance from the Child Care and Development Fund",
+      alns: ["93.575", "93.596"],
+    },
+    {
+      name: /^SNAP Cluster$/i,
+      title: "SNAP Cluster",
+      gloss: "food assistance under the Supplemental Nutrition Assistance Program",
+      alns: ["10.551", "10.561"],
+    },
+    {
+      name: /^WIOA Cluster$/i,
+      title: "WIOA Cluster",
+      gloss: "job training under the Workforce Innovation and Opportunity Act",
+      alns: ["17.258", "17.259", "17.278"],
+    },
+    {
+      name: /^Child Nutrition Cluster$/i,
+      title: "Child Nutrition Cluster",
+      gloss: "school breakfasts, lunches and milk",
+      alns: ["10.553", "10.555", "10.556", "10.559"],
+    },
+    {
+      name: /^Special Education Cluster/i,
+      title: "Special Education Cluster (IDEA)",
+      gloss: "special education grants under the Individuals with Disabilities Education Act",
+      alns: ["84.027", "84.173"],
+    },
+    {
+      name: /^Student Financial Assistance/i,
+      title: "Student Financial Assistance",
+      gloss: "federal student grants, loans and work-study",
+      alns: [
+        "84.007",
+        "84.033",
+        "84.038",
+        "84.063",
+        "84.268",
+        "84.379",
+        "93.264",
+        "93.342",
+        "93.364",
+        "93.925",
+      ],
+    },
+    {
+      name: /^Highway Planning and Construction Cluster$/i,
+      title: "Highway Planning and Construction Cluster",
+      gloss: "federal highway aid",
+      alns: ["20.205", "20.219", "20.224"],
+    },
+    {
+      name: /^Federal Transit Cluster$/i,
+      title: "Federal Transit Cluster",
+      gloss: "transit capital and formula grants",
+      alns: ["20.500", "20.507", "20.525", "20.526"],
+    },
+    {
+      name: /^Transit Services Programs Cluster$/i,
+      title: "Transit Services Programs Cluster",
+      gloss: "transit for older adults and people with disabilities",
+      alns: ["20.513", "20.516", "20.521"],
+    },
+    {
+      name: /^CDBG.*Entitlement.*Cluster$/i,
+      title: "CDBG Entitlement Grants Cluster",
+      gloss: "Community Development Block Grants to cities and counties",
+      alns: ["14.218", "14.225"],
+    },
+    {
+      name: /^Housing Voucher Cluster$/i,
+      title: "Housing Voucher Cluster",
+      gloss: "housing choice vouchers",
+      alns: ["14.871", "14.879"],
+    },
+    {
+      name: /^Disability Insurance\/SSI Cluster$/i,
+      title: "Disability Insurance/SSI Cluster",
+      gloss: "disability determinations for Social Security",
+      alns: ["96.001", "96.006"],
+    },
+    {
+      name: /^Economic Development Cluster$/i,
+      title: "Economic Development Cluster",
+      gloss: "public works and economic adjustment grants",
+      alns: ["11.300", "11.307"],
+    },
+    {
+      name: /^Fish and Wildlife Cluster$/i,
+      title: "Fish and Wildlife Cluster",
+      gloss: "sport fish and wildlife restoration",
+      alns: ["15.605", "15.611"],
+    },
+    {
+      name: /^Head Start Cluster$/i,
+      title: "Head Start Cluster",
+      gloss: "early education for children from low-income families",
+      alns: ["93.356", "93.600"],
+    },
+  ];
+
+/** "WIOA Cluster (job training under the Workforce Innovation and Opportunity Act)". */
+export function clusterTitle(name: string): string | undefined {
+  const c = CLUSTERS.find((x) => x.name.test(name.trim()));
+  return c === undefined ? undefined : `${c.title} (${c.gloss})`;
+}
+
+const clusterOfAln = (aln: string) => CLUSTERS.find((c) => c.alns.includes(aln));
+
+/** A program name without a leading "COVID-19 - ", so one program has one name (review P11). */
+export function cleanProgram(name: string): string {
+  return name
+    .replace(/^COVID-?19\s*[-–:]?\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** "Foster Care Title IV-E and 1 other program" → "Foster Care Title IV-E". */
+const leadName = (label: string): string => label.replace(/ and \d+ other programs?$/, "");
+
+/**
+ * The name each program goes by across a place's audits: the name in its newest single-program
+ * finding, so "Grants to States for Medicaid" (2025) and "Medical Assistance Program" (2024), both
+ * Assistance Listing 93.778, read as one program in both years.
+ */
+export function programNames(
+  audits: readonly { findings: readonly Finding[] }[],
+): Map<string, string> {
+  const names = new Map<string, string>();
+  for (const a of audits)
+    for (const f of a.findings) {
+      const aln = f.programs[0]?.aln;
+      if (aln === undefined || f.programCount !== 1 || names.has(aln)) continue;
+      if (clusterTitle(f.program) !== undefined || /\bCluster\b/i.test(f.program)) continue;
+      names.set(aln, cleanProgram(f.program));
+    }
+  return names;
+}
+
+/**
+ * Findings grouped by program, most findings first; findings keep the auditor's order within a
+ * group. A finding goes under its cluster when it names one, or when its lead program belongs to a
+ * cluster the same audit names; otherwise under its lead program, by Assistance Listing number.
+ */
+export function byProgram(
+  findings: readonly Finding[],
+  names: ReadonlyMap<string, string> = programNames([{ findings }]),
+): ProgramGroup[] {
+  const clusterOf = (f: Finding) => CLUSTERS.find((x) => x.name.test(f.program.trim()));
+  const isCluster = (f: Finding) => clusterOf(f) !== undefined || /\bCluster\b/i.test(f.program);
+  const clustersHere = new Set(
+    findings.flatMap((f) => {
+      const c = clusterOf(f);
+      return c === undefined ? [] : [c.title];
+    }),
+  );
+  const groups = new Map<string, ProgramGroup & { agencies: Set<string> }>();
   for (const f of findings) {
-    const key = `${f.program}\u0000${f.agency}`;
-    const group = groups.get(key) ?? { program: f.program, agency: f.agency, findings: [] };
+    const lead = f.programs[0]?.aln ?? "";
+    const member = clusterOfAln(lead);
+    // A program in a cluster the same audit names goes with the cluster (Rhode Island's Medicaid).
+    const known =
+      clusterOf(f) ?? (member !== undefined && clustersHere.has(member.title) ? member : undefined);
+    const key =
+      known !== undefined
+        ? `cluster:${known.title}`
+        : isCluster(f)
+          ? `cluster:${f.program}`
+          : `aln:${lead}`;
+    const program =
+      known !== undefined
+        ? `${known.title} (${known.gloss})`
+        : isCluster(f)
+          ? cleanProgram(f.program)
+          : (names.get(lead) ?? cleanProgram(leadName(f.program)));
+    const group = groups.get(key) ?? {
+      program,
+      agency: f.agency,
+      findings: [],
+      agencies: new Set<string>(),
+    };
     group.findings.push(f);
+    group.agencies.add(f.agency);
     groups.set(key, group);
   }
   const first = (g: ProgramGroup): string => g.findings[0]?.referenceNumber ?? "";
-  return [...groups.values()].sort(
-    (a, b) =>
-      b.findings.length - a.findings.length ||
-      (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0),
-  );
+  return [...groups.values()]
+    .map(({ program, agencies, findings: list }) => ({
+      program,
+      agency: agencies.size === 1 ? ([...agencies][0] ?? "") : "Several federal agencies",
+      findings: list,
+    }))
+    .sort(
+      (a, b) =>
+        b.findings.length - a.findings.length ||
+        (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0),
+    );
 }
 
 /** The address of a place's findings page, under its main page. */

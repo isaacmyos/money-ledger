@@ -35,6 +35,26 @@ const calendarMonth = (fiscalYear: number, month: number): string =>
   `${month >= FY.startMonth ? fiscalYear - 1 : fiscalYear}-${String(month).padStart(2, "0")}`;
 
 /** Treasury's function lines, with the negative ones (money flowing back) apart. */
+/**
+ * Treasury notes written for the pipeline, in the page's own words: the page says "deficit", never
+ * "balance", and readers don't need to know how often the pipeline runs (review states-c 21, 32).
+ */
+function readerWords(note: string): string {
+  return note
+    .replace(
+      /;? ?the pipeline refreshes them each run\./,
+      "; we update them when Treasury publishes a new one.",
+    )
+    .replace(
+      /^Balance is receipts minus (net )?outlays[;,] (so a )?negative (number )?is a deficit\.$/,
+      "The deficit is net outlays minus receipts.",
+    )
+    .replace(
+      /Balance is receipts minus outlays, so a negative number is a deficit\./,
+      "The deficit is outlays minus receipts.",
+    );
+}
+
 function outlayParts(
   data: SiteData,
   latest: FinanceRecord,
@@ -364,7 +384,7 @@ function yearToDate(data: SiteData): string {
   });
   const notes = ytd.notes
     .slice(1)
-    .map((n) => `<li>${esc(n)}</li>`)
+    .map((n) => `<li>${esc(readerWords(n))}</li>`)
     .join("");
   return section({
     id: "this-year",
@@ -406,7 +426,7 @@ function toStates(data: SiteData): string {
   const map = usMap({
     id: "grants-map",
     title: "Federal grants per resident",
-    description: `Grants obligated for work in each state, ${period}. Most go to state and local governments: Medicaid, highways, schools and more.`,
+    description: `Grants obligated for work in each state, ${period}. Most go to state and local governments: Medicaid, highways, schools and more. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.`,
     values,
     legend: { title: `Grants per resident, ${period}`, buckets: groups.labels },
     valueLabel: "Grants per resident",

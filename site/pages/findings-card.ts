@@ -1,12 +1,13 @@
 // "What auditors found" on a state or city page: one sentence from the latest single audit, three
 // small counts, what the audit does and doesn't cover, and the way to every finding. Layer 1 of
 // "Closer look". Counts come straight from data/findings; nothing here is computed.
+import { latestCityAudit, latestStateAudit } from "../../pipeline/transparency/audits.ts";
 import type { Audit, PlaceFindings } from "../../schema/findings.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
 import { figure } from "../ui/figure.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
 import { columns, linkList, section } from "../ui/components/layout.ts";
-import { show } from "../ui/format.ts";
+import { date, show } from "../ui/format.ts";
 import { esc, stableId } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import type { SiteData } from "./data.ts";
@@ -15,9 +16,11 @@ import {
   auditPeriod,
   auditSentence,
   findingsPath,
+  partOfGovernment,
   type TermWriter,
 } from "./findings-words.ts";
 import { GLOSSARY } from "./labels.ts";
+import { transparencyOf } from "./transparency-data.ts";
 
 export const NATIONAL_PATH = "audit-findings";
 
@@ -66,6 +69,29 @@ export function coverageNotes(extra = ""): string {
 </ul>`;
 }
 
+/**
+ * When the next audit is past its deadline and not yet filed, the audit card and page say so, as
+ * the transparency page does (reviews states-a/b/c and cities-a M11). Empty otherwise.
+ */
+export function overdueNote(data: SiteData, place: PlaceFile): string {
+  const t = transparencyOf(data);
+  if (t === null) return "";
+  const state =
+    place.place.kind === "city"
+      ? data.places.find((p) => p.place.id === place.place.stateId)
+      : undefined;
+  const entry =
+    place.place.kind === "state"
+      ? latestStateAudit(t.fac, place.place.id)
+      : state === undefined
+        ? undefined
+        : latestCityAudit(t.fac, place.place.name, state.place.slug);
+  if (entry === undefined || !entry.nextAuditOverdueNotFiled) return "";
+  const next = Number(entry.fyEnd.slice(0, 4)) + 1;
+  const due = `${Number(entry.deadline.slice(0, 4)) + 1}${entry.deadline.slice(4)}`;
+  return `<p class="block-note af-note">${icon("info", "icon")}<span>The fiscal ${next} audit, due by ${esc(date(due))}, wasn't in the Federal Audit Clearinghouse when we checked on ${esc(date(t.fac.retrieved))}.</span></p>`;
+}
+
 function noAudit(file: PlaceFindings): string {
   return `<p class="af-sentence">${esc(file.note ?? "The Federal Audit Clearinghouse has no single audit for this government in these years.")}</p>`;
 }
@@ -77,7 +103,9 @@ export function findingsSection(data: SiteData, place: PlaceFile, scope: Scope):
   const t = termsFor("af");
   const localNote =
     scope === "state_and_local" && place.place.id !== "11"
-      ? "<li>This is the state government's audit. Cities, counties and school districts file their own.</li>"
+      ? latest !== undefined && partOfGovernment(file, latest)
+        ? "<li>This is one state department's audit. Other departments, cities, counties and school districts file their own.</li>"
+        : "<li>This is the state government's audit. Cities, counties and school districts file their own.</li>"
       : "";
   const any = file.audits.some((a) => a.counts.findings > 0);
   const links = linkList({
@@ -98,19 +126,17 @@ export function findingsSection(data: SiteData, place: PlaceFile, scope: Scope):
     ],
     label: "More on what auditors found",
   });
+  // With no audit to describe, what an audit covers has nothing to qualify (review states-b, NM).
   if (latest === undefined)
     return section({
       id: "audit-findings",
       title: "What auditors found",
-      body: columns(
-        noAudit(file),
-        `<div class="block">${COVERS_TITLE}${coverageNotes(localNote)}${links}</div>`,
-      ),
+      body: columns(noAudit(file), `<div class="block">${links}</div>`),
     });
   const period = auditPeriod(latest);
   const detail = auditDetail(latest, t);
   const card = `<div class="card af-card">
-<p class="af-sentence">${auditSentence(file, latest, t)}</p>
+<p class="af-sentence">${auditSentence(file, latest, t)}</p>${overdueNote(data, place)}
 ${file.note === null ? "" : `<p class="block-note af-note">${icon("info", "icon")}<span>${esc(file.note)}</span></p>`}
 ${latest.counts.findings === 0 ? "" : auditStats(latest, `${period.short} single audit`)}
 ${detail === "" ? "" : `<p class="af-detail">${detail}</p>`}

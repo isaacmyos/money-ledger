@@ -180,7 +180,7 @@ function rankedList(data: SiteData, t: TransparencyData): string {
     title: "Every state, ranked",
     intro: `Highest score first; equal scores share a rank (=). Each bar is the share of points earned in that category, out of 100; "2 of 3" says how many of its criteria we could check, and a dash means fewer than half. Evidence counts the criteria we could check.`,
     body: `<p class="block-note">${icon("info", "icon")}<span><a href="#how">How we score</a> · <a href="#gaps">What we couldn't check</a></span></p>
-<div class="tr-table-wrap" tabindex="0" role="region" aria-label="States ranked by transparency score"><table class="tr-table">
+<p class="tr-scroll-hint" aria-hidden="true">Scroll the table sideways for each category →</p><div class="tr-table-wrap" tabindex="0" role="region" aria-label="States ranked by transparency score"><table class="tr-table">
 <caption class="sr">States ranked by transparency score, with the share of points in each category</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">State</th><th scope="col">Score</th>${heads}<th scope="col">Evidence</th></tr></thead>
 <tbody>
@@ -212,7 +212,7 @@ function evidenceList(data: SiteData, t: TransparencyData): string {
     title: "Every state's evidence",
     intro:
       "In name order. Each state's page has every criterion with what we found, a note, a link to the official page and the date we checked. The columns count the criteria we could check.",
-    body: `<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Criteria checked for each state"><table class="tr-table">
+    body: `<p class="tr-scroll-hint" aria-hidden="true">Scroll the table sideways for each group →</p><div class="tr-table-wrap" tabindex="0" role="region" aria-label="Criteria checked for each state"><table class="tr-table">
 <caption class="sr">Each state and DC in name order, with how many criteria we could check, overall and in each group</caption>
 <thead><tr><th scope="col">State</th><th scope="col">Checked</th>${heads}</tr></thead>
 <tbody>

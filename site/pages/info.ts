@@ -5,7 +5,6 @@ import { REPO_URL, REPORT_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose } from "../ui/components/layout.ts";
 import { emptyState } from "../ui/components/notices.ts";
-import { dataStamp } from "../ui/components/stamp.ts";
 import { date, NOT_APPLICABLE, NOT_COUNTED, NOT_REPORTED } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
@@ -52,11 +51,11 @@ ${prose(`
 
 <h2 id="basis">What the totals include</h2>
 <p>State and city figures are Census <strong>general revenue</strong> and <strong>general spending</strong>. They cover taxes, aid, fees and spending on public services. They leave out utilities, liquor stores and pension and insurance funds, which some governments run as businesses and others don't. Pension fund investment gains and losses also swing by hundreds of billions a year, which would hide everything else. Where a category falls outside these totals we say <em>${NOT_COUNTED}</em>, never zero.</p>
-<p>Federal figures are <strong>net outlays</strong>: spending after money that flows back in, such as Medicare premiums. Receipts are net of refunds. The deficit is receipts minus net outlays; we compute it, Treasury doesn't publish it as a line. Federal debt is <strong>debt held by the public</strong>, which leaves out what the government owes its own trust funds. State and city debt is Census's total debt outstanding. It includes debt of the utilities and transit systems a government runs, even though their spending is outside the general totals: Census doesn't split debt by purpose, so we can't take it out. Debt per resident is therefore not comparable between a city that runs its own power or water utility and one that doesn't, and we don't rank cities by it. Federal debt and Census debt are different measures and are never set side by side.</p>
+<p>Federal figures are <strong>net outlays</strong>: spending after money that flows back in, such as Medicare premiums. Receipts are net of refunds. The deficit is receipts minus net outlays; we compute it, Treasury doesn't publish it as a line. Federal debt is <strong>debt held by the public</strong>, which leaves out what the government owes its own trust funds. State and city debt is Census's total debt outstanding. It includes debt of any utilities or transit systems a government runs, even though their spending is outside the general totals: Census doesn't split debt by purpose, so we can't take it out. Debt per resident is therefore not comparable between a city that runs its own power or water utility and one that doesn't, and we don't rank cities by it. Federal debt and Census debt are different measures and are never set side by side.</p>
 
 <h2 id="scope">State government, or state and local</h2>
-<p><strong>State government</strong> is the state's own budget, including the aid it sends to cities, counties and school districts, counted under what it pays for (school aid under K–12 schools). <strong>State and local</strong> adds every city, county, school district and special district in the state, and counts money passed between them once. States split work differently between levels, so state and local is the fairer way to compare states. Census's local figures for 2024 are estimates from a sample of local governments.</p>
-<p>City figures are the city government alone. Schools, transit and other services run by a separate government are not in them, and comparisons only use services both places run.</p>
+<p><strong>State government</strong> is the state's own budget, including the aid it sends to local governments, counted under what it pays for (school aid under K–12 schools). <strong>State and local</strong> adds every local government in the state (counties, cities, towns, townships, school districts and special districts, where the state has them), and counts money passed between them once. States split work differently between levels, so state and local is the fairer way to compare states. Census's local figures for 2024 are estimates from a sample of local governments.</p>
+<p>City figures are the city government alone; for a consolidated city and county, such as Denver or Nashville, the one government that serves both. Schools, transit and other services run by a separate government are not in them, and comparisons only use services both places run. Where the city runs its own schools, as in Boston or New York City, its page says so.</p>
 
 <h2 id="mapping">Categories</h2>
 <p>Census reports hundreds of item codes. We add them up into about 30 categories, following Census's own groupings. Some choices to know: Medicaid is in public welfare, as Census classes it. "Sales taxes" means general sales taxes; fuel, tobacco and alcohol taxes are in other taxes. General aid to local governments, such as Minnesota's Local Government Aid, is in other, because it pays for whatever the local government does.</p>
@@ -65,7 +64,7 @@ ${mappingTable(data)}
 <h2 id="missing">Missing, zero and doesn't apply</h2>
 <ul>
 <li><strong>${NOT_REPORTED}:</strong> the source has no figure for this place and year. We leave a gap, and charts break the line instead of dropping to zero.</li>
-<li><strong>Zero:</strong> the source lists the place but no amount for that item, such as income tax in a state that has none.</li>
+<li><strong>None recorded:</strong> the source lists the place but no amount for that item, such as income tax in a state that has none. Lists name these once, as "None recorded in fiscal 2024", rather than showing $0 rows.</li>
 <li><strong>${NOT_APPLICABLE}:</strong> the government doesn't do this. For example, Census records fire protection only for local governments, and the District of Columbia has no separate state government.</li>
 <li><strong>${NOT_COUNTED}:</strong> the activity may exist, but this measure leaves it out by definition, like utilities under general spending.</li>
 </ul>
@@ -84,7 +83,7 @@ ${mappingTable(data)}
 <p>A fiscal year is named for the year it ends. Most states' fiscal 2024 ran July 2023 to June 2024; the federal fiscal year runs October to September. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>
 
 <h2 id="revisions">Revisions</h2>
-<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the record says "Census revised this figure" and gives the other figure. Treasury's monthly figures for the current year can also change in later reports; we refresh them each run.</p>
+<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the record says "Census revised this figure" and gives the other figure. Treasury's monthly figures for the current year can also change in later reports; we update them when Treasury publishes a new one. Notes on earlier years, such as a revision or a change in what Census counts, are listed under the chart they explain, and the years are marked on it.</p>
 
 <h2 id="federal">Federal money in the states</h2>
 <p>These figures come from USAspending and cover federal fiscal 2025. Three things to keep in mind:</p>
@@ -109,8 +108,7 @@ ${mappingTable(data)}
 
 function corrections(data: SiteData): string {
   const body = `${pageIntro({ context: "Corrections", title: "Corrections and updates", lede: "When we get something wrong, we fix it and say so here." })}
-${dataStamp({ through: "the latest published year", updated: data.updated })}
-${emptyState({ title: "No corrections since launch yet", body: "Corrections are logged here from launch, each with its date, what changed and why. Fixes made in review before launch are in the project's review log.", action: { href: `${REPO_URL}/tree/main/docs/review`, label: "Read the review log" }, level: 2 })}
+${emptyState({ title: "No corrections yet", body: "Corrections will be logged here from launch, each with its date, what changed and why. Fixes made in review before launch are in the project's review log.", action: { href: `${REPO_URL}/tree/main/docs/review`, label: "Read the review log" }, level: 2 })}
 ${prose(`
 <h2 id="updates">Data updates</h2>
 <p>The data was last refreshed on ${esc(date(data.updated))}. Census publishes state and local finances about two years after each fiscal year; the Treasury reports federal figures every month.</p>
@@ -123,6 +121,7 @@ ${prose(`
     title: "Corrections",
     description: "Corrections and data updates, listed publicly.",
     body,
+    current: "about",
   });
 }
 
@@ -139,6 +138,7 @@ function glossary(): string {
     title: "Glossary",
     description: "Plain definitions of the budget terms used on the site.",
     body,
+    current: "about",
   });
 }
 

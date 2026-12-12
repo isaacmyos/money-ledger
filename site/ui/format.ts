@@ -17,7 +17,7 @@ export const MINUS = "\u2212";
 export const NBSP = "\u00A0";
 export const NOT_REPORTED = "Not reported";
 export const NOT_APPLICABLE = "Doesn't apply";
-export const NOT_COUNTED = "Not counted here";
+export const NOT_COUNTED = "Not counted in this measure";
 /** Why a figure is outside this measure's accounting basis. Shown in the "Not counted here" popover. */
 export const NOT_COUNTED_NOTE =
   "This measure leaves it out by definition. For example, Census general spending doesn't count utilities a government runs as businesses. It isn't zero, and the government may still spend on it.";
@@ -252,18 +252,21 @@ export function compare(
   current: number,
   baseline: number,
   baselineLabel: string,
+  /** What is compared, when the words around it don't say: "per resident". */
+  measure?: string,
 ): Comparison | null {
   assertFinite(current, "Current value");
   assertFinite(baseline, "Baseline");
   if (baseline <= 0) return null;
   const diff = (current - baseline) / baseline;
+  const what = measure === undefined ? "" : ` ${measure}`;
   if (roundHalfUp(Math.abs(diff) * 100, 1) < 0.5) {
-    return { text: `About the same as ${baselineLabel}`, direction: "same" };
+    return { text: `About the same${what} as ${baselineLabel}`, direction: "same" };
   }
   const size = change(Math.abs(diff)).slice(1);
   const up = diff > 0;
   return {
-    text: `${size} ${up ? "more" : "less"} than ${baselineLabel}`,
+    text: `${size} ${up ? "more" : "less"}${what} than ${baselineLabel}`,
     direction: up ? "up" : "down",
   };
 }

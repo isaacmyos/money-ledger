@@ -14,7 +14,14 @@ import { cx, esc, stableId } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { popover } from "../ui/popover.ts";
 import { placeLabel, type SiteData } from "./data.ts";
-import { auditStats, coverageNotes, NATIONAL_PATH, reportLink, termsFor } from "./findings-card.ts";
+import {
+  auditStats,
+  coverageNotes,
+  NATIONAL_PATH,
+  overdueNote,
+  reportLink,
+  termsFor,
+} from "./findings-card.ts";
 import {
   auditDetail,
   auditPeriod,
@@ -23,13 +30,20 @@ import {
   FILTERS,
   findingsPath,
   findingTags,
+  partOfGovernment,
   plural,
+  programNames,
   whose,
   type ProgramGroup,
 } from "./findings-words.ts";
+import { capitalFirst, inSentence, possessiveName } from "./names.ts";
+import { NBSP } from "../ui/format.ts";
 import { FINDINGS_CSS_PATH } from "./findings-parts.ts";
 import { sourceChip } from "./receipts.ts";
 import { REPO_URL } from "../repo.ts";
+import { transparencyOf } from "./transparency-data.ts";
+import { goDeeper } from "../ui/components/go-deeper.ts";
+import { deepLinkFor } from "./deep-links.ts";
 
 /** Audits with more findings than this fold into one row per program. */
 export const OPEN_UP_TO = 12;
@@ -71,9 +85,14 @@ function item(audit: Audit, f: Finding): string {
     f.complianceRequirements.length === 0
       ? ""
       : `<span class="af-req">${esc(f.complianceRequirements.join(" · "))}</span>`;
+  // A finding about several programs says so, since its group is named for one (or a cluster).
+  const several =
+    f.programCount > 1
+      ? `<p class="af-programs">This finding covers ${esc(plural(f.programCount, "program", "programs"))}.</p>`
+      : "";
   return `<li class="${itemClasses(f)}">
 <div class="af-item-head"><span class="af-ref">${esc(f.referenceNumber)}</span>${reqs}<a class="af-receipt" href="${esc(audit.reportUrl)}">FAC report<span class="sr">: finding ${esc(f.referenceNumber)} at the Federal Audit Clearinghouse</span>${icon("external")}</a></div>
-<ul class="af-tags" aria-label="Type">${tags}</ul>
+<ul class="af-tags" aria-label="Type">${tags}</ul>${several}
 ${f.summary === null ? "" : `<p class="af-summary">${esc(f.summary)}</p>`}
 <p class="af-source">${f.summary === null ? "" : `<span class="af-origin">${SUMMARY_LABEL}${f.summary.endsWith("…") ? ` ${SHORTENED}` : ""}</span><span class="af-dot" aria-hidden="true">·</span>`}<button type="button" class="af-text-btn" popovertarget="${esc(popId)}">Read the auditor's text</button>${auditorText(audit, f, popId)}</p>
 </li>`;
@@ -99,13 +118,26 @@ function group(audit: Audit, g: ProgramGroup, open: boolean): string {
 </details>`;
 }
 
-function auditSection(data: SiteData, place: PlaceFile, file: PlaceFindings, audit: Audit): string {
+function auditSection(
+  data: SiteData,
+  place: PlaceFile,
+  file: PlaceFindings,
+  audit: Audit,
+  names: ReadonlyMap<string, string>,
+): string {
   const period = auditPeriod(audit);
   const t = termsFor(`af-${audit.reportId}`);
-  const facts = `${period.months}. The audit covered ${money(audit.totalFederalExpended, { words: true })} of federal spending, and the Clearinghouse accepted it on ${date(audit.accepted)}.`;
+  // FAC may serve only a revised filing; then the date it shows isn't when the audit was first
+  // filed (review states-a, Alaska's fiscal 2024 audit).
+  const refiled = refiledVersion(data, place, audit);
+  const accepted =
+    refiled === undefined
+      ? `the Clearinghouse accepted it on ${date(audit.accepted)}`
+      : `the Clearinghouse has only its revised version, refiled on ${date(audit.accepted)}; when the first version was filed isn't public`;
+  const facts = `${period.months}. The audit covered ${money(audit.totalFederalExpended, { words: true })} of federal spending, and ${accepted}.`;
   const detail = auditDetail(audit, t);
   const receipts = `<div class="row">${reportLink(audit, "Audit report")}<a class="chip" href="${esc(audit.pdfUrl)}">${icon("source")}<span>Full report (PDF)</span><span class="sr">, ${esc(period.short)}</span></a></div>`;
-  const groups = byProgram(audit.findings);
+  const groups = byProgram(audit.findings, names);
   const open = audit.counts.findings <= OPEN_UP_TO;
   const none = FILTERS.map(
     (x) => `<p class="af-none af-none--${x.cls}">No ${esc(x.many)} in this audit.</p>`,
@@ -119,6 +151,15 @@ function auditSection(data: SiteData, place: PlaceFile, file: PlaceFindings, aud
 <div class="af-summary-block"><p class="af-sentence">${auditSentence(file, audit, t)}</p>${audit.counts.findings === 0 ? "" : auditStats(audit, `${period.short} single audit`)}${detail === "" ? "" : `<p class="af-detail">${detail}</p>`}${receipts}</div>
 ${list}
 </section>`;
+}
+
+/** The FAC version number when the Clearinghouse serves only a revised filing of this audit. */
+function refiledVersion(data: SiteData, place: PlaceFile, audit: Audit): number | undefined {
+  const t = transparencyOf(data);
+  const entry = t?.fac.entries.find(
+    (e) => e.url.endsWith(audit.reportId) && e.resubmissionVersion !== undefined,
+  );
+  return place.place.kind === "federal" ? undefined : entry?.resubmissionVersion;
 }
 
 function filters(file: PlaceFindings): string {
@@ -154,13 +195,20 @@ function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
           file.note ??
             "The Federal Audit Clearinghouse has no single audit for this government in these years.",
         )
-      : `Every ${t("finding", "finding")} in ${whose(file)} ${audits} of its federal programs, grouped by program, each with a link to the auditor's report.`;
-  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(place.place.name)}'s federal programs</h1><p class="intro-lede">${lede}</p>${latest === undefined ? "" : noteBlock(file)}</header>`;
+      : partOfGovernment(file, latest)
+        ? `Every ${t("finding", "finding")} in the ${audits} below, grouped by program, each with a link to the auditor's report.`
+        : `Every ${t("finding", "finding")} in ${whose(file)} ${audits} of its federal programs, grouped by program, each with a link to the auditor's report.`;
+  // A place's name never breaks across lines in the title ("El / Paso's").
+  const name = possessiveName(place.place.name)
+    .replace(/ /g, NBSP)
+    .replace(/^the\u00a0/, "the ");
+  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(name)} federal programs</h1><p class="intro-lede">${lede}</p>${latest === undefined ? "" : `${overdueNote(data, place)}${noteBlock(file)}`}</header>`;
 }
 
 function about(data: SiteData, file: PlaceFindings): string {
   const chipId = file.sourceIds.find((id) => id.includes("fac-findings-p")) ?? file.sourceIds[0];
-  const chip = chipId === undefined ? "" : sourceChip(data, chipId, `Findings for ${file.name}`);
+  const chip =
+    chipId === undefined ? "" : sourceChip(data, chipId, `Findings for ${inSentence(file.name)}`);
   return `<div class="af-about">
 <h2 class="block-title">What this covers</h2>
 ${coverageNotes()}
@@ -176,7 +224,7 @@ function more(place: PlaceFile): string {
     body: linkList({
       items: [
         {
-          label: `${place.place.name}'s revenue, spending and debt`,
+          label: `${capitalFirst(possessiveName(place.place.name))} revenue, spending and debt`,
           href: `/${place.place.slug}/`,
         },
         { label: "What auditors found in every state and city", href: `/${NATIONAL_PATH}/` },
@@ -192,18 +240,27 @@ function more(place: PlaceFile): string {
 
 export function renderFindingsPlace(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
   const latest = file.audits[0];
-  const audits = file.audits.map((a) => auditSection(data, place, file, a)).join("\n");
+  const names = programNames(file.audits);
+  const audits = file.audits.map((a) => auditSection(data, place, file, a, names)).join("\n");
+  // The findings come first, so the first screen answers what auditors found; what a single
+  // audit covers follows them (reviews states-c 30, cities-a P17).
+  const deep = deepLinkFor(place.place.id);
+  const deeper =
+    deep?.findings === undefined
+      ? ""
+      : goDeeper({ name: deep.name, href: deep.href, line: deep.findings, level: 2 });
   const body = `${intro(data, place, file)}
-${about(data, file)}
 <div class="af-list" id="findings">
 ${filters(file)}
 ${audits}
 </div>
+${about(data, file)}
+${deeper}
 ${more(place)}`;
   const label = placeLabel(data, place);
   return page({
     title: `${label}: what auditors found`,
-    description: `Every finding in the latest single audits of ${label}'s federal programs, grouped by program, each with a short summary from the auditor's description and a link to the auditor's report.`,
+    description: `Every finding in the latest single audits of ${possessiveName(label)} federal programs, grouped by program, each with a short summary from the auditor's description and a link to the auditor's report.`,
     body,
     current: "places",
     cssHref: FINDINGS_CSS_PATH,

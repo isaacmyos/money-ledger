@@ -20,6 +20,29 @@
       0.75rem 100% no-repeat scroll;
 }
 
+/* On a phone only the first columns fit, so the table says it scrolls, and the state's name
+   stays put while the groups scroll past it. */
+.tr-scroll-hint {
+  margin: 0 0 var(--space-8);
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+@media (min-width: 48rem) {
+  .tr-scroll-hint {
+    display: none;
+  }
+}
+
+.tr-table tbody th[scope="row"],
+.tr-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+
 .tr-table-wrap:focus-visible {
   outline: 2px solid var(--ring-color);
   outline-offset: 2px;

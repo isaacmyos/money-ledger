@@ -50,7 +50,7 @@ export function figure({
   if (display.kind === "outside_basis") {
     const popId = id ?? stableId("basis", label, basisNote ?? "");
     const body = `<span class="pop-label">${esc(label)}</span><span class="pop-title">${NOT_COUNTED}</span><span class="pop-text">${esc(basisNote ?? NOT_COUNTED_NOTE)}</span>${whyHref === undefined ? "" : `<a class="pop-link" href="${esc(whyHref)}">How we define each measure</a>`}`;
-    return `<button type="button" class="${base} fig--outside" popovertarget="${esc(popId)}">${icon("outside", "icon fig-mark")}${NOT_COUNTED}<span class="sr">, why</span></button>${popover({ id: popId, label: `Not counted here: ${label}`, body, kind: "term" })}`;
+    return `<button type="button" class="${base} fig--outside" popovertarget="${esc(popId)}">${icon("outside", "icon fig-mark")}${NOT_COUNTED}<span class="sr">, why</span></button>${popover({ id: popId, label: `${NOT_COUNTED}: ${label}`, body, kind: "term" })}`;
   }
   const words =
     display.spoken === display.text

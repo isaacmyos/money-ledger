@@ -24,6 +24,17 @@ export interface TrendPoint {
   amount: Amount;
 }
 
+/**
+ * A note on one or more years of a chart, such as a change in what Census counts. The years are
+ * ringed on the chart, flagged in its table and read out by the keyboard reader, and the note is
+ * listed under the chart (chartNotes).
+ */
+export interface ChartNote {
+  years: readonly number[];
+  /** Trusted HTML: the note in words. */
+  html: string;
+}
+
 export interface TrendChartProps {
   /** Unique on the page. */
   id: string;
@@ -35,6 +46,29 @@ export interface TrendChartProps {
   /** How a year is written in labels; defaults to the bare year. */
   yearLabel?: ((year: number) => string) | undefined;
   level?: HeadingLevel;
+  /** Notes on years shown; their years are marked on the chart. */
+  notes?: readonly ChartNote[] | undefined;
+}
+
+/** "2022", "2020 to 2023", "2017 and 2019": the years a note is about. */
+export function noteYears(years: readonly number[]): string {
+  const sorted = [...new Set(years)].sort((a, b) => a - b);
+  const first = sorted[0];
+  const last = sorted.at(-1);
+  if (first === undefined || last === undefined) return "";
+  if (sorted.length > 2 && last - first === sorted.length - 1) return `${first} to ${last}`;
+  return listYears(sorted.map(String));
+}
+
+/** The notes under a chart, each led by its years, with a key to the ringed points. */
+export function chartNotes(notes: readonly ChartNote[] | undefined): string {
+  if (notes === undefined || notes.length === 0) return "";
+  const items = notes
+    .map(
+      (n) => `<li><span class="chart-note-year">${esc(noteYears(n.years))}</span> ${n.html}</li>`,
+    )
+    .join("");
+  return `<div class="chart-notes"><p class="chart-notes-key"><svg class="chart-notes-ring" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5"/></svg><span>A ringed year on the chart has a note:</span></p><ul class="notes">${items}</ul></div>`;
 }
 
 interface Plotted {
@@ -195,6 +229,14 @@ export function trendChart(p: TrendChartProps): string {
         : `<circle class="dot" cx="${pct(pt.x)}" cy="${num(pt.y ?? 0)}" r="3"/>`,
     )
     .join("");
+  const noted = new Set((p.notes ?? []).flatMap((n) => n.years));
+  const rings = plotted
+    .filter((pt) => noted.has(pt.year) && pt.y !== null)
+    .map(
+      (pt) =>
+        `<circle class="dot-noted" cx="${pct(pt.x)}" cy="${num(pt.y ?? 0)}" r="7"><title>${esc(`${yearLabel(pt.year)}: see the note under the chart`)}</title></circle>`,
+    )
+    .join("");
   const end = [...plotted].reverse().find((pt) => pt.value !== null);
   // The end label goes above the last point, unless the line passes above the point in the
   // stretch the label covers (the last fifth of the width, roughly a label's length on a phone):
@@ -214,16 +256,22 @@ export function trendChart(p: TrendChartProps): string {
   const height = TOP + PLOT_HEIGHT + AXIS;
 
   const firstValue = plotted.find((pt) => pt.value !== null);
-  const summary =
+  const notedYears = [...noted].filter((y) => y >= first && y <= last).sort((a, b) => a - b);
+  const notedWords =
+    notedYears.length === 0
+      ? ""
+      : ` ${notedYears.length === 1 ? "One year has" : "Some years have"} a note under the chart: ${listYears(notedYears.map(yearLabel))}.`;
+  const summary = `${
     firstValue === undefined || end === undefined || firstValue === end
       ? `${p.title}: ${money(values[0] ?? 0, { words: true })} in ${yearLabel(end?.year ?? first)}.`
-      : `${p.title}: went from ${money(firstValue.value ?? 0, { words: true })} in ${yearLabel(firstValue.year)} to ${money(end.value ?? 0, { words: true })} in ${yearLabel(end.year)}.`;
+      : `${p.title}: went from ${money(firstValue.value ?? 0, { words: true })} in ${yearLabel(firstValue.year)} to ${money(end.value ?? 0, { words: true })} in ${yearLabel(end.year)}.`
+  }${notedWords}`;
   const readings = plotted.map((pt, i) => {
     const amount = sorted[i]?.amount ?? { kind: "not_reported" as const };
     return {
       x: pt.x,
       y: pt.y,
-      label: yearLabel(pt.year),
+      label: noted.has(pt.year) ? `${yearLabel(pt.year)} (note below)` : yearLabel(pt.year),
       value: amount.kind === "value" ? money(amount.amount) : surfaceText(show(amount)),
     };
   });
@@ -232,7 +280,10 @@ export function trendChart(p: TrendChartProps): string {
       const d = show(pt.amount);
       const cell =
         d.kind === "value" ? esc(d.exact) : `<span class="muted">${esc(surfaceText(d))}</span>`;
-      return `<tr><th scope="row">${esc(yearLabel(pt.year))}</th><td>${cell}</td></tr>`;
+      const flag = noted.has(pt.year)
+        ? ` <span class="note-flag">(note)</span><span class="sr"> under the chart</span>`
+        : "";
+      return `<tr><th scope="row">${esc(yearLabel(pt.year))}${flag}</th><td>${cell}</td></tr>`;
     })
     .join("");
   const titleId = `${p.id}-title`;
@@ -248,7 +299,7 @@ export function trendChart(p: TrendChartProps): string {
 <svg class="chart-svg" width="100%" height="${height}" role="img" aria-label="${esc(summary)}">
 ${grid}${years}
 <svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible">${paths}</svg>
-${lone}${endMark}
+${lone}${rings}${endMark}
 <line class="cross" x1="0" x2="0" y1="${TOP}" y2="${TOP + PLOT_HEIGHT}"/><circle class="cross-dot" cx="0" cy="0" r="4"/>
 </svg>
 <div class="readout" aria-live="polite"></div>

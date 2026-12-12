@@ -184,9 +184,11 @@ describe("city pages (review M4)", () => {
     expect(mpls).toContain("Other taxes: hotel, utility, franchise and more");
     expect(mpls).not.toContain("tuition, tolls");
     expect(mpls).not.toContain("Other taxes: fuel, tobacco");
-    expect(mpls).toMatch(/None recorded this year: [^.]*Individual income taxes/);
+    expect(mpls).toMatch(/None recorded in fiscal\s2023: [^.]*Individual income taxes/);
     expect(mpls).not.toMatch(DOLLAR_ZERO);
-    expect(text(page("mn"))).toContain("Other taxes: fuel, tobacco, licenses and more");
+    expect(text(page("mn"))).toContain(
+      "Other taxes: fuel, tobacco, oil and gas, licenses and more",
+    );
   });
 });
 
@@ -221,7 +223,7 @@ describe("debt", () => {
     }
     // Austin Energy and LADWP: Census shows both cities running water and electric utilities.
     for (const slug of ["tx/austin", "ca/los-angeles"])
-      expect(text(page(slug))).toContain("part of this is utility debt");
+      expect(text(page(slug))).toContain("part of this is utility or transit debt");
   });
 });
 
@@ -342,9 +344,10 @@ describe("inflation", () => {
     const answer = text(
       page("mn").split('<header class="answer">')[1]?.split("</header>")[0] ?? "",
     ).replace(/\u00a0/g, " ");
-    expect(answer).toContain("4.3% more than fiscal 2023, after inflation");
+    // The line sits under "spent per resident", so it says it is per resident (QA states-a 2).
+    expect(answer).toContain("4.3% more per resident than fiscal 2023, after inflation");
     expect(answer).toContain(
-      "In actual dollars, 7.7% more than fiscal 2023: $9,726.88 then, $10,476.89 now.",
+      "In actual dollars, 7.7% more per resident than fiscal 2023: $9,726.88 then, $10,476.89 now.",
     );
     expect(answer).toContain("the earlier figure is $10,048 in fiscal 2024 dollars");
   });
@@ -448,11 +451,11 @@ describe("design review, December 2026", () => {
   it("says when contracts are most of a place's federal awards", async () => {
     const { contractsNote } = await import("../../site/pages/place.ts");
     expect(contractsNote({ contracts: 12_681_537_973, total: 12_831_164_593 })).toContain(
-      "Contracts, for work federal agencies pay for here, are 99% of this",
+      "Contracts, which pay for work federal agencies buy here, are 99% of this",
     );
     expect(contractsNote({ contracts: 997, total: 1000 })).toContain("over 99%");
     expect(contractsNote({ contracts: 400, total: 1000 })).toBe("");
-    expect(text(page("al/huntsville"))).toContain("is not money residents receive");
+    expect(text(page("al/huntsville"))).toContain("isn't money residents receive");
   });
 
   it("names every price download in the prices receipt, not only the latest", () => {
@@ -594,8 +597,13 @@ describe("federal awards wording (review I5, M5)", () => {
     expect(text(detail)).toMatch(/−\$2,468,102 \(net\)/);
   });
 
-  it("calls Census's federal aid what it is: paid directly", () => {
-    expect(text(page("al/huntsville"))).toMatch(/\$0 of\s+federal aid paid directly/);
+  it("calls Census's federal aid what it is: paid directly, and never as $0 (QA cities-a M1)", () => {
+    const huntsville = text(page("al/huntsville"));
+    expect(huntsville).toMatch(/no\s+federal aid paid directly/);
+    expect(huntsville).not.toMatch(/\$0 of\s+federal aid/);
+    expect(text(page("mn"))).toMatch(
+      /Census counts \$[\d.]+\sbillion of\s+federal aid paid directly/,
+    );
   });
 });
 

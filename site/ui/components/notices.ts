@@ -69,6 +69,11 @@ export function notApplicable(p: NotApplicableProps): string {
   return notice("na", "notApplicable", p.title, p.body, links([p.link]), p.level ?? 3);
 }
 
+/** A service the government runs itself, so its spending is in the figures (a city's schools). */
+export function included(p: NotApplicableProps): string {
+  return notice("included", "info", p.title, p.body, links([p.link]), p.level ?? 3);
+}
+
 export interface EmptyStateProps {
   title: string;
   body: string;

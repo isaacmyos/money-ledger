@@ -282,7 +282,7 @@ describe("show", () => {
   it("gives missing data words, never a zero", () => {
     expect(surfaceText(show({ kind: "not_reported" }))).toBe("Not reported");
     expect(surfaceText(show({ kind: "not_applicable" }))).toBe("Doesn't apply");
-    expect(surfaceText(show({ kind: "outside_basis" }))).toBe("Not counted here");
+    expect(surfaceText(show({ kind: "outside_basis" }))).toBe("Not counted in this measure");
     expect(showPerPerson({ kind: "outside_basis" }, 100)).toEqual({ kind: "outside_basis" });
   });
 });

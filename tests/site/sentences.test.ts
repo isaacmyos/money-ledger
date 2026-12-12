@@ -1,0 +1,220 @@
+// The generated words on every place page, checked over all 115 places at once: grammar for the
+// District (one government), consolidated city-counties and Commonwealths; the headline's two
+// largest categories against the "Of every $100" bar beside it; and one rounding for the bar and
+// the category list (QA states-a, states-b, states-c, cities-a and cities-b, December 2026).
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
+import { loadSiteData } from "../../site/load.ts";
+import type { SiteData } from "../../site/pages/data.ts";
+import { deriveIndex } from "../../site/pages/index-data.ts";
+import { revenueLabel, spendingLabel } from "../../site/pages/labels.ts";
+import { largest } from "../../site/pages/place.ts";
+import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
+import { plainWords } from "../../site/ui/words.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+let data: SiteData;
+let pages: RenderedPage[];
+let placePages: { path: string; html: string; kind: "state" | "city"; scope: string }[];
+
+beforeAll(async () => {
+  data = await loadSiteData(join(ROOT, "data"));
+  pages = renderSite(data, deriveIndex(data.places));
+  placePages = data.places
+    .filter((f) => f.place.kind !== "federal")
+    .flatMap((f) =>
+      pages
+        .filter((p) => p.path === f.place.slug || p.path === `${f.place.slug}/state-and-local`)
+        .map((p) => ({
+          path: p.path,
+          html: p.html,
+          kind: f.place.kind as "state" | "city",
+          scope:
+            f.place.kind === "city"
+              ? "city"
+              : p.path.endsWith("/state-and-local") || f.place.id === "11"
+                ? "state_and_local"
+                : "state",
+        })),
+    );
+});
+
+const words = (html: string): string =>
+  html
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'")
+    .replace(/\u00a0/g, " ")
+    .trim();
+
+const between = (html: string, open: RegExp, close: string): string[] =>
+  [...html.matchAll(new RegExp(`${open.source}([\\s\\S]*?)${close}`, "g"))].map((m) => m[1] ?? "");
+
+/** The rows of one "Of every $100" bar: label and whole dollars, in order. */
+function barRows(html: string, title: RegExp): { label: string; dollars: number }[] {
+  const section = html
+    .split('<section class="block per100">')
+    .slice(1)
+    .find((s) => title.test(words(s.slice(0, s.indexOf("</header>")))));
+  if (section === undefined) return [];
+  return [
+    ...section.matchAll(
+      /<span class="legend-label">([\s\S]*?)(?:<span class="legend-note">[\s\S]*?<\/span>)?<\/span><span class="legend-value">([^<]*)<\/span>/g,
+    ),
+  ].map((m) => ({ label: words(m[1] ?? ""), dollars: Number((m[2] ?? "").replace(/^\$/, "")) }));
+}
+
+/** The rows of one category list: label and whole percent, in order. */
+function listRows(html: string, title: string): { label: string; percent: string }[] {
+  const section = html.split('<section class="block">').find((s) => s.includes(`>${title}</h3>`));
+  if (section === undefined) return [];
+  return section
+    .split(/<li class="cat(?: cat--rest)?">/)
+    .slice(1)
+    .map((row) => {
+      // The name, without a definition's popover or the "Everything else" note.
+      const name = (row.split('<span class="cat-figures">')[0] ?? "")
+        .replace(/<span class="pop[\s\S]*$/, "")
+        .replace(/<span class="cat-note">[\s\S]*$/, "");
+      return {
+        label: words(name),
+        percent: /<span class="cat-share">([^<]*)<\/span>/.exec(row)?.[1] ?? "",
+      };
+    });
+}
+
+describe("the District, consolidated governments and Commonwealths", () => {
+  it("speaks of the District as one government, by its name in a sentence", () => {
+    for (const path of ["dc", "dc/audit-findings", "transparency/dc"]) {
+      const html = pages.find((p) => p.path === path)?.html ?? "";
+      const main = words(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
+      expect(main, path).not.toMatch(
+        /\b(They took|They spent|they took in|they spent|they run|their own budget)\b/,
+      );
+      // "The" is capital only where a sentence or a heading starts.
+      expect(main, path).not.toMatch(/[a-z,;:] The District\b/);
+      expect(main, path).not.toMatch(/(?<!the |The )District of Columbia's/);
+      expect(main, path).not.toMatch(/\b(in|of|for|with|Compare) District of Columbia\b/);
+    }
+    const dc = words(pages.find((p) => p.path === "dc")?.html ?? "");
+    expect(dc).toContain("The District of Columbia's government spent");
+    expect(dc).toMatch(/It took in \$[\d.]+ billion/);
+    expect(dc).toContain("Of every $100 it took in");
+    expect(dc).toContain("Everything the District of Columbia's government owed");
+    expect(dc).toContain("Money the District passes on to schools");
+    expect(dc).not.toContain("State and local governments combined");
+  });
+
+  it("names consolidated city-counties by their government", () => {
+    const headline = (path: string) =>
+      words(between(pages.find((p) => p.path === path)?.html ?? "", /<h1[^>]*>/, "</h1>")[0] ?? "");
+    expect(headline("co/denver")).toMatch(/^The City and County of Denver spent/);
+    expect(headline("hi/honolulu")).toMatch(/^The City and County of Honolulu spent/);
+    expect(headline("ca/san-francisco")).toMatch(/^The City and County of San Francisco spent/);
+    expect(headline("ak/anchorage")).toMatch(/^The Municipality of Anchorage spent/);
+    expect(headline("ky/louisville")).toMatch(/^Louisville Metro Government spent/);
+    expect(headline("tn/nashville")).toMatch(/^Nashville's metro government spent/);
+    expect(headline("ny/new-york-city")).toMatch(/^New York City's government spent/);
+    const nashville = words(pages.find((p) => p.path === "tn/nashville")?.html ?? "");
+    expect(nashville).toContain("Nashville, Tennessee · Metro government");
+    expect(nashville).not.toContain("city government's");
+  });
+
+  it("writes FAC's auditee names in sentence case, Commonwealths included", () => {
+    expect(plainWords("FAC accepted the Commonwealth Of Virginia FY2025 single audit")).toBe(
+      "FAC accepted the Commonwealth of Virginia fiscal 2025 single audit",
+    );
+    expect(
+      plainWords("the State Of Texas C/O Comptroller Of Public Accounts FY2025 single audit"),
+    ).toBe("the State of Texas fiscal 2025 single audit");
+    for (const p of pages)
+      expect(words(p.html), p.path).not.toMatch(/\b(State|Commonwealth) Of\b|C\/O /);
+  });
+});
+
+describe("every place page's first screen", () => {
+  it("covers all 115 places", () => {
+    const slugs = new Set(placePages.map((p) => p.path.replace(/\/state-and-local$/, "")));
+    expect(slugs.size).toBe(115);
+  });
+
+  it("starts each headline with a capital and never capitalizes 'The' mid-sentence", () => {
+    for (const p of placePages) {
+      const h1 = words(between(p.html, /<h1[^>]*>/, "</h1>")[0] ?? "");
+      expect(h1, p.path).toMatch(/^[A-Z]/);
+      const main = words(p.html.slice(p.html.indexOf("<main"), p.html.indexOf("</main>")));
+      expect(main, p.path).not.toMatch(/[a-z,] The (District|City and County|Municipality)\b/);
+      expect(main, p.path).not.toMatch(/[^\s] {2}[^\s]/);
+    }
+  });
+
+  it("names the bar's two largest rows in the headline, with the preposition repeated around an 'and'", () => {
+    const phrases = (kind: "state" | "city") =>
+      new Map<string, string>([
+        ...SPENDING_FUNCTIONS.map(
+          (f) => [spendingLabel(f, kind).list, spendingLabel(f, kind).phrase] as const,
+        ),
+        ...REVENUE_SOURCES.map(
+          (s) => [revenueLabel(s, kind).list, revenueLabel(s, kind).phrase] as const,
+        ),
+      ]);
+    let checked = 0;
+    for (const p of placePages) {
+      const lede = words(between(p.html, /<p class="answer-lede">/, "</p>")[0] ?? "");
+      if (lede === "") continue;
+      const names = phrases(p.kind);
+      for (const [title, preposition] of [
+        [/^Of every \$100 (it|they) took in$/, "from"],
+        [/^Of every \$100 (it|they) spent$/, "on"],
+      ] as const) {
+        const rows = barRows(p.html, title).filter((r) => r.label !== "Everything else");
+        const [a, b] = rows.map((r) => names.get(r.label));
+        if (a === undefined || b === undefined) continue;
+        // The same rule the page uses, by the bar's own rows: "from A and from B and C" is
+        // never written as "from A and B and C".
+        const expected = largest(0, [a, b], preposition).replace(/^, the most /, "");
+        expect(lede.replace(/ mostly /g, " the most "), p.path).toContain(expected);
+        checked += 1;
+      }
+    }
+    expect(checked).toBeGreaterThan(200);
+  });
+
+  it("uses one rounding for the bar and the list: the same whole share, summing to 100", () => {
+    let compared = 0;
+    for (const p of placePages) {
+      for (const [bar, list] of [
+        [/^Of every \$100 (it|they) took in/, "Where the money comes from"],
+        [/^Of every \$100 (it|they) spent/, "Where the money goes"],
+      ] as const) {
+        const rows = barRows(p.html, bar);
+        if (rows.length === 0) continue;
+        expect(
+          rows.reduce((sum, r) => sum + r.dollars, 0),
+          p.path,
+        ).toBe(100);
+        expect(
+          rows.every((r) => r.dollars >= 1),
+          `${p.path}: a row under $1`,
+        ).toBe(true);
+        const shares = new Map(listRows(p.html, list).map((r) => [r.label, r.percent]));
+        for (const r of rows) {
+          expect(shares.get(r.label), `${p.path}: ${r.label}`).toBe(`${r.dollars}%`);
+          compared += 1;
+        }
+      }
+    }
+    expect(compared).toBeGreaterThan(1500);
+  });
+
+  it("says the first screen's change is per resident", () => {
+    for (const p of placePages) {
+      const answer = p.html.split('<header class="answer">')[1]?.split("</header>")[0] ?? "";
+      const change = words(between(answer, /<p class="compare[^"]*">/, "</p>")[0] ?? "");
+      if (change === "") continue;
+      expect(change, p.path).toMatch(/per resident (than|as) fiscal \d{4}/);
+    }
+  });
+});

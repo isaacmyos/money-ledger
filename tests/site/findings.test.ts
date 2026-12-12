@@ -13,8 +13,11 @@ import {
   auditPeriod,
   auditSentence,
   byProgram,
+  cleanProgram,
+  clusterTitle,
   findingsPath,
   findingTags,
+  programNames,
 } from "../../site/pages/findings-words.ts";
 import { GLOSSARY } from "../../site/pages/labels.ts";
 import { renderPlace } from "../../site/pages/place.ts";
@@ -306,7 +309,14 @@ describe("findings wording", () => {
     referenceNumber: ref,
     program,
     agency: "Agency",
-    programs: [{ aln: "10.001", name: program, agency: "Agency" }],
+    // One Assistance Listing number per program name, as in the data.
+    programs: [
+      {
+        aln: `10.${String(program.charCodeAt(program.length - 1)).padStart(3, "0")}`,
+        name: program,
+        agency: "Agency",
+      },
+    ],
     programCount: 1,
     complianceRequirements: [],
     types: { ...types, ...t },
@@ -404,7 +414,7 @@ describe("findings wording", () => {
       ).map((t) => t.label),
     ).toEqual(["Material weakness", "Repeat of 2024-003", "Questioned costs"]);
     expect(findingTags(finding({ otherMatters: true })).map((t) => t.label)).toEqual([
-      "Other matter",
+      "Other finding",
     ]);
   });
 
@@ -416,5 +426,71 @@ describe("findings wording", () => {
     ]);
     expect(groups.map((g) => g.program)).toEqual(["A", "B"]);
     expect(groups[0]?.findings.map((f) => f.referenceNumber)).toEqual(["2025-002", "2025-003"]);
+  });
+
+  it("groups one program as one, whatever the auditor called it (QA states-b 7, cities-a P11)", () => {
+    const at = (f: Finding, aln: string, names: string[] = [f.program]): Finding => ({
+      ...f,
+      programs: names.map((name, i) => ({
+        aln: i === 0 ? aln : `${aln}${i}`,
+        name,
+        agency: "Agency",
+      })),
+      programCount: names.length,
+    });
+    // The same Assistance Listing number under two names, and a COVID-19 prefix: one group.
+    const names = programNames([
+      { findings: [at(finding({}, "2025-001", "Grants to States for Medicaid"), "93.778")] },
+      { findings: [at(finding({}, "2024-001", "Medical Assistance Program"), "93.778")] },
+    ]);
+    expect(names.get("93.778")).toBe("Grants to States for Medicaid");
+    const old = byProgram(
+      [at(finding({}, "2024-001", "Medical Assistance Program"), "93.778")],
+      names,
+    );
+    expect(old.map((g) => g.program)).toEqual(["Grants to States for Medicaid"]);
+    expect(cleanProgram("COVID-19 - Coronavirus State and Local Fiscal Recovery Funds")).toBe(
+      "Coronavirus State and Local Fiscal Recovery Funds",
+    );
+    // A finding about a program and one more goes under the program it leads with.
+    const foster = byProgram([
+      at(finding({}, "2025-018", "Foster Care Title IV-E"), "93.658"),
+      at(finding({}, "2025-010", "Foster Care Title IV-E and 1 other program"), "93.658", [
+        "Foster Care Title IV-E",
+        "Adoption Assistance",
+      ]),
+    ]);
+    expect(foster.map((g) => [g.program, g.findings.length])).toEqual([
+      ["Foster Care Title IV-E", 2],
+    ]);
+    // A cluster is one group, with a gloss, and takes the findings led by its programs.
+    const aging = byProgram([
+      at(finding({}, "2025-011", "Aging Cluster"), "93.044", ["A", "B"]),
+      at(finding({}, "2025-009", "Special Programs for the Aging and 7 other programs"), "93.044", [
+        "A",
+        "B",
+        "C",
+      ]),
+    ]);
+    expect(aging).toHaveLength(1);
+    expect(aging[0]?.program).toBe(clusterTitle("Aging Cluster"));
+    expect(aging[0]?.program).toMatch(/^Aging Cluster \(services and meals for older adults/);
+  });
+
+  it("accounts for every finding in the detail line (QA states-a, Iowa)", () => {
+    const audit = {
+      counts: {
+        findings: 9,
+        materialWeaknesses: 0,
+        significantDeficiencies: 4,
+        repeatFindings: 7,
+        questionedCosts: false,
+        findingsWithQuestionedCosts: 0,
+        modifiedOpinions: 0,
+      },
+    } as unknown as Audit;
+    expect(auditDetail(audit)).toBe(
+      "Of the 9, 4 were significant deficiencies and 5 were other findings.",
+    );
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Amount, Source } from "../../schema/types.ts";
-import { dollarsOfHundred, splitTop, type Part } from "../../site/ui/categories.ts";
+import { dollarsOfHundred, PROGRAMS, splitTop, type Part } from "../../site/ui/categories.ts";
 import { splitNotes } from "../../site/ui/components/split-notes.ts";
 import { show, showPerPerson } from "../../site/ui/format.ts";
 import { figure } from "../../site/ui/figure.ts";
@@ -89,7 +89,7 @@ describe("missing data never renders as zero", () => {
         size,
         basisNote: "Custom note.",
       });
-      expect(html).toContain("Not counted here");
+      expect(html).toContain("Not counted in this measure");
       expect(html).toContain("Custom note.");
       expect(html).toMatch(/popovertarget="(basis-[a-z0-9]+)"[\s\S]*id="\1" popover/);
       expect(html).not.toMatch(DOLLAR_ZERO);
@@ -140,7 +140,7 @@ describe("missing data never renders as zero", () => {
       ],
     });
     expect(html.match(/class="cmp-svg"/g)).toHaveLength(1);
-    expect(html).toContain("Not counted here");
+    expect(html).toContain("Not counted in this measure");
     expect(html).toContain("Not reported");
     expect(html).not.toMatch(DOLLAR_ZERO);
   });
@@ -170,7 +170,7 @@ describe("missing data never renders as zero", () => {
     expect(html.match(/<path class="line"/g)).toHaveLength(2);
     expect(html).toContain('<circle class="dot"'); // 2021 stands alone between the gaps
     expect(html).toContain("Not counted in this measure for 2022");
-    expect(html).toContain('<td><span class="muted">Not counted here</span></td>');
+    expect(html).toContain('<td><span class="muted">Not counted in this measure</span></td>');
     expect(html).toContain(
       '<tr><th scope="row">2020</th><td><span class="muted">Not reported</span></td></tr>',
     );
@@ -302,11 +302,44 @@ describe("splitTop", () => {
   it("refuses negative amounts", () => {
     expect(() => splitTop([{ label: "A", amount: v(-1) }])).toThrow(RangeError);
   });
+  it("ranks a source's own catch-all by size, like any category (QA states-a, Alaska)", () => {
+    const split = splitTop([
+      { label: "Federal aid", amount: v(49) },
+      { label: "Other revenue", amount: v(24) },
+      { label: "Other taxes", amount: v(14) },
+      { label: "Charges", amount: v(8) },
+      { label: "Corporate", amount: v(4) },
+    ]);
+    expect(split.top.map((s) => s.label).slice(0, 2)).toEqual(["Federal aid", "Other revenue"]);
+  });
+  it("gives no row of the six to a share under $1 (QA states-a 5, states-c 13)", () => {
+    const split = splitTop([
+      ...parts(6),
+      { label: "Tiny", amount: v(1_000) },
+      ...parts(8).slice(6),
+    ]);
+    expect(split.top.map((s) => s.label)).not.toContain("Tiny");
+    expect(split.top.every((s) => s.whole >= 1)).toBe(true);
+    expect(split.rest.map((s) => s.label)).toContain("Tiny");
+  });
+  it("rounds once, by largest remainder, so the six rows and the rest sum to 100", () => {
+    for (const n of [3, 7, 9, 12]) {
+      const split = splitTop(parts(n));
+      const wholes = [...split.top.map((s) => s.whole), split.restWhole ?? 0];
+      expect(wholes.reduce((a, b) => a + b, 0)).toBe(100);
+      // Largest remainder: each whole is its exact share rounded down or up, never further.
+      for (const s of split.top) expect(Math.abs(s.whole - s.share * 100)).toBeLessThan(1);
+    }
+  });
   it("names real zeros once instead of listing $0 rows (review M4)", () => {
     const split = splitTop([...parts(8), { label: "Income taxes", amount: v(0) }]);
     expect([...split.top, ...split.rest].map((s) => s.label)).not.toContain("Income taxes");
     expect(split.none).toEqual(["Income taxes"]);
-    expect(splitNotes(split, { zeros: true })).toContain("None recorded this year: Income taxes.");
+    expect(splitNotes(split, { zeros: true })).toContain("None recorded: Income taxes.");
+    // With the list's year, the line names it: a tax never levied isn't a one-year gap.
+    expect(splitNotes(split, { zeros: true, period: "fiscal 2024" })).toContain(
+      "None recorded in fiscal 2024: Income taxes.",
+    );
     expect(splitNotes(split)).not.toContain("None recorded");
   });
 });
@@ -388,16 +421,41 @@ describe("components", () => {
     expect(html).toContain("Everything else");
     expect(html).toContain("4 smaller categories");
   });
-  it("don't call a catch-all larger than the rows shown smaller (review M4)", () => {
-    const html = perHundredBar({
-      title: "Of every $100",
+  it("count programs as programs, with all others in one row (QA states-a 8)", () => {
+    const html = categoryList({
+      title: "Grants by program",
       parts: [
-        ...parts(7),
-        { label: "Other", amount: { kind: "value", amount: 99_000_000 }, catchAll: true },
+        ...parts(9),
+        {
+          label: "All other programs",
+          amount: { kind: "value", amount: 99_000_000 },
+          catchAll: true,
+        },
       ],
+      drawerId: "programs",
+      noun: PROGRAMS,
     });
-    expect(html).toContain("2 categories, including “Other”");
-    expect(html).not.toContain("smaller");
+    expect(html).toContain("3 more programs and all others");
+    expect(html).not.toContain("categories");
+  });
+  it("show the same whole share in the bar and the list (QA states-b 4, states-c 12)", () => {
+    const list = [
+      { label: "A", amount: v(22.53) },
+      { label: "B", amount: v(9.57) },
+      { label: "C", amount: v(14.49) },
+      { label: "D", amount: v(8.5) },
+      { label: "E", amount: v(20.1) },
+      { label: "F", amount: v(12.3) },
+      { label: "G", amount: v(7.2) },
+      { label: "H", amount: v(5.31) },
+    ];
+    const bar = perHundredBar({ title: "Of every $100", parts: list });
+    const cats = categoryList({ title: "Where", parts: list, drawerId: "x" });
+    const dollars = [...bar.matchAll(/<span class="legend-value">\$(\d+)<\/span>/g)].map(
+      (m) => m[1],
+    );
+    const shares = [...cats.matchAll(/<span class="cat-share">(\d+)%<\/span>/g)].map((m) => m[1]);
+    expect(shares).toEqual(dollars);
   });
   it("open everything else in a drawer with exact figures", () => {
     const html = categoryList({ title: "Where", parts: parts(9), drawerId: "rest" });

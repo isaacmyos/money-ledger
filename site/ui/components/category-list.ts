@@ -1,6 +1,13 @@
 // The biggest categories as a list: six rows plus "Everything else", which opens a drawer with
 // the rest. Each row has two numbers: the amount (exact on tap) and its share of the total.
-import { splitTop, type Part, type Slice } from "../categories.ts";
+import {
+  CATEGORIES,
+  splitTop,
+  wholePercent,
+  type Noun,
+  type Part,
+  type Slice,
+} from "../categories.ts";
 import { money, percent, show, type Display } from "../format.ts";
 import { figure } from "../figure.ts";
 import { esc, heading, pct, type HeadingLevel } from "../html.ts";
@@ -18,6 +25,10 @@ export interface CategoryListProps {
   context?: string | undefined;
   description?: string | undefined;
   level?: HeadingLevel;
+  /** The year the list is for, in words ("fiscal 2024"), for the line naming zeros. */
+  period?: string | undefined;
+  /** What the rows are: categories (the default) or programs. */
+  noun?: Noun;
 }
 
 function bar(fraction: number): string {
@@ -45,20 +56,20 @@ function name(s: Slice): string {
 }
 
 export function categoryList(p: CategoryListProps): string {
-  const split = splitTop(p.parts);
+  const split = splitTop(p.parts, undefined, p.noun ?? CATEGORIES);
   const largest = Math.max(split.top[0]?.amount ?? 0, split.restAmount ?? 0);
   const scale = (amount: number) => (largest > 0 ? amount / largest : 0);
   const context = p.context ?? "";
   const row = (s: Slice) => `<li class="cat">
 <span class="cat-name">${name(s)}</span>
-<span class="cat-figures">${figure({ display: show({ kind: "value", amount: s.amount }), label: `${s.label}${context}`, size: "small", receipt: s.receipt })}<span class="cat-share">${percent(s.share)}</span></span>
+<span class="cat-figures">${figure({ display: show({ kind: "value", amount: s.amount }), label: `${s.label}${context}`, size: "small", receipt: s.receipt })}<span class="cat-share">${wholePercent(s.whole)}</span></span>
 ${bar(scale(s.amount))}
 </li>`;
   const rows = split.top.map(row);
   let restDrawer = "";
   if (split.restAmount !== null && split.restShare !== null) {
     const content = `<span class="cat-name">Everything else${icon("chevron", "icon cat-chevron")}<span class="cat-note">${esc(split.restNote)}</span></span>
-<span class="cat-figures"><span class="fig fig--small">${esc(money(split.restAmount))}</span><span class="cat-share">${percent(split.restShare)}</span></span>
+<span class="cat-figures"><span class="fig fig--small">${esc(money(split.restAmount))}</span><span class="cat-share">${wholePercent(split.restWhole ?? 0)}</span></span>
 ${bar(scale(split.restAmount))}`;
     rows.push(
       `<li class="cat cat--rest">${drawerLink({ target: p.drawerId, content, className: "cat-link" })}</li>`,
@@ -76,7 +87,7 @@ ${bar(scale(split.restAmount))}`;
       body: `<ol class="detail-list">${detail}</ol>`,
     });
   }
-  const missing = splitNotes(split, { zeros: true });
+  const missing = splitNotes(split, { zeros: true, period: p.period });
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block">
 <header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>

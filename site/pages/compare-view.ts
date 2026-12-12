@@ -23,6 +23,11 @@ import {
   type Lite,
 } from "./compare-data.ts";
 import { SCOPE_LABELS, SPENDING_LABELS } from "./labels.ts";
+import { possessiveName } from "./names.ts";
+
+/** "K–12 schools" in a phrase: only a capital that starts the label is lowered, never "Medicaid". */
+const lowerFirst = (s: string): string =>
+  /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 
 export const MIN_PICKS = 2;
 export const MAX_PICKS = 4;
@@ -156,7 +161,7 @@ export function renderComparison(
             : receiptBody(known, {
                 sourceId: known.id,
                 items: [],
-                note: `Per resident: the amount divided by ${p.name}'s population on July 1, ${y.year}${y.population === null ? "" : ` (${y.population.toLocaleString("en-US")})`}.`,
+                note: `Per resident: the amount divided by ${possessiveName(p.name)} population on July 1, ${y.year}${y.population === null ? "" : ` (${y.population.toLocaleString("en-US")})`}.`,
               }),
       };
     });
@@ -197,7 +202,7 @@ export function renderComparison(
           (y) => y.functions[f],
           (y) => y.functionSource,
         ),
-        context: `, ${SPENDING_LABELS[f].list.toLowerCase()}${context}`,
+        context: `, ${lowerFirst(SPENDING_LABELS[f].list)}${context}`,
         level: 3,
       }),
     )

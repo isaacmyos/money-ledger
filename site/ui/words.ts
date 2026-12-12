@@ -8,23 +8,69 @@ import { esc } from "./html.ts";
 
 const pad = (n: string): string => n.padStart(2, "0");
 
+const MONTH_ABBR: Readonly<Record<string, string>> = {
+  jan: "01",
+  feb: "02",
+  mar: "03",
+  apr: "04",
+  may: "05",
+  jun: "06",
+  jul: "07",
+  aug: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  dec: "12",
+};
+
+/** "26" → "2026": two-digit fiscal years in notes are all this century. */
+const century = (yy: string): string => `20${yy}`;
+
 /** Plain words for one stretch of note text with no web address in it. */
 export function plainWords(text: string): string {
-  return text
-    .replace(/\bFY ?(\d{4})\s*[-–]\s*FY ?(\d{4})\b/g, "fiscal $1 to $2")
-    .replace(/\bFY ?(\d{4})\s*[-–]\s*(\d{4})\b/g, "fiscal $1 to $2")
-    .replace(/\bFY ?(\d{4})\b/g, "fiscal $1")
-    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_, y: string, m: string, d: string) =>
-      date(`${y}-${m}-${d}`),
-    )
-    .replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, (_, m: string, d: string, y: string) =>
-      date(`${y}-${pad(m)}-${pad(d)}`),
-    )
-    .replace(/\bK-12\b/g, "K–12")
-    .replace(/\bCity City\b/g, "City")
-    .replace(/(^|[.!?]\s+|\(\s*)fiscal\b/g, (_, before: string) =>
-      before.startsWith("(") ? `${before}fiscal` : `${before}Fiscal`,
-    );
+  return (
+    text
+      // FAC's auditee names as filed: "State Of Texas C/O Comptroller Of Public Accounts".
+      .replace(/ C\/O [A-Z][\w&,' ]*?(?= (?:S?FY ?\d|fiscal\b|single audit\b))/g, "")
+      .replace(/(?<=\b[A-Z][a-z]+) Of (?=[A-Z])/g, " of ")
+      // A fiscal year named by both calendar years is the year it ends: "FY26-27", "fiscal 2026-27".
+      .replace(
+        /\bS?FY ?(\d{2})\s*[-–]\s*(\d{2})\b/g,
+        (_, a: string, b: string) => `fiscal ${century(b)}`,
+      )
+      .replace(
+        /\bS?FY ?(\d{4})\s*[-–]\s*(\d{2})\b/g,
+        (_, a: string, b: string) => `fiscal ${a.slice(0, 2)}${b}`,
+      )
+      .replace(
+        /\bfiscal (\d{2})(\d{2})\s*[-–]\s*(\d{2})\b(?!\d)/g,
+        (_, c: string, a: string, b: string) => `fiscal ${c}${b}`,
+      )
+      .replace(/\bS?FY ?(\d{4})\s*[-–]\s*S?FY ?(\d{4})\b/g, "fiscal $1 to $2")
+      .replace(/\bS?FY ?(\d{4})\s*[-–]\s*(\d{4})\b/g, "fiscal $1 to $2")
+      .replace(/\bS?FY ?(\d{4})\b/g, "fiscal $1")
+      .replace(/\bS?FY ?(\d{2})\b/g, (_, yy: string) => `fiscal ${century(yy)}`)
+      .replace(/\bFYE\b:? ?/g, "fiscal year ended ")
+      .replace(/\bfiscal (\d{4}) P(\d{1,2})\b/g, "fiscal $1, period $2")
+      .replace(
+        /\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]* (\d{4})\b/g,
+        (whole, d: string, m: string, y: string) => {
+          const month = MONTH_ABBR[m.slice(0, 3).toLowerCase()];
+          return month === undefined ? whole : `${y}-${month}-${pad(d)}`;
+        },
+      )
+      .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_, y: string, m: string, d: string) =>
+        date(`${y}-${m}-${d}`),
+      )
+      .replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, (_, m: string, d: string, y: string) =>
+        date(`${y}-${pad(m)}-${pad(d)}`),
+      )
+      .replace(/\bK-12\b/g, "K–12")
+      .replace(/\bCity City\b/g, "City")
+      .replace(/(^|[.!?]\s+|\(\s*)fiscal\b/g, (_, before: string) =>
+        before.startsWith("(") ? `${before}fiscal` : `${before}Fiscal`,
+      )
+  );
 }
 
 // A web address ends before closing punctuation; a repository path is data/, docs/, pipeline/,

@@ -55,7 +55,7 @@ export function evidenceFirst(): string {
 
 /** The invitation to send corrections; there is no email address, only the public issue list. */
 export function correctionsNote(): string {
-  return `<div class="notice notice--empty tr-corrections">${icon("info", "icon notice-icon")}<div class="notice-text"><h2 class="notice-title">Corrections are welcome</h2><p class="notice-body">If you work for a government we checked, or anyone else, and a value here is wrong or out of date, please tell us with a link to the official page that shows it. We re-check and change the value, and the date checked, in public.</p><p class="notice-links"><a href="${esc(REPORT_URL)}">Open an issue on GitHub</a></p></div></div>`;
+  return `<div class="notice notice--empty tr-corrections">${icon("info", "icon notice-icon")}<div class="notice-text"><h2 class="notice-title">Corrections are welcome</h2><p class="notice-body">If a value here is wrong or out of date, whether you work for the government we checked or not, please tell us with a link to the official page that shows it. We re-check and change the value, and the date checked, in public.</p><p class="notice-links"><a href="${esc(REPORT_URL)}">Open an issue on GitHub</a></p></div></div>`;
 }
 
 /** State and DC place files by FIPS code. */
