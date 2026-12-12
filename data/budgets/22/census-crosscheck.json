@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "22",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 50969300676,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Total means of financing (all funds) of the year's appropriations and requirements: the General Appropriation Act (HB 1), the ancillary, judicial and legislative expense acts, the capital outlay act's cash portion, and non-appropriated requirements (constitutionally required debt service and similar). Interagency transfers and the ancillary agencies (internal service funds) are counted again in the agency that spends them"
+      },
+      "census": {
+        "amount": 46175967000,
+        "sourceId": "census-aslgf-gs00localfin-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.104,
+      "differences": [
+        "Double counts: the total means of financing counts interagency transfers and the ancillary agencies (internal service funds such as the Office of Technology Services, Office of Group Benefits and Office of Risk Management) again in the agency that spends them; Census counts each dollar once.",
+        "Plan versus spending: the budget is set before the year and amended later (budget adjustments, the next session's supplemental appropriations); Census counts what was spent.",
+        "Capital: the State Budget counts the capital outlay act's cash portion; projects financed by bonds and capital spending from earlier years' appropriations are in Census's spending, not in the year's budget.",
+        "Insurance trusts: unemployment and pension benefits paid from trust funds are outside Census general expenditure, while the budget counts contributions and administration.",
+        "Funds outside the budget: some spending is not appropriated (for example higher education institutions' own non-appropriated revenue and some federal disaster recovery funds), while Census counts state government spending broadly."
+      ]
+    }
+  ],
+  "unavailable": null
+}
