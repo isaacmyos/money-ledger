@@ -9,6 +9,7 @@ import { CALIFORNIA } from "../ca/06.ts";
 import { TEXAS } from "../tx/48.ts";
 import { CONNECTICUT } from "../ct/09.ts";
 import { FLORIDA } from "../fl/12.ts";
+import { PENNSYLVANIA } from "../pa/42.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -19,4 +20,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   TEXAS,
   CONNECTICUT,
   FLORIDA,
+  PENNSYLVANIA,
 ];
