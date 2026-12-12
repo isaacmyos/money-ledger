@@ -470,3 +470,10 @@
   display: grid;
   gap: var(--space-48);
 }
+
+/* A sentence that answers a question reads as prose: no hyphenation mid-word ("lo-cal"). Long
+   place names still wrap anywhere rather than overflow. */
+.answer-sentence,
+.intro-title {
+  hyphens: manual;
+}

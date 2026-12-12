@@ -68,7 +68,7 @@ function firstScreen(
       out === null || before === null || previous === undefined
         ? null
         : compare(out, before, fy(previous.fiscalYear)),
-    stamp: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`), chip(data, latest, "revenue.total", `Receipts, ${label}`))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
+    stamp: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"), chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
   });
   const records = series(file, "federal");
   const firstYear = records[0]?.fiscalYear ?? latest.fiscalYear;

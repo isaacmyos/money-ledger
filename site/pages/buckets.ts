@@ -9,24 +9,32 @@ export interface Buckets {
   of: (value: number) => number;
 }
 
-/** A round unit near a tenth of the median, so one outlier can't swallow the groups. */
-function step(sorted: readonly number[]): number {
-  const rough = (sorted[Math.floor(sorted.length / 2)] ?? 1) / 10;
+/** A round number (1, 2 or 5 times a power of ten) at or above `rough`. */
+function nice(rough: number): number {
   const power = 10 ** Math.floor(Math.log10(Math.max(rough, 1)));
-  const nice = [1, 2, 5, 10].find((s) => rough / power <= s) ?? 10;
-  return nice * power;
+  return ([1, 2, 5, 10].find((s) => rough / power <= s) ?? 10) * power;
 }
 
-export function buckets(values: readonly number[], groups: number): Buckets {
-  if (values.length === 0) throw new RangeError("No values to group");
-  const sorted = [...values].sort((a, b) => a - b);
-  const unit = step(sorted);
+function breaksAt(sorted: readonly number[], groups: number, unit: number): number[] {
   const breaks: number[] = [];
   for (let i = 1; i < groups; i++) {
     const q = sorted[Math.floor((i * sorted.length) / groups)] ?? 0;
     const b = Math.round(q / unit) * unit;
     if (b > (breaks.at(-1) ?? -Infinity) && b > (sorted[0] ?? 0)) breaks.push(b);
   }
+  return breaks;
+}
+
+export function buckets(values: readonly number[], groups: number): Buckets {
+  if (values.length === 0) throw new RangeError("No values to group");
+  const sorted = [...values].sort((a, b) => a - b);
+  // The roundest unit near a tenth of the median that still gives every group its own break,
+  // so one outlier can't swallow the groups.
+  const median = sorted[Math.floor(sorted.length / 2)] ?? 1;
+  const units = [nice(median / 10), nice(median / 20), nice(median / 50)];
+  const breaks =
+    units.map((u) => breaksAt(sorted, groups, u)).find((b) => b.length === groups - 1) ??
+    breaksAt(sorted, groups, units.at(-1) ?? 1);
   const whole = (n: number) => money(n, { style: "exact" });
   const labels = [
     `Under ${whole(breaks[0] ?? 0)}`,

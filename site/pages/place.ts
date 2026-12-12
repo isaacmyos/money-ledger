@@ -219,6 +219,8 @@ function scopeNote(c: Context): string {
     case "state_government":
       return `The state's own budget, including the aid it sends to cities, counties and school districts. Figures are Census ${term("general-spending")}.`;
     case "state_and_local":
+      if (soleGovernment(c.file))
+        return `${esc(theName(c.name))} has one government and no separate state government. Census counts it as a local government, so its figures sit with state and local ones. Figures are Census ${term("general-spending")}.`;
       return `${name}'s state government plus every city, county, school district and special district in it, with money passed between them counted once. Figures are Census ${term("general-spending")}.`;
     case "city_government":
       return `The city government itself. Schools, transit or other services run by separate governments aren't included. Figures are Census ${term("general-spending")}.`;
@@ -253,7 +255,7 @@ function firstScreen(c: Context): string {
     chip(c.data, c.latest, "population", `Population, ${c.fy}`, "population"),
   )}${dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" })}`;
   const header = answerHeader({
-    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${SCOPE_LABELS[c.scope].short}`,
+    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short}`,
     sentence: sentence(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
@@ -435,13 +437,23 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
       },
     ],
     receipt: chips(
-      sourceChip(c.data, geo, `All federal awards for ${c.name}, ${period}`),
+      sourceChip(
+        c.data,
+        geo,
+        `All federal awards for ${c.name}, ${period}`,
+        [],
+        undefined,
+        "awards",
+      ),
       people === null
         ? ""
         : sourceChip(
             c.data,
             flows.sourceIds.find((id) => id.includes("popest")) ?? "",
             `Population, July 1, ${people.year}`,
+            [],
+            undefined,
+            "population",
           ),
     ),
   });
@@ -466,7 +478,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
               ),
               exactLabel: `Federal awards to the city government per resident, ${period}`,
             },
-            ...(split.total > 0
+            ...(split.total > 0 && flows.headline > 0
               ? [
                   {
                     label: "Of all awards in the city",
@@ -479,7 +491,11 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
                 ]
               : []),
           ],
-          note: `<p class="block-note">${icon("info", "icon")}<span>The city and its departments only. Money to school districts, state agencies, universities and others located in the city isn't the city government's.</span></p>`,
+          note: `<p class="block-note">${icon("info", "icon")}<span>${
+            flows.headline < 0
+              ? "Below zero: in this year, earlier awards to the city were reduced by more than it was newly awarded. "
+              : ""
+          }The city and its departments only. Money to school districts, state agencies, universities and others located in the city isn't the city government's.</span></p>`,
           receipt: sourceChip(
             c.data,
             geo,
@@ -687,6 +703,16 @@ function stateLink(c: Context): string {
   })}</div>`;
 }
 
+/** DC has no state government: Census counts all of it as local, in the state-and-local scope. */
+function soleGovernment(file: PlaceFile): boolean {
+  return file.place.kind === "state" && !hasFigures(file, "state_government");
+}
+
+/** "The District of Columbia", but "Minnesota". */
+function theName(name: string): string {
+  return /^District\b/.test(name) ? `The ${name}` : name;
+}
+
 export function renderScope(data: SiteData, file: PlaceFile, scope: Scope): string {
   const records = series(file, scope);
   const withFigures = records.filter((r) => r.spending.total.kind === "value");
@@ -703,7 +729,7 @@ export function renderScope(data: SiteData, file: PlaceFile, scope: Scope): stri
     latest,
     previous,
     fy: fiscalYear(latest.fiscalYear, file.place.fiscalYear),
-    who: SCOPE_LABELS[scope].who(name),
+    who: soleGovernment(file) ? `${theName(name)}'s government` : SCOPE_LABELS[scope].who(name),
     their: scope === "state_and_local" ? "their" : "its",
   };
   const flows = data.flows.byPlace.get(file.place.id);

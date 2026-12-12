@@ -28,6 +28,12 @@ async function run(): Promise<void> {
   result.innerHTML = renderComparison(data, pick, {
     scopeHref: (scope) => pickQuery(pick.slugs, scope),
   });
+  const fold = document.getElementById("picker");
+  if (pick.slugs.length >= 2 && fold instanceof HTMLDetailsElement) {
+    fold.open = false;
+    const summary = fold.querySelector("summary");
+    if (summary !== null) summary.textContent = "Change states";
+  }
   if (pick.slugs.length >= 2) {
     const title = compareTitle(data, pick.slugs);
     document.title = `${title} · Money Ledger`;

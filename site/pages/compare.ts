@@ -38,9 +38,8 @@ function picker(data: CompareData, picked: readonly string[], scope: CompareScop
 <fieldset><legend>Which governments</legend><div class="segmented">${scopes}</div></fieldset>
 <div class="picker-actions"><button class="button" type="submit">Compare</button></div>
 </form>`;
-  return picked.length === 0
-    ? `<div class="js-only">${form}</div>`
-    : `<details class="picker-fold js-only"><summary>Change states</summary>${form}</details>`;
+  // Open on the bare page; folded once a comparison shows (compare-client folds it after rendering).
+  return `<details class="picker-fold js-only" id="picker"${picked.length === 0 ? " open" : ""}><summary>${picked.length === 0 ? "Choose states" : "Change states"}</summary>${form}</details>`;
 }
 
 function pairList(data: CompareData): string {
