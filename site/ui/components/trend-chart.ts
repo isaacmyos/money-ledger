@@ -1,0 +1,198 @@
+// A line over the years, drawn in SVG on an exact zero-based scale, with a table of the same
+// numbers one tap away. Missing years break the line; they never drop it to zero.
+//
+// Layout trick: the outer SVG is 100% wide with a fixed pixel height, and every x position is a
+// percentage, so text never stretches. Only the line itself sits in an inner SVG that stretches
+// horizontally, with non-scaling strokes. No inline styles are needed, which the site's
+// Content-Security-Policy requires.
+import type { Amount } from "../../../schema/types.ts";
+import { money, NOT_APPLICABLE, NOT_REPORTED, show, surfaceText } from "../format.ts";
+import { cx, esc, heading, num, pct, type HeadingLevel } from "../html.ts";
+import { icon } from "../icons.ts";
+import { linearScale, position } from "../scale.ts";
+
+export const PLOT_HEIGHT = 200;
+const TOP = 28; // room for the end label above the highest point
+const AXIS = 32; // room for year labels below
+const INNER_WIDTH = 1000;
+
+export interface TrendPoint {
+  year: number;
+  amount: Amount;
+}
+
+export interface TrendChartProps {
+  /** Unique on the page. */
+  id: string;
+  title: string;
+  description?: string | undefined;
+  points: readonly TrendPoint[];
+  /** Column heading for the table: "Spending". */
+  valueLabel: string;
+  /** How a year is written in labels; defaults to the bare year. */
+  yearLabel?: ((year: number) => string) | undefined;
+  level?: HeadingLevel;
+}
+
+interface Plotted {
+  year: number;
+  x: number; // 0..1
+  value: number | null;
+  y: number | null; // px from the top of the SVG
+}
+
+/** Years to label: both ends, plus every fifth year that isn't crowding an end. */
+function labelledYears(first: number, last: number): number[] {
+  const years = [first];
+  for (let y = first + 1; y < last; y++) {
+    if (y % 5 === 0 && y - first >= 3 && last - y >= 3) years.push(y);
+  }
+  if (last !== first) years.push(last);
+  return years;
+}
+
+function segments(points: readonly Plotted[]): Plotted[][] {
+  const runs: Plotted[][] = [];
+  let run: Plotted[] = [];
+  points.forEach((p, i) => {
+    const prev = points[i - 1];
+    const contiguous = prev !== undefined && prev.year === p.year - 1 && prev.y !== null;
+    if (p.y === null) {
+      if (run.length > 0) runs.push(run);
+      run = [];
+      return;
+    }
+    if (!contiguous && run.length > 0) {
+      runs.push(run);
+      run = [];
+    }
+    run.push(p);
+  });
+  if (run.length > 0) runs.push(run);
+  return runs;
+}
+
+function missingNote(points: readonly TrendPoint[], yearLabel: (y: number) => string): string {
+  const missing = points
+    .filter((p) => p.amount.kind === "not_reported")
+    .map((p) => yearLabel(p.year));
+  if (missing.length === 0) return "";
+  const list =
+    missing.length === 1 ? missing[0] : `${missing.slice(0, -1).join(", ")} and ${missing.at(-1)}`;
+  return `<p class="block-note">${icon("gap", "icon")}<span>No figure reported for ${esc(list ?? "")}. The line breaks there instead of dropping to zero.</span></p>`;
+}
+
+export function trendChart(p: TrendChartProps): string {
+  const yearLabel = p.yearLabel ?? ((y: number) => String(y));
+  const sorted = [...p.points].sort((a, b) => a.year - b.year);
+  const values = sorted.flatMap((pt) => (pt.amount.kind === "value" ? [pt.amount.amount] : []));
+  if (values.length === 0) throw new RangeError(`"${p.title}" has no values to draw`);
+  const first = sorted[0]?.year ?? 0;
+  const last = sorted.at(-1)?.year ?? first;
+  const span = last - first;
+  const scale = linearScale(values);
+  const yOf = (v: number) => TOP + PLOT_HEIGHT - position(scale, v) * PLOT_HEIGHT;
+  const plotted: Plotted[] = sorted.map((pt) => {
+    const value = pt.amount.kind === "value" ? pt.amount.amount : null;
+    return {
+      year: pt.year,
+      x: span === 0 ? 0.5 : (pt.year - first) / span,
+      value,
+      y: value === null ? null : yOf(value),
+    };
+  });
+
+  const grid = scale.ticks
+    .map((t) => {
+      const y = num(yOf(t));
+      return `<line class="${cx("grid", t === 0 && "grid--zero")}" x1="0" x2="100%" y1="${y}" y2="${y}"/><text class="tick" x="0" y="${num(yOf(t) - 6)}">${esc(money(t))}</text>`;
+    })
+    .join("");
+  const years = labelledYears(first, last)
+    .map((y) => {
+      const x = span === 0 ? 0.5 : (y - first) / span;
+      const anchor = span === 0 ? "middle" : y === first ? "start" : y === last ? "end" : "middle";
+      return `<text class="tick" x="${pct(x)}" y="${TOP + PLOT_HEIGHT + 22}" text-anchor="${anchor}">${esc(yearLabel(y))}</text>`;
+    })
+    .join("");
+  const runs = segments(plotted);
+  const paths = runs
+    .filter((run) => run.length > 1)
+    .map((run) => {
+      const d = run
+        .map(
+          (pt, i) => `${i === 0 ? "M" : "L"}${num(pt.x * INNER_WIDTH)} ${num((pt.y ?? 0) - TOP)}`,
+        )
+        .join("");
+      return `<path class="line" d="${d}" vector-effect="non-scaling-stroke"/>`;
+    })
+    .join("");
+  const lone = runs
+    .filter((run) => run.length === 1)
+    .map(([pt]) =>
+      pt === undefined
+        ? ""
+        : `<circle class="dot" cx="${pct(pt.x)}" cy="${num(pt.y ?? 0)}" r="3"/>`,
+    )
+    .join("");
+  const end = [...plotted].reverse().find((pt) => pt.value !== null);
+  const endMark =
+    end === undefined || end.value === null || end.y === null
+      ? ""
+      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="4"/><text class="end-label" x="${pct(end.x)}" y="${num(end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
+  const height = TOP + PLOT_HEIGHT + AXIS;
+
+  const firstValue = plotted.find((pt) => pt.value !== null);
+  const summary =
+    firstValue === undefined || end === undefined || firstValue === end
+      ? `${p.title}: ${money(values[0] ?? 0, { words: true })} in ${yearLabel(end?.year ?? first)}.`
+      : `${p.title}: went from ${money(firstValue.value ?? 0, { words: true })} in ${yearLabel(firstValue.year)} to ${money(end.value ?? 0, { words: true })} in ${yearLabel(end.year)}.`;
+  const readings = plotted.map((pt, i) => {
+    const amount = sorted[i]?.amount ?? { kind: "not_reported" as const };
+    return {
+      x: pt.x,
+      y: pt.y,
+      label: yearLabel(pt.year),
+      value:
+        amount.kind === "value"
+          ? money(amount.amount)
+          : amount.kind === "not_reported"
+            ? NOT_REPORTED
+            : NOT_APPLICABLE,
+    };
+  });
+  const tableRows = sorted
+    .map((pt) => {
+      const d = show(pt.amount);
+      const cell =
+        d.kind === "value" ? esc(d.exact) : `<span class="muted">${esc(surfaceText(d))}</span>`;
+      return `<tr><th scope="row">${esc(yearLabel(pt.year))}</th><td>${cell}</td></tr>`;
+    })
+    .join("");
+  const titleId = `${p.id}-title`;
+  const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
+
+  return `<figure class="block chart-figure" id="${esc(p.id)}" data-view="chart">
+<figcaption class="chart-head">
+<div class="block-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}</div>
+<div class="toggle js-only" role="group" aria-label="Show as"><button type="button" data-show="chart" aria-pressed="true">Chart</button><button type="button" data-show="table" aria-pressed="false">Table</button></div>
+</figcaption>
+<div class="chart" role="group" tabindex="0" aria-label="${esc(`${summary} Use the arrow keys to read each year, or switch to the table.`)}" data-readings="${esc(JSON.stringify(readings))}">
+<svg class="chart-svg" width="100%" height="${height}" role="img" aria-label="${esc(summary)}">
+${grid}${years}
+<svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible">${paths}</svg>
+${lone}${endMark}
+<line class="cross" x1="0" x2="0" y1="${TOP}" y2="${TOP + PLOT_HEIGHT}"/><circle class="cross-dot" cx="0" cy="0" r="4"/>
+</svg>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="chart-table">
+<table>
+<caption class="sr">${esc(p.title)}</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">${esc(p.valueLabel)}</th></tr></thead>
+<tbody>${tableRows}</tbody>
+</table>
+</div>
+${missingNote(sorted, yearLabel)}
+</figure>`;
+}
