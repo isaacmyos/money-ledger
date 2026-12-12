@@ -225,6 +225,15 @@ describe("debt", () => {
 });
 
 describe("receipts", () => {
+  it("link pages a browser can open, not POST-only or keyed APIs (review I2)", () => {
+    for (const source of data.sources.values()) {
+      expect(source.url, source.id).not.toMatch(/^https:\/\/api\.(usaspending|fac)\.gov\//);
+    }
+    expect([...data.sources.values()].find((s) => s.id === "fac-single-audit-city-ueis")?.url).toBe(
+      "https://app.fac.gov/dissemination/search/",
+    );
+  });
+
   it("take items and note from the mapping table, and add the record's own note", () => {
     const table = data.mappings.get("census-general");
     const field = Object.keys(table ?? {})[0] as string;
