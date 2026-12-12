@@ -1,0 +1,370 @@
+import { describe, expect, it } from "vitest";
+import type { Amount, Source } from "../../schema/types.ts";
+import { dollarsOfHundred, splitTop, type Part } from "../../site/ui/categories.ts";
+import { show, showPerPerson } from "../../site/ui/format.ts";
+import { figure } from "../../site/ui/figure.ts";
+import { linearScale } from "../../site/ui/scale.ts";
+import { uiCss, uiJs } from "../../site/ui/assets.ts";
+import { renderStyleguide } from "../../site/ui/styleguide.ts";
+import {
+  answerHeader,
+  categoryList,
+  comparisonBar,
+  dataStamp,
+  drawer,
+  drawerLink,
+  emptyState,
+  errorState,
+  glossaryTerm,
+  loading,
+  missingData,
+  NAV,
+  notApplicable,
+  page,
+  perHundredBar,
+  receiptChip,
+  statCard,
+  trendChart,
+} from "../../site/ui/index.ts";
+
+const v = (amount: number): Amount => ({ kind: "value", amount });
+const NR: Amount = { kind: "not_reported" };
+const NA: Amount = { kind: "not_applicable" };
+const OB: Amount = { kind: "outside_basis" };
+
+/** Any rendered dollar zero: "$0", "$0.00", "$0B"... but not "$0.42". */
+const DOLLAR_ZERO = /\$0(?![.,]?\d)/;
+
+const SOURCE: Source = {
+  id: "test-source",
+  name: "Test <Bureau> & Co",
+  dataset: "Table 1",
+  url: "https://example.gov/data.csv",
+  coversYear: 2024,
+  retrieved: "2026-12-11",
+  sha256: "a".repeat(64),
+  terms: "Public domain",
+};
+
+/** Visible text only, without tags or icon geometry. */
+function text(html: string): string {
+  return html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "");
+}
+
+function parts(n: number): Part[] {
+  return Array.from({ length: n }, (_, i) => ({
+    label: `Category ${i + 1}`,
+    amount: v((n - i) * 1_000_000),
+  }));
+}
+
+describe("missing data never renders as zero", () => {
+  it("missing-data box", () => {
+    const html = missingData({
+      body: "Example City did not report police spending for fiscal 2024.",
+      learnMore: { href: "/methods/#missing", label: "How we handle missing data" },
+    });
+    expect(html).toContain("Not reported by this government");
+    expect(html).toContain('href="/methods/#missing"');
+    expect(html).not.toMatch(DOLLAR_ZERO);
+    // The body text names the year; the box itself adds no figures.
+    expect(text(html).replace("fiscal 2024", "")).not.toMatch(/\d/);
+  });
+  it("figures", () => {
+    for (const size of ["hero", "large", "medium", "small"] as const) {
+      const missing = figure({ display: show(NR), label: "Police", size });
+      const na = figure({ display: show(NA), label: "Schools", size });
+      expect(missing).toContain("Not reported");
+      expect(na).toContain("Doesn't apply");
+      expect(missing + na).not.toMatch(DOLLAR_ZERO);
+    }
+  });
+  it("outside-basis figures say so and explain why", () => {
+    for (const size of ["hero", "large", "medium", "small"] as const) {
+      const html = figure({
+        display: show(OB),
+        label: "Utilities",
+        size,
+        basisNote: "Custom note.",
+      });
+      expect(html).toContain("Not counted here");
+      expect(html).toContain("Custom note.");
+      expect(html).toMatch(/popovertarget="(basis-[a-z0-9]+)"[\s\S]*id="\1" popover/);
+      expect(html).not.toMatch(DOLLAR_ZERO);
+    }
+    expect(figure({ display: show(OB), label: "Utilities" })).toContain(
+      "leaves it out by definition",
+    );
+  });
+  it("per-person figures from missing totals", () => {
+    const html = figure({ display: showPerPerson(NR, 5_000_000), label: "Per resident" });
+    expect(html).toContain("Not reported");
+    expect(html).not.toMatch(DOLLAR_ZERO);
+  });
+  it("stat cards", () => {
+    const html = statCard({
+      title: "Police",
+      figures: [
+        {
+          label: "Total",
+          display: show(NR),
+          comparison: { text: "should not show", direction: "up" },
+        },
+        { label: "Per resident", display: showPerPerson(NR, 100) },
+        { label: "Utilities", display: show(OB) },
+      ],
+    });
+    expect(html).not.toMatch(DOLLAR_ZERO);
+    expect(html).not.toContain("should not show");
+  });
+  it("answer header", () => {
+    const html = answerHeader({
+      context: "Example City",
+      sentence: "Not yet reported.",
+      display: show(NR),
+      label: "Spending",
+      unit: "per resident",
+    });
+    expect(html).not.toMatch(DOLLAR_ZERO);
+    expect(html).not.toContain("per resident");
+  });
+  it("comparison bars draw no bar for a missing value", () => {
+    const html = comparisonBar({
+      title: "Per resident",
+      rows: [
+        { label: "A", amount: v(100), subject: true },
+        { label: "B", amount: NR },
+        { label: "C", amount: OB },
+      ],
+    });
+    expect(html.match(/class="cmp-svg"/g)).toHaveLength(1);
+    expect(html).toContain("Not counted here");
+    expect(html).toContain("Not reported");
+    expect(html).not.toMatch(DOLLAR_ZERO);
+  });
+  it("category lists and the $100 bar leave unreported categories out, by name", () => {
+    const input = [
+      ...parts(3),
+      { label: "Transit", amount: NR },
+      { label: "Hospitals", amount: NA },
+      { label: "Utilities", amount: OB },
+    ];
+    for (const html of [
+      categoryList({ title: "T", parts: input, drawerId: "d" }),
+      perHundredBar({ title: "T", parts: input }),
+    ]) {
+      expect(html).toContain("Not reported, so not included: Transit.");
+      expect(html).toContain("Not counted in this measure: Utilities.");
+      expect(html).not.toContain("Hospitals");
+      expect(html).not.toMatch(DOLLAR_ZERO);
+    }
+  });
+  it("trend charts break the line at missing years", () => {
+    const points = [2018, 2019, 2020, 2021, 2022, 2023, 2024].map((year) => ({
+      year,
+      amount: year === 2020 ? NR : year === 2022 ? OB : v(year * 1000),
+    }));
+    const html = trendChart({ id: "t", title: "Spending", points, valueLabel: "Spending" });
+    expect(html.match(/<path class="line"/g)).toHaveLength(2);
+    expect(html).toContain('<circle class="dot"'); // 2021 stands alone between the gaps
+    expect(html).toContain("Not counted in this measure for 2022");
+    expect(html).toContain('<td><span class="muted">Not counted here</span></td>');
+    expect(html).toContain(
+      '<tr><th scope="row">2020</th><td><span class="muted">Not reported</span></td></tr>',
+    );
+    expect(html).toContain("No figure reported for 2020");
+  });
+});
+
+describe("splitTop", () => {
+  it("keeps the top six and folds the rest", () => {
+    const split = splitTop(parts(10));
+    expect(split.top.map((s) => s.label)).toEqual(parts(6).map((p) => p.label));
+    expect(split.rest).toHaveLength(4);
+    expect(split.restAmount).toBe(4_000_000 + 3_000_000 + 2_000_000 + 1_000_000);
+  });
+  it("names a lone leftover instead of calling it everything else", () => {
+    const split = splitTop(parts(7));
+    expect(split.top).toHaveLength(7);
+    expect(split.rest).toHaveLength(0);
+    expect(split.restAmount).toBeNull();
+  });
+  it("always folds a catch-all, and lists it last", () => {
+    const split = splitTop([
+      ...parts(7),
+      { label: "Other", amount: v(50_000_000), catchAll: true },
+    ]);
+    expect(split.top.map((s) => s.label)).not.toContain("Other");
+    expect(split.rest.at(-1)?.label).toBe("Other");
+  });
+  it("lists outside-basis categories apart from unreported ones", () => {
+    const split = splitTop([
+      { label: "A", amount: v(1) },
+      { label: "B", amount: NR },
+      { label: "C", amount: { kind: "outside_basis" } },
+    ]);
+    expect(split.notReported).toEqual(["B"]);
+    expect(split.outsideBasis).toEqual(["C"]);
+    expect(split.top.map((s) => s.label)).toEqual(["A"]);
+  });
+  it("computes shares of the reported total only", () => {
+    const split = splitTop([
+      { label: "A", amount: v(75) },
+      { label: "B", amount: v(25) },
+      { label: "C", amount: NR },
+    ]);
+    expect(split.top.map((s) => s.share)).toEqual([0.75, 0.25]);
+    expect(split.notReported).toEqual(["C"]);
+  });
+  it("refuses negative amounts", () => {
+    expect(() => splitTop([{ label: "A", amount: v(-1) }])).toThrow(RangeError);
+  });
+});
+
+describe("dollarsOfHundred", () => {
+  it("always sums to exactly 100", () => {
+    const cases = [
+      [1, 1, 1],
+      [0.3333, 0.3333, 0.3334],
+      [50, 30, 15, 4, 0.6, 0.3, 0.1],
+      [7, 7, 7, 7, 7, 7, 7],
+    ];
+    for (const c of cases) expect(dollarsOfHundred(c).reduce((a, b) => a + b, 0)).toBe(100);
+  });
+  it("gives ties to the earlier, larger item", () => {
+    expect(dollarsOfHundred([1, 1, 1])).toEqual([34, 33, 33]);
+  });
+  it("returns zeros for an empty total", () => {
+    expect(dollarsOfHundred([0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe("linearScale", () => {
+  it("starts at zero and ends on a round number", () => {
+    expect(linearScale([36e9, 56e9])).toEqual({ min: 0, max: 60e9, ticks: [0, 20e9, 40e9, 60e9] });
+  });
+  it("covers negative values", () => {
+    const scale = linearScale([-5, 12]);
+    expect(scale.min).toBeLessThanOrEqual(-5);
+    expect(scale.ticks).toContain(0);
+  });
+  it("handles all-zero data and refuses NaN", () => {
+    expect(linearScale([0, 0])).toEqual({ min: 0, max: 1, ticks: [0, 1] });
+    expect(() => linearScale([Number.NaN])).toThrow(RangeError);
+  });
+  it("keeps float error out of ticks", () => {
+    for (const t of linearScale([0.3]).ticks) expect(String(t).length).toBeLessThan(6);
+  });
+});
+
+describe("components", () => {
+  it("escape every piece of data text", () => {
+    const evil = '<img src=x onerror="alert(1)">';
+    const html = [
+      answerHeader({ context: evil, sentence: evil, display: show(v(1)), label: evil }),
+      categoryList({ title: evil, parts: [{ label: evil, amount: v(1) }], drawerId: "d" }),
+      comparisonBar({ title: evil, rows: [{ label: evil, amount: v(1) }] }),
+      receiptChip({
+        source: { ...SOURCE, name: evil },
+        ref: { sourceId: "x", items: [evil] },
+        field: evil,
+      }),
+      glossaryTerm({ term: evil, definition: evil }),
+    ].join("");
+    expect(html).not.toContain("<img");
+  });
+  it("cap stat cards at three figures", () => {
+    const f = { label: "x", display: show(v(1)) };
+    expect(() => statCard({ title: "t", figures: [f, f, f, f] })).toThrow(RangeError);
+    expect(() => statCard({ title: "t", figures: [] })).toThrow(RangeError);
+    expect(statCard({ title: "t", figures: [], note: "<p>n</p>" })).toContain("<p>n</p>");
+  });
+  it("round on the surface and give the exact figure on tap", () => {
+    const html = figure({ display: show(v(12_834_221_004)), label: "Spending" });
+    expect(html).toContain("$12.8B");
+    expect(html).toContain("$12,834,221,004");
+    expect(html).toMatch(/popovertarget="(fig-[a-z0-9]+)"[\s\S]*id="\1" popover/);
+  });
+  it("skip the tap when the surface is already exact", () => {
+    expect(figure({ display: show(v(1234)), label: "x" })).not.toContain("popover");
+  });
+  it("show six categories plus everything else, summing to $100", () => {
+    const html = perHundredBar({ title: "Of every $100", parts: parts(10) });
+    const dollars = [...html.matchAll(/<span class="legend-value">\$(\d+)<\/span>/g)].map((m) =>
+      Number(m[1]),
+    );
+    expect(dollars).toHaveLength(7);
+    expect(dollars.reduce((a, b) => a + b, 0)).toBe(100);
+    expect(html).toContain("Everything else");
+    expect(html).toContain("4 smaller categories");
+  });
+  it("open everything else in a drawer with exact figures", () => {
+    const html = categoryList({ title: "Where", parts: parts(9), drawerId: "rest" });
+    expect(html).toContain('href="#rest" data-drawer="rest"');
+    expect(html).toContain('<dialog class="drawer" id="rest" aria-labelledby="rest-title"');
+    expect(html).toContain("$1,000,000");
+  });
+  it("give the receipt its source, lines and fingerprint", () => {
+    const html = receiptChip({
+      source: SOURCE,
+      ref: { sourceId: SOURCE.id, items: ["E01", "E02"] },
+      field: "Police",
+    });
+    expect(html).toContain('href="https://example.gov/data.csv"');
+    expect(html).toContain("E01, E02");
+    expect(html).toContain("aaaaaaaaaaaa");
+    expect(html).toContain("Test &lt;Bureau&gt; &amp; Co");
+  });
+  it("render the remaining states", () => {
+    expect(notApplicable({ title: "This city doesn't run its own schools", body: "b" })).toContain(
+      "notice--na",
+    );
+    expect(emptyState({ title: "No places match", body: "b" })).toContain("notice--empty");
+    expect(errorState({ title: "e", body: "b", live: true })).toContain('role="alert"');
+    expect(loading("Loading chart", "chart")).toContain('role="status"');
+    expect(dataStamp({ through: "fiscal 2024", updated: "2026-12-11" })).toContain(
+      "December\u00A011,\u00A02026",
+    );
+    expect(drawer({ id: "d", title: "t", body: "" })).toContain('<form method="dialog">');
+    expect(drawerLink({ target: "d", content: "x" })).toContain('aria-haspopup="dialog"');
+  });
+});
+
+describe("page frame", () => {
+  const html = page({
+    title: "Minnesota",
+    description: "d",
+    body: "<p>hi</p>",
+    current: "federal",
+  });
+  it("has the five sections, search and a skip link", () => {
+    expect(NAV.map((n) => n.label)).toEqual([
+      "Places",
+      "Compare",
+      "Federal",
+      "Transparency",
+      "About",
+    ]);
+    for (const n of NAV) expect(html).toContain(`>${n.label}</a>`);
+    expect(html).toContain('href="/federal/" aria-current="page"');
+    expect(html).toContain('role="search"');
+    expect(html).toContain('href="#main"');
+    expect(html).toContain('name="theme"');
+  });
+});
+
+describe("Content-Security-Policy and budgets", () => {
+  const html = renderStyleguide();
+  it("render no inline styles or inline scripts anywhere", () => {
+    expect(html).not.toMatch(/\sstyle="/);
+    for (const m of html.matchAll(/<script\b([^>]*)>/g)) expect(m[1]).toMatch(/\bsrc=/);
+  });
+  it("label the style guide's sample values as illustrative", () => {
+    expect(html).toContain("Every number on this page is illustrative");
+  });
+  it("keep the script under 10 KB and ship the tokens with the styles", () => {
+    expect(Buffer.byteLength(uiJs())).toBeLessThan(10 * 1024);
+    expect(uiCss()).toContain("--accent:");
+    expect(uiCss()).toContain(".card {");
+  });
+});
