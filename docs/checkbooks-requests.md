@@ -1,0 +1,12 @@
+# Checkbooks: requests to the lead
+
+Changes to `schema/checkbook.ts`, `pipeline/checkbooks/lib/` and shared tests that workers need but may not make themselves. Add yours under a heading with the place and date.
+
+## Chicago (1714000), 2026-12-12
+
+1. **City place ids in the schema.** `checkbookFileSchema` takes `placeId` as `/^\d{2}$/`, so a city's seven-digit Census place id (`1714000`) is refused, and `lib/output.ts` `writeOutputs` validates through it. Chicago works around it in `pipeline/checkbooks/chicago/city-file.ts`: the shared schema with `.safeExtend({ placeId: /^\d{7}$/ })` (every refinement kept) and its own writer of the same three outputs. Asked: allow `/^(\d{2}|\d{7})$/` in the schema; then `city-file.ts` can go and `run.ts` can call `writeOutputs("chicago", ...)`.
+2. **`tests/checkbooks/data.test.ts` reads only `^\d{2}\.json$`** and requires `tests/checkbooks/<state>.test.ts`. Chicago's file is `data/checkbooks/1714000.json` with `tests/checkbooks/chicago.test.ts`, which repeats the shared checks for it (sources, no names, redaction log, sums, unmapped share). Asked: read seven-digit files too, find a city's test file by its code, and relax "at least 5 Census years": Census city data runs to fiscal 2023, and Chicago's checkbook starts in 2022, so it has 2.
+3. **Census for cities.** `lib/census.ts` `censusStateSpending` keeps only `scope === "state_government"`. Chicago reads `city_government` records from `data/places/1714000.json` in its own `run.ts` (`censusCitySpending`). Asked: a `scope` argument.
+4. **Year labels.** `lib/normalize.ts` `fiscalYearLabel` always says "State fiscal year". Chicago overrides `label` after `assembleYear` with "City fiscal year 2025 (January to December 2025)". Asked: a `kind` argument ("State" or "City").
+5. **README sources table.** Publisher "City of Chicago" (data.cityofchicago.org Payments `s4vu-giwb`, Contracts `rsxa-ify5`, Budget Ordinance appropriations; Data Portal Terms of Use) needs a row for `tests/site/readme.test.ts`. The audited totals come from the City's single audit reports on the Federal Audit Clearinghouse, whose row exists, but the source name used is "City of Chicago, Annual Comprehensive Financial Report".
+6. **For information:** `tests/checkbooks/mn.test.ts` "matches the cached site files" fails on 2026-12-12 because the sibling `minnesota-money-ledger` checkout's `index` file no longer matches the Minnesota manifest's sha256. Not caused by the Chicago files.

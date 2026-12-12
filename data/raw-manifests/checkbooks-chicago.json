@@ -1,0 +1,221 @@
+{
+  "worker": "checkbooks-chicago",
+  "entries": [
+    {
+      "url": "https://app.fac.gov/dissemination/report/pdf/2022-12-CENSUS-0000138815",
+      "label": "City of Chicago single audit 2022",
+      "path": "data/raw/checkbooks/1714000/acfr/2022-12-CENSUS-0000138815.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "2baf17c7dee910b30748ffdc23021c4259be7d93b369324ead8a127e42f8f84b",
+      "bytes": 3056149
+    },
+    {
+      "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000050009",
+      "label": "City of Chicago single audit 2023",
+      "path": "data/raw/checkbooks/1714000/acfr/2023-12-GSAFAC-0000050009.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "ce9e4123e7de1b5215eab418d812b3c74cdeb57ac762519b2241780a8d917fe4",
+      "bytes": 6051751
+    },
+    {
+      "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000374787",
+      "label": "City of Chicago single audit 2024",
+      "path": "data/raw/checkbooks/1714000/acfr/2024-12-GSAFAC-0000374787.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "d5b1226ae485fa68ba6d17d3e3ad4e20195b290c3a95245251af54a750594ca0",
+      "bytes": 6086310
+    },
+    {
+      "url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000424030",
+      "label": "City of Chicago single audit 2025",
+      "path": "data/raw/checkbooks/1714000/acfr/2025-12-GSAFAC-0000424030.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "bf291d646f4509f825199d022baafdc95b3e59ca9e4019006a42970549abc04f",
+      "bytes": 2391098
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/2cr6-8u6w.csv?$query=SELECT%20department_number%20AS%20dept_no%2C%20department_description%20AS%20dept_name%2C%20count(*)%20AS%20lines%20GROUP%20BY%20department_number%2C%20department_description%20ORDER%20BY%20department_number%2C%20department_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "departments-fy2022, page 1",
+      "path": "data/raw/checkbooks/1714000/budget/departments-fy2022-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4771ae898269e8ef6a39678d03027df2e5be11fdb3bdb885f5a2bd7b443e5ddd",
+      "bytes": 696
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/rsxa-ify5.csv?$query=SELECT%20purchase_order_contract_number%20AS%20contract_no%2C%20department%20AS%20contract_dept%2C%20contract_type%20AS%20ctype%2C%20count(*)%20AS%20records%20GROUP%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20ORDER%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "contracts, page 1",
+      "path": "data/raw/checkbooks/1714000/contracts/contracts-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "adc00ac3b2f1e404ab758a3676253e95474cfa48902b258fde5c33699048ad52",
+      "bytes": 3512490
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/rsxa-ify5.csv?$query=SELECT%20purchase_order_contract_number%20AS%20contract_no%2C%20department%20AS%20contract_dept%2C%20contract_type%20AS%20ctype%2C%20count(*)%20AS%20records%20GROUP%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20ORDER%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20LIMIT%2050000%20OFFSET%20100000",
+      "label": "contracts, page 3",
+      "path": "data/raw/checkbooks/1714000/contracts/contracts-p2.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6401f8f886bf3db4b699cdf7e048e62c6afed6974728baec1122a69702c30547",
+      "bytes": 4827
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/rsxa-ify5.csv?$query=SELECT%20purchase_order_contract_number%20AS%20contract_no%2C%20department%20AS%20contract_dept%2C%20contract_type%20AS%20ctype%2C%20count(*)%20AS%20records%20GROUP%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20ORDER%20BY%20purchase_order_contract_number%2C%20department%2C%20contract_type%20LIMIT%2050000%20OFFSET%2050000",
+      "label": "contracts, page 2",
+      "path": "data/raw/checkbooks/1714000/contracts/contracts-p1.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4b6a53fcb7da0dba99588477f73ba6bac4aa6e5efe193793b22d3969236a011e",
+      "bytes": 2533911
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2022'%20OR%20check_date%20like%20'%25%2F2022')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7158b12e78ace3e70843d40a8d8cc5c3d10b2a0af29653b10490931e6363f749",
+      "bytes": 1511191
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2023'%20OR%20check_date%20like%20'%25%2F2023')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "81f1885728492d5c8e5dcf30395cd94ee02a09bad6d04f9c521fca0d709205ab",
+      "bytes": 1622519
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2024'%20OR%20check_date%20like%20'%25%2F2024')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8b0668b6e39fe24ca37536940dedd213c53e02c70d05783bd5c81cec18a8e8e9",
+      "bytes": 1073723
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20department_name%20AS%20dept%2C%20contract_number%20AS%20contract_no%2C%20vendor_name%20AS%20payee%2C%20substring(voucher_number%2C%201%2C%204)%20AS%20voucher_prefix%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2025'%20OR%20check_date%20like%20'%25%2F2025')%20GROUP%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20ORDER%20BY%20department_name%2C%20contract_number%2C%20vendor_name%2C%20voucher_prefix%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "bf46e65e0c149b55a7175e528209e9d8a845814c05a456c7c13af7c5f18795be",
+      "bytes": 1157331
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20length(check_date)%20AS%20date_length%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2022'%20OR%20check_date%20like%20'%25%2F2022')%20GROUP%20BY%20date_length%20ORDER%20BY%20date_length%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2022/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "067ebfb4e72169c64292a2c16443b7ba447379d58a1b5469777bcc8fe3038d51",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20length(check_date)%20AS%20date_length%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2023'%20OR%20check_date%20like%20'%25%2F2023')%20GROUP%20BY%20date_length%20ORDER%20BY%20date_length%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2023/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4ade8b1da874a190dcdf349fafd8ab5f7b533ff3bcb55e076cfd3195f7f48b16",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20length(check_date)%20AS%20date_length%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2024'%20OR%20check_date%20like%20'%25%2F2024')%20GROUP%20BY%20date_length%20ORDER%20BY%20date_length%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2024/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7aa5ff3d1d4a998602107732d045112f7f45124b6303af1a35a3db6fabbc5050",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20length(check_date)%20AS%20date_length%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2025'%20OR%20check_date%20like%20'%25%2F2025')%20GROUP%20BY%20date_length%20ORDER%20BY%20date_length%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2025/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "ade06a55621a02de9a701924a1d63898b25489d93b796afdef46e7616c3ec97b",
+      "bytes": 70
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20substring(check_date%2C%201%2C%202)%20AS%20month_no%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20check_date%20like%20'%25%2F2022'%20GROUP%20BY%20month_no%20ORDER%20BY%20month_no%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fd6880fc20bd96ab05cd949d94ade39c70cfddbd60f84bcff17ae9c0f0d9a8b3",
+      "bytes": 360
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20substring(check_date%2C%201%2C%202)%20AS%20month_no%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20check_date%20like%20'%25%2F2023'%20GROUP%20BY%20month_no%20ORDER%20BY%20month_no%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "40fd63e06f5cff1a80f85679f036bbac11b379fd13d33b5f181085b6d8726717",
+      "bytes": 362
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20substring(check_date%2C%201%2C%202)%20AS%20month_no%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20check_date%20like%20'%25%2F2024'%20GROUP%20BY%20month_no%20ORDER%20BY%20month_no%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4ec16d75ee655552e202b8ee1c0b09aa25f6d3bd26cdb06896bbc0e66ead1e9d",
+      "bytes": 361
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20substring(check_date%2C%201%2C%202)%20AS%20month_no%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20check_date%20like%20'%25%2F2025'%20GROUP%20BY%20month_no%20ORDER%20BY%20month_no%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6ed6a74a6fd284003789022051d5f917373e7366af93c0fc683eb1148efd6123",
+      "bytes": 366
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2022'%20OR%20check_date%20like%20'%25%2F2022')%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7b4e43e3d2439afa3a6675bfe81246fa11a455abce9b6f62f8fc64e4b7393d32",
+      "bytes": 813932
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2023'%20OR%20check_date%20like%20'%25%2F2023')%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "119a98d0d32347d1e35e87fa014f0a47bb7d6ce98ef36d7ad3b4e7ce5058acb6",
+      "bytes": 870575
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2024'%20OR%20check_date%20like%20'%25%2F2024')%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d9d311f4c080d96f47fcec088e25e47f9322dba9a2f81d0b718d806f1e0249d2",
+      "bytes": 547394
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/s4vu-giwb.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20(check_date%20%3D%20'2025'%20OR%20check_date%20like%20'%25%2F2025')%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/1714000/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "df91af4c5fb8633e33f7abe9a93f7ab806ba89227f3563eed08fe794ee93c940",
+      "bytes": 580732
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/t59y-fr3k.csv?$query=SELECT%20department_number%20AS%20dept_no%2C%20department_description%20AS%20dept_name%2C%20count(*)%20AS%20lines%20GROUP%20BY%20department_number%2C%20department_description%20ORDER%20BY%20department_number%2C%20department_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "departments-fy2025, page 1",
+      "path": "data/raw/checkbooks/1714000/budget/departments-fy2025-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3268c113351fe465b13a2eb19e5902dc4c9c58995dc79b9af02edd5a2317d16c",
+      "bytes": 1799
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/x394-e874.csv?$query=SELECT%20department_number%20AS%20dept_no%2C%20department_description%20AS%20dept_name%2C%20count(*)%20AS%20lines%20GROUP%20BY%20department_number%2C%20department_description%20ORDER%20BY%20department_number%2C%20department_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "departments-fy2024, page 1",
+      "path": "data/raw/checkbooks/1714000/budget/departments-fy2024-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1246b3a0057381b672e02d26e3039b68863a5e12997278cc540fdecb5cdf8989",
+      "bytes": 1799
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/xbjh-7zvh.csv?$query=SELECT%20department_number%20AS%20dept_no%2C%20department_description%20AS%20dept_name%2C%20count(*)%20AS%20lines%20GROUP%20BY%20department_number%2C%20department_description%20ORDER%20BY%20department_number%2C%20department_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "departments-fy2023, page 1",
+      "path": "data/raw/checkbooks/1714000/budget/departments-fy2023-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d6f66ea530be1b5563ef34b3c6660b58d4f29b994d00881c3b153f02ff5da469",
+      "bytes": 1768
+    }
+  ]
+}
