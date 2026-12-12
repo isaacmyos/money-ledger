@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Amount, Source } from "../../schema/types.ts";
 import { dollarsOfHundred, splitTop, type Part } from "../../site/ui/categories.ts";
+import { splitNotes } from "../../site/ui/components/split-notes.ts";
 import { show, showPerPerson } from "../../site/ui/format.ts";
 import { figure } from "../../site/ui/figure.ts";
 import { linearScale } from "../../site/ui/scale.ts";
@@ -218,6 +219,13 @@ describe("splitTop", () => {
   });
   it("refuses negative amounts", () => {
     expect(() => splitTop([{ label: "A", amount: v(-1) }])).toThrow(RangeError);
+  });
+  it("names real zeros once instead of listing $0 rows (review M4)", () => {
+    const split = splitTop([...parts(8), { label: "Income taxes", amount: v(0) }]);
+    expect([...split.top, ...split.rest].map((s) => s.label)).not.toContain("Income taxes");
+    expect(split.none).toEqual(["Income taxes"]);
+    expect(splitNotes(split, { zeros: true })).toContain("None recorded this year: Income taxes.");
+    expect(splitNotes(split)).not.toContain("None recorded");
   });
 });
 

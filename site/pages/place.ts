@@ -49,7 +49,7 @@ import {
 import {
   CATCH_ALL,
   GLOSSARY,
-  REVENUE_LABELS,
+  revenueLabel,
   SCOPE_LABELS,
   SERVICE_LABELS,
   SPENDING_LABELS,
@@ -136,7 +136,7 @@ function relevant(scope: Scope, source: RevenueSource, amount: Amount): boolean 
 function revenueParts(c: Context, record: FinanceRecord): Part[] {
   return REVENUE_SOURCES.filter((s) => relevant(c.scope, s, record.revenue.bySource[s])).map(
     (s) => ({
-      label: REVENUE_LABELS[s].list,
+      label: revenueLabel(s, c.file.place.kind).list,
       amount: record.revenue.bySource[s],
       catchAll: CATCH_ALL.has(s),
       receipt: receiptRows(c.data, record, `revenue.bySource.${s}`),
@@ -197,7 +197,7 @@ function lede(c: Context): string | undefined {
   const inn = topTwo(REVENUE_SOURCES, c.latest.revenue.bySource);
   const from = largest(
     inn.share,
-    inn.keys.map((k: RevenueSource) => REVENUE_LABELS[k].phrase),
+    inn.keys.map((k: RevenueSource) => revenueLabel(k, c.file.place.kind).phrase),
     "from",
   );
   return `${subject} took in ${money(raised.amount, { words: true })}${from}${where === "" ? "" : `, and spent${where.slice(1)}`}.`;

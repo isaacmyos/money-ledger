@@ -177,6 +177,18 @@ describe("fiscal years", () => {
   });
 });
 
+describe("city pages (review M4)", () => {
+  it("use city examples in revenue labels and name real zeros instead of listing $0", () => {
+    const mpls = text(page("mn/minneapolis"));
+    expect(mpls).toContain("Other taxes: hotel, utility, franchise and more");
+    expect(mpls).not.toContain("tuition, tolls");
+    expect(mpls).not.toContain("Other taxes: fuel, tobacco");
+    expect(mpls).toMatch(/None recorded this year: [^.]*Individual income taxes/);
+    expect(mpls).not.toMatch(DOLLAR_ZERO);
+    expect(text(page("mn"))).toContain("Other taxes: fuel, tobacco, licenses and more");
+  });
+});
+
 describe("debt", () => {
   it("says city debt includes utility debt, which spending leaves out (review I4)", () => {
     for (const f of data.places.filter((p) => p.place.kind === "city")) {

@@ -34,6 +34,8 @@ export interface Split {
   notReported: string[];
   /** Categories this measure doesn't count (outside its accounting basis), by label. */
   outsideBasis: string[];
+  /** Categories recorded as a real zero, by label: named once, not listed as "$0" rows. */
+  none: string[];
 }
 
 /**
@@ -45,10 +47,15 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
   const reported: (Slice & { catchAll: boolean })[] = [];
   const notReported: string[] = [];
   const outsideBasis: string[] = [];
+  const none: string[] = [];
   for (const part of parts) {
     if (part.amount.kind === "not_reported") notReported.push(part.label);
     if (part.amount.kind === "outside_basis") outsideBasis.push(part.label);
     if (part.amount.kind !== "value") continue;
+    if (part.amount.amount === 0) {
+      none.push(part.label);
+      continue;
+    }
     if (part.amount.amount < 0) {
       throw new RangeError(`"${part.label}" is negative; shares need amounts of zero or more`);
     }
@@ -84,6 +91,7 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
     total,
     notReported,
     outsideBasis,
+    none,
   };
 }
 

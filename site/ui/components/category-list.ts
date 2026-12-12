@@ -69,7 +69,7 @@ ${bar(scale(split.restAmount))}`;
       body: `<ol class="detail-list">${detail}</ol>`,
     });
   }
-  const missing = splitNotes(split);
+  const missing = splitNotes(split, { zeros: true });
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block">
 <header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>

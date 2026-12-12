@@ -54,6 +54,20 @@ export const REVENUE_LABELS: Record<RevenueSource, Label> = {
   other_revenue: l("Other revenue: interest, lottery and more", "other revenue"),
 };
 
+/**
+ * The examples in a revenue label are a state's; a city's taxes, fees and other income are
+ * different kinds (Minneapolis's other taxes are lodging, entertainment and franchise taxes).
+ */
+const CITY_REVENUE_LABELS: Partial<Record<RevenueSource, Label>> = {
+  other_taxes: l("Other taxes: hotel, utility, franchise and more", "other taxes"),
+  charges_fees: l("Charges and fees: sewer, trash, parking and more", "charges and fees"),
+  other_revenue: l("Other revenue: interest, fines, rents and more", "other revenue"),
+};
+
+export function revenueLabel(source: RevenueSource, kind: "state" | "city" | "federal"): Label {
+  return (kind === "city" ? CITY_REVENUE_LABELS[source] : undefined) ?? REVENUE_LABELS[source];
+}
+
 /** Categories that are a source's own catch-all: they always fold into "Everything else". */
 export const CATCH_ALL = new Set<string>(["other", "other_revenue"]);
 
