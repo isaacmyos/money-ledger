@@ -5,6 +5,7 @@
 // list, and the stage a document's edition names.
 import { describe, expect, it } from "vitest";
 import { parseLayoutTable } from "../../pipeline/budgets/lib/layout.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import {
   checkSummaryHeader,
   editionStage,
@@ -196,5 +197,34 @@ describe("Nevada readers", () => {
     );
     expect(reportFolio("text\n                89\n\n", 103)).toBe("printed page 89");
     expect(reportFolio("no folio here", 7)).toBe("PDF page 7");
+  });
+
+  it("reads the Executive Budget's General Fund columns as proposed, and nothing of the approved budget", () => {
+    const fn =
+      "2025 - 2027 EXECUTIVE BUDGET APPROPRIATIONS AND AUTHORIZATIONS BY FUNCTION: FY 2026 General Fund Appropriations";
+    expect(aliasStage(fn)).toBe("proposed");
+    expect(
+      aliasStage(
+        "2017 - 2019 EXECUTIVE BUDGET APPROPRIATIONS AND AUTHORIZATIONS BY DEPARTMENT: FY 2019 General Fund Appropriations",
+      ),
+    ).toBe("proposed");
+    // The Fiscal Analysis Division's tables of the approved budget, as the place file records them.
+    for (const adopted of [
+      "2025-2026 LEGISLATIVELY APPROVED",
+      "LEGISLATURE APPROVED APPROPRIATIONS 2025-27 BIENNIUM: TOTAL",
+      "FY 2026",
+      "FY 2026 Total",
+      "Fiscal Year 2026 Legislature Approved",
+      "LEGISLATURE APPROVED APPROPRIATIONS 2025-27 BIENNIUM: FY 2026 General Fund Appropriations",
+    ])
+      expect(aliasStage(adopted)).toBeNull();
+    // Other columns of the Governor's tables, and a header with anything before or after it.
+    expect(aliasStage("FY 2026 General Fund Appropriations")).toBeNull();
+    expect(aliasStage(`${fn} (revised)`)).toBeNull();
+    expect(
+      aliasStage(
+        "2025 - 2027 EXECUTIVE BUDGET APPROPRIATIONS AND AUTHORIZATIONS BY FUNCTION: FY 2026 Non-General Fund Authorizations",
+      ),
+    ).toBeNull();
   });
 });

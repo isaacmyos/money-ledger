@@ -9,8 +9,8 @@
 //
 // Proposed: The Executive Budget (budget.nv.gov), its Budget Overview's summary tables, the
 // Governor's recommendation for each budget year: "Executive Budget Appropriations and
-// Authorizations by Function" and "by Department" (the Total and the Non-General Fund
-// Authorizations columns), "Executive Budget Positions by Department", and the Statement of
+// Authorizations by Function" and "by Department" (the General Fund Appropriations, read by the
+// approved alias in ./aliases.ts, Non-General Fund Authorizations and Total columns), "Executive Budget Positions by Department", and the Statement of
 // Projected Unappropriated General Fund Balance's Total Unrestricted General Fund Revenue (the
 // December Economic Forum forecast after tax credits: the budgeted revenue estimate).
 //
@@ -40,11 +40,6 @@
 // book prints it as text, the Governor's transmittal letter at the front of The Executive Budget.
 //
 // Not recorded, and why:
-// - The Executive Budget's General Fund columns are headed "General Fund Appropriations", which the
-//   shared stage words read as the adopted stage in the Governor's book; an alias is requested in
-//   docs/budgets-requests.md (Nevada, 2026-12-12). Until it is approved the proposed snapshots
-//   carry all-funds and non-General Fund figures, positions and revenue, and no General Fund
-//   spending.
 // - A proposed biennium: the Executive Budget's two-year columns ("2025 - 2027 Biennium Total") do
 //   not name a stage, and the book's title does not print beside them. The adopted two-year
 //   General Fund table is recorded.
@@ -242,6 +237,8 @@ const BASIS = {
   net: "All funds net of interagency transfers: the Summary's NET STATEWIDE, the appropriations and authorizations of the state's budget accounts less the interagency transfers counted in both the paying and the receiving account.",
   otherGross:
     "Funds other than the General Fund: the Non-General Fund Authorizations of the state's budget accounts, including interagency transfers.",
+  generalProposed:
+    "General Fund appropriations the Governor recommends for the state's budget accounts (the Executive Budget's General Fund Appropriations column). One-time, supplemental and capital improvement appropriations recommended in separate bills are not included.",
   general:
     "General Fund operating appropriations of the state's budget accounts (the General Appropriations Act and other operating appropriations). One-time, supplemental, restricted and capital improvement appropriations are listed separately by the Fiscal Analysis Division and are not included.",
   revenueProposed: (table: string) =>
@@ -484,7 +481,9 @@ const BIENNIA: Biennium[] = [
         "The 36th (2025) Special Session (November 2025) changed General Fund appropriations for the biennium; the Fiscal Analysis Division's Supplemental Nevada Legislative Appropriations Report (January 2026) covers it. Those later changes amend the adopted budget and are not recorded.",
         "The Appropriations Report used is the revision of March 10, 2026 (corrections to its pages 166, 238 and 239, none of which is read here).",
       ],
-      proposed: [],
+      proposed: [
+        "The Executive Budget's tables and its Statement of Projected Unappropriated General Fund Balance differ slightly on General Fund operating appropriations: FY 2026, $6,367,070,109 in the function and department tables against $6,367,163,168 in the Statement (a gap of $93,059 the book does not explain); FY 2027, $6,401,438,311 against $6,401,534,301 ($95,990, which the Statement's footnote attributes to an amended statement). The tables' figures are recorded, per the budgets lead's ruling.",
+      ],
       adopted: [],
     },
   },
@@ -892,6 +891,27 @@ function proposed(ctx: PlaceContext, b: Biennium, i: 0 | 1): BudgetSnapshot {
     column: 1 + 3 * i,
     columnLabel: `${fy} Non-General Fund Authorizations`,
   });
+  // The General Fund columns, headed "General Fund Appropriations" in the Governor's book, are
+  // recorded under the table's printed title, which the approved alias (./aliases.ts) reads.
+  const printed = (by: string) =>
+    `${b.execYears.replace("-", " - ")} EXECUTIVE BUDGET APPROPRIATIONS AND AUTHORIZATIONS BY ${by}`;
+  const fnGeneral = layoutTable(ctx, {
+    ...meta(`function-general-fund-${year}`, e.functionPage, fnTitle),
+    scope: "general_fund",
+    basisKey: BASIS_KEY.general,
+    layout: fnLayout,
+    column: 3 * i,
+    columnLabel: `${printed("FUNCTION")}: ${fy} General Fund Appropriations`,
+  });
+  const deptGeneral = layoutTable(deptCtx, {
+    ...meta(`department-general-fund-${year}`, e.departmentPage, deptTitle),
+    dimension: "department",
+    scope: "general_fund",
+    basisKey: BASIS_KEY.general,
+    layout: deptLayout,
+    column: 3 * i,
+    columnLabel: `${printed("DEPARTMENT")}: ${fy} General Fund Appropriations`,
+  });
   const deptAll = layoutTable(deptCtx, {
     ...meta(`department-all-funds-${year}`, e.departmentPage, deptTitle),
     dimension: "department",
@@ -924,7 +944,8 @@ function proposed(ctx: PlaceContext, b: Biennium, i: 0 | 1): BudgetSnapshot {
   // The two tables print the same totals: the function and department tables are one budget.
   if (
     fnAll.total.amount !== deptAll.total.amount ||
-    fnOther.total.amount !== deptOther.total.amount
+    fnOther.total.amount !== deptOther.total.amount ||
+    fnGeneral.total.amount !== deptGeneral.total.amount
   )
     throw new Error(`${doc}: the function and department tables' totals differ for ${fy}`);
   const column = e.statementColumns[i];
@@ -967,14 +988,14 @@ function proposed(ctx: PlaceContext, b: Biennium, i: 0 | 1): BudgetSnapshot {
     columnLabel: column,
     totals: [
       totalOf(fnAll, BASIS.gross),
+      totalOf(fnGeneral, BASIS.generalProposed),
       totalOf(fnOther, BASIS.otherGross),
       totalOf(positions, BASIS.execPositions),
       revenueTotal,
     ],
-    tables: [fnAll, deptAll, fnOther, deptOther, positions],
+    tables: [fnAll, deptAll, fnGeneral, deptGeneral, fnOther, deptOther, positions],
     notes: [
-      `Read from The Executive Budget for ${b.execYears}, the Budget Overview: "Appropriations and Authorizations by Function" and "by Department" (the ${fy} Total and Non-General Fund Authorizations columns), "Positions by Department" (${fy} Total) and the ${e.statementTitle} (Total Unrestricted General Fund Revenue, ${column}).`,
-      "General Fund spending is not recorded: the Executive Budget heads its General Fund columns \"General Fund Appropriations\", which the shared stage check reads as the adopted stage, and an alias for the Governor's book is awaiting the budgets lead (docs/budgets-requests.md, Nevada, 2026-12-12). The book's General Fund figure is the Total less the Non-General Fund Authorizations, both recorded here.",
+      `Read from The Executive Budget for ${b.execYears}, the Budget Overview: "Appropriations and Authorizations by Function" and "by Department" (the ${fy} General Fund Appropriations, Non-General Fund Authorizations and Total columns), "Positions by Department" (${fy} Total) and the ${e.statementTitle} (Total Unrestricted General Fund Revenue, ${column}).`,
       "The functional areas are the Executive Budget's own grouping of departments; the Fiscal Analysis Division groups some agencies differently, so the proposed and adopted figures by functional area are not compared line by line.",
       ...b.notes.proposed,
     ],
