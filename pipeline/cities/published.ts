@@ -59,10 +59,3 @@ export function publishedTotals(lines: Map<string, number>): PublishedTotals {
     debtOutstanding: line(lines, LINES.debtOutstanding.gs00),
   };
 }
-
-export const PUBLISHED_LINE_CODES = [
-  LINES.generalRevenue.gs00,
-  LINES.intergovernmentalExpenditure.gs00,
-  LINES.directGeneralExpenditure.gs00,
-  LINES.debtOutstanding.gs00,
-];

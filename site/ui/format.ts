@@ -9,6 +9,7 @@
 // - Fractions of a dollar (per-person figures) show cents under $10: $4.20, <$0.01.
 // - Negative numbers use a true minus sign (U+2212).
 // - Never print NaN or Infinity: a non-finite input is a bug upstream, so it throws.
+import { MONTHS } from "../../pipeline/lib/months.ts";
 import type { Amount } from "../../schema/types.ts";
 
 export const MINUS = "\u2212";
@@ -44,20 +45,7 @@ const UNITS: readonly Unit[] = [
 ];
 
 /** Month names, January first: the one list every page and component uses. */
-export const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
+export { MONTHS };
 
 function assertFinite(n: number, what: string): void {
   if (!Number.isFinite(n)) throw new RangeError(`${what} must be a finite number, got ${n}`);

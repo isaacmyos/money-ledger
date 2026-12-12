@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { validateFlowsPlaceFile } from "../../schema/flows.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
+import { MONTHS } from "../lib/months.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { AWARD_TYPE_CODES, GOVERNMENT_TAGS } from "./awardTypes.ts";
 import { filtersFor, geography } from "./api.ts";
@@ -15,7 +16,6 @@ import type { FlowsContext } from "./fetcher.ts";
 import { readPlaces } from "./places.ts";
 import { centsToDollars } from "./rounding.ts";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CENSUS_YEAR = 2024;
 const PRIOR = { start: "2023-10-01", end: "2024-09-30" };
 const usd = (n: number): string => `$${n.toLocaleString("en-US")}`;
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
     const ratio = aid?.kind === "value" && aid.amount > 0 ? gov / aid.amount : null;
     if (ratio !== null) ratios.push(ratio);
     lines.push(
-      `| ${state.name} | ${MONTHS[start - 1]} start | ${aid?.kind === "value" ? usd(aid.amount) : "not reported"} | ${usd(usa)} | ${usd(gov)} | ${ratio === null ? "n/a" : ratio.toFixed(2)} | ${usd(flows.grants.total)} |`,
+      `| ${state.name} | ${MONTHS[start - 1]?.slice(0, 3)} start | ${aid?.kind === "value" ? usd(aid.amount) : "not reported"} | ${usd(usa)} | ${usd(gov)} | ${ratio === null ? "n/a" : ratio.toFixed(2)} | ${usd(flows.grants.total)} |`,
     );
   }
   ratios.sort((a, b) => a - b);

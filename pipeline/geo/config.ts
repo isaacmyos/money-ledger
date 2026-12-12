@@ -13,8 +13,8 @@ export const BOUNDARY_URL =
   "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_20m.zip";
 export const SOURCE_ID = "census-cb-state-20m-2025";
 
-/** The drawing's coordinate space. Every path, label and leader line is in these units. */
-export const WIDTH = 1000;
+// The drawing's coordinate space is about 1,000 units wide; every path, label and leader line is
+// in these units, and the viewBox is fitted to the projected shapes (run.ts, boundsOf).
 /** Where the projection's center sits; left of middle, so the Northeast has sea to its east for labels. */
 export const CENTER_X = 484;
 export const HEIGHT = 610;

@@ -19,6 +19,7 @@ import { CENSUS_YEARS } from "../census/years.ts";
 import { fetchRaw, type FetchOptions, type RawFile } from "../lib/download.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
+import { MONTHS } from "../lib/months.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
 import {
   CITY_LIST_PATH,
@@ -76,20 +77,6 @@ import {
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[cities] ${line}`);
 const FINANCE_NAME = "US Census Bureau, Annual Survey of State and Local Government Finances";
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 interface YearFiles {
   zip: RawFile;

@@ -21,7 +21,6 @@ export const API = "https://api.usaspending.gov/api/v2";
 export const GEOGRAPHY_URL = `${API}/search/spending_by_geography/`;
 export const CATEGORY_URL = `${API}/search/spending_by_category/`;
 export const RECIPIENT_URL = `${API}/recipient/`;
-export const SOURCE_PAGE = "https://www.usaspending.gov/";
 /** Pages a person can open (the API endpoints answer only POST requests or need a key). */
 export const SEARCH_PAGE = "https://www.usaspending.gov/search";
 export const RECIPIENT_PAGE = "https://www.usaspending.gov/recipient";

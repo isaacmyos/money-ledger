@@ -77,11 +77,3 @@ export function columnNumber(letters: string): number {
   for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64);
   return n;
 }
-
-export function columnLetters(n: number): string {
-  let s = "";
-  for (let rest = n; rest > 0; rest = Math.floor((rest - 1) / 26)) {
-    s = String.fromCharCode(65 + ((rest - 1) % 26)) + s;
-  }
-  return s;
-}

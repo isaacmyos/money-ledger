@@ -1,7 +1,11 @@
 // One honest User-Agent for every request the pipelines make. Scheduled runs set
 // MONEY_LEDGER_USER_AGENT (see .github/workflows/refresh.yml); local runs use the same default,
 // so the sites we read from can always tell who is asking and where to write to us.
-export const DEFAULT_USER_AGENT = "MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)";
+// site/repo.ts holds the repository's address for the site and the pipelines alike: it imports
+// nothing, so reading it here pulls in no site code.
+import { REPO_URL } from "../../site/repo.ts";
+
+export const DEFAULT_USER_AGENT = `MoneyLedgerBot/1.0 (+${REPO_URL})`;
 
 export function userAgent(env: NodeJS.ProcessEnv = process.env): string {
   const value = env.MONEY_LEDGER_USER_AGENT?.trim();
