@@ -6,6 +6,7 @@
 // Census general revenue and expenditure (outside_basis), or the city plainly didn't report it
 // (not_reported, by the shared rule in pipeline/lib/missing.ts).
 import {
+  FUNCTION_SERVICE,
   REVENUE_SOURCES,
   SPENDING_FUNCTIONS,
   type Amount,
@@ -19,7 +20,6 @@ import { missingNote, type AdjacentYear } from "../lib/missing.ts";
 import { thousandsToDollars } from "../lib/money.ts";
 import {
   DEBT_ITEMS,
-  FUNCTION_SERVICE,
   isGeneralExpenditureItem,
   isGeneralRevenueItem,
   KNOWN_ITEMS,

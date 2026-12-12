@@ -179,6 +179,25 @@ export const SERVICES = [
 ] as const;
 export type Service = (typeof SERVICES)[number];
 
+/**
+ * The service each spending function pays for, where there is one: the one table the cities
+ * pipeline (a function with no spending, for a service the city doesn't run, doesn't apply) and the
+ * site's "who runs what" both read. Water and electric utilities share one function ("utilities"),
+ * so neither has an entry.
+ */
+export const FUNCTION_SERVICE: Readonly<Partial<Record<SpendingFunction, Service>>> = {
+  k12_education: "k12_schools",
+  higher_education: "higher_education",
+  hospitals: "hospitals",
+  police: "police",
+  fire: "fire",
+  corrections: "corrections",
+  transit: "transit",
+  housing_community_development: "housing",
+  public_welfare: "public_welfare",
+  sewerage_solid_waste: "sewer",
+};
+
 /** "Who runs what": comparisons only use services both places run the same way. */
 export interface Responsibilities {
   placeId: PlaceId;

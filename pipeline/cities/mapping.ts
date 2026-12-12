@@ -149,16 +149,3 @@ export const SERVICE_ITEMS: Record<Service, readonly string[]> = {
   housing: codes("EFG", "50"),
   public_welfare: codes("EFG", "77 79"),
 };
-
-/** The service each spending function pays for, where there is one. */
-export const FUNCTION_SERVICE: Partial<Record<SpendingFunction, Service>> = {
-  k12_education: "k12_schools",
-  higher_education: "higher_education",
-  hospitals: "hospitals",
-  police: "police",
-  fire: "fire",
-  corrections: "corrections",
-  housing_community_development: "housing",
-  public_welfare: "public_welfare",
-  sewerage_solid_waste: "sewer",
-};

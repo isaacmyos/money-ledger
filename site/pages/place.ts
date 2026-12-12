@@ -4,6 +4,7 @@
 import { isMissingNote } from "../../pipeline/lib/missing.ts";
 import type { FlowsPlaceFile } from "../../schema/flows.ts";
 import {
+  FUNCTION_SERVICE,
   REVENUE_SOURCES,
   SPENDING_FUNCTIONS,
   type Amount,
@@ -11,6 +12,7 @@ import {
   type PlaceFile,
   type RevenueSource,
   type Scope,
+  type Service,
   type SpendingFunction,
 } from "../../schema/types.ts";
 import type { Part } from "../ui/categories.ts";
@@ -844,14 +846,29 @@ function responsibilities(c: Context): string {
     ([, status]) => status === "not_provided" || status === "separate_body",
   );
   if (notRun.length === 0) return "";
+  // What the city itself still spends in the service's category (schema FUNCTION_SERVICE), so a
+  // figure there isn't read as the whole service: a city can fund housing programs while a
+  // housing authority runs public housing.
+  const ownSpending = (service: Service): string =>
+    SPENDING_FUNCTIONS.filter((f) => FUNCTION_SERVICE[f] === service)
+      .flatMap((f) => {
+        const spent = c.latest.spending.byFunction[f];
+        return spent.kind === "value" && spent.amount > 0
+          ? [
+              ` The city's own spending under “${SPENDING_LABELS[f].list}” in ${c.fy} was ${money(spent.amount)}.`,
+            ]
+          : [];
+      })
+      .join("");
   const notes = notRun
     .map(([service, status]) =>
       notApplicable({
-        title: `${SERVICE_LABELS[service as keyof typeof SERVICE_LABELS]}: not run by the city`,
-        body:
+        title: `${SERVICE_LABELS[service as Service]}: not run by the city`,
+        body: `${
           status === "separate_body"
             ? "A separate government with its own budget runs this here, so its spending isn't in these figures."
-            : "The city doesn't provide this service.",
+            : "The city doesn't provide this service."
+        }${ownSpending(service as Service)}`,
         level: 3,
       }),
     )

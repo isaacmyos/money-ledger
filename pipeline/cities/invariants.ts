@@ -1,6 +1,7 @@
 // Rules every city place file must meet. The run fails on any problem, and the tests check the
 // committed files with the same rules.
 import {
+  FUNCTION_SERVICE,
   REVENUE_SOURCES,
   SERVICES,
   SPENDING_FUNCTIONS,
@@ -8,7 +9,7 @@ import {
   type PlaceFile,
 } from "../../schema/types.ts";
 import { isMissingNote } from "../lib/missing.ts";
-import { FUNCTION_SERVICE, REVENUE_FIELDS, SPENDING_FIELDS, type CityField } from "./mapping.ts";
+import { REVENUE_FIELDS, SPENDING_FIELDS, type CityField } from "./mapping.ts";
 
 function parts<K extends string>(
   label: string,
