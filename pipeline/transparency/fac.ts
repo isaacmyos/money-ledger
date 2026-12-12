@@ -7,6 +7,7 @@
 // Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 so Node's fetch uses it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { STATES } from "../census/states.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { requestHeaders, facApiKey } from "../lib/useragent.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
@@ -19,61 +20,6 @@ const API = "https://api.fac.gov/general";
 const YEARS = "in.(2023,2024,2025)";
 const SELECT =
   "report_id,auditee_name,auditee_state,auditee_uei,fy_end_date,fac_accepted_date,audit_year,entity_type";
-
-/** Primary-government audit for each state (FIPS, postal code, name, FAC auditee UEI). */
-const STATES: [string, string, string, string | null][] = [
-  ["01", "AL", "Alabama", "G3BHWLLFFLD4"],
-  ["02", "AK", "Alaska", "V51BY26T73M5"],
-  ["04", "AZ", "Arizona", "E5ARSPNBRNT7"],
-  ["05", "AR", "Arkansas", "KV6CGYPGAQN8"],
-  ["06", "CA", "California", "RN15SP9CPJE6"],
-  ["08", "CO", "Colorado", "V4FMY71FYXZ6"],
-  ["09", "CT", "Connecticut", "DXEZB37UP7Q9"],
-  ["10", "DE", "Delaware", "NC8UMSACCLN5"],
-  ["11", "DC", "District of Columbia", "SJ9QS4MQKJ17"],
-  ["12", "FL", "Florida", "LR3CBBHMAXM5"],
-  ["13", "GA", "Georgia", "R96RFDTXEFG9"],
-  ["15", "HI", "Hawaii", "HKK5YY1DWYM3"], // filed by the Dept. of Accounting and General Services
-  ["16", "ID", "Idaho", "W1N3LFTZ82K4"],
-  ["17", "IL", "Illinois", "GQ46SB5L2HK4"],
-  ["18", "IN", "Indiana", "LK34C47QFQC5"],
-  ["19", "IA", "Iowa", "RYDDMCDJBYM8"],
-  ["20", "KS", "Kansas", "DAWZVD5DY466"],
-  ["21", "KY", "Kentucky", "VK2DNC86A4Q2"],
-  ["22", "LA", "Louisiana", "D3LYFCJXMRS5"],
-  ["23", "ME", "Maine", "ZUFJEU4NMK52"],
-  ["24", "MD", "Maryland", "EJEEH8S7HW17"],
-  ["25", "MA", "Massachusetts", "FXV5JB3EPZ99"],
-  ["26", "MI", "Michigan", "LZ4AWL9J6LP4"],
-  ["27", "MN", "Minnesota", "PYK7WKBV8DJ5"],
-  ["28", "MS", "Mississippi", "KNDBTMFBXDV7"],
-  ["29", "MO", "Missouri", "K3LWE6J8CUE6"],
-  ["30", "MT", "Montana", "KW2LA3N6EY79"],
-  ["31", "NE", "Nebraska", "ZNXUM59GJ8B9"],
-  ["32", "NV", "Nevada", "YJ6NQLK19S78"],
-  ["33", "NH", "New Hampshire", "NCRMJ9KJ3S58"],
-  ["34", "NJ", "New Jersey", "JG4LGB66LJ88"],
-  ["35", "NM", "New Mexico", null], // not an entity_type=state row; resolved by name below
-  ["36", "NY", "New York", "DKBAJQ45GQS8"],
-  ["37", "NC", "North Carolina", "W3ARDFLUVZR3"],
-  ["38", "ND", "North Dakota", "KADSKJ11BLH5"],
-  ["39", "OH", "Ohio", "PHM7QMAK51R4"],
-  ["40", "OK", "Oklahoma", "KVJUFT3L9K14"],
-  ["41", "OR", "Oregon", "X5QGNEC5ASH4"],
-  ["42", "PA", "Pennsylvania", "TN75GJE1S7G3"],
-  ["44", "RI", "Rhode Island", "NSA8T7PLC9K3"],
-  ["45", "SC", "South Carolina", "SJQQPFZKKCV1"],
-  ["46", "SD", "South Dakota", "PA32TLEZLKH7"],
-  ["47", "TN", "Tennessee", "KBJAXWVMDZQ6"],
-  ["48", "TX", "Texas", "JCJBPTJXYXH9"],
-  ["49", "UT", "Utah", "Z17TDWP12G31"],
-  ["50", "VT", "Vermont", "N6NLYNQ42J87"],
-  ["51", "VA", "Virginia", "SN41W3MGWGV3"],
-  ["53", "WA", "Washington", "GCU8PW8ZDXN8"],
-  ["54", "WV", "West Virginia", "JNZ3AKDC5Y94"],
-  ["55", "WI", "Wisconsin", "EQL7FFLJRC99"],
-  ["56", "WY", "Wyoming", "MMAZGB3ERDF5"],
-];
 
 /**
  * Cities: every city of 500,000+ plus each state's largest (data/cities.json did not exist when
@@ -295,7 +241,7 @@ async function main(): Promise<void> {
   );
 
   // Request 2: the primary governments by UEI, plus name matches for New Mexico and the cities.
-  const ueis = STATES.map((s) => s[3]).filter((u): u is string => u !== null);
+  const ueis = STATES.map((s) => s.facUei).filter((u): u is string => u !== null);
   const terms = ["state of new mexico", ...CITIES.map((c) => c[2])];
   const or = `or=(auditee_uei.in.(${ueis.join(",")}),${terms.map((t) => `auditee_name.ilike.*${t.replace(/ /g, "%20")}*`).join(",")})`;
   const url2 = `${API}?audit_year=${YEARS}&${or}&select=${SELECT}&limit=20000`;
@@ -307,7 +253,8 @@ async function main(): Promise<void> {
 
   const results: Result[] = [];
   const problems: string[] = [];
-  for (const [fips, abbr, name, knownUei] of STATES) {
+  // The primary government's audit for each state (census/states.ts has the UEIs).
+  for (const { fips, postal: abbr, name, facUei: knownUei } of STATES) {
     let uei = knownUei;
     if (!uei) {
       const hit = rows.find(

@@ -42,7 +42,7 @@ import {
   TOP_PROGRAMS,
 } from "./config.ts";
 import { type FlowsContext, recordedRequest } from "./fetcher.ts";
-import { STATES } from "../census/states.ts";
+import { DC_FIPS, STATES } from "../census/states.ts";
 import { type PlaceRef, readPlaces } from "./places.ts";
 import {
   FAC_FILE,
@@ -79,7 +79,6 @@ const NOTES = [
   "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
 ];
 
-const DC_FIPS = "11";
 /** Review I6: national organizations based in DC make its per-resident figures incomparable. */
 const DC_NOTE =
   "Washington, DC is home to national organizations whose federal awards serve the whole country (the largest is Amtrak's federal grant), so the District's per-resident figures are not comparable with states'.";
