@@ -203,7 +203,7 @@ async function main(): Promise<void> {
     years: summaryYears,
     latestDebtHeldByPublic: { asOf: latestDebt.recordDate, amount: latestDebt.dollars },
     notes: [
-      "Outlays are net outlays, matching the official budget totals. Balance is receipts minus outlays, so a negative number is a deficit.",
+      "Outlays are net outlays, matching the official budget totals. The deficit is outlays minus receipts.",
       "Debt is held by the public at the stated date (Monthly Statement of the Public Debt); it excludes what the government owes its own trust funds.",
       "Population is the Census Bureau's July 1 estimate within the fiscal year (July 1 falls inside October-September). 2015-2019 are the 2010-2020 intercensal estimates summed over the 50 states and DC, the same series as the state pages; 2020 on are vintage 2025. Both rest on the 2020 Census, so there is no step between 2019 and 2020. A year with no estimate yet is null.",
     ],
@@ -280,9 +280,9 @@ async function main(): Promise<void> {
     sourceIds: ytdSources.map(([id]) => id),
     notes: [
       `Data through ${monthLabel(latestMts)}: the first ${months.length} month(s) of fiscal year ${currentFiscalYear} (October start), with the same months of the two prior fiscal years for comparison.`,
-      "Outlays are net outlays. Monthly figures are what Treasury reported in the latest Monthly Treasury Statement and can be revised in later reports; the pipeline refreshes them each run.",
+      "Outlays are net outlays. Monthly figures are what Treasury reported in the latest Monthly Treasury Statement and can be revised in later reports; we update them when Treasury publishes a new one.",
       "Month-to-month swings are partly calendar effects: when the 1st of a month falls on a weekend, payments move into the previous month.",
-      "Balance is receipts minus outlays; negative is a deficit.",
+      "The deficit is net outlays minus receipts.",
     ],
   };
   const place = buildPlace(populationByYear);
