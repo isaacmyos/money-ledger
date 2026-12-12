@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "5363000",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 7433683000,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "All Funds column of the Expenditure Summary in the adopted budget: every fund's appropriations by department, operating and capital, including the City-run utilities (Seattle City Light and Seattle Public Utilities), the internal service departments that bill other departments (Finance and Administrative Services, Information Technology, Human Resources) and the pension funds. General Fund transfers to other funds are shown in Finance General and again where the receiving fund spends them. Printed in thousands of dollars."
+      },
+      "census": {
+        "amount": 4086888000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.819,
+      "differences": [
+        "Budget versus spending: the adopted budget is a plan of appropriations set before the year; Census counts what was spent.",
+        "City-run utilities: Seattle City Light and Seattle Public Utilities (water, drainage and wastewater, solid waste) are in the all-funds budget and outside Census general expenditure (utility expenditure).",
+        "Internal service departments: Finance and Administrative Services, Information Technology and Human Resources (including the City's self-insured health care fund) are budgeted in full and charge the departments they serve, whose budgets include those charges, so the same dollars are counted twice; Census counts each dollar once.",
+        "Transfers between funds: the General Fund's transfers to other funds are budgeted in Finance General and again where the receiving fund spends them.",
+        "Capital: the departments' capital appropriations in the year's budget differ from the capital outlay Census counts, which includes spending of earlier years' appropriations and bond proceeds.",
+        "Pension funds: the firefighters' and police pension funds and the Employees' Retirement System's administration are in the budget; Census reports retirement benefits as insurance-trust expenditure, outside general expenditure."
+      ]
+    }
+  ],
+  "unavailable": null
+}
