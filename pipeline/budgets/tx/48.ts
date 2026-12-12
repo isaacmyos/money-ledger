@@ -152,6 +152,8 @@ interface SizeUp {
   heading: Record<Fund, string>;
   /** Figures whose article pages do not add up to their own totals (see the cycle notes). */
   noAgencyTable?: Fund[];
+  /** Later special sessions whose appropriations the appropriated figures include (lead ruling). */
+  specialSessions?: string;
 }
 
 const FOLIO_OFFSET = 24;
@@ -192,6 +194,7 @@ const SIZEUPS = {
     coversYear: 2025,
     figures: figures(591, { all: 11, gr: 11, grd: 11, federal: 11, other: 11 }),
     heading: SIZEUP_HEADING,
+    specialSessions: "88th Legislature, Second and Fourth Called Sessions, 2023",
   },
   fy2023: {
     id: "fiscal-size-up-2022-23",
@@ -202,6 +205,7 @@ const SIZEUPS = {
     figures: figures(551, { all: 12, gr: 11, grd: 11, federal: 12, other: 11 }),
     heading: SIZEUP_HEADING,
     noAgencyTable: ["gr"],
+    specialSessions: "87th Legislature, Second and Third Called Sessions, 2021",
   },
 } satisfies Record<string, SizeUp>;
 
@@ -485,6 +489,9 @@ function adoptedSnapshot(
     columnIndex: which,
   });
   const notes = [
+    ...(sizeUp.specialSessions
+      ? [`Includes appropriations made in later special sessions (${sizeUp.specialSessions}).`]
+      : []),
     "The Legislative Budget Board's appropriated amounts, as its Fiscal Size-up reports them: the General Appropriations Act after the Governor's line-item vetoes, with Article IX (General Provisions) amounts placed in the agencies they fund and other legislation of the same Legislature that affects appropriations, as the Size-up's notes list it.",
     "Spending by agency lists every line Appendix B prints for each article: the agencies, the employee benefits and debt service paid for them (named with their article, since every article prints them), and each article's interagency contracts as a negative line, as the article totals subtract them.",
     "FTE positions are the caps of the General Appropriations Act as the Legislative Budget Board publishes it (its recapitulation of all articles).",
