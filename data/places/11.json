@@ -71,7 +71,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2012",
+          "items": ["POPESTIMATE2012"],
+          "note": "Resident population on July 1, 2012"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -90,11 +96,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 465896000 },
           "other_taxes": { "kind": "value", "amount": 1014970000 },
           "federal_aid": { "kind": "value", "amount": 3474236000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 660766000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1081833000 }
         }
       },
@@ -107,7 +113,7 @@
           "health": { "kind": "value", "amount": 444072000 },
           "hospitals": { "kind": "value", "amount": 230300000 },
           "highways": { "kind": "value", "amount": 525612000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 563763000 },
           "fire": { "kind": "value", "amount": 211472000 },
           "corrections": { "kind": "value", "amount": 240658000 },
@@ -115,7 +121,7 @@
           "parks_recreation": { "kind": "value", "amount": 203455000 },
           "housing_community_development": { "kind": "value", "amount": 547178000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 598026000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 500240000 },
           "government_administration": { "kind": "value", "amount": 440064000 },
           "other": { "kind": "value", "amount": 979799000 }
@@ -146,201 +152,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2012",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["B21", "B22", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2012",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2012",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2012",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["X01", "X08", "X30", "Y01", "Y04"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E04", "E05", "F04", "G04", "G05"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["E91", "F91", "G91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2012",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2012",
-          "items": [
-            "E23",
-            "E25",
-            "E29",
-            "E31",
-            "F23",
-            "F25",
-            "F29",
-            "F31",
-            "G23",
-            "G25",
-            "G29",
-            "G31"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2012",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "2012 was a Census of Governments year: local figures cover every local government.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -394,7 +373,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2013",
+          "items": ["POPESTIMATE2013"],
+          "note": "Resident population on July 1, 2013"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -413,11 +398,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 453280000 },
           "other_taxes": { "kind": "value", "amount": 1031435000 },
           "federal_aid": { "kind": "value", "amount": 3982425000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 665615000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1130469000 }
         }
       },
@@ -430,7 +415,7 @@
           "health": { "kind": "value", "amount": 447400000 },
           "hospitals": { "kind": "value", "amount": 233868000 },
           "highways": { "kind": "value", "amount": 637671000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 559765000 },
           "fire": { "kind": "value", "amount": 217719000 },
           "corrections": { "kind": "value", "amount": 250999000 },
@@ -438,7 +423,7 @@
           "parks_recreation": { "kind": "value", "amount": 207666000 },
           "housing_community_development": { "kind": "value", "amount": 497654000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 728651000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 528739000 },
           "government_administration": { "kind": "value", "amount": 461301000 },
           "other": { "kind": "value", "amount": 1021167000 }
@@ -469,201 +454,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2013",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["B21", "B22", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2013",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2013",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2013",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["X01", "X05", "X08", "X30", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["U11", "U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E04", "E05", "F04", "G04", "G05"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["E91", "F91", "G91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2013",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2013",
-          "items": [
-            "E23",
-            "E25",
-            "E29",
-            "E31",
-            "F23",
-            "F25",
-            "F29",
-            "F31",
-            "G23",
-            "G25",
-            "G29",
-            "G31"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2013",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2013 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -717,7 +675,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2014",
+          "items": ["POPESTIMATE2014"],
+          "note": "Resident population on July 1, 2014"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -736,11 +700,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 415581000 },
           "other_taxes": { "kind": "value", "amount": 1078802000 },
           "federal_aid": { "kind": "value", "amount": 3789766000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 743436000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1061736000 }
         }
       },
@@ -753,7 +717,7 @@
           "health": { "kind": "value", "amount": 397610000 },
           "hospitals": { "kind": "value", "amount": 252624000 },
           "highways": { "kind": "value", "amount": 400862000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 604640000 },
           "fire": { "kind": "value", "amount": 233737000 },
           "corrections": { "kind": "value", "amount": 145254000 },
@@ -761,7 +725,7 @@
           "parks_recreation": { "kind": "value", "amount": 243613000 },
           "housing_community_development": { "kind": "value", "amount": 624315000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 780619000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 533313000 },
           "government_administration": { "kind": "value", "amount": 508507000 },
           "other": { "kind": "value", "amount": 1155348000 }
@@ -792,175 +756,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2014",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["B21", "B22", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2014",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2014",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["A09", "A12", "A16", "A18", "A36", "A50", "A60", "A61", "A80", "A81", "A89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["X01", "X05", "X08", "X30", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["U11", "U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E04", "E05", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E91", "F91", "G91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2014",
-          "items": ["E23", "E25", "E29", "E31", "F25", "F29", "F31", "G23", "G25", "G29", "G31"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2014",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2014 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -1014,7 +977,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2015",
+          "items": ["POPESTIMATE2015"],
+          "note": "Resident population on July 1, 2015"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -1033,11 +1002,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 448259000 },
           "other_taxes": { "kind": "value", "amount": 1230705000 },
           "federal_aid": { "kind": "value", "amount": 4207653000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 797539000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1021447000 }
         }
       },
@@ -1050,7 +1019,7 @@
           "health": { "kind": "value", "amount": 472754000 },
           "hospitals": { "kind": "value", "amount": 277154000 },
           "highways": { "kind": "value", "amount": 469871000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 584667000 },
           "fire": { "kind": "value", "amount": 243139000 },
           "corrections": { "kind": "value", "amount": 142372000 },
@@ -1058,7 +1027,7 @@
           "parks_recreation": { "kind": "value", "amount": 220494000 },
           "housing_community_development": { "kind": "value", "amount": 604553000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 722960000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 521577000 },
           "government_administration": { "kind": "value", "amount": 641819000 },
           "other": { "kind": "value", "amount": 1138772000 }
@@ -1089,174 +1058,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2015",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["B21", "B22", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2015",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2015",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["A09", "A12", "A16", "A18", "A36", "A50", "A60", "A61", "A80", "A81", "A89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["X01", "X05", "X08", "X30", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E04", "E05", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E91", "F91", "G91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2015",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2015",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2015 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -1310,7 +1279,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2016",
+          "items": ["POPESTIMATE2016"],
+          "note": "Resident population on July 1, 2016"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -1329,11 +1304,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 556468000 },
           "other_taxes": { "kind": "value", "amount": 1192355000 },
           "federal_aid": { "kind": "value", "amount": 4483920000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 799060000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 910877000 }
         }
       },
@@ -1346,7 +1321,7 @@
           "health": { "kind": "value", "amount": 455573000 },
           "hospitals": { "kind": "value", "amount": 269888000 },
           "highways": { "kind": "value", "amount": 354822000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 593345000 },
           "fire": { "kind": "value", "amount": 275695000 },
           "corrections": { "kind": "value", "amount": 144915000 },
@@ -1354,7 +1329,7 @@
           "parks_recreation": { "kind": "value", "amount": 328468000 },
           "housing_community_development": { "kind": "value", "amount": 678972000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 711302000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 561678000 },
           "government_administration": { "kind": "value", "amount": 698676000 },
           "other": { "kind": "value", "amount": 1078403000 }
@@ -1385,187 +1360,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2016",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2016",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2016",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2016",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["X01", "X05", "X08", "X30", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E04", "E05", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E91", "F91", "G91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2016",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2016",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2016 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -1619,7 +1581,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2017",
+          "items": ["POPESTIMATE2017"],
+          "note": "Resident population on July 1, 2017"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -1638,11 +1606,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 554245000 },
           "other_taxes": { "kind": "value", "amount": 1193967000 },
           "federal_aid": { "kind": "value", "amount": 3977542000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 883643000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 763880000 }
         }
       },
@@ -1655,7 +1623,7 @@
           "health": { "kind": "value", "amount": 659432000 },
           "hospitals": { "kind": "value", "amount": 254501000 },
           "highways": { "kind": "value", "amount": 454310000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 639302000 },
           "fire": { "kind": "value", "amount": 281620000 },
           "corrections": { "kind": "value", "amount": 197189000 },
@@ -1663,7 +1631,7 @@
           "parks_recreation": { "kind": "value", "amount": 262117000 },
           "housing_community_development": { "kind": "value", "amount": 988118000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 716620000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 589071000 },
           "government_administration": { "kind": "value", "amount": 776066000 },
           "other": { "kind": "value", "amount": 960101000 }
@@ -1694,188 +1662,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2017",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2017",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2017",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2017",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["X01", "X30", "X50", "X62", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E16", "E18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E04", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E91", "F91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2017",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2017",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "2017 was a Census of Governments year: local figures cover every local government.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -1929,7 +1883,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2018",
+          "items": ["POPESTIMATE2018"],
+          "note": "Resident population on July 1, 2018"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -1948,11 +1908,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 574745000 },
           "other_taxes": { "kind": "value", "amount": 1211996000 },
           "federal_aid": { "kind": "value", "amount": 3860043000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 833598000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 809624000 }
         }
       },
@@ -1965,7 +1925,7 @@
           "health": { "kind": "value", "amount": 739427000 },
           "hospitals": { "kind": "value", "amount": 357699000 },
           "highways": { "kind": "value", "amount": 601126000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 627829000 },
           "fire": { "kind": "value", "amount": 317468000 },
           "corrections": { "kind": "value", "amount": 252810000 },
@@ -1973,7 +1933,7 @@
           "parks_recreation": { "kind": "value", "amount": 333052000 },
           "housing_community_development": { "kind": "value", "amount": 1024368000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 747853000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 617961000 },
           "government_administration": { "kind": "value", "amount": 889939000 },
           "other": { "kind": "value", "amount": 926652000 }
@@ -2004,188 +1964,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2018",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2018",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2018",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2018",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["X01", "X30", "X50", "X62", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E16", "E18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E04", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E91", "F91", "G91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2018",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2018",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2018 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -2239,7 +2185,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2019",
+          "items": ["POPESTIMATE2019"],
+          "note": "Resident population on July 1, 2019"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -2258,11 +2210,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 642656000 },
           "other_taxes": { "kind": "value", "amount": 1226847000 },
           "federal_aid": { "kind": "value", "amount": 3870155000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 812714000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 966540000 }
         }
       },
@@ -2275,7 +2227,7 @@
           "health": { "kind": "value", "amount": 670833000 },
           "hospitals": { "kind": "value", "amount": 293380000 },
           "highways": { "kind": "value", "amount": 610896000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 657169000 },
           "fire": { "kind": "value", "amount": 307370000 },
           "corrections": { "kind": "value", "amount": 257240000 },
@@ -2283,7 +2235,7 @@
           "parks_recreation": { "kind": "value", "amount": 359510000 },
           "housing_community_development": { "kind": "value", "amount": 1182490000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 586999000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 640706000 },
           "government_administration": { "kind": "value", "amount": 892237000 },
           "other": { "kind": "value", "amount": 965794000 }
@@ -2314,188 +2266,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2019",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2019",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2019",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2019",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["X01", "X30", "X50", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E16", "E18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E04", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E91", "F91", "G91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2019",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2019",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2019 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -2549,7 +2487,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2020",
+          "items": ["POPESTIMATE2020"],
+          "note": "Resident population on July 1, 2020"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -2568,11 +2512,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 727697000 },
           "other_taxes": { "kind": "value", "amount": 1068301000 },
           "federal_aid": { "kind": "value", "amount": 4819115000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 805879000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 811236000 }
         }
       },
@@ -2585,7 +2529,7 @@
           "health": { "kind": "value", "amount": 664785000 },
           "hospitals": { "kind": "value", "amount": 282451000 },
           "highways": { "kind": "value", "amount": 660965000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 681236000 },
           "fire": { "kind": "value", "amount": 327858000 },
           "corrections": { "kind": "value", "amount": 262352000 },
@@ -2593,7 +2537,7 @@
           "parks_recreation": { "kind": "value", "amount": 352263000 },
           "housing_community_development": { "kind": "value", "amount": 1076575000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 544814000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 631094000 },
           "government_administration": { "kind": "value", "amount": 1018214000 },
           "other": { "kind": "value", "amount": 1608199000 }
@@ -2624,188 +2568,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2020",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2020",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2020",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2020",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["X01", "X30", "X50", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["U01", "U11", "U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E16", "E18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E04", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E91", "F91", "G91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2020",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2020",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2020 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -2859,7 +2789,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2021",
+          "items": ["POPESTIMATE2021"],
+          "note": "Resident population on July 1, 2021"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -2878,11 +2814,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 863057000 },
           "other_taxes": { "kind": "value", "amount": 1152876000 },
           "federal_aid": { "kind": "value", "amount": 6648640000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 821650000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 872462000 }
         }
       },
@@ -2895,7 +2831,7 @@
           "health": { "kind": "value", "amount": 1335426000 },
           "hospitals": { "kind": "value", "amount": 302614000 },
           "highways": { "kind": "value", "amount": 671219000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 668928000 },
           "fire": { "kind": "value", "amount": 370694000 },
           "corrections": { "kind": "value", "amount": 275847000 },
@@ -2903,7 +2839,7 @@
           "parks_recreation": { "kind": "value", "amount": 345910000 },
           "housing_community_development": { "kind": "value", "amount": 1262935000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 575830000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 668089000 },
           "government_administration": { "kind": "value", "amount": 1118570000 },
           "other": { "kind": "value", "amount": 1499180000 }
@@ -2934,188 +2870,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2021",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.federal_aid": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["B21", "B42", "B46", "B50", "B59", "B79", "B80", "B89", "B91", "B94"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2021",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2021",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2021",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["X01", "X30", "X50", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["U01", "U11", "U20", "U30", "U40", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E12", "F12", "G12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E16", "E18", "F18", "G18"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E74", "E75", "E77", "E79", "F79", "G79", "J67"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E32", "F32", "G32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E36", "F36", "G36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E44", "F44", "G44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E94", "F94", "G94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E62", "F62", "G62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E24", "F24", "G24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E04", "F04", "G04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E59", "F59", "G59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E61", "F61", "G61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E50", "F50", "G50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E80", "E81", "F80", "F81", "G80", "G81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E91", "F91", "G91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2021",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31", "G23", "G25", "G29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2021",
-          "items": [
-            "E22",
-            "E52",
-            "E60",
-            "E66",
-            "E89",
-            "F52",
-            "F60",
-            "F66",
-            "F89",
-            "G22",
-            "G52",
-            "G60",
-            "G66",
-            "G89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2021 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -3169,7 +3091,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2022",
+          "items": ["POPESTIMATE2022"],
+          "note": "Resident population on July 1, 2022"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -3188,11 +3116,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 991323000 },
           "other_taxes": { "kind": "value", "amount": 1413912000 },
           "federal_aid": { "kind": "value", "amount": 7431717000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 1018893000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1099430000 }
         }
       },
@@ -3205,7 +3133,7 @@
           "health": { "kind": "value", "amount": 999819000 },
           "hospitals": { "kind": "value", "amount": 281660000 },
           "highways": { "kind": "value", "amount": 657215000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 672157000 },
           "fire": { "kind": "value", "amount": 379189000 },
           "corrections": { "kind": "value", "amount": 280618000 },
@@ -3213,7 +3141,7 @@
           "parks_recreation": { "kind": "value", "amount": 400959000 },
           "housing_community_development": { "kind": "value", "amount": 1153730000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 575580000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 663955000 },
           "government_administration": { "kind": "value", "amount": 1638646000 },
           "other": { "kind": "value", "amount": 2265978000 }
@@ -3244,170 +3172,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2022",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
-        "revenue.bySource.federal_aid": { "sourceId": "census-aslgf-units-2022", "items": ["B89"] },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2022",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2022",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2022",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["X01", "X30", "X50", "X62", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E12", "F12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E16", "E18", "F18", "J19"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E77", "E79", "F79"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E32", "F32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E36", "F36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E44", "F44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E94", "F94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E62", "F62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E24", "F24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E04", "F04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E59", "F59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E61", "F61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E50", "F50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E80", "E81", "F80", "F81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E91", "F91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2022",
-          "items": ["E22", "E52", "E60", "E66", "E89", "F22", "F52", "F60", "F66", "F89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "2022 was a Census of Governments year: local figures cover every local government.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -3461,7 +3393,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2023",
+          "items": ["POPESTIMATE2023"],
+          "note": "Resident population on July 1, 2023"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -3480,11 +3418,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 1126304000 },
           "other_taxes": { "kind": "value", "amount": 1151312000 },
           "federal_aid": { "kind": "value", "amount": 8635720000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 1041900000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1492635000 }
         }
       },
@@ -3497,7 +3435,7 @@
           "health": { "kind": "value", "amount": 664289000 },
           "hospitals": { "kind": "value", "amount": 214576000 },
           "highways": { "kind": "value", "amount": 610713000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 716392000 },
           "fire": { "kind": "value", "amount": 385154000 },
           "corrections": { "kind": "value", "amount": 281525000 },
@@ -3505,7 +3443,7 @@
           "parks_recreation": { "kind": "value", "amount": 378970000 },
           "housing_community_development": { "kind": "value", "amount": 1304741000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 565823000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 708242000 },
           "government_administration": { "kind": "value", "amount": 1083263000 },
           "other": { "kind": "value", "amount": 2462366000 }
@@ -3536,171 +3474,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2023",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T18",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
-        "revenue.bySource.federal_aid": { "sourceId": "census-aslgf-units-2023", "items": ["B89"] },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2023",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2023",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2023",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["X01", "X30", "X50", "X62", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E12", "F12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E16", "E18", "F18", "J19"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E77", "E79", "F79"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E32", "F32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E36", "F36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E44", "F44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E94", "F94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E62", "F62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E24", "F24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E04", "F04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E59", "F59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E61", "F61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E50", "F50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E80", "E81", "F80", "F81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E91", "F91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2023",
-          "items": ["E22", "E52", "E60", "E66", "E89", "F22", "F52", "F60", "F66", "F89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2023 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
@@ -3754,7 +3695,13 @@
       },
       "debtOutstanding": { "kind": "not_applicable" },
       "debtKind": "gross_outstanding",
-      "receipts": {},
+      "receipts": {
+        "population": {
+          "sourceId": "census-popest-state-2024",
+          "items": ["POPESTIMATE2024"],
+          "note": "Resident population on July 1, 2024"
+        }
+      },
       "notes": [
         "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record."
       ]
@@ -3773,11 +3720,11 @@
           "corporate_income_tax": { "kind": "value", "amount": 1133003000 },
           "other_taxes": { "kind": "value", "amount": 1096137000 },
           "federal_aid": { "kind": "value", "amount": 8062925000 },
-          "state_aid": { "kind": "not_applicable" },
-          "local_aid": { "kind": "not_applicable" },
+          "state_aid": { "kind": "outside_basis" },
+          "local_aid": { "kind": "outside_basis" },
           "charges_fees": { "kind": "value", "amount": 1055314000 },
-          "utility_revenue": { "kind": "not_applicable" },
-          "insurance_trust_revenue": { "kind": "not_applicable" },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
           "other_revenue": { "kind": "value", "amount": 1631363000 }
         }
       },
@@ -3790,7 +3737,7 @@
           "health": { "kind": "value", "amount": 578080000 },
           "hospitals": { "kind": "value", "amount": 249102000 },
           "highways": { "kind": "value", "amount": 733006000 },
-          "transit": { "kind": "not_applicable" },
+          "transit": { "kind": "outside_basis" },
           "police": { "kind": "value", "amount": 752884000 },
           "fire": { "kind": "value", "amount": 287799000 },
           "corrections": { "kind": "value", "amount": 301904000 },
@@ -3798,7 +3745,7 @@
           "parks_recreation": { "kind": "value", "amount": 376621000 },
           "housing_community_development": { "kind": "value", "amount": 1519094000 },
           "sewerage_solid_waste": { "kind": "value", "amount": 771936000 },
-          "utilities": { "kind": "not_applicable" },
+          "utilities": { "kind": "outside_basis" },
           "interest_on_debt": { "kind": "value", "amount": 735897000 },
           "government_administration": { "kind": "value", "amount": 1165688000 },
           "other": { "kind": "value", "amount": 2777415000 }
@@ -3829,171 +3776,174 @@
         },
         "revenue.bySource.property_tax": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["T01"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.sales_tax": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["T09"],
+          "items": [],
+          "mapping": "census-general",
           "note": "General sales and gross receipts taxes only; taxes on fuel, tobacco, alcohol and other selected sales are in other taxes."
         },
         "revenue.bySource.individual_income_tax": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["T40"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.corporate_income_tax": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["T41"]
+          "items": [],
+          "mapping": "census-general"
         },
         "revenue.bySource.other_taxes": {
           "sourceId": "census-aslgf-units-2024",
-          "items": [
-            "T10",
-            "T12",
-            "T13",
-            "T15",
-            "T16",
-            "T18",
-            "T19",
-            "T20",
-            "T22",
-            "T24",
-            "T25",
-            "T28",
-            "T29",
-            "T50",
-            "T51",
-            "T99"
-          ]
+          "items": [],
+          "mapping": "census-general"
         },
-        "revenue.bySource.federal_aid": { "sourceId": "census-aslgf-units-2024", "items": ["B89"] },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
         "revenue.bySource.state_aid": {
           "sourceId": "census-aslgf-units-2024",
           "items": [],
-          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state. Census reports none of this field's items (C21, C30, C42, C46, C50, C79, C80, C89, C91, C92, C93, C94) for this place and year."
+          "mapping": "census-general",
+          "note": "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state."
         },
         "revenue.bySource.local_aid": {
           "sourceId": "census-aslgf-units-2024",
           "items": [],
-          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state. Census reports none of this field's items (D21, D30, D42, D46, D50, D79, D80, D89, D91, D92, D93, D94) for this place and year."
+          "mapping": "census-general",
+          "note": "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state."
         },
         "revenue.bySource.charges_fees": {
           "sourceId": "census-aslgf-units-2024",
-          "items": [
-            "A09",
-            "A12",
-            "A16",
-            "A18",
-            "A36",
-            "A44",
-            "A50",
-            "A60",
-            "A61",
-            "A80",
-            "A81",
-            "A89"
-          ],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census current charges: tuition, hospital fees, tolls, sewer and trash fees and similar. Utility and liquor store sales are not included."
         },
         "revenue.bySource.utility_revenue": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["A91", "A94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric, gas and transit utility revenue is outside Census general revenue."
         },
         "revenue.bySource.insurance_trust_revenue": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["X01", "X30", "X50", "X62", "Y01", "Y02"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Pension, unemployment and workers' compensation fund revenue (including investment gains) is outside Census general revenue."
         },
         "revenue.bySource.other_revenue": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["U01", "U11", "U20", "U30", "U50", "U95", "U99"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census miscellaneous general revenue: interest earnings, special assessments, sale of property, fines, rents, royalties, donations, net lottery revenue and other."
         },
         "spending.byFunction.k12_education": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E12", "F12"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Elementary and secondary education, including state aid to school districts."
         },
         "spending.byFunction.higher_education": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E16", "E18", "F18", "J19"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Census 'scholarships and other subsidies' (J19), most of which is state student aid."
         },
         "spending.byFunction.public_welfare": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E77", "E79", "F79"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Includes Medicaid and other vendor payments, cash assistance, welfare institutions, and state payments to the federal government for Medicare drug costs (S67)."
         },
         "spending.byFunction.health": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E32", "F32"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Public health; Census files capital outlay codes F27 and G27 under health."
         },
         "spending.byFunction.hospitals": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E36", "F36"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.highways": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E44", "F44"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.transit": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E94", "F94", "I94"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census classes transit systems as utilities, outside general expenditure. Aid to local transit systems (M94, through 2021) is in other."
         },
         "spending.byFunction.police": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E62", "F62"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.fire": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E24", "F24"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Census records fire protection only for local governments; state wildfire spending is in natural resources."
         },
         "spending.byFunction.corrections": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E04", "F04"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.natural_resources": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E59", "F59"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.parks_recreation": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E61", "F61"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.housing_community_development": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E50", "F50"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.sewerage_solid_waste": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E80", "E81", "F80", "F81"]
+          "items": [],
+          "mapping": "census-general"
         },
         "spending.byFunction.utilities": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E91", "F91", "I91"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Water, electric and gas utility spending is outside Census general expenditure. Aid to local water utilities (M91, through 2021) is in other."
         },
         "spending.byFunction.interest_on_debt": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["I89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Interest on general debt; utility debt interest is outside the general basis."
         },
         "spending.byFunction.government_administration": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E23", "E25", "E29", "E31", "F23", "F25", "F29", "F31"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Financial administration, judicial and legal, general public buildings and other governmental administration."
         },
         "spending.byFunction.other": {
           "sourceId": "census-aslgf-units-2024",
-          "items": ["E22", "E52", "E60", "E66", "E89", "F22", "F52", "F60", "F66", "F89"],
+          "items": [],
+          "mapping": "census-general",
           "note": "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending."
         }
       },
       "notes": [
-        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.",
+        "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.",
         "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
         "Local government figures for 2024 are Census estimates from a sample of local governments.",
         "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
