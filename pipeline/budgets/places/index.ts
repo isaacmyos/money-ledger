@@ -45,6 +45,7 @@ import { HAWAII } from "../hi/15.ts";
 import { LOUISIANA } from "../la/22.ts";
 import { JACKSONVILLE } from "../jacksonville/1235000.ts";
 import { PHOENIX } from "../phoenix/0455000.ts";
+import { IDAHO } from "../id/16.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -91,4 +92,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   LOUISIANA,
   JACKSONVILLE,
   PHOENIX,
+  IDAHO,
 ];

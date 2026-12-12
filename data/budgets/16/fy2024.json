@@ -1,0 +1,2010 @@
+{
+  "schemaVersion": 1,
+  "placeId": "16",
+  "placeName": "Idaho",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "lfr-2023",
+      "title": "2023 Idaho Legislative Fiscal Report, Fiscal Year 2024",
+      "publisher": "Idaho Legislative Services Office, Budget and Policy Analysis Division",
+      "url": "https://legislature.idaho.gov/wp-content/uploads/budget/publications/Legislative-Fiscal-Report/2023/Legislative%20Fiscal%20Report.pdf",
+      "format": "pdf",
+      "sha256": "8765114689ec4b0111fbe94511b4eda9cbdc9feec3f3fd0d4a0e1936604edd72",
+      "bytes": 5243198,
+      "retrieved": "2026-12-12",
+      "pages": 430,
+      "sourceId": "budgets-16-lfr-2023"
+    },
+    {
+      "id": "sine-die-2023",
+      "title": "The 2023 Sine Die Report, Idaho State Legislature",
+      "publisher": "Idaho Legislative Services Office",
+      "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2023/sinedie.pdf",
+      "format": "pdf",
+      "sha256": "4880f71f2088e8c9b1f78f92210321daac61288d17f98043c33d576bd6a8975b",
+      "bytes": 1620764,
+      "retrieved": "2026-12-12",
+      "pages": 48,
+      "sourceId": "budgets-16-sine-die-2023"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2023-04-06",
+      "label": "Legislature adjourns sine die, having passed the FY 2024 appropriation bills",
+      "status": "held",
+      "receipt": {
+        "doc": "sine-die-2023",
+        "page": 6,
+        "pageLabel": "PDF page 6 (Introduction)",
+        "table": "Introduction",
+        "row": null,
+        "column": null,
+        "quote": "Sine Die on April 6, 2023"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Enacted (original appropriations, Legislative Fiscal Report)",
+      "role": "budget_year",
+      "columnLabel": "FY 2024 Appropriation by Fund Source by Agency: Total",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "lfr-appropriations",
+          "basis": "The year's original appropriations as the Legislative Fiscal Report records them after the session: every appropriation bill's amounts for the year, by agency, from the General Fund, dedicated funds and federal funds, after the Governor's vetoes. Supplemental appropriations and rescissions made in a later session, and continuous appropriations outside the appropriation bills, are not included.",
+          "value": {
+            "amount": 13854862900,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "lfr-appropriations",
+          "basis": "The year's original General Fund appropriations as the Legislative Fiscal Report records them after the session, after the Governor's vetoes.",
+          "value": {
+            "amount": 5181036700,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "lfr-ftp",
+          "basis": "Full-time equivalent positions (FTP) the year's appropriation bills authorize, by agency: a cap on positions, not a count of filled positions.",
+          "value": {
+            "amount": 20670.04,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "lfr-appropriations",
+          "precision": 1,
+          "title": "FY 2024 Appropriation by Fund Source by Agency",
+          "total": {
+            "amount": 13854862900,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 3382842000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Public School Support",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "agricultural-research-and-extension-service",
+              "name": "Agricultural Research and Extension Service",
+              "original": "Agricultural Research & Extension Service",
+              "amount": 37188400,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agricultural Research & Extension Service",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 678550500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "College and Universities",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 61710500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Community Colleges",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "education-office-of-the-state-board-of",
+              "name": "Education, Office of the State Board of",
+              "original": "Education, Office of the State Board of",
+              "amount": 96376200,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Education, Office of the State Board of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 27215100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health Education Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "career-technical-education",
+              "name": "Career Technical Education",
+              "original": "Career Technical Education",
+              "amount": 108296800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Career Technical Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 3233900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Idaho Public Television",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 34885600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Special Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 94050500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Department of Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 26541800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Vocational Rehabilitation",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 728900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Charter School Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "health-and-welfare-department-of",
+              "name": "Health and Welfare, Department of",
+              "original": "Health and Welfare, Department of",
+              "amount": 740480100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health and Welfare, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "medicaid-division-of",
+              "name": "Medicaid, Division of",
+              "original": "Medicaid, Division of",
+              "amount": 4683660800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Medicaid, Division of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 712600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Independent Living Council",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "correction-department-of",
+              "name": "Correction, Department of",
+              "original": "Correction, Department of",
+              "amount": 358296700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Correction, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 90327400,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Judicial Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "juvenile-corrections-department-of",
+              "name": "Juvenile Corrections, Department of",
+              "original": "Juvenile Corrections, Department of",
+              "amount": 58296100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Juvenile Corrections, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "police-idaho-state",
+              "name": "Police, Idaho State",
+              "original": "Police, Idaho State",
+              "amount": 103070600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Police, Idaho State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "environmental-quality-department-of",
+              "name": "Environmental Quality, Department of",
+              "original": "Environmental Quality, Department of",
+              "amount": 166094200,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Environmental Quality, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "fish-and-game-department-of",
+              "name": "Fish and Game, Department of",
+              "original": "Fish and Game, Department of",
+              "amount": 149932500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Fish and Game, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "land-board-of-commissioners",
+              "name": "Land, Board of Commissioners",
+              "original": "Land, Board of Commissioners",
+              "amount": 87078500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Land, Board of Commissioners",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department-of",
+              "name": "Parks and Recreation, Department of",
+              "original": "Parks and Recreation, Department of",
+              "amount": 78901100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Parks and Recreation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "water-resources-department-of",
+              "name": "Water Resources, Department of",
+              "original": "Water Resources, Department of",
+              "amount": 81469100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Water Resources, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "agriculture-department-of",
+              "name": "Agriculture, Department of",
+              "original": "Agriculture, Department of",
+              "amount": 56825500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agriculture, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "commerce-department-of",
+              "name": "Commerce, Department of",
+              "original": "Commerce, Department of",
+              "amount": 204546900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Commerce, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "finance-department-of",
+              "name": "Finance, Department of",
+              "original": "Finance, Department of",
+              "amount": 10722500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Finance, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 20797900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Industrial Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "insurance-department-of",
+              "name": "Insurance, Department of",
+              "original": "Insurance, Department of",
+              "amount": 10604100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Insurance, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 107615700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Labor, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 7183600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Public Utilities Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "self-governing-agencies",
+              "name": "Self-Governing Agencies",
+              "original": "Self-Governing Agencies",
+              "amount": 216057800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Self-Governing Agencies",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "transportation-department-idaho",
+              "name": "Transportation Department, Idaho",
+              "original": "Transportation Department, Idaho",
+              "amount": 1312492600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Transportation Department, Idaho",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "administration-department-of",
+              "name": "Administration, Department of",
+              "original": "Administration, Department of",
+              "amount": 31453400,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Administration, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "permanent-building-fund",
+              "name": "Permanent Building Fund",
+              "original": "Permanent Building Fund",
+              "amount": 185181800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Permanent Building Fund",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 33193200,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Attorney General",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 24618900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Controller",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "governor-office-of-the",
+              "name": "Governor, Office of the",
+              "original": "Governor, Office of the",
+              "amount": 350617500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Governor, Office of the",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 20012300,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Legislative Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 296000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Lieutenant Governor",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "revenue-and-taxation-department-of",
+              "name": "Revenue and Taxation, Department of",
+              "original": "Revenue and Taxation, Department of",
+              "amount": 91157000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Revenue and Taxation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 14764600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Secretary of State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 6781700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Treasurer",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "lfr-appropriations",
+          "precision": 1,
+          "title": "FY 2024 Appropriation by Fund Source by Agency",
+          "total": {
+            "amount": 5181036700,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 2698842500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Public School Support",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "agricultural-research-and-extension-service",
+              "name": "Agricultural Research and Extension Service",
+              "original": "Agricultural Research & Extension Service",
+              "amount": 36798300,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agricultural Research & Extension Service",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 353942200,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "College and Universities",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 60910500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Community Colleges",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "education-office-of-the-state-board-of",
+              "name": "Education, Office of the State Board of",
+              "original": "Education, Office of the State Board of",
+              "amount": 41353500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Education, Office of the State Board of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 26845500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health Education Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "career-technical-education",
+              "name": "Career Technical Education",
+              "original": "Career Technical Education",
+              "amount": 76509300,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Career Technical Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 2933900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Idaho Public Television",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 29138000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Special Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 14778500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Department of Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 5172200,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Vocational Rehabilitation",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 190100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Charter School Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "health-and-welfare-department-of",
+              "name": "Health and Welfare, Department of",
+              "original": "Health and Welfare, Department of",
+              "amount": 214020500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health and Welfare, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "medicaid-division-of",
+              "name": "Medicaid, Division of",
+              "original": "Medicaid, Division of",
+              "amount": 856366900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Medicaid, Division of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 259900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Independent Living Council",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "correction-department-of",
+              "name": "Correction, Department of",
+              "original": "Correction, Department of",
+              "amount": 321777700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Correction, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 62453600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Judicial Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "juvenile-corrections-department-of",
+              "name": "Juvenile Corrections, Department of",
+              "original": "Juvenile Corrections, Department of",
+              "amount": 48566000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Juvenile Corrections, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "police-idaho-state",
+              "name": "Police, Idaho State",
+              "original": "Police, Idaho State",
+              "amount": 51849700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Police, Idaho State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "environmental-quality-department-of",
+              "name": "Environmental Quality, Department of",
+              "original": "Environmental Quality, Department of",
+              "amount": 26108900,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Environmental Quality, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "land-board-of-commissioners",
+              "name": "Land, Board of Commissioners",
+              "original": "Land, Board of Commissioners",
+              "amount": 10414800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Land, Board of Commissioners",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department-of",
+              "name": "Parks and Recreation, Department of",
+              "original": "Parks and Recreation, Department of",
+              "amount": 3915000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Parks and Recreation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "water-resources-department-of",
+              "name": "Water Resources, Department of",
+              "original": "Water Resources, Department of",
+              "amount": 23935400,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Water Resources, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "agriculture-department-of",
+              "name": "Agriculture, Department of",
+              "original": "Agriculture, Department of",
+              "amount": 16604700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agriculture, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "commerce-department-of",
+              "name": "Commerce, Department of",
+              "original": "Commerce, Department of",
+              "amount": 6669000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Commerce, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 294000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Industrial Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 595000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Labor, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "self-governing-agencies",
+              "name": "Self-Governing Agencies",
+              "original": "Self-Governing Agencies",
+              "amount": 32180600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Self-Governing Agencies",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "administration-department-of",
+              "name": "Administration, Department of",
+              "original": "Administration, Department of",
+              "amount": 2692000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Administration, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 30587600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Attorney General",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 13845700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Controller",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "governor-office-of-the",
+              "name": "Governor, Office of the",
+              "original": "Governor, Office of the",
+              "amount": 30153500,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Governor, Office of the",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 17635700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Legislative Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 296000,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Lieutenant Governor",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "revenue-and-taxation-department-of",
+              "name": "Revenue and Taxation, Department of",
+              "original": "Revenue and Taxation, Department of",
+              "amount": 46013300,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Revenue and Taxation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 14764600,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Secretary of State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 1622100,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Treasurer",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "lfr-appropriations",
+          "precision": 1,
+          "title": "FY 2024 Appropriation by Fund Source by Agency",
+          "total": {
+            "amount": 13854862900,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 5181036700,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Statewide Total",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: General"
+              }
+            },
+            {
+              "key": "dedicated",
+              "name": "Dedicated",
+              "original": "Dedicated",
+              "amount": 3091315800,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Statewide Total",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Dedicated"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 5582510400,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Statewide Total",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: Federal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ftp-by-agency",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "lfr-ftp",
+          "precision": 0.01,
+          "title": "FY 2024 Appropriation by Fund Source by Agency",
+          "total": {
+            "amount": 20670.04,
+            "receipt": {
+              "doc": "lfr-2023",
+              "page": 38,
+              "pageLabel": "printed page 33 (Statewide Reports)",
+              "table": "FY 2024 Appropriation by Fund Source by Agency",
+              "row": "Statewide Total",
+              "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+            }
+          },
+          "lines": [
+            {
+              "key": "agricultural-research-and-extension-service",
+              "name": "Agricultural Research and Extension Service",
+              "original": "Agricultural Research & Extension Service",
+              "amount": 340.21,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agricultural Research & Extension Service",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 4840.68,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "College and Universities",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "education-office-of-the-state-board-of",
+              "name": "Education, Office of the State Board of",
+              "original": "Education, Office of the State Board of",
+              "amount": 74.25,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Education, Office of the State Board of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 44.65,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health Education Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "career-technical-education",
+              "name": "Career Technical Education",
+              "original": "Career Technical Education",
+              "amount": 564.14,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Career Technical Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 14,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Idaho Public Television",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 48.79,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Special Programs",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 124,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Department of Education",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 146,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Vocational Rehabilitation",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 5,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Charter School Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "health-and-welfare-department-of",
+              "name": "Health and Welfare, Department of",
+              "original": "Health and Welfare, Department of",
+              "amount": 2783.94,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Health and Welfare, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "medicaid-division-of",
+              "name": "Medicaid, Division of",
+              "original": "Medicaid, Division of",
+              "amount": 213,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Medicaid, Division of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 4,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Independent Living Council",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "correction-department-of",
+              "name": "Correction, Department of",
+              "original": "Correction, Department of",
+              "amount": 2207.85,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Correction, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 402,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Judicial Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "juvenile-corrections-department-of",
+              "name": "Juvenile Corrections, Department of",
+              "original": "Juvenile Corrections, Department of",
+              "amount": 409,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Juvenile Corrections, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "police-idaho-state",
+              "name": "Police, Idaho State",
+              "original": "Police, Idaho State",
+              "amount": 658.76,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Police, Idaho State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "environmental-quality-department-of",
+              "name": "Environmental Quality, Department of",
+              "original": "Environmental Quality, Department of",
+              "amount": 379,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Environmental Quality, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "fish-and-game-department-of",
+              "name": "Fish and Game, Department of",
+              "original": "Fish and Game, Department of",
+              "amount": 547,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Fish and Game, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "land-board-of-commissioners",
+              "name": "Land, Board of Commissioners",
+              "original": "Land, Board of Commissioners",
+              "amount": 359.27,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Land, Board of Commissioners",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department-of",
+              "name": "Parks and Recreation, Department of",
+              "original": "Parks and Recreation, Department of",
+              "amount": 183.8,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Parks and Recreation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "water-resources-department-of",
+              "name": "Water Resources, Department of",
+              "original": "Water Resources, Department of",
+              "amount": 170,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Water Resources, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "agriculture-department-of",
+              "name": "Agriculture, Department of",
+              "original": "Agriculture, Department of",
+              "amount": 243.75,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Agriculture, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "commerce-department-of",
+              "name": "Commerce, Department of",
+              "original": "Commerce, Department of",
+              "amount": 48,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Commerce, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "finance-department-of",
+              "name": "Finance, Department of",
+              "original": "Finance, Department of",
+              "amount": 72,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Finance, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 130.25,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Industrial Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "insurance-department-of",
+              "name": "Insurance, Department of",
+              "original": "Insurance, Department of",
+              "amount": 70.5,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Insurance, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 702.58,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Labor, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 48,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Public Utilities Commission",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "self-governing-agencies",
+              "name": "Self-Governing Agencies",
+              "original": "Self-Governing Agencies",
+              "amount": 900.2,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Self-Governing Agencies",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "transportation-department-idaho",
+              "name": "Transportation Department, Idaho",
+              "original": "Transportation Department, Idaho",
+              "amount": 1592,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Transportation Department, Idaho",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "administration-department-of",
+              "name": "Administration, Department of",
+              "original": "Administration, Department of",
+              "amount": 126,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Administration, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 228,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Attorney General",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 115,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Controller",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "governor-office-of-the",
+              "name": "Governor, Office of the",
+              "original": "Governor, Office of the",
+              "amount": 1281.92,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Governor, Office of the",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 82,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Legislative Branch",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 3,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Lieutenant Governor",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "revenue-and-taxation-department-of",
+              "name": "Revenue and Taxation, Department of",
+              "original": "Revenue and Taxation, Department of",
+              "amount": 444,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Revenue and Taxation, Department of",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 35.5,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "Secretary of State",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 28,
+              "receipt": {
+                "doc": "lfr-2023",
+                "page": 38,
+                "pageLabel": "printed page 33 (Statewide Reports)",
+                "table": "FY 2024 Appropriation by Fund Source by Agency",
+                "row": "State Treasurer",
+                "column": "FY 2024 Appropriation by Fund Source by Agency: FTP"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Legislative Services Office's record of the budget as enacted: the 2023 Legislative Fiscal Report's \"FY 2024 Appropriation by Fund Source by Agency\" (PDF page 38). Idaho enacts its budget as about a hundred appropriation bills, one or more per agency; this table adds each agency's bills for the year.",
+        "Vetoes: LSO's 2023 Sine Die Report lists three vetoed bills (H 133, H 314aaS, S 1194aaH), none an appropriation bill, and H 292, whose veto the Legislature overrode; nothing is subtracted.",
+        "Authorized FTP are the position caps the appropriation bills set (\"Authorized positions (cap)\"), not filled positions.",
+        "Budgeted revenue is printed in the report's \"General Fund Revenue Collections and Estimates\" (PDF page 24, column \"FY 2024 With Law Changes\") and is recorded once the column's stage alias is approved (docs/budgets-requests.md)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-agency",
+      "description": "fy2024-adopted: the 43 lines of \"FY 2024 Appropriation by Fund Source by Agency\" add up to its stated total of 13,854,862,900 (within the book's rounding, 22)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-agency",
+      "description": "fy2024-adopted: the total of \"FY 2024 Appropriation by Fund Source by Agency\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-by-agency",
+      "description": "fy2024-adopted: the 37 lines of \"FY 2024 Appropriation by Fund Source by Agency\" add up to its stated total of 5,181,036,700 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-by-agency",
+      "description": "fy2024-adopted: the total of \"FY 2024 Appropriation by Fund Source by Agency\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-fund-source",
+      "description": "fy2024-adopted: the 3 lines of \"FY 2024 Appropriation by Fund Source by Agency\" add up to its stated total of 13,854,862,900 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-fund-source",
+      "description": "fy2024-adopted: the total of \"FY 2024 Appropriation by Fund Source by Agency\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-ftp-by-agency",
+      "description": "fy2024-adopted: the 40 lines of \"FY 2024 Appropriation by Fund Source by Agency\" add up to its stated total of 20,670.04 (within the book's rounding, 0.21)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-ftp-by-agency",
+      "description": "fy2024-adopted: the total of \"FY 2024 Appropriation by Fund Source by Agency\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation).",
+    "The Division of Financial Management posts no transmittal letter for the FY 2024 Executive Budget, so the date the Governor presented it is not recorded.",
+    "No proposed snapshot yet: the Governor's recommended spending is printed in the Executive Budget's Section C, \"Agency Summary by Fund\" (column \"FY 2024 Gov Rec\"), and is recorded, with the General Fund revenue estimate in Section A's FY 2024 General Fund Budget Summary ($5,547,111,500), once the column's stage alias is approved (docs/budgets-requests.md, Idaho)."
+  ]
+}
