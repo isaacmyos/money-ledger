@@ -1,0 +1,134 @@
+{
+  "placeId": "0667000",
+  "name": "San Francisco",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/n9pm-xkyq",
+      "format": "Socrata dataset (CSV/JSON/SODA API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2007 to FY2027",
+      "update_frequency": "daily/weekly (updated 2026-12-07)",
+      "notes": "Vendor Payments (Vouchers): 8.28M rows. Fields: fiscal_year, organization_group, department, program, character, object, sub_object, fund_type, fund, purchase_order, vendor, vouchers_paid, vouchers_pending. No payment date, only fiscal year. Companion Purchase Order Summary has 3.5M rows. Interactive explorer at the Controller's Open Book (openbook.sfgov.org).",
+      "dataset_ids": ["n9pm-xkyq (Vouchers)", "p5r5-fd7g (Purchase Order Summary)", "wm2v-s5tv (Vendor Payments explorer story)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/xdgd-c79v",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010 to FY2028 (includes forward years)",
+      "update_frequency": "annual plus amendments (updated 2026-12-07)",
+      "notes": "412,858 rows by fiscal_year, revenue_or_spending, organization_group, department, program, character, object, fund. Budget amounts only; confirm whether rows are original or revised before use. Also Spending and Revenue (actuals) bpnb-jwfb.",
+      "dataset_ids": ["xdgd-c79v", "bpnb-jwfb (Spending and Revenue actuals)", "28wk-ta4n (Intergovernmental Revenue)"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.sf.gov/data/budget",
+      "format": "PDF books (Mayor's Office of Public Policy and Finance); Budget and Legislative Analyst reports",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "Budget Data dataset xdgd-c79v appears to carry forward fiscal years (to FY2028), so it may include the proposed budget. The sf.gov budget pages guessed here returned 404 and were not located. Process dates (Mayor proposes by June 1, Board Budget and Appropriations Committee hearings in June, adoption in July) are general knowledge, not verified from the site."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/88g8-5mnd",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2013 to 2026 (calendar and fiscal year)",
+      "update_frequency": "updated 2026-12-07",
+      "notes": "Employee Compensation: 1.18M rows by job family, job, department, organization group, salary, overtime, benefits. No names (job-level records), so safe to aggregate. Also Budget - FTE (4zfx-f2ts) for authorized headcount by job and department, FY budget years.",
+      "dataset_ids": ["88g8-5mnd", "4zfx-f2ts", "ixg8-tyau (Budget - Salaries)"]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.sfgov.org/d/ez9i-q28j",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "varies by department",
+      "update_frequency": "stale (2024)",
+      "notes": "Only department-level sets found: MOHCD Grants and Loans (ez9i-q28j) and Arts Commission Grants FY2004-2016 (mxvq-mfs5). No citywide grants-awarded dataset; nonprofit grants also appear in vendor payments."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/cqi5-hm2d",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "contracts from 2017 onward seen (50,419 rows)",
+      "update_frequency": "updated 2026-12-07",
+      "notes": "Supplier Contracts: contract_no, title, term dates, type, purchasing authority, sole source flag, department, prime contractor, agreed/consumed/paid/remaining amounts.",
+      "dataset_ids": ["cqi5-hm2d"]
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://data.sfgov.org/d/wv5m-vpq2",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "historical secured rolls",
+      "update_frequency": "updated 2026-11-16",
+      "notes": "Assessor Historical Secured Property Tax Rolls (assessed values, not levy or rate by taxing body). Levy and tax-rate schedule come from the Controller / Treasurer-Tax Collector and are not located yet."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/qf4b-pv4d",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2005-06 to FY2027-28",
+      "update_frequency": "annual (updated 2026-10-21)",
+      "notes": "Capital Budget for General Fund Departments (3,754 rows). Also GO Bond Projects (d3dc-v5yr) and GO Bonds Program Spending and Status (m793-kis4). Debt schedules and ratings not located.",
+      "dataset_ids": ["qf4b-pv4d", "d3dc-v5yr", "m793-kis4"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/d/bpnb-jwfb",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year",
+      "update_frequency": "updated 2026-12-07",
+      "notes": "Spending and Revenue (actuals by object). Sales tax by zip/neighborhood datasets exist (ytk4-yncf, w6qv-daq5)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://sfcontroller.org/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "not enumerated",
+      "update_frequency": "annual",
+      "notes": "Controller site reachable (200); the ACFR page URL was not located (guessed paths 404 or 503)."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.sfgov.org/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Domain filter works with https://api.us.socrata.com/api/catalog/v1?domains=data.sfgov.org&q=. Resource API: https://data.sfgov.org/resource/<id>.json"
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://openbook.sfgov.org",
+      "format": "web dashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Controller's Open Book spending and revenue explorer. Scorecard performance measures (kc49-udxn). Citizens GO Bond Oversight Committee pages on sfcontroller.org."
+    }
+  },
+  "summary": "San Francisco is the richest of this group, with Socrata datasets for vendor vouchers (FY2007-27), budget (FY2010-28), employee compensation (2013-26), FTE budget, contracts and capital budget."
+}

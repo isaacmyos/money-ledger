@@ -1,0 +1,136 @@
+{
+  "placeId": "0666000",
+  "name": "San Diego",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://data.sandiego.gov/datasets/purchase-order-vendors/",
+      "format": "CSV (350 MB)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "rolling; latest document date Dec 2026",
+      "update_frequency": "daily-ish (file modified 2026-12-11)",
+      "notes": "No payment-level checkbook found. Closest is purchase-order line items with vendor, commodity code, price and department (not payments). Operating actuals by fund/department/account (no vendor) are the spending ledger.",
+      "dataset_ids": [
+        "https://seshat.datasd.org/purchasing_contracting/purchase_order_vendors_datasd.csv",
+        "https://seshat.datasd.org/operating_actuals/actuals_operating_datasd.csv (FY11-FY23 seen, 69 MB)"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.sandiego.gov/datasets/operating-budget/",
+      "format": "CSV (63 MB) with data dictionary",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2011 to FY2026 seen (report_fy 11-26); budget_cycle field marks adopted vs proposed",
+      "update_frequency": "annual (file modified 2026-07-31)",
+      "notes": "Fields: amount, report_fy, budget_cycle, fund_type, fund_number, dept_name, funds_center_number, account, account_number. Capital budget CSV: https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv. Lookup datasets: departments-city-budget, funds-city-budget, accounts-city-budget, projects-city-budget. FY2027 rows not seen in the file at check time.",
+      "dataset_ids": ["https://seshat.datasd.org/operating_budget/budget_operating_datasd.csv"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://data.sandiego.gov/datasets/operating-budget/",
+      "format": "CSV (budget_cycle field) plus PDF on sandiego.gov and performance.sandiego.gov/budget",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "see budget_enacted; the budget_cycle column carries proposed and adopted cycles",
+      "update_frequency": "annual",
+      "notes": "Budget_cycle values not enumerated in this pass. Process timeline (April mayor proposal, May hearings, June adoption) not verified on the site. Quarterly monitoring report PDFs at https://www.sandiego.gov/finance."
+    },
+    "payroll": {
+      "exists": "no",
+      "url": "https://data.sandiego.gov/datasets/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No employee pay dataset in the portal's dataset list. Operating budget/actuals have salary accounts by department (account 500011 'Salaried Wages'), which gives aggregate payroll but no titles. Measure L elected-official salary PDFs exist on /finance."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://data.sandiego.gov/datasets/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No grants-awarded dataset in the portal list."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.sandiego.gov/datasets/goods-and-services-contract-spend/",
+      "format": "CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current contract set (Ariba)",
+      "update_frequency": "regular",
+      "notes": "Fields: contract_department_name, sourcing_event_number, ariba_parent_contract, contract_vendor_name, contract_title, start/expiration date, total_contract_value, contract_spent_value, remaining value.",
+      "dataset_ids": ["https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_datasd.csv"]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.sandiego.gov/finance",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Not inventoried; levy is set by the County of San Diego. Portal has an rtax-accounts dataset (real property transfer tax accounts)."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.sandiego.gov/finance/debtmanagement",
+      "format": "CSV for capital budget and actuals; PDF for debt",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "CIP budget and actuals by fiscal year and project-to-date",
+      "update_frequency": "annual",
+      "notes": "Datasets cip-fy-budget, cip-fy-actuals, cip-ptd-budget, cip-ptd-actuals. Debt management page not read in detail.",
+      "dataset_ids": ["https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv"]
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://data.sandiego.gov/datasets/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Parking meter revenue (monthly) and TOT establishments datasets exist, but no general tax collections report found. Revenue appears in the operating budget CSV by account."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.sandiego.gov/sites/default/files/2025-12/acfr-2025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest; earlier at https://www.sandiego.gov/finance/annual",
+      "update_frequency": "annual (December)",
+      "notes": "Link taken from the Finance landing page; PDF itself not downloaded."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.sandiego.gov/",
+      "format": "custom portal serving CSV from seshat.datasd.org (not Socrata or CKAN)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Each dataset page lists a CSV URL and a data dictionary CSV."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "http://performance.sandiego.gov/budget/",
+      "format": "web dashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Budget dashboard linked from Finance; not fetched. Also quarterly budget monitoring PDFs."
+    }
+  },
+  "summary": "San Diego has strong open CSVs for the operating budget (FY2011-2026), actuals, capital budget, contracts and purchase orders, but no true checkbook or payroll file."
+}

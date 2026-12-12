@@ -1,0 +1,140 @@
+{
+  "placeId": "0820000",
+  "name": "Denver",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Legislation-and-Transparency/Transparent-Denver/Checkbook",
+      "format": "ArcGIS Hub feature services, one per year (CSV/GeoJSON export)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2018 to 2025 found (2018-2025; 2026 not yet listed)",
+      "update_frequency": "annual files; 2025 file may be incomplete",
+      "notes": "Fields: Payee, City, State, ProgramArea, Department, PaymentId, PaymentDate, Year, Amount, PurchaseOrder, FundingSourceDescription, Project, ProjectDescription, ExpenseCategory, ExpenseSubCategory. 2025 table is a non-spatial table at layer 33 and returned exactly 28,000 rows, which looks like a cap or partial load; verify before use. Procurement card files exist for 2022-2024 too.",
+      "dataset_ids": [
+        "8e56599ffc24475bb139c2893552931c (2025) .../services/ODC_checkbook_2025/FeatureServer/33",
+        "f849b2a44a974645b487d6532bc1d8c1 (2024, service Checkbook_2024)",
+        "641303d7be0b445e9069f3b8ae8a1292 (2023)",
+        "b8b1aaf546344ced89797e60dc6f5cda (2022)",
+        "2eaca84771fb4cd4be9dae369c79845b (2021)",
+        "8751b6eced9b423f8b93799a0c0ddf57 (2020)",
+        "f26c0c60db124862978f6fbb65505e2d (2019)",
+        "e3fd8ff006c74f1b9081e3064eb05a1e (2018)",
+        "cb2e466f1fdf48ba8b3625939cb7d021 (2024 Procurement Card)"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Budget-and-Management-Office/City-Budget",
+      "format": "PDF budget book; archives page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "archive at .../City-Budget/City-Budget-Archives",
+      "update_frequency": "annual",
+      "notes": "No machine-readable budget dataset found in the ArcGIS Hub search. Denver Peak page under the Budget and Management Office is linked from Transparent Denver. Budget Book page: .../City-Budget/Budget-Book."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Legislation-and-Transparency/Transparent-Denver/Budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 cycle",
+      "update_frequency": "annual",
+      "notes": "Mayor's proposed 2027 budget: September draft and October draft (v2) PDFs, mayor's budget letter dated 2026-09-10, council response letter dated 2026-11-06, press deck. Pattern at /files/assets/public/v/2/finance/documents/budget/2027/. Denver's adoption is normally by early November; adoption status of the 2027 budget not checked."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://opendata-geospatialdenver.hub.arcgis.com/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub searches for employee, salary and payroll returned nothing relevant. Not found."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://opendata-geospatialdenver.hub.arcgis.com/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No grants dataset found. Checkbook has FundingSourceDescription and ProjectDescription but no grant flag."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Legislation-and-Transparency/Transparent-Denver/Contracts",
+      "format": "web search through the Clerk and Recorder contract system; contract administration pages for bids",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "ongoing",
+      "notes": "Not a bulk download as far as seen. Bid pages at /Business/Contract-Administration (Current, Results, Projects)."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Financial-Reports",
+      "format": "PDF monthly property tax distribution reports",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2024 to 2026 monthly reports (tax year 2025)",
+      "update_frequency": "monthly",
+      "notes": "Controller's 'ardist' reports give distribution by taxing body. Active TIF areas PDF also published."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Legislation-and-Transparency/Transparent-Denver/Investments-Debt",
+      "format": "web and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Investments and Debt page; six-year capital plan is referenced from the Budget page. GO Bonds (Vibrant Denver) program at /Government/Citywide-Programs-and-Initiatives/GO-Bonds. Not read in detail."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Financial-Reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "monthly (property tax)",
+      "notes": "Monthly reports exist; a Controller revenue/sales-tax report was not identified."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Financial-Reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "not enumerated",
+      "update_frequency": "annual",
+      "notes": "Transparent Denver says comprehensive annual financial reports are on the Financial Reports pages; exact file URLs not extracted."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata-geospatialdenver.hub.arcgis.com/",
+      "format": "ArcGIS Hub (denvergov.org/opendata redirects here)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Search API: /api/search/v1/collections/all/items?q=. Feature services under services1.arcgis.com/zdB7qR0BtYrg0Xpl. Must read each service's table list (not layer 0)."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Your-Taxpayer-Receipt",
+      "format": "web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Your Taxpayer Receipt tool; Community Report; Fiscal Accountability Rules (pdfs)."
+    }
+  },
+  "summary": "Denver publishes a machine-readable annual checkbook (2018-2025) on ArcGIS Hub, but the enacted and proposed budgets are PDF-only and no payroll data was found."
+}

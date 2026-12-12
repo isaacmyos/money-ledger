@@ -1,0 +1,137 @@
+{
+  "placeId": "0664000",
+  "name": "Sacramento",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.cityofsacramento.org/",
+      "format": "ArcGIS Hub Feature Services (query API, CSV/GeoJSON export)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Check dates Dec 2021 to Dec 2026 (rolling)",
+      "update_frequency": "regularly refreshed (items modified Nov 2026)",
+      "notes": "Accounts Payable (commercial) checks only: fields are Check_Date, Check_Number, Payee_Name, Check_Amount (212,810 rows). No department, fund or object code on payments. Companion 'Purchase Orders to Date' and 'Outstanding Checks' datasets exist.",
+      "dataset_ids": [
+        "d9db8b64ad22495dbc13cc18279fffad (Checks Issued) https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer",
+        "6339c5bb64564f05b5af764f17c07edd (Purchase Orders to Date) .../services/purchaseorder/FeatureServer",
+        "9695f2aa9a6a4df29b732f039c77d6ab (Outstanding Checks)"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Approved_Budgets/FeatureServer",
+      "format": "ArcGIS Feature Service (queryable) plus PDF budget books on cityofsacramento.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2013 to FY2027 (Fiscal_Year field)",
+      "update_frequency": "annual",
+      "notes": "Fields: Fiscal_Year, Department, Fund, CATEGORY, Amount, ExpenseRevenue, Fund_Category (29,387 rows). Revenue and expense in one table. Older Expenses/Revenue 2014-2015 datasets also exist. PDF: https://www.cityofsacramento.gov/content/dam/portal/finance/Budget/fy26-27-budget-development/FY2026-27%20Approved%20Operating%20Budget_for%20Web.pdf",
+      "dataset_ids": ["7b8b3680603c4894bd3faaa41c986c7c"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.cityofsacramento.gov/finance/budget",
+      "format": "PDF (proposed operating budget, proposed 2026-2031 CIP, budget in brief, reduction strategies)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 proposed and approved posted; FY2027-28 cycle not yet posted",
+      "update_frequency": "annual; early budget workshops in March, proposed budget April, hearings in May, adoption in June (per posted FY26-27 documents)",
+      "notes": "Proposed operating PDF: /content/dam/portal/finance/Budget/26-27-proposed/FY2026_27_Proposed_Operating_Budget_Web_v2.pdf. Hearing presentation 'May 12 Budget Hearings'. Exact FY27-28 dates not yet published."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2021 to 2023 (Year field); appears stale after 2023",
+      "update_frequency": "unknown, not updated for 2024-2026",
+      "notes": "HR Payroll Dataset, 1.41M rows of earnings lines: Business_Title, Division_Name, Department_Name, Earning_Code, Description, Pay_End_Date, Year, Amount, KEY1. Has a KEY1 per-employee key, so aggregate by title or department only; never show individuals. Headcount derivable from distinct KEY1.",
+      "dataset_ids": ["1884a7c3c1df47839ff582a267a1fcee"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://data.cityofsacramento.org/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No grants-awarded dataset found in Hub search."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/CCMContracts/FeatureServer",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year; some bad dates in CONTRACT_DATE",
+      "update_frequency": "refreshed Nov 2026",
+      "notes": "City Clerk contract list, 95,811 rows: CONTRACT_DATE, CONTRACT_NUMBER, OTHER_PARTY, PROJECT_NAME, PROJECT_AMOUNT, DEPARTMENT.",
+      "dataset_ids": ["4c3b01938d2b4f559a6d8cfaee893f8b"]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.cityofsacramento.gov/finance/budget",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Not inventoried. Sacramento County Auditor-Controller publishes tax rate and apportionment data; the city page also has a sales tax rate page (/finance/budget/sales-tax-rate)."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.cityofsacramento.gov/treasurer/debt-management",
+      "format": "PDF (Approved 2026-2031 CIP; debt management pages)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CIP 2026-2031",
+      "update_frequency": "annual",
+      "notes": "CIP PDF: /content/dam/portal/finance/Budget/fy26-27-budget-development/Approved_2026_2031_CIP.pdf. Bond ratings not checked."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Approved_Budgets/FeatureServer",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2013-FY2027 budgeted",
+      "update_frequency": "annual",
+      "notes": "Budgeted revenue only (ExpenseRevenue field). No actual tax-collection report found. Also a 5-year General Fund projection dataset (256d5546a8f2431cbd442b1abd2bbe9e)."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://www.cityofsacramento.gov/finance",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "ACFR link not located (guessed URL /finance/annual-comprehensive-financial-report returned 404). Builders should find it on the Finance pages."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.cityofsacramento.org/",
+      "format": "ArcGIS Hub; search API at /api/search/v1/collections/all/items?q=",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Feature services live on services5.arcgis.com/54falWtcpty3V47Z. Query with where=1=1&outFields=*&resultOffset paging."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.cityofsacramento.gov/city-government/transparency",
+      "format": "web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "City transparency page; Council Office Expenses dataset (650aabe7b2d04181afe631455b9dec64) on the Hub."
+    }
+  },
+  "summary": "Sacramento publishes queryable ArcGIS datasets for checks issued (payee and amount only), approved budgets FY2013-2027, contracts and 2021-2023 payroll, while the proposed budget is PDF-only."
+}

@@ -1,0 +1,129 @@
+{
+  "placeId": "1235000",
+  "name": "Jacksonville",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://www.jacksonville.gov/departments/finance",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No vendor payment data located. data.coj.net, transparency.coj.net and openbudget.coj.net did not resolve; ArcGIS Hub names tried (data-coj, opendata-coj) returned a generic shell. Finance page links only budget, ACFR and single audit pages. Mayor's transparency dashboards cover housing, jobs, infrastructure and public safety, not payments."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.jacksonville.gov/departments/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 approved; archive at /departments/finance/budget/archived-budget-documents",
+      "update_frequency": "annual",
+      "notes": "FY27 Approved Budget (Web-ADA), approved budget summary and highlights, FY27-31 approved CIP and IT system development plan, all as PDFs under /getContentAsset/.../ on jacksonville.gov. Fiscal year starts Oct 1."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.jacksonville.gov/departments/finance/budget/budget-process",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 proposed annual budget, proposed CIP and proposed IT plan posted",
+      "update_frequency": "annual",
+      "notes": "Timeline from the site: Mayor's Budget Review Committee in June; mayor's balanced budget filed with Council before the first Council committee meeting in July; maximum millage set at last July Council meeting; Council Finance Committee hearings Aug-Sept; budget laid on table at first Sept meeting; two public hearings and adoption at the last Council meeting in September (fourth Tuesday), before Oct 1."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.jacksonville.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No employee pay dataset located on the city site or hub. Budget book has position counts by department."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.jacksonville.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Not located."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.coj.net/departments/finance/procurement",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Procurement page responds 200 but was not read. Council legislation (contract ordinances) is on jaxcityc.legistar.com, which is reachable."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.jacksonville.gov/departments/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "annual (millage ordinances adopted in September)",
+      "notes": "Millage levy ordinances are adopted with the budget; Duval County Property Appraiser holds the rolls. Not extracted."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.jacksonville.gov/departments/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY27-31 approved CIP; FY26-27 proposed CIP",
+      "update_frequency": "annual",
+      "notes": "Debt schedules and ratings not located."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.jacksonville.gov/departments/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Revenue tables are inside budget and ACFR PDFs only."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.jacksonville.gov/departments/finance/accounting/annual-comprehensive-financial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current plus archive at .../annual-comprehensive-financial-reports/acfrs-archive",
+      "update_frequency": "annual",
+      "notes": "Single audit reports at /departments/finance/accounting/single-audit-reports. PDF links were not extracted."
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://maps.coj.net",
+      "format": "GIS site",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "maps.coj.net returns 200 (GIS); no finance open data portal found."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.jacksonville.gov/mayor/transparency-dashboards",
+      "format": "web dashboards",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Mayor's transparency dashboards. Council legislation on https://jaxcityc.legistar.com (Legistar, has a public Web API)."
+    }
+  },
+  "summary": "Jacksonville posts its FY2027 approved and proposed budgets and capital plans as PDFs with a clear September adoption timeline, but no checkbook, payroll or open finance data was found."
+}

@@ -1,0 +1,129 @@
+{
+  "placeId": "0908000",
+  "name": "Bridgeport",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://www.bridgeportct.gov/government/departments/finance",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No vendor-payment data found. Finance page lists Accounts Payable/Treasury staff, ARPA, ACFR/single audits, bonds and pension board only. data.bridgeportct.gov did not resolve; the ArcGIS Hub at data-bridgeportct.opendata.arcgis.com returned a generic shell with no searchable datasets."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.bridgeportct.gov/government/departments/office-policy-management/general-fund-and-capital-budget-documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2017 to FY2024 listed on the page (adopted operating and capital plans); later years not confirmed",
+      "update_frequency": "annual",
+      "notes": "Office of Policy and Management posts adopted and proposed operating budgets and five-year capital plans as PDFs, e.g. FY22-23 adopted general fund budget and FY2024-28 adopted capital plan (2023-05-01)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.bridgeportct.gov/government/departments/office-policy-management/general-fund-and-capital-budget-documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "proposed budgets FY2017-FY2024 on page; current cycle not confirmed",
+      "update_frequency": "annual",
+      "notes": "Mayor presents the proposal to City Council (news items on the site); Budget and Appropriations Committee holds hearings (https://www.bridgeportct.gov/government/boards-and-commissions/city-council/budget-and-appropriations-committee). Specific dates for the next cycle were not found."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.bridgeportct.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No employee pay data found. Budget PDFs list positions by department. CT state OpenPayroll/data.ct.gov does not cover municipal employees."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.bridgeportct.gov/government/departments/finance/american-rescue-plan-act",
+      "format": "web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "ARPA era",
+      "update_frequency": "unknown",
+      "notes": "ARPA spending page exists; no general grants-awarded data."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.bridgeportct.gov/government/boards-and-commissions/city-council/contracts-committee",
+      "format": "PDF agendas and minutes",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "archive available",
+      "update_frequency": "per meeting",
+      "notes": "Contracts Committee agendas and minutes; Purchasing department pages for bids. No awards dataset."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.bridgeportct.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Mill rate appears in budget PDFs and news items (e.g. 'lowest mill rate in decades'). CT OPM municipal data on data.ct.gov may carry mill rates statewide; not checked."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.bridgeportct.gov/government/departments/finance/bonds-official-statements-os",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "official statements 2019, 2021, 2022; capital plans FY2017-FY2028",
+      "update_frequency": "per issuance; capital plan annual",
+      "notes": "Official statements contain debt schedules and ratings."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.bridgeportct.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Only budget and ACFR revenue tables."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.bridgeportct.gov/sites/default/files/2026-07/ACFR%202025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2013 to FY2025 on https://www.bridgeportct.gov/government/departments/finance/annual-comprehensive-financial-report-acfr-and-single-audits",
+      "update_frequency": "annual (FY2025 posted July 2026)",
+      "notes": "Also federal and state single audit reports through FY2024."
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://data-bridgeportct.opendata.arcgis.com/",
+      "format": "ArcGIS Hub shell",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub search API returned no usable results; treat as no functioning finance portal."
+    },
+    "other_notable": {
+      "exists": "no",
+      "url": "https://www.bridgeportct.gov/government/departments/finance/annual-comprehensive-financial-report-acfr-and-single-audits",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Pension Plan Board page under Finance."
+    }
+  },
+  "summary": "Bridgeport publishes budgets, capital plans, bond statements and ACFRs (to FY2025) only as PDFs, with no checkbook, payroll or open data portal found."
+}

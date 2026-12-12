@@ -1,0 +1,129 @@
+{
+  "placeId": "1077580",
+  "name": "Wilmington",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "wilmingtonde.gov returns 403 to the workspace for every page tried (home, finance, transparency, budget). Not worked around. Builders should check in a browser. The state portal data.delaware.gov (Socrata) is reachable and has a state checkbook (5s6n-7hpx) but that is State of Delaware, not the city."
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "likely PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "annual (Wilmington fiscal year starts July 1)",
+      "notes": "Blocked (403)."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "Blocked (403). Timeline not verified."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403). Not searched on data.delaware.gov; city employees are not in the state payroll file."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403)."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403). Related: Office of Supplier Diversity 2025 dataset on data.delaware.gov (8dxf-6ahp), state-level."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403). New Castle County also levies property tax on city parcels."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403)."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Blocked (403)."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://www.wilmingtonde.gov/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "Blocked (403)."
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://data.delaware.gov/",
+      "format": "Socrata (state portal)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "No city-run portal found: data.wilmingtonde.gov did not resolve and the ArcGIS Hub names tried (data-wilmingtonde, wilmingtonde, cityofwilmington) returned a generic shell with no datasets. The only Wilmington item in the Socrata catalog is City Council Districts (e7bn-eb3c) on data.delaware.gov."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": "https://data.delaware.gov/d/e7bn-eb3c",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Council district boundaries only."
+    }
+  },
+  "summary": "Wilmington's city website blocks the workspace (403) and no city open data portal was found, so every finance item is unknown and needs a browser."
+}
