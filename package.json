@@ -15,7 +15,8 @@
     "e2e": "playwright test",
     "pipeline:census": "tsx pipeline/census/run.ts",
     "pipeline:federal": "tsx pipeline/federal/run.ts",
-    "pipeline:flows": "tsx pipeline/flows/run.ts"
+    "pipeline:flows": "tsx pipeline/flows/run.ts",
+    "pipeline:geo": "tsx pipeline/geo/run.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"
@@ -24,10 +25,20 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-server": "^3.0.4",
+    "@types/topojson-simplify": "^3.0.3",
+    "d3-geo": "^3.1.2",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "prettier": "^3.10.2",
+    "shapefile": "^0.6.6",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
