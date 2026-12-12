@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MINUS,
   NBSP,
@@ -284,5 +284,19 @@ describe("show", () => {
     expect(surfaceText(show({ kind: "not_applicable" }))).toBe("Doesn't apply");
     expect(surfaceText(show({ kind: "outside_basis" }))).toBe("Not counted here");
     expect(showPerPerson({ kind: "outside_basis" }, 100)).toEqual({ kind: "outside_basis" });
+  });
+});
+
+describe("number formatting cost", () => {
+  it("builds one Intl.NumberFormat per decimal count, not one per number (review M23)", () => {
+    const spy = vi.spyOn(Intl, "NumberFormat");
+    for (let i = 0; i < 200; i += 1) {
+      money(i * 1_234_567);
+      money(i * 7.25);
+      percent(i / 400);
+      count(i * 1000);
+    }
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(4);
+    spy.mockRestore();
   });
 });

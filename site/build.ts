@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { build as bundle, transform } from "esbuild";
 import { validateIndex } from "../schema/validate.ts";
 import { exists, loadSiteData } from "./load.ts";
-import { provenance } from "./provenance.ts";
+import { buildInfo, inputsVerdict, provenance } from "./provenance.ts";
 import { deriveIndex } from "./pages/index-data.ts";
 import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
 import { uiCss, uiJs } from "./ui/assets.ts";
@@ -23,7 +23,12 @@ const DIST = resolve(process.env["ML_DIST"] ?? join(ROOT, "dist"));
 const STATIC = join(ROOT, "site", "static");
 
 export const MAX_JS_BYTES_PER_PAGE = 50 * 1024;
-const BUILD_TARGET_MS = 5000;
+// The build budget. PROJECT.md's target is a full build under 5 s; it takes about 2.5 s warm and
+// under 4 s cold (every preview image drawn) on a 2-core machine. Past 5 s it warns. It fails only
+// past 8 s, so a slow or busy CI runner doesn't turn the check red, while a regression like
+// review M23 (a formatter rebuilt per number, which doubled the time) still does.
+const BUILD_WARN_MS = 5000;
+const BUILD_FAIL_MS = 8000;
 
 async function writePage({ path, html }: RenderedPage): Promise<string> {
   const dir = path === "" ? DIST : join(DIST, path);
@@ -69,24 +74,17 @@ async function checkPageWeight(pages: string[]): Promise<void> {
   }
 }
 
+async function writeCss(path: string, css: string): Promise<void> {
+  const min = await transform(css, { loader: "css", minify: true, target: "chrome120" });
+  await writeFile(join(DIST, path.replace(/^\//, "")), min.code);
+}
+
 /** The design system's stylesheet, minified, and its one script. */
 async function writeAssets(): Promise<void> {
-  const css = await transform(uiCss(), { loader: "css", minify: true, target: "chrome120" });
-  await writeFile(join(DIST, "ui.css"), css.code);
-  // The transparency pages' stylesheet: the design system's plus their own few rules.
-  const transparencyCss = await transform(`${uiCss()}\n${transparencyStyles()}`, {
-    loader: "css",
-    minify: true,
-    target: "chrome120",
-  });
-  await writeFile(join(DIST, TRANSPARENCY_CSS_PATH.slice(1)), transparencyCss.code);
-  // The findings pages' stylesheet, the same way.
-  const findingsCss = await transform(`${uiCss()}\n${findingsStyles()}`, {
-    loader: "css",
-    minify: true,
-    target: "chrome120",
-  });
-  await writeFile(join(DIST, FINDINGS_CSS_PATH.slice(1)), findingsCss.code);
+  await writeCss("ui.css", uiCss());
+  // The transparency and findings pages' stylesheets: the design system's plus their own rules.
+  await writeCss(TRANSPARENCY_CSS_PATH, `${uiCss()}\n${transparencyStyles()}`);
+  await writeCss(FINDINGS_CSS_PATH, `${uiCss()}\n${findingsStyles()}`);
   await writeFile(join(DIST, "ui.js"), uiJs());
   // The compare page's own script: the same renderer the build uses, bundled for the browser.
   await bundle({
@@ -103,16 +101,9 @@ async function writeAssets(): Promise<void> {
 async function build(): Promise<void> {
   const started = performance.now();
   const origin = provenance(ROOT);
-  if (origin.uncommitted.length > 0) {
-    const list = origin.uncommitted.slice(0, 5).join(", ");
-    const more = origin.uncommitted.length > 5 ? ` and ${origin.uncommitted.length - 5} more` : "";
-    if (process.env["CI"]) {
-      throw new Error(`CI builds only from a clean checkout; uncommitted: ${list}${more}`);
-    }
-    console.warn(
-      `Warning: building with ${origin.uncommitted.length} uncommitted input files (${list}${more}). This dist/ can't be reproduced from ${origin.commit?.slice(0, 7) ?? "HEAD"}; build a clean checkout for review or deploy.`,
-    );
-  }
+  const verdict = inputsVerdict(origin, process.env);
+  if (verdict.error !== undefined) throw new Error(verdict.error);
+  if (verdict.warning !== undefined) console.warn(verdict.warning);
   const transparency = await loadTransparency(DATA);
   const data: WithTransparency = { ...(await loadSiteData(DATA)), transparency };
 
@@ -146,17 +137,20 @@ async function build(): Promise<void> {
   await checkPageWeight(pages);
   await writeFile(
     join(DIST, "build-info.json"),
-    `${JSON.stringify({ commit: origin.commit, clean: origin.uncommitted.length === 0, uncommitted: origin.uncommitted }, null, 2)}\n`,
+    `${JSON.stringify(buildInfo(origin, verdict.allowedUncommitted), null, 2)}\n`,
   );
 
   const ms = performance.now() - started;
-  const { rendered: drawn, cached } = finished.images;
+  const { rendered: drawn, cached, ms: imageMs } = finished.images;
   console.log(
-    `Built ${pages.length} pages in ${(ms / 1000).toFixed(2)} s (preview images: ${drawn} drawn, ${cached} cached)`,
+    `Built ${pages.length} pages in ${(ms / 1000).toFixed(2)} s, of which preview images took ${(imageMs / 1000).toFixed(2)} s (${drawn} drawn, ${cached} cached)`,
   );
-  if (ms > BUILD_TARGET_MS) {
-    console.warn(`Warning: build took longer than the ${BUILD_TARGET_MS / 1000} s target`);
-  }
+  if (ms > BUILD_FAIL_MS)
+    throw new Error(
+      `The build took ${(ms / 1000).toFixed(2)} s, over the ${BUILD_FAIL_MS / 1000} s limit (site/build.ts)`,
+    );
+  if (ms > BUILD_WARN_MS)
+    console.warn(`Warning: the build took longer than the ${BUILD_WARN_MS / 1000} s target`);
 }
 
 build().catch((error: unknown) => {

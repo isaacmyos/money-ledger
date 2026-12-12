@@ -12,6 +12,7 @@ import { deriveIndex } from "../../site/pages/index-data.ts";
 import { renderPlace, renderScope, scopesOf } from "../../site/pages/place.ts";
 import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { money } from "../../site/ui/format.ts";
+import { esc } from "../../site/ui/html.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -456,7 +457,15 @@ describe("design review, December 2026", () => {
 
   it("names every price download in the prices receipt, not only the latest", () => {
     const html = page("mn");
-    expect(html).toContain("Earlier months come from the same series:");
-    expect(html).toContain("2009 to 2018");
+    const ids = data.cpi?.sourceIds ?? [];
+    expect(ids.length).toBeGreaterThan(0);
+    if (ids.length > 1) expect(html).toContain("Earlier months come from the same series:");
+    // Every download but the last (which the chip opens) is named by its own dataset line, read
+    // from data/sources/prices.json, so a new download range never breaks this test (review I10).
+    for (const id of ids.slice(0, -1)) {
+      const dataset = data.sources.get(id)?.dataset;
+      expect(dataset, id).toBeDefined();
+      expect(html).toContain(esc(dataset ?? ""));
+    }
   });
 });

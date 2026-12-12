@@ -17,7 +17,10 @@
     "pipeline:federal": "tsx pipeline/federal/run.ts",
     "pipeline:flows": "tsx pipeline/flows/run.ts",
     "pipeline:prices": "tsx pipeline/prices/run.ts",
-    "pipeline:geo": "tsx pipeline/geo/run.ts"
+    "pipeline:geo": "tsx pipeline/geo/run.ts",
+    "pipeline:cities": "tsx pipeline/cities/run.ts",
+    "pipeline:findings": "tsx pipeline/findings/run.ts",
+    "pipeline:transparency": "tsx pipeline/transparency/fac.ts && tsx pipeline/transparency/score.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

@@ -25,7 +25,8 @@ Parallel workers stay inside the folders they own. To change something outside t
 | `site/ui/` | Design tokens, components, charts, number formatting | Design system worker |
 | `site/pages/` | Page templates (home, state, city, federal, compare, transparency, methods, corrections) | Pages worker (after the design system exists) |
 | `site/build.ts` | Reads `data/`, renders pages into `dist/` | Scaffold worker |
-| `tests/` | Unit, reconciliation, end-to-end, accessibility and screenshot tests | Each worker adds tests for their own folder |
+| `tests/` | Unit, reconciliation and page tests, and screenshot scripts | Each worker adds tests for their own folder |
+| `e2e/` | Playwright end-to-end, accessibility, keyboard and CSP tests | Each worker adds tests for their own pages |
 | Root config (`package.json`, `tsconfig.json`, CI) | Toolchain | Scaffold worker |
 
 ## Rules every change follows
@@ -33,9 +34,9 @@ Parallel workers stay inside the folders they own. To change something outside t
 - **Missing is never zero.** Use `Amount` kinds (`value`, `not_reported`, `not_applicable`).
 - **Money:** whole dollars as integers. Per-person figures use the population of the same fiscal year. Inflation adjustment happens at display time with one CPI table and one base-year setting.
 - **Receipts:** every field maps to a `SourceRef`. Every source has a URL, year, retrieval date, sha256 and reuse terms.
-- **Reconciliation:** pipeline totals must equal the source's own published totals (to the dollar after unit conversion), or the build fails.
+- **Reconciliation:** pipeline totals must equal the source's own published totals (to the dollar after unit conversion), or the tests fail. Tests that need the raw downloads run only where `data/raw/` exists (a pipeline run or a scheduled refresh); CI checks committed extracts of the published totals.
 - **Dependencies:** under 10 runtime dependencies. Ask in `docs/requests.md` before adding one.
-- **Performance budget:** under 50 KB of JavaScript per page, and a full build under 5 seconds.
+- **Performance budget:** under 50 KB of JavaScript per page (the build fails past it), and a full build under 5 seconds (it warns past 5 s and fails past 8 s; see `site/build.ts`).
 - **Accessibility:** WCAG 2.1 AA. Every chart has an equivalent table.
 - **Style:**
   - Small single-purpose files and clear names.
@@ -50,7 +51,7 @@ Parallel workers stay inside the folders they own. To change something outside t
 - `npm test`: unit and reconciliation tests
 - `npm run check`: types, lint and format check
 - `npm run e2e`: Playwright end-to-end, axe and screenshots (uses `/usr/bin/google-chrome` locally)
-- `npm run pipeline:census` / `npm run pipeline:federal`: refresh data
+- `npm run pipeline:<name>`: refresh data (`census`, `cities`, `federal`, `flows`, `prices`, `geo`, `transparency`, `findings`)
 
 ## Conventions (decided 2026-12-12)
 

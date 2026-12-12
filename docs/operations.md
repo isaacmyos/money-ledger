@@ -20,10 +20,15 @@ One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minu
 
 1. Checks out `main`, installs Node 22 and `npm ci`.
 2. Starts from `data-refresh` if it exists, rebased on `main` (if the rebase conflicts, it starts again from `main`).
-3. Runs the group's pipelines, then `npm run check`, `npm test` and `npm run build`.
+3. Runs the group's pipelines, then `npm run check`, `npm test` and `npm run build`. The new data isn't committed yet at this point, and CI builds refuse uncommitted inputs, so this step sets `ML_ALLOW_UNCOMMITTED=1`: the build then goes ahead, prints the uncommitted files, and records them in `dist/build-info.json` (`"clean": false`, `"allowedUncommitted": true`). No other job sets it.
 4. If `data/` changed, commits as `github-actions[bot]` with the `git diff --stat` in the message.
 5. Pushes to `data-refresh` when everything passed, or to `data-refresh-failed` when a pipeline or check failed. Nothing changed means nothing is pushed.
 6. Writes a job summary: changes, reconciliation and test results, and (on failure) the log tails.
+
+## Build checks
+
+- **Uncommitted inputs.** A build records its commit and any uncommitted files under `data/`, `site/` and `schema/` in `dist/build-info.json`. With `CI` set, it refuses uncommitted inputs unless `ML_ALLOW_UNCOMMITTED=1` (the refresh job above). Outside a git checkout it can't tell, and records `"clean": null`.
+- **Build time.** The target is a full build under 5 s (`docs/PROJECT.md`). It takes about 2.5 s warm and under 4 s with no preview-image cache, as on a fresh CI runner. The build warns past 5 s and fails past 8 s (`site/build.ts`), so a slow or busy runner doesn't fail CI while a real regression still does: in December 2026 one number formatter built per call doubled the time (review M23). The log line reports the preview images' share separately.
 
 ## Network etiquette
 

@@ -71,11 +71,20 @@ export function roundHalfUp(n: number, decimals: number): number {
   return sign * Number(`${shifted}e-${decimals}`);
 }
 
+// Building an Intl.NumberFormat is slow (about 0.1 ms each) and a build formats hundreds of
+// thousands of numbers, so one formatter per decimal count is kept (review M23).
+const formatters = new Map<number, Intl.NumberFormat>();
+
 function digits(n: number, decimals: number): string {
-  return new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(n);
+  let format = formatters.get(decimals);
+  if (format === undefined) {
+    format = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+    formatters.set(decimals, format);
+  }
+  return format.format(n);
 }
 
 function signOf(n: number, signed: boolean): string {

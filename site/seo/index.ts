@@ -11,7 +11,8 @@ import { renderNotFound } from "./not-found.ts";
 export interface Finished {
   pages: RenderedPage[];
   files: OutFile[];
-  images: { rendered: number; cached: number };
+  /** Preview images drawn and read from the cache, and the time they took. */
+  images: { rendered: number; cached: number; ms: number };
 }
 
 export async function finishSite(
@@ -24,13 +25,15 @@ export async function finishSite(
     rendered.map((p) => p.path),
   );
   const images = new Map<string, Buffer>();
-  const tally = { rendered: 0, cached: 0 };
+  const tally = { rendered: 0, cached: 0, ms: 0 };
+  const started = performance.now();
   for (const { key, card } of new Set(cards.values())) {
     if (images.has(key)) continue;
     const { png, cached } = await cardPng(card);
     images.set(key, png);
     tally[cached ? "cached" : "rendered"] += 1;
   }
+  tally.ms = performance.now() - started;
   const home = cards.get("");
   const headed = (path: string, html: string, found: PageCard | undefined): string => {
     if (found === undefined) throw new Error(`No card for /${path}/`);

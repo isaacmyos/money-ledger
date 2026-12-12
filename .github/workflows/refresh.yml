@@ -122,14 +122,13 @@ jobs:
               prices) npm run pipeline:prices ;;
               flows) npm run pipeline:flows ;;
               transparency)
-                npx tsx pipeline/transparency/fac.ts
-                npx tsx pipeline/transparency/score.ts
-                if [ -f pipeline/findings/run.ts ]; then npx tsx pipeline/findings/run.ts; fi
+                npm run pipeline:transparency
+                npm run pipeline:findings
                 ;;
               quarterly)
                 # Each of these detects new releases and leaves data unchanged when there are none.
                 npm run pipeline:census
-                npx tsx pipeline/cities/run.ts
+                npm run pipeline:cities
                 npm run pipeline:geo
                 ;;
               *) echo "Unknown group: $GROUP" >&2; exit 1 ;;
@@ -140,6 +139,10 @@ jobs:
         id: checks
         if: steps.pipelines.outcome == 'success'
         continue-on-error: true
+        env:
+          # The new data is checked before it is committed, so the build must accept uncommitted
+          # data/ files here. It says so in its log and in dist/build-info.json (review I9).
+          ML_ALLOW_UNCOMMITTED: "1"
         run: |
           set -uo pipefail
           status=0
