@@ -1,0 +1,143 @@
+// The data contract shared by the pipeline and the site.
+// Every place's data file (data/places/<id>.json) and the national index (data/index.json)
+// must validate against these types (runtime checks live in schema/validate.ts).
+// Change this file only through a reviewed change: both sides depend on it.
+
+export const SCHEMA_VERSION = 1;
+
+/** A number that may be missing for a reason. Never use 0 to mean "unknown". */
+export type Amount =
+  | { kind: "value"; amount: number } // whole US dollars (nominal, for the record's fiscal year)
+  | { kind: "not_reported" } // the source has no figure for this place and year
+  | { kind: "not_applicable" }; // this government doesn't provide the service (see Responsibilities)
+
+/** Census place / state FIPS codes. Federal = "us". State = 2 digits ("27"). City = 7 digits ("2743000"). */
+export type PlaceId = string;
+export type PlaceKind = "federal" | "state" | "city";
+
+export interface Place {
+  id: PlaceId;
+  kind: PlaceKind;
+  name: string; // "Minnesota", "Minneapolis"
+  stateId: PlaceId | null; // parent state for cities; null for states and federal
+  slug: string; // URL path: "mn", "mn/minneapolis", "federal"
+  population: Record<string, number>; // fiscal year (as string) -> population for that year
+  fiscalYear: { startMonth: number; endMonth: number }; // e.g. Minnesota {7, 6}
+}
+
+/** Which level of government a record describes. */
+export type Scope =
+  | "federal"
+  | "state_government" // the state government alone
+  | "state_and_local" // state plus all local governments in it (Census removes transfers between them)
+  | "city_government";
+
+export const SPENDING_FUNCTIONS = [
+  "k12_education",
+  "higher_education",
+  "public_welfare", // includes Medicaid vendor payments and cash assistance
+  "health",
+  "hospitals",
+  "highways",
+  "transit",
+  "police",
+  "fire",
+  "corrections",
+  "natural_resources",
+  "parks_recreation",
+  "housing_community_development",
+  "sewerage_solid_waste",
+  "utilities", // water, electric, gas, transit-utility as Census defines
+  "interest_on_debt",
+  "government_administration",
+  "other",
+] as const;
+export type SpendingFunction = (typeof SPENDING_FUNCTIONS)[number];
+
+export const REVENUE_SOURCES = [
+  "property_tax",
+  "sales_tax",
+  "individual_income_tax",
+  "corporate_income_tax",
+  "other_taxes",
+  "federal_aid",
+  "state_aid", // for local governments
+  "local_aid", // for state governments
+  "charges_fees",
+  "utility_revenue",
+  "insurance_trust_revenue", // pensions, unemployment insurance
+  "other_revenue",
+] as const;
+export type RevenueSource = (typeof REVENUE_SOURCES)[number];
+
+/** Where a number came from. Stored once per field mapping, not per number. */
+export interface SourceRef {
+  sourceId: string; // key into data/sources.json, e.g. "census-aslgf-2024"
+  items: string[]; // the source's own line or item codes summed into this field
+  note?: string;
+}
+
+export interface FinanceRecord {
+  placeId: PlaceId;
+  scope: Scope;
+  fiscalYear: number; // the year the fiscal year ends
+  basis: "census_general" | "acfr_government_wide" | "treasury_mts"; // accounting basis, always shown
+  revenue: { total: Amount; bySource: Record<RevenueSource, Amount> };
+  spending: { total: Amount; byFunction: Record<SpendingFunction, Amount> };
+  debtOutstanding: Amount;
+  receipts: Record<string, SourceRef>; // field path ("spending.byFunction.police") -> source
+  notes: string[]; // plain-English caveats shown with the record
+}
+
+export type ServiceStatus = "direct" | "separate_body" | "not_provided" | "unknown";
+export const SERVICES = [
+  "k12_schools",
+  "higher_education",
+  "hospitals",
+  "police",
+  "fire",
+  "corrections",
+  "transit",
+  "water_utility",
+  "electric_utility",
+  "sewer",
+  "housing",
+  "public_welfare",
+] as const;
+export type Service = (typeof SERVICES)[number];
+
+/** "Who runs what": comparisons only use services both places run the same way. */
+export interface Responsibilities {
+  placeId: PlaceId;
+  services: Record<Service, ServiceStatus>;
+  receipts: Record<Service, SourceRef | null>;
+}
+
+export interface Source {
+  id: string;
+  name: string; // "US Census Bureau, Annual Survey of State and Local Government Finances"
+  dataset: string; // table or file name
+  url: string; // https, the exact page or file
+  coversYear: number;
+  retrieved: string; // ISO date
+  sha256: string | null; // fingerprint of the raw file
+  terms: string; // reuse terms, e.g. "Public domain (US government work)"
+}
+
+/** One file per place: data/places/<id>.json */
+export interface PlaceFile {
+  schemaVersion: typeof SCHEMA_VERSION;
+  place: Place;
+  records: FinanceRecord[];
+  responsibilities: Responsibilities | null;
+}
+
+/** Compact national index for the map, search and compare tool: data/index.json */
+export interface IndexEntry {
+  id: PlaceId;
+  kind: PlaceKind;
+  name: string;
+  slug: string;
+  latestYear: number | null;
+  spendingPerResident: number | null; // latest year, nominal dollars
+}
