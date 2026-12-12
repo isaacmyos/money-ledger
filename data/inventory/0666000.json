@@ -9,14 +9,16 @@
       "url": "https://data.sandiego.gov/datasets/purchase-order-vendors/",
       "format": "CSV (350 MB)",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "rolling; latest document date Dec 2026",
       "update_frequency": "daily-ish (file modified 2026-12-11)",
       "notes": "No payment-level checkbook found. Closest is purchase-order line items with vendor, commodity code, price and department (not payments). Operating actuals by fund/department/account (no vendor) are the spending ledger.",
       "dataset_ids": [
         "https://seshat.datasd.org/purchasing_contracting/purchase_order_vendors_datasd.csv",
         "https://seshat.datasd.org/operating_actuals/actuals_operating_datasd.csv (FY11-FY23 seen, 69 MB)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "Not published: data.sandiego.gov has purchase orders (ordered, not paid) and an expense ledger without payees, but no payment records. Lead ruling 2026-12-12: don't present either as a checkbook."
     },
     "budget_enacted": {
       "exists": "yes",
