@@ -9,6 +9,15 @@
   max-width: 100%;
   overflow-x: auto;
   border-radius: var(--radius-8);
+  /* Scroll shadows: a soft edge shows on whichever side has more table to scroll to. The two
+     "local" covers scroll with the table and hide each shadow once its edge is reached. */
+  background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--shadow-color), transparent) left center / 0.75rem
+      100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--shadow-color), transparent) right center /
+      0.75rem 100% no-repeat scroll;
 }
 
 .tr-table-wrap:focus-visible {
@@ -25,8 +34,24 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Four short columns fit a phone, so the cities table never needs to scroll. */
 .tr-table--cities {
-  min-width: 30rem;
+  min-width: 0;
+}
+
+/* Names and day counts are small links in tall rows: give each a full-size target. */
+.tr-table a,
+.tr-cat-name,
+.tr-item-receipt a {
+  position: relative;
+}
+
+.tr-table a::before,
+.tr-cat-name::before,
+.tr-item-receipt a::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
 }
 
 .tr-table th,
