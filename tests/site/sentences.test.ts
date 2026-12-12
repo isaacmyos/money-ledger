@@ -138,7 +138,7 @@ function listRows(html: string): { label: string; percent: string }[] {
 
 describe("the District, consolidated governments and Commonwealths", () => {
   it("speaks of the District as one government, by its name in a sentence", () => {
-    for (const path of ["dc", "dc/audit-findings", "transparency/dc"]) {
+    for (const path of ["dc", "dc/audit-findings", "dc/transparency"]) {
       const html = pages.find((p) => p.path === path)?.html;
       if (html === undefined) throw new Error(`no page at /${path}/`);
       const main = words(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
@@ -280,7 +280,8 @@ describe("every place page's first screen", () => {
 describe("transparency evidence", () => {
   it("never says we haven't checked under our own check of the state's pages (QA states-c 4)", () => {
     let own = 0;
-    for (const p of pages.filter((x) => x.path.startsWith("transparency/"))) {
+    // The evidence pages are each state's Transparency tab now (redesign D4).
+    for (const p of pages.filter((x) => /^[a-z]{2}\/transparency$/.test(x.path))) {
       for (const item of p.html.split('<li class="tr-item').slice(1)) {
         if (!item.includes("tr-own-check")) continue;
         own += 1;

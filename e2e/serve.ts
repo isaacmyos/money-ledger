@@ -4,7 +4,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
-import { PRODUCTION_HEADERS as production } from "./headers.ts";
+import { PRODUCTION_HEADERS as production, REDIRECTS } from "./headers.ts";
 
 const root = process.env["ML_DIST"] ?? join(process.cwd(), "dist");
 const port = Number(process.env["ML_PORT"] ?? 4173);
@@ -24,6 +24,12 @@ const types: Record<string, string> = {
 
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname));
+  // Moved addresses, as vercel.json redirects them.
+  const moved = REDIRECTS.find((r) => r.pattern.test(path));
+  if (moved !== undefined) {
+    res.writeHead(moved.status, { ...production, location: moved.to(path) }).end();
+    return;
+  }
   let file = join(root, path);
   if (!file.startsWith(root)) {
     res.writeHead(403).end();

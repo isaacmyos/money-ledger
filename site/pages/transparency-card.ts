@@ -80,15 +80,26 @@ export function transparencyLinkCard(data: SiteData, file: PlaceFile, href?: str
   if (file.place.kind !== "state") return "";
   const t = transparencyOf(data);
   const evidence = t?.evidence.get(file.place.id);
+  const p = t?.scores.places.find((x) => x.fips === file.place.id);
   if (t === null || evidence === undefined || evidence.length === 0) return "";
   const answered = evidence.filter((e) => e.value !== "unknown").length;
   const who = subject(file.place.name);
+  const capital = who.charAt(0).toUpperCase() + who.slice(1);
+  // Once the criteria are approved the card leads with the score; until then, with the evidence.
+  const scored = t.publishScores && p !== undefined && p.score !== null;
   return linkCard({
     href: href ?? `/${statePath(file)}/`,
     eyebrow: "Transparency",
-    big: `${answered} of ${evidence.length}`,
+    big: scored ? `${scoreText(p.score ?? 0)} of 100` : `${answered} of ${evidence.length}`,
     text: esc(
-      `What ${who} publishes about its money: evidence for ${answered} of ${evidence.length} criteria.`,
+      scored
+        ? `${capital} scores ${scoreText(p.score ?? 0)} of 100 for what its government publishes about its money. What ${who} publishes, criterion by criterion.`
+        : `What ${who} publishes about its money: evidence for ${answered} of ${evidence.length} criteria. ${EVIDENCE_FIRST}`,
     ),
   });
+}
+
+/** A city's single-audit timing in one line, for its Overview (the city has no evidence tab). */
+export function citySingleAudit(data: SiteData, file: PlaceFile): string {
+  return file.place.kind === "city" ? cityLine(data, file) : "";
 }

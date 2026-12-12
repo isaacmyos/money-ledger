@@ -16,8 +16,8 @@ const SITE = join(tmpdir(), "money-ledger-transparency-shots");
 
 const SHOT_PAGES: Record<string, string> = {
   transparency: "/transparency/",
-  "transparency-state": "/transparency/wa/",
-  "transparency-dc": "/transparency/dc/",
+  "transparency-state": "/wa/transparency/",
+  "transparency-dc": "/dc/transparency/",
   "transparency-card-state": "/fl/#about",
   "transparency-card-city": "/mn/minneapolis/#about",
 };

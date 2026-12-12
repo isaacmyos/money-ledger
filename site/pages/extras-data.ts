@@ -8,6 +8,7 @@ import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts
 import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
 import type { PlaceFile, Scope } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
+import { transparencyOf } from "./transparency-data.ts";
 
 export type PensionFile = StatePensionFile | CityPensionFile;
 
@@ -65,7 +66,7 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
     pensions,
     budgets: budgets?.cycles ?? [],
     crosscheck: budgets?.crosscheck ?? null,
-    transparency: x.transparency.has(id),
+    transparency: x.transparency.has(id) || hasEvidencePage(data, id),
     workforceFor: (scope) => {
       if (workforce === null || scope === "federal") return null;
       const records = workforce.records
@@ -81,4 +82,10 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
       return scope === "state_government" || scope === "state_and_local" ? pensions : null;
     },
   };
+}
+
+/** A state with an evidence page: scored (or checked) and with evidence (transparency.ts). */
+function hasEvidencePage(data: SiteData, id: string): boolean {
+  const t = transparencyOf(data);
+  return t !== null && t.evidence.has(id) && t.scores.places.some((p) => p.fips === id);
 }

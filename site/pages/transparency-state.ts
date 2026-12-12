@@ -146,6 +146,8 @@ export function renderTransparencyState(
   findingsHref?: string,
   /** The findings note, when the state's single audit is one department's (Hawaii). */
   auditNote?: string,
+  /** Trusted HTML: the state's tab bar, with Transparency current (redesign D4). */
+  tabs?: string,
 ): string {
   const name = file.place.name;
   const points = new Map(p.criteria.map((c) => [c.criterion, c.points]));
@@ -205,10 +207,11 @@ ${deeper}
 <section class="section" aria-label="More">${links}</section>
 ${correctionsNote()}`;
   return page({
+    tabs,
     title: `${name}: transparency`,
     description: `What ${possessiveName(name)} government publishes about its money: 16 criteria, each with its value, a note and a link to its source.`,
     body,
-    current: "transparency",
+    current: "places",
     cssHref: TRANSPARENCY_CSS_PATH,
     stamp: dataStamp({ through: date(t.scores.checkedTo), updated: t.scores.checkedTo }),
   });

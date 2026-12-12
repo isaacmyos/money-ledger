@@ -8,8 +8,8 @@ import { PUBLISH_TRANSPARENCY_SCORES } from "../site/pages/transparency-publish.
 
 const PAGES = {
   transparency: "/transparency/",
-  washington: "/transparency/wa/",
-  dc: "/transparency/dc/",
+  washington: "/wa/transparency/",
+  dc: "/dc/transparency/",
 } as const;
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -79,7 +79,7 @@ test.describe("transparency numbers equal the data files", () => {
   const wa = scores.places.find((p) => p.fips === "53");
 
   test("Washington's page: its score once published, its evidence either way", async ({ page }) => {
-    await page.goto("/transparency/wa/");
+    await page.goto("/wa/transparency/");
     const lede = await page.locator(".intro-lede").innerText();
     if (PUBLISH_TRANSPARENCY_SCORES) expect(lede).toContain(`scores ${String(wa?.score)} of 100`);
     else {
@@ -98,7 +98,7 @@ test.describe("transparency numbers equal the data files", () => {
   test("the map links each state to its evidence page", async ({ page }) => {
     await page.goto("/transparency/");
     await expect(
-      page.locator('#transparency-map a.map-state[href="/transparency/wa/"]'),
+      page.locator('#transparency-map a.map-state[href="/wa/transparency/"]'),
     ).toHaveCount(1);
     // Ranked: Washington first. Unpublished: name order, so Alabama first.
     await expect(page.locator(".tr-table tbody tr").first()).toContainText(
@@ -109,6 +109,19 @@ test.describe("transparency numbers equal the data files", () => {
   test("a state page links to its transparency page", async ({ page }) => {
     await page.goto("/wa/");
     await page.getByRole("link", { name: /What Washington publishes/ }).click();
-    await expect(page).toHaveURL(/\/transparency\/wa\/$/);
+    await expect(page).toHaveURL(/\/wa\/transparency\/$/);
+    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText("Transparency");
+  });
+
+  // The evidence moved into the state's tabs (redesign D4); the old address redirects for good.
+  test("the old address redirects permanently to the Transparency tab", async ({
+    page,
+    request,
+  }) => {
+    const response = await request.get("/transparency/wa/", { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe("/wa/transparency/");
+    await page.goto("/transparency/mn/");
+    await expect(page).toHaveURL(/\/mn\/transparency\/$/);
   });
 });

@@ -3,6 +3,7 @@
 // and what we couldn't check. Each state has its own page of evidence (transparency-state.ts).
 // Until the criteria are approved (PUBLISH_TRANSPARENCY_SCORES), no page shows a score, rank or
 // band: the map shows how much we could check, and states are listed by name.
+import { placeScopes, placeTabs } from "./tabs.ts";
 import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
 import { CATEGORIES, CRITERIA } from "../../pipeline/transparency/evidence.ts";
 import { BANDS, MIN_COVERAGE } from "../../pipeline/transparency/score.ts";
@@ -411,7 +412,15 @@ export function renderTransparency(data: SiteData, t: TransparencyData): Rendere
       return [
         {
           path: statePath(file),
-          html: renderTransparencyState(t, file, p, evidence, findings, auditNote),
+          html: renderTransparencyState(
+            t,
+            file,
+            p,
+            evidence,
+            findings,
+            auditNote,
+            placeTabs(data, file, placeScopes(file)[0] ?? "state_and_local", "transparency"),
+          ),
         },
       ];
     }),

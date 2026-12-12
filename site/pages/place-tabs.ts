@@ -94,7 +94,7 @@ import {
 } from "./place.ts";
 import { chip, chips, receiptRows, sourceRows } from "./receipts.ts";
 import { placeScopes, placeTabs, scopeBase, tabsFor, type TabKey } from "./tabs.ts";
-import { transparencyLinkCard } from "./transparency-card.ts";
+import { citySingleAudit, transparencyLinkCard } from "./transparency-card.ts";
 
 // ---------- Frame ----------
 
@@ -479,7 +479,7 @@ function linkCards(c: Context): string {
         wide: true,
       }),
     );
-  return cards.length === 0 ? "" : grid(3, ...cards);
+  return `${cards.length === 0 ? "" : grid(3, ...cards)}${citySingleAudit(c.data, c.file)}`;
 }
 
 function compareChips(c: Context): string {

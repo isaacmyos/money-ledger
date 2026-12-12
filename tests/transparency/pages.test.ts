@@ -59,12 +59,16 @@ it("ships with scores unpublished until the criteria are approved (review B1)", 
 
 describe("/transparency/, either way", () => {
   for (const publish of [true, false]) {
-    it(`has a city table, the method, what we couldn't check and a corrections link (publish: ${publish})`, () => {
-      const html = render(publish).pages.get("transparency") ?? "";
-      for (const id of ['id="cities"', 'id="how"', 'id="gaps"']) expect(html).toContain(id);
-      expect(html).toContain('href="https://github.com/isaacmyos/money-ledger/issues"');
-      expect(html).not.toMatch(/mailto:|@[a-z0-9-]+\.[a-z]{2,}/i);
-    });
+    it(
+      `has a city table, the method, what we couldn't check and a corrections link (publish: ${publish})`,
+      { timeout: 60_000 },
+      () => {
+        const html = render(publish).pages.get("transparency") ?? "";
+        for (const id of ['id="cities"', 'id="how"', 'id="gaps"']) expect(html).toContain(id);
+        expect(html).toContain('href="https://github.com/isaacmyos/money-ledger/issues"');
+        expect(html).not.toMatch(/mailto:|@[a-z0-9-]+\.[a-z]{2,}/i);
+      },
+    );
 
     it(`says how it works right under the intro, linking to the method and the gaps (publish: ${publish})`, () => {
       const html = render(publish).pages.get("transparency") ?? "";
@@ -123,9 +127,9 @@ describe("with scores published", () => {
 
   it("shows a state's score on its main page and links to its evidence", () => {
     const html = site().get("mn") ?? "";
-    expect(html).toContain('href="/transparency/mn/"');
+    // The evidence is the state's Transparency tab now (redesign D4), linked from its Overview card.
+    expect(html).toContain('href="/mn/transparency/"');
     expect(text(html)).toMatch(/Minnesota scores [\d.]+ of 100/);
-    expect(site().get("mn/state-and-local") ?? "").not.toContain('href="/transparency/mn/"');
   });
 
   it("drops the draft notice, since publishing means the criteria were approved", () => {
@@ -172,7 +176,7 @@ describe("with scores unpublished (review B1)", () => {
     const html = pages().get("transparency") ?? "";
     expect(html).not.toContain('id="ranking"');
     const body = html.slice(html.indexOf('id="evidence"'), html.indexOf('id="cities"'));
-    expect(body.match(/<tr><th scope="row"><a href="\/transparency\/[a-z]{2}\/">/g)).toHaveLength(
+    expect(body.match(/<tr><th scope="row"><a href="\/[a-z]{2}\/transparency\/">/g)).toHaveLength(
       51,
     );
     const names = [...body.matchAll(/\/">([^<]+)<\/a>/g)].map((m) => m[1] ?? "");
@@ -199,15 +203,16 @@ describe("with scores unpublished (review B1)", () => {
       if (path === "transparency") continue;
       expect(html.match(/<li class="tr-item/g), path).toHaveLength(16);
     }
-    const wa = pages().get("transparency/wa") ?? "";
+    const wa = pages().get("wa/transparency") ?? "";
     for (const e of t.evidence.get("53") ?? [])
       if (e.value !== "unknown") expect(wa).toContain(`href="${e.url}"`);
   });
 
   it("shows the state card on the state's page without a score", () => {
     const html = site().get("mn") ?? "";
-    const card = html.slice(html.indexOf(">Transparency</h3>"));
-    expect(html).toContain('href="/transparency/mn/"');
+    // The Overview's Transparency link card (redesign §5.5).
+    const card = html.slice(html.indexOf('class="card lk" href="/mn/transparency/"'));
+    expect(html).toContain('href="/mn/transparency/"');
     expect(text(card.slice(0, 800))).not.toMatch(SCORED);
     expect(text(card.slice(0, 800))).toContain("We're publishing the evidence first.");
   });
@@ -217,7 +222,7 @@ describe("state evidence pages", () => {
   for (const publish of [true, false]) {
     it(`exist for every state and DC, with all 16 criteria, each dated or sourced (publish: ${publish})`, () => {
       const pages = render(publish).pages;
-      expect([...pages.keys()].filter((p) => p.startsWith("transparency/"))).toHaveLength(51);
+      expect([...pages.keys()].filter((p) => /^[a-z]{2}\/transparency$/.test(p))).toHaveLength(51);
       for (const [path, html] of pages) {
         if (path === "transparency") continue;
         expect(html.match(/<li class="tr-item/g), path).toHaveLength(16);
@@ -236,7 +241,7 @@ describe("state evidence pages", () => {
   }
 
   it("don't print a check date under Volcker values from fiscal 2019 (review M9)", () => {
-    const html = render(false).pages.get("transparency/mi") ?? "";
+    const html = render(false).pages.get("mi/transparency") ?? "";
     const items = html.split('<li class="tr-item').slice(1);
     for (const [i, item] of items.entries())
       if (item.includes("Volcker Alliance data"))

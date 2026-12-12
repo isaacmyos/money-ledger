@@ -63,4 +63,8 @@ export function statesByFips(data: SiteData): Map<string, PlaceFile> {
   return new Map(states(data).map((s) => [s.place.id, s]));
 }
 
-export const statePath = (file: PlaceFile): string => `transparency/${file.place.slug}`;
+/**
+ * A state's evidence page: its Transparency tab (redesign D4). The old /transparency/<st>/
+ * address redirects here (vercel.json).
+ */
+export const statePath = (file: PlaceFile): string => `${file.place.slug}/transparency`;
