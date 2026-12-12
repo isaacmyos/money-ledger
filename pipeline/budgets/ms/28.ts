@@ -146,7 +146,7 @@ interface Ebr {
   date?: { page: number; text: string; iso: string };
   /**
    * The funding-sources page's General Fund Revenue Estimate, where its column is headed as the
-   * approved alias reads it ("FY <yyyy> Projected Funds Available").
+   * approved alias reads it ("FY <yyyy> Projected Funds Available", or "FY <yyyy> Projected").
    */
   revenue?: { page: number; header: string };
 }
@@ -156,6 +156,7 @@ const EBRS: Ebr[] = [
     url: "https://governorreeves.ms.gov/wp-content/uploads/FY-2028-EBR-FINAL.pdf",
     file: "ms-ebr-fy2028.pdf",
     header: "FY 2028 EBR Total State Support Funds",
+    revenue: { page: 14, header: "FY 2028 Projected" },
   },
   {
     fy: 2026,
@@ -1041,8 +1042,15 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
   const totals: BudgetTotal[] = [totalOf(table, STATE_SUPPORT_BASIS)];
   if (e.revenue) {
     const rp = e.revenue.page;
-    // The header is printed over three lines ("FY 2026" / "Projected Funds" / "Available").
-    expectOnPage(ctx, doc, rp, ["Funding Sources", `FY ${e.fy}`, "Projected Funds", "Available"]);
+    // The header is printed over two or three lines ("FY 2026" / "Projected Funds" / "Available";
+    // FY 2028: "FY 2028" / "Projected").
+    expectOnPage(ctx, doc, rp, [
+      "Funding Sources",
+      `FY ${e.fy}`,
+      ...(/Funds Available$/.test(e.revenue.header)
+        ? ["Projected Funds", "Available"]
+        : ["Projected"]),
+    ]);
     const f = statementFigure(ctx.pageText(doc, rp), /^\s*General Fund Revenue Estimate\s/);
     const rvTitle = `Budgeted revenue estimate (${ebrTitle(e.fy)}, Funding Sources)`;
     totals.push({
@@ -1066,10 +1074,7 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
     notes.push(
       `Revenue is the General Fund revenue estimate the recommendation is built on (the funding-sources page, column "${e.revenue.header}"), labeled a budgeted revenue estimate (the lead's ruling) and read as proposed under the lead's approved alias.`,
     );
-  } else if (e.fy === 2028)
-    notes.push(
-      'The book\'s General Fund Revenue Estimate sits in a column headed only "FY 2028 Projected", which the approved alias ("FY <yyyy> Projected Funds Available") does not cover, so it is not recorded.',
-    );
+  }
   if (e.fy === 2028)
     notes.push(
       'The table pages print the date "November 15, 2025", a year before this book (its letter mentions a law signed on July 17, 2026); the release date is taken from the Governor\'s news release.',

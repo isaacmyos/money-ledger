@@ -20,7 +20,8 @@ export const ALIASES: readonly StageAlias[] = [
     approved: "2026-12-12",
   },
   {
-    pattern: /^FY (20\d\d) Executive Budget Recommendation: FY \1 Projected Funds Available$/,
+    // Widened on 2026-12-12 (lead's approval): the FY 2028 book heads the column "FY 2028 Projected".
+    pattern: /^FY (20\d\d) Executive Budget Recommendation: FY \1 Projected( Funds Available)?$/,
     stage: "proposed",
     publisher: "Office of the Governor of Mississippi",
     meaning:

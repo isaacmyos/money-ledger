@@ -524,6 +524,7 @@ What it reads. Adopted: LBO's Budget Bulletin for each year, Schedule IV "Fiscal
 
 **Lead ruling (2026-12-12), Mississippi (2):** the JLBC revenue-estimate alias is approved as written, stage proposed, labeled "Budgeted revenue estimate (<table>)". **Done:** in `pipeline/budgets/ms/aliases.ts` (`approved: "2026-12-12"`); the FY 2022 to 2024 JLBC snapshots record the table by source (22 to 24 sources, millions to one decimal, precision $100,000, subtotals left out), whose total equals Statement I's on the same basis key.
 **Lead ruling (2026-12-12), Mississippi (3):** the Governor's "Projected Funds Available" alias is approved as written, stage proposed, labeled "Budgeted revenue estimate (<table>)". **Done:** the FY 2026 Governor's snapshot records the General Fund Revenue Estimate. The FY 2028 book heads the column only "FY 2028 Projected", which the approved pattern does not cover, so FY 2028's stays out (the snapshot says so). Tests in `tests/budgets/ms-readers.test.ts`: neither alias matches a spending column or any Schedule IV (enacted) column.
+**Lead ruling (2026-12-12), Mississippi (3), widened:** " Funds Available" is optional: `^FY (20\d\d) Executive Budget Recommendation: FY \1 Projected( Funds Available)?$`. **Done:** the FY 2028 Governor's snapshot now records its General Fund Revenue Estimate (column "FY 2028 Projected"); test added.
 **Lead ruling (2026-12-12), Mississippi (4):** keep `general_fund` on basis `state-support`, as Georgia did; no new scope. Unchanged.
 
 ## Wyoming (56), 2026-12-12

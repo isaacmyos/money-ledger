@@ -77,6 +77,12 @@ describe("Mississippi stage aliases (approved 2026-12-12)", () => {
       expect(aliasStage(column)).toBe("proposed");
   });
 
+  it('reads the FY 2028 book\'s shorter header, "FY 2028 Projected", as proposed (widened 2026-12-12)', () => {
+    expect(aliasStage("FY 2028 Executive Budget Recommendation: FY 2028 Projected")).toBe(
+      "proposed",
+    );
+  });
+
   it("matches no spending column and no Schedule IV (enacted) column", () => {
     const spending = [
       "Fiscal Year 2027 Legislative Budget Committee Recommendations: 2027 LBR",
@@ -91,7 +97,9 @@ describe("Mississippi stage aliases (approved 2026-12-12)", () => {
     const others = [
       "Joint Legislative Budget Committee, Fiscal Year 2024 Budget Recommendation: State General Fund Revenue Estimate: FY23 Sine Die",
       "Joint Legislative Budget Committee, Fiscal Year 2024 Budget Recommendation: State General Fund Revenue Estimate: FY22 Actuals",
-      "FY 2028 Executive Budget Recommendation: FY 2028 Projected",
+      "FY 2028 Executive Budget Recommendation: FY 2027 Projected",
+      "FY 2028 Executive Budget Recommendation: FY 2028 Projected Funds",
+      "FY 2028 Executive Budget Recommendation: FY 2027 Sine Die Appropriation",
       "FY 2026 Executive Budget Recommendation: FY 2025 Projected Funds Available",
       "FY 2026 Projected Funds Available",
       "FY24 Nov. Estimate",
