@@ -4,18 +4,138 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Finance/Departmental-Expenditures", "format": "HTML table, searchable (DNN data list)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2025 on the page; earlier years not confirmed", "update_frequency": "annual", "notes": "Accounts payable payments of $10,000 and above, by vendor. Columns: Department Name, Description, Vendor, Vendor Number, Amount. No date. Similar pages exist per department (Assessors, Cashin Center, Cemeteries). Scrapeable HTML; no bulk file.", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info", "format": "PDF budget books", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2023-FY2026", "update_frequency": "annual", "notes": "FY2026: https://www.manchesternh.gov/Portals/2/Departments/finance/Budget%20Books/Budget%20Book%202026.pdf. FY2025: .../finance/FY25%20Budget%20Book.pdf. Quarterly financial reports (unaudited, PDF) through FY2026 Q4 at /Departments/Finance/Quarterly-Financial-Reports. The FY2027 book was not listed.", "dataset_ids": []},
-    "budget_proposed": {"exists": "unknown", "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": "annual; fiscal year runs July-June", "notes": "No proposed-budget document or process timeline found on the finance page; the Mayor's proposal and Board of Aldermen votes are probably on the city clerk and mayor pages.", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "https://www.manchesternh.gov/Departments/Human-Resources/Payroll", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "The payroll page only links to the employee self-service portal and pay grade tables. No pay data file found.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found. Planning and Community Development has CIP budget forms for subrecipients.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "https://www.manchesternh.gov/Departments/Finance/Vendor-Information", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Only vendor forms (W-9, vendor info sheet). No contract award list found.", "dataset_ids": []},
-    "property_tax": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Assessors/Tax-Rates", "format": "HTML page", "machine_readable": false, "reachable_from_workspace": true, "years": "2026 rate shown; history at https://www.manchesternh.gov/Departments/Finance/Tax-Rates", "update_frequency": "annual", "notes": "2026 rate is $14.36 per $1,000: municipal $7.21, county $0.99, local education $5.17, state education $0.99. 2025 equalization ratio 64.8 percent. The NH Department of Revenue also publishes rates.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": "https://www.manchesternh.gov/Departments/Finance/Quarterly-Financial-Reports", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2023-2026", "update_frequency": "quarterly", "notes": "Quarterly reports include projects and treasury reports. Debt schedule and ratings are in the ACFR; a CIP document was not confirmed.", "dataset_ids": []},
-    "revenue_detail": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Finance/Quarterly-Financial-Reports", "format": "PDF quarterly financial reports (unaudited)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2023 through FY2026 Q4", "update_frequency": "quarterly", "notes": "FY2026 Q4: https://www.manchesternh.gov/Portals/2/Departments/finance/FY2026%20QT4%20Financial%20Reports_unaudited.pdf.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Finance/Annual-Financial-Report", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2018-2025", "update_frequency": "annual", "notes": "FY2025: https://www.manchesternh.gov/Portals/2/Departments/finance/CAFR/City%20of%20Manchester%20NH%20FY%2025%20ACFR.pdf. Compliance (single audit) reports 2019-2024 listed too.", "dataset_ids": []},
-    "open_data_portal": {"exists": "no", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No open data portal found; data.manchesternh.gov does not resolve.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://www.manchesternh.gov/Departments/Finance/Transparency", "format": "web pages", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Finance transparency page. Public health dashboards under /Departments/Health/Public-Health-Data.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Departmental-Expenditures",
+      "format": "HTML table, searchable (DNN data list)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 on the page; earlier years not confirmed",
+      "update_frequency": "annual",
+      "notes": "Accounts payable payments of $10,000 and above, by vendor. Columns: Department Name, Description, Vendor, Vendor Number, Amount. No date. Similar pages exist per department (Assessors, Cashin Center, Cemeteries). Scrapeable HTML; no bulk file.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info",
+      "format": "PDF budget books",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2023-FY2026",
+      "update_frequency": "annual",
+      "notes": "FY2026: https://www.manchesternh.gov/Portals/2/Departments/finance/Budget%20Books/Budget%20Book%202026.pdf. FY2025: .../finance/FY25%20Budget%20Book.pdf. Quarterly financial reports (unaudited, PDF) through FY2026 Q4 at /Departments/Finance/Quarterly-Financial-Reports. The FY2027 book was not listed.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "annual; fiscal year runs July-June",
+      "notes": "No proposed-budget document or process timeline found on the finance page; the Mayor's proposal and Board of Aldermen votes are probably on the city clerk and mayor pages.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.manchesternh.gov/Departments/Human-Resources/Payroll",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "The payroll page only links to the employee self-service portal and pay grade tables. No pay data file found.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. Planning and Community Development has CIP budget forms for subrecipients.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Vendor-Information",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only vendor forms (W-9, vendor info sheet). No contract award list found.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Assessors/Tax-Rates",
+      "format": "HTML page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026 rate shown; history at https://www.manchesternh.gov/Departments/Finance/Tax-Rates",
+      "update_frequency": "annual",
+      "notes": "2026 rate is $14.36 per $1,000: municipal $7.21, county $0.99, local education $5.17, state education $0.99. 2025 equalization ratio 64.8 percent. The NH Department of Revenue also publishes rates.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Quarterly-Financial-Reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2023-2026",
+      "update_frequency": "quarterly",
+      "notes": "Quarterly reports include projects and treasury reports. Debt schedule and ratings are in the ACFR; a CIP document was not confirmed.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Quarterly-Financial-Reports",
+      "format": "PDF quarterly financial reports (unaudited)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2023 through FY2026 Q4",
+      "update_frequency": "quarterly",
+      "notes": "FY2026 Q4: https://www.manchesternh.gov/Portals/2/Departments/finance/FY2026%20QT4%20Financial%20Reports_unaudited.pdf.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Annual-Financial-Report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2018-2025",
+      "update_frequency": "annual",
+      "notes": "FY2025: https://www.manchesternh.gov/Portals/2/Departments/finance/CAFR/City%20of%20Manchester%20NH%20FY%2025%20ACFR.pdf. Compliance (single audit) reports 2019-2024 listed too.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No open data portal found; data.manchesternh.gov does not resolve.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.manchesternh.gov/Departments/Finance/Transparency",
+      "format": "web pages",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Finance transparency page. Public health dashboards under /Departments/Health/Public-Health-Data.",
+      "dataset_ids": []
+    }
   },
   "summary": "Manchester publishes budget books, ACFRs and quarterly reports as reachable PDFs and a searchable HTML list of $10,000-plus vendor payments, with no open data portal or payroll data."
 }

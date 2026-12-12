@@ -4,18 +4,137 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "okc.gov returns Access Denied (Akamai) to scripted requests, so finance and transparency pages could not be checked. The open data hub has GIS layers only.", "dataset_ids": []},
-    "budget_enacted": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Blocked. Fiscal year July 1 to June 30. Budget documents are normally on okc.gov (not verified).", "dataset_ids": []},
-    "budget_proposed": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Blocked; not verified.", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Oklahoma City does not levy a general property tax for operations (sales tax funds most of it); not verified here.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": "https://data.okc.gov", "format": "ArcGIS layer Public Infrastructure Projects", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Hub has project map layers (Public Infrastructure Projects, Traffic Impact Projects, Trail Projects), not financial plans.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://data.okc.gov", "format": "ArcGIS layer", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "layer updated 2026-10-22", "notes": "Hotel Motel Tax layer (item b6e78aa9a14c494f827ea0f24418cac7) is geographic, not collections.", "dataset_ids": []},
-    "acfr": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Blocked.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.okc.gov", "format": "ArcGIS Hub (86 items, all GIS or apps)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Feed https://data.okc.gov/api/feed/dcat-us/1.1.json. Only financial-adjacent items: TIF districts and hotel motel tax layers.", "dataset_ids": []},
-    "other_notable": {"exists": "unknown", "url": "https://okc.legistar.com", "format": "", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Legistar returned an empty body; not verified."}
+    "checkbook": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "okc.gov returns Access Denied (Akamai) to scripted requests, so finance and transparency pages could not be checked. The open data hub has GIS layers only.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Blocked. Fiscal year July 1 to June 30. Budget documents are normally on okc.gov (not verified).",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Blocked; not verified.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Oklahoma City does not levy a general property tax for operations (sales tax funds most of it); not verified here.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://data.okc.gov",
+      "format": "ArcGIS layer Public Infrastructure Projects",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Hub has project map layers (Public Infrastructure Projects, Traffic Impact Projects, Trail Projects), not financial plans.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://data.okc.gov",
+      "format": "ArcGIS layer",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "layer updated 2026-10-22",
+      "notes": "Hotel Motel Tax layer (item b6e78aa9a14c494f827ea0f24418cac7) is geographic, not collections.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Blocked.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.okc.gov",
+      "format": "ArcGIS Hub (86 items, all GIS or apps)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Feed https://data.okc.gov/api/feed/dcat-us/1.1.json. Only financial-adjacent items: TIF districts and hotel motel tax layers.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": "https://okc.legistar.com",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legistar returned an empty body; not verified."
+    }
   },
   "summary": "Oklahoma City's website blocks scripts and its open data hub is GIS-only, so no budget, checkbook or payroll data could be confirmed from the workspace."
 }

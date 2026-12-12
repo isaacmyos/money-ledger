@@ -4,18 +4,138 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": "https://www.billingsmt.gov/475/Budgets-Financial-Reports", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No payment-level spending file or portal found on the finance pages or the document center. Council agendas may carry claims lists in PDF; not checked.", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://www.billingsmt.gov/475/Budgets-Financial-Reports", "format": "PDF (Operating Budget plus 5-year CIP, one book per year)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2018-FY2027", "update_frequency": "annual", "notes": "FY2027: https://www.billingsmt.gov/DocumentCenter/View/56351/FY-2027-Operating-Budget--5-year-Capital-Improvement-Plan. FY2026: .../View/54230. FY2025: .../View/52831. Fiscal year runs July-June.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://www.billingsmt.gov/2662/Capital-Improvement-Plan-CIP", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "FY28-FY32 proposed CIP posted Oct 2026", "update_frequency": "annual", "notes": "Proposed CIP: https://www.billingsmt.gov/DocumentCenter/View/56676/FY28-FY32-Proposed-CIP-v2-102126, project list .../View/56675, presentation .../View/56743. The FY28 operating budget proposal is not yet posted; council and committee schedule at /3087/Budget-and-Finance-Committee.", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "https://www.billingsmt.gov/410/Compensation-and-Payroll", "format": "PDF pay tables", "machine_readable": false, "reachable_from_workspace": true, "years": "FY27 non-bargaining pay table", "update_frequency": "annual", "notes": "Only pay scales found, no employee-level or title-level actual pay file. Headcount probably appears in the budget book.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Mill levy is likely inside the budget book. Yellowstone County and the Montana Department of Revenue publish levies by taxing body; not checked.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://www.billingsmt.gov/2662/Capital-Improvement-Plan-CIP", "format": "PDF plus an ArcGIS Hub interactive map", "machine_readable": false, "reachable_from_workspace": true, "years": "FY27-FY31 approved (Dec 2025), FY28-FY32 proposed", "update_frequency": "annual", "notes": "Approved CIP: https://www.billingsmt.gov/DocumentCenter/View/54490/FY27-FY31-Approved-CIP-12312025; project list .../View/54295; map: https://city-of-billings-map-library-billings.hub.arcgis.com/apps/1444752cfa23486986caf9a3c6f7d01d/explore. Debt and ratings are in the ACFR.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found beyond the budget book and ACFR.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.billingsmt.gov/DocumentCenter/View/54723/FY2025-Annual-Comprehensive-Financial-Report", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2016-FY2025", "update_frequency": "annual", "notes": "Listed at https://www.billingsmt.gov/475/Budgets-Financial-Reports. FY2024: .../View/53483.", "dataset_ids": []},
-    "open_data_portal": {"exists": "no", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No open data portal found; an ArcGIS map library exists at city-of-billings-map-library-billings.hub.arcgis.com.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://www.billingsmt.gov/2689/City-Administrators-Weekly-Report", "format": "web/PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "weekly", "update_frequency": "weekly", "notes": "City Administrator's weekly report and Utility Audit Results (/3240/Utility-Audit-Results).", "dataset_ids": []}
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://www.billingsmt.gov/475/Budgets-Financial-Reports",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No payment-level spending file or portal found on the finance pages or the document center. Council agendas may carry claims lists in PDF; not checked.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.billingsmt.gov/475/Budgets-Financial-Reports",
+      "format": "PDF (Operating Budget plus 5-year CIP, one book per year)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2027",
+      "update_frequency": "annual",
+      "notes": "FY2027: https://www.billingsmt.gov/DocumentCenter/View/56351/FY-2027-Operating-Budget--5-year-Capital-Improvement-Plan. FY2026: .../View/54230. FY2025: .../View/52831. Fiscal year runs July-June.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.billingsmt.gov/2662/Capital-Improvement-Plan-CIP",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY28-FY32 proposed CIP posted Oct 2026",
+      "update_frequency": "annual",
+      "notes": "Proposed CIP: https://www.billingsmt.gov/DocumentCenter/View/56676/FY28-FY32-Proposed-CIP-v2-102126, project list .../View/56675, presentation .../View/56743. The FY28 operating budget proposal is not yet posted; council and committee schedule at /3087/Budget-and-Finance-Committee.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.billingsmt.gov/410/Compensation-and-Payroll",
+      "format": "PDF pay tables",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY27 non-bargaining pay table",
+      "update_frequency": "annual",
+      "notes": "Only pay scales found, no employee-level or title-level actual pay file. Headcount probably appears in the budget book.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Mill levy is likely inside the budget book. Yellowstone County and the Montana Department of Revenue publish levies by taxing body; not checked.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.billingsmt.gov/2662/Capital-Improvement-Plan-CIP",
+      "format": "PDF plus an ArcGIS Hub interactive map",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY27-FY31 approved (Dec 2025), FY28-FY32 proposed",
+      "update_frequency": "annual",
+      "notes": "Approved CIP: https://www.billingsmt.gov/DocumentCenter/View/54490/FY27-FY31-Approved-CIP-12312025; project list .../View/54295; map: https://city-of-billings-map-library-billings.hub.arcgis.com/apps/1444752cfa23486986caf9a3c6f7d01d/explore. Debt and ratings are in the ACFR.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found beyond the budget book and ACFR.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.billingsmt.gov/DocumentCenter/View/54723/FY2025-Annual-Comprehensive-Financial-Report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2016-FY2025",
+      "update_frequency": "annual",
+      "notes": "Listed at https://www.billingsmt.gov/475/Budgets-Financial-Reports. FY2024: .../View/53483.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No open data portal found; an ArcGIS map library exists at city-of-billings-map-library-billings.hub.arcgis.com.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.billingsmt.gov/2689/City-Administrators-Weekly-Report",
+      "format": "web/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "weekly",
+      "update_frequency": "weekly",
+      "notes": "City Administrator's weekly report and Utility Audit Results (/3240/Utility-Audit-Results).",
+      "dataset_ids": []
+    }
   },
   "summary": "Billings publishes a full run of budget books and ACFRs as reachable PDFs but no checkbook, payroll file or open data portal was found."
 }

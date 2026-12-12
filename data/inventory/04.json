@@ -4,18 +4,137 @@
   "kind": "state",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://azprod.ogopendata.com/dataset/fiscal-year-downloads", "format": "bulk ZIP/CSV per fiscal year (OpenGov-hosted CKAN)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2017-FY2026 complete, FY2027 to date in explorer only; data run to 2026-10-31", "update_frequency": "monthly (page says updated Dec 5, 2026)", "notes": "CKAN API works from the workspace: https://azprod.ogopendata.com/api/3/action/package_show?id=fiscal-year-downloads lists resources (the dataset HTML page itself returned 403). Files are very large (FY24_001 CSV 3.2 GB, FY2026 CSVs ~6.7 GB each, FY17 ZIP 295 MB). Interactive explorer: https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/19408524-f170-4f6d-9a12-dd9311755403 . Covers AFIS expenditures; universities summary only. openbooks.az.gov returned 403.", "dataset_ids": ["fiscal-year-downloads (CKAN id 68221cfa-f570-43a1-ac36-f8dcb64bf9c1)"]},
-    "budget_enacted": {"exists": "yes", "url": "https://www.azjlbc.gov/current-year/", "format": "born-digital PDF (FY2027 Appropriations Report, agency-level detail)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2027 enacted (General Appropriations Act, Laws 2026 Ch. 126); prior years on JLBC site", "update_frequency": "annual", "notes": "JLBC also posts a budget-detail Excel/books in some years; not verified.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://ospb.az.gov/governors-budget-requests", "format": "PDF/HTML", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2027 executive (Jan 2026); JLBC posted baseline comparison Feb 10, bills as introduced Apr 27 and Jun 9, engrossed Jun 11, 2026", "update_frequency": "annual (January)", "notes": "OSPB also at /agency-budget-requests. FY2028 executive budget expected January 2027. Timeline pulled from JLBC page.", "dataset_ids": []},
-    "payroll": {"exists": "partial", "url": "https://hr.az.gov/classification-and-compensation", "format": "pay ranges and workforce reports (PDF/HTML)", "machine_readable": false, "reachable_from_workspace": false, "years": "workforce reports latest found FY2022", "update_frequency": "unknown", "notes": "hr.az.gov returned 403 to the workspace. Job-title pay ranges and salary schedules exist but actual pay by job title not found. The transaction files may contain payroll-type payments; not verified.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": "unknown", "years": null, "update_frequency": null, "notes": "No standalone grants-awarded dataset found; grants appear as payments in the transaction files.", "dataset_ids": []},
-    "contracts": {"exists": "yes", "url": "https://spo.az.gov/contracts", "format": "HTML search (active contracts by keyword, number, supplier)", "machine_readable": false, "reachable_from_workspace": "unknown", "years": "active contracts", "update_frequency": "unknown", "notes": "Arizona Procurement Portal has a public side; not tested for export. spo.az.gov not requested in this pass (az.gov hosts mostly blocked automated access).", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": "unknown", "years": null, "update_frequency": null, "notes": "State levies a small equalization property tax; not examined. Arizona Department of Revenue and county data not checked.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": "https://www.azjlbc.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "JLBC publishes capital and debt-service summaries within its budget reports; ratings not checked.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://www.azjlbc.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "JLBC monthly fiscal highlights reports are the likely source (PDF); not verified. Also the OpenGov portal and ogopendata 'afr' dataset (annual financial report).", "dataset_ids": ["afr", "financial-reports"]},
-    "acfr": {"exists": "unknown", "url": "https://gao.az.gov/publications/annual-comprehensive-financial-report", "format": "PDF", "machine_readable": false, "reachable_from_workspace": false, "years": "unknown", "update_frequency": "annual", "notes": "gao.az.gov returns 403; needs a browser. The ogopendata CKAN 'financial-reports' dataset may link ACFRs.", "dataset_ids": ["financial-reports"]},
-    "open_data_portal": {"exists": "yes", "url": "https://azprod.ogopendata.com/", "format": "OpenGov Open Data (CKAN API) plus OpenGov Transparency Reporting explorer", "machine_readable": true, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Only 14 packages, mostly fiscal downloads and explainers. Geospatial hub: https://azgeo-data-hub-agic.hub.arcgis.com/pages/open-data (ArcGIS Hub).", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://www.azjlbc.gov/", "format": "PDF/HTML", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "JLBC (legislative budget office) publishes appropriations reports, baseline books and monthly fiscal reports."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://azprod.ogopendata.com/dataset/fiscal-year-downloads",
+      "format": "bulk ZIP/CSV per fiscal year (OpenGov-hosted CKAN)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2017-FY2026 complete, FY2027 to date in explorer only; data run to 2026-10-31",
+      "update_frequency": "monthly (page says updated Dec 5, 2026)",
+      "notes": "CKAN API works from the workspace: https://azprod.ogopendata.com/api/3/action/package_show?id=fiscal-year-downloads lists resources (the dataset HTML page itself returned 403). Files are very large (FY24_001 CSV 3.2 GB, FY2026 CSVs ~6.7 GB each, FY17 ZIP 295 MB). Interactive explorer: https://controlpanel.opengov.com/transparency-reporting/az/cbc89011-9082-4045-bcb1-3dc86eac9543/19408524-f170-4f6d-9a12-dd9311755403 . Covers AFIS expenditures; universities summary only. openbooks.az.gov returned 403.",
+      "dataset_ids": ["fiscal-year-downloads (CKAN id 68221cfa-f570-43a1-ac36-f8dcb64bf9c1)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.azjlbc.gov/current-year/",
+      "format": "born-digital PDF (FY2027 Appropriations Report, agency-level detail)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 enacted (General Appropriations Act, Laws 2026 Ch. 126); prior years on JLBC site",
+      "update_frequency": "annual",
+      "notes": "JLBC also posts a budget-detail Excel/books in some years; not verified.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://ospb.az.gov/governors-budget-requests",
+      "format": "PDF/HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 executive (Jan 2026); JLBC posted baseline comparison Feb 10, bills as introduced Apr 27 and Jun 9, engrossed Jun 11, 2026",
+      "update_frequency": "annual (January)",
+      "notes": "OSPB also at /agency-budget-requests. FY2028 executive budget expected January 2027. Timeline pulled from JLBC page.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://hr.az.gov/classification-and-compensation",
+      "format": "pay ranges and workforce reports (PDF/HTML)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "workforce reports latest found FY2022",
+      "update_frequency": "unknown",
+      "notes": "hr.az.gov returned 403 to the workspace. Job-title pay ranges and salary schedules exist but actual pay by job title not found. The transaction files may contain payroll-type payments; not verified.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": null,
+      "update_frequency": null,
+      "notes": "No standalone grants-awarded dataset found; grants appear as payments in the transaction files.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://spo.az.gov/contracts",
+      "format": "HTML search (active contracts by keyword, number, supplier)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "active contracts",
+      "update_frequency": "unknown",
+      "notes": "Arizona Procurement Portal has a public side; not tested for export. spo.az.gov not requested in this pass (az.gov hosts mostly blocked automated access).",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": null,
+      "update_frequency": null,
+      "notes": "State levies a small equalization property tax; not examined. Arizona Department of Revenue and county data not checked.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://www.azjlbc.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "JLBC publishes capital and debt-service summaries within its budget reports; ratings not checked.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.azjlbc.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "JLBC monthly fiscal highlights reports are the likely source (PDF); not verified. Also the OpenGov portal and ogopendata 'afr' dataset (annual financial report).",
+      "dataset_ids": ["afr", "financial-reports"]
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://gao.az.gov/publications/annual-comprehensive-financial-report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "gao.az.gov returns 403; needs a browser. The ogopendata CKAN 'financial-reports' dataset may link ACFRs.",
+      "dataset_ids": ["financial-reports"]
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://azprod.ogopendata.com/",
+      "format": "OpenGov Open Data (CKAN API) plus OpenGov Transparency Reporting explorer",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only 14 packages, mostly fiscal downloads and explainers. Geospatial hub: https://azgeo-data-hub-agic.hub.arcgis.com/pages/open-data (ArcGIS Hub).",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.azjlbc.gov/",
+      "format": "PDF/HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "JLBC (legislative budget office) publishes appropriations reports, baseline books and monthly fiscal reports."
+    }
   },
   "summary": "Arizona offers bulk fiscal-year checkbook files (huge, reachable via CKAN API) and JLBC budget PDFs, but payroll and ACFR pages block the workspace."
 }

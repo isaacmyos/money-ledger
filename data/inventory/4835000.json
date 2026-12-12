@@ -13,7 +13,13 @@
       "years": "Checkbook 2018 through 2027 (fiscal year starts July 1; 2027 file is about 12 MB and growing)",
       "update_frequency": "monthly-ish (CKAN record modified 2026-10-12)",
       "notes": "Fields: Payment Document Number, Fund ID/Name, Department ID/Name, WBS ID/Description, GL Account Number/Description, Vendor Name, Vendor Invoice, Fiscal Year, Clearing Date, Amount, Type of procurement, Purchase Order Number/Item, Contract Number. Has agency, payee, category (GL) and date, and a contract number that can link to contracts. Rows include offsetting GL lines (for example the reconciliation account 211010), so a builder must filter to expense lines to avoid double counting. Fetched a sample of the 2026 file with curl (HTTP 206/200).",
-      "ids": ["package 4417c99b-bbba-4ecc-ba60-1a36ff4d8226", "resource 3c5f1f22-41c5-47cd-a4a2-235a90e80e09 (2027)", "371cca67-de22-4207-b5af-31cb3d567f04 (2026)", "f8f743f5-d190-4d5a-b183-027082dc088f (2025)", "e625535f-4e24-4527-a234-9e6f4ef93e3f (2024)"]
+      "ids": [
+        "package 4417c99b-bbba-4ecc-ba60-1a36ff4d8226",
+        "resource 3c5f1f22-41c5-47cd-a4a2-235a90e80e09 (2027)",
+        "371cca67-de22-4207-b5af-31cb3d567f04 (2026)",
+        "f8f743f5-d190-4d5a-b183-027082dc088f (2025)",
+        "e625535f-4e24-4527-a234-9e6f4ef93e3f (2024)"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -24,7 +30,12 @@
       "years": "CKAN: Budget 2018 to 2025 (FY2026 not seen in CKAN). FY2027 adopted: https://www.houstontx.gov/sites/default/files/migrated/budget/FY2027_Raw_Data_Adopted.xlsx (HTTP 200). Older adopted operating budgets 2013-ish in XLSX (dataset city-of-houston-fiscal-year-adopted-operating-budgets)",
       "update_frequency": "annual",
       "notes": "Budget CSV fields: Fiscal Year, Fund ID/Name/Type, Department ID/Name/Type, GL Account/Description/Category, Revenue or Expenditure, Current, Adopted, Actuals. Department by fund by GL grain, so it supports both revenue and expense. Companion: List of Funds, List of General Ledger. Also Budget vs Actuals XLSX set (city-of-houston-operating-funds-budget-vs-actuals, 2023 upload) and Outcome Based Budget performance CSV.",
-      "ids": ["package 3a5606c7-5258-40bb-bcf8-448292427e5b", "ca555c64-5d76-4099-842f-0b31c59358a9 (Budget 2025)", "4d2ef99b-b1fa-4779-8b08-2aa4b4f89189 (2024)", "39755f34-f9e7-4ca8-be06-cef093da1d01 (outcome based budget)"]
+      "ids": [
+        "package 3a5606c7-5258-40bb-bcf8-448292427e5b",
+        "ca555c64-5d76-4099-842f-0b31c59358a9 (Budget 2025)",
+        "4d2ef99b-b1fa-4779-8b08-2aa4b4f89189 (2024)",
+        "39755f34-f9e7-4ca8-be06-cef093da1d01 (outcome based budget)"
+      ]
     },
     "budget_proposed": {
       "exists": "partial",
@@ -46,7 +57,12 @@
       "years": "Payroll 2018 through 2026 (2026 file is small, year in progress)",
       "update_frequency": "periodic (record modified 2026-10-20)",
       "notes": "Row-per-employee-position with a hashed employee ID (no names). Fields: Hash1, Hash2, Birth Year, Gender, Race, Pay Grade, FLSA Status, EEOJ Code, Employment Type, Department ID/Name, Status, Year, Date Position Began/Ended, Annual Base Salary, Gross Pay, Base Pay, Overtime Pay, Other Pay. It has pay grade, not job title; aggregate by department and pay grade only (we never show individuals). Over 20,000 employees per description, so headcount is derivable.",
-      "ids": ["package abd7e8ac-0f7a-4f98-ae3d-36954a641a87", "8fd8aaa8-3ed4-4aef-b5b6-b4bc65e5c2ab (2026)", "45ddcd98-a432-4583-99cb-5e018ed5367c (2025)", "34b676df-4ff1-412a-b8d0-83eda0306388 (2024)"]
+      "ids": [
+        "package abd7e8ac-0f7a-4f98-ae3d-36954a641a87",
+        "8fd8aaa8-3ed4-4aef-b5b6-b4bc65e5c2ab (2026)",
+        "45ddcd98-a432-4583-99cb-5e018ed5367c (2025)",
+        "34b676df-4ff1-412a-b8d0-83eda0306388 (2024)"
+      ]
     },
     "grants": {
       "exists": "unknown",
@@ -68,7 +84,10 @@
       "years": "stale (uploaded 2023-06-09)",
       "update_frequency": "stale",
       "notes": "All City of Houston Procurement Contracts, plus a vendor/supplier listing XLS/XLSX. The checkbook has Contract Number and Purchase Order Number columns, so payments can be tied to contracts.",
-      "ids": ["all-city-of-houston-procurement-contracts", "listing-of-all-city-of-houston-vendors-suppliers"]
+      "ids": [
+        "all-city-of-houston-procurement-contracts",
+        "listing-of-all-city-of-houston-vendors-suppliers"
+      ]
     },
     "property_tax": {
       "exists": "unknown",

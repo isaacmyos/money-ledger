@@ -13,7 +13,10 @@
       "years": "2013-15 through 2025-27 biennia",
       "update_frequency": "monthly (2025-27 file last modified 2026-11-19; data through October 2026)",
       "notes": "Direct files: https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx (35 MB, HEAD returns 200) and VendorPayments2325.xlsx (55 MB). Other biennia likely follow the same pattern (not tested). Filterable by recipient, agency, category and month. Run by the Legislature's fiscal site.",
-      "ids": ["https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx", "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"]
+      "ids": [
+        "https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx",
+        "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -24,7 +27,10 @@
       "years": "",
       "update_frequency": "per session",
       "notes": "Data search pages: https://fiscal.wa.gov/Search/OperatingDataSearch.aspx (also Capital and Transportation). They load but the data and any download option did not appear in static HTML, so check in a browser. OFM (ofm.wa.gov) returned 403 to curl for all pages, including the ACFR PDF, so OFM budget documents are not reachable from the workspace.",
-      "ids": ["https://fiscal.wa.gov/statebudgets/operatingbudgetmain.aspx", "https://fiscal.wa.gov/statebudgets/AllBudgetsMain.aspx"]
+      "ids": [
+        "https://fiscal.wa.gov/statebudgets/operatingbudgetmain.aspx",
+        "https://fiscal.wa.gov/statebudgets/AllBudgetsMain.aspx"
+      ]
     },
     "budget_proposed": {
       "exists": "yes",
@@ -68,7 +74,17 @@
       "years": "FY2014 through FY2025",
       "update_frequency": "annual (all refreshed 2026-06-12)",
       "notes": "Fields include agency, contract number, contractor, purpose, start/end dates, federal/state/other amounts and cost of contract. The view API returned a zero-length body from /api/views/<id>.json for one ID, but the catalog and columns worked. Statewide master contract sales: n8q6-4twj.",
-      "ids": ["6fx9-ncas (FY2025)", "s8d5-pj78 (FY2024)", "mz6y-pfem (FY2023)", "pwse-3zea (FY2022)", "buf8-6px9 (FY2021)", "3f3v-gugf (FY2018)", "xfwh-dmij (FY2017)", "jeuk-pueh (FY2014)", "n8q6-4twj (master contract sales)"]
+      "ids": [
+        "6fx9-ncas (FY2025)",
+        "s8d5-pj78 (FY2024)",
+        "mz6y-pfem (FY2023)",
+        "pwse-3zea (FY2022)",
+        "buf8-6px9 (FY2021)",
+        "3f3v-gugf (FY2018)",
+        "xfwh-dmij (FY2017)",
+        "jeuk-pueh (FY2014)",
+        "n8q6-4twj (master contract sales)"
+      ]
     },
     "property_tax": {
       "exists": "partial",

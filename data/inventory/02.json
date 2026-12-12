@@ -4,18 +4,138 @@
   "kind": "state",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://checkbook.alaska.gov/#!/view-data", "format": "CSV download and Socrata API", "machine_readable": true, "reachable_from_workspace": true, "years": "Current fiscal year only (FY2027, Jul 2026 on; ~105,641 rows, latest transaction 2026-11-25)", "update_frequency": "monthly (dataset updated 2026-12-01)", "notes": "Fields: fy, period, transaction_date, dept, department_name, division, division_name, expense_category, expense_type, description, fund, fund_name, vendor_name, alias_dba, state, issue_date, check_number, payment_method, payment_status, transaction, invoice_number, invoice_date, amount, expense, expense_name, expense_description. Prior years are not in the dataset (only current FY); builders must snapshot each month. Vendor dataset 46bc-ekd3.", "dataset_ids": ["qdjq-crxc", "46bc-ekd3"], "api": "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json"},
-    "budget_enacted": {"exists": "yes", "url": "https://omb.alaska.gov/fiscal-year-2027-enacted/", "format": "text-based PDF reports (bills, veto summaries, statewide and department summaries, department detail)", "machine_readable": false, "reachable_from_workspace": false, "years": "FY2027 (dated 2026-06-24); earlier years on same site", "update_frequency": "annual", "notes": "omb.alaska.gov failed to connect from the workspace (connection failure, not a 403). Verified earlier by browser. Socrata also holds GF Expenditures by State Agency (xj6w-3hww, ujp8-nm2e 10y) and GF Expenditures by Function (dkwf-wbeu, fajb-jfzw), which are machine-readable actuals.", "dataset_ids": ["dkwf-wbeu", "fajb-jfzw", "ujp8-nm2e", "xj6w-3hww", "rv8r-2ub7"]},
-    "budget_proposed": {"exists": "yes", "url": "https://omb.alaska.gov/fiscal-year-2027-proposed-budget/", "format": "PDF (operating, capital and mental health bills and detail)", "machine_readable": false, "reachable_from_workspace": false, "years": "FY2027 posted 2025-12-11; FY2028 proposal expected around mid-December 2026 by statute", "update_frequency": "annual", "notes": "Governor's amended budget page also posted during session. omb.alaska.gov unreachable from workspace.", "dataset_ids": []},
-    "payroll": {"exists": "partial", "url": "https://stateofalaska.data.socrata.com/", "format": "Socrata datasets (aggregate)", "machine_readable": true, "reachable_from_workspace": true, "years": "Employees by department 10y (kfq4-5csq, updated 2026-11-30); GF payroll by agency FY2016-2024 (5b2m-fqcd, last updated 2024-08)", "update_frequency": "annual", "notes": "Aggregates by department only (full_time, part_time, temporary headcount; payroll dollars by agency), not by job title. Division of Personnel workforce profile and Compensation and Travel Report linked from https://doa.alaska.gov/dof/reports/transparency.html (403 from workspace).", "dataset_ids": ["kfq4-5csq", "eqcq-fsvi", "9ct5-ewwn", "5b2m-fqcd"]},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No grants recipient dataset found in the state Socrata catalog (32 datasets, all finance).", "dataset_ids": []},
-    "contracts": {"exists": "partial", "url": "https://oppm.doa.alaska.gov/alaska-centers-of-procurement-excellence/commodities-center/", "format": "HTML/PDF lists of master contracts", "machine_readable": false, "reachable_from_workspace": "unknown", "years": null, "update_frequency": null, "notes": "No searchable database of all agency contracts found.", "dataset_ids": []},
-    "property_tax": {"exists": "no", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "State levies no general property tax (oil property tax only; local levies are borough/city).", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://stateofalaska.data.socrata.com/", "format": "Socrata", "machine_readable": true, "reachable_from_workspace": true, "years": "Debt by Year (byvw-34p3, updated 2026-11-30); LT Debt Owed by the State 10y (ss6v-n8nn)", "update_frequency": "annual", "notes": "Capital budget in OMB PDFs. Ratings not examined.", "dataset_ids": ["byvw-34p3", "ss6v-n8nn"]},
-    "revenue_detail": {"exists": "yes", "url": "https://stateofalaska.data.socrata.com/", "format": "Socrata", "machine_readable": true, "reachable_from_workspace": true, "years": "Revenue Data Detail y7di-q72w (year, month, fund, department, revenue type; updated 2026-12-01); GF Revenues by Source Type 10y v2 ug9j-6vwk; Fund Balance Report qveb-se6i", "update_frequency": "monthly", "notes": "Monthly detail by fund and source.", "dataset_ids": ["y7di-q72w", "ug9j-6vwk", "qveb-se6i", "rpha-abmh"]},
-    "acfr": {"exists": "yes", "url": "https://doa.alaska.gov/dof/reports/resource/2025acfr.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": false, "years": "FY2025 latest (qualified opinion on governmental activities and General Fund)", "update_frequency": "annual (Feb)", "notes": "doa.alaska.gov returned 403 to the workspace.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://stateofalaska.data.socrata.com/", "format": "Socrata (Tyler Data & Insights)", "machine_readable": true, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "32 datasets, all finance. Catalog: https://stateofalaska.data.socrata.com/api/catalog/v1. Also Checkbook Alaska https://checkbook.alaska.gov/ (reachable). GIS data at akgeoportal.alaska.gov.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://stateofalaska.data.socrata.com/", "format": "Socrata", "machine_readable": true, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Quasi-public corporation expense/revenue datasets (QC AEA, AIDEA, AHFC, APFC, AMBBA - EXP/REV) and Permanent Fund / Earnings Reserve datasets (8ukj-uapc, ihyb-8qm3). Legislative Finance Division not checked."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://checkbook.alaska.gov/#!/view-data",
+      "format": "CSV download and Socrata API",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Current fiscal year only (FY2027, Jul 2026 on; ~105,641 rows, latest transaction 2026-11-25)",
+      "update_frequency": "monthly (dataset updated 2026-12-01)",
+      "notes": "Fields: fy, period, transaction_date, dept, department_name, division, division_name, expense_category, expense_type, description, fund, fund_name, vendor_name, alias_dba, state, issue_date, check_number, payment_method, payment_status, transaction, invoice_number, invoice_date, amount, expense, expense_name, expense_description. Prior years are not in the dataset (only current FY); builders must snapshot each month. Vendor dataset 46bc-ekd3.",
+      "dataset_ids": ["qdjq-crxc", "46bc-ekd3"],
+      "api": "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json"
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://omb.alaska.gov/fiscal-year-2027-enacted/",
+      "format": "text-based PDF reports (bills, veto summaries, statewide and department summaries, department detail)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2027 (dated 2026-06-24); earlier years on same site",
+      "update_frequency": "annual",
+      "notes": "omb.alaska.gov failed to connect from the workspace (connection failure, not a 403). Verified earlier by browser. Socrata also holds GF Expenditures by State Agency (xj6w-3hww, ujp8-nm2e 10y) and GF Expenditures by Function (dkwf-wbeu, fajb-jfzw), which are machine-readable actuals.",
+      "dataset_ids": ["dkwf-wbeu", "fajb-jfzw", "ujp8-nm2e", "xj6w-3hww", "rv8r-2ub7"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://omb.alaska.gov/fiscal-year-2027-proposed-budget/",
+      "format": "PDF (operating, capital and mental health bills and detail)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2027 posted 2025-12-11; FY2028 proposal expected around mid-December 2026 by statute",
+      "update_frequency": "annual",
+      "notes": "Governor's amended budget page also posted during session. omb.alaska.gov unreachable from workspace.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://stateofalaska.data.socrata.com/",
+      "format": "Socrata datasets (aggregate)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Employees by department 10y (kfq4-5csq, updated 2026-11-30); GF payroll by agency FY2016-2024 (5b2m-fqcd, last updated 2024-08)",
+      "update_frequency": "annual",
+      "notes": "Aggregates by department only (full_time, part_time, temporary headcount; payroll dollars by agency), not by job title. Division of Personnel workforce profile and Compensation and Travel Report linked from https://doa.alaska.gov/dof/reports/transparency.html (403 from workspace).",
+      "dataset_ids": ["kfq4-5csq", "eqcq-fsvi", "9ct5-ewwn", "5b2m-fqcd"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No grants recipient dataset found in the state Socrata catalog (32 datasets, all finance).",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://oppm.doa.alaska.gov/alaska-centers-of-procurement-excellence/commodities-center/",
+      "format": "HTML/PDF lists of master contracts",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": null,
+      "update_frequency": null,
+      "notes": "No searchable database of all agency contracts found.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "State levies no general property tax (oil property tax only; local levies are borough/city).",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://stateofalaska.data.socrata.com/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Debt by Year (byvw-34p3, updated 2026-11-30); LT Debt Owed by the State 10y (ss6v-n8nn)",
+      "update_frequency": "annual",
+      "notes": "Capital budget in OMB PDFs. Ratings not examined.",
+      "dataset_ids": ["byvw-34p3", "ss6v-n8nn"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://stateofalaska.data.socrata.com/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Revenue Data Detail y7di-q72w (year, month, fund, department, revenue type; updated 2026-12-01); GF Revenues by Source Type 10y v2 ug9j-6vwk; Fund Balance Report qveb-se6i",
+      "update_frequency": "monthly",
+      "notes": "Monthly detail by fund and source.",
+      "dataset_ids": ["y7di-q72w", "ug9j-6vwk", "qveb-se6i", "rpha-abmh"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://doa.alaska.gov/dof/reports/resource/2025acfr.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2025 latest (qualified opinion on governmental activities and General Fund)",
+      "update_frequency": "annual (Feb)",
+      "notes": "doa.alaska.gov returned 403 to the workspace.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://stateofalaska.data.socrata.com/",
+      "format": "Socrata (Tyler Data & Insights)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "32 datasets, all finance. Catalog: https://stateofalaska.data.socrata.com/api/catalog/v1. Also Checkbook Alaska https://checkbook.alaska.gov/ (reachable). GIS data at akgeoportal.alaska.gov.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://stateofalaska.data.socrata.com/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Quasi-public corporation expense/revenue datasets (QC AEA, AIDEA, AHFC, APFC, AMBBA - EXP/REV) and Permanent Fund / Earnings Reserve datasets (8ukj-uapc, ihyb-8qm3). Legislative Finance Division not checked."
+    }
   },
   "summary": "Alaska publishes a machine-readable checkbook, revenue, debt and headcount on Socrata, but only the current year of checkbook data, and its budget PDFs sit on a site the workspace cannot reach."
 }

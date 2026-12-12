@@ -4,18 +4,137 @@
   "kind": "state",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://transparency.arkansas.gov/expenditures.php", "format": "CSV or Excel download of full fiscal-year expenditures (button) plus HTML tabs by agency, classification, function, vendor", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2018-FY2027 in picker (homepage says history begins FY2016)", "update_frequency": "daily (agency details page stamped 12/11/2026)", "notes": "Page loads from workspace but download endpoint sits behind a bot check that blocked scripted download earlier, so the file was not opened; a browser is likely needed. Tabs: byagency, byagencydetails, byclassification, byfunction, byvendor, othertransactions.", "dataset_ids": []},
-    "budget_enacted": {"exists": "partial", "url": "https://www.dfa.arkansas.gov/office/budget/biennial-budget/biennial-budget-request-manuals/2027-2029-budget-ma", "format": "text PDF budget manuals by agency", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2027 authorized appropriations; biennial manuals", "update_frequency": "annual/biennial", "notes": "No consolidated machine-readable enacted budget found. DFA Office of Budget: https://www.dfa.arkansas.gov/office/budget/ . Legislature Budget page https://arkleg.state.ar.us/Budget posts hearing manuals.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://arkleg.state.ar.us/Budget", "format": "PDF manuals and agency requests", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2028-2029 requests with Governor's recommendations posted by DFA 2026-10-21; 2027-2029 hearing manuals", "update_frequency": "biennial (2027 session starts January)", "notes": "Process: agency requests and Executive recommendations (Oct 2026), Joint Budget Committee hearings, then session bills searchable on arkleg.state.ar.us.", "dataset_ids": []},
-    "payroll": {"exists": "yes", "url": "https://transparency.arkansas.gov/employee_compensation.php?tab=byagency", "format": "HTML; per-employee salaries plus agency and pay-class totals", "machine_readable": false, "reachable_from_workspace": true, "years": "unknown", "update_frequency": "unknown", "notes": "Totals by agency and broad pay class; no breakdown by job title found. Export options not verified (likely CSV/Excel like expenditures).", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": "https://transparency.arkansas.gov/additional.php", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No dedicated grants page found; grants appear in expenditures by classification/vendor.", "dataset_ids": []},
-    "contracts": {"exists": "yes", "url": "https://transparency.arkansas.gov/contracts.php", "format": "HTML tabs (byagency, bycategory, byvendor)", "machine_readable": false, "reachable_from_workspace": true, "years": "current", "update_frequency": "daily", "notes": "Standard contracts above $25,000 and construction above $20,000.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": "unknown", "years": null, "update_frequency": null, "notes": "State levies no general property tax; county/school levies are local. Not examined.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://transparency.arkansas.gov/debts.php", "format": "HTML tabs (byagency, bytype)", "machine_readable": false, "reachable_from_workspace": true, "years": "current", "update_frequency": "unknown", "notes": "Debt by agency and type; ratings and CIP not checked.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://www.dfa.arkansas.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "DFA monthly General Revenue reports exist (PDF) but were not located in this pass. Transparency site homepage also has a revenue section (not checked).", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025-Arkansas-ACFR.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2025 latest (auditor's report 2026-02-02, unmodified)", "update_frequency": "annual", "notes": "", "dataset_ids": []},
-    "open_data_portal": {"exists": "partial", "url": "https://geodata.gis.arkansas.gov/", "format": "ArcGIS Hub (geospatial only)", "machine_readable": true, "reachable_from_workspace": "unknown", "years": null, "update_frequency": null, "notes": "No finance open-data catalog; data.arkansas.gov gave a certificate error in a browser. Finance data lives on transparency.arkansas.gov.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://transparency.arkansas.gov/additional.php", "format": "HTML", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Tax credit program cost report (DFA), Legislature bill search, ethics/lobbyist disclosures on sos.arkansas.gov."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://transparency.arkansas.gov/expenditures.php",
+      "format": "CSV or Excel download of full fiscal-year expenditures (button) plus HTML tabs by agency, classification, function, vendor",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2027 in picker (homepage says history begins FY2016)",
+      "update_frequency": "daily (agency details page stamped 12/11/2026)",
+      "notes": "Page loads from workspace but download endpoint sits behind a bot check that blocked scripted download earlier, so the file was not opened; a browser is likely needed. Tabs: byagency, byagencydetails, byclassification, byfunction, byvendor, othertransactions.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://www.dfa.arkansas.gov/office/budget/biennial-budget/biennial-budget-request-manuals/2027-2029-budget-ma",
+      "format": "text PDF budget manuals by agency",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 authorized appropriations; biennial manuals",
+      "update_frequency": "annual/biennial",
+      "notes": "No consolidated machine-readable enacted budget found. DFA Office of Budget: https://www.dfa.arkansas.gov/office/budget/ . Legislature Budget page https://arkleg.state.ar.us/Budget posts hearing manuals.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://arkleg.state.ar.us/Budget",
+      "format": "PDF manuals and agency requests",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2028-2029 requests with Governor's recommendations posted by DFA 2026-10-21; 2027-2029 hearing manuals",
+      "update_frequency": "biennial (2027 session starts January)",
+      "notes": "Process: agency requests and Executive recommendations (Oct 2026), Joint Budget Committee hearings, then session bills searchable on arkleg.state.ar.us.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://transparency.arkansas.gov/employee_compensation.php?tab=byagency",
+      "format": "HTML; per-employee salaries plus agency and pay-class totals",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Totals by agency and broad pay class; no breakdown by job title found. Export options not verified (likely CSV/Excel like expenditures).",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://transparency.arkansas.gov/additional.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No dedicated grants page found; grants appear in expenditures by classification/vendor.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://transparency.arkansas.gov/contracts.php",
+      "format": "HTML tabs (byagency, bycategory, byvendor)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "daily",
+      "notes": "Standard contracts above $25,000 and construction above $20,000.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": null,
+      "update_frequency": null,
+      "notes": "State levies no general property tax; county/school levies are local. Not examined.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://transparency.arkansas.gov/debts.php",
+      "format": "HTML tabs (byagency, bytype)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Debt by agency and type; ratings and CIP not checked.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.dfa.arkansas.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "DFA monthly General Revenue reports exist (PDF) but were not located in this pass. Transparency site homepage also has a revenue section (not checked).",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025-Arkansas-ACFR.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor's report 2026-02-02, unmodified)",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://geodata.gis.arkansas.gov/",
+      "format": "ArcGIS Hub (geospatial only)",
+      "machine_readable": true,
+      "reachable_from_workspace": "unknown",
+      "years": null,
+      "update_frequency": null,
+      "notes": "No finance open-data catalog; data.arkansas.gov gave a certificate error in a browser. Finance data lives on transparency.arkansas.gov.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://transparency.arkansas.gov/additional.php",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Tax credit program cost report (DFA), Legislature bill search, ethics/lobbyist disclosures on sos.arkansas.gov."
+    }
   },
   "summary": "Arkansas has a daily-updated transparency site with downloadable expenditures, contracts, debt and payroll, though scripted downloads hit a bot check and the enacted budget is PDF only."
 }

@@ -13,9 +13,7 @@
       "years": "about 6 years (FAQ)",
       "update_frequency": "daily (latest payments dated one day prior)",
       "notes": "Payments from PASS: about 1,585,223 records. REST layer: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query (count query verified). Fields: AGENCYCODE, AGENCY_NAME, CONTRACTNUMBER, SUPPLIERNAME, INVOICENUMBER, PONUMBER, VOUCHERNUMBER, VOUCHERAMOUNT, PAYMENTDATE, PAYMENTAMOUNT, FISCALYEAR, PAYMENTTYPE. No object-code field. Page-through limit applies (use resultOffset). Portal UI: https://contracts.ocp.dc.gov/payments/search (CSV export).",
-      "dataset_ids": [
-        "3ab69ad2cbf049b1851f14cb2fcdd440"
-      ]
+      "dataset_ids": ["3ab69ad2cbf049b1851f14cb2fcdd440"]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -46,9 +44,7 @@
       "years": "current snapshot",
       "update_frequency": "periodic (DCHR quarterly)",
       "notes": "DC Public Employee Salary: 62,201 records; fields JOBTITLE, DESCRSHORT (agency), GRADE, COMPRATE, HIREDATE_STRING, GVT_TYPE_OF_APPT; includes names (we would aggregate by title and agency only). REST: .../Government_Operations/MapServer/35. DCHR also posts quarterly lists at https://dchr.dc.gov/publicbodyinfo.",
-      "dataset_ids": [
-        "c9a03cab565b44849bcfc57e63fd3591"
-      ]
+      "dataset_ids": ["c9a03cab565b44849bcfc57e63fd3591"]
     },
     "grants": {
       "exists": "partial",
@@ -59,10 +55,7 @@
       "years": null,
       "update_frequency": null,
       "notes": "Only program-specific grant layers found (OVSJG Grant Recipients, DC Main Streets Business Sub Grants, My Out of School Time). No citywide grants dataset found; the Office of Partnerships and Grant Services (opgs.dc.gov) was not checked. Grants also appear in PASS payments.",
-      "dataset_ids": [
-        "a7da2b1796bd460a9b421824e6d63e9f",
-        "75c02ad80c8444a290d0ff1045919204"
-      ]
+      "dataset_ids": ["a7da2b1796bd460a9b421824e6d63e9f", "75c02ad80c8444a290d0ff1045919204"]
     },
     "contracts": {
       "exists": "yes",
@@ -73,10 +66,7 @@
       "years": "about 6 years",
       "update_frequency": "regular",
       "notes": "Contracts from PASS: 52,475 records; fields include AGENCY_NAME, AWARDDATE, CONTRACTAMOUNT, STARTDATE, ENDDATE, CONTRACTNUMBER, SUPPLIER, TITLE, PROCUREMENTMETHODDESCRIPTION, COMMODITYCODE. REST: .../Government_Operations/MapServer/37. Also Purchase Orders 28fffe702af44277956763e50c35f577 and Solicitations b8b18bf60f214460a827f8da7e28daae. Portal: https://contracts.ocp.dc.gov/contracts/search",
-      "dataset_ids": [
-        "dc4071b2f5fc47519ead7bc3e90ff180",
-        "28fffe702af44277956763e50c35f577"
-      ]
+      "dataset_ids": ["dc4071b2f5fc47519ead7bc3e90ff180", "28fffe702af44277956763e50c35f577"]
     },
     "property_tax": {
       "exists": "unknown",

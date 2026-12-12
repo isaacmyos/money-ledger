@@ -4,18 +4,137 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports", "format": "Monthly Excel (.xls) and PDF files of accounts payable transactions over $150", "machine_readable": true, "reachable_from_workspace": true, "years": "recent months and archive on the page (about 70 monthly links; earliest not checked)", "update_frequency": "monthly", "notes": "Fields: vendor, check date, description, division, amount. Sample file downloads fine: https://www.charleston-sc.gov/DocumentCenter/View/36635/STR5-24XLS (Excel, 235 KB). Each month is a separate file, so a builder must collect the links from the page.", "dataset_ids": ["DocumentCenter/View/36635", "DocumentCenter/View/36712"]},
-    "budget_enacted": {"exists": "yes", "url": "https://www.charleston-sc.gov/799/General-Operating-Budget-Documents", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2014 to 2026 official budgets (FY is the calendar year)", "update_frequency": "annual", "notes": "Special revenue funds (accommodations tax, hospitality fee, stormwater) at https://www.charleston-sc.gov/1383/Miscellaneous-Budget-Documents. Budget & Management Division at https://www.charleston-sc.gov/122.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://www.charleston-sc.gov/799/General-Operating-Budget-Documents", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2027 General Fund-Enterprise Funds Draft Budget is posted (as of 2026-12-12); earlier draft documents for 2020 to 2022", "update_frequency": "annual", "notes": "Fiscal year is January to December, so the 2027 budget is the draft that Council adopts in late 2026 (ordinance readings and hearings; dates not extracted). Council agendas at https://charleston.legistar.com (not reachable by script: returned a 19-byte body).", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No employee pay dataset found on charleston-sc.gov or the ArcGIS hub. Positions are in the budget book.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Not found. Accommodations tax fund budgets list grants to organizations in PDF.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "https://www.charleston-sc.gov/131/BIDLINE", "format": "Bid postings", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Bid listing only; no contract award values dataset found.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": "https://www.charleston-sc.gov/133", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Revenue Collections page not read. Millage is in budget and ACFR. Property is assessed by Charleston County and Berkeley County.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://data-charleston-sc.opendata.arcgis.com", "format": "ArcGIS layer Capital Projects; capital plan in budget PDFs", "machine_readable": true, "reachable_from_workspace": true, "years": "current (layer updated 2026-11-18)", "update_frequency": "", "notes": "ArcGIS item 258ddf626dae40a2bef5f60479606410. Debt schedules and ratings only in ACFR and budget PDFs.", "dataset_ids": ["258ddf626dae40a2bef5f60479606410"]},
-    "revenue_detail": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No collections report found.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.charleston-sc.gov/125/Annual-Comprehensive-Financial-Reports", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2019 through FY ending 2024-12-31 (https://www.charleston-sc.gov/DocumentCenter/View/40270/City-of-Charleston-ACFR-123124); the 2025 report is not posted yet", "update_frequency": "annual", "notes": "", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data-charleston-sc.opendata.arcgis.com", "format": "ArcGIS Hub (160 items, mostly GIS)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "data.charleston-sc.gov did not resolve. Feed at /api/feed/dcat-us/1.1.json.", "dataset_ids": []},
-    "other_notable": {"exists": "unknown", "url": "https://www.charleston-sc.gov/1899/Finance-Division", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Finance Division page links the ACFR, spending transparency and budget pages."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports",
+      "format": "Monthly Excel (.xls) and PDF files of accounts payable transactions over $150",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "recent months and archive on the page (about 70 monthly links; earliest not checked)",
+      "update_frequency": "monthly",
+      "notes": "Fields: vendor, check date, description, division, amount. Sample file downloads fine: https://www.charleston-sc.gov/DocumentCenter/View/36635/STR5-24XLS (Excel, 235 KB). Each month is a separate file, so a builder must collect the links from the page.",
+      "dataset_ids": ["DocumentCenter/View/36635", "DocumentCenter/View/36712"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.charleston-sc.gov/799/General-Operating-Budget-Documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2014 to 2026 official budgets (FY is the calendar year)",
+      "update_frequency": "annual",
+      "notes": "Special revenue funds (accommodations tax, hospitality fee, stormwater) at https://www.charleston-sc.gov/1383/Miscellaneous-Budget-Documents. Budget & Management Division at https://www.charleston-sc.gov/122.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.charleston-sc.gov/799/General-Operating-Budget-Documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 General Fund-Enterprise Funds Draft Budget is posted (as of 2026-12-12); earlier draft documents for 2020 to 2022",
+      "update_frequency": "annual",
+      "notes": "Fiscal year is January to December, so the 2027 budget is the draft that Council adopts in late 2026 (ordinance readings and hearings; dates not extracted). Council agendas at https://charleston.legistar.com (not reachable by script: returned a 19-byte body).",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No employee pay dataset found on charleston-sc.gov or the ArcGIS hub. Positions are in the budget book.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not found. Accommodations tax fund budgets list grants to organizations in PDF.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.charleston-sc.gov/131/BIDLINE",
+      "format": "Bid postings",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Bid listing only; no contract award values dataset found.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.charleston-sc.gov/133",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Revenue Collections page not read. Millage is in budget and ACFR. Property is assessed by Charleston County and Berkeley County.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data-charleston-sc.opendata.arcgis.com",
+      "format": "ArcGIS layer Capital Projects; capital plan in budget PDFs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current (layer updated 2026-11-18)",
+      "update_frequency": "",
+      "notes": "ArcGIS item 258ddf626dae40a2bef5f60479606410. Debt schedules and ratings only in ACFR and budget PDFs.",
+      "dataset_ids": ["258ddf626dae40a2bef5f60479606410"]
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No collections report found.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.charleston-sc.gov/125/Annual-Comprehensive-Financial-Reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2019 through FY ending 2024-12-31 (https://www.charleston-sc.gov/DocumentCenter/View/40270/City-of-Charleston-ACFR-123124); the 2025 report is not posted yet",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data-charleston-sc.opendata.arcgis.com",
+      "format": "ArcGIS Hub (160 items, mostly GIS)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "data.charleston-sc.gov did not resolve. Feed at /api/feed/dcat-us/1.1.json.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": "https://www.charleston-sc.gov/1899/Finance-Division",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Finance Division page links the ACFR, spending transparency and budget pages."
+    }
   },
   "summary": "Charleston posts a monthly spending transparency spreadsheet (payments over $150), PDF budgets including a 2027 draft, and ACFRs through 2024, but no payroll or tabular budget data."
 }

@@ -4,18 +4,143 @@
   "kind": "state",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://open.fiscal.ca.gov/download-expenditures.html", "format": "bulk CSV by month and by department, with and without vendor names; interactive search at https://open.fiscal.ca.gov/", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2016-17 P1 through FY2025-26 P11 (May 2026) in CSV (119 files); interactive report through Sept 2026", "update_frequency": "monthly (CSV lags; page also warns later monthly updates may be missing)", "notes": "Covers 153 departments, about 79% of state expenditures. Monthly files listed at https://open.fiscal.ca.gov/monthly_spending_transaction.html . Data dictionary on the download page. Late adjustments revise earlier months.", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://ebudget.ca.gov/budget/e/2026-27/BudgetDetail", "format": "HTML tables by agency/department with CSV download", "machine_readable": true, "reachable_from_workspace": true, "years": "2026-27 enacted; earlier years on ebudget.ca.gov", "update_frequency": "annual (June)", "notes": "Department of Finance eBudget; home https://ebudget.ca.gov/home . CSV link was not found by scraping the page HTML (probably script-driven), needs browser check. Full summary PDF path I guessed returned 404.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://ebudget.ca.gov/home", "format": "HTML pages (Governor's Budget January 10, May Revision mid-May)", "machine_readable": true, "reachable_from_workspace": true, "years": "2026-27 proposed and May Revision posted; 2027-28 Governor's Budget due by January 10, 2027", "update_frequency": "annual", "notes": "Process: Jan 10 proposal, LAO analysis (https://lao.ca.gov/ reachable), subcommittee hearings, May Revision, June 15 legislative deadline, enacted by July 1.", "dataset_ids": []},
-    "payroll": {"exists": "yes", "url": "https://gcc.sco.ca.gov/", "format": "searchable and downloadable pay data by job title (State Controller 'Government Compensation in California')", "machine_readable": true, "reachable_from_workspace": false, "years": "multiple years (not enumerated)", "update_frequency": "annual", "notes": "gcc.sco.ca.gov returned 403 to the workspace; confirm in a browser. State Controller also has https://bythenumbers.sco.ca.gov/ (reachable). Individual names are present in source; we must aggregate by job title.", "dataset_ids": []},
-    "grants": {"exists": "yes", "url": "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026", "format": "CSV on CKAN (data.ca.gov)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2022-23 through FY2025-26 award datasets", "update_frequency": "unknown", "notes": "California Grants Portal (State Library), https://grants.ca.gov/ reachable. 2025-26 CSV: https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv . Companion datasets: california-grants-portal-grant-awards-2024-2025, -2023-2024, -2022-2023, and california-grants-portal (grants offered). Awards only partially cover all state grants.", "dataset_ids": ["california-grants-portal", "california-grants-portal-grant-awards-2025-2026", "california-grants-portal-grant-awards-2024-2025", "california-grants-portal-grant-awards-2023-2024", "california-grants-portal-grant-awards-2022-2023"]},
-    "contracts": {"exists": "yes", "url": "https://suppliers.fiscal.ca.gov/psc/psfpd1/SUPPLIER/ERP/c/ZZ_PO.ZZ_SCPRS1_CMP.GBL", "format": "HTML search (FI$Cal SCPRS)", "machine_readable": false, "reachable_from_workspace": "unknown", "years": "unknown", "update_frequency": "unknown", "notes": "Search by department, supplier, acquisition type and date; no bulk file confirmed.", "dataset_ids": []},
-    "property_tax": {"exists": "no", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "State does not levy a general property tax (Prop 13; locals levy, State Controller and Board of Equalization publish local data). Not examined.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://www.treasurer.ca.gov/ratings/", "format": "HTML/PDF", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "State Treasurer posts bond ratings and debt reports (https://www.treasurer.ca.gov/ reachable). Five-year infrastructure plan is in the Governor's Budget on eBudget.", "dataset_ids": []},
-    "revenue_detail": {"exists": "yes", "url": "https://www.dof.ca.gov/", "format": "HTML/PDF monthly Finance Bulletin; State Controller cash reports", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": "monthly", "notes": "Controller's cash receipts report at sco.ca.gov returned 403. Bulletin not opened.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.sco.ca.gov/Files-ARD/ACFR/ACFR25web.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": false, "years": "FY2025 latest (auditor's report 2026-05-05, unmodified)", "update_frequency": "annual", "notes": "sco.ca.gov returned 403 to the workspace.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.ca.gov/", "format": "CKAN (API at /api/3/action/)", "machine_readable": true, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Mostly non-finance; statewide finance data lives on open.fiscal.ca.gov. package_search works from workspace for some queries.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://lao.ca.gov/", "format": "HTML/PDF", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Legislative Analyst's Office (legislative budget office) analyses; State Controller By the Numbers https://bythenumbers.sco.ca.gov/ for local government finance."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://open.fiscal.ca.gov/download-expenditures.html",
+      "format": "bulk CSV by month and by department, with and without vendor names; interactive search at https://open.fiscal.ca.gov/",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2016-17 P1 through FY2025-26 P11 (May 2026) in CSV (119 files); interactive report through Sept 2026",
+      "update_frequency": "monthly (CSV lags; page also warns later monthly updates may be missing)",
+      "notes": "Covers 153 departments, about 79% of state expenditures. Monthly files listed at https://open.fiscal.ca.gov/monthly_spending_transaction.html . Data dictionary on the download page. Late adjustments revise earlier months.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://ebudget.ca.gov/budget/e/2026-27/BudgetDetail",
+      "format": "HTML tables by agency/department with CSV download",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2026-27 enacted; earlier years on ebudget.ca.gov",
+      "update_frequency": "annual (June)",
+      "notes": "Department of Finance eBudget; home https://ebudget.ca.gov/home . CSV link was not found by scraping the page HTML (probably script-driven), needs browser check. Full summary PDF path I guessed returned 404.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://ebudget.ca.gov/home",
+      "format": "HTML pages (Governor's Budget January 10, May Revision mid-May)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2026-27 proposed and May Revision posted; 2027-28 Governor's Budget due by January 10, 2027",
+      "update_frequency": "annual",
+      "notes": "Process: Jan 10 proposal, LAO analysis (https://lao.ca.gov/ reachable), subcommittee hearings, May Revision, June 15 legislative deadline, enacted by July 1.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://gcc.sco.ca.gov/",
+      "format": "searchable and downloadable pay data by job title (State Controller 'Government Compensation in California')",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "multiple years (not enumerated)",
+      "update_frequency": "annual",
+      "notes": "gcc.sco.ca.gov returned 403 to the workspace; confirm in a browser. State Controller also has https://bythenumbers.sco.ca.gov/ (reachable). Individual names are present in source; we must aggregate by job title.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+      "format": "CSV on CKAN (data.ca.gov)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2022-23 through FY2025-26 award datasets",
+      "update_frequency": "unknown",
+      "notes": "California Grants Portal (State Library), https://grants.ca.gov/ reachable. 2025-26 CSV: https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv . Companion datasets: california-grants-portal-grant-awards-2024-2025, -2023-2024, -2022-2023, and california-grants-portal (grants offered). Awards only partially cover all state grants.",
+      "dataset_ids": [
+        "california-grants-portal",
+        "california-grants-portal-grant-awards-2025-2026",
+        "california-grants-portal-grant-awards-2024-2025",
+        "california-grants-portal-grant-awards-2023-2024",
+        "california-grants-portal-grant-awards-2022-2023"
+      ]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://suppliers.fiscal.ca.gov/psc/psfpd1/SUPPLIER/ERP/c/ZZ_PO.ZZ_SCPRS1_CMP.GBL",
+      "format": "HTML search (FI$Cal SCPRS)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Search by department, supplier, acquisition type and date; no bulk file confirmed.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "State does not levy a general property tax (Prop 13; locals levy, State Controller and Board of Equalization publish local data). Not examined.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.treasurer.ca.gov/ratings/",
+      "format": "HTML/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "State Treasurer posts bond ratings and debt reports (https://www.treasurer.ca.gov/ reachable). Five-year infrastructure plan is in the Governor's Budget on eBudget.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.dof.ca.gov/",
+      "format": "HTML/PDF monthly Finance Bulletin; State Controller cash reports",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "monthly",
+      "notes": "Controller's cash receipts report at sco.ca.gov returned 403. Bulletin not opened.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.sco.ca.gov/Files-ARD/ACFR/ACFR25web.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2025 latest (auditor's report 2026-05-05, unmodified)",
+      "update_frequency": "annual",
+      "notes": "sco.ca.gov returned 403 to the workspace.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.ca.gov/",
+      "format": "CKAN (API at /api/3/action/)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Mostly non-finance; statewide finance data lives on open.fiscal.ca.gov. package_search works from workspace for some queries.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://lao.ca.gov/",
+      "format": "HTML/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Legislative Analyst's Office (legislative budget office) analyses; State Controller By the Numbers https://bythenumbers.sco.ca.gov/ for local government finance."
+    }
   },
   "summary": "California has bulk checkbook CSVs, an HTML/CSV enacted budget on eBudget and CSV grant awards on data.ca.gov, but payroll and ACFR sit on controller sites that block the workspace."
 }

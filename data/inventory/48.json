@@ -13,7 +13,12 @@
       "years": "FY2018-FY2027 (about ten years); last data load 2026-12-10",
       "update_frequency": "daily to weekly loads",
       "notes": "Dashboard URL https://bivisual.cpa.texas.gov/CPA/opendocnotoolbar.htm?document=documents%5CTR_Master_UI.qvw returns 200, but data comes through the Qlik session, so a browser is needed. Fields: payee, agency, expenditure category, fund, comptroller object, payment month and date. The Comptroller's CPA Databases page also lists a login-only 'Search State Payments Issued' app (eSystems registration needed, so skip it). No bulk file or API found, and the open data portal has expenditure-by-county datasets rather than payee-level payments.",
-      "ids": ["data.texas.gov 2zpi-yjjs (State Expenditures By County 2024)", "data.texas.gov vuni-wtvk (appropriation numbers and titles)", "data.texas.gov gern-2bvs (comptroller object codes)", "data.texas.gov d57d-zxw6 (expenditure category codes)"]
+      "ids": [
+        "data.texas.gov 2zpi-yjjs (State Expenditures By County 2024)",
+        "data.texas.gov vuni-wtvk (appropriation numbers and titles)",
+        "data.texas.gov gern-2bvs (comptroller object codes)",
+        "data.texas.gov d57d-zxw6 (expenditure category codes)"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -57,7 +62,10 @@
       "years": "varies",
       "update_frequency": "varies",
       "notes": "No statewide grants register found. Agency datasets exist, e.g. Texas Commission on the Arts approved grants FY20-FY26. The Comptroller dashboard also covers payments to grantees.",
-      "ids": ["data.texas.gov kx98-5er6 (TCA All Approved Grants FY26)", "data.texas.gov pp37-5cwt (TCA FY25)"]
+      "ids": [
+        "data.texas.gov kx98-5er6 (TCA All Approved Grants FY26)",
+        "data.texas.gov pp37-5cwt (TCA FY25)"
+      ]
     },
     "contracts": {
       "exists": "yes",
@@ -68,7 +76,11 @@
       "years": "contracts above reporting thresholds (generally $50,000+); archive database also exists",
       "update_frequency": "ongoing as agencies report",
       "notes": "Search app returns 200; export options were not tested. DIR cooperative contract sales data is on the open data portal.",
-      "ids": ["data.texas.gov vipt-h4ye (DIR active cooperative contracts)", "data.texas.gov w64c-ndf7 (DIR contract sales FY2010-2025)", "data.texas.gov a743-wj72 (VSR data FY2026 to present)"]
+      "ids": [
+        "data.texas.gov vipt-h4ye (DIR active cooperative contracts)",
+        "data.texas.gov w64c-ndf7 (DIR contract sales FY2010-2025)",
+        "data.texas.gov a743-wj72 (VSR data FY2026 to present)"
+      ]
     },
     "property_tax": {
       "exists": "no",
@@ -90,7 +102,10 @@
       "years": "by fiscal year",
       "update_frequency": "periodic (state debt dataset updated 2026-10-06, local 2026-12-10)",
       "notes": "State and local debt outstanding by issuance by year.",
-      "ids": ["data.texas.gov f9ph-sura (Debt Outstanding By Issuance State By Year)", "data.texas.gov 3qmf-seku (Local By Year)"]
+      "ids": [
+        "data.texas.gov f9ph-sura (Debt Outstanding By Issuance State By Year)",
+        "data.texas.gov 3qmf-seku (Local By Year)"
+      ]
     },
     "revenue_detail": {
       "exists": "yes",

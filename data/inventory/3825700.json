@@ -4,18 +4,137 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": "https://data.fargond.gov", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No vendor-payment data found on the finance pages or the open data site (data.fargond.gov is a city page of GIS and map links, not a dataset catalog). A civic transparency site exists at https://fargo-nd.civilspace.io/en (not explored).", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://fargond.gov/city-government/city-budget", "format": "PDF budget books; ClearGov interactive budget book", "machine_readable": false, "reachable_from_workspace": true, "years": "2013 to 2027 (calendar fiscal year)", "update_frequency": "annual", "notes": "2027 budget approved Sept 28, 2026. Interactive book: https://city-fargo-nd-budget-book.cleargov.com/21342 (reachable). PDFs: https://download.fargond.gov/0/2022_approved_budget.pdf, .../2021_mayors_approved_budget_electronic_version.pdf, .../2019_city_of_fargo_-_approved_budget_-_electronic.pdf. The page links a 'Budget Archives' list 2013 to 2026.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://fargond.gov/city-government/city-budget", "format": "PDF binder and PowerPoint", "machine_readable": false, "reachable_from_workspace": true, "years": "2027", "update_frequency": "annual", "notes": "2027 cycle: public budget workshop week of July 20, 2026 (binder https://download.fargond.gov/0/2027_budget_workshop_-_binder_for_website.pdf, about 95 MB); budget public hearing Sept 14, 2026; General Fund approved at the Sept 28, 2026 City Commission meeting (slides https://download.fargond.gov/0/9-25-2026_finance_committee_ppt.pdf). Workshop began in 2025. The 2028 cycle should follow the same July to September pattern.", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No employee pay data found. North Dakota open records requests are the route; headcount is in the budget book.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": "https://fargond.gov/city-government/departments/finance", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Federal grants appear in the annual federal single audit reports (see acfr).", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Only a bids and procurement page was seen (bid postings). No award dataset.", "dataset_ids": []},
-    "property_tax": {"exists": "yes", "url": "https://fargond.gov/city-government/departments/finance/property-taxes", "format": "HTML page", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "annual", "notes": "Page reachable; contents not read. Levy and mill rates also in budget book and ACFR statistical section. Sales tax page: https://fargond.gov/city-government/departments/finance/city-sales-tax.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": "", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Capital plan and debt are inside budget book and ACFR; not located separately.", "dataset_ids": []},
-    "revenue_detail": {"exists": "yes", "url": "https://fargond.gov/city-government/departments/finance/city-sales-tax", "format": "HTML page", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Content not read; likely sales tax rate and use description, not a collections report.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://fargond.gov/city-government/departments/finance/financial-reports", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2009 through 2023 (https://download.fargond.gov/0/city_of_fargo_2023_final_financial_statements.pdf, .../city_of_fargo_2022_acfr.pdf); federal single audit reports 2013 to 2022", "update_frequency": "annual", "notes": "", "dataset_ids": []},
-    "open_data_portal": {"exists": "no", "url": "https://data.fargond.gov", "format": "Landing page linking a GIS REST server (http://gis.cityoffargo.com/arcgis/rest/services)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No finance datasets. Not Socrata or ArcGIS Hub (dcat feed not available).", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://fargo-nd.civilspace.io/en", "format": "", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Civic engagement site; not explored. Fargo is the largest ND city."}
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://data.fargond.gov",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No vendor-payment data found on the finance pages or the open data site (data.fargond.gov is a city page of GIS and map links, not a dataset catalog). A civic transparency site exists at https://fargo-nd.civilspace.io/en (not explored).",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://fargond.gov/city-government/city-budget",
+      "format": "PDF budget books; ClearGov interactive budget book",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2013 to 2027 (calendar fiscal year)",
+      "update_frequency": "annual",
+      "notes": "2027 budget approved Sept 28, 2026. Interactive book: https://city-fargo-nd-budget-book.cleargov.com/21342 (reachable). PDFs: https://download.fargond.gov/0/2022_approved_budget.pdf, .../2021_mayors_approved_budget_electronic_version.pdf, .../2019_city_of_fargo_-_approved_budget_-_electronic.pdf. The page links a 'Budget Archives' list 2013 to 2026.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://fargond.gov/city-government/city-budget",
+      "format": "PDF binder and PowerPoint",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027",
+      "update_frequency": "annual",
+      "notes": "2027 cycle: public budget workshop week of July 20, 2026 (binder https://download.fargond.gov/0/2027_budget_workshop_-_binder_for_website.pdf, about 95 MB); budget public hearing Sept 14, 2026; General Fund approved at the Sept 28, 2026 City Commission meeting (slides https://download.fargond.gov/0/9-25-2026_finance_committee_ppt.pdf). Workshop began in 2025. The 2028 cycle should follow the same July to September pattern.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No employee pay data found. North Dakota open records requests are the route; headcount is in the budget book.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://fargond.gov/city-government/departments/finance",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Federal grants appear in the annual federal single audit reports (see acfr).",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Only a bids and procurement page was seen (bid postings). No award dataset.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://fargond.gov/city-government/departments/finance/property-taxes",
+      "format": "HTML page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "Page reachable; contents not read. Levy and mill rates also in budget book and ACFR statistical section. Sales tax page: https://fargond.gov/city-government/departments/finance/city-sales-tax.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Capital plan and debt are inside budget book and ACFR; not located separately.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://fargond.gov/city-government/departments/finance/city-sales-tax",
+      "format": "HTML page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Content not read; likely sales tax rate and use description, not a collections report.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://fargond.gov/city-government/departments/finance/financial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2009 through 2023 (https://download.fargond.gov/0/city_of_fargo_2023_final_financial_statements.pdf, .../city_of_fargo_2022_acfr.pdf); federal single audit reports 2013 to 2022",
+      "update_frequency": "annual",
+      "notes": "",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://data.fargond.gov",
+      "format": "Landing page linking a GIS REST server (http://gis.cityoffargo.com/arcgis/rest/services)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No finance datasets. Not Socrata or ArcGIS Hub (dcat feed not available).",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://fargo-nd.civilspace.io/en",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Civic engagement site; not explored. Fargo is the largest ND city."
+    }
   },
   "summary": "Fargo publishes budgets (PDF and a ClearGov book through the 2027 budget) and ACFRs through 2023, but no checkbook, payroll or open finance dataset was found."
 }

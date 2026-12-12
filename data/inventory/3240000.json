@@ -4,18 +4,138 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0", "format": "ArcGIS feature service (query API, GeoJSON/JSON/CSV export through the Hub)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2019-FY2026", "update_frequency": "frequent; the item says last updated Dec 11 2026", "notes": "About 27.8 million rows. Fields: DEPARTMENT, VENDOR, EXPENDITURE_ACTIVITY_TYPE, FUND_TYPE, TRANSACTION_DATE, TRANSACTION_AMOUNT, FISCAL_MONTH, FISCAL_YEAR. Query with where/outFields/resultOffset or statistics; the service pages at its max record count. Also an Open Checkbook Dashboard (item 5cbb1f8ddcb945479ee59743259839ea).", "dataset_ids": ["6740ebe7690d410294468aca67ee1b57"]},
-    "budget_enacted": {"exists": "yes", "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Open_Budget/FeatureServer/0", "format": "ArcGIS feature service; final budget books are also PDFs", "machine_readable": true, "reachable_from_workspace": true, "years": "calendar-year stamps 2017 through 2025 in fiscal_year field (about 37,900 rows)", "update_frequency": "annual; item says last updated 07 Aug 2025, so the newest year may lag", "notes": "Fields: fiscal_year, function_, program, department, Type, Type_Detail, approved_amount, fund_type, exFund, ExpenseType. Final budget books: https://files.lasvegasnevada.gov/finance/2023-CLV-Final-Budget-Book.pdf and .../2024_Fiscal_Year/FY-24-CLV-Final-Budget-May-22-2023.pdf. Budget site http://budget.lasvegasnevada.gov/ did not respond.", "dataset_ids": ["3a0698629a0c4e518958fe9fe26bcf4b"]},
-    "budget_proposed": {"exists": "yes", "url": "https://www.lasvegasnevada.gov/Business/Budget-Finance", "format": "PDF tentative and final budgets", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2024 and later on the finance page", "update_frequency": "annual", "notes": "Fiscal year runs July-June. Nevada law requires a tentative budget to the state by April 15 and adoption by June (from general knowledge, not verified on the city page). Council hearings are on the city clerk site.", "dataset_ids": []},
-    "payroll": {"exists": "yes", "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0", "format": "ArcGIS feature service", "machine_readable": true, "reachable_from_workspace": true, "years": "year-ending 2016-2025 (year-end stamps in the data)", "update_frequency": "annual; item updated 2026-04-20; 41,491 rows", "notes": "Fields include Person_Name, Organization, Job, Work_Group, Gross_Wages, Base_Salary, Longevity_Pay, Overtime, Other, PERS_Contributions, Year_Ending. Names are present, so aggregate by job and organization only.", "dataset_ids": ["b70f465f81df4bda96ecefbd600215b4"]},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No grants dataset found on the portal in a keyword search. Not searched elsewhere.", "dataset_ids": []},
-    "contracts": {"exists": "yes", "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Purchasing_Contracts__view/FeatureServer/0", "format": "ArcGIS feature service", "machine_readable": true, "reachable_from_workspace": true, "years": "awards since about 2019 (3,495 rows)", "update_frequency": "item updated 2026-11-29", "notes": "Fields: Project_Number, Project_Name, Supplier_Name, Award_Date, Termination_Date, Estimated_Project_Completion. No contract value field.", "dataset_ids": ["ae1edcf4eb1d4ddbaebe25b350cb4953"]},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found on city pages checked. Clark County Assessor and the Nevada Department of Taxation publish rates by taxing body.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Debt_Management_Policy-2025.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2025", "update_frequency": "annual", "notes": "Debt management policy, quarterly investment reports and statements of finances on the finance page. CIP lives inside the budget books. Ratings not checked.", "dataset_ids": []},
-    "revenue_detail": {"exists": "yes", "url": "https://www.lasvegasnevada.gov/Government/Departments/Finance", "format": "PDF quarterly Statements of Finances", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2025 quarters on the page", "update_frequency": "quarterly", "notes": "Example: https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/2025_CLV_Statement_of_Finances-4th_Quarter.pdf.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Annual_Comprehensive_Financial_Report-2025-final-March-5-2026.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2018-2025 listed on the finance page", "update_frequency": "annual", "notes": "Redevelopment Agency report is separate (City-of-Las-Vegas-Redevelopment-Agency-Annual_Financial-Report-2025.pdf).", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://opendataportal-lasvegas.opendata.arcgis.com", "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items)", "machine_readable": true, "reachable_from_workspace": true, "years": "n/a", "update_frequency": "n/a", "notes": "Feature services sit under https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://opendataportal-lasvegas.opendata.arcgis.com", "format": "ArcGIS dashboard", "machine_readable": true, "reachable_from_workspace": true, "years": "n/a", "update_frequency": "n/a", "notes": "Open Checkbook Dashboard; monthly investment reports.", "dataset_ids": ["5cbb1f8ddcb945479ee59743259839ea"]}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0",
+      "format": "ArcGIS feature service (query API, GeoJSON/JSON/CSV export through the Hub)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2019-FY2026",
+      "update_frequency": "frequent; the item says last updated Dec 11 2026",
+      "notes": "About 27.8 million rows. Fields: DEPARTMENT, VENDOR, EXPENDITURE_ACTIVITY_TYPE, FUND_TYPE, TRANSACTION_DATE, TRANSACTION_AMOUNT, FISCAL_MONTH, FISCAL_YEAR. Query with where/outFields/resultOffset or statistics; the service pages at its max record count. Also an Open Checkbook Dashboard (item 5cbb1f8ddcb945479ee59743259839ea).",
+      "dataset_ids": ["6740ebe7690d410294468aca67ee1b57"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Open_Budget/FeatureServer/0",
+      "format": "ArcGIS feature service; final budget books are also PDFs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "calendar-year stamps 2017 through 2025 in fiscal_year field (about 37,900 rows)",
+      "update_frequency": "annual; item says last updated 07 Aug 2025, so the newest year may lag",
+      "notes": "Fields: fiscal_year, function_, program, department, Type, Type_Detail, approved_amount, fund_type, exFund, ExpenseType. Final budget books: https://files.lasvegasnevada.gov/finance/2023-CLV-Final-Budget-Book.pdf and .../2024_Fiscal_Year/FY-24-CLV-Final-Budget-May-22-2023.pdf. Budget site http://budget.lasvegasnevada.gov/ did not respond.",
+      "dataset_ids": ["3a0698629a0c4e518958fe9fe26bcf4b"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.lasvegasnevada.gov/Business/Budget-Finance",
+      "format": "PDF tentative and final budgets",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2024 and later on the finance page",
+      "update_frequency": "annual",
+      "notes": "Fiscal year runs July-June. Nevada law requires a tentative budget to the state by April 15 and adoption by June (from general knowledge, not verified on the city page). Council hearings are on the city clerk site.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Employee_Compensation/FeatureServer/0",
+      "format": "ArcGIS feature service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "year-ending 2016-2025 (year-end stamps in the data)",
+      "update_frequency": "annual; item updated 2026-04-20; 41,491 rows",
+      "notes": "Fields include Person_Name, Organization, Job, Work_Group, Gross_Wages, Base_Salary, Longevity_Pay, Overtime, Other, PERS_Contributions, Year_Ending. Names are present, so aggregate by job and organization only.",
+      "dataset_ids": ["b70f465f81df4bda96ecefbd600215b4"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No grants dataset found on the portal in a keyword search. Not searched elsewhere.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Purchasing_Contracts__view/FeatureServer/0",
+      "format": "ArcGIS feature service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "awards since about 2019 (3,495 rows)",
+      "update_frequency": "item updated 2026-11-29",
+      "notes": "Fields: Project_Number, Project_Name, Supplier_Name, Award_Date, Termination_Date, Estimated_Project_Completion. No contract value field.",
+      "dataset_ids": ["ae1edcf4eb1d4ddbaebe25b350cb4953"]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found on city pages checked. Clark County Assessor and the Nevada Department of Taxation publish rates by taxing body.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Debt_Management_Policy-2025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "Debt management policy, quarterly investment reports and statements of finances on the finance page. CIP lives inside the budget books. Ratings not checked.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.lasvegasnevada.gov/Government/Departments/Finance",
+      "format": "PDF quarterly Statements of Finances",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 quarters on the page",
+      "update_frequency": "quarterly",
+      "notes": "Example: https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/2025_CLV_Statement_of_Finances-4th_Quarter.pdf.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://files.lasvegasnevada.gov/finance/2025%20Fiscal%20Year/CLV_Annual_Comprehensive_Financial_Report-2025-final-March-5-2026.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2018-2025 listed on the finance page",
+      "update_frequency": "annual",
+      "notes": "Redevelopment Agency report is separate (City-of-Las-Vegas-Redevelopment-Agency-Annual_Financial-Report-2025.pdf).",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendataportal-lasvegas.opendata.arcgis.com",
+      "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Feature services sit under https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://opendataportal-lasvegas.opendata.arcgis.com",
+      "format": "ArcGIS dashboard",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Open Checkbook Dashboard; monthly investment reports.",
+      "dataset_ids": ["5cbb1f8ddcb945479ee59743259839ea"]
+    }
   },
   "summary": "Las Vegas has a strong ArcGIS open data set with a 27.8 million row checkbook, approved budget, employee compensation and contracts, all reachable."
 }

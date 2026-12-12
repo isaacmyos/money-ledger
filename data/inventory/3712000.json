@@ -4,18 +4,142 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No vendor payment dataset found in the open data portal (searches for checkbook, vendor, expenditure, procurement returned nothing). www.charlottenc.gov returns 403 to the workspace, so the finance pages could not be checked.", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/BudgetReport/MapServer/1", "format": "ArcGIS map service layer (query API, JSON)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2018-FY2023 only", "update_frequency": "item modified Nov 2026 but the newest fiscal year in it is FY2023", "notes": "46,174 rows; fields GL_String, Fund, Fund_Name, Department, Department_Name, Object_Name, Fiscal_Year, Amount. Amount basis (adopted vs actual) is not stated; confirm in the item description. Adopted budget books are on charlottenc.gov, blocked here.", "dataset_ids": ["840cfe9d7acc41db96345234dfd393cf"]},
-    "budget_proposed": {"exists": "unknown", "url": "https://www.charlottenc.gov/City-Government/Departments/Strategy-and-Budget", "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": "annual; fiscal year runs July-June, with a manager's proposal in spring and adoption in June (from general knowledge)", "notes": "charlottenc.gov returned 403 for every page tried.", "dataset_ids": []},
-    "payroll": {"exists": "yes", "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1", "format": "ArcGIS map service layer", "machine_readable": true, "reachable_from_workspace": true, "years": "multiple years and quarters (Year, Quarter fields)", "update_frequency": "item modified Nov 2026; 222,950 rows", "notes": "Fields: Name, Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Year, Quarter, Regular_or_Temp. Names present, so aggregate by Dept and Job_Title. Quarterly snapshots also give headcount.", "dataset_ids": ["2eaeb9bbc40c4bc6816170ba08e71021"]},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Portal has a Business Investment Grant layer (d9dd98b214cf41febaa85571ee9155b5) and several grant-eligibility area layers; no general grants-to-organizations list found.", "dataset_ids": ["d9dd98b214cf41febaa85571ee9155b5"]},
-    "contracts": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Nothing found on the portal. Procurement pages are on the blocked main site.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not on the city portal. Mecklenburg County sets the assessed values and publishes the rate book.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://data.charlottenc.gov", "format": "ArcGIS layers (map data only)", "machine_readable": true, "reachable_from_workspace": true, "years": "current", "update_frequency": "unknown", "notes": "Capital Improvement Projects points, polygons and lines layers (ids d75e62de4d2d4386a74878fcda598ced, ea8b335905c34e61b538af57a11b7a99, 68092ebca28d4b1f8fefaf388c7d99c6). Dollar amounts and debt schedules not checked.", "dataset_ids": ["d75e62de4d2d4386a74878fcda598ced", "ea8b335905c34e61b538af57a11b7a99", "68092ebca28d4b1f8fefaf388c7d99c6"]},
-    "revenue_detail": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Not found on the portal.", "dataset_ids": []},
-    "acfr": {"exists": "unknown", "url": "https://www.charlottenc.gov/City-Government/Departments/Finance", "format": "PDF", "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": "annual", "notes": "Site blocked (403); the URL is a best guess of the finance department page, not a verified ACFR link.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.charlottenc.gov", "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items); services at https://gis.charlottenc.gov/arcgis/rest/services/ODP", "machine_readable": true, "reachable_from_workspace": true, "years": "n/a", "update_frequency": "n/a", "notes": "Mostly geospatial data; the finance items are Budget Report and Employee Salaries.", "dataset_ids": []},
-    "other_notable": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Financial Management System Lien Data layer (107e93008cbc4430ad2a3afafa839a24) exists but is not spending data.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No vendor payment dataset found in the open data portal (searches for checkbook, vendor, expenditure, procurement returned nothing). www.charlottenc.gov returns 403 to the workspace, so the finance pages could not be checked.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/BudgetReport/MapServer/1",
+      "format": "ArcGIS map service layer (query API, JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2023 only",
+      "update_frequency": "item modified Nov 2026 but the newest fiscal year in it is FY2023",
+      "notes": "46,174 rows; fields GL_String, Fund, Fund_Name, Department, Department_Name, Object_Name, Fiscal_Year, Amount. Amount basis (adopted vs actual) is not stated; confirm in the item description. Adopted budget books are on charlottenc.gov, blocked here.",
+      "dataset_ids": ["840cfe9d7acc41db96345234dfd393cf"]
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.charlottenc.gov/City-Government/Departments/Strategy-and-Budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual; fiscal year runs July-June, with a manager's proposal in spring and adoption in June (from general knowledge)",
+      "notes": "charlottenc.gov returned 403 for every page tried.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/CityofCharlotteEmployeeSalaries/MapServer/1",
+      "format": "ArcGIS map service layer",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multiple years and quarters (Year, Quarter fields)",
+      "update_frequency": "item modified Nov 2026; 222,950 rows",
+      "notes": "Fields: Name, Unit, Dept, Job_Title, Annual_Rt, Full_or_Part_Time, Year, Quarter, Regular_or_Temp. Names present, so aggregate by Dept and Job_Title. Quarterly snapshots also give headcount.",
+      "dataset_ids": ["2eaeb9bbc40c4bc6816170ba08e71021"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Portal has a Business Investment Grant layer (d9dd98b214cf41febaa85571ee9155b5) and several grant-eligibility area layers; no general grants-to-organizations list found.",
+      "dataset_ids": ["d9dd98b214cf41febaa85571ee9155b5"]
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Nothing found on the portal. Procurement pages are on the blocked main site.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not on the city portal. Mecklenburg County sets the assessed values and publishes the rate book.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.charlottenc.gov",
+      "format": "ArcGIS layers (map data only)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "unknown",
+      "notes": "Capital Improvement Projects points, polygons and lines layers (ids d75e62de4d2d4386a74878fcda598ced, ea8b335905c34e61b538af57a11b7a99, 68092ebca28d4b1f8fefaf388c7d99c6). Dollar amounts and debt schedules not checked.",
+      "dataset_ids": [
+        "d75e62de4d2d4386a74878fcda598ced",
+        "ea8b335905c34e61b538af57a11b7a99",
+        "68092ebca28d4b1f8fefaf388c7d99c6"
+      ]
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found on the portal.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://www.charlottenc.gov/City-Government/Departments/Finance",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Site blocked (403); the URL is a best guess of the finance department page, not a verified ACFR link.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.charlottenc.gov",
+      "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items); services at https://gis.charlottenc.gov/arcgis/rest/services/ODP",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Mostly geospatial data; the finance items are Budget Report and Employee Salaries.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Financial Management System Lien Data layer (107e93008cbc4430ad2a3afafa839a24) exists but is not spending data.",
+      "dataset_ids": []
+    }
   },
   "summary": "Charlotte's portal has reachable employee salary data and a budget layer that stops at FY2023, but no checkbook was found and the main city site returns 403."
 }

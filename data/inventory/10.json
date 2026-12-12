@@ -13,10 +13,7 @@
       "years": "FY2015-FY2027 (check dates 2014-07-10 to 2026-11-30)",
       "update_frequency": "monthly",
       "notes": "Fields: fiscal_year, fiscal_period, department, division, vendor, category, fund_type, check_number, check_date, amount. About 18.4 million rows. API: https://data.delaware.gov/resource/5s6n-7hpx.json (SoQL verified). Richer variant 'Delaware Checkbook Expenditure Details' adds fund, deptid, appropriation, account, program, scheduled code; FY2021-FY2027.",
-      "dataset_ids": [
-        "5s6n-7hpx",
-        "7bip-nb4g"
-      ]
+      "dataset_ids": ["5s6n-7hpx", "7bip-nb4g"]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -27,9 +24,7 @@
       "years": "FY2016-present (expense and position budgets)",
       "update_frequency": "annual (dataset last updated 2025-07-31; check whether FY2027 is loaded)",
       "notes": "Annual Appropriated Expense and Positions Budgets: fields fiscalyear, budgettype (EXP/POS), deptid, department, apu, ipu, appropriation, fund, amount. FY2027 Operating Budget Act is SB 335 (signed 2026-06-30), PDF.",
-      "dataset_ids": [
-        "2fby-ie7g"
-      ]
+      "dataset_ids": ["2fby-ie7g"]
     },
     "budget_proposed": {
       "exists": "yes",
@@ -50,11 +45,7 @@
       "years": "school staff only",
       "update_frequency": "annual",
       "notes": "No state-employee pay dataset found in the portal catalog (searches for salary, payroll, employee, positions). The budget dataset 2fby-ie7g includes position (POS) counts by agency and appropriation, usable for headcount. Educator Average Salary (rv4m-vy79) and Educator Salary Distribution (5tvj-rx46) cover school staff only.",
-      "dataset_ids": [
-        "2fby-ie7g",
-        "rv4m-vy79",
-        "5tvj-rx46"
-      ]
+      "dataset_ids": ["2fby-ie7g", "rv4m-vy79", "5tvj-rx46"]
     },
     "grants": {
       "exists": "partial",
@@ -65,10 +56,7 @@
       "years": "FY2021-FY2027",
       "update_frequency": "monthly",
       "notes": "No dedicated state grants dataset found; grants appear as checkbook payments (category field in 5s6n-7hpx). ARP reporting datasets (ee9q-vja8 budgets, e2rw-zi3s expenses) list pandemic-funds awards.",
-      "dataset_ids": [
-        "ee9q-vja8",
-        "e2rw-zi3s"
-      ]
+      "dataset_ids": ["ee9q-vja8", "e2rw-zi3s"]
     },
     "contracts": {
       "exists": "yes",
@@ -79,12 +67,7 @@
       "years": "current and archived contracts",
       "update_frequency": "weekly (spend monthly)",
       "notes": "Current Contracts xxed-9nm8 (number, title, agency, UNSPSC, effective/expiration dates, URL), Archived Contracts ey64-me86, Statewide Central Contract Spend sifm-293u and Central Contract Line Item Spend 75y3-eci7 (vendor, total_spend by month). Award dollar values are in the spend datasets, not the contract list. Source portal: https://mmp.delaware.gov/Contracts/",
-      "dataset_ids": [
-        "xxed-9nm8",
-        "ey64-me86",
-        "sifm-293u",
-        "75y3-eci7"
-      ]
+      "dataset_ids": ["xxed-9nm8", "ey64-me86", "sifm-293u", "75y3-eci7"]
     },
     "property_tax": {
       "exists": "no",
@@ -115,10 +98,7 @@
       "years": "FY2015-FY2027",
       "update_frequency": "annual/ongoing",
       "notes": "Revenue by category and fund (general, federal, capital, special) for state organizations including schools and higher education; fields fiscal_year, department, division, category, funds. Archived Revenue vedm-c2pc is the older version. Monthly tax collections by source were not found (Division of Revenue and DEFAC reports not checked).",
-      "dataset_ids": [
-        "it4a-m3yd",
-        "vedm-c2pc"
-      ]
+      "dataset_ids": ["it4a-m3yd", "vedm-c2pc"]
     },
     "acfr": {
       "exists": "yes",

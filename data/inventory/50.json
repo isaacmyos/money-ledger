@@ -24,7 +24,10 @@
       "years": "JFO shows FY2025-FY2028 with a View Budgets by Department tool; archive at https://finance.vermont.gov/reports-and-publications/archive",
       "update_frequency": "annual (plus mid-year Budget Adjustment)",
       "notes": "The Excel AFDETA (appropriation detail by department, fund and line) is the best structured source. Page loads; JFO appropriations page failed a curl once (000) so retry. The Socrata portal only has a 2015 budget dataset (ta3d-fnef).",
-      "ids": ["https://finance.vermont.gov/sites/finance/files/documents/FY27%20Gov%20Rec%20AFDETA%201.22.26.pdf", "ta3d-fnef (2015 Budget Data)"]
+      "ids": [
+        "https://finance.vermont.gov/sites/finance/files/documents/FY27%20Gov%20Rec%20AFDETA%201.22.26.pdf",
+        "ta3d-fnef (2015 Budget Data)"
+      ]
     },
     "budget_proposed": {
       "exists": "yes",
@@ -35,7 +38,9 @@
       "years": "FY2027 Governor's recommended budget (January 2026) and FY2027 Budget Adjustment; FY2028 not yet posted",
       "update_frequency": "annual; the Governor's recommended budget comes out in January",
       "notes": "The FY2028 recommendation is expected in January 2027. Public Budget Forum page: http://finance.vermont.gov/budget/public-forum. Revenue targets at https://spotlight.vermont.gov/revenue-results-and-targets.",
-      "ids": ["https://finance.vermont.gov/sites/finance/files/documents/FY2027%20Budget%20Summary%20FINAL.pdf"]
+      "ids": [
+        "https://finance.vermont.gov/sites/finance/files/documents/FY2027%20Budget%20Summary%20FINAL.pdf"
+      ]
     },
     "payroll": {
       "exists": "yes",
@@ -46,7 +51,13 @@
       "years": "current base salaries (as of 2026-11-25); total compensation FY2009-FY2026",
       "update_frequency": "base salaries refreshed about monthly; total compensation annual/periodic",
       "notes": "jgqy-2smf fields: name, job_title, department, reg_temp, salary, salary_type, data_as_of. Total compensation has job_title, department, agency, pay, overtime, benefits and total_compensation. Files include names, so we must aggregate by title or department and never show individuals. Headcount = row count.",
-      "ids": ["jgqy-2smf", "g7qe-dtz3 (FY2025-2026)", "2is8-zt8g (FY2020-2024)", "69uf-6qeu (FY2015-2019)", "dbyi-rak2 (FY2009-2014)"]
+      "ids": [
+        "jgqy-2smf",
+        "g7qe-dtz3 (FY2025-2026)",
+        "2is8-zt8g (FY2020-2024)",
+        "69uf-6qeu (FY2015-2019)",
+        "dbyi-rak2 (FY2009-2014)"
+      ]
     },
     "grants": {
       "exists": "yes",
@@ -57,7 +68,11 @@
       "years": "through FY2025 (updated 2026-01-29)",
       "update_frequency": "annual",
       "notes": "Fields: granting_department, grant_number, grant_description, funding_source, cfda, start_date, end_date, fiscal_year_issued, award_amount, grantee_name and address. ARPA subaward datasets updated 2026-12-01.",
-      "ids": ["xifk-zskz", "v4au-zxb7 (ARPA subaward expenditures)", "tjqt-jdvd (ARPA subaward information)"]
+      "ids": [
+        "xifk-zskz",
+        "v4au-zxb7 (ARPA subaward expenditures)",
+        "tjqt-jdvd (ARPA subaward information)"
+      ]
     },
     "contracts": {
       "exists": "yes",
@@ -68,7 +83,10 @@
       "years": "FY2014-FY2026",
       "update_frequency": "annual",
       "notes": "Contracts for Service by fiscal year. The Socrata copies on data.vermont.gov are stale (updated 2017 and 2024), so use the Spotlight page for current years.",
-      "ids": ["gxma-s4gw (2014 to present, last updated 2017)", "dz5q-8uqb (Executed Contracts for Service, 2024)"]
+      "ids": [
+        "gxma-s4gw (2014 to present, last updated 2017)",
+        "dz5q-8uqb (Executed Contracts for Service, 2024)"
+      ]
     },
     "property_tax": {
       "exists": "partial",

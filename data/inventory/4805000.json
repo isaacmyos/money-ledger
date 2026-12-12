@@ -13,7 +13,14 @@
       "years": "FY2009 through FY2027 (FY2027 partial; fiscal year starts Oct 1)",
       "update_frequency": "weekly or better (rows updated 2026-12-07)",
       "notes": "Austin Finance Online eCheckbook flat file, about 2.16M rows. Fields include fy_dc, per_cd, dept_cd/dept_nm, fund_cd/fund_nm, div, gp, ocat_cd/ocat_nm, obj_cd/obj_nm, lgl_nm (payee legal name), vend_cust_cd, comm_cd/comm_dscr, chk_eft_iss_dt, amount, cal_year, cal_month. Has agency, payee, category/object and date, so it matches the Minnesota checkbook shape. Per-category filtered views exist. Companion: P-card transactions qtgj-aaqy (City Purchasing Card Transactions).",
-      "ids": ["8c6z-qnmj", "eqas-3yai (Commodities/Others view)", "k58w-wc5b (Capital Equipment view)", "s78c-gi5b (Contractual Services view)", "567b-4d24 (column definitions)", "qtgj-aaqy (purchasing card)"]
+      "ids": [
+        "8c6z-qnmj",
+        "eqas-3yai (Commodities/Others view)",
+        "k58w-wc5b (Capital Equipment view)",
+        "s78c-gi5b (Contractual Services view)",
+        "567b-4d24 (column definitions)",
+        "qtgj-aaqy (purchasing card)"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -24,7 +31,13 @@
       "years": "Expense Open Budget has fy 2022 to 2028 (about 251,700 rows); program budget vs expense raw data is current year",
       "update_frequency": "daily to monthly",
       "notes": "Expense Open Budget fields: fy, dept, fund, division, group, unit, obj_cat, obj_cd, obj_desc, act (actual), bud (budget), cye (current year estimate). Revenue Open Budget 5rhv-xasu. Program Budget Operating Budget vs Expense g5k8-8sud has department, fund, program, activity, unit, expense code with budget and expenditures by quarter (about 58k rows). Open Budget ATX front end at https://budget.austintexas.gov. Not verified which rows are adopted versus proposed; check the fy 2027/2028 rows before use.",
-      "ids": ["yeeq-kk6v", "5rhv-xasu", "g5k8-8sud", "ad5y-pg42 (capital)", "du7k-5nxt (program codes)"]
+      "ids": [
+        "yeeq-kk6v",
+        "5rhv-xasu",
+        "g5k8-8sud",
+        "ad5y-pg42 (capital)",
+        "du7k-5nxt (program codes)"
+      ]
     },
     "budget_proposed": {
       "exists": "unknown",

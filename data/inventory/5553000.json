@@ -4,18 +4,145 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://stories.opengov.com/milwaukee/published/T2SmXmV8p", "format": "OpenGov Stories dashboard (no bulk file seen)", "machine_readable": false, "reachable_from_workspace": true, "years": "vendor payments for fiscal years 2022-2025 per the page text", "update_frequency": "unknown (CKAN record updated 2025-02-24)", "notes": "City of Milwaukee Open Checkbook, contact checkbook@milwaukee.gov. The page loads (HTTP 200) but is a JavaScript dashboard; whether OpenGov exposes a CSV export or an API was not determined. Listed on the open data portal as dataset city-of-milwaukee-open-checkbook (resource 2e7b97f6-bfd4-4a07-9bc6-f36f6c50ce8f, no datastore).", "dataset_ids": ["city-of-milwaukee-open-checkbook"]},
-    "budget_enacted": {"exists": "yes", "url": "https://city.milwaukee.gov/Budget", "format": "PDF/web (not verified)", "machine_readable": false, "reachable_from_workspace": false, "years": "unknown", "update_frequency": "annual", "notes": "city.milwaukee.gov and milwaukee.gov return 403 to the workspace, so the Budget Office pages could not be read. The open data portal only has Budget Office Visualizations (2014-2018 budget and personnel trends; dataset budget-office-visualizations) and ACFRs. Builders should use a browser for the Budget and Management Division pages.", "dataset_ids": ["budget-office-visualizations"]},
-    "budget_proposed": {"exists": "unknown", "url": "https://city.milwaukee.gov/Budget", "format": "unknown", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "annual", "notes": "Blocked (403). Milwaukee's usual cycle is a mayoral proposal in late September, Common Council Finance and Personnel Committee hearings, and adoption in November, but this was not confirmed for the 2027 budget.", "dataset_ids": []},
-    "payroll": {"exists": "yes", "url": "https://data.milwaukee.gov/dataset/city-employee-salary-data", "format": "CSV with datastore API (CKAN); 2023 file is XLS", "machine_readable": true, "reachable_from_workspace": true, "years": "2019-2025 (one resource per year)", "update_frequency": "annual (updated 2026-03-19)", "notes": "2025 resource 562e3c33-d7c0-4fa2-b7da-6aa31026ae53 has 9,057 rows. Fields: Name, Department, Dept ID, Start Date, Termination Date, Effective Date, Job Code, Job Title, Full/Part, Hourly Rate, Total Gross, Overtime Premium, Overtime Regular, Compensatory Time, Sick Leave Payout, Vacation Leave Payout. Includes names, so aggregate by department and job title only. Other year resource IDs: 2019 d4398684-4ffe-4cc7-b8ee-6c989d3f2b74, 2020 2e2a7235-707e-41f5-bf72-c9472d24bb76, 2021 0dfac0ef-195f-40d6-9010-5250f89ac414, 2022 3e661c2e-032e-4e5e-9500-a63829f583ce, 2024 ad9eb8bd-8620-4837-9aee-9d11b41bcaeb. Column names differ between years.", "dataset_ids": ["city-employee-salary-data (package 95905131-8293-4d4c-92c3-2d59cda7f29d)"]},
-    "grants": {"exists": "unknown", "url": "https://data.milwaukee.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No grants dataset in the portal's 197 packages.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "https://data.milwaukee.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No contracts dataset in the portal. City Purchasing pages are on the blocked city.milwaukee.gov domain.", "dataset_ids": []},
-    "property_tax": {"exists": "yes", "url": "https://data.milwaukee.gov/dataset/tax-data-by-county", "format": "CSV and PDF (CKAN)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "annual", "notes": "Datasets: tax-data-by-county, assessment-data-by-county-by-class, assessment-data-summary, delinquent-real-estate-tax-accounts, delinquent-personal-property-tax-accounts, tax-incremental-districts-tid, tax-incremental-district-value-history, and the MPROP parcel file (mprop, historical-master-property-file). These look like Wisconsin Department of Revenue style tables across counties, so check whether they cover Milwaukee's levy and rates.", "dataset_ids": ["tax-data-by-county", "assessment-data-summary", "assessment-data-by-county-by-class", "tax-incremental-districts-tid", "tax-incremental-district-value-history", "mprop"]},
-    "capital_debt": {"exists": "unknown", "url": "https://city.milwaukee.gov/Budget", "format": "unknown", "machine_readable": false, "reachable_from_workspace": false, "years": "", "update_frequency": "", "notes": "Capital improvement plan and debt are in the budget book and ACFR; the city site is blocked from the workspace.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://data.milwaukee.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No revenue dataset found.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://data.milwaukee.gov/dataset/annual-comprehensive-financial-report", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "2000-2022 on the portal (CAFR to 2020, ACFR 2021 and 2022)", "update_frequency": "annual, but the portal lags (last update 2023-08-08)", "notes": "Example: https://data.milwaukee.gov/dataset/b4a2d6be-3736-43a3-a05c-40aad258be30/resource/3ed7f6c2-ea56-45d9-8769-6b110322dc86/download/acfr-2022.pdf. Newer ACFRs (2023-2025) presumably on the Comptroller site, which is blocked.", "dataset_ids": ["annual-comprehensive-financial-report"]},
-    "open_data_portal": {"exists": "yes", "url": "https://data.milwaukee.gov", "format": "CKAN (API https://data.milwaukee.gov/api/3/action/package_search)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "197 packages. Salary resources have datastore_active true, so datastore_search works.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://data.milwaukee.gov/dataset/budget-office-visualizations", "format": "visualizations/CSV", "machine_readable": false, "reachable_from_workspace": true, "years": "2014-2018", "update_frequency": "stale", "notes": "Old Budget Office visualizations. Common Council legislation (Legistar) not checked.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://stories.opengov.com/milwaukee/published/T2SmXmV8p",
+      "format": "OpenGov Stories dashboard (no bulk file seen)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "vendor payments for fiscal years 2022-2025 per the page text",
+      "update_frequency": "unknown (CKAN record updated 2025-02-24)",
+      "notes": "City of Milwaukee Open Checkbook, contact checkbook@milwaukee.gov. The page loads (HTTP 200) but is a JavaScript dashboard; whether OpenGov exposes a CSV export or an API was not determined. Listed on the open data portal as dataset city-of-milwaukee-open-checkbook (resource 2e7b97f6-bfd4-4a07-9bc6-f36f6c50ce8f, no datastore).",
+      "dataset_ids": ["city-of-milwaukee-open-checkbook"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://city.milwaukee.gov/Budget",
+      "format": "PDF/web (not verified)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "city.milwaukee.gov and milwaukee.gov return 403 to the workspace, so the Budget Office pages could not be read. The open data portal only has Budget Office Visualizations (2014-2018 budget and personnel trends; dataset budget-office-visualizations) and ACFRs. Builders should use a browser for the Budget and Management Division pages.",
+      "dataset_ids": ["budget-office-visualizations"]
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://city.milwaukee.gov/Budget",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "Blocked (403). Milwaukee's usual cycle is a mayoral proposal in late September, Common Council Finance and Personnel Committee hearings, and adoption in November, but this was not confirmed for the 2027 budget.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.milwaukee.gov/dataset/city-employee-salary-data",
+      "format": "CSV with datastore API (CKAN); 2023 file is XLS",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2019-2025 (one resource per year)",
+      "update_frequency": "annual (updated 2026-03-19)",
+      "notes": "2025 resource 562e3c33-d7c0-4fa2-b7da-6aa31026ae53 has 9,057 rows. Fields: Name, Department, Dept ID, Start Date, Termination Date, Effective Date, Job Code, Job Title, Full/Part, Hourly Rate, Total Gross, Overtime Premium, Overtime Regular, Compensatory Time, Sick Leave Payout, Vacation Leave Payout. Includes names, so aggregate by department and job title only. Other year resource IDs: 2019 d4398684-4ffe-4cc7-b8ee-6c989d3f2b74, 2020 2e2a7235-707e-41f5-bf72-c9472d24bb76, 2021 0dfac0ef-195f-40d6-9010-5250f89ac414, 2022 3e661c2e-032e-4e5e-9500-a63829f583ce, 2024 ad9eb8bd-8620-4837-9aee-9d11b41bcaeb. Column names differ between years.",
+      "dataset_ids": ["city-employee-salary-data (package 95905131-8293-4d4c-92c3-2d59cda7f29d)"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://data.milwaukee.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No grants dataset in the portal's 197 packages.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://data.milwaukee.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No contracts dataset in the portal. City Purchasing pages are on the blocked city.milwaukee.gov domain.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://data.milwaukee.gov/dataset/tax-data-by-county",
+      "format": "CSV and PDF (CKAN)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "Datasets: tax-data-by-county, assessment-data-by-county-by-class, assessment-data-summary, delinquent-real-estate-tax-accounts, delinquent-personal-property-tax-accounts, tax-incremental-districts-tid, tax-incremental-district-value-history, and the MPROP parcel file (mprop, historical-master-property-file). These look like Wisconsin Department of Revenue style tables across counties, so check whether they cover Milwaukee's levy and rates.",
+      "dataset_ids": [
+        "tax-data-by-county",
+        "assessment-data-summary",
+        "assessment-data-by-county-by-class",
+        "tax-incremental-districts-tid",
+        "tax-incremental-district-value-history",
+        "mprop"
+      ]
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://city.milwaukee.gov/Budget",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Capital improvement plan and debt are in the budget book and ACFR; the city site is blocked from the workspace.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://data.milwaukee.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No revenue dataset found.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://data.milwaukee.gov/dataset/annual-comprehensive-financial-report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2000-2022 on the portal (CAFR to 2020, ACFR 2021 and 2022)",
+      "update_frequency": "annual, but the portal lags (last update 2023-08-08)",
+      "notes": "Example: https://data.milwaukee.gov/dataset/b4a2d6be-3736-43a3-a05c-40aad258be30/resource/3ed7f6c2-ea56-45d9-8769-6b110322dc86/download/acfr-2022.pdf. Newer ACFRs (2023-2025) presumably on the Comptroller site, which is blocked.",
+      "dataset_ids": ["annual-comprehensive-financial-report"]
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.milwaukee.gov",
+      "format": "CKAN (API https://data.milwaukee.gov/api/3/action/package_search)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "197 packages. Salary resources have datastore_active true, so datastore_search works.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.milwaukee.gov/dataset/budget-office-visualizations",
+      "format": "visualizations/CSV",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2014-2018",
+      "update_frequency": "stale",
+      "notes": "Old Budget Office visualizations. Common Council legislation (Legistar) not checked.",
+      "dataset_ids": []
+    }
   },
   "summary": "Milwaukee has machine-readable employee pay (2019-2025) and an OpenGov open checkbook for FY2022-2025, but its budget pages are blocked from the workspace and need a browser."
 }

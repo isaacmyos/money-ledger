@@ -4,18 +4,138 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": "https://newarknj.opengov.com/transparency", "format": "OpenGov Transparency Portal (interactive charts of budget and actuals)", "machine_readable": false, "reachable_from_workspace": true, "years": "not verified (the page loads as a JavaScript app)", "update_frequency": "unknown", "notes": "The portal page loads but its data is behind a JavaScript app with no public API found (a guessed API path returned 404). Whether it shows payee-level payments is unconfirmed; builders should open it in a browser.", "dataset_ids": []},
-    "budget_enacted": {"exists": "unknown", "url": "https://newarknj.opengov.com/transparency", "format": "OpenGov portal and PDF budget books on newarknj.gov", "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": "annual", "notes": "www.newarknj.gov returns 403 to the workspace, so the budget book pages were not seen. New Jersey's Division of Local Government Services (state) also posts municipal budgets; not checked.", "dataset_ids": []},
-    "budget_proposed": {"exists": "unknown", "url": "https://www.newarknj.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Main site blocked (403). Timeline not verified.", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Not found. The data.newarknj.gov site is a Tableau Server and its listing needs a login.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Not found.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Not found.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not found on reachable pages. The state's municipal tax rate data (NJ Division of Taxation) covers Newark; not checked.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": null, "notes": "Not found. NJ municipalities file annual debt statements with the state.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://newarknj.opengov.com/transparency", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Possibly in the OpenGov portal; unconfirmed.", "dataset_ids": []},
-    "acfr": {"exists": "unknown", "url": null, "format": "PDF", "machine_readable": false, "reachable_from_workspace": false, "years": null, "update_frequency": "annual", "notes": "Not located; city site blocked. New Jersey municipalities file an Annual Financial Statement and audit with the state, so check the state's local government pages.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.newarknj.gov", "format": "Tableau Server data hub (no bulk download or API found)", "machine_readable": false, "reachable_from_workspace": true, "years": "n/a", "update_frequency": "n/a", "notes": "The REST API answered 401 without sign-in. Not scrapeable from the workspace.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://newarknj.opengov.com/transparency", "format": "OpenGov Transparency Portal", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Portal id newarknj; sections include City and Annual views.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://newarknj.opengov.com/transparency",
+      "format": "OpenGov Transparency Portal (interactive charts of budget and actuals)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "not verified (the page loads as a JavaScript app)",
+      "update_frequency": "unknown",
+      "notes": "The portal page loads but its data is behind a JavaScript app with no public API found (a guessed API path returned 404). Whether it shows payee-level payments is unconfirmed; builders should open it in a browser.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://newarknj.opengov.com/transparency",
+      "format": "OpenGov portal and PDF budget books on newarknj.gov",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "www.newarknj.gov returns 403 to the workspace, so the budget book pages were not seen. New Jersey's Division of Local Government Services (state) also posts municipal budgets; not checked.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.newarknj.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Main site blocked (403). Timeline not verified.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. The data.newarknj.gov site is a Tableau Server and its listing needs a login.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found on reachable pages. The state's municipal tax rate data (NJ Division of Taxation) covers Newark; not checked.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. NJ municipalities file annual debt statements with the state.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://newarknj.opengov.com/transparency",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Possibly in the OpenGov portal; unconfirmed.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Not located; city site blocked. New Jersey municipalities file an Annual Financial Statement and audit with the state, so check the state's local government pages.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.newarknj.gov",
+      "format": "Tableau Server data hub (no bulk download or API found)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "The REST API answered 401 without sign-in. Not scrapeable from the workspace.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://newarknj.opengov.com/transparency",
+      "format": "OpenGov Transparency Portal",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Portal id newarknj; sections include City and Annual views.",
+      "dataset_ids": []
+    }
   },
   "summary": "Newark's main site returns 403, its open data hub is a login-gated Tableau server, and only an OpenGov transparency portal of unconfirmed depth is reachable."
 }

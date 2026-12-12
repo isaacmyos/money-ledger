@@ -4,18 +4,139 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "partial", "url": "https://data.burlingtonvt.gov/pages/financial", "format": "ArcGIS Feature Service (Threshold Purchases)", "machine_readable": true, "reachable_from_workspace": true, "years": "current; 23 rows", "update_frequency": "irregular (updated 2025-07-16)", "notes": "No full vendor-payment ledger found. Threshold Purchases lists vendor, department, date and amount per fiscal year for purchases above a threshold only. Fields: ContractDate, DepartmentName, VendorName, AmountPerFiscalYear, ServiceDescription.", "dataset_ids": ["024eca045a5349dc8ac3c97c0c1076af"], "service_url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Threshold_Purchases/FeatureServer/0"},
-    "budget_enacted": {"exists": "yes", "url": "https://data.burlingtonvt.gov/pages/financial", "format": "ArcGIS Feature Service (account-level General Fund budget vs actual) plus PDF budget books", "machine_readable": true, "reachable_from_workspace": true, "years": "Fiscal years 2013-2026 (about 1,500-1,800 rows per year, 22,879 total)", "update_frequency": "frequent (UpdateDate field; item modified 2023 but data refreshed)", "notes": "Fields: GL_Account_Delimited, Account_Type (Revenue/Expense), Fund, Department, OrganizationDrescription, DetailDescription, Fiscal_Year, Actual, Budget, Amendments, Encumbrances, RunningActual. General Fund only per the title and the Financial Reports page, which says 8 reports exist (General Fund plus Airport, Water Resources, Church Street Marketplace, Traffic, CEDO, Insurance Funds, TIF, Retirement); only the General Fund one was found as a service. Revenue actuals are negative. Query: services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/General_Fund_Budget_by_Fiscal_Year/FeatureServer/0/query. PDF budget books by department for FY2006-FY2027 at https://www.burlingtonvt.gov/505/Budgets.", "dataset_ids": ["b6b19291b8f8474a9418bca1ab4e8d18"]},
-    "budget_proposed": {"exists": "yes", "url": "https://www.burlingtonvt.gov/1225/Fiscal-Year-2027-Budget", "format": "PDF by department (DocumentCenter)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2027 (July 1, 2026 to June 30, 2027) posted with City Council resolutions on the annual appropriation and tax assessment", "update_frequency": "annual", "notes": "Page includes Council resolutions for the FY27 appropriation and the property tax assessment, so FY27 appears adopted. Timeline dates were not on the page. FY27 capital plan PDFs: /DocumentCenter/View/12134 (FY27 general fund capital plan) and /DocumentCenter/View/12137 (FY28-32). The FY28 proposal cycle starts in spring 2027.", "dataset_ids": []},
-    "payroll": {"exists": "partial", "url": "https://data.burlingtonvt.gov", "format": "Hub page (City Workforce Demographics)", "machine_readable": false, "reachable_from_workspace": true, "years": "2023", "update_frequency": "irregular", "notes": "Workforce demographics page only; no salary dataset found in the Hub search for payroll, salary, wages. Personnel costs are available as expense accounts in the General Fund budget service (b6b19291...) by department, but not by job title.", "dataset_ids": ["276f8b76cba1408f85efa93cf488d5d7"]},
-    "grants": {"exists": "yes", "url": "https://data.burlingtonvt.gov", "format": "ArcGIS Feature Service (grants the City applies for, not grants it gives)", "machine_readable": true, "reachable_from_workspace": true, "years": "2024 snapshot; 15 rows", "update_frequency": "irregular (2024-01-04)", "notes": "Burlington Grants lists applications to funders (Grant_Program, Funder, Lead_Department, Project, Grant_Request, Match_Amount, Award_status), i.e. money the city receives. No dataset of grants the City gives to organizations was found.", "dataset_ids": ["27d1112674584809976fcaa15973d6c6"]},
-    "contracts": {"exists": "partial", "url": "https://data.burlingtonvt.gov", "format": "ArcGIS Feature Service (Threshold Purchases)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Same small dataset as in checkbook (23 rows). No full contract register found.", "dataset_ids": ["024eca045a5349dc8ac3c97c0c1076af"]},
-    "property_tax": {"exists": "yes", "url": "https://data.burlingtonvt.gov", "format": "ArcGIS Feature Service (Property Taxes) plus Council tax-assessment resolution PDFs", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "item modified 2026-05-21", "notes": "Item 016afc2fe93542d7a6705743fb89bdfb (Property Taxes, annual real estate property taxes); the FeatureServer root responded but layer 0 query returned an invalid URL, so the layer index and fields were not confirmed. Service root: https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Property_Taxes/FeatureServer. Rate resolutions are on each fiscal-year budget page.", "dataset_ids": ["016afc2fe93542d7a6705743fb89bdfb"]},
-    "capital_debt": {"exists": "yes", "url": "https://data.burlingtonvt.gov", "format": "Hub page (Capital Plan General Fund) and PDF capital plans", "machine_readable": false, "reachable_from_workspace": true, "years": "FY27-FY31 capital plan PDF: https://www.burlingtonvt.gov/DocumentCenter/View/10490", "update_frequency": "annual", "notes": "Hub page id 39660617489948cdb38c439559ebeec3. Penny for Parks Projects by Fiscal Year is also a feature service (c759889272514d0db9b0dea38849dcc4). Debt schedules and ratings not located.", "dataset_ids": ["39660617489948cdb38c439559ebeec3", "c759889272514d0db9b0dea38849dcc4"]},
-    "revenue_detail": {"exists": "yes", "url": "https://data.burlingtonvt.gov/pages/financial", "format": "same General Fund budget service (Account_Type = Revenue)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2013-FY2026", "update_frequency": "frequent", "notes": "Revenue accounts with budget and actual by fund and department.", "dataset_ids": ["b6b19291b8f8474a9418bca1ab4e8d18"]},
-    "acfr": {"exists": "yes", "url": "https://www.burlingtonvt.gov/199/Audit-Reports", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "not enumerated", "update_frequency": "annual", "notes": "Audit Reports page lists the audited financial statements; individual years not checked. Financial Reports page: https://www.burlingtonvt.gov/234/Financial-Reports.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.burlingtonvt.gov", "format": "ArcGIS Hub (search API: /api/search/v1/collections/all/items?q=)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Org services host services1.arcgis.com/1bO0c7PxQdsGidPK; city GIS host maps.burlingtonvt.gov.", "dataset_ids": ["44d26d8de1524dedbea3f4f8b360dddb (Financial hub page)"]},
-    "other_notable": {"exists": "yes", "url": "https://data.burlingtonvt.gov/pages/financial", "format": "Hub financial reports page", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Financial Reports page says the Mayor and Board of Finance track revenue and spending against budget in 8 reports, which may be refreshed monthly. Many city pages (burlingtonvt.gov/Budget style paths) return 404; use the numbered paths (/505/Budgets, /197/Finance-Budgets, /207/Financial-Policies).", "dataset_ids": []}
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://data.burlingtonvt.gov/pages/financial",
+      "format": "ArcGIS Feature Service (Threshold Purchases)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current; 23 rows",
+      "update_frequency": "irregular (updated 2025-07-16)",
+      "notes": "No full vendor-payment ledger found. Threshold Purchases lists vendor, department, date and amount per fiscal year for purchases above a threshold only. Fields: ContractDate, DepartmentName, VendorName, AmountPerFiscalYear, ServiceDescription.",
+      "dataset_ids": ["024eca045a5349dc8ac3c97c0c1076af"],
+      "service_url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Threshold_Purchases/FeatureServer/0"
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov/pages/financial",
+      "format": "ArcGIS Feature Service (account-level General Fund budget vs actual) plus PDF budget books",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Fiscal years 2013-2026 (about 1,500-1,800 rows per year, 22,879 total)",
+      "update_frequency": "frequent (UpdateDate field; item modified 2023 but data refreshed)",
+      "notes": "Fields: GL_Account_Delimited, Account_Type (Revenue/Expense), Fund, Department, OrganizationDrescription, DetailDescription, Fiscal_Year, Actual, Budget, Amendments, Encumbrances, RunningActual. General Fund only per the title and the Financial Reports page, which says 8 reports exist (General Fund plus Airport, Water Resources, Church Street Marketplace, Traffic, CEDO, Insurance Funds, TIF, Retirement); only the General Fund one was found as a service. Revenue actuals are negative. Query: services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/General_Fund_Budget_by_Fiscal_Year/FeatureServer/0/query. PDF budget books by department for FY2006-FY2027 at https://www.burlingtonvt.gov/505/Budgets.",
+      "dataset_ids": ["b6b19291b8f8474a9418bca1ab4e8d18"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.burlingtonvt.gov/1225/Fiscal-Year-2027-Budget",
+      "format": "PDF by department (DocumentCenter)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (July 1, 2026 to June 30, 2027) posted with City Council resolutions on the annual appropriation and tax assessment",
+      "update_frequency": "annual",
+      "notes": "Page includes Council resolutions for the FY27 appropriation and the property tax assessment, so FY27 appears adopted. Timeline dates were not on the page. FY27 capital plan PDFs: /DocumentCenter/View/12134 (FY27 general fund capital plan) and /DocumentCenter/View/12137 (FY28-32). The FY28 proposal cycle starts in spring 2027.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "Hub page (City Workforce Demographics)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2023",
+      "update_frequency": "irregular",
+      "notes": "Workforce demographics page only; no salary dataset found in the Hub search for payroll, salary, wages. Personnel costs are available as expense accounts in the General Fund budget service (b6b19291...) by department, but not by job title.",
+      "dataset_ids": ["276f8b76cba1408f85efa93cf488d5d7"]
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "ArcGIS Feature Service (grants the City applies for, not grants it gives)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2024 snapshot; 15 rows",
+      "update_frequency": "irregular (2024-01-04)",
+      "notes": "Burlington Grants lists applications to funders (Grant_Program, Funder, Lead_Department, Project, Grant_Request, Match_Amount, Award_status), i.e. money the city receives. No dataset of grants the City gives to organizations was found.",
+      "dataset_ids": ["27d1112674584809976fcaa15973d6c6"]
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "ArcGIS Feature Service (Threshold Purchases)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Same small dataset as in checkbook (23 rows). No full contract register found.",
+      "dataset_ids": ["024eca045a5349dc8ac3c97c0c1076af"]
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "ArcGIS Feature Service (Property Taxes) plus Council tax-assessment resolution PDFs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "item modified 2026-05-21",
+      "notes": "Item 016afc2fe93542d7a6705743fb89bdfb (Property Taxes, annual real estate property taxes); the FeatureServer root responded but layer 0 query returned an invalid URL, so the layer index and fields were not confirmed. Service root: https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Property_Taxes/FeatureServer. Rate resolutions are on each fiscal-year budget page.",
+      "dataset_ids": ["016afc2fe93542d7a6705743fb89bdfb"]
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "Hub page (Capital Plan General Fund) and PDF capital plans",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY27-FY31 capital plan PDF: https://www.burlingtonvt.gov/DocumentCenter/View/10490",
+      "update_frequency": "annual",
+      "notes": "Hub page id 39660617489948cdb38c439559ebeec3. Penny for Parks Projects by Fiscal Year is also a feature service (c759889272514d0db9b0dea38849dcc4). Debt schedules and ratings not located.",
+      "dataset_ids": ["39660617489948cdb38c439559ebeec3", "c759889272514d0db9b0dea38849dcc4"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov/pages/financial",
+      "format": "same General Fund budget service (Account_Type = Revenue)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2013-FY2026",
+      "update_frequency": "frequent",
+      "notes": "Revenue accounts with budget and actual by fund and department.",
+      "dataset_ids": ["b6b19291b8f8474a9418bca1ab4e8d18"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.burlingtonvt.gov/199/Audit-Reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "not enumerated",
+      "update_frequency": "annual",
+      "notes": "Audit Reports page lists the audited financial statements; individual years not checked. Financial Reports page: https://www.burlingtonvt.gov/234/Financial-Reports.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov",
+      "format": "ArcGIS Hub (search API: /api/search/v1/collections/all/items?q=)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Org services host services1.arcgis.com/1bO0c7PxQdsGidPK; city GIS host maps.burlingtonvt.gov.",
+      "dataset_ids": ["44d26d8de1524dedbea3f4f8b360dddb (Financial hub page)"]
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.burlingtonvt.gov/pages/financial",
+      "format": "Hub financial reports page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Financial Reports page says the Mayor and Board of Finance track revenue and spending against budget in 8 reports, which may be refreshed monthly. Many city pages (burlingtonvt.gov/Budget style paths) return 404; use the numbered paths (/505/Budgets, /197/Finance-Budgets, /207/Financial-Policies).",
+      "dataset_ids": []
+    }
   },
   "summary": "Burlington has a strong ArcGIS account-level General Fund budget-versus-actual service (FY2013-FY2026) but only tiny checkbook, contract and grants datasets and no payroll file."
 }

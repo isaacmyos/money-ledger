@@ -4,18 +4,137 @@
   "kind": "state",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "yes", "url": "https://open.alabama.gov/spending_checkbook.aspx", "format": "HTML search with report/Excel export of each search result; no bulk file or API seen", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2017-FY2027 (11 years)", "update_frequency": "nightly Tue-Sat", "notes": "Searchable by category, payee and agency with drill-down. Builders would need to script the ASP.NET form or export per agency/year. Agency drill-down at https://open.alabama.gov/Checkbook/Agency.", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://budget.alabama.gov/appropriation_bills/", "format": "PDF (enacted FY27 General Fund and Education Trust Fund appropriation bills)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2027 current; older bills on same site", "update_frequency": "annual", "notes": "Bills are text PDFs listing appropriations by agency/fund. Files: https://budget.alabama.gov/wp-content/uploads/2026/04/Enacted-FY27-GF-Appropriation-Bill.pdf and .../Enacted-FY27-ETF-Appropriation-Bill.pdf. Other documents at https://budget.alabama.gov/budget_documents/.", "dataset_ids": []},
-    "budget_proposed": {"exists": "yes", "url": "https://budget.alabama.gov/executive_budget_document/", "format": "PDF (Governor's recommended budget documents, FY2005-FY2027)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2005-FY2027", "update_frequency": "annual, posted Jan-Feb before session", "notes": "Process timeline (session dates, hearings) not extracted; Executive Budget Office has an events calendar at https://budget.alabama.gov/events/. Legislature site https://alison.legislature.state.al.us/ is reachable for bill tracking.", "dataset_ids": []},
-    "payroll": {"exists": "partial", "url": "https://open.alabama.gov/payrolltransactions.aspx", "format": "HTML report (payroll transactions); open.alabama.gov/payroll.aspx redirects", "machine_readable": false, "reachable_from_workspace": true, "years": "unknown", "update_frequency": "unknown", "notes": "Per prior verification, no pay search by job title was found; payroll transactions report is searchable by category, payee and agency only. Headcount not found. Needs browser check for export options.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": null, "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No state-grant recipient list located; grants appear only as payments in the checkbook.", "dataset_ids": []},
-    "contracts": {"exists": "partial", "url": "https://open.alabama.gov/contracts.aspx", "format": "HTML", "machine_readable": false, "reachable_from_workspace": true, "years": "unknown", "update_frequency": "unknown", "notes": "Open Alabama links a contracts page and a contingency fee contracts page (https://open.alabama.gov/contingencyfeecontracts.aspx); no general statewide contract-award database located.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": "https://revenue.alabama.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Not examined in depth; Alabama levies a small state property tax (mostly local). Department of Revenue site reachable.", "dataset_ids": []},
-    "capital_debt": {"exists": "partial", "url": "https://treasury.alabama.gov/", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Treasury and ACFR cover debt; ACFR debt notes are the reliable source. Capital plan and ratings not examined.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://revenue.alabama.gov/", "format": null, "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "Monthly tax collections report not located in this pass.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://comptroller.alabama.gov/wp-content/uploads/2026/03/ACFR-2025.Alabama.pdf", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2025 latest (year ended 2025-09-30); unmodified opinion", "update_frequency": "annual (March)", "notes": "Comptroller site https://comptroller.alabama.gov/ reachable.", "dataset_ids": []},
-    "open_data_portal": {"exists": "no", "url": "https://open.alabama.gov/", "format": "custom ASP.NET transparency site, no Socrata/CKAN catalog", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "No state open data catalog found.", "dataset_ids": []},
-    "other_notable": {"exists": "yes", "url": "https://alison.legislature.state.al.us/", "format": "HTML", "machine_readable": false, "reachable_from_workspace": true, "years": null, "update_frequency": null, "notes": "ALISON legislative system; Federal Audit Clearinghouse single audit FY2025 filed 2026-06-26. LFO (lfo.alabama.gov) was not reachable from the workspace."}
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://open.alabama.gov/spending_checkbook.aspx",
+      "format": "HTML search with report/Excel export of each search result; no bulk file or API seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2017-FY2027 (11 years)",
+      "update_frequency": "nightly Tue-Sat",
+      "notes": "Searchable by category, payee and agency with drill-down. Builders would need to script the ASP.NET form or export per agency/year. Agency drill-down at https://open.alabama.gov/Checkbook/Agency.",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.alabama.gov/appropriation_bills/",
+      "format": "PDF (enacted FY27 General Fund and Education Trust Fund appropriation bills)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 current; older bills on same site",
+      "update_frequency": "annual",
+      "notes": "Bills are text PDFs listing appropriations by agency/fund. Files: https://budget.alabama.gov/wp-content/uploads/2026/04/Enacted-FY27-GF-Appropriation-Bill.pdf and .../Enacted-FY27-ETF-Appropriation-Bill.pdf. Other documents at https://budget.alabama.gov/budget_documents/.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.alabama.gov/executive_budget_document/",
+      "format": "PDF (Governor's recommended budget documents, FY2005-FY2027)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2005-FY2027",
+      "update_frequency": "annual, posted Jan-Feb before session",
+      "notes": "Process timeline (session dates, hearings) not extracted; Executive Budget Office has an events calendar at https://budget.alabama.gov/events/. Legislature site https://alison.legislature.state.al.us/ is reachable for bill tracking.",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://open.alabama.gov/payrolltransactions.aspx",
+      "format": "HTML report (payroll transactions); open.alabama.gov/payroll.aspx redirects",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Per prior verification, no pay search by job title was found; payroll transactions report is searchable by category, payee and agency only. Headcount not found. Needs browser check for export options.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No state-grant recipient list located; grants appear only as payments in the checkbook.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://open.alabama.gov/contracts.aspx",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Open Alabama links a contracts page and a contingency fee contracts page (https://open.alabama.gov/contingencyfeecontracts.aspx); no general statewide contract-award database located.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://revenue.alabama.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not examined in depth; Alabama levies a small state property tax (mostly local). Department of Revenue site reachable.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://treasury.alabama.gov/",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Treasury and ACFR cover debt; ACFR debt notes are the reliable source. Capital plan and ratings not examined.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://revenue.alabama.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Monthly tax collections report not located in this pass.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://comptroller.alabama.gov/wp-content/uploads/2026/03/ACFR-2025.Alabama.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (year ended 2025-09-30); unmodified opinion",
+      "update_frequency": "annual (March)",
+      "notes": "Comptroller site https://comptroller.alabama.gov/ reachable.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://open.alabama.gov/",
+      "format": "custom ASP.NET transparency site, no Socrata/CKAN catalog",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No state open data catalog found.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://alison.legislature.state.al.us/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "ALISON legislative system; Federal Audit Clearinghouse single audit FY2025 filed 2026-06-26. LFO (lfo.alabama.gov) was not reachable from the workspace."
+    }
   },
   "summary": "Alabama has a nightly searchable checkbook and PDF budgets, but no bulk or API data, so builders must script exports."
 }

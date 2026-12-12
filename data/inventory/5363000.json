@@ -4,18 +4,153 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "no", "url": "https://data.seattle.gov", "format": "none found", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Searched the data.seattle.gov catalog (Socrata) for checkbook, payments, vendor, purchase, expenditure and spending; no vendor-payment dataset exists. Closest are the budget datasets and Technology/Neighborhood Matching Funds. Builders should ask the City whether vendor payments are published elsewhere (Seattle Purchasing and Contracting page https://www.seattle.gov/purchasing-and-contracting has bid and contract info only).", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://data.seattle.gov/d/8u2j-imqx", "format": "Socrata dataset (JSON/CSV via SODA API)", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2018-FY2028 (2027 and 2028 are the proposed biennium); 2026 adopted", "update_frequency": "annual (last updated 2026-09-22 with the 2027-2028 proposal)", "notes": "Operating budget columns: fiscal_year, service, department, program, fund, fund_type, expense_type, description, approved_amount. About 51,800 rows. Capital budget: columns fiscal_year, deptname, bclname, projecttitle, projectcode, fundname, amount (about 38,800 rows; fy2018-2022 rows are much heavier than 2023+ so check for a method change). Adopted-budget PDFs and archive by year at https://www.seattle.gov/city-budget-office/budget-archives. Open Budget site https://openbudget.seattle.gov (200). Check whether the rows for 2027-28 are the proposal or the adoption before labelling.", "dataset_ids": ["8u2j-imqx (operating)", "m6va-m4qe (capital)", "bsgq-948x (capital project details, 561 rows, last updated 2017)"]},
-    "budget_proposed": {"exists": "yes", "url": "https://www.seattle.gov/city-budget-office", "format": "PDF overview plus the same Socrata budget datasets", "machine_readable": true, "reachable_from_workspace": true, "years": "2027-2028 biennial proposal released 2026-09-22 by Mayor Wilson", "update_frequency": "annual (biennial, with a mid-biennial adjustment in off years)", "notes": "Overview PDF: https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/2027-2028Proposed%20Budget%20Overview.pdf. Mayor release: https://wilson.seattle.gov/2026/09/22/mayor-wilson-releases-2027-2028-proposed-budget-prioritizing-stability-safety-and-affordability/. As of this check the CBO page listed 2026 Adopted as the newest adopted budget, so council adoption of the 2027-2028 budget (normally late November) was not confirmed. Council hearing and vote dates were not found; see https://www.seattle.gov/city-budget-office/budget-archives for past cycles and the council budget pages.", "dataset_ids": ["8u2j-imqx", "m6va-m4qe"]},
-    "payroll": {"exists": "yes", "url": "https://data.seattle.gov/d/2khk-5ukd", "format": "Socrata dataset", "machine_readable": true, "reachable_from_workspace": true, "years": "current snapshot (updated 2026-11-23); 14,534 rows", "update_frequency": "periodic snapshot", "notes": "Columns: department, last_name, first_name, job_title, hourly_rate. It names individuals, so builders must aggregate to department and job title only. Hourly rate only, no gross pay or overtime. A companion dataset 5avq-r9hj, City of Seattle Staff Demographics, can supply headcount context. Operating budget dataset 8u2j-imqx may carry positions or salary expense types by program.", "dataset_ids": ["2khk-5ukd", "5avq-r9hj"]},
-    "grants": {"exists": "yes", "url": "https://data.seattle.gov/d/pr2n-4pn6", "format": "Socrata dataset", "machine_readable": true, "reachable_from_workspace": true, "years": "Neighborhood Matching Funds, updated 2026-04-14; Technology Matching Funds updated 2025-01-29", "update_frequency": "irregular", "notes": "Only matching-fund programs are on the portal. Wider grants given to organizations (human services contracts, arts) were not found as datasets.", "dataset_ids": ["pr2n-4pn6 (Neighborhood Matching Funds)", "6d4q-w9dv (Technology Matching Funds)"]},
-    "contracts": {"exists": "unknown", "url": "https://www.seattle.gov/purchasing-and-contracting", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No contracts dataset in the portal catalog. The City moved to a new procurement system and portal (see the FAQ under /purchasing-and-contracting/doing-business-with-the-city); awards may be searchable there but this was not checked.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": "https://www.seattle.gov/city-budget-office", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Property tax is levied for the City by King County; no levy or rate dataset on data.seattle.gov. Levy history probably sits in the budget book revenue sections and King County Assessor/Treasury data. Business and occupation tax rates: https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-taxes/tax-rates-and-classifications.", "dataset_ids": []},
-    "capital_debt": {"exists": "yes", "url": "https://data.seattle.gov/d/m6va-m4qe", "format": "Socrata dataset for capital budget (CIP); debt schedules in PDF budget books", "machine_readable": true, "reachable_from_workspace": true, "years": "FY2018-FY2028 capital budget", "update_frequency": "annual", "notes": "Capital budget rows by department, budget control level, project, fund. Debt service and bond ratings were not found as data; check adopted budget books and the City debt management pages (not located).", "dataset_ids": ["m6va-m4qe", "bsgq-948x"]},
-    "revenue_detail": {"exists": "unknown", "url": "https://www.seattle.gov/city-finance", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No revenue dataset found in the portal. The operating budget dataset may include revenue-type rows; check expense_type values. Revenue forecast reports are published by the Office of Economic and Revenue Forecasts (not checked).", "dataset_ids": []},
-    "acfr": {"exists": "unknown", "url": "https://www.seattle.gov/city-finance", "format": "PDF presumed", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "annual", "notes": "The ACFR URL was not found from the Finance and Administrative Services pages in the time spent (the city-finance page mostly links business taxes). Builders should look under FAS Accounting or Financial Reporting.", "dataset_ids": []},
-    "open_data_portal": {"exists": "yes", "url": "https://data.seattle.gov", "format": "Socrata (SODA API; catalog at https://api.us.socrata.com/api/catalog/v1?domains=data.seattle.gov)", "machine_readable": true, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Fully reachable with a browser User-Agent.", "dataset_ids": ["8u2j-imqx", "m6va-m4qe", "bsgq-948x", "2khk-5ukd", "5avq-r9hj", "pr2n-4pn6", "6d4q-w9dv"]},
-    "other_notable": {"exists": "yes", "url": "https://openbudget.seattle.gov", "format": "web app fed by the Socrata budget datasets", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Open Budget interactive site (operating and capital). City Auditor reports at https://www.seattle.gov/city-auditor. Budget archives back to 2001.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "no",
+      "url": "https://data.seattle.gov",
+      "format": "none found",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Searched the data.seattle.gov catalog (Socrata) for checkbook, payments, vendor, purchase, expenditure and spending; no vendor-payment dataset exists. Closest are the budget datasets and Technology/Neighborhood Matching Funds. Builders should ask the City whether vendor payments are published elsewhere (Seattle Purchasing and Contracting page https://www.seattle.gov/purchasing-and-contracting has bid and contract info only).",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.seattle.gov/d/8u2j-imqx",
+      "format": "Socrata dataset (JSON/CSV via SODA API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2028 (2027 and 2028 are the proposed biennium); 2026 adopted",
+      "update_frequency": "annual (last updated 2026-09-22 with the 2027-2028 proposal)",
+      "notes": "Operating budget columns: fiscal_year, service, department, program, fund, fund_type, expense_type, description, approved_amount. About 51,800 rows. Capital budget: columns fiscal_year, deptname, bclname, projecttitle, projectcode, fundname, amount (about 38,800 rows; fy2018-2022 rows are much heavier than 2023+ so check for a method change). Adopted-budget PDFs and archive by year at https://www.seattle.gov/city-budget-office/budget-archives. Open Budget site https://openbudget.seattle.gov (200). Check whether the rows for 2027-28 are the proposal or the adoption before labelling.",
+      "dataset_ids": [
+        "8u2j-imqx (operating)",
+        "m6va-m4qe (capital)",
+        "bsgq-948x (capital project details, 561 rows, last updated 2017)"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.seattle.gov/city-budget-office",
+      "format": "PDF overview plus the same Socrata budget datasets",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2027-2028 biennial proposal released 2026-09-22 by Mayor Wilson",
+      "update_frequency": "annual (biennial, with a mid-biennial adjustment in off years)",
+      "notes": "Overview PDF: https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/2027-2028Proposed%20Budget%20Overview.pdf. Mayor release: https://wilson.seattle.gov/2026/09/22/mayor-wilson-releases-2027-2028-proposed-budget-prioritizing-stability-safety-and-affordability/. As of this check the CBO page listed 2026 Adopted as the newest adopted budget, so council adoption of the 2027-2028 budget (normally late November) was not confirmed. Council hearing and vote dates were not found; see https://www.seattle.gov/city-budget-office/budget-archives for past cycles and the council budget pages.",
+      "dataset_ids": ["8u2j-imqx", "m6va-m4qe"]
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.seattle.gov/d/2khk-5ukd",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current snapshot (updated 2026-11-23); 14,534 rows",
+      "update_frequency": "periodic snapshot",
+      "notes": "Columns: department, last_name, first_name, job_title, hourly_rate. It names individuals, so builders must aggregate to department and job title only. Hourly rate only, no gross pay or overtime. A companion dataset 5avq-r9hj, City of Seattle Staff Demographics, can supply headcount context. Operating budget dataset 8u2j-imqx may carry positions or salary expense types by program.",
+      "dataset_ids": ["2khk-5ukd", "5avq-r9hj"]
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.seattle.gov/d/pr2n-4pn6",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Neighborhood Matching Funds, updated 2026-04-14; Technology Matching Funds updated 2025-01-29",
+      "update_frequency": "irregular",
+      "notes": "Only matching-fund programs are on the portal. Wider grants given to organizations (human services contracts, arts) were not found as datasets.",
+      "dataset_ids": [
+        "pr2n-4pn6 (Neighborhood Matching Funds)",
+        "6d4q-w9dv (Technology Matching Funds)"
+      ]
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.seattle.gov/purchasing-and-contracting",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No contracts dataset in the portal catalog. The City moved to a new procurement system and portal (see the FAQ under /purchasing-and-contracting/doing-business-with-the-city); awards may be searchable there but this was not checked.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.seattle.gov/city-budget-office",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Property tax is levied for the City by King County; no levy or rate dataset on data.seattle.gov. Levy history probably sits in the budget book revenue sections and King County Assessor/Treasury data. Business and occupation tax rates: https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-taxes/tax-rates-and-classifications.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.seattle.gov/d/m6va-m4qe",
+      "format": "Socrata dataset for capital budget (CIP); debt schedules in PDF budget books",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2028 capital budget",
+      "update_frequency": "annual",
+      "notes": "Capital budget rows by department, budget control level, project, fund. Debt service and bond ratings were not found as data; check adopted budget books and the City debt management pages (not located).",
+      "dataset_ids": ["m6va-m4qe", "bsgq-948x"]
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.seattle.gov/city-finance",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No revenue dataset found in the portal. The operating budget dataset may include revenue-type rows; check expense_type values. Revenue forecast reports are published by the Office of Economic and Revenue Forecasts (not checked).",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://www.seattle.gov/city-finance",
+      "format": "PDF presumed",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "The ACFR URL was not found from the Finance and Administrative Services pages in the time spent (the city-finance page mostly links business taxes). Builders should look under FAS Accounting or Financial Reporting.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.seattle.gov",
+      "format": "Socrata (SODA API; catalog at https://api.us.socrata.com/api/catalog/v1?domains=data.seattle.gov)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Fully reachable with a browser User-Agent.",
+      "dataset_ids": [
+        "8u2j-imqx",
+        "m6va-m4qe",
+        "bsgq-948x",
+        "2khk-5ukd",
+        "5avq-r9hj",
+        "pr2n-4pn6",
+        "6d4q-w9dv"
+      ]
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://openbudget.seattle.gov",
+      "format": "web app fed by the Socrata budget datasets",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Open Budget interactive site (operating and capital). City Auditor reports at https://www.seattle.gov/city-auditor. Budget archives back to 2001.",
+      "dataset_ids": []
+    }
   },
   "summary": "Seattle has strong Socrata operating and capital budget data (FY2018-FY2028) and a department/job-title wage file, but no checkbook or contracts dataset was found."
 }

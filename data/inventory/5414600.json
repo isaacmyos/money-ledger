@@ -4,18 +4,138 @@
   "kind": "city",
   "checked": "2026-12-12",
   "items": {
-    "checkbook": {"exists": "unknown", "url": "https://charlestonwv.opengov.com/transparency", "format": "OpenGov Reporting (JavaScript app)", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "An OpenGov transparency portal exists and loads (HTTP 200) but is a script-driven app; its contents (spending, budget) were not readable from curl. Builders should open it in a browser to see whether it has vendor-level transactions and whether it supports exports. No data.charlestonwv.gov host exists (no connection).", "dataset_ids": []},
-    "budget_enacted": {"exists": "yes", "url": "https://www.charlestonwv.gov/search/node?keys=budget", "format": "PDF documents on city site (Drupal document pages)", "machine_readable": false, "reachable_from_workspace": true, "years": "FY2015 through FY2027 municipal budgets (July 1 to June 30)", "update_frequency": "annual", "notes": "One page per year, e.g. https://www.charlestonwv.gov/documents/municipal-budget-july-1-2026-june-30-2027-tue-06162026-1005 (posted 2026-06-16) and .../municipal-budget-july-1-2025-june-30-2026-wed-08132025-1148. Each is a PDF; format and detail level of the PDF not inspected. OpenGov portal may offer a structured version.", "dataset_ids": []},
-    "budget_proposed": {"exists": "unknown", "url": "https://www.charlestonwv.gov/documents/municipal-budget-july-1-2026-june-30-2027-tue-06162026-1005", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "annual", "notes": "Only final budget documents were found. West Virginia municipalities adopt budgets by late spring, so the proposal would be in council agenda packets (not located).", "dataset_ids": []},
-    "payroll": {"exists": "unknown", "url": "https://charlestonwv.opengov.com/transparency", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Not found on the city site. WV State Auditor runs a state-level transparency site (state employees); local coverage not confirmed.", "dataset_ids": []},
-    "grants": {"exists": "unknown", "url": "https://www.charlestonwv.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Only a 2022 Fall Grant Application form was seen (a city grant program for outside applicants); no awards list found.", "dataset_ids": []},
-    "contracts": {"exists": "unknown", "url": "http://www.charlestonwv.gov/government/purchasing", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Purchasing page exists; awards not examined.", "dataset_ids": []},
-    "property_tax": {"exists": "unknown", "url": "https://www.charlestonwv.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Not found. Property tax rates are set by the state and Kanawha County; check the municipal budget PDF and Kanawha County Assessor/Sheriff.", "dataset_ids": []},
-    "capital_debt": {"exists": "unknown", "url": "https://www.charlestonwv.gov", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No CIP or debt schedule found outside the budget and ACFR PDFs.", "dataset_ids": []},
-    "revenue_detail": {"exists": "unknown", "url": "https://charlestonwv.opengov.com/transparency", "format": "unknown", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Not found beyond the budget and ACFR.", "dataset_ids": []},
-    "acfr": {"exists": "yes", "url": "https://www.charlestonwv.gov/government/documents", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "CAFR/ACFR 2015-2025 with Single Audits", "update_frequency": "annual", "notes": "Latest listed: 2025 ACFR https://charlestonwv.gov/sites/default/files/documents/2026-04/2025%20City%20of%20Charleston%20ACFR.pdf; also 2024 (documents/2025-07/ACFR%20City%20of%20Charleston%2006302024.pdf), 2023, 2022, 2021 ACFR.", "dataset_ids": []},
-    "open_data_portal": {"exists": "partial", "url": "https://charlestonwv.opengov.com/transparency", "format": "OpenGov Reporting; ArcGIS web server at gisweb.charlestonwv.gov", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "No CKAN/Socrata/Hub portal found (data.charlestonwv.gov and opendata.charlestonwv.gov do not resolve). The domain charlestonwv.gov redirects pages between www and non-www; many guessed paths (/finance, /budget) are 404.", "dataset_ids": []},
-    "other_notable": {"exists": "unknown", "url": "https://www.charlestonwv.gov/government/documents", "format": "PDF", "machine_readable": false, "reachable_from_workspace": true, "years": "", "update_frequency": "", "notes": "Documents page holds the ACFRs and single audits; search on the site (/search/node?keys=...) works and is the practical way to find budgets.", "dataset_ids": []}
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://charlestonwv.opengov.com/transparency",
+      "format": "OpenGov Reporting (JavaScript app)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "An OpenGov transparency portal exists and loads (HTTP 200) but is a script-driven app; its contents (spending, budget) were not readable from curl. Builders should open it in a browser to see whether it has vendor-level transactions and whether it supports exports. No data.charlestonwv.gov host exists (no connection).",
+      "dataset_ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.charlestonwv.gov/search/node?keys=budget",
+      "format": "PDF documents on city site (Drupal document pages)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2015 through FY2027 municipal budgets (July 1 to June 30)",
+      "update_frequency": "annual",
+      "notes": "One page per year, e.g. https://www.charlestonwv.gov/documents/municipal-budget-july-1-2026-june-30-2027-tue-06162026-1005 (posted 2026-06-16) and .../municipal-budget-july-1-2025-june-30-2026-wed-08132025-1148. Each is a PDF; format and detail level of the PDF not inspected. OpenGov portal may offer a structured version.",
+      "dataset_ids": []
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.charlestonwv.gov/documents/municipal-budget-july-1-2026-june-30-2027-tue-06162026-1005",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "Only final budget documents were found. West Virginia municipalities adopt budgets by late spring, so the proposal would be in council agenda packets (not located).",
+      "dataset_ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://charlestonwv.opengov.com/transparency",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not found on the city site. WV State Auditor runs a state-level transparency site (state employees); local coverage not confirmed.",
+      "dataset_ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.charlestonwv.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Only a 2022 Fall Grant Application form was seen (a city grant program for outside applicants); no awards list found.",
+      "dataset_ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "http://www.charlestonwv.gov/government/purchasing",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Purchasing page exists; awards not examined.",
+      "dataset_ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.charlestonwv.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not found. Property tax rates are set by the state and Kanawha County; check the municipal budget PDF and Kanawha County Assessor/Sheriff.",
+      "dataset_ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": "https://www.charlestonwv.gov",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No CIP or debt schedule found outside the budget and ACFR PDFs.",
+      "dataset_ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://charlestonwv.opengov.com/transparency",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not found beyond the budget and ACFR.",
+      "dataset_ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.charlestonwv.gov/government/documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CAFR/ACFR 2015-2025 with Single Audits",
+      "update_frequency": "annual",
+      "notes": "Latest listed: 2025 ACFR https://charlestonwv.gov/sites/default/files/documents/2026-04/2025%20City%20of%20Charleston%20ACFR.pdf; also 2024 (documents/2025-07/ACFR%20City%20of%20Charleston%2006302024.pdf), 2023, 2022, 2021 ACFR.",
+      "dataset_ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://charlestonwv.opengov.com/transparency",
+      "format": "OpenGov Reporting; ArcGIS web server at gisweb.charlestonwv.gov",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No CKAN/Socrata/Hub portal found (data.charlestonwv.gov and opendata.charlestonwv.gov do not resolve). The domain charlestonwv.gov redirects pages between www and non-www; many guessed paths (/finance, /budget) are 404.",
+      "dataset_ids": []
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": "https://www.charlestonwv.gov/government/documents",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Documents page holds the ACFRs and single audits; search on the site (/search/node?keys=...) works and is the practical way to find budgets.",
+      "dataset_ids": []
+    }
   },
   "summary": "Charleston WV publishes municipal budgets (FY2015-FY2027) and ACFRs (to 2025) as PDFs, plus an OpenGov portal that needs a browser check; no machine-readable data was confirmed."
 }

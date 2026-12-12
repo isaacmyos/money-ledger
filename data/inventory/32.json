@@ -13,7 +13,11 @@
       "years": "FY2006-FY2027 (FY2027 YTD)",
       "update_frequency": "ongoing/monthly (not confirmed)",
       "notes": "Vendor totals by department/budget account/object, not clearly individual payment lines. Excludes retirement, unemployment benefits and confidential payments. Bulk file is generated on demand (takes a minute); its columns were not downloaded. open.nv.gov points to the bulk CSV.",
-      "ids": ["ViewActualSummary.aep?fiscalYear=2027&view=Function|Department|ObjectSeries|Vendor", "ViewActualDetail.aep?view=Vendor&fiscalYear=2027&vendorSearch=", "EnterVendorSearch.aep?fiscalYear=YYYY"]
+      "ids": [
+        "ViewActualSummary.aep?fiscalYear=2027&view=Function|Department|ObjectSeries|Vendor",
+        "ViewActualDetail.aep?view=Vendor&fiscalYear=2027&vendorSearch=",
+        "EnterVendorSearch.aep?fiscalYear=YYYY"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",
@@ -24,7 +28,10 @@
       "years": "2025-2027 Legislatively Approved Budget (biennial); earlier biennia via fiscal-year picker",
       "update_frequency": "biennial; work-program changes during interim",
       "notes": "No CSV export confirmed for the budget views; PDFs (Executive Budget, agency request reports, fund balances) at budget.nv.gov/budget-division/statebudget/2026-2027/. NEBS (nebs.state.nv.us) is the internal budget system link.",
-      "ids": ["https://www.budget.nv.gov/budget-division/statebudget/2026-2027/", "https://www.budget.nv.gov/uploadedFiles/budgetnvgov/content/StateBudget/2026-2027/Executive-Budget-2025-27_final.pdf"]
+      "ids": [
+        "https://www.budget.nv.gov/budget-division/statebudget/2026-2027/",
+        "https://www.budget.nv.gov/uploadedFiles/budgetnvgov/content/StateBudget/2026-2027/Executive-Budget-2025-27_final.pdf"
+      ]
     },
     "budget_proposed": {
       "exists": "yes",
@@ -35,7 +42,11 @@
       "years": "2027-2029 biennium (the page is labelled 2028-2029); agency requests posted, Governor's Executive Budget not yet posted",
       "update_frequency": "biennial",
       "notes": "Agency requests posted as PDFs under /siteassets/statebudget/2027-2029/ (including addenda a03). Governor's recommended budget normally released in January before the February 2027 legislative session; the 2025-27 cycle also posted 50+ numbered Governor Recommended Budget Amendments. Exact 2027 hearing/vote dates not verified.",
-      "ids": ["/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-detailed-report.pdf", "/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-summary-report.pdf", "/uploadedFiles/budgetnvgov/content/StateBudget/2027-2029/2027-2029 Budget Manual.pdf"]
+      "ids": [
+        "/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-detailed-report.pdf",
+        "/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-summary-report.pdf",
+        "/uploadedFiles/budgetnvgov/content/StateBudget/2027-2029/2027-2029 Budget Manual.pdf"
+      ]
     },
     "payroll": {
       "exists": "partial",
@@ -112,7 +123,9 @@
       "years": "FY2022, FY2023, FY2024 listed (latest FY2024, auditor report dated 2026-06-26, very late)",
       "update_frequency": "annual",
       "notes": "Direct links: /siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf (and fy-2023, fy-2022).",
-      "ids": ["https://www.controller.nv.gov/siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf"]
+      "ids": [
+        "https://www.controller.nv.gov/siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf"
+      ]
     },
     "open_data_portal": {
       "exists": "no",
