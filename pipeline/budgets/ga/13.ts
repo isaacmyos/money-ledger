@@ -593,11 +593,15 @@ const STATEMENT_NOISE = /^\s*Vetoes by the Governor\s*$|Budget in Brief Amended 
  * whole item, so $317,100 is subtracted; OPB's Budget in Brief for FY 2027 prints the debt sinking
  * fund and the statewide totals with $317,100 removed.
  */
-const VETO_RESOLUTIONS: Record<string, { amount: number; actPage: number; actText: string }> = {
+const VETO_RESOLUTIONS: Record<
+  string,
+  { amount: number; actPage: number; actText: string; note: string }
+> = {
   "2027 page 150, line 4808": {
     amount: 317100,
     actPage: 165,
     actText: "4808 [Bond # 59] From State General Funds, $317,100 is specifically appropriated",
+    note: 'One veto amount differs between documents, and not by fund scope (both figures are state general funds). The veto of Section 51, line 4808 (Jack Hill Conference Center, Savannah Technical College) reads "the state general funds of $119,917" (statement, PDF page 14), the same figure as the item vetoed just before it (line 4793, also on PDF page 14). The statement\'s own account of the line 4808 item, on the same page, says "authorizes the appropriation of $317,100 in debt service", and the act\'s line 4808 (PDF page 165, printed page 150) reads "From State General Funds, $317,100 is specifically appropriated". The veto strikes the whole line, so $317,100 is subtracted, not $119,917; OPB\'s Budget in Brief for FY 2027 subtracts the same.',
   },
 };
 
@@ -890,6 +894,9 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year, st: Statement): BudgetSnaps
     cuts.length > 0
       ? `Reflects ${dollars(vetoed)} of line-item vetoes: ${a.bill} as passed by the General Assembly, less the ${cuts.length} line items the Governor vetoed (${st.doc.title}, "Vetoes by the Governor"). All of them strike state general funds.`
       : `Reflects no line-item vetoes: the Governor's statement on ${a.bill} (${st.doc.title}, "Vetoes by the Governor") vetoes no line item.`,
+    ...Object.entries(VETO_RESOLUTIONS)
+      .filter(([k]) => k.startsWith(`${y.fy} `))
+      .map(([, r]) => r.note),
     "The Governor's disregard instructions (intent language he considers non-binding, and funds he instructs agencies to withhold) are not subtracted: those funds remain appropriated.",
     y.amendedBy
       ? `The year's appropriations were later revised by an Amended act (${y.amendedBy}); that later appropriation is not recorded as the adopted budget.`
