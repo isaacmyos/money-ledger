@@ -22,7 +22,9 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 const ma = validateCheckbookFile(read(join(ROOT, "data", "checkbooks", "25.json")));
 
-describe("Massachusetts", () => {
+// Reading and summing the cached raw pages takes several seconds, more when other work shares the
+// machine, so these tests get a minute rather than vitest's default five seconds.
+describe("Massachusetts", { timeout: 60_000 }, () => {
   it("covers FY2010 to FY2026, to the dollar, with months, categories and payees", () => {
     expect(ma.years.map((y) => y.fiscalYear)).toEqual([...Array(17).keys()].map((i) => 2010 + i));
     expect(ma.coverage.missingYears).toEqual([]);
