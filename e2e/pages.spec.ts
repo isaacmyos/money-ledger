@@ -134,6 +134,9 @@ test.describe("interaction", () => {
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
     await expect(page.locator("#compare-result .cmp-row")).not.toHaveCount(0);
     await expect(page.locator(".switch [aria-current=page]")).toHaveText("State government");
+    // The list of every pair gives way to one link under a comparison.
+    await expect(page.locator("#pairs")).toBeHidden();
+    await expect(page.getByRole("link", { name: "Every common comparison" })).toBeVisible();
   });
 });
 

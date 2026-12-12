@@ -5,6 +5,7 @@ import "../ui/interactions.ts";
 import type { CompareData } from "./compare-data.ts";
 import { compareTitle, parsePick, pickQuery, renderComparison } from "./compare-view.ts";
 import { errorState } from "../ui/components/notices.ts";
+import { icon } from "../ui/icons.ts";
 
 async function run(): Promise<void> {
   const result = document.getElementById("compare-result");
@@ -28,6 +29,7 @@ async function run(): Promise<void> {
   result.innerHTML = renderComparison(data, pick, {
     scopeHref: (scope) => pickQuery(pick.slugs, scope),
   });
+  if (pick.slugs.length >= 2) foldPairs();
   const fold = document.getElementById("picker");
   if (pick.slugs.length >= 2 && fold instanceof HTMLDetailsElement) {
     fold.open = false;
@@ -49,6 +51,23 @@ async function run(): Promise<void> {
     for (const radio of form.querySelectorAll<HTMLInputElement>('input[name="scope"]'))
       radio.checked = radio.value === pick.scope;
   }
+}
+
+/**
+ * Under a comparison the bare page's list of every pair (130 rows) would bury the footer; it
+ * gives way to one link back to it, as the pre-rendered pair pages have.
+ */
+function foldPairs(): void {
+  const common = document.getElementById("common");
+  if (common === null) return;
+  for (const el of common.querySelectorAll<HTMLElement>(".find, #pairs, #pairs-status"))
+    el.hidden = true;
+  const intro = common.querySelector(".section-intro");
+  if (intro !== null) intro.textContent = "Neighboring states and popular pairs, ready to open.";
+  const more = document.createElement("ul");
+  more.className = "links";
+  more.innerHTML = `<li><a class="link-row" href="/compare/#common"><span class="link-label">Every common comparison</span>${icon("chevron", "icon link-chevron")}</a></li>`;
+  common.append(more);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
