@@ -52,6 +52,7 @@ import { SOUTH_CAROLINA } from "../sc/45.ts";
 import { TENNESSEE } from "../tn/47.ts";
 import { UTAH } from "../ut/49.ts";
 import { WEST_VIRGINIA } from "../wv/54.ts";
+import { RHODE_ISLAND } from "../ri/44.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -105,4 +106,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   TENNESSEE,
   UTAH,
   WEST_VIRGINIA,
+  RHODE_ISLAND,
 ];

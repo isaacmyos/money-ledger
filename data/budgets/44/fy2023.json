@@ -1,0 +1,1874 @@
+{
+  "schemaVersion": 1,
+  "placeId": "44",
+  "placeName": "Rhode Island",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "sfo-budget-as-enacted-fy2023",
+      "title": "Senate Fiscal Office Report, FY2023 Budget as Enacted, 2022-H-7123 Sub A as Amended",
+      "publisher": "Rhode Island Senate Fiscal Office (Senate Committee on Finance)",
+      "url": "https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2023%20SFO%20Budget%20as%20Enacted.pdf",
+      "format": "pdf",
+      "sha256": "65e8a8ee00fe59d0c0d187f58130d25a1258c1a3b46cf114b2d96d285a4525f2",
+      "bytes": 17728498,
+      "retrieved": "2026-12-12",
+      "pages": 490,
+      "sourceId": "budgets-44-sfo-budget-as-enacted-fy2023"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Enacted budget",
+      "role": "budget_year",
+      "columnLabel": "FY2023 Enacted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from all funds as the Senate Fiscal Office's summary table prints them: general revenues, federal funds, restricted receipts and other funds (including Rhode Island Capital Plan funds, the employment security and temporary disability insurance trust funds, the public higher education institutions' own funds and transportation funds), by agency, as appropriated in Article 1 of the budget act.",
+          "value": {
+            "amount": 13602454626,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 480,
+              "pageLabel": "printed page 478",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from general revenues (Rhode Island's general fund) by agency, as the Senate Fiscal Office's summary table prints them.",
+          "value": {
+            "amount": 5042159928,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 481,
+              "pageLabel": "printed page 479",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "ri-fte-cap",
+          "basis": "Full-time equivalent positions by agency as the Senate Fiscal Office's personnel table prints them: the caps Article 1 of the budget act sets, not filled positions; including the public higher education institutions' positions supported by sponsored research.",
+          "value": {
+            "amount": 15455.5,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 482,
+              "pageLabel": "printed page 480",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ri-general-revenues",
+          "basis": "Budgeted revenue estimate: total general revenues for the year on which the budget is built, the Revenue Estimating Conference's consensus estimate with the revenue changes in the budget (the Governor's proposals in the Governor's budget; those the Assembly enacted in the enacted budget). An estimate, not actual collections.",
+          "value": {
+            "amount": 4901451905,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 479,
+              "pageLabel": "printed page 477",
+              "table": "GENERAL REVENUE BUGDET SURPLUS",
+              "row": "Total Revenues",
+              "column": "FY2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "ALL FUNDS EXPENDITURES",
+          "total": {
+            "amount": 13602454626,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 480,
+              "pageLabel": "printed page 478",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 820335630,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Administration",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 38496313,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Business Regulation",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 242690331,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 634453996,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Labor and Training",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 947718512,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Revenue",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 50462193,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Legislature",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 1353568,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Lieutenant Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 14033777,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 22848869,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "General Treasurer",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 6249463,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 2035145,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Ethics Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 7152280,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 2152745,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Commission for Human Rights",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 13569765,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Utilities Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 3614437518,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Health and Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 314506447,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Children, Youth, and Families",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 373353530,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Health",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 902135264,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 597062033,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "BHDDH",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Commission on Disabilities",
+              "amount": 2215494,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Commission on Disabilities",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Deaf & Hard of Hearing",
+              "amount": 816876,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Deaf & Hard of Hearing",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1494065,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 973329,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 2018452386,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 1317956820,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 4164995,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Council on the Arts",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 1536396,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Atomic Energy Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation",
+              "amount": 3512736,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Historical Preservation",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 41503027,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Attorney General",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 256314053,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Corrections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 141442614,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Judiciary",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 40589974,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Military Staff",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management Agency",
+              "amount": 37381828,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Emergency Management Agency",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 188003493,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Safety",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 14774472,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Defender",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 122002644,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Environmental Management",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management",
+              "amount": 7557579,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Coastal Resources Management",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation",
+              "amount": 796714466,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 480,
+                "pageLabel": "printed page 478",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Transportation",
+                "column": "FY2023 Enacted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "GENERAL REVENUE EXPENDITURES",
+          "total": {
+            "amount": 5042159928,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 481,
+              "pageLabel": "printed page 479",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 270317985,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Administration",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 26270761,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Business Regulation",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 49213482,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 22842351,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Labor and Training",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 371897350,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Revenue",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 48542952,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Legislature",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 1353568,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Lieutenant Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 11867015,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 3558632,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "General Treasurer",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 6249463,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 2035145,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Ethics Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 7152280,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 1744334,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Commission for Human Rights",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 1196906846,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Health and Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 206600999,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Children, Youth, and Families",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 32872378,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Health",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 152311791,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 303000232,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "BHDDH",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1752601,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Governor's Commission on the Deaf",
+              "amount": 716876,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on the Deaf",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1494065,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 973329,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1440698219,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 265876018,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 2198276,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Council on the Arts",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 1146763,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Atomic Energy Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation & Heritage Comm.",
+              "amount": 1572452,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Historical Preservation & Heritage Comm.",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 33505968,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Attorney General",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 245850615,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Corrections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 116525248,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Judiciary",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 3365511,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Military Staff",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management Agency",
+              "amount": 4308154,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Emergency Management Agency",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 136304942,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Safety",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 14708807,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Defender",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 53097245,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Environmental Management",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 3327275,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 481,
+                "pageLabel": "printed page 479",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "FY2023 Enacted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fte-positions-by-agency",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-fte-cap",
+          "precision": 0.1,
+          "title": "PERSONNEL",
+          "total": {
+            "amount": 15455.5,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2023",
+              "page": 482,
+              "pageLabel": "printed page 480",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "FY2023 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 662.7,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Administration",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 181,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Business Regulation",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 20,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Executive Office of Commerce",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 461.7,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Labor and Training",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 575.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Revenue",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 298.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Legislature",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 8,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Lieutenant Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 59,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Secretary of State",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 89,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "General Treasurer",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 13,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Board of Elections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 12,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Ethics Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 45,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Office of the Governor",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 15,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Commission for Human Rights",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 54,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Public Utilities Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 204,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Office of Health and Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 702.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Children, Youth, and Families",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 535.4,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Health",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 1067,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Human Services",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 1200.4,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "BHDDH",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 10,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Office of the Child Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Governor's Commission on the Deaf",
+              "amount": 4,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on the Deaf",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on Disabilities",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 326.1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 3863.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Public Higher Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 9.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Council on the Arts",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 8.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Atomic Energy Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 15.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 249.1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Attorney General",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 1427,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Corrections",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 739.3,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Judiciary",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 93,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Military Staff",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management",
+              "amount": 35,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Emergency Management",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 632.2,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Public Safety",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 100,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Public Defender",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 417,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Environmental Management",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 32,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Coastal Resources Management Council",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation",
+              "amount": 755,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Transportation",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "office-of-higher-education-sponsored-research",
+              "name": "Office of Higher Education (sponsored research)",
+              "original": "Office of Higher Education",
+              "amount": 1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "Office of Higher Education",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "community-college-of-rhode-island-sponsored-research",
+              "name": "Community College of Rhode Island (sponsored research)",
+              "original": "CCRI",
+              "amount": 89,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "CCRI",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-college-sponsored-research",
+              "name": "Rhode Island College (sponsored research)",
+              "original": "RIC",
+              "amount": 76,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "RIC",
+                "column": "FY2023 Enacted"
+              }
+            },
+            {
+              "key": "university-of-rhode-island-sponsored-research",
+              "name": "University of Rhode Island (sponsored research)",
+              "original": "URI",
+              "amount": 357.8,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2023",
+                "page": 482,
+                "pageLabel": "printed page 480",
+                "table": "PERSONNEL",
+                "row": "URI",
+                "column": "FY2023 Enacted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The budget as enacted (2022-H 7123, Substitute A, as amended), as the Senate Fiscal Office's Budget as Enacted prints it (summary tables, column \"FY2023 Enacted\"; the reader requires each row's figure less its prior enacted figure to equal the printed change).",
+        "Vetoes: the Governor of Rhode Island has no item veto, so an enacted budget act carries no sustained item vetoes; nothing is subtracted.",
+        "FTE positions are the caps the budget act sets (\"Authorized positions (cap)\"), not filled positions; the table includes the public higher education institutions' positions supported by sponsored research.",
+        "Budgeted revenue estimate: the revenues for the year in the GENERAL REVENUE BUGDET SURPLUS (column \"FY2023\"), total only. The Senate Fiscal Office prints revenue by source only in millions, and the House Fiscal Advisory Staff's Budget as Enacted for this year is not posted."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-adopted-all-funds-by-agency",
+      "description": "fy2023-adopted: the 38 lines of \"ALL FUNDS EXPENDITURES\" add up to its stated total of 13,602,454,626 (within the book's rounding, 19.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-all-funds-by-agency",
+      "description": "fy2023-adopted: the total of \"ALL FUNDS EXPENDITURES\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-revenue-by-agency",
+      "description": "fy2023-adopted: the 36 lines of \"GENERAL REVENUE EXPENDITURES\" add up to its stated total of 5,042,159,928 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-revenue-by-agency",
+      "description": "fy2023-adopted: the total of \"GENERAL REVENUE EXPENDITURES\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-fte-positions-by-agency",
+      "description": "fy2023-adopted: the 42 lines of \"PERSONNEL\" add up to its stated total of 15,455.5 (within the book's rounding, 2.15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-fte-positions-by-agency",
+      "description": "fy2023-adopted: the total of \"PERSONNEL\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "5 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber sets the first digit of some FTE figures apart from the rest (\"6 57.6\" for 657.6); pdftotext -raw prints each row whole.",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Rhode Island enacts one annual budget. Each snapshot's stage comes from the book's edition (its cover): the Senate Fiscal Office's analysis of the Governor's budget is the proposal, its Budget as Enacted the adopted budget.",
+    "The Governor's proposal is printed in the Senate Fiscal Office's analysis of the Governor's budget under the column \"FY2023 Governor\", which names no stage; it is recorded once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved. The Governor's own documents (omb.ri.gov) refuse automated requests.",
+    "Dates: none recorded; no dated source for this year's proposal, legislative steps or signing was read (the House Fiscal Advisory Staff's statement of dates is in its Budget as Enacted, not posted for this year)."
+  ]
+}

@@ -1,0 +1,2056 @@
+{
+  "schemaVersion": 1,
+  "placeId": "44",
+  "placeName": "Rhode Island",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (July 1, 2025 to June 30, 2026)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "sfo-budget-as-enacted-fy2026",
+      "title": "Senate Fiscal Office Report, FY2026 Budget as Enacted, 2025-H-5076 Substitute A",
+      "publisher": "Rhode Island Senate Fiscal Office (Senate Committee on Finance)",
+      "url": "https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2026%20SFO%20Budget%20as%20Enacted.pdf",
+      "format": "pdf",
+      "sha256": "9c81dfca3e1727aaa8167b6291d5ddd06feab6cf8e3a97384ab527624e98038f",
+      "bytes": 6787123,
+      "retrieved": "2026-12-12",
+      "pages": 550,
+      "sourceId": "budgets-44-sfo-budget-as-enacted-fy2026"
+    },
+    {
+      "id": "hfas-budget-as-enacted-fy2026",
+      "title": "House Fiscal Advisory Staff, Budget as Enacted, Fiscal Year 2026",
+      "publisher": "Rhode Island House Fiscal Advisory Staff (House Committee on Finance)",
+      "url": "https://rilegislature.gov/housefiscalreport/2020/FY%202026%20Budget%20as%20Enacted.pdf",
+      "format": "pdf",
+      "sha256": "0281abcd401bfa0fbb73e201850ee8e89ea29bb58e1d0ee86c4613175a964d21",
+      "bytes": 6512141,
+      "retrieved": "2026-12-12",
+      "pages": 927,
+      "sourceId": "budgets-44-hfas-budget-as-enacted-fy2026"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2025-01-16",
+      "label": "Governor's budget introduced in the House (2025-H 5076)",
+      "status": "held",
+      "receipt": {
+        "doc": "hfas-budget-as-enacted-fy2026",
+        "page": 35,
+        "pageLabel": "printed page 27",
+        "table": "Statewide Overview",
+        "row": null,
+        "column": null,
+        "quote": "contained in 2025-H 5076, introduced on January 16, 2025"
+      }
+    },
+    {
+      "kind": "committee_report",
+      "date": "2025-06-10",
+      "label": "House Finance Committee recommends passage of Substitute A",
+      "status": "held",
+      "receipt": {
+        "doc": "hfas-budget-as-enacted-fy2026",
+        "page": 35,
+        "pageLabel": "printed page 27",
+        "table": "Statewide Overview",
+        "row": null,
+        "column": null,
+        "quote": "The House Finance Committee recommended passage of 2025-H 5076, Substitute A on June 10"
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2025-06-17",
+      "label": "House passes the budget",
+      "status": "held",
+      "receipt": {
+        "doc": "hfas-budget-as-enacted-fy2026",
+        "page": 35,
+        "pageLabel": "printed page 27",
+        "table": "Statewide Overview",
+        "row": null,
+        "column": null,
+        "quote": "House passed 2025-H 5076, Substitute A, as amended, on June 17"
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2025-06-20",
+      "label": "Senate passes the budget",
+      "status": "held",
+      "receipt": {
+        "doc": "hfas-budget-as-enacted-fy2026",
+        "page": 35,
+        "pageLabel": "printed page 27",
+        "table": "Statewide Overview",
+        "row": null,
+        "column": null,
+        "quote": "The Senate passed it on June 20"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2025-06-30",
+      "label": "Budget becomes law without the Governor's signature",
+      "status": "held",
+      "receipt": {
+        "doc": "hfas-budget-as-enacted-fy2026",
+        "page": 35,
+        "pageLabel": "printed page 27",
+        "table": "Statewide Overview",
+        "row": null,
+        "column": null,
+        "quote": "became effective without the Governor’s signature on June 30, 2025"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Enacted budget",
+      "role": "budget_year",
+      "columnLabel": "FY2026 Enacted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ri-budget-sfo-fy2026",
+          "basis": "Expenditures from all funds as the Senate Fiscal Office's FY2026 Budget as Enacted prints them, by agency. This table counts more other funds than the office's other years and the House Fiscal Advisory Staff do (see the snapshot's notes), so it is kept on its own basis.",
+          "value": {
+            "amount": 14960401540,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 538,
+              "pageLabel": "printed page 536",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from general revenues (Rhode Island's general fund) by agency, as the Senate Fiscal Office's summary table prints them.",
+          "value": {
+            "amount": 5809363121,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 539,
+              "pageLabel": "printed page 537",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "ri-fte-cap",
+          "basis": "Full-time equivalent positions by agency as the Senate Fiscal Office's personnel table prints them: the caps Article 1 of the budget act sets, not filled positions; including the public higher education institutions' positions supported by sponsored research.",
+          "value": {
+            "amount": 15921.8,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 540,
+              "pageLabel": "printed page 538",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ri-general-revenues",
+          "basis": "Budgeted revenue estimate: total general revenues for the year on which the budget is built, the Revenue Estimating Conference's consensus estimate with the revenue changes in the budget (the Governor's proposals in the Governor's budget; those the Assembly enacted in the enacted budget). An estimate, not actual collections.",
+          "value": {
+            "amount": 5766583094,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 537,
+              "pageLabel": "printed page 535",
+              "table": "GENERAL REVENUE SURPLUS",
+              "row": "Revenues",
+              "column": "FY2026 Enacted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-budget-sfo-fy2026",
+          "precision": 1,
+          "title": "ALL FUNDS EXPENDITURES",
+          "total": {
+            "amount": 14960401540,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 538,
+              "pageLabel": "printed page 536",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 1004237427,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-energy-resources",
+              "name": "Office of Energy Resources",
+              "original": "Office of Energy Resources",
+              "amount": 106678669,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Energy Resources",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 39094954,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 58832824,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Department of Housing",
+              "amount": 45079456,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Housing",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 632267683,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 873248086,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-cannabis-control-commission",
+              "name": "Rhode Island Cannabis Control Commission",
+              "original": "Rhode Island Cannabis Control Commission",
+              "amount": 7303563,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Cannabis Control Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 61424920,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "General Assembly",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1519219,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 16523206,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 25974916,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 4474931,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2419632,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 9334918,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2772687,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 15508274,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Utilities Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 4226436784,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 394390394,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 295526774,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Health",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 837388626,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 716698599,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1806042,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 929154,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 2264613,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 1117164,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 2009450142,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 1597894736,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 4242454,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1714495,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 3448631,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 52487807,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 383508190,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 159224433,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Judiciary",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 41647731,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Military Staff",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 43657584,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 199527584,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 18263714,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 164424187,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 14860746,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 882795591,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 538,
+                "pageLabel": "printed page 536",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Department of Transportation",
+                "column": "FY2026 Enacted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "GENERAL REVENUE EXPENDITURES",
+          "total": {
+            "amount": 5809363121,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 539,
+              "pageLabel": "printed page 537",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 249311650,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 25769781,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 33532824,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Department of Housing",
+              "amount": 6464465,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Housing",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 18179242,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 413452869,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 58734623,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "General Assembly",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1519219,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 12861732,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 4600223,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 4474931,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2419632,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 9334918,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2249158,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 1490421244,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 262775058,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 40825075,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Health",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 136022692,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 318778838,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1386032,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 786233,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 2264613,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 1117164,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1659208810,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 327246516,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 2414685,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1278282,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 1969751,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 38244427,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 324014603,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 133516539,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Judiciary",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 3424058,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Military Staff",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 7457256,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 132842119,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 18178679,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 58380368,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 3904812,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 539,
+                "pageLabel": "printed page 537",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "FY2026 Enacted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fte-positions-by-agency",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-fte-cap",
+          "precision": 0.1,
+          "title": "PERSONNEL",
+          "total": {
+            "amount": 15921.8,
+            "receipt": {
+              "doc": "sfo-budget-as-enacted-fy2026",
+              "page": 540,
+              "pageLabel": "printed page 538",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "FY2026 Enacted"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 684.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Administration",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-energy-resources",
+              "name": "Office of Energy Resources",
+              "original": "Office of Energy Resources",
+              "amount": 17,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of Energy Resources",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 155,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Business Regulation",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-cannabis-control-commission",
+              "name": "Rhode Island Cannabis Control Commission",
+              "original": "RI Cannabis Control Commission",
+              "amount": 26,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "RI Cannabis Control Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Executive Office of Commerce",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Housing",
+              "amount": 38,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Housing",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 461.7,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Labor and Training",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 605.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Revenue",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 298.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Legislature",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 8,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Lieutenant Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 62,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Secretary of State",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 92,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "General Treasurer",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 13,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Board of Elections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 12,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Ethics Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 45,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of the Governor",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 15,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Commission for Human Rights",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 57,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Public Utilities Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 243,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of Health and Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 713.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Children, Youth, and Families",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 572.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Health",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 1079,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Human Services",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 1223.4,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "BHDDH",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 13,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of the Child Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Governor's Commission on the Deaf",
+              "amount": 4,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on the Deaf",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on Disabilities",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of the Mental Health Advocate",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 342.1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Elementary and Secondary Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 3972.5,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Public Higher Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 10,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Council on the Arts",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 8.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Atomic Energy Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 15.6,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 268.1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Attorney General",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 1461,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Corrections",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 749.3,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Judiciary",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 93,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Military Staff",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management",
+              "amount": 38,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Emergency Management",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 634,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Public Safety",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 104,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Public Defender",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 439,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Environmental Management",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 32,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Coastal Resources Management Council",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation",
+              "amount": 755,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Transportation",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "office-of-higher-education-sponsored-research",
+              "name": "Office of Higher Education (sponsored research)",
+              "original": "Office of Higher Education",
+              "amount": 1,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "Office of Higher Education",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "community-college-of-rhode-island-sponsored-research",
+              "name": "Community College of Rhode Island (sponsored research)",
+              "original": "CCRI",
+              "amount": 89,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "CCRI",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "rhode-island-college-sponsored-research",
+              "name": "Rhode Island College (sponsored research)",
+              "original": "RIC",
+              "amount": 76,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "RIC",
+                "column": "FY2026 Enacted"
+              }
+            },
+            {
+              "key": "university-of-rhode-island-sponsored-research",
+              "name": "University of Rhode Island (sponsored research)",
+              "original": "URI",
+              "amount": 378.8,
+              "receipt": {
+                "doc": "sfo-budget-as-enacted-fy2026",
+                "page": 540,
+                "pageLabel": "printed page 538",
+                "table": "PERSONNEL",
+                "row": "URI",
+                "column": "FY2026 Enacted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The budget as enacted (2025-H 5076, Substitute A), as the Senate Fiscal Office's Budget as Enacted prints it (summary tables, column \"FY2026 Enacted\"; the reader requires each row's figure less its prior enacted figure to equal the printed change).",
+        "Vetoes: the Governor of Rhode Island has no item veto, and the House Fiscal Advisory Staff reports that it became effective without the Governor's signature on June 30, 2025; there are no sustained vetoes, so nothing is subtracted.",
+        "The Senate Fiscal Office's FY2026 all-funds table totals $14,960,401,540, $624,022,947 more than the FY2026 enacted total its FY2027 Budget as Enacted restates ($14,336,378,593, the House Fiscal Advisory Staff's figure too); the difference is in other funds (the Department of Administration, Office of Energy Resources, Department of Corrections, Secretary of State and Department of Public Safety), and the book's executive summary calls the budget \"the $14.3 billion spending plan\". The table is recorded as printed, on its own basis, and is not comparable with other years' all-funds totals; general revenue spending is on the usual basis.",
+        "FTE positions are the caps the budget act sets (\"Authorized positions (cap)\"), not filled positions; the table includes the public higher education institutions' positions supported by sponsored research.",
+        "Budgeted revenue estimate: the revenues for the year in the GENERAL REVENUE SURPLUS (column \"FY2026 Enacted\"), total only. The House Fiscal Advisory Staff's General Revenues table for this year prints its glyphs off upright, so the second reading cannot confirm it, and the Senate Fiscal Office prints revenue by source only in millions."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-adopted-all-funds-by-agency",
+      "description": "fy2026-adopted: the 41 lines of \"ALL FUNDS EXPENDITURES\" add up to its stated total of 14,960,401,540 (within the book's rounding, 21)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-all-funds-by-agency",
+      "description": "fy2026-adopted: the total of \"ALL FUNDS EXPENDITURES\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-revenue-by-agency",
+      "description": "fy2026-adopted: the 37 lines of \"GENERAL REVENUE EXPENDITURES\" add up to its stated total of 5,809,363,121 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-revenue-by-agency",
+      "description": "fy2026-adopted: the total of \"GENERAL REVENUE EXPENDITURES\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-fte-positions-by-agency",
+      "description": "fy2026-adopted: the 45 lines of \"PERSONNEL\" add up to its stated total of 15,921.8 (within the book's rounding, 2.3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-fte-positions-by-agency",
+      "description": "fy2026-adopted: the total of \"PERSONNEL\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-spending",
+      "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Rhode Island enacts one annual budget. Each snapshot's stage comes from the book's edition (its cover): the Senate Fiscal Office's analysis of the Governor's budget is the proposal, its Budget as Enacted the adopted budget.",
+    "The Governor's proposal is printed in the Senate Fiscal Office's analysis of the Governor's budget under the column \"FY2026 Governor\", which names no stage; it is recorded once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved. The Governor's own documents (omb.ri.gov) refuse automated requests.",
+    "Dates: the House Fiscal Advisory Staff's Budget as Enacted states the bill's introduction, the House Finance Committee's recommendation, both chambers' passage and the Governor's action."
+  ]
+}
