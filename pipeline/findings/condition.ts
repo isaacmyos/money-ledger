@@ -9,7 +9,7 @@ import { readableName, requirementNames } from "./labels.ts";
 
 export const MAX_WORDS = 35;
 
-/** The two notices that say a condition could not be summarized (84 + 8 findings). */
+/** The two notices that say a condition could not be summarized (85 + 8 findings). */
 export const isUnsummarized = (summary: string): boolean =>
   /its condition could not be summarized reliably, so see the official report\.$/.test(summary) ||
   /is in a table or format that could not be summarized; the official report gives the details\.$/.test(
@@ -88,6 +88,14 @@ function afterHeaders(text: string): string {
   return ls.slice(i).join("\n");
 }
 
+/** Where the condition section's heading starts in whitespace-collapsed text, or -1. */
+export function conditionHeadingAt(collapsed: string): number {
+  const m = CONDITION_HEAD.exec(collapsed) ?? COLORADO_HEAD.exec(collapsed);
+  if (m) return m.index;
+  const v = VIRGINIA_HEAD.exec(collapsed);
+  return v ? v.index + v[0].length : -1;
+}
+
 export function findCondition(raw: string): Condition {
   const text = lines(raw);
   if (CONFIDENTIAL.test(text) && text.length < 2500) return { source: "confidential", body: text };
@@ -119,6 +127,10 @@ const HEAD_MARK = "\u0001";
 function isHeadingLine(l: string): boolean {
   if (l.trim() === "") return false;
   if (/[.!?:;,]$/.test(l) || l.length > 110) return false;
+  // A line that opens a parenthesis it doesn't close, or ends on a dash or a joining word, runs on
+  // into the next line ("Charges to Federal awards (Title IA, ... ESF –"); it is not a heading.
+  if ((l.match(/\(/g) ?? []).length > (l.match(/\)/g) ?? []).length) return false;
+  if (/(?:[–—-]|\b(?:and|or|of|the|to|for|with))$/i.test(l.trim())) return false;
   const words = l.split(" ").filter((w) => w.length > 3);
   if (words.length === 0) return true;
   return words.filter((w) => /^[A-Z(“"]/.test(w)).length / words.length >= 0.6;
@@ -243,6 +255,24 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
     !CLEAN_RESULT.test(s) &&
     !CONDITIONAL.test(s) &&
     !(METHOD.test(s) && !RESULT.test(s));
+  // "However, some of these ..." after a list item qualifies that item (review round 2: Oklahoma
+  // 2024-051 took the caveat for 10 of 17 households as the finding). It isn't the problem.
+  const caveat = (s: string): boolean => {
+    // "However, some of these ..." points back at the item; "However, no funds were expended"
+    // after an item states the problem itself.
+    if (
+      !/^(?:However|But|Yet|Instead),?\s+(?:(?:some|many|most|all|none|each|one|two|several) of )?(?:these|those|they|them|this|it|such)\b/i.test(
+        s,
+      )
+    )
+      return false;
+    const at = usable.indexOf(s);
+    const listed = (x: string | undefined): boolean =>
+      x !== undefined &&
+      // An item, or a sentence an inline "o" item runs into ("... costs. o For 10 of 17 ...").
+      (ITEM.test(x) || /^(?:o|•|-)\s+/.test(x) || /[.:;]\s+o\s+[A-Z]/.test(x));
+    return listed(usable[at - 1]) || listed(usable[at - 2]);
+  };
   const tiers: ((s: string) => boolean)[] = [
     (s) => clean(s) && INTRO.test(s) && (neg(s) || problem(s)) && wordCount(s) >= 6,
     (s) => clean(s) && /^(?:However|But|Yet|Instead),?\s/.test(s) && (neg(s) || problem(s)),
@@ -259,12 +289,13 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
     (s) => clean(s) && WEAK.test(s),
     clean,
   ];
+  const notCaveat = tiers.map((tier) => (s: string) => !caveat(s) && tier(s));
   let i = -1;
   let how = "lead";
   const first = usable[0]!;
   if (c.source === "Virginia header" && !RULE.test(first)) i = 0;
   else if (c.source !== "first statement" && clean(first) && (neg(first) || problem(first))) i = 0;
-  for (const [k, tier] of tiers.entries()) {
+  for (const [k, tier] of notCaveat.entries()) {
     if (i >= 0) break;
     i = usable.findIndex(tier);
     how = `tier${k + 1}`;
@@ -309,7 +340,7 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
       );
   const alternatives = usable
     .map((s, k) => ({ s, k }))
-    .filter(({ s }) => !out.includes(s) && clean(s) && (neg(s) || problem(s)))
+    .filter(({ s }) => !out.includes(s) && clean(s) && !caveat(s) && (neg(s) || problem(s)))
     .map(({ s, k }) => {
       const before = usable[k - 1];
       return before && INTRO.test(before) && wordCount(before) <= 25 && clean(before)
@@ -435,8 +466,12 @@ function spellOut(s: string, text: string, budget: number): string {
   };
   // The agency the auditor abbreviated, at its first mention.
   const acr = /\b([A-Z]{2,7})\b/.exec(out);
+  // "4 DTSR’s": an acronym after a count is the thing counted, not the agency; "4 the Department
+  // Time Summary Report’s" would break the sentence.
+  const counted = acr !== null && /\d\s*$/.test(out.slice(0, acr.index));
   if (
     acr &&
+    !counted &&
     ![
       "FFATA",
       "SNAP",
@@ -661,6 +696,7 @@ export function shortProgram(info: ProgramInfo): string {
 // 5. Assemble within the word limit.
 
 /** Clauses that can go without changing what the sentence says happened. */
+const PARENTHESIS = /\s*\([^()]*\)/g;
 const OPTIONAL_CLAUSES: RegExp[] = [
   /^Based on (?:the |our )?(?:discussions?|inquir\w+|conversations?)(?: with [\w\s]{0,40})?,\s+/i,
   /(?:^|,\s+)because [^,]{5,200},\s+(?=[a-z])/i,
@@ -673,14 +709,40 @@ const OPTIONAL_CLAUSES: RegExp[] = [
   /,?\s+(?:per|under|in accordance with) (?:\d+ )?(?:U\.S\.C\.|CFR|C\.F\.R\.)[\s§\d.()a-z-]*?(?=[,;:]|\.\s|\.$|$)/gi,
   /,?\s+(?:per|under) (?:federal regulations?|Uniform Guidance|the Uniform Guidance)[^,;.]*(?=[,;.]|$)/gi,
   /,?\s+(?:as|which (?:is|was)) required(?=[,;.]|$)/gi,
-  /\s*\([^()]*\)/g,
+  PARENTHESIS,
 ];
+
+/**
+ * Drop a parenthesis to save words, except one inside the subject, before the first verb, that
+ * lists things ("Charges to Federal awards (Title IA, Special Education IDEA ...) for salaries
+ * ... were not"): that one holds the programs the finding is about (review round 2, R2-I5).
+ */
+function dropParentheses(s: string): string {
+  const verb = /\b(?:was|were|is|are|did|does|do|had|has|have|could|would)\b/.exec(
+    s.replace(/\([^()]*\)/g, (m) => " ".repeat(m.length)),
+  );
+  const subjectEnd = verb ? verb.index : s.length;
+  const names = (m: string): boolean => {
+    const words = m
+      .replace(/[()]/g, " ")
+      .split(/\s+/)
+      .filter((w) => /[A-Za-z]/.test(w));
+    return (
+      !/[\d$%]/.test(m) &&
+      words.length >= 3 &&
+      words.filter((w) => /^[A-Z]/.test(w)).length >= words.length * 0.6
+    );
+  };
+  return s.replace(PARENTHESIS, (m, at: number) =>
+    at < subjectEnd && /,/.test(m) && names(m) ? m : "",
+  );
+}
 
 function trimToFit(s: string, budget: number): { text: string; cut: boolean } {
   let t = s;
   for (const re of OPTIONAL_CLAUSES) {
     if (wordCount(t) <= budget) break;
-    t = squash(t.replace(re, ""));
+    t = squash(re === PARENTHESIS ? dropParentheses(t) : t.replace(re, ""));
   }
   if (wordCount(t) <= budget) return { text: t, cut: false };
   // Still too long: keep the opening words, preferably up to a clause break, and mark the cut

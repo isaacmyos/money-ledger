@@ -13,6 +13,7 @@ import { validateSources } from "../../schema/validate.ts";
 import { readableName } from "../../pipeline/findings/labels.ts";
 import { excerpt } from "../../pipeline/findings/extract.ts";
 import { buildSummary, isUnsummarized } from "../../pipeline/findings/condition.ts";
+import { redact, REDACTIONS_PATH, type RedactionLog } from "../../pipeline/findings/redact.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/findings");
@@ -165,9 +166,9 @@ describe("finding summaries", () => {
     expect(() => validatePlaceFindings(place)).toThrow(); // "excerpt" needs a string
   });
 
-  it("has a null summary for exactly the 92 'could not be summarized' notices", () => {
-    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(92);
-    expect(summarized.length + 92).toBe(findings.length);
+  it("has a null summary for exactly the 93 'could not be summarized' notices", () => {
+    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(93);
+    expect(summarized.length + 93).toBe(findings.length);
   });
 
   it("keeps every summary non-empty and to at most 40 words", () => {
@@ -246,6 +247,18 @@ describe("finding summaries", () => {
     }
   });
 
+  it("names no private person or firm in a summary or excerpt, and logs every redaction", () => {
+    const log = read(REDACTIONS_PATH) as RedactionLog;
+    let shown = 0;
+    for (const { f } of findings)
+      for (const text of [f.summary ?? "", f.excerpt]) {
+        expect(redact(text).hits, text).toEqual([]);
+        shown += (text.match(/\[(?:a )?(?:vendor|person)\]/g) ?? []).length;
+      }
+    expect(shown).toBe(log.summaries.length + log.excerpts.length);
+    expect(shown).toBeGreaterThan(0);
+  });
+
   it("keeps only a short excerpt of the auditor's text", () => {
     for (const { f } of findings) expect(f.excerpt.length).toBeLessThanOrEqual(301);
   });
@@ -276,6 +289,95 @@ describe("finding helpers", () => {
     expect(
       buildSummary("Condition: A long sentence ".repeat(30), info).summary.split(/\s+/).length,
     ).toBeLessThanOrEqual(35);
+  });
+
+  it("keeps a condition sentence whose parenthesis runs over a line break (review R2-I5)", () => {
+    const info = {
+      programs: [{ aln: "84.027", name: "Special Education Grants to States", agency: "" }],
+      clusters: [],
+    };
+    const raw = [
+      "Criteria: Charges must be supported.",
+      "Condition and Context: Charges to Federal awards (Title IA, Special Education IDEA and IDEA Preschool, ESF –",
+      "ESSER II and ARP ESSER III) for salaries and wages were not based on records that accurately reflect the work performed and were not properly allocated.",
+      "Cause: Turnover.",
+    ].join("\n");
+    // Too long for 35 words, but the parenthesis is the subject's programs: it stays, and the cut
+    // comes at the end.
+    expect(buildSummary(raw, info).summary).toMatch(
+      /^Charges to Federal awards \(Title IA, Special Education IDEA and IDEA Preschool, ESF – ESSER II and ARP ESSER III\) for salaries and wages were not based on records.*…$/,
+    );
+  });
+
+  it("doesn't take a list item's 'However' caveat as the problem (review R2-I5)", () => {
+    const info = {
+      programs: [{ aln: "93.568", name: "Low-Income Home Energy Assistance", agency: "" }],
+      clusters: [],
+    };
+    const raw = [
+      "Condition and Context: While performing analytical procedures over benefit data we noted the following:",
+      "• We tested 17 of 171 households that received overpayments and noted:",
+      "o For 3 of 17 items tested the household received more than $750 in payments during the year. This resulted in $481.01 in questioned costs.",
+      "o For 10 of 17 items tested the household received more than $750 in payments during the year. However, some of these payments were supplemental payments that are not counted toward the maximum payment limit.",
+      "Cause: System edits were removed.",
+    ].join("\n");
+    const summary = buildSummary(raw, info).summary;
+    expect(summary).not.toMatch(/some of these payments/i);
+    expect(summary).toMatch(/3 of 17/);
+  });
+
+  it("doesn't spell out an acronym after a count or before 's (review R2-I5, minor)", () => {
+    const info = {
+      programs: [{ aln: "84.027", name: "Special Education Grants to States", agency: "" }],
+      clusters: [],
+    };
+    const raw =
+      "Criteria: Department Time Summary Reports (DTSR) must be approved.\nCondition: For the sample of 60 payroll transactions charged to the program, 4 DTSR’s were not approved.\nCause: Oversight.";
+    expect(buildSummary(raw, info).summary).toMatch(/4 DTSR’s were not approved/);
+  });
+
+  it("starts the excerpt at the condition heading (review R2-M8)", () => {
+    const raw =
+      "2025-002 Reporting Prior Year Finding Number: N/A Type of Finding: Material Weakness Criteria: Reports must be filed. Condition: The Department did not file 3 of 12 monthly reports.";
+    expect(excerpt(raw)).toBe("Condition: The Department did not file 3 of 12 monthly reports.");
+    expect(excerpt("No heading here. Something happened.")).toBe(
+      "No heading here. Something happened.",
+    );
+  });
+
+  it("takes private people and firms out, and keeps public bodies (site review I2)", () => {
+    const cases: [string, string][] = [
+      [
+        "The invoice for the Jill Geiger Consulting team that the Department of Human Services engaged with does not detail the work.",
+        "The invoice for the [vendor] team that the Department of Human Services engaged with does not detail the work.",
+      ],
+      [
+        "The contractor, Hornby Zeller Associates, did not provide the reports.",
+        "The contractor, [a vendor], did not provide the reports.",
+      ],
+      [
+        "Payments to Kids Express LLC were not supported.",
+        "Payments to [a vendor] were not supported.",
+      ],
+      ["Patty’s Child Care Center Inc. was paid twice.", "[a vendor] was paid twice."],
+      ["Deloitte & Touche LLP reviewed the system.", "[a vendor] reviewed the system."],
+      [
+        "LDH contracted with Gainwell Technologies, LLC. (Gainwell) to revalidate providers. Gainwell did not.",
+        "LDH contracted with [a vendor] to revalidate providers. [a vendor] did not.",
+      ],
+      ["Per Mr. Smith, the forms were lost.", "Per [a person], the forms were lost."],
+      ["Jane Q. Doe approved the claim.", "[a person] approved the claim."],
+    ];
+    for (const [input, output] of cases) expect(redact(input, ["Jane Doe"]).text).toBe(output);
+    for (const kept of [
+      "The Mississippi Home Corporation did not file the report.",
+      "Emergency Solutions Grant subrecipients were not monitored.",
+      "Saint Paul College did not return funds.",
+      "The Karen Society of Nebraska was not monitored.",
+      "IT Consulting costs were charged to the grant.",
+      "West Virginia University did not report.",
+    ])
+      expect(redact(kept, []).text).toBe(kept);
   });
 
   it("puts all-capitals program names in readable case and keeps acronyms", () => {

@@ -10,6 +10,7 @@ import { fetchAll, type FacData, type GeneralRow } from "./fetch.ts";
 import { joinAudits } from "./join.ts";
 import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
+import { redact, writeRedactions, type RedactionEntry } from "./redact.ts";
 
 /** Contact and certifying names in a report's FAC header: never to appear in a summary. */
 export function personNames(g: GeneralRow): string[] {
@@ -35,6 +36,7 @@ async function main(): Promise<void> {
   const old = readSummaries();
   const out: Record<string, string> = {};
   const rows: string[] = [];
+  const redactions: RedactionEntry[] = [];
   const stats = { total: 0, cut: 0, prefixed: 0, bySource: {} as Record<string, number> };
   for (const p of places)
     for (const id of p.reportIds) {
@@ -43,7 +45,10 @@ async function main(): Promise<void> {
         if (f.text === null) throw new Error(`${f.key}: no finding text`);
         const b = buildSummary(f.text, f, { personNames: names });
         if (wordCount(b.summary) > MAX_WORDS) throw new Error(`${f.key}: too long: ${b.summary}`);
-        out[f.key] = b.summary;
+        // No private person or firm in a summary (site review I2: "Jill Geiger Consulting").
+        const r = redact(b.summary, names);
+        out[f.key] = r.text;
+        redactions.push(...r.hits.map((h) => ({ key: f.key, ...h })));
         stats.total++;
         if (b.cut) stats.cut++;
         if (b.prefixed) stats.prefixed++;
@@ -62,6 +67,8 @@ async function main(): Promise<void> {
     }
   const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(SUMMARIES_PATH, await formatJson(sorted));
+  await writeRedactions({ summaries: redactions });
+  console.log(`${redactions.length} redactions in summaries`);
   if (dump) writeFileSync(dump, `${rows.join("\n")}\n`);
   console.log(JSON.stringify(stats));
 }

@@ -1,20 +1,42 @@
 // Pulls the parts of an official finding a plain-English summary is written from: its title (when
 // the auditor gave one) and the start of its "Condition" section, which states what was found.
-// Also the excerpt the dataset keeps: the first 300 characters, cut before any contact details.
+// Also the excerpt the dataset keeps: 300 characters from the condition heading, cut before any
+// contact details, with private people and firms taken out.
+import { conditionHeadingAt } from "./condition.ts";
+import { redact, type Hit } from "./redact.ts";
+
+interface Redacted {
+  text: string;
+  hits: Hit[];
+}
 
 const squash = (s: string): string => s.replace(/\s+/g, " ").trim();
 
-/** The first 300 characters of the finding as the auditor wrote it, whitespace collapsed. */
-export function excerpt(text: string): string {
+/**
+ * 300 characters of the finding as the auditor wrote it, whitespace collapsed, from the condition
+ * heading where there is one (the header fields before it say nothing about what was found;
+ * review round 2, R2-M8), otherwise from the start. It stops before any contact details, and
+ * private people and firms are taken out (redact.ts) before it is cut, so no name is half kept.
+ */
+export function redactedExcerpt(text: string, names: readonly string[] = []): Redacted {
   let s = squash(text);
+  const at = conditionHeadingAt(s);
+  if (at > 0) s = s.slice(at);
   // Some findings name a contact person near the top; the excerpt stops before that.
   const contact = s.search(/\b(contact( person)?|responsible (official|person))s?\s*:/i);
   if (contact >= 0) s = s.slice(0, contact).trim();
-  if (s.length <= 300) return s;
+  const r = redact(s, names);
+  s = r.text;
+  if (s.length <= 300) return { text: s, hits: r.hits };
   const cut = s.slice(0, 300);
   const space = cut.lastIndexOf(" ");
-  return `${(space > 200 ? cut.slice(0, space) : cut).trim()}…`;
+  const kept = (space > 200 ? cut.slice(0, space) : cut).trim();
+  // Only the redactions that fall inside what is shown.
+  const shown = r.hits.filter((h) => h.at + h.replacement.length <= kept.length);
+  return { text: `${kept}…`, hits: shown };
 }
+
+export const excerpt = (text: string): string => redactedExcerpt(text).text;
 
 const CONDITION_LINE =
   /^[ \t]*(?:statement of )?condition(?:s)?(?: and context| found| observed)?[ \t]*(?:[:.\u2013\u2014-][ \t]*|$)/im;

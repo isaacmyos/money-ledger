@@ -4,6 +4,8 @@
 //   npx tsx pipeline/findings/verify.ts sample <seed> <name> [scale] [dir]
 //     -> dir/<name>.txt (one block per finding) and pipeline/findings/verification/<name>.json
 //        (the sampled keys and strata; grades are filled in by the reviewer)
+//   npx tsx pipeline/findings/verify.ts sample-uniform <seed> <name> <n> [dir]
+//     -> the same, for exactly n findings drawn from all of them without strata
 //   npx tsx pipeline/findings/verify.ts tally <name>   -> grade counts and rates
 //   npx tsx pipeline/findings/verify.ts grade <name> <tsv>   -> records "<n>\t<grade>\t<note>" lines
 // Strata cover every place type (states, DC, cities), the three places with the most findings
@@ -77,15 +79,30 @@ async function rows(): Promise<Row[]> {
   );
 }
 
-async function sample(seed: number, name: string, dir: string, scale: number): Promise<void> {
+/**
+ * Draw by strata (scaled), or, with `uniform`, exactly that many findings from all of them with
+ * no strata (each still labeled with the stratum it would fall in).
+ */
+async function sample(
+  seed: number,
+  name: string,
+  dir: string,
+  scale: number,
+  uniform?: number,
+): Promise<void> {
   const all = await rows();
   const rand = rng(seed);
-  const left = new Set(all);
+  const stratumOf = (r: Row): string => STRATA.find((s) => s.take(r))!.id;
   const picked: { r: Row; stratum: string }[] = [];
-  for (const s of STRATA) {
-    const pool = [...left].filter(s.take);
-    for (const r of pool) left.delete(r);
-    for (const r of draw(pool, Math.round(s.n * scale), rand)) picked.push({ r, stratum: s.id });
+  if (uniform !== undefined) {
+    for (const r of draw(all, uniform, rand)) picked.push({ r, stratum: stratumOf(r) });
+  } else {
+    const left = new Set(all);
+    for (const s of STRATA) {
+      const pool = [...left].filter(s.take);
+      for (const r of pool) left.delete(r);
+      for (const r of draw(pool, Math.round(s.n * scale), rand)) picked.push({ r, stratum: s.id });
+    }
   }
   const summaries = readSummaries();
   mkdirSync(dir, { recursive: true });
@@ -122,7 +139,8 @@ async function sample(seed: number, name: string, dir: string, scale: number): P
     grade: prior.get(r.f.key)?.summary === summaries[r.f.key] ? prior.get(r.f.key)!.grade : null,
     note: prior.get(r.f.key)?.summary === summaries[r.f.key] ? prior.get(r.f.key)!.note : "",
   }));
-  writeFileSync(out, await formatJson({ seed, prng: "mulberry32", scale, entries }));
+  const how = uniform === undefined ? { scale } : { uniform };
+  writeFileSync(out, await formatJson({ seed, prng: "mulberry32", ...how, entries }));
   console.log(`${picked.length} findings sampled with seed ${seed} -> ${join(dir, `${name}.txt`)}`);
   for (const s of STRATA)
     console.log(`  ${s.id}: ${picked.filter((p) => p.stratum === s.id).length}`);
@@ -172,9 +190,10 @@ async function grade(name: string, tsv: string): Promise<void> {
 
 const [cmd, a, b, scale = "1", dir = "/tmp/findings-verify"] = process.argv.slice(2);
 if (cmd === "sample") await sample(Number(a), b!, dir, Number(scale));
+else if (cmd === "sample-uniform") await sample(Number(a), b!, dir, 1, Number(scale));
 else if (cmd === "tally") tally(a!);
 else if (cmd === "grade") await grade(a!, b!);
 else
   console.log(
-    "usage: verify.ts sample <seed> <name> [scale] [dir] | tally <name> | grade <name> <tsv>",
+    "usage: verify.ts sample <seed> <name> [scale] [dir] | sample-uniform <seed> <name> <n> [dir] | tally <name> | grade <name> <tsv>",
   );

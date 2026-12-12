@@ -1,0 +1,31 @@
+{
+  "about": "Private people and private firms taken out of finding summaries and excerpts (pipeline/findings/redact.ts). Each entry names the finding, the rule, the placeholder and the length and sha256 of the words removed; the words themselves are in the auditor's text on the FAC report. resummarize.ts writes `summaries`, run.ts writes `excerpts`.",
+  "summaries": [
+    {
+      "key": "2023-06-GSAFAC-0000381422#2023-101",
+      "rule": "firm-word",
+      "at": 59,
+      "length": 22,
+      "sha256": "84a44664fa78188d8b69a124174335c2c23427b08704673990cc3ccc547b735e",
+      "replacement": "[vendor]"
+    }
+  ],
+  "excerpts": [
+    {
+      "key": "2025-06-GSAFAC-0000403514#2025-071",
+      "rule": "firm-suffix",
+      "at": 259,
+      "length": 30,
+      "sha256": "5aecb816b23d27c9ed28d90c0e164ec5fa20a8a32d45384ce1774a6ea67f2e96",
+      "replacement": "[a vendor]"
+    },
+    {
+      "key": "2025-06-GSAFAC-0000405806#2025-023",
+      "rule": "firm-suffix",
+      "at": 166,
+      "length": 38,
+      "sha256": "366da797b538a472f8ab49655217757d01fbbcc1e834ea6a026f6128bbba6f5a",
+      "replacement": "[a vendor]"
+    }
+  ]
+}

@@ -20,7 +20,9 @@ import {
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readSummaries } from "./summaries.ts";
 import { isUnsummarized } from "./condition.ts";
-import { excerpt } from "./extract.ts";
+import { redactedExcerpt } from "./extract.ts";
+import { writeRedactions, type RedactionEntry } from "./redact.ts";
+import { personNames } from "./resummarize.ts";
 import { ROOT, readFindingsManifest } from "./fac-api.ts";
 import { fetchAll, type FacData } from "./fetch.ts";
 import { joinAudits, type JoinedAudit, type JoinedFinding } from "./join.ts";
@@ -51,7 +53,10 @@ function sourcesFromManifest(): Source[] {
   }));
 }
 
-function toFinding(f: JoinedFinding, summary: string | undefined): Finding {
+/** Excerpt redactions made while writing the files, for pipeline/findings/redactions.json. */
+const excerptRedactions: RedactionEntry[] = [];
+
+function toFinding(f: JoinedFinding, summary: string | undefined, names: string[]): Finding {
   if (!summary) throw new Error(`${f.key}: no summary; run batches.ts write, summarize, import`);
   if (f.text === null) throw new Error(`${f.key}: no finding text`);
   return {
@@ -74,7 +79,7 @@ function toFinding(f: JoinedFinding, summary: string | undefined): Finding {
     // The extractive method's "could not be summarized" notice is no summary at all.
     summary: isUnsummarized(summary) ? null : summary,
     summaryBy: isUnsummarized(summary) ? "none" : "excerpt",
-    excerpt: excerpt(f.text),
+    excerpt: shownExcerpt(f, names),
   };
 }
 
@@ -126,8 +131,14 @@ export function countsOf(findings: Finding[]): AuditCounts {
   };
 }
 
-function toAudit(a: JoinedAudit, summaries: Record<string, string>): Audit {
-  const findings = a.findings.map((f) => toFinding(f, summaries[f.key]));
+function shownExcerpt(f: JoinedFinding, names: string[]): string {
+  const r = redactedExcerpt(f.text!, names);
+  excerptRedactions.push(...r.hits.map((h) => ({ key: f.key, ...h })));
+  return r.text;
+}
+
+function toAudit(a: JoinedAudit, summaries: Record<string, string>, names: string[]): Audit {
+  const findings = a.findings.map((f) => toFinding(f, summaries[f.key], names));
   return {
     reportId: a.reportId,
     auditee: a.auditeeName,
@@ -153,13 +164,16 @@ async function main(): Promise<void> {
     places.flatMap((p) => p.reportIds),
   );
   const summaries = readSummaries();
+  const general = new Map(data.general.map((g) => [g.report_id, g]));
   const sources = sourcesFromManifest();
   const sourceIds = sources.map((s) => s.id);
 
   mkdirSync(OUT_DIR, { recursive: true });
   const rows: FindingsSummary["places"] = [];
   for (const p of places) {
-    const audits = p.reportIds.map((id) => toAudit(joined.get(id)!, summaries));
+    const audits = p.reportIds.map((id) =>
+      toAudit(joined.get(id)!, summaries, personNames(general.get(id)!)),
+    );
     const file: PlaceFindings = validatePlaceFindings(
       {
         schemaVersion: 1,
@@ -221,6 +235,7 @@ async function main(): Promise<void> {
   });
   await writeJsonIfChanged(join(OUT_DIR, "summary.json"), summary);
   await writeJsonIfChanged(SOURCES, sources);
+  await writeRedactions({ excerpts: excerptRedactions });
   const t = summary.totals.latestAudits;
   console.log(
     `wrote ${rows.length} places; latest audits: ${t.findings} findings, ${t.materialWeaknesses} material weaknesses`,

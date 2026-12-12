@@ -39,7 +39,7 @@ export const finding = z
     // null when the statement could not be summarized reliably (summaryBy "none").
     summary: z.string().min(20).max(400).nullable(),
     summaryBy: z.enum(["excerpt", "none"]),
-    excerpt: z.string().min(1).max(301), // the first 300 characters of the official finding text
+    excerpt: z.string().min(1).max(301), // 300 characters of the finding text from the condition heading, private people and firms redacted
   })
   .refine((f) => (f.summaryBy === "excerpt") === (f.summary !== null), {
     message: 'summaryBy "excerpt" needs a summary, and "none" needs summary null',
