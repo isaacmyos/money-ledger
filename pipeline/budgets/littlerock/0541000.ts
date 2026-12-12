@@ -12,6 +12,11 @@
 //   General Fund revenue forecast summary, General Fund expenditures by department and the summary
 //   of all budgeted funds. Its "2025 Adopted" columns give the 2025 adopted General Fund, recorded
 //   as a restatement because the 2025 book could not be read (below).
+// - The City Manager's draft decks for 2023 ("2023 Draft Operating Budget Workshop", December 13,
+//   2022) and 2024 ("2024 Draft Operating Budget", November 14, 2023), the proposals: the General
+//   Fund revenue forecast summary and General Fund expenditures by department. Their budget-year
+//   columns ("<year> DRAFT BUDGET", "<year> Budget") are read through the alias the budgets lead
+//   approved (./aliases.ts), recorded as "<deck title>: <header>".
 // Read with ./books.ts.
 //
 // The stage comes from each document's edition: the annual operating budget books are the adopted
@@ -30,10 +35,8 @@
 //   "2025 Adopted" columns, labeled as a restatement.
 // - FY 2025 proposed (reformattedfy25-budget-presentation.pdf): its tables are images; the text
 //   layer holds no figures.
-// - FY 2023 and FY 2024 proposed (the "2023 Draft Operating Budget Workshop" and "2024 Draft
-//   Operating Budget" decks): their budget-year columns are headed "2023 DRAFT" / "2024 Budget",
-//   which name no stage; an alias for the City's "Draft" edition is requested in
-//   docs/budgets-requests.md.
+// - The draft decks' summaries of all funds (columns "Revenues" and "Expenditures", which name no
+//   stage and are outside the approved alias): the 2023 and 2024 proposals record the General Fund.
 // - Positions in the 2026 book: its "Full Time Personnel by Department" table heads the budget year
 //   "2026 Proposed Budget" inside the adopted book, so it is neither stage's column cleanly.
 import type {
@@ -55,6 +58,8 @@ const BOOK_2023 = "fy2023-adopted-book";
 const BOOK_2024 = "fy2024-adopted-book";
 const BOOK_2026 = "fy2026-adopted-book";
 const DECK_2026 = "fy2026-proposed-presentation";
+const DRAFT_2023 = "fy2023-draft-deck";
+const DRAFT_2024 = "fy2024-draft-deck";
 
 const DOCUMENTS: DocumentSpec[] = [
   {
@@ -109,6 +114,26 @@ const DOCUMENTS: DocumentSpec[] = [
     coversYear: 2026,
     terms: TERMS,
   },
+  {
+    id: DRAFT_2023,
+    title: "2023 Draft Operating Budget Workshop (December 13, 2022)",
+    publisher: "City of Little Rock, City Manager and Department of Finance",
+    url: "https://www.littlerock.gov/media/18201/2023-draft-budget-workshop-121322.pdf",
+    format: "pdf",
+    file: `${DRAFT_2023}.pdf`,
+    coversYear: 2023,
+    terms: TERMS,
+  },
+  {
+    id: DRAFT_2024,
+    title: "2024 Draft Operating Budget (November 14, 2023)",
+    publisher: "City of Little Rock, City Manager and Department of Finance",
+    url: "https://www.littlerock.gov/media/19951/2024-draft-11092023.pdf",
+    format: "pdf",
+    file: `${DRAFT_2024}.pdf`,
+    coversYear: 2024,
+    terms: TERMS,
+  },
 ];
 
 // ---- names ----
@@ -137,6 +162,12 @@ const ALIASES: Readonly<Record<string, string>> = {
   "Jim Dailey Fitness Center": "Jim Dailey Fitness and Aquatic Center",
   "Executive Administrative": "Executive Administration",
   "Transfers in": "Transfers In",
+  "First District Court - Criminal": "District Court First Division",
+  "Second District Court - Traffic": "District Court Second Division",
+  "Third District Court - Environ.": "District Court Third Division",
+  RiverMarket: "River Market",
+  Fitness: "Jim Dailey Fitness and Aquatic Center",
+  "Investment income": "Investment Income",
 };
 
 /** For tables by fund: the books and the presentation name the six operating funds differently. */
@@ -790,6 +821,123 @@ function snapshot2025Restated(ctx: PlaceContext): BudgetSnapshot {
   };
 }
 
+// ---- the City Manager's draft decks (2023, 2024) ----
+
+interface DraftDeck {
+  doc: string;
+  year: number;
+  /** The deck's title as its cover prints it. */
+  edition: string;
+  date: string;
+  revenueSlide: number;
+  departmentSlides: [number, number];
+}
+
+const DRAFTS: Record<number, DraftDeck> = {
+  2023: {
+    doc: DRAFT_2023,
+    year: 2023,
+    edition: "2023 Draft Operating Budget Workshop",
+    date: "December 13, 2022",
+    revenueSlide: 8,
+    departmentSlides: [47, 48],
+  },
+  2024: {
+    doc: DRAFT_2024,
+    year: 2024,
+    edition: "2024 Draft Operating Budget",
+    date: "November 14, 2023",
+    revenueSlide: 8,
+    departmentSlides: [46, 47],
+  },
+};
+
+function draftSnapshot(ctx: PlaceContext, d: DraftDeck): BudgetSnapshot {
+  const slide = (page: number, start: RegExp) => ({ page, pageLabel: `slide ${page}`, start });
+  const revenueColumn = `${d.edition}: ${d.year} DRAFT BUDGET`;
+  const departmentColumn = `${d.edition}: ${d.year} Budget`;
+  const departmentHeader =
+    /^\s*Actual\s+Original Budget\s+Amended\s+Budget\s+\d{4} to \d{4}\s+\d{4} Orig\.\s*$/;
+  const [first, second] = d.departmentSlides;
+  const gf = bookTable(ctx, {
+    ...money,
+    doc: d.doc,
+    page: first,
+    pageLabel: `slide ${first}`,
+    pages: [slide(first, departmentHeader), slide(second, departmentHeader)],
+    id: "spending-general-fund-by-department",
+    measure: "spending",
+    scope: "general_fund",
+    dimension: "department",
+    basisKey: "general-fund",
+    title: `General Fund - Expenditures by Department, Fiscal Years ${d.year - 2} - ${d.year}`,
+    end: /^Total Expenditures$/,
+    columns: 6,
+    column: 3,
+    columnLabel: departmentColumn,
+    rowNumbers: true,
+    wrapAfter: true,
+    // "15 Parks:" heads the parks departments and prints no figures; the slide number stands alone.
+    skip: /^\s*(Parks:|\d{1,3})\s*$/,
+  });
+  const revenue = bookTable(ctx, {
+    ...money,
+    doc: d.doc,
+    page: d.revenueSlide,
+    pageLabel: `slide ${d.revenueSlide}`,
+    pages: [
+      slide(
+        d.revenueSlide,
+        /^\s*REVENUES\s+ACTUAL\s+ORIG BUDGET\s+AMENDED\s+BUDGET\s+CHANGE\s+CHANGE\s*$/,
+      ),
+    ],
+    id: "revenue-general-fund-by-source",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: "general-fund-revenue",
+    title: "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+    end: /^Total General Fund Revenues$/,
+    columns: 6,
+    column: 3,
+    columnLabel: revenueColumn,
+    rowNumbers: true,
+  });
+  return {
+    id: `fy${d.year}-proposed`,
+    fiscalYear: d.year,
+    stage: "proposed",
+    stageLabel: `City Manager's draft budget (${d.edition}, ${d.date})`,
+    role: "budget_year",
+    columnLabel: departmentColumn,
+    totals: [totalOf(gf, SPENDING_GENERAL), totalOf(revenue, REVENUE_GENERAL)],
+    tables: [gf, revenue],
+    notes: [
+      `Figures are the City Manager's draft ${d.year} budget as presented to the Board of Directors in the ${d.edition} deck (${d.date}), before the Board adopted the budget. The deck calls it a draft; it is the proposal the Board acts on.`,
+      "General Fund only: the deck's summary of all budgeted funds heads its columns 'Revenues' and 'Expenditures', which name no stage, so it is not recorded.",
+      "Revenue is the budget's revenue estimate, not money collected.",
+    ],
+  };
+}
+
+function draftReleased(ctx: PlaceContext, d: DraftDeck, iso: string): BudgetEvent {
+  return quotedEvent(ctx, {
+    kind: "proposed_released",
+    date: iso,
+    label: `The City Manager presents the ${d.edition} to the Board of Directors`,
+    status: "held",
+    receipt: {
+      doc: d.doc,
+      page: 1,
+      pageLabel: "slide 1",
+      table: "Cover",
+      row: null,
+      column: null,
+      quote: `City of Little Rock ${d.edition} ${d.date}`,
+    },
+  });
+}
+
 // ---- events ----
 
 function bookEvent(
@@ -906,9 +1054,12 @@ function cycle2023(ctx: PlaceContext): CycleDraft {
       }),
       fiscalYearStart(ctx, doc, 15, "printed page 13", 2023),
     ],
-    [classicSnapshot(ctx, CLASSIC[2023] as ClassicBook)],
     [
-      "The City Manager's draft (the 2023 Draft Operating Budget Workshop deck of December 13, 2022) is not recorded: its budget-year column is headed '2023 DRAFT', which names no stage; an alias is requested.",
+      draftSnapshot(ctx, DRAFTS[2023] as DraftDeck),
+      classicSnapshot(ctx, CLASSIC[2023] as ClassicBook),
+    ],
+    [
+      "The proposal is the City Manager's 2023 Draft Operating Budget Workshop deck of December 13, 2022 (General Fund only). The book says the Board then raised Fire salary adjustments and, to balance, reduced the grant match and a special project allocation.",
     ],
   );
 }
@@ -918,6 +1069,7 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
   return cycle(
     2024,
     [
+      draftReleased(ctx, DRAFTS[2024] as DraftDeck, "2023-11-14"),
       bookEvent(ctx, doc, 28, "printed page 28", {
         kind: "proposed_released",
         date: "2023-12-05",
@@ -935,9 +1087,9 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
       }),
       fiscalYearStart(ctx, doc, 15, "printed page 15", 2024),
     ],
-    [snapshot2024(ctx)],
+    [draftSnapshot(ctx, DRAFTS[2024] as DraftDeck), snapshot2024(ctx)],
     [
-      "The City Manager's draft (the 2024 Draft Operating Budget deck of November 14, 2023) is not recorded: its budget-year columns are headed '2024 DRAFT BUDGET' and '2024 Budget', which name no stage; an alias is requested.",
+      "The proposal is the City Manager's 2024 Draft Operating Budget deck of November 14, 2023 (General Fund only).",
     ],
   );
 }

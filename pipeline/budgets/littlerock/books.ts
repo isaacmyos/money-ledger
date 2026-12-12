@@ -43,6 +43,8 @@ export interface BookTableSpec extends TableMeta {
   skip?: RegExp;
   /** The slides number their rows; drop the number. */
   rowNumbers?: boolean;
+  /** A label wraps onto the lines below its row (the draft decks), not above it. */
+  wrapAfter?: boolean;
 }
 
 /** The page text as the layout reader should see it (see the header). */
@@ -60,8 +62,42 @@ export function restoreLabel(label: string): string {
   return label.replace(/[\uff10-\uff19]/g, (d) => String(d.charCodeAt(0) - 0xff10));
 }
 
-export function preparePageText(text: string, rowNumbers = false): string {
-  const lines = text.split("\n").map((line) => {
+/** A row: its label, then two or more spaces, then only figures to the end of the line. */
+const ROW_WITH_FIGURES = /^(.*?\S)(\s{2,}[\s$(),.%\d-]*\d[\s$(),.%\d-]*)$/;
+
+/**
+ * The draft decks wrap a long label onto the lines below its row ("1 Executive Administration -
+ * General  $42,053,625 ..." over "and Employee Benefits"). Such a line (no digits, at most 40
+ * characters, not a heading ending in ":") is joined to the label of the row above it; longer lines
+ * are notes and stay where they are.
+ */
+function joinLabelsBelow(lines: string[]): string[] {
+  const out = [...lines];
+  let row = -1;
+  for (let i = 0; i < out.length; i++) {
+    const line = out[i] as string;
+    if (line.trim() === "") continue;
+    if (ROW_WITH_FIGURES.test(line)) {
+      row = i;
+      continue;
+    }
+    const text = line.trim();
+    if (row >= 0 && !/\d/.test(text) && text.length <= 40 && !text.endsWith(":")) {
+      const m = ROW_WITH_FIGURES.exec(out[row] as string);
+      if (m) {
+        out[row] = `${m[1]} ${text}${m[2]}`;
+        out[i] = "";
+        continue;
+      }
+    }
+    row = -1;
+  }
+  return out;
+}
+
+export function preparePageText(text: string, rowNumbers = false, wrapAfter = false): string {
+  const raw = text.split("\n");
+  const lines = (wrapAfter ? joinLabelsBelow(raw) : raw).map((line) => {
     let out = line.replace(/(\s)N\/A\s*$/, "$1-");
     for (const re of LABEL_NUMBERS) out = out.replace(re, (m) => toFullwidth(m));
     if (rowNumbers) out = out.replace(/^(\s*)\d{1,2}\s+(?=\S)/, "$1");
@@ -82,7 +118,7 @@ export function preparePageText(text: string, rowNumbers = false): string {
 
 /** The rows of one page of a table; the last row is the total when `last`. */
 export function pageRows(text: string, spec: BookTableSpec, page: TablePage, last: boolean) {
-  return parseLayoutTable(preparePageText(text, spec.rowNumbers), {
+  return parseLayoutTable(preparePageText(text, spec.rowNumbers, spec.wrapAfter), {
     start: page.start,
     end: spec.end,
     columns: spec.columns,

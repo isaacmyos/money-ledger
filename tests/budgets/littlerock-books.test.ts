@@ -10,6 +10,7 @@ import {
   type BookTableSpec,
 } from "../../pipeline/budgets/littlerock/books.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 
 function context(pages: Record<number, string>): PlaceContext {
   return {
@@ -194,5 +195,57 @@ describe("bookTable", () => {
       ["FIRE", 68671344],
     ]);
     expect(t.total.amount).toBe(101650551);
+  });
+});
+
+describe("draft decks", () => {
+  it("joins a label wrapped below its row to that row", () => {
+    const text = [
+      "  1 Executive Administration - General   $42,053,625   $32,669,467",
+      "    and Employee Benefits",
+      "  2 Board of Directors                       332,297       348,179",
+      " Executive Administration – General and Employee Benefits includes the Outside Agency contributions",
+    ].join("\n");
+    expect(preparePageText(text, true, true).split("\n")).toEqual([
+      "  Executive Administration - General and Employee Benefits   $42,053,625   $32,669,467",
+      "",
+      "  Board of Directors                       332,297       348,179",
+      " Executive Administration – General and Employee Benefits includes the Outside Agency contributions",
+    ]);
+  });
+});
+
+describe("Little Rock's Draft alias (approved 2026-12-12)", () => {
+  it("names the proposed stage for the draft decks' budget-year columns", () => {
+    for (const column of [
+      "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET",
+      "2023 Draft Operating Budget Workshop: 2023 Budget",
+      "2024 Draft Operating Budget: 2024 DRAFT BUDGET",
+      "2024 Draft Operating Budget: 2024 DRAFT",
+      "2024 Draft Operating Budget: 2024 Budget",
+    ])
+      expect(aliasStage(column)).toBe("proposed");
+  });
+
+  it("matches no adopted-book column, no other year and no bare header", () => {
+    for (const column of [
+      "2022 ADOPTED",
+      "2023 ADOPTED",
+      "2023 Adopted Budget",
+      "2024 ADOPTED",
+      "FY2024 Adopted",
+      "2024 Adopted Budget",
+      "FY 2026 Adopted",
+      "FY 2026 Adopt",
+      "2025 Adopted",
+      "2026 Proposed Budget",
+      "2024 Budget",
+      "2024 DRAFT BUDGET",
+      "2024 Draft Operating Budget: 2023 Budget",
+      "2024 Draft Operating Budget: 2023 Amended",
+      "2024 Draft Operating Budget: Expenditures",
+      "2023 Draft Operating Budget Workshop: 2022 ORIG BUDGET",
+    ])
+      expect(aliasStage(column)).toBeNull();
   });
 });

@@ -18,6 +18,18 @@
       "retrieved": "2026-12-12",
       "pages": 330,
       "sourceId": "budgets-0541000-fy2023-adopted-book"
+    },
+    {
+      "id": "fy2023-draft-deck",
+      "title": "2023 Draft Operating Budget Workshop (December 13, 2022)",
+      "publisher": "City of Little Rock, City Manager and Department of Finance",
+      "url": "https://www.littlerock.gov/media/18201/2023-draft-budget-workshop-121322.pdf",
+      "format": "pdf",
+      "sha256": "3b2708906f7dfd0705dd05fd5ccb9dd1f6d230f428f42809896756c45415306f",
+      "bytes": 21538016,
+      "retrieved": "2026-12-12",
+      "pages": 69,
+      "sourceId": "budgets-0541000-fy2023-draft-deck"
     }
   ],
   "events": [
@@ -68,6 +80,549 @@
     }
   ],
   "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "City Manager's draft budget (2023 Draft Operating Budget Workshop, December 13, 2022)",
+      "role": "budget_year",
+      "columnLabel": "2023 Draft Operating Budget Workshop: 2023 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including transfers out (special projects, the transfer to the Street Fund and the contingency) and net of the budgeted vacancy savings",
+          "value": {
+            "amount": 240747276,
+            "receipt": {
+              "doc": "fy2023-draft-deck",
+              "page": 48,
+              "pageLabel": "slide 48",
+              "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+              "row": "Total Expenditures",
+              "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 240747276,
+            "receipt": {
+              "doc": "fy2023-draft-deck",
+              "page": 8,
+              "pageLabel": "slide 8",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+          "total": {
+            "amount": 240747276,
+            "receipt": {
+              "doc": "fy2023-draft-deck",
+              "page": 48,
+              "pageLabel": "slide 48",
+              "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+              "row": "Total Expenditures",
+              "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "executive-administration-general-and-employee-benefits",
+              "name": "Executive Administration - General and Employee Benefits",
+              "original": "Executive Administration - General and Employee Benefits",
+              "amount": 32669467,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Executive Administration - General and Employee Benefits",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "executive-administration-mayor-city-manager-and-all-other-divisions",
+              "name": "Executive Administration - Mayor, City Manager, and all other Divisions",
+              "original": "Executive Administration - Mayor, City Manager, and all other Divisions",
+              "amount": 3870757,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Executive Administration - Mayor, City Manager, and all other Divisions",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "board-of-directors",
+              "name": "Board of Directors",
+              "original": "Board of Directors",
+              "amount": 348179,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Board of Directors",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "community-programs",
+              "name": "Community Programs",
+              "original": "Community Programs",
+              "amount": 329603,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Community Programs",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 2563580,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "City Attorney",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "district-court-first-division",
+              "name": "District Court First Division",
+              "original": "First District Court - Criminal",
+              "amount": 1415686,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "First District Court - Criminal",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "district-court-second-division",
+              "name": "District Court Second Division",
+              "original": "Second District Court - Traffic",
+              "amount": 1355459,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Second District Court - Traffic",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "district-court-third-division",
+              "name": "District Court Third Division",
+              "original": "Third District Court - Environ.",
+              "amount": 588888,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Third District Court - Environ.",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 4807797,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Finance",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 2538165,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Human Resources",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 7963217,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Information Technology",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "Planning & Development",
+              "amount": 3412745,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 47,
+                "pageLabel": "slide 47",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Planning & Development",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "housing-and-neighborhood-programs",
+              "name": "Housing and Neighborhood Programs",
+              "original": "Housing & Neighborhood Programs",
+              "amount": 6636656,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Housing & Neighborhood Programs",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 1140917,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Public Works",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 11109841,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Parks & Recreation",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "river-market",
+              "name": "River Market",
+              "original": "RiverMarket",
+              "amount": 1071692,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "RiverMarket",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "golf",
+              "name": "Golf",
+              "original": "Golf",
+              "amount": 1797682,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Golf",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "jim-dailey-fitness-and-aquatic-center",
+              "name": "Jim Dailey Fitness and Aquatic Center",
+              "original": "Fitness",
+              "amount": 890419,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Fitness",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "Zoo",
+              "amount": 7267821,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Zoo",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 58965995,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Fire",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 85054047,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "Police",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            },
+            {
+              "key": "911-emergency-communications",
+              "name": "911 Emergency Communications",
+              "original": "911 Emergency Communications",
+              "amount": 4948663,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 48,
+                "pageLabel": "slide 48",
+                "table": "General Fund - Expenditures by Department, Fiscal Years 2021 - 2023",
+                "row": "911 Emergency Communications",
+                "column": "2023 Draft Operating Budget Workshop: 2023 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+          "total": {
+            "amount": 240747276,
+            "receipt": {
+              "doc": "fy2023-draft-deck",
+              "page": 8,
+              "pageLabel": "slide 8",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "General Property Taxes",
+              "amount": 35094607,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "General Property Taxes",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 134318006,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Sales and Use Taxes",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 13064400,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Licenses and Permits",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 10020799,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Intergovernmental",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 11260292,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Charges for Services",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "fines-and-fees",
+              "name": "Fines and Fees",
+              "original": "Fines and Fees",
+              "amount": 1594600,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Fines and Fees",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "utility-franchise-fees",
+              "name": "Utility Franchise Fees",
+              "original": "Utility Franchise Fees",
+              "amount": 32404050,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Utility Franchise Fees",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment income",
+              "amount": 450000,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Investment income",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 975696,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Miscellaneous",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 1564826,
+              "receipt": {
+                "doc": "fy2023-draft-deck",
+                "page": 8,
+                "pageLabel": "slide 8",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Transfers In",
+                "column": "2023 Draft Operating Budget Workshop: 2023 DRAFT BUDGET"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the City Manager's draft 2023 budget as presented to the Board of Directors in the 2023 Draft Operating Budget Workshop deck (December 13, 2022), before the Board adopted the budget. The deck calls it a draft; it is the proposal the Board acts on.",
+        "General Fund only: the deck's summary of all budgeted funds heads its columns 'Revenues' and 'Expenditures', which name no stage, so it is not recorded.",
+        "Revenue is the budget's revenue estimate, not money collected."
+      ]
+    },
     {
       "id": "fy2023-adopted",
       "fiscalYear": 2023,
@@ -2095,6 +2650,36 @@
   ],
   "checks": [
     {
+      "id": "sum-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the 22 lines of \"General Fund - Expenditures by Department, Fiscal Years 2021 - 2023\" add up to its stated total of 240,747,276 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the total of \"General Fund - Expenditures by Department, Fiscal Years 2021 - 2023\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the 10 lines of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" add up to its stated total of 240,747,276 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
       "id": "sum-fy2023-adopted-spending-all-funds-by-department",
       "description": "fy2023-adopted: the 30 lines of \"2023 Operating & Other Budget Expenditures Summary\" add up to its stated total of 313,031,049 (within the book's rounding, 15.5)",
       "passed": true
@@ -2211,6 +2796,6 @@
     }
   ],
   "notes": [
-    "The City Manager's draft (the 2023 Draft Operating Budget Workshop deck of December 13, 2022) is not recorded: its budget-year column is headed '2023 DRAFT', which names no stage; an alias is requested."
+    "The proposal is the City Manager's 2023 Draft Operating Budget Workshop deck of December 13, 2022 (General Fund only). The book says the Board then raised Fire salary adjustments and, to balance, reduced the grant match and a special project allocation."
   ]
 }
