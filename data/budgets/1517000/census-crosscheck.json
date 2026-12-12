@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1517000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 1969090841,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Departmental operating budgets in the executive operating budget as adopted, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: every row of the dataset, all funds (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent."
+      },
+      "census": {
+        "amount": 2854217000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.69,
+      "differences": [
+        "Coverage: the datasets hold only the executive departments' operating budgets. The Mayor's release of March 1, 2024 gives the adopted FY 2024 operating budget as $3.41 billion, against $1,969,090,841 in the Adopted FY24 Budget dataset's rows; debt service and the rest of the operating budget outside those departments are in Census spending and not in this figure.",
+        "Capital: the capital budget is a separate ordinance (the same release gives the adopted FY 2024 capital budget as $1.34 billion) and is not in the datasets, while Census general expenditure includes capital outlay.",
+        "Separate budgets: the City Council, City Clerk and City Auditor (the legislative budget) and the Honolulu Authority for Rapid Transportation have their own budget bills and are not in the datasets.",
+        "Transit: the Department of Transportation Services' bus and paratransit operations are in the datasets (mostly the Transportation Fund), while Census counts transit as utility expenditure, outside general expenditure.",
+        "Appropriations versus spending: a budget is a ceiling set before the year; Census counts what was spent."
+      ]
+    }
+  ],
+  "unavailable": null
+}

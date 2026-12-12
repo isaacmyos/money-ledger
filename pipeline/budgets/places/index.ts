@@ -37,6 +37,7 @@ import { NEBRASKA } from "../ne/31.ts";
 import { NEVADA } from "../nv/32.ts";
 import { SAN_DIEGO } from "../sandiego/0666000.ts";
 import { SACRAMENTO } from "../sacramento/0664000.ts";
+import { HONOLULU } from "../honolulu/1517000.ts";
 import { HAWAII } from "../hi/15.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
@@ -77,4 +78,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   SACRAMENTO,
   HAWAII,
   NEVADA,
+  HONOLULU,
 ];

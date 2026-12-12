@@ -1,0 +1,2413 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1517000",
+  "placeName": "Honolulu",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "puaw-t6sa-fy-2027-proposed-budget-rows",
+      "title": "Proposed FY27 Budget (dataset puaw-t6sa, every row: department, fund and the column fy_2027_proposed_budget)",
+      "publisher": "City and County of Honolulu, Department of Budget and Fiscal Services (data.honolulu.gov)",
+      "url": "https://data.honolulu.gov/resource/puaw-t6sa.json?$select=department_name%2Cdepartment%2Cfund_name%2Cfund%2Cfy_2027_proposed_budget&$order=%3Aid&$limit=50000",
+      "format": "json",
+      "sha256": "9821a9285c2ef74f4ffec8838e50cab536304e69daa7126144ed0653fc98d37f",
+      "bytes": 1828740,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-1517000-puaw-t6sa-fy-2027-proposed-budget-rows"
+    },
+    {
+      "id": "release-2026-03-02",
+      "title": "Mayor Blangiardi delivers disciplined $5.08 billion proposed budget amid economic uncertainty (news release, Office of the Mayor)",
+      "publisher": "City and County of Honolulu, Office of the Mayor",
+      "url": "https://www.honolulu.gov/mayor/mayor-blangiardi-delivers-disciplined-5-08-billion-proposed-budget-amid-economic-uncertainty/",
+      "format": "html",
+      "sha256": "e2d0d2ad0eef3d223bc01d668901ecbc5dfabbec7d35b943408eeb8fa425bbdf",
+      "bytes": 180539,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-1517000-release-2026-03-02"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2026-03-02",
+      "label": "The Mayor submits the proposed FY 2027 budget to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "release-2026-03-02",
+        "page": null,
+        "pageLabel": "news release, www.honolulu.gov/mayor/mayor-blangiardi-delivers-disciplined-5-08-billion-proposed-budget-amid-economic-uncertainty/",
+        "table": "Mayor Blangiardi delivers disciplined $5.08 billion proposed budget amid economic uncertainty",
+        "row": null,
+        "column": null,
+        "quote": "March 2, 2026 Uncategorized Aerial photo of Honolulu Hale, taken in March 2026. HONOLULU – Mayor Rick Blangiardi on Monday submitted to the Honolulu City Council a fiscally disciplined Fiscal Year 2027 (FY 2027) budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Executive Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the Mayor's proposed executive operating budget, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: every row of the dataset, all funds (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 2361890715,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+              "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 12,704 rows of the Proposed FY27 Budget dataset (all rows) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the Mayor's proposed executive operating budget, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: the rows of the General Fund (fund 110) (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 1089604465,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+              "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 6,769 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund)) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the Mayor's proposed executive operating budget, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: the rows of every fund other than the General Fund (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 1272286250,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of every fund other than Fund 110 (General Fund)",
+              "table": "Proposed FY27 Budget: funds other than the General Fund (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 5,935 rows of the Proposed FY27 Budget dataset (rows of every fund other than Fund 110 (General Fund)) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of every fund other than Fund 110 (General Fund)",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+          "total": {
+            "amount": 2361890715,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+              "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 12,704 rows of the Proposed FY27 Budget dataset (all rows) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "budget-and-fiscal-services",
+              "name": "Budget and Fiscal Services",
+              "original": "Budget and Fiscal Services",
+              "amount": 36372455,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Budget and Fiscal Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Budget and Fiscal Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 828 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Budget and Fiscal Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Budget and Fiscal Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Budget and Fiscal Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 181976184,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Community Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Community Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 1,078 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Community Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Community Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Community Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "corporation-counsel",
+              "name": "Corporation Counsel",
+              "original": "Corporation Counsel",
+              "amount": 16901974,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Corporation Counsel\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Corporation Counsel",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 155 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Corporation Counsel\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Corporation Counsel\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Corporation Counsel",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "customer-services",
+              "name": "Customer Services",
+              "original": "Customer Services",
+              "amount": 32842471,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Customer Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Customer Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 392 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Customer Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Customer Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Customer Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "design-and-construction",
+              "name": "Design and Construction",
+              "original": "Design and Construction",
+              "amount": 31970735,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Design and Construction\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Design and Construction",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 390 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Design and Construction\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Design and Construction\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Design and Construction",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 2233328,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Management\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Emergency Management",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 225 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Emergency Management\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Management\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Emergency Management",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-services",
+              "name": "Emergency Services",
+              "original": "Emergency Services",
+              "amount": 58931883,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Emergency Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 643 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Emergency Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Emergency Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "enterprise-services",
+              "name": "Enterprise Services",
+              "original": "Enterprise Services",
+              "amount": 32676116,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Enterprise Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Enterprise Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 685 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Enterprise Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Enterprise Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Enterprise Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "environmental-services",
+              "name": "Environmental Services",
+              "original": "Environmental Services",
+              "amount": 446967237,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Environmental Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Environmental Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 942 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Environmental Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Environmental Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Environmental Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "facility-maintenance",
+              "name": "Facility Maintenance",
+              "original": "Facility Maintenance",
+              "amount": 135764554,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Facility Maintenance\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Facility Maintenance",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 1,199 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Facility Maintenance\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Facility Maintenance\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Facility Maintenance",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 162288569,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Fire\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Fire",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 994 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Fire\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Fire\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Fire",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-land-management",
+              "name": "Housing and Land Management",
+              "original": "Housing and Land Management",
+              "amount": 7944932,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Housing and Land Management\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Housing and Land Management",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 155 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Housing and Land Management\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Housing and Land Management\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Housing and Land Management",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 9544967,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Human Resources\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Human Resources",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 256 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Human Resources\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Human Resources\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Human Resources",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 52059647,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Information Technology\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Information Technology",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 266 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Information Technology\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Information Technology\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Information Technology",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "managing-director",
+              "name": "Managing Director",
+              "original": "Managing Director",
+              "amount": 18344623,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Managing Director\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Managing Director",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 430 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Managing Director\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Managing Director\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Managing Director",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 1083903,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Mayor\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Mayor",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 91 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Mayor\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Mayor\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Mayor",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "medical-examiner",
+              "name": "Medical Examiner",
+              "original": "Medical Examiner",
+              "amount": 5986733,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Medical Examiner\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Medical Examiner",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 110 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Medical Examiner\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Medical Examiner\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Medical Examiner",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "neighborhood-commission",
+              "name": "Neighborhood Commission",
+              "original": "Neighborhood Commission",
+              "amount": 1691234,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Neighborhood Commission\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Neighborhood Commission",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 60 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Neighborhood Commission\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Neighborhood Commission\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Neighborhood Commission",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "ocean-safety",
+              "name": "Ocean Safety",
+              "original": "Ocean Safety",
+              "amount": 28300928,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Ocean Safety\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Ocean Safety",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 152 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Ocean Safety\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Ocean Safety\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Ocean Safety",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 127435443,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Parks and Recreation\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Parks and Recreation",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 845 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Parks and Recreation\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Parks and Recreation\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Parks and Recreation",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "planning-and-permitting",
+              "name": "Planning and Permitting",
+              "original": "Planning and Permitting",
+              "amount": 37894709,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Planning and Permitting\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Planning and Permitting",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 466 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Planning and Permitting\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Planning and Permitting\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Planning and Permitting",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 396249255,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Police\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Police",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 849 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Police\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Police\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Police",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "prosecuting-attorney",
+              "name": "Prosecuting Attorney",
+              "original": "Prosecuting Attorney",
+              "amount": 31459860,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Prosecuting Attorney\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Prosecuting Attorney",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 328 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Prosecuting Attorney\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Prosecuting Attorney\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Prosecuting Attorney",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "royal-hawaiian-band",
+              "name": "Royal Hawaiian Band",
+              "original": "Royal Hawaiian Band",
+              "amount": 3691665,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Royal Hawaiian Band\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Royal Hawaiian Band",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 74 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Royal Hawaiian Band\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Royal Hawaiian Band\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Royal Hawaiian Band",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transportation-services",
+              "name": "Transportation Services",
+              "original": "Transportation Services",
+              "amount": 501277310,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Transportation Services\"",
+                "table": "Proposed FY27 Budget: all funds by Department Name (sum of rows)",
+                "row": "Transportation Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 934 rows of the Proposed FY27 Budget dataset (all rows, Department Name \"Transportation Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Department Name \"Transportation Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Transportation Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+          "total": {
+            "amount": 1089604465,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+              "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 6,769 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund)) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "budget-and-fiscal-services",
+              "name": "Budget and Fiscal Services",
+              "original": "Budget and Fiscal Services",
+              "amount": 27192302,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Budget and Fiscal Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 471 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Budget and Fiscal Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 28853380,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Community Services\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Community Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 428 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Community Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Community Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Community Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "corporation-counsel",
+              "name": "Corporation Counsel",
+              "original": "Corporation Counsel",
+              "amount": 16114063,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Corporation Counsel",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 128 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Corporation Counsel",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "customer-services",
+              "name": "Customer Services",
+              "original": "Customer Services",
+              "amount": 29791178,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Customer Services\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Customer Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 308 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Customer Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Customer Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Customer Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "design-and-construction",
+              "name": "Design and Construction",
+              "original": "Design and Construction",
+              "amount": 20553951,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Design and Construction\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Design and Construction",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 200 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Design and Construction\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Design and Construction\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Design and Construction",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 2143328,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Management\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Emergency Management",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 91 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Emergency Management\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Management\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Emergency Management",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-services",
+              "name": "Emergency Services",
+              "original": "Emergency Services",
+              "amount": 58931883,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Services\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Emergency Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 450 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Emergency Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Emergency Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "facility-maintenance",
+              "name": "Facility Maintenance",
+              "original": "Facility Maintenance",
+              "amount": 69213705,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Facility Maintenance",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 507 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Facility Maintenance",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 162288569,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Fire\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Fire",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 867 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Fire\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Fire\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Fire",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-land-management",
+              "name": "Housing and Land Management",
+              "original": "Housing and Land Management",
+              "amount": 6402485,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Housing and Land Management\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Housing and Land Management",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 114 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Housing and Land Management\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Housing and Land Management\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Housing and Land Management",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 9544967,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Human Resources\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Human Resources",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 253 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Human Resources\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Human Resources\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Human Resources",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 51421307,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Information Technology\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Information Technology",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 207 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Information Technology\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Information Technology\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Information Technology",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "managing-director",
+              "name": "Managing Director",
+              "original": "Managing Director",
+              "amount": 8986693,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Managing Director\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Managing Director",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 318 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Managing Director\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Managing Director\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Managing Director",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 1083903,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Mayor\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Mayor",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 77 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Mayor\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Mayor\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Mayor",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "medical-examiner",
+              "name": "Medical Examiner",
+              "original": "Medical Examiner",
+              "amount": 5986733,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Medical Examiner\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Medical Examiner",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 103 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Medical Examiner\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Medical Examiner\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Medical Examiner",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "neighborhood-commission",
+              "name": "Neighborhood Commission",
+              "original": "Neighborhood Commission",
+              "amount": 1691234,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Neighborhood Commission",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 59 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Neighborhood Commission",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "ocean-safety",
+              "name": "Ocean Safety",
+              "original": "Ocean Safety",
+              "amount": 27084121,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Ocean Safety\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Ocean Safety",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 99 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Ocean Safety\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Ocean Safety\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Ocean Safety",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 120296461,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Parks and Recreation",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 590 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Parks and Recreation",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "planning-and-permitting",
+              "name": "Planning and Permitting",
+              "original": "Planning and Permitting",
+              "amount": 31381993,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Planning and Permitting",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 326 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Planning and Permitting",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 377791456,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Police\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Police",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 676 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Police\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Police\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Police",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "prosecuting-attorney",
+              "name": "Prosecuting Attorney",
+              "original": "Prosecuting Attorney",
+              "amount": 28591824,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Prosecuting Attorney",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 160 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Prosecuting Attorney",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "royal-hawaiian-band",
+              "name": "Royal Hawaiian Band",
+              "original": "Royal Hawaiian Band",
+              "amount": 3691665,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Royal Hawaiian Band",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 71 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Royal Hawaiian Band",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transportation-services",
+              "name": "Transportation Services",
+              "original": "Transportation Services",
+              "amount": 567264,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Transportation Services\"",
+                "table": "Proposed FY27 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Transportation Services",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 81 rows of the Proposed FY27 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Transportation Services\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Transportation Services\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Transportation Services",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+          "total": {
+            "amount": 2361890715,
+            "receipt": {
+              "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+              "page": null,
+              "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+              "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+              "row": null,
+              "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+              "derived": {
+                "method": "Proposed budget figure = the sum of the 12,704 rows of the Proposed FY27 Budget dataset (all rows) in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                    "page": null,
+                    "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows",
+                    "table": "Proposed FY27 Budget",
+                    "row": null,
+                    "column": "FY 2027 Proposed Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "affordable-housing-fund",
+              "name": "Affordable Housing Fund",
+              "original": "Affordable Housing Fund",
+              "amount": 471419,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Affordable Housing Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Affordable Housing Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 54 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Affordable Housing Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Affordable Housing Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Affordable Housing Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "bikeway-fund",
+              "name": "Bikeway Fund",
+              "original": "Bikeway Fund",
+              "amount": 711435,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Bikeway Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Bikeway Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 58 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Bikeway Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Bikeway Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Bikeway Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "clean-water-and-natural-lands-fund",
+              "name": "Clean Water and Natural Lands Fund",
+              "original": "Clean Water and Natural Lands Fund",
+              "amount": 1071028,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Clean Water and Natural Lands Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Clean Water and Natural Lands Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 73 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Clean Water and Natural Lands Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Clean Water and Natural Lands Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Clean Water and Natural Lands Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "climate-resiliency-fund",
+              "name": "Climate Resiliency Fund",
+              "original": "Climate Resiliency Fund",
+              "amount": 9357930,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Climate Resiliency Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Climate Resiliency Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 4 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Climate Resiliency Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Climate Resiliency Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Climate Resiliency Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-development-fund",
+              "name": "Community Development Fund",
+              "original": "Community Development Fund",
+              "amount": 3149170,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Community Development Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Community Development Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 152 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Community Development Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Community Development Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Community Development Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "federal-grants-fund",
+              "name": "Federal Grants Fund",
+              "original": "Federal Grants Fund",
+              "amount": 43576566,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Federal Grants Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Federal Grants Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 850 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Federal Grants Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Federal Grants Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Federal Grants Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 1089604465,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"General Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "General Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 6,769 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"General Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"General Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "General Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "glass-incentive-account-swsf",
+              "name": "Glass Incentive Account - SWSF",
+              "original": "Glass Incentive Account - SWSF",
+              "amount": 700000,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Glass Incentive Account - SWSF\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Glass Incentive Account - SWSF",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 14 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Glass Incentive Account - SWSF\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Glass Incentive Account - SWSF\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Glass Incentive Account - SWSF",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "golf-fund",
+              "name": "Golf Fund",
+              "original": "Golf Fund",
+              "amount": 13572942,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Golf Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Golf Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 133 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Golf Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Golf Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Golf Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "grants-in-aid-fund",
+              "name": "Grants in Aid Fund",
+              "original": "Grants in Aid Fund",
+              "amount": 11002346,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Grants in Aid Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Grants in Aid Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 56 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Grants in Aid Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Grants in Aid Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Grants in Aid Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "hanauma-bay-nature-preserve-fund",
+              "name": "Hanauma Bay Nature Preserve Fund",
+              "original": "Hanauma Bay Nature Preserve Fund",
+              "amount": 6665497,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Hanauma Bay Nature Preserve Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 241 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Hanauma Bay Nature Preserve Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "highway-beautification-fund",
+              "name": "Highway Beautification Fund",
+              "original": "Highway Beautification Fund",
+              "amount": 3928793,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Beautification Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Highway Beautification Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 105 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Highway Beautification Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Beautification Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Highway Beautification Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "highway-fund",
+              "name": "Highway Fund",
+              "original": "Highway Fund",
+              "amount": 108105223,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Highway Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 971 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Highway Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Highway Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "honolulu-zoo-fund",
+              "name": "Honolulu Zoo Fund",
+              "original": "Honolulu Zoo Fund",
+              "amount": 9283756,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Honolulu Zoo Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Honolulu Zoo Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 155 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Honolulu Zoo Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Honolulu Zoo Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Honolulu Zoo Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-comm-dev-rehab-fund",
+              "name": "Housing and Comm Dev Rehab Fund",
+              "original": "Housing & Comm Dev Rehab Fund",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Rehab Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing & Comm Dev Rehab Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 7 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Housing & Comm Dev Rehab Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Rehab Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Housing & Comm Dev Rehab Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-comm-dev-sec-8-fund",
+              "name": "Housing and Comm Dev Sec 8 Fund",
+              "original": "Housing & Comm Dev Sec 8 Fund",
+              "amount": 106368305,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing & Comm Dev Sec 8 Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 105 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Housing & Comm Dev Sec 8 Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-development-special-fund",
+              "name": "Housing Development Special Fund",
+              "original": "Housing Development Special Fund",
+              "amount": 7535,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing Development Special Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing Development Special Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 13 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Housing Development Special Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Housing Development Special Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Housing Development Special Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "liquor-commission-fund",
+              "name": "Liquor Commission Fund",
+              "original": "Liquor Commission Fund",
+              "amount": 5870109,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Liquor Commission Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Liquor Commission Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 100 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Liquor Commission Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Liquor Commission Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Liquor Commission Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "patsy-t-mink-central-oahu-regional-park-fund",
+              "name": "Patsy T. Mink Central Oahu Regional Park Fund",
+              "original": "Patsy T. Mink Central Oahu Regional Park Fund",
+              "amount": 227800,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Patsy T. Mink Central Oahu Regional Park Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 14 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Patsy T. Mink Central Oahu Regional Park Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "recycling-account-swsf",
+              "name": "Recycling Account - SWSF",
+              "original": "Recycling Account - SWSF",
+              "amount": 30459233,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Recycling Account - SWSF\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Recycling Account - SWSF",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 134 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Recycling Account - SWSF\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Recycling Account - SWSF\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Recycling Account - SWSF",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "refuse-genl-operating-acct-swsf",
+              "name": "Refuse Genl Operating Acct -SWSF",
+              "original": "Refuse Genl Operating Acct -SWSF",
+              "amount": 71096551,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Refuse Genl Operating Acct -SWSF",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 267 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Refuse Genl Operating Acct -SWSF",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "rental-assistance-fund",
+              "name": "Rental Assistance Fund",
+              "original": "Rental Assistance Fund",
+              "amount": 233000,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Rental Assistance Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Rental Assistance Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 9 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Rental Assistance Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Rental Assistance Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Rental Assistance Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 217408533,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Sewer Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Sewer Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 887 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Sewer Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Sewer Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Sewer Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "sld-wst-dis-fac-acct-swsf",
+              "name": "Sld Wst Dis Fac Acct - SWSF",
+              "original": "Sld Wst Dis Fac Acct - SWSF",
+              "amount": 136604887,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Sld Wst Dis Fac Acct - SWSF",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 75 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Sld Wst Dis Fac Acct - SWSF",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "special-events-fund",
+              "name": "Special Events Fund",
+              "original": "Special Events Fund",
+              "amount": 9868066,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Special Events Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Special Events Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 330 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Special Events Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Special Events Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Special Events Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "special-projects-fund",
+              "name": "Special Projects Fund",
+              "original": "Special Projects Fund",
+              "amount": 16121765,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Special Projects Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Special Projects Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 746 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Special Projects Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Special Projects Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Special Projects Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transit-construction-mitigation-fund",
+              "name": "Transit Construction Mitigation Fund",
+              "original": "Transit Construction Mitigation Fund",
+              "amount": 100000,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Transit Construction Mitigation Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Transit Construction Mitigation Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 8 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Transit Construction Mitigation Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Transit Construction Mitigation Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Transit Construction Mitigation Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 463833261,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Transportation Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Transportation Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 355 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Transportation Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Transportation Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Transportation Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "waipio-peninsula-soccer-park-fund",
+              "name": "Waipio Peninsula Soccer Park Fund",
+              "original": "Waipio Peninsula Soccer Park Fund",
+              "amount": 491100,
+              "receipt": {
+                "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                "page": null,
+                "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\"",
+                "table": "Proposed FY27 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Waipio Peninsula Soccer Park Fund",
+                "column": "Proposed FY27 Budget: FY 2027 Proposed Budget",
+                "derived": {
+                  "method": "Proposed budget figure = the sum of the 8 rows of the Proposed FY27 Budget dataset (all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\") in the column \"FY 2027 Proposed Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "puaw-t6sa-fy-2027-proposed-budget-rows",
+                      "page": null,
+                      "pageLabel": "Proposed FY27 Budget (data.honolulu.gov), all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\"",
+                      "table": "Proposed FY27 Budget",
+                      "row": "Waipio Peninsula Soccer Park Fund",
+                      "column": "FY 2027 Proposed Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the dataset \"Proposed FY27 Budget\" (puaw-t6sa) on data.honolulu.gov: 12,704 rows, one per department, division, fund and object code. The dataset prints no totals; every figure is the sum of its rows in the column \"FY 2027 Proposed Budget\", added by the pipeline from the downloaded rows (a derived figure whose method names the rows).",
+        "The stage is the edition in the dataset's name (\"Proposed FY27 Budget\"), read from its metadata.",
+        "The Mayor's release of March 2, 2026 gives the proposed FY 2027 Operating budget as $3.97 billion; the departmental rows here are part of it."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-spending-all-funds-by-department",
+      "description": "fy2027-proposed: the 25 lines of \"Proposed FY27 Budget: all funds by Department Name (sum of rows)\" add up to its stated total of 2,361,890,715 (within the book's rounding, 13)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-all-funds-by-department",
+      "description": "fy2027-proposed: the total of \"Proposed FY27 Budget: all funds by Department Name (sum of rows)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the 23 lines of \"Proposed FY27 Budget: General Fund by Department Name (sum of rows)\" add up to its stated total of 1,089,604,465 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-general-fund-by-department",
+      "description": "fy2027-proposed: the total of \"Proposed FY27 Budget: General Fund by Department Name (sum of rows)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-spending-all-funds-by-fund",
+      "description": "fy2027-proposed: the 29 lines of \"Proposed FY27 Budget: all funds by Fund Name (sum of rows)\" add up to its stated total of 2,361,890,715 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-spending-all-funds-by-fund",
+      "description": "fy2027-proposed: the total of \"Proposed FY27 Budget: all funds by Fund Name (sum of rows)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Dates are from the Mayor's news releases on www.honolulu.gov. The City Council's legislative record (hnldoc.ehawaii.gov) answers the workspace with HTTP 403, so hearings, committee reports and Council votes are recorded only where a release states them.",
+    "Revenue (the budgeted revenue estimates), positions and the ordinances' own totals are printed only in the budget books, bills and ordinances, which BFS links on hnldoc.ehawaii.gov (HTTP 403 to the workspace) and, for FY 2021 and earlier, www4.honolulu.gov (whose robots.txt disallows every path); they are not recorded.",
+    "Not recorded: the adopted budget. The \"Adopted FY27 Budget\" dataset (i2hb-dkds, rows of July 14, 2026) heads its budget-year column \"FY 2027 Proposed Budget\", which the stage check reads as the proposed stage; its stage-alias request is with the budgets lead (docs/budgets-requests.md).",
+    "On July 8, 2026 the Mayor's office issued a statement on the City Council's vote to override his line-item veto, which it says eliminates the Office of Economic Revitalization's 15 jobs (www.honolulu.gov/mayor/mayor-blangiardi-council-vote-guts-office-of-economic-revitalization/)."
+  ]
+}

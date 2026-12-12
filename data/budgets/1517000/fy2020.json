@@ -1,0 +1,2304 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1517000",
+  "placeName": "Honolulu",
+  "cycle": "fy2020",
+  "cycleLabel": "Fiscal year 2020 (July 1, 2019 to June 30, 2020)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "cxe8-45ut-fy-2020-adopted-budget-rows",
+      "title": "Adopted FY20 Budget (dataset cxe8-45ut, every row: department, fund and the column fy_2020_adopted_budget)",
+      "publisher": "City and County of Honolulu, Department of Budget and Fiscal Services (data.honolulu.gov)",
+      "url": "https://data.honolulu.gov/resource/cxe8-45ut.json?$select=department_name%2Cdepartment%2Cfund_name%2Cfund%2Cfy_2020_adopted_budget&$order=%3Aid&$limit=50000",
+      "format": "json",
+      "sha256": "8ea58019ca9b36edd403703a148c9226461dfd33a5cfad33fc3e05a51a5c7db4",
+      "bytes": 1451686,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-1517000-cxe8-45ut-fy-2020-adopted-budget-rows"
+    },
+    {
+      "id": "release-2019-06-21",
+      "title": "Mayor renders decision on city and HART budget bills (news release, Office of the Mayor)",
+      "publisher": "City and County of Honolulu, Office of the Mayor",
+      "url": "https://www.honolulu.gov/mayor/mayor-renders-decision-on-city-and-hart-budget-bills/",
+      "format": "html",
+      "sha256": "13748aa54243be79fe3dc4af2385675be664a1705a080b2085bb680ab3b352fd",
+      "bytes": 181880,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-1517000-release-2019-06-21"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fiscal_year_start",
+      "date": "2019-07-01",
+      "label": "Fiscal year 2020 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "release-2019-06-21",
+        "page": null,
+        "pageLabel": "news release, www.honolulu.gov/mayor/mayor-renders-decision-on-city-and-hart-budget-bills/",
+        "table": "Mayor renders decision on city and HART budget bills",
+        "row": null,
+        "column": null,
+        "quote": "the upcoming Fiscal Year 2020, which begins on July 1 and ends on June 30, 2020."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2020-adopted",
+      "fiscalYear": 2020,
+      "stage": "adopted",
+      "stageLabel": "Adopted Executive Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the executive operating budget as adopted, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: every row of the dataset, all funds (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 1620764951,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+              "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 10,572 rows of the Adopted FY20 Budget dataset (all rows) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the executive operating budget as adopted, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: the rows of the General Fund (fund 110) (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 774933073,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+              "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 5,585 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund)) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "hnl-departmental-operating",
+          "basis": "Departmental operating budgets in the executive operating budget as adopted, as the Department of Budget and Fiscal Services publishes them on data.honolulu.gov: the rows of every fund other than the General Fund (one row per department, division, fund and object code). The dataset covers only the executive departments it lists; it has no rows for debt service or any other part of the operating budget outside those departments, nor for the separate legislative, capital and rapid-transit (HART) budgets, so it is smaller than the operating budget total the Mayor announces. A budget sets ceilings on spending; it is not a forecast of what will be spent.",
+          "value": {
+            "amount": 845831878,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of every fund other than Fund 110 (General Fund)",
+              "table": "Adopted FY20 Budget: funds other than the General Fund (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 4,987 rows of the Adopted FY20 Budget dataset (rows of every fund other than Fund 110 (General Fund)) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of every fund other than Fund 110 (General Fund)",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+          "total": {
+            "amount": 1620764951,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+              "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 10,572 rows of the Adopted FY20 Budget dataset (all rows) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "budget-and-fiscal-services",
+              "name": "Budget and Fiscal Services",
+              "original": "Budget and Fiscal Services",
+              "amount": 25497344,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Budget and Fiscal Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Budget and Fiscal Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 719 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Budget and Fiscal Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Budget and Fiscal Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Budget and Fiscal Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 116726805,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Community Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Community Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 999 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Community Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Community Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Community Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "corporation-counsel",
+              "name": "Corporation Counsel",
+              "original": "Corporation Counsel",
+              "amount": 10235709,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Corporation Counsel\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Corporation Counsel",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 147 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Corporation Counsel\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Corporation Counsel\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Corporation Counsel",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "customer-services",
+              "name": "Customer Services",
+              "original": "Customer Services",
+              "amount": 25340466,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Customer Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Customer Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 357 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Customer Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Customer Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Customer Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "design-and-construction",
+              "name": "Design and Construction",
+              "original": "Design and Construction",
+              "amount": 17195505,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Design and Construction\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Design and Construction",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 355 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Design and Construction\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Design and Construction\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Design and Construction",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 1726197,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Management\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Emergency Management",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 202 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Emergency Management\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Management\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Emergency Management",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-services",
+              "name": "Emergency Services",
+              "original": "Emergency Services",
+              "amount": 55305808,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Emergency Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 401 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Emergency Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Emergency Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Emergency Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "enterprise-services",
+              "name": "Enterprise Services",
+              "original": "Enterprise Services",
+              "amount": 25658644,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Enterprise Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Enterprise Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 598 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Enterprise Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Enterprise Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Enterprise Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "environmental-services",
+              "name": "Environmental Services",
+              "original": "Environmental Services",
+              "amount": 294404955,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Environmental Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Environmental Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 924 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Environmental Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Environmental Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Environmental Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "facility-maintenance",
+              "name": "Facility Maintenance",
+              "original": "Facility Maintenance",
+              "amount": 94809077,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Facility Maintenance\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Facility Maintenance",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 1,044 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Facility Maintenance\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Facility Maintenance\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Facility Maintenance",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 139036385,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Fire\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Fire",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 884 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Fire\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Fire\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Fire",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 7187371,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Human Resources\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Human Resources",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 272 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Human Resources\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Human Resources\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Human Resources",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 29244429,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Information Technology\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Information Technology",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 278 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Information Technology\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Information Technology\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Information Technology",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "land-management",
+              "name": "Land Management",
+              "original": "Land Management",
+              "amount": 3473764,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Land Management\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Land Management",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 58 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Land Management\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Land Management\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Land Management",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "managing-director",
+              "name": "Managing Director",
+              "original": "Managing Director",
+              "amount": 4094098,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Managing Director\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Managing Director",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 239 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Managing Director\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Managing Director\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Managing Director",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 770676,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Mayor\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Mayor",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 64 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Mayor\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Mayor\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Mayor",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "medical-examiner",
+              "name": "Medical Examiner",
+              "original": "Medical Examiner",
+              "amount": 2762643,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Medical Examiner\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Medical Examiner",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 74 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Medical Examiner\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Medical Examiner\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Medical Examiner",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "neighborhood-commission",
+              "name": "Neighborhood Commission",
+              "original": "Neighborhood Commission",
+              "amount": 759846,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Neighborhood Commission\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Neighborhood Commission",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 50 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Neighborhood Commission\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Neighborhood Commission\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Neighborhood Commission",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 99401391,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Parks and Recreation\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Parks and Recreation",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 830 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Parks and Recreation\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Parks and Recreation\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Parks and Recreation",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "planning-and-permitting",
+              "name": "Planning and Permitting",
+              "original": "Planning and Permitting",
+              "amount": 25936902,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Planning and Permitting\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Planning and Permitting",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 375 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Planning and Permitting\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Planning and Permitting\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Planning and Permitting",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 302201305,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Police\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Police",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 740 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Police\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Police\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Police",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "prosecuting-attorney",
+              "name": "Prosecuting Attorney",
+              "original": "Prosecuting Attorney",
+              "amount": 22862476,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Prosecuting Attorney\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Prosecuting Attorney",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 274 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Prosecuting Attorney\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Prosecuting Attorney\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Prosecuting Attorney",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "royal-hawaiian-band",
+              "name": "Royal Hawaiian Band",
+              "original": "Royal Hawaiian Band",
+              "amount": 2514644,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Royal Hawaiian Band\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Royal Hawaiian Band",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 61 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Royal Hawaiian Band\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Royal Hawaiian Band\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Royal Hawaiian Band",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transportation-services",
+              "name": "Transportation Services",
+              "original": "Transportation Services",
+              "amount": 313618511,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Transportation Services\"",
+                "table": "Adopted FY20 Budget: all funds by Department Name (sum of rows)",
+                "row": "Transportation Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 627 rows of the Adopted FY20 Budget dataset (all rows, Department Name \"Transportation Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Department Name \"Transportation Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Transportation Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+          "total": {
+            "amount": 774933073,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+              "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 5,585 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund)) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund)",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "budget-and-fiscal-services",
+              "name": "Budget and Fiscal Services",
+              "original": "Budget and Fiscal Services",
+              "amount": 17742035,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Budget and Fiscal Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 420 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Budget and Fiscal Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Budget and Fiscal Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-services",
+              "name": "Community Services",
+              "original": "Community Services",
+              "amount": 13232835,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Community Services\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Community Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 382 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Community Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Community Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Community Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "corporation-counsel",
+              "name": "Corporation Counsel",
+              "original": "Corporation Counsel",
+              "amount": 9667210,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Corporation Counsel",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 109 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Corporation Counsel\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Corporation Counsel",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "customer-services",
+              "name": "Customer Services",
+              "original": "Customer Services",
+              "amount": 22139990,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Customer Services\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Customer Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 281 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Customer Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Customer Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Customer Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "design-and-construction",
+              "name": "Design and Construction",
+              "original": "Design and Construction",
+              "amount": 10310756,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Design and Construction\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Design and Construction",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 180 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Design and Construction\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Design and Construction\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Design and Construction",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 1691197,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Management\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Emergency Management",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 84 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Emergency Management\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Management\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Emergency Management",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "emergency-services",
+              "name": "Emergency Services",
+              "original": "Emergency Services",
+              "amount": 53210286,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Services\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Emergency Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 327 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Emergency Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Emergency Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Emergency Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "facility-maintenance",
+              "name": "Facility Maintenance",
+              "original": "Facility Maintenance",
+              "amount": 40408360,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Facility Maintenance",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 416 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Facility Maintenance\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Facility Maintenance",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 139036385,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Fire\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Fire",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 783 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Fire\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Fire\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Fire",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 7187371,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Human Resources\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Human Resources",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 272 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Human Resources\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Human Resources\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Human Resources",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 28748958,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Information Technology\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Information Technology",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 202 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Information Technology\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Information Technology\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Information Technology",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "land-management",
+              "name": "Land Management",
+              "original": "Land Management",
+              "amount": 2978236,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Land Management\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Land Management",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 53 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Land Management\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Land Management\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Land Management",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "managing-director",
+              "name": "Managing Director",
+              "original": "Managing Director",
+              "amount": 4094098,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Managing Director\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Managing Director",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 196 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Managing Director\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Managing Director\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Managing Director",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "mayor",
+              "name": "Mayor",
+              "original": "Mayor",
+              "amount": 770676,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Mayor\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Mayor",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 63 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Mayor\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Mayor\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Mayor",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "medical-examiner",
+              "name": "Medical Examiner",
+              "original": "Medical Examiner",
+              "amount": 2762643,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Medical Examiner\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Medical Examiner",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 74 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Medical Examiner\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Medical Examiner\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Medical Examiner",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "neighborhood-commission",
+              "name": "Neighborhood Commission",
+              "original": "Neighborhood Commission",
+              "amount": 759846,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Neighborhood Commission",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 50 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Neighborhood Commission\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Neighborhood Commission",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 94195280,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Parks and Recreation",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 578 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Parks and Recreation\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Parks and Recreation",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "planning-and-permitting",
+              "name": "Planning and Permitting",
+              "original": "Planning and Permitting",
+              "amount": 22386824,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Planning and Permitting",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 221 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Planning and Permitting\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Planning and Permitting",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 275013838,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Police\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Police",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 571 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Police\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Police\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Police",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "prosecuting-attorney",
+              "name": "Prosecuting Attorney",
+              "original": "Prosecuting Attorney",
+              "amount": 20032525,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Prosecuting Attorney",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 140 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Prosecuting Attorney\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Prosecuting Attorney",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "royal-hawaiian-band",
+              "name": "Royal Hawaiian Band",
+              "original": "Royal Hawaiian Band",
+              "amount": 2514644,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Royal Hawaiian Band",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 59 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Royal Hawaiian Band\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Royal Hawaiian Band",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "transportation-services",
+              "name": "Transportation Services",
+              "original": "Transportation Services",
+              "amount": 6049080,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Transportation Services\"",
+                "table": "Adopted FY20 Budget: General Fund by Department Name (sum of rows)",
+                "row": "Transportation Services",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 38 rows of the Adopted FY20 Budget dataset (rows of Fund 110 (General Fund), Department Name \"Transportation Services\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), rows of Fund 110 (General Fund), Department Name \"Transportation Services\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Transportation Services",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "hnl-departmental-operating",
+          "precision": 1,
+          "title": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+          "total": {
+            "amount": 1620764951,
+            "receipt": {
+              "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+              "page": null,
+              "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+              "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+              "row": null,
+              "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+              "derived": {
+                "method": "Adopted budget figure = the sum of the 10,572 rows of the Adopted FY20 Budget dataset (all rows) in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                "inputs": [
+                  {
+                    "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                    "page": null,
+                    "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows",
+                    "table": "Adopted FY20 Budget",
+                    "row": null,
+                    "column": "FY 2020 Adopted Budget"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "affordable-housing-fund",
+              "name": "Affordable Housing Fund",
+              "original": "Affordable Housing Fund",
+              "amount": 280199,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Affordable Housing Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Affordable Housing Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 28 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Affordable Housing Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Affordable Housing Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Affordable Housing Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "bikeway-fund",
+              "name": "Bikeway Fund",
+              "original": "Bikeway Fund",
+              "amount": 638129,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Bikeway Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Bikeway Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 51 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Bikeway Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Bikeway Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Bikeway Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "bus-transportation-fund",
+              "name": "Bus Transportation Fund",
+              "original": "Bus Transportation Fund",
+              "amount": 267502265,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Bus Transportation Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Bus Transportation Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 131 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Bus Transportation Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Bus Transportation Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Bus Transportation Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "clean-water-and-natural-lands-fund",
+              "name": "Clean Water and Natural Lands Fund",
+              "original": "Clean Water and Natural Lands Fund",
+              "amount": 295528,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Clean Water and Natural Lands Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Clean Water and Natural Lands Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 10 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Clean Water and Natural Lands Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Clean Water and Natural Lands Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Clean Water and Natural Lands Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "community-development-fund",
+              "name": "Community Development Fund",
+              "original": "Community Development Fund",
+              "amount": 1762050,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Community Development Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Community Development Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 147 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Community Development Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Community Development Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Community Development Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "federal-grants-fund",
+              "name": "Federal Grants Fund",
+              "original": "Federal Grants Fund",
+              "amount": 40675266,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Federal Grants Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Federal Grants Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 731 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Federal Grants Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Federal Grants Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Federal Grants Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 774933073,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"General Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "General Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 5,585 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"General Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"General Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "General Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "glass-incentive-account-swsf",
+              "name": "Glass Incentive Account - SWSF",
+              "original": "Glass Incentive Account - SWSF",
+              "amount": 700000,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Glass Incentive Account - SWSF\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Glass Incentive Account - SWSF",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 17 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Glass Incentive Account - SWSF\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Glass Incentive Account - SWSF\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Glass Incentive Account - SWSF",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "golf-fund",
+              "name": "Golf Fund",
+              "original": "Golf Fund",
+              "amount": 10408186,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Golf Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Golf Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 127 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Golf Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Golf Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Golf Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "grants-in-aid-fund",
+              "name": "Grants in Aid Fund",
+              "original": "Grants in Aid Fund",
+              "amount": 9852702,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Grants in Aid Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Grants in Aid Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 39 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Grants in Aid Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Grants in Aid Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Grants in Aid Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "hanauma-bay-nature-preserve-fund",
+              "name": "Hanauma Bay Nature Preserve Fund",
+              "original": "Hanauma Bay Nature Preserve Fund",
+              "amount": 5147649,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Hanauma Bay Nature Preserve Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 171 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Hanauma Bay Nature Preserve Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Hanauma Bay Nature Preserve Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "highway-beautification-fund",
+              "name": "Highway Beautification Fund",
+              "original": "Highway Beautification Fund",
+              "amount": 6157556,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Beautification Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Highway Beautification Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 89 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Highway Beautification Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Beautification Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Highway Beautification Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "highway-fund",
+              "name": "Highway Fund",
+              "original": "Highway Fund",
+              "amount": 93545956,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Highway Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 872 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Highway Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Highway Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Highway Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "honolulu-zoo-fund",
+              "name": "Honolulu Zoo Fund",
+              "original": "Honolulu Zoo Fund",
+              "amount": 7367262,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Honolulu Zoo Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Honolulu Zoo Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 120 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Honolulu Zoo Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Honolulu Zoo Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Honolulu Zoo Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-comm-dev-rehab-fund",
+              "name": "Housing and Comm Dev Rehab Fund",
+              "original": "Housing & Comm Dev Rehab Fund",
+              "amount": 3004300,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Rehab Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing & Comm Dev Rehab Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 13 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Housing & Comm Dev Rehab Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Rehab Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Housing & Comm Dev Rehab Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-and-comm-dev-sec-8-fund",
+              "name": "Housing and Comm Dev Sec 8 Fund",
+              "original": "Housing & Comm Dev Sec 8 Fund",
+              "amount": 59345426,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing & Comm Dev Sec 8 Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 93 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing & Comm Dev Sec 8 Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Housing & Comm Dev Sec 8 Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "housing-development-special-fund",
+              "name": "Housing Development Special Fund",
+              "original": "Housing Development Special Fund",
+              "amount": 894000,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing Development Special Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Housing Development Special Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 9 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Housing Development Special Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Housing Development Special Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Housing Development Special Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "liquor-commission-fund",
+              "name": "Liquor Commission Fund",
+              "original": "Liquor Commission Fund",
+              "amount": 4745929,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Liquor Commission Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Liquor Commission Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 95 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Liquor Commission Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Liquor Commission Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Liquor Commission Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "patsy-t-mink-central-oahu-regional-park-fund",
+              "name": "Patsy T. Mink Central Oahu Regional Park Fund",
+              "original": "Patsy T. Mink Central Oahu Regional Park Fund",
+              "amount": 534800,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Patsy T. Mink Central Oahu Regional Park Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 9 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Patsy T. Mink Central Oahu Regional Park Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Patsy T. Mink Central Oahu Regional Park Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "recycling-account-swsf",
+              "name": "Recycling Account - SWSF",
+              "original": "Recycling Account - SWSF",
+              "amount": 16157996,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Recycling Account - SWSF\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Recycling Account - SWSF",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 134 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Recycling Account - SWSF\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Recycling Account - SWSF\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Recycling Account - SWSF",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "refuse-genl-operating-acct-swsf",
+              "name": "Refuse Genl Operating Acct -SWSF",
+              "original": "Refuse Genl Operating Acct -SWSF",
+              "amount": 69000069,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Refuse Genl Operating Acct -SWSF",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 280 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Refuse Genl Operating Acct -SWSF\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Refuse Genl Operating Acct -SWSF",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "rental-assistance-fund",
+              "name": "Rental Assistance Fund",
+              "original": "Rental Assistance Fund",
+              "amount": 233000,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Rental Assistance Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Rental Assistance Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 11 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Rental Assistance Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Rental Assistance Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Rental Assistance Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "sewer-fund",
+              "name": "Sewer Fund",
+              "original": "Sewer Fund",
+              "amount": 131511785,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Sewer Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Sewer Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 834 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Sewer Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Sewer Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Sewer Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "sld-wst-dis-fac-acct-swsf",
+              "name": "Sld Wst Dis Fac Acct - SWSF",
+              "original": "Sld Wst Dis Fac Acct - SWSF",
+              "amount": 91843132,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Sld Wst Dis Fac Acct - SWSF",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 66 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Sld Wst Dis Fac Acct - SWSF\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Sld Wst Dis Fac Acct - SWSF",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "special-events-fund",
+              "name": "Special Events Fund",
+              "original": "Special Events Fund",
+              "amount": 7883196,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Special Events Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Special Events Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 328 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Special Events Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Special Events Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Special Events Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "special-projects-fund",
+              "name": "Special Projects Fund",
+              "original": "Special Projects Fund",
+              "amount": 16233397,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Special Projects Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Special Projects Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 484 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Special Projects Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Special Projects Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Special Projects Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "waipio-peninsula-soccer-park-fund",
+              "name": "Waipio Peninsula Soccer Park Fund",
+              "original": "Waipio Peninsula Soccer Park Fund",
+              "amount": 112100,
+              "receipt": {
+                "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                "page": null,
+                "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\"",
+                "table": "Adopted FY20 Budget: all funds by Fund Name (sum of rows)",
+                "row": "Waipio Peninsula Soccer Park Fund",
+                "column": "Adopted FY20 Budget: FY 2020 Adopted Budget",
+                "derived": {
+                  "method": "Adopted budget figure = the sum of the 7 rows of the Adopted FY20 Budget dataset (all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\") in the column \"FY 2020 Adopted Budget\"; the dataset prints its rows and no totals, so the pipeline adds them",
+                  "inputs": [
+                    {
+                      "doc": "cxe8-45ut-fy-2020-adopted-budget-rows",
+                      "page": null,
+                      "pageLabel": "Adopted FY20 Budget (data.honolulu.gov), all rows, Fund Name \"Waipio Peninsula Soccer Park Fund\"",
+                      "table": "Adopted FY20 Budget",
+                      "row": "Waipio Peninsula Soccer Park Fund",
+                      "column": "FY 2020 Adopted Budget"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the dataset \"Adopted FY20 Budget\" (cxe8-45ut) on data.honolulu.gov: 10,572 rows, one per department, division, fund and object code. The dataset prints no totals; every figure is the sum of its rows in the column \"FY 2020 Adopted Budget\", added by the pipeline from the downloaded rows (a derived figure whose method names the rows).",
+        "The stage is the edition in the dataset's name (\"Adopted FY20 Budget\"), read from its metadata.",
+        "The dataset also has one row with no department, division, fund or object code, holding 1,620,764,951 in the column \"FY 2020 Adopted Budget\": exactly the sum of the other rows, so it is a total row; it is checked and not added."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2020-adopted-spending-all-funds-by-department",
+      "description": "fy2020-adopted: the 24 lines of \"Adopted FY20 Budget: all funds by Department Name (sum of rows)\" add up to its stated total of 1,620,764,951 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-all-funds-by-department",
+      "description": "fy2020-adopted: the total of \"Adopted FY20 Budget: all funds by Department Name (sum of rows)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-spending-general-fund-by-department",
+      "description": "fy2020-adopted: the 22 lines of \"Adopted FY20 Budget: General Fund by Department Name (sum of rows)\" add up to its stated total of 774,933,073 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-general-fund-by-department",
+      "description": "fy2020-adopted: the total of \"Adopted FY20 Budget: General Fund by Department Name (sum of rows)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-spending-all-funds-by-fund",
+      "description": "fy2020-adopted: the 27 lines of \"Adopted FY20 Budget: all funds by Fund Name (sum of rows)\" add up to its stated total of 1,620,764,951 (within the book's rounding, 14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-all-funds-by-fund",
+      "description": "fy2020-adopted: the total of \"Adopted FY20 Budget: all funds by Fund Name (sum of rows)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2020-adopted-spending",
+      "description": "fy2020-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2020-adopted-spending",
+      "description": "fy2020-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2020-adopted",
+      "description": "fy2020-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2020-adopted",
+      "description": "fy2020-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Dates are from the Mayor's news releases on www.honolulu.gov. The City Council's legislative record (hnldoc.ehawaii.gov) answers the workspace with HTTP 403, so hearings, committee reports and Council votes are recorded only where a release states them.",
+    "Revenue (the budgeted revenue estimates), positions and the ordinances' own totals are printed only in the budget books, bills and ordinances, which BFS links on hnldoc.ehawaii.gov (HTTP 403 to the workspace) and, for FY 2021 and earlier, www4.honolulu.gov (whose robots.txt disallows every path); they are not recorded.",
+    "Not recorded: the proposal. The Proposed FY20 Budget dataset (k4if-3w6n) has broken column names (its first data row became the header), so its budget-year column cannot be identified. The Mayor's release of June 21, 2019 says he let the operating budget bill become law without his signature, without giving the date it did."
+  ]
+}
