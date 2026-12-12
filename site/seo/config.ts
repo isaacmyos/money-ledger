@@ -1,11 +1,17 @@
 // Where the site lives and whether search engines may index it. Both are decided here, once.
 // Where the code lives is in site/repo.ts.
 
-/** The canonical base for every URL we write into a page, the sitemap and link previews. */
-export const SITE_URL = (process.env["SITE_URL"] ?? "https://money-ledger.vercel.app").replace(
-  /\/+$/,
-  "",
-);
+/**
+ * The canonical base for every URL we write into a page, the sitemap and link previews.
+ * SITE_URL wins (set it once a domain is chosen). On Vercel, the project's production address
+ * comes from VERCEL_PROJECT_PRODUCTION_URL, which Vercel sets on every build. Note that
+ * money-ledger.vercel.app belongs to someone else, so it must never be the default.
+ */
+const vercelProduction = process.env["VERCEL_PROJECT_PRODUCTION_URL"];
+export const SITE_URL = (
+  process.env["SITE_URL"] ??
+  (vercelProduction ? `https://${vercelProduction}` : "https://money-ledger-isaacmyos.vercel.app")
+).replace(/\/+$/, "");
 
 /**
  * False until launch: robots.txt disallows everything and pages carry noindex, matching the

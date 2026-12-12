@@ -148,11 +148,13 @@ async function build(): Promise<void> {
     `Built ${pages.length} pages in ${(total / 1000).toFixed(2)} s, of which preview images took ${(imageMs / 1000).toFixed(2)} s (${drawn} drawn, ${cached} cached)`,
   );
   const s = (n: number): string => `${(n / 1000).toFixed(2)} s`;
-  if (ms > BUILD_FAIL_MS)
+  // Time is a guard for regressions, not for publishing: a busy deploy server must never block a
+  // deploy. Only a run that asks for it (ML_STRICT_BUILD_TIME=1, e.g. locally) fails on time.
+  if (ms > BUILD_FAIL_MS && process.env["ML_STRICT_BUILD_TIME"] === "1")
     throw new Error(
       `The build took ${s(ms)} without drawing preview images, over the ${BUILD_FAIL_MS / 1000} s limit (site/build.ts)`,
     );
-  if (ms > BUILD_WARN_MS)
+  else if (ms > BUILD_WARN_MS)
     console.warn(
       `Warning: the build took ${s(ms)} without drawing preview images, over the ${BUILD_WARN_MS / 1000} s target`,
     );

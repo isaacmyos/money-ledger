@@ -111,7 +111,7 @@ Effort is split by kind of work:
 
 **Pending Isaac's decisions:**
 
-1. **Name and domain.** "Money Ledger" is a working name; `SITE_URL` defaults to `https://money-ledger.vercel.app`.
+1. **Name and domain.** "Money Ledger" is a working name; `SITE_URL` comes from Vercel's production address until a domain is set (`money-ledger.vercel.app` belongs to someone else).
 2. **Transparency criteria.** Approve the 16 criteria (`docs/transparency-criteria.md`), then publish scores: the site shows the evidence without scores, ranks or bands until then (`docs/operations.md`, "Publishing transparency scores").
 3. **Vercel import.** Import the repository into Vercel. `vercel.json` already sets the build, output folder and security headers.
 4. **Launch flip.** Open the site to search engines (`LAUNCHED`, the `X-Robots-Tag` header and the other steps in `docs/operations.md`, "Launching").
