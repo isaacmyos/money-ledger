@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "36",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 373237774444,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "New appropriations enacted in the budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), all funds, as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending."
+      },
+      "census": {
+        "amount": 229564656000,
+        "sourceId": "census-aslgf-gs00localfin-2023",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.626,
+      "differences": [
+        "Appropriations are spending authority across all funds, not spending; this is why the ratio is well above 1.",
+        "Census's latest year is fiscal 2024, but data.ny.gov has no enacted non-capital appropriations dataset for 2023-24, so the comparison is fiscal 2023.",
+        "Appropriations versus spending: an appropriation is the most an agency may spend, not a forecast. New York appropriates well beyond what it expects to disburse, and unspent authority lapses or is reappropriated in a later year; Census counts what was spent.",
+        "Federal and contingency authority: the appropriations include amounts to receive federal aid the State may or may not get in the year, and contingency appropriations such as \"Special Federal Emergency Appropriation\" and \"Special Emergency Appropriation\".",
+        "Funds outside Census general expenditure: enterprise, internal service and fiduciary fund appropriations are in the budget total.",
+        "Capital: capital projects appropriations are in separate datasets and not in this total, while Census general expenditure includes capital outlay."
+      ]
+    }
+  ],
+  "unavailable": null
+}

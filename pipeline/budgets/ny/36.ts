@@ -19,7 +19,8 @@
 //   totals are far below the General Fund's non-capital appropriations, so as an all-funds table they
 //   fail the general-within-all check, and adding them to the non-capital tables would be a figure
 //   no dataset prints. They are left for a later basis.
-// - Revenue: no data.ny.gov dataset holds budgeted receipts; "New York State Revenue: Beginning
+// - Revenue: the Financial Plan's revenue tables are not machine-readable on data.ny.gov; no dataset
+//   there holds budgeted receipts; "New York State Revenue: Beginning
 //   Fiscal Year 1991-92" (eda3-in2f) is actuals only, ending FY 2022. The Financial Plan's receipts
 //   are on www.budget.ny.gov (unreachable, above).
 // - Positions: the datasets' FTE columns are headed "Estimated FTEs 03/31/<year>", which the stage
@@ -28,9 +29,9 @@
 //   dataset (only the capital one, vyev-6uwn). FY 2025 proposed: no "Executive Budget Appropriations
 //   (Non-Capital): 2024-25" dataset (only the capital one, ckc5-wk92).
 //
-// Proposed snapshots need the stage alias requested in docs/budgets-requests.md: the Executive
-// Budget column is headed "Appropriations Recommended 2026-27", and the general stage words read
-// "Appropriations" as the adopted stage.
+// Proposed snapshots read the Executive Budget column "Appropriations Recommended 2026-27" through
+// the stage alias the budgets lead approved (pipeline/budgets/lib/stage-aliases.ts): the general
+// stage words read "Appropriations" as the adopted stage.
 import type { BudgetEvent, BudgetSnapshot, BudgetTable } from "../../../schema/budgets.ts";
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
@@ -269,6 +270,9 @@ const COMMON_NOTES = [
 ];
 
 const SNAPSHOT_NOTES: Record<string, string[]> = {
+  "fy2023-adopted": [
+    "Against Census: this all-funds total is 1.626 times Census general expenditure of the State for fiscal 2023 (census-crosscheck.json). Appropriations are spending authority across all funds, not spending: they set the most each agency may spend, include contingency and federal authority that may never be used, and cover enterprise, internal service and fiduciary funds that Census leaves out.",
+  ],
   "fy2025-adopted": [
     "Every row of the Debt Service appropriation category in this dataset shows 0 in the \"Enacted Appropriations 2024-25\" column, while the other years' datasets carry debt service appropriations; this year's totals therefore hold no debt service.",
   ],
@@ -590,6 +594,7 @@ export const NEW_YORK: PlaceBudgetSpec = {
         cycle: "fy2023",
         snapshot: "fy2023-adopted",
         differences: [
+          "Appropriations are spending authority across all funds, not spending; this is why the ratio is well above 1.",
           "Census's latest year is fiscal 2024, but data.ny.gov has no enacted non-capital appropriations dataset for 2023-24, so the comparison is fiscal 2023.",
           "Appropriations versus spending: an appropriation is the most an agency may spend, not a forecast. New York appropriates well beyond what it expects to disburse, and unspent authority lapses or is reappropriated in a later year; Census counts what was spent.",
           'Federal and contingency authority: the appropriations include amounts to receive federal aid the State may or may not get in the year, and contingency appropriations such as "Special Federal Emergency Appropriation" and "Special Emergency Appropriation".',

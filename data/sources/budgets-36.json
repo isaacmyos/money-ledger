@@ -1,0 +1,812 @@
+[
+  {
+    "id": "budgets-36-enacted-2027-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=agency_name%2C%20sum(enacted_appropriations_2026)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "2d1515cb80c9d1dbf9dedf9cd731d5a9b2a605abb1f01ea3b16d2d09d7fab972",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=fund_type%2C%20sum(enacted_appropriations_2026)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "71aef308ba6b22e6aaeeeab8963eac3ed465c948271c5b6650fc204dd0d8d13b",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2026)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "4cfdaba3c57ac17785d0c0b75c1481b6ccbd112f71be78cea2385cd60427df81",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=agency_name%2C%20sum(enacted_appropriations_2026)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "057ad0905db415fa23db72ba27c8178af5f5cfc032e9511e4855856f0449a3eb",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=sum(enacted_appropriations_2026)%20AS%20amount",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "0bbf97051645fafa62b37e222fb13a751251abc1468ccbed2b0188702d3075f4",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=sum(enacted_appropriations_2026)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "c6df21a61c0c47b22cf902723c27a6b1dedd9f7179c6536fdabfea453a1a0978",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2027-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2026-27: Enacted Appropriations 2026-27, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/ctxp-cw4g.json?$select=sum(enacted_appropriations_2026)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "02614650c959d9eb1b40eb17dba3337862be0e6ab7d79d1dfc873255b1bcd96d",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=agency_name%2C%20sum(enacted_appropriations_2025)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "b29599bbb744053d02638029806e47a2f0d378f78c63a7d2bee496f3ca4f1cfa",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=fund_type%2C%20sum(enacted_appropriations_2025)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "3b181172bec18221f8a8c3f56f1b1209c795c036916d48fc303d0c0554bdc8e6",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2025)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "6c411fafccf94501b9d711da86e733d1d01ef5b14b1136f6358cf5b435621aac",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=agency_name%2C%20sum(enacted_appropriations_2025)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "bb5560b2bca23adca8227d06809af3f90c27a4ceb0b76c1f00c87aef64b2f132",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=sum(enacted_appropriations_2025)%20AS%20amount",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "d0fcf057a9f1e0542f727e712c0187d16392d55b1541e101f210cb9fc48d57b0",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=sum(enacted_appropriations_2025)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "9555f81afe0eff512a9056fe22434525925bfbb7141a8919246018cb917c7301",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2026-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2025-26: Enacted Appropriations 2025-26, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/um85-223c.json?$select=sum(enacted_appropriations_2025)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "372f915337f158cdc964976b27237d53c37e2d3ffb365dc4ef6f71f7235e7d66",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=agency_name%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "54f32ddf0c66bb25eef0bd559f1c2f78812938339373700fd6a2bab979b31b3b",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=fund_type%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "8ccd2eaac479c9da1738f547ea62765a2a155d4d5db1ab49fb9887886b507319",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "3274ba21d819551741151357fb64f6ef4ba33fcea9cf67745fd162bdd44c1d8a",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=agency_name%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "0adc92994df0711cd76a904a5235b97ea6ee120eaa25d906f14942a4578784d9",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "3a72cd5bdf2af5eed9acdd0a38542f9bc12e96ca1f3f117c8459f7807a023272",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "cb6da3228c8662be910a7cdd81db688e5a5a256101a63e704bc295e6d4cc311b",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2025-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "500c0743db88d19ac290a0b08f99ccc9409c1430cd1e8d91f6b3fbb947e3ae0e",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=agency_name%2C%20sum(enacted_appropriations_2022)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "d961b93c22380e691f9b8bf649ce0e79d76af1fc885a0de36dfda962aac371bd",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=fund_type%2C%20sum(enacted_appropriations_2022)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "6f69638111419b2e7f9042ae43e3a764c3e6e870fa3207f0b44de42157c07b09",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2022)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "e029930ad342c0d742bb07ad7729a931ff8cf7163e215b5a8945762102004bb9",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=agency_name%2C%20sum(enacted_appropriations_2022)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "7618db041493127832e541163afb6b30b43c8db8be71a1372d69352f8af88417",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=sum(enacted_appropriations_2022)%20AS%20amount",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "1315ebd3023172cfd88fd6cff2dd701764133d0ee2ba09951a988b1a2c8ba44a",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=sum(enacted_appropriations_2022)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "0110552a0159cb729c7c493d96f1bafd00bb984203e89866bc37b823be9ea97a",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2023-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2022-23: Enacted Appropriations 2022-23, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/3tju-wrq2.json?$select=sum(enacted_appropriations_2022)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "62cf588e999e6b854302bed6484f43a64e04622c6b6712c33e09582e0703409e",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=agency_name%2C%20sum(enacted_appropriations_2021)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "e6cda8fd236332e8ff447a070dd15b70746252bfe3cfc595ec561ae54cb841e0",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=fund_type%2C%20sum(enacted_appropriations_2021)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "75c61d29b2ac8e0faa5dedc0e5447791888e64f9f280fccaa4180f1f36490fd9",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2021)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "4f204a6bb5a60c45965647c2feb805b3ca3147436de9841e774738a0abf92c9f",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=agency_name%2C%20sum(enacted_appropriations_2021)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "28241bdac37b273ddc88792e519f3a4ef6fe0e715770182cf3d878652d8a2db0",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=sum(enacted_appropriations_2021)%20AS%20amount",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "c87f4eed0884158baa7762743fd92bef0cef229f4bce3329bbe72b6491c25286",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=sum(enacted_appropriations_2021)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "2153fcce5d6f22ea1ddc2afa3d7133f637a97d01db1ef2d25daae1ba3b7f8bc3",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-enacted-2022-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Enacted Budget Appropriations (Non-Capital): 2021-22: Enacted Appropriations 2021-22, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/imig-4kbk.json?$select=sum(enacted_appropriations_2021)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "cbf3ced9bf6a39e3dc6401dec5635df333233042fb0a474ed4b24ec7aa5b6871",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "905df0236f337a4426bf1095f625df67092a8891205e2bcccc599aeacbc68846",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "d83ce08c00b65498e4993a0b8df413b72b1a2b24e271765df20fbd082452cb80",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "6cb1efdcc1563668385acb971e67d5fc6bf440a7c3868ca5d9fb745bac7fbda0",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "6e69a3acb9c04b7b3257da8a9ded4e258995bb54ae4be64aa1cb1dd54aab06b8",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=sum(appropriations_recommended)%20AS%20amount",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "a71c3c1aa2bee53bcea7831afcc0965f17a3f32c996065bc9fb1e1b141d5b637",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "d5348892a0a621acd70e82ba8378bf0829047da816ea8a8f2ab0366471aa0a56",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2027-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2026-27: Appropriations Recommended 2026-27, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/psp9-qzgk.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "ef4910d00d327ad27d9934a808d10262aa7ce3bb971dc45fb3a3a41b5b65f0bd",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "81e9358c121c8dc292ea782e19aba38361d22d097bf25289163ef04d08276999",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "58699b6cea9f9754c41e97baebe87a6a86fd2a4645a47225fcfb8edcf01003a0",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "8013396841ac58cb0a9d5e06d1c07fd5cf9f8247f44607abbdce1c484d6a3b94",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "f90ee39f793afb4083c2012d9d0879a63f6ae07b5ed408a43be001c731a8bf2c",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=sum(appropriations_recommended)%20AS%20amount",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "8ce1e5fb5cdacb855168b4f00289635562469e2910a87b0dbd31a51f8522c058",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "d3be2e1b134706ebdbf1a428a5cda6ab2cc2ffc22ec21f6e36f6184c9a4c757f",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2026-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2025-26: Appropriations Recommended 2025-26, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/xvpb-vk4k.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "3eb92d9cf2c493d7c39c682c8414c648953a8c2f7ddb572b6b4baa8a36ab72d8",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "c4b9fa82831074d6cf0b75fedf858f9f18151ae781aff9ba8858326737d28d71",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "e461ddbbeec45fd45bf11993d38a0185801cfe49453386461770907848631d9f",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "13088eabe3c299711f9777ca9b4f5eaef2177a9945e2b097524bcfb3bd5c1ae5",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "a671d8f9fef1d4f2cd64f62de67126fd8341c5092805e27d84eb4ccaa19c89fb",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "1f345cdf170bc0eb9aaa86ccfa0a7497c1934696f995123a8c677895a192a45c",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "6b6920dbbb083cd1f45fbbc9947f65da9e86dc5a712d61d4791273744ec4422c",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2024-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "723098acc970b2822b0f98e56edf143a9e67296bc2f005f29e2f1ac64e5c1912",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "bde51924c4b69f67565f2b620ed33af483b7a3387d3e7775468a64e9ff9a9169",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "f1bfedde51cf05222c9c643a0ef6b76c3d6ab15764fee1d37948bf40bd2f89ad",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "a3022f6f4a30b3bd4272e8afe3fcfd1ca8a727713b3847b6e5c9e54bea9fa779",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "0dda5ac47bb40ff73f181170a8537f913d95eb296518b6dabd0d257e41a76b1c",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=sum(appropriations_recommended)%20AS%20amount",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "cd4cda1de02ded933663853a0fea450902472f91d29c668bd74868946b039a56",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "065ba1f807c5bf9c96225b51a1f48363a33f31649d13409b5e9a4794d6ad8851",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2023-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations (Non-Capital): 2022-23: Appropriations Recommended 2022-23, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/mdnu-4zh4.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "9685bd37ce17d15ca4279a206b67afdf750de05b458b722957f4bbb25121ed8a",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum by Agency Name (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "a153600366e6f7a60cf0b9e7895aaf49029a01e489d1cb12894857e67acfd4fc",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-fund-type",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum by Fund Type (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "e41b492ed80fc6a0dfd9546de02b0c683c88ee426ed62049deca5696280b171a",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-category",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum by Appropriation Category (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "cbee10d5db1d2b2ee1a7125fc73c6e2ee80534c861d090a587103664d94dbfe4",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-gf-agency",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "420743e2961407365ab54aba52cb1807fa56da815a3a31947f5a882693799dd1",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum of all rows (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=sum(appropriations_recommended)%20AS%20amount",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "3a9335e24df49f905937f060f1028f46d2a45b213312eec964f0c7175d884bdf",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-gf-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "6d710342dc5ffc1c58264ec3f1369c66ba16c438a3181e8a92c2de63842fbcb8",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-executive-2022-other-total",
+    "name": "New York State Division of the Budget (data.ny.gov)",
+    "dataset": "New York State Executive Budget Appropriations: 2021-22: Appropriations Recommended 2021-22, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+    "url": "https://data.ny.gov/resource/pmm6-wgik.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "a96073b024153d15c88fcf27473921b2a0fa4d5f239adfe799377dc8b9a9d457",
+    "terms": "Open data published by the New York State Division of the Budget on data.ny.gov; no license stated on the dataset, reused as a public record with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a10000-2026",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A10000 (2025-26 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A10000&term=2025&Summary=Y&Actions=Y",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "45bd66ed1a91b977b8c1fc268ac0fb282c0199fdbac3b081d31ad938c900276e",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a03000-2025",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A03000 (2025-26 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A03000&term=2025&Summary=Y&Actions=Y",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "2672fffb7619317b7d060f3f971659ec2c11716c6360db0454e98bc80fd09a28",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a08800-2024",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A08800 (2023-24 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08800&term=2023&Summary=Y&Actions=Y",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "f2d51d87f4bb6d2f73f8a181b418c44df51d9aa080e808e9b52883f066669d05",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a03000-2023",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A03000 (2023-24 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A03000&term=2023&Summary=Y&Actions=Y",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "a8a8a7b2c99c9e64dc422fcda955ba7fda4332e56b2014b6eb8a3244788ba951",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a09000-2022",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A09000 (2021-22 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A09000&term=2021&Summary=Y&Actions=Y",
+    "coversYear": 2023,
+    "retrieved": "2026-12-12",
+    "sha256": "bc803c54d1fcfbcabedb9bd32f2bd16f0043dc3b23a40a422a1a5cd77b57787b",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-a03000-2021",
+    "name": "New York State Assembly",
+    "dataset": "New York State Assembly, bill A03000 (2021-22 session): State Operations Budget, summary and actions",
+    "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A03000&term=2021&Summary=Y&Actions=Y",
+    "coversYear": 2022,
+    "retrieved": "2026-12-12",
+    "sha256": "4f2f22ee1fdeac4a873592a364f1cf3696c150596481940ed24b78208ac34785",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-governor-fy2027-executive",
+    "name": "Office of the Governor of New York",
+    "dataset": "Governor Hochul Unveils Highlights of the Fiscal Year 2027 Executive Budget",
+    "url": "https://www.governor.ny.gov/news/governor-hochul-unveils-highlights-fiscal-year-2027-executive-budget-stronger-safer-more",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "c769f5138d85fbfbad33beb2d6c0fa909127c565d2a48ceec4dcd88c7f49086f",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-governor-fy2026-executive",
+    "name": "Office of the Governor of New York",
+    "dataset": "Governor Hochul Unveils Highlights of the Fiscal Year 2026 Executive Budget",
+    "url": "https://www.governor.ny.gov/news/governor-hochul-unveils-highlights-fiscal-year-2026-executive-budget-more-money-your-pockets",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "471a7998a7e5ada00de05fd7ec6e6f827e64bd1d5000161812876d39215577c9",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-governor-fy2024-executive",
+    "name": "Office of the Governor of New York",
+    "dataset": "Governor Hochul Announces Highlights of FY 2024 Executive Budget",
+    "url": "https://www.governor.ny.gov/news/governor-hochul-announces-highlights-fy-2024-executive-budget",
+    "coversYear": 2024,
+    "retrieved": "2026-12-12",
+    "sha256": "5124c2bd888642685e22d0dfcb94fa7768712d88d007102740eefd15e4e45897",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-2026-budget-hearings",
+    "name": "New York State Assembly",
+    "dataset": "NYS Assembly 2026-2027 Budget Information: Joint Budget Hearings",
+    "url": "https://nyassembly.gov/2026budget/?sec=hearings",
+    "coversYear": 2027,
+    "retrieved": "2026-12-12",
+    "sha256": "8652a26f204483880f691130da272e738b0b065fbe019a96195abd7899539827",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  },
+  {
+    "id": "budgets-36-assembly-2025-budget-hearings",
+    "name": "New York State Assembly",
+    "dataset": "NYS Assembly 2025-2026 Budget Information: Joint Budget Hearings",
+    "url": "https://nyassembly.gov/2025budget/?sec=hearings",
+    "coversYear": 2026,
+    "retrieved": "2026-12-12",
+    "sha256": "ee0ba85e70d63110984fa7a60380e5611f8d32620af9820967fe744efd2ac182",
+    "terms": "Public record published by the State of New York; reused with attribution"
+  }
+]

@@ -1,0 +1,2922 @@
+{
+  "schemaVersion": 1,
+  "placeId": "36",
+  "placeName": "New York",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (April 1, 2024 to March 31, 2025)",
+  "fiscalYearStartMonth": 4,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "enacted-2025-agency",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Agency Name (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=agency_name%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+      "format": "json",
+      "sha256": "54f32ddf0c66bb25eef0bd559f1c2f78812938339373700fd6a2bab979b31b3b",
+      "bytes": 7635,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-agency"
+    },
+    {
+      "id": "enacted-2025-fund-type",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Fund Type (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=fund_type%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+      "format": "json",
+      "sha256": "8ccd2eaac479c9da1738f547ea62765a2a155d4d5db1ab49fb9887886b507319",
+      "bytes": 540,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-fund-type"
+    },
+    {
+      "id": "enacted-2025-category",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Appropriation Category (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=appropriation_category%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+      "format": "json",
+      "sha256": "3274ba21d819551741151357fb64f6ef4ba33fcea9cf67745fd162bdd44c1d8a",
+      "bytes": 250,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-category"
+    },
+    {
+      "id": "enacted-2025-gf-agency",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=agency_name%2C%20sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+      "format": "json",
+      "sha256": "0adc92994df0711cd76a904a5235b97ea6ee120eaa25d906f14942a4578784d9",
+      "bytes": 6581,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-gf-agency"
+    },
+    {
+      "id": "enacted-2025-total",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount",
+      "format": "json",
+      "sha256": "3a72cd5bdf2af5eed9acdd0a38542f9bc12e96ca1f3f117c8459f7807a023272",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-total"
+    },
+    {
+      "id": "enacted-2025-gf-total",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+      "format": "json",
+      "sha256": "cb6da3228c8662be910a7cdd81db688e5a5a256101a63e704bc295e6d4cc311b",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-gf-total"
+    },
+    {
+      "id": "enacted-2025-other-total",
+      "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25: Enacted Appropriations 2024-25, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/da8p-pr34.json?$select=sum(enacted_appropriations_2024)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+      "format": "json",
+      "sha256": "500c0743db88d19ac290a0b08f99ccc9409c1430cd1e8d91f6b3fbb947e3ae0e",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-enacted-2025-other-total"
+    },
+    {
+      "id": "assembly-a08800-2024",
+      "title": "New York State Assembly, bill A08800 (2023-24 session): State Operations Budget, summary and actions",
+      "publisher": "New York State Assembly",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08800&term=2023&Summary=Y&Actions=Y",
+      "format": "html",
+      "sha256": "f2d51d87f4bb6d2f73f8a181b418c44df51d9aa080e808e9b52883f066669d05",
+      "bytes": 17684,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-assembly-a08800-2024"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2024-01-17",
+      "label": "The Governor's budget bills are introduced; the State Operations bill (S.8300-D / A.8800-D) is referred to the Assembly Ways and Means Committee",
+      "status": "held",
+      "receipt": {
+        "doc": "assembly-a08800-2024",
+        "page": null,
+        "pageLabel": "Assembly bill-status page, Actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "01/17/2024 referred to ways and means"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2024-04-19",
+      "label": "The Legislature completes passage of the appropriation bills: the State Operations bill (S.8300-D / A.8800-D) passes its second house",
+      "status": "held",
+      "receipt": {
+        "doc": "assembly-a08800-2024",
+        "page": null,
+        "pageLabel": "Assembly bill-status page, Actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "04/19/2024 passed assembly"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Enacted Budget",
+      "role": "budget_year",
+      "columnLabel": "Enacted Appropriations 2024-25",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations enacted in the budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), all funds, as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 283589168041,
+            "receipt": {
+              "doc": "enacted-2025-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations enacted in the budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), General Fund only (rows whose fund type is General Fund), as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 117419482737,
+            "receipt": {
+              "doc": "enacted-2025-gf-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is General Fund",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows, rows whose Fund Type is General Fund",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations enacted in the budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), every fund other than the General Fund (rows whose fund type is not General Fund), as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 166169685304,
+            "receipt": {
+              "doc": "enacted-2025-other-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is not General Fund",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows, rows whose Fund Type is not General Fund",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+          "total": {
+            "amount": 283589168041,
+            "receipt": {
+              "doc": "enacted-2025-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          },
+          "lines": [
+            {
+              "key": "addiction-services-and-supports-office-of",
+              "name": "Addiction Services and Supports, Office of",
+              "original": "Addiction Services and Supports, Office of",
+              "amount": 1133359000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Addiction Services and Supports, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "adirondack-park-agency",
+              "name": "Adirondack Park Agency",
+              "original": "Adirondack Park Agency",
+              "amount": 6638000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Adirondack Park Agency",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "aging-office-for-the",
+              "name": "Aging, Office for the",
+              "original": "Aging, Office for the",
+              "amount": 395500501,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Aging, Office for the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "agriculture-and-markets-department-of",
+              "name": "Agriculture and Markets, Department of",
+              "original": "Agriculture and Markets, Department of",
+              "amount": 265353000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Agriculture and Markets, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-division-of",
+              "name": "Alcoholic Beverage Control, Division of",
+              "original": "Alcoholic Beverage Control, Division of",
+              "amount": 84663000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Alcoholic Beverage Control, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "arts-council-on-the",
+              "name": "Arts, Council on the",
+              "original": "Arts, Council on the",
+              "amount": 94999000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Arts, Council on the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "audit-and-control-department-of",
+              "name": "Audit and Control, Department of",
+              "original": "Audit and Control, Department of",
+              "amount": 567416000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Audit and Control, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "budget-division-of-the",
+              "name": "Budget, Division of the",
+              "original": "Budget, Division of the",
+              "amount": 51061000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Budget, Division of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "children-and-family-services-office-of",
+              "name": "Children and Family Services, Office of",
+              "original": "Children and Family Services, Office of",
+              "amount": 5615026967,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Children and Family Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "city-university-of-new-york",
+              "name": "City University of New York",
+              "original": "City University of New York",
+              "amount": 5505973425,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "City University of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "civil-service-department-of",
+              "name": "Civil Service, Department of",
+              "original": "Civil Service, Department of",
+              "amount": 100561000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Civil Service, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "commercial-gaming-payment-reduction-offsets",
+              "name": "Commercial Gaming Payment Reduction Offsets",
+              "original": "Commercial Gaming Payment Reduction Offsets",
+              "amount": 17000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Commercial Gaming Payment Reduction Offsets",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "correction-commission-of",
+              "name": "Correction, Commission of",
+              "original": "Correction, Commission of",
+              "amount": 4101000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Correction, Commission of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "corrections-and-community-supervision-department-of",
+              "name": "Corrections and Community Supervision, Department of",
+              "original": "Corrections and Community Supervision, Department of",
+              "amount": 3027515000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Corrections and Community Supervision, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "council-on-developmental-disabilities",
+              "name": "Council on Developmental DIsabilities",
+              "original": "Council on Developmental DIsabilities",
+              "amount": 4760000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Council on Developmental DIsabilities",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "criminal-justice-services-division-of",
+              "name": "Criminal Justice Services, Division of",
+              "original": "Criminal Justice Services, Division of",
+              "amount": 735611000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Criminal Justice Services, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "deferred-compensation-board",
+              "name": "Deferred Compensation Board",
+              "original": "Deferred Compensation Board",
+              "amount": 1005000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Deferred Compensation Board",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "department-of-veterans-services",
+              "name": "Department of Veterans' Services",
+              "original": "Department of Veterans' Services",
+              "amount": 29961000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Department of Veterans' Services",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "economic-development-department-of",
+              "name": "Economic Development, Department of",
+              "original": "Economic Development, Department of",
+              "amount": 105332660,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Economic Development, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "education-department-state",
+              "name": "Education Department, State",
+              "original": "Education Department, State",
+              "amount": 46199380350,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Education Department, State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "elections-state-board-of",
+              "name": "Elections, State Board of",
+              "original": "Elections, State Board of",
+              "amount": 151231000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Elections, State Board of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "empire-state-development-corporation",
+              "name": "Empire State Development Corporation",
+              "original": "Empire State Development Corporation",
+              "amount": 325579000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Empire State Development Corporation",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "employee-relations-office-of",
+              "name": "Employee Relations, Office of",
+              "original": "Employee Relations, Office of",
+              "amount": 15978000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Employee Relations, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "environmental-conservation-department-of",
+              "name": "Environmental Conservation, Department of",
+              "original": "Environmental Conservation, Department of",
+              "amount": 594369200,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Environmental Conservation, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "ethics-and-lobbying-in-goverment-commission-on",
+              "name": "Ethics and Lobbying in Goverment, Commission on",
+              "original": "Ethics and Lobbying in Goverment, Commission on",
+              "amount": 8066000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Ethics and Lobbying in Goverment, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "executive-chamber",
+              "name": "Executive Chamber",
+              "original": "Executive Chamber",
+              "amount": 23303000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Executive Chamber",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "financial-control-board-new-york-state",
+              "name": "Financial Control Board, New York State",
+              "original": "Financial Control Board, New York State",
+              "amount": 3497000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Financial Control Board, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "financial-services-department-of",
+              "name": "Financial Services, Department of",
+              "original": "Financial Services, Department of",
+              "amount": 534197000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Financial Services, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "gaming-commission-new-york-state",
+              "name": "Gaming Commission, New York State",
+              "original": "Gaming Commission, New York State",
+              "amount": 373362000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Gaming Commission, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "general-services-office-of",
+              "name": "General Services, Office of",
+              "original": "General Services, Office of",
+              "amount": 1116614000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "General Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "general-state-charges",
+              "name": "General State Charges",
+              "original": "General State Charges",
+              "amount": 7928120000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "General State Charges",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "green-thumb-program",
+              "name": "Green Thumb Program",
+              "original": "Green Thumb Program",
+              "amount": 5736000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Green Thumb Program",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "greenway-heritage-conservancy-for-the-hudson-river-valley",
+              "name": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "original": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "amount": 266000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Greenway Heritage Conservancy for the Hudson River Valley",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "health-department-of",
+              "name": "Health, Department of",
+              "original": "Health, Department of",
+              "amount": 124544879786,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Health, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "health-insurance-contingency-reserve",
+              "name": "Health Insurance Contingency Reserve",
+              "original": "Health Insurance Contingency Reserve",
+              "amount": 773854000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Health Insurance Contingency Reserve",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "health-insurance-reserve-receipts-fund",
+              "name": "Health Insurance Reserve Receipts Fund",
+              "original": "Health Insurance Reserve Receipts Fund",
+              "amount": 292400000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Health Insurance Reserve Receipts Fund",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "higher-education-services-corporation-new-york-state",
+              "name": "Higher Education Services Corporation, New York State",
+              "original": "Higher Education Services Corporation, New York State",
+              "amount": 1088713000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Higher Education Services Corporation, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "homeland-security-and-emergency-services-division-of",
+              "name": "Homeland Security and Emergency Services, Division of",
+              "original": "Homeland Security and Emergency Services, Division of",
+              "amount": 9054516000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Homeland Security and Emergency Services, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "housing-and-community-renewal-division-of",
+              "name": "Housing and Community Renewal, Division of",
+              "original": "Housing and Community Renewal, Division of",
+              "amount": 259547000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Housing and Community Renewal, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "hudson-river-valley-greenway-communities-council",
+              "name": "Hudson River Valley Greenway Communities Council",
+              "original": "Hudson River Valley Greenway Communities Council",
+              "amount": 495000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Hudson River Valley Greenway Communities Council",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "human-rights-division-of",
+              "name": "Human Rights, Division of",
+              "original": "Human Rights, Division of",
+              "amount": 28888000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Human Rights, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "indigent-legal-services-office-of",
+              "name": "Indigent Legal Services, Office of",
+              "original": "Indigent Legal Services, Office of",
+              "amount": 474465000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Indigent Legal Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 925827000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Information Technology Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "inspector-general-office-of-the",
+              "name": "Inspector General, Office of the",
+              "original": "Inspector General, Office of the",
+              "amount": 11138000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Inspector General, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "insurance-and-securities-funds-reserve-guarantee",
+              "name": "Insurance and Securities Funds Reserve Guarantee",
+              "original": "Insurance and Securities Funds Reserve Guarantee",
+              "amount": 1605000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Insurance and Securities Funds Reserve Guarantee",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "interest-on-lawyer-account",
+              "name": "Interest on Lawyer Account",
+              "original": "Interest on Lawyer Account",
+              "amount": 119916000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Interest on Lawyer Account",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-conduct-commission-on",
+              "name": "Judicial Conduct, Commission on",
+              "original": "Judicial Conduct, Commission on",
+              "amount": 8900000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Judicial Conduct, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-nomination-commission-on",
+              "name": "Judicial Nomination, Commission on",
+              "original": "Judicial Nomination, Commission on",
+              "amount": 30000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Judicial Nomination, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-screening-committees-new-york-state",
+              "name": "Judicial Screening Committees, New York State",
+              "original": "Judicial Screening Committees, New York State",
+              "amount": 38000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Judicial Screening Committees, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3707221929,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Judiciary",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "justice-center-for-the-protection-of-people-with-special-needs",
+              "name": "Justice Center for the Protection of People with Special Needs",
+              "original": "Justice Center for the Protection of People with Special Needs",
+              "amount": 63064000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Justice Center for the Protection of People with Special Needs",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 7303466000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Labor, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "labor-management-committees",
+              "name": "Labor Management Committees",
+              "original": "Labor Management Committees",
+              "amount": 48768000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Labor Management Committees",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "law-department-of",
+              "name": "Law, Department of",
+              "original": "Law, Department of",
+              "amount": 370000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Law, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 295023933,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Legislature",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "lieutenant-governor-office-of-the",
+              "name": "Lieutenant Governor, Office of the",
+              "original": "Lieutenant Governor, Office of the",
+              "amount": 1246000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Lieutenant Governor, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "local-assistance-resource-program",
+              "name": "Local Assistance Resource Program",
+              "original": "LOCAL ASSISTANCE RESOURCE PROGRAM",
+              "amount": 60000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "LOCAL ASSISTANCE RESOURCE PROGRAM",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "local-government-assistance",
+              "name": "Local Government Assistance",
+              "original": "Local Government Assistance",
+              "amount": 862348107,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Local Government Assistance",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "medicaid-inspector-general-office-of-the",
+              "name": "Medicaid Inspector General, Office of the",
+              "original": "Medicaid Inspector General, Office of the",
+              "amount": 57469000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Medicaid Inspector General, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mental-health-office-of",
+              "name": "Mental Health, Office of",
+              "original": "Mental Health, Office of",
+              "amount": 5302148000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Mental Health, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mental-hygiene-department-of",
+              "name": "Mental Hygiene, Department of",
+              "original": "Mental Hygiene, Department of",
+              "amount": 600000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Mental Hygiene, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "metropolitan-transportation-authority",
+              "name": "Metropolitan Transportation Authority",
+              "original": "Metropolitan Transportation Authority",
+              "amount": 873077000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Metropolitan Transportation Authority",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "military-and-naval-affairs-division-of",
+              "name": "Military and Naval Affairs, Division of",
+              "original": "Military and Naval Affairs, Division of",
+              "amount": 151692000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Military and Naval Affairs, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mortgage-agency-state-of-new-york",
+              "name": "Mortgage Agency, State of New York",
+              "original": "Mortgage Agency, State of New York",
+              "amount": 198454281,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Mortgage Agency, State of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "motor-vehicles-department-of",
+              "name": "Motor Vehicles, Department of",
+              "original": "Motor Vehicles, Department of",
+              "amount": 150113000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Motor Vehicles, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "national-and-community-service",
+              "name": "National and Community Service",
+              "original": "National and Community Service",
+              "amount": 31029900,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "National and Community Service",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "new-york-waterfront-commission",
+              "name": "New York Waterfront Commission",
+              "original": "New York Waterfront Commission",
+              "amount": 4973000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "New York Waterfront Commission",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "olympic-regional-development-authority",
+              "name": "Olympic Regional Development Authority",
+              "original": "Olympic Regional Development Authority",
+              "amount": 14090000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Olympic Regional Development Authority",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "parks-recreation-and-historic-preservation-office-of",
+              "name": "Parks, Recreation and Historic Preservation, Office of",
+              "original": "Parks, Recreation and Historic Preservation, Office of",
+              "amount": 415187000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Parks, Recreation and Historic Preservation, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "people-with-developmental-disabilities-office-for",
+              "name": "People with Developmental Disabilities, Office for",
+              "original": "People with Developmental Disabilities, Office for",
+              "amount": 7535437000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "People with Developmental Disabilities, Office for",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "prevention-of-domestic-violence-office-for-the",
+              "name": "Prevention of Domestic Violence, Office for the",
+              "original": "Prevention of Domestic Violence, Office for the",
+              "amount": 17938000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Prevention of Domestic Violence, Office for the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "prosecutorial-conduct-commission-on",
+              "name": "Prosecutorial Conduct, Commission on",
+              "original": "Prosecutorial Conduct, Commission on",
+              "amount": 1750000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Prosecutorial Conduct, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "public-employment-relations-board",
+              "name": "Public Employment Relations Board",
+              "original": "Public Employment Relations Board",
+              "amount": 5937000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Public Employment Relations Board",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "public-security-and-emergency-response",
+              "name": "Public Security and Emergency Response",
+              "original": "Public Security and Emergency Response",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Public Security and Emergency Response",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "public-service-department-of",
+              "name": "Public Service, Department of",
+              "original": "Public Service, Department of",
+              "amount": 197417000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Public Service, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "raise-the-age",
+              "name": "Raise the Age",
+              "original": "Raise the Age",
+              "amount": 250000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Raise the Age",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "reserve-for-federal-audit-disallowances",
+              "name": "Reserve for Federal Audit Disallowances",
+              "original": "Reserve for Federal Audit Disallowances",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Reserve for Federal Audit Disallowances",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "special-emergency-appropriation",
+              "name": "Special Emergency Appropriation",
+              "original": "Special Emergency Appropriation",
+              "amount": 2000000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Special Emergency Appropriation",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "special-federal-emergency-appropriation",
+              "name": "Special Federal Emergency Appropriation",
+              "original": "Special Federal Emergency Appropriation",
+              "amount": 7000000000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Special Federal Emergency Appropriation",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-department-of",
+              "name": "State, Department of",
+              "original": "State, Department of",
+              "amount": 553803000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "State, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-police-division-of",
+              "name": "State Police, Division of",
+              "original": "State Police, Division of",
+              "amount": 1092731000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "State Police, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-university-of-new-york",
+              "name": "State University of New York",
+              "original": "State University of New York",
+              "amount": 12245597300,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "State University of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "statewide-financial-system",
+              "name": "Statewide Financial System",
+              "original": "Statewide Financial System",
+              "amount": 32009000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Statewide Financial System",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "tax-appeals-division-of",
+              "name": "Tax Appeals, Division of",
+              "original": "Tax Appeals, Division of",
+              "amount": 4048000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Tax Appeals, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "taxation-and-finance-department-of",
+              "name": "Taxation and Finance, Department of",
+              "original": "Taxation and Finance, Department of",
+              "amount": 507056300,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Taxation and Finance, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "temporary-and-disability-assistance-office-of",
+              "name": "Temporary and Disability Assistance, Office of",
+              "original": "Temporary and Disability Assistance, Office of",
+              "amount": 10013310000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Temporary and Disability Assistance, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "transportation-department-of",
+              "name": "Transportation, Department of",
+              "original": "Transportation, Department of",
+              "amount": 5807609402,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Transportation, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "victim-services-office-of",
+              "name": "Victim Services, Office of",
+              "original": "Victim Services, Office of",
+              "amount": 362747000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Victim Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "welfare-inspector-general-office-of",
+              "name": "Welfare Inspector General, Office of",
+              "original": "Welfare Inspector General, Office of",
+              "amount": 1389000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Welfare Inspector General, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "workers-compensation-board",
+              "name": "Workers' Compensation Board",
+              "original": "Workers' Compensation Board",
+              "amount": 227286000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Workers' Compensation Board",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "workers-compensation-reserve",
+              "name": "Workers' Compensation Reserve",
+              "original": "Workers' Compensation Reserve",
+              "amount": 9590000,
+              "receipt": {
+                "doc": "enacted-2025-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name",
+                "row": "Workers' Compensation Reserve",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+          "total": {
+            "amount": 283589168041,
+            "receipt": {
+              "doc": "enacted-2025-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          },
+          "lines": [
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Enterprise",
+              "amount": 9799909400,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Enterprise",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "fiduciary-funds",
+              "name": "Fiduciary Funds",
+              "original": "Fiduciary",
+              "amount": 1124147000,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Fiduciary",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 117419482737,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "General Fund",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internl Service",
+              "amount": 1474322300,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Internl Service",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "special-revenue-funds-federal",
+              "name": "Special Revenue Funds (Federal)",
+              "original": "Spec Rev Fedl",
+              "amount": 109302174945,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Spec Rev Fedl",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "special-revenue-funds-other",
+              "name": "Special Revenue Funds (Other)",
+              "original": "Spec Rev Other",
+              "amount": 34969131659,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Spec Rev Other",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "unspecified",
+              "name": "Unspecified",
+              "original": "Unspecified",
+              "amount": 9500000000,
+              "receipt": {
+                "doc": "enacted-2025-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type",
+                "row": "Unspecified",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Appropriation Category",
+          "total": {
+            "amount": 283589168041,
+            "receipt": {
+              "doc": "enacted-2025-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          },
+          "lines": [
+            {
+              "key": "aid-to-localities",
+              "name": "Aid To Localities",
+              "original": "Aid To Localities",
+              "amount": 220166249951,
+              "receipt": {
+                "doc": "enacted-2025-category",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Appropriation Category",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Appropriation Category",
+                "row": "Aid To Localities",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-operations",
+              "name": "State Operations",
+              "original": "State Operations",
+              "amount": 63422918090,
+              "receipt": {
+                "doc": "enacted-2025-category",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Appropriation Category",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Appropriation Category",
+                "row": "State Operations",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+          "total": {
+            "amount": 117419482737,
+            "receipt": {
+              "doc": "enacted-2025-gf-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is General Fund",
+              "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum of all rows, rows whose Fund Type is General Fund",
+              "row": null,
+              "column": "Enacted Appropriations 2024-25"
+            }
+          },
+          "lines": [
+            {
+              "key": "addiction-services-and-supports-office-of",
+              "name": "Addiction Services and Supports, Office of",
+              "original": "Addiction Services and Supports, Office of",
+              "amount": 721312000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Addiction Services and Supports, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "adirondack-park-agency",
+              "name": "Adirondack Park Agency",
+              "original": "Adirondack Park Agency",
+              "amount": 6638000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Adirondack Park Agency",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "aging-office-for-the",
+              "name": "Aging, Office for the",
+              "original": "Aging, Office for the",
+              "amount": 208368501,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Aging, Office for the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "agriculture-and-markets-department-of",
+              "name": "Agriculture and Markets, Department of",
+              "original": "Agriculture and Markets, Department of",
+              "amount": 117090000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Agriculture and Markets, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-division-of",
+              "name": "Alcoholic Beverage Control, Division of",
+              "original": "Alcoholic Beverage Control, Division of",
+              "amount": 16532000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Alcoholic Beverage Control, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "arts-council-on-the",
+              "name": "Arts, Council on the",
+              "original": "Arts, Council on the",
+              "amount": 92690000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Arts, Council on the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "audit-and-control-department-of",
+              "name": "Audit and Control, Department of",
+              "original": "Audit and Control, Department of",
+              "amount": 169240000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Audit and Control, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "budget-division-of-the",
+              "name": "Budget, Division of the",
+              "original": "Budget, Division of the",
+              "amount": 38853000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Budget, Division of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "children-and-family-services-office-of",
+              "name": "Children and Family Services, Office of",
+              "original": "Children and Family Services, Office of",
+              "amount": 3524130967,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Children and Family Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "city-university-of-new-york",
+              "name": "City University of New York",
+              "original": "City University of New York",
+              "amount": 2109259025,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "City University of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "civil-service-department-of",
+              "name": "Civil Service, Department of",
+              "original": "Civil Service, Department of",
+              "amount": 56208000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Civil Service, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "commercial-gaming-payment-reduction-offsets",
+              "name": "Commercial Gaming Payment Reduction Offsets",
+              "original": "Commercial Gaming Payment Reduction Offsets",
+              "amount": 17000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Commercial Gaming Payment Reduction Offsets",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "correction-commission-of",
+              "name": "Correction, Commission of",
+              "original": "Correction, Commission of",
+              "amount": 4101000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Correction, Commission of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "corrections-and-community-supervision-department-of",
+              "name": "Corrections and Community Supervision, Department of",
+              "original": "Corrections and Community Supervision, Department of",
+              "amount": 2796846000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Corrections and Community Supervision, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "criminal-justice-services-division-of",
+              "name": "Criminal Justice Services, Division of",
+              "original": "Criminal Justice Services, Division of",
+              "amount": 622062000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Criminal Justice Services, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "deferred-compensation-board",
+              "name": "Deferred Compensation Board",
+              "original": "Deferred Compensation Board",
+              "amount": 111000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Deferred Compensation Board",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "department-of-veterans-services",
+              "name": "Department of Veterans' Services",
+              "original": "Department of Veterans' Services",
+              "amount": 25840000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Department of Veterans' Services",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "economic-development-department-of",
+              "name": "Economic Development, Department of",
+              "original": "Economic Development, Department of",
+              "amount": 81743660,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Economic Development, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "education-department-state",
+              "name": "Education Department, State",
+              "original": "Education Department, State",
+              "amount": 33384042350,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Education Department, State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "elections-state-board-of",
+              "name": "Elections, State Board of",
+              "original": "Elections, State Board of",
+              "amount": 43300000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Elections, State Board of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "empire-state-development-corporation",
+              "name": "Empire State Development Corporation",
+              "original": "Empire State Development Corporation",
+              "amount": 306274000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Empire State Development Corporation",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "employee-relations-office-of",
+              "name": "Employee Relations, Office of",
+              "original": "Employee Relations, Office of",
+              "amount": 13875000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Employee Relations, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "environmental-conservation-department-of",
+              "name": "Environmental Conservation, Department of",
+              "original": "Environmental Conservation, Department of",
+              "amount": 242231200,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Environmental Conservation, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "ethics-and-lobbying-in-goverment-commission-on",
+              "name": "Ethics and Lobbying in Goverment, Commission on",
+              "original": "Ethics and Lobbying in Goverment, Commission on",
+              "amount": 8066000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Ethics and Lobbying in Goverment, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "executive-chamber",
+              "name": "Executive Chamber",
+              "original": "Executive Chamber",
+              "amount": 23303000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Executive Chamber",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "financial-services-department-of",
+              "name": "Financial Services, Department of",
+              "original": "Financial Services, Department of",
+              "amount": 3250000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Financial Services, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "gaming-commission-new-york-state",
+              "name": "Gaming Commission, New York State",
+              "original": "Gaming Commission, New York State",
+              "amount": 7728000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Gaming Commission, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "general-services-office-of",
+              "name": "General Services, Office of",
+              "original": "General Services, Office of",
+              "amount": 159685000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "General Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "general-state-charges",
+              "name": "General State Charges",
+              "original": "General State Charges",
+              "amount": 7527620000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "General State Charges",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "green-thumb-program",
+              "name": "Green Thumb Program",
+              "original": "Green Thumb Program",
+              "amount": 5736000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Green Thumb Program",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "greenway-heritage-conservancy-for-the-hudson-river-valley",
+              "name": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "original": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "amount": 266000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Greenway Heritage Conservancy for the Hudson River Valley",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "health-department-of",
+              "name": "Health, Department of",
+              "original": "Health, Department of",
+              "amount": 31621701841,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Health, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "health-insurance-contingency-reserve",
+              "name": "Health Insurance Contingency Reserve",
+              "original": "Health Insurance Contingency Reserve",
+              "amount": 773854000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Health Insurance Contingency Reserve",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "higher-education-services-corporation-new-york-state",
+              "name": "Higher Education Services Corporation, New York State",
+              "original": "Higher Education Services Corporation, New York State",
+              "amount": 1031604000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Higher Education Services Corporation, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "homeland-security-and-emergency-services-division-of",
+              "name": "Homeland Security and Emergency Services, Division of",
+              "original": "Homeland Security and Emergency Services, Division of",
+              "amount": 200750000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Homeland Security and Emergency Services, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "housing-and-community-renewal-division-of",
+              "name": "Housing and Community Renewal, Division of",
+              "original": "Housing and Community Renewal, Division of",
+              "amount": 43457000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Housing and Community Renewal, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "hudson-river-valley-greenway-communities-council",
+              "name": "Hudson River Valley Greenway Communities Council",
+              "original": "Hudson River Valley Greenway Communities Council",
+              "amount": 495000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Hudson River Valley Greenway Communities Council",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "human-rights-division-of",
+              "name": "Human Rights, Division of",
+              "original": "Human Rights, Division of",
+              "amount": 22870000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Human Rights, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "indigent-legal-services-office-of",
+              "name": "Indigent Legal Services, Office of",
+              "original": "Indigent Legal Services, Office of",
+              "amount": 92000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Indigent Legal Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 739691000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Information Technology Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "inspector-general-office-of-the",
+              "name": "Inspector General, Office of the",
+              "original": "Inspector General, Office of the",
+              "amount": 10838000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Inspector General, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "insurance-and-securities-funds-reserve-guarantee",
+              "name": "Insurance and Securities Funds Reserve Guarantee",
+              "original": "Insurance and Securities Funds Reserve Guarantee",
+              "amount": 1605000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Insurance and Securities Funds Reserve Guarantee",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-conduct-commission-on",
+              "name": "Judicial Conduct, Commission on",
+              "original": "Judicial Conduct, Commission on",
+              "amount": 8900000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Conduct, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-nomination-commission-on",
+              "name": "Judicial Nomination, Commission on",
+              "original": "Judicial Nomination, Commission on",
+              "amount": 30000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Nomination, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judicial-screening-committees-new-york-state",
+              "name": "Judicial Screening Committees, New York State",
+              "original": "Judicial Screening Committees, New York State",
+              "amount": 38000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Screening Committees, New York State",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3310762172,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judiciary",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "justice-center-for-the-protection-of-people-with-special-needs",
+              "name": "Justice Center for the Protection of People with Special Needs",
+              "original": "Justice Center for the Protection of People with Special Needs",
+              "amount": 59884000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Justice Center for the Protection of People with Special Needs",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 52522000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Labor, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "labor-management-committees",
+              "name": "Labor Management Committees",
+              "original": "Labor Management Committees",
+              "amount": 48518000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Labor Management Committees",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "law-department-of",
+              "name": "Law, Department of",
+              "original": "Law, Department of",
+              "amount": 168195000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Law, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 292923933,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Legislature",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "lieutenant-governor-office-of-the",
+              "name": "Lieutenant Governor, Office of the",
+              "original": "Lieutenant Governor, Office of the",
+              "amount": 1246000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Lieutenant Governor, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "local-assistance-resource-program",
+              "name": "Local Assistance Resource Program",
+              "original": "LOCAL ASSISTANCE RESOURCE PROGRAM",
+              "amount": 60000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "LOCAL ASSISTANCE RESOURCE PROGRAM",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "local-government-assistance",
+              "name": "Local Government Assistance",
+              "original": "Local Government Assistance",
+              "amount": 862348107,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Local Government Assistance",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "medicaid-inspector-general-office-of-the",
+              "name": "Medicaid Inspector General, Office of the",
+              "original": "Medicaid Inspector General, Office of the",
+              "amount": 21758000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Medicaid Inspector General, Office of the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mental-health-office-of",
+              "name": "Mental Health, Office of",
+              "original": "Mental Health, Office of",
+              "amount": 5127554000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mental Health, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mental-hygiene-department-of",
+              "name": "Mental Hygiene, Department of",
+              "original": "Mental Hygiene, Department of",
+              "amount": 600000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mental Hygiene, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "military-and-naval-affairs-division-of",
+              "name": "Military and Naval Affairs, Division of",
+              "original": "Military and Naval Affairs, Division of",
+              "amount": 94835000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Military and Naval Affairs, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "mortgage-agency-state-of-new-york",
+              "name": "Mortgage Agency, State of New York",
+              "original": "Mortgage Agency, State of New York",
+              "amount": 198454281,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mortgage Agency, State of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "motor-vehicles-department-of",
+              "name": "Motor Vehicles, Department of",
+              "original": "Motor Vehicles, Department of",
+              "amount": 14012000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Motor Vehicles, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "national-and-community-service",
+              "name": "National and Community Service",
+              "original": "National and Community Service",
+              "amount": 871900,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "National and Community Service",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "new-york-waterfront-commission",
+              "name": "New York Waterfront Commission",
+              "original": "New York Waterfront Commission",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "New York Waterfront Commission",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "olympic-regional-development-authority",
+              "name": "Olympic Regional Development Authority",
+              "original": "Olympic Regional Development Authority",
+              "amount": 13940000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Olympic Regional Development Authority",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "parks-recreation-and-historic-preservation-office-of",
+              "name": "Parks, Recreation and Historic Preservation, Office of",
+              "original": "Parks, Recreation and Historic Preservation, Office of",
+              "amount": 201318000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Parks, Recreation and Historic Preservation, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "people-with-developmental-disabilities-office-for",
+              "name": "People with Developmental Disabilities, Office for",
+              "original": "People with Developmental Disabilities, Office for",
+              "amount": 7530908000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "People with Developmental Disabilities, Office for",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "prevention-of-domestic-violence-office-for-the",
+              "name": "Prevention of Domestic Violence, Office for the",
+              "original": "Prevention of Domestic Violence, Office for the",
+              "amount": 14852000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Prevention of Domestic Violence, Office for the",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "prosecutorial-conduct-commission-on",
+              "name": "Prosecutorial Conduct, Commission on",
+              "original": "Prosecutorial Conduct, Commission on",
+              "amount": 1750000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Prosecutorial Conduct, Commission on",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "public-employment-relations-board",
+              "name": "Public Employment Relations Board",
+              "original": "Public Employment Relations Board",
+              "amount": 5542000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Public Employment Relations Board",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "public-service-department-of",
+              "name": "Public Service, Department of",
+              "original": "Public Service, Department of",
+              "amount": 50000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Public Service, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "raise-the-age",
+              "name": "Raise the Age",
+              "original": "Raise the Age",
+              "amount": 250000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Raise the Age",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "reserve-for-federal-audit-disallowances",
+              "name": "Reserve for Federal Audit Disallowances",
+              "original": "Reserve for Federal Audit Disallowances",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Reserve for Federal Audit Disallowances",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-department-of",
+              "name": "State, Department of",
+              "original": "State, Department of",
+              "amount": 148367000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-police-division-of",
+              "name": "State Police, Division of",
+              "original": "State Police, Division of",
+              "amount": 907340000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State Police, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "state-university-of-new-york",
+              "name": "State University of New York",
+              "original": "State University of New York",
+              "amount": 2445089000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State University of New York",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "statewide-financial-system",
+              "name": "Statewide Financial System",
+              "original": "Statewide Financial System",
+              "amount": 32009000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Statewide Financial System",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "tax-appeals-division-of",
+              "name": "Tax Appeals, Division of",
+              "original": "Tax Appeals, Division of",
+              "amount": 4048000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Tax Appeals, Division of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "taxation-and-finance-department-of",
+              "name": "Taxation and Finance, Department of",
+              "original": "Taxation and Finance, Department of",
+              "amount": 311189000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Taxation and Finance, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "temporary-and-disability-assistance-office-of",
+              "name": "Temporary and Disability Assistance, Office of",
+              "original": "Temporary and Disability Assistance, Office of",
+              "amount": 4772707000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Temporary and Disability Assistance, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "transportation-department-of",
+              "name": "Transportation, Department of",
+              "original": "Transportation, Department of",
+              "amount": 695534800,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Transportation, Department of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "victim-services-office-of",
+              "name": "Victim Services, Office of",
+              "original": "Victim Services, Office of",
+              "amount": 122545000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Victim Services, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "welfare-inspector-general-office-of",
+              "name": "Welfare Inspector General, Office of",
+              "original": "Welfare Inspector General, Office of",
+              "amount": 1239000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Welfare Inspector General, Office of",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            },
+            {
+              "key": "workers-compensation-reserve",
+              "name": "Workers' Compensation Reserve",
+              "original": "Workers' Compensation Reserve",
+              "amount": 9590000,
+              "receipt": {
+                "doc": "enacted-2025-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Workers' Compensation Reserve",
+                "column": "Enacted Appropriations 2024-25"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Every row of the Debt Service appropriation category in this dataset shows 0 in the \"Enacted Appropriations 2024-25\" column, while the other years' datasets carry debt service appropriations; this year's totals therefore hold no debt service.",
+        "Read from the Division of the Budget's appropriation dataset on data.ny.gov. The dataset prints no totals: each table's lines are a grouped sum and its total an ungrouped sum over the same rows, both computed by data.ny.gov; each query's URL is the receipt.",
+        "Fund types are shown with their abbreviations spelled out (\"Spec Rev Fedl\" is Special Revenue Funds (Federal)); the dataset's own label is kept with each line.",
+        "Not recorded: capital projects appropriations (separate datasets), budgeted revenue (no dataset; the Financial Plan is on www.budget.ny.gov, which refuses requests from the pipeline), and positions (the dataset's FTE columns are headed \"Estimated FTEs\")."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-adopted-spending-all-funds-by-agency",
+      "description": "fy2025-adopted: the 91 lines of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name\" add up to its stated total of 283,589,168,041 (within the book's rounding, 46)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-all-funds-by-agency",
+      "description": "fy2025-adopted: the total of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-all-funds-by-fund-type",
+      "description": "fy2025-adopted: the 7 lines of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type\" add up to its stated total of 283,589,168,041 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-all-funds-by-fund-type",
+      "description": "fy2025-adopted: the total of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Fund Type\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-all-funds-by-category",
+      "description": "fy2025-adopted: the 2 lines of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Appropriation Category\" add up to its stated total of 283,589,168,041 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-all-funds-by-category",
+      "description": "fy2025-adopted: the total of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Appropriation Category\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-general-fund-by-agency",
+      "description": "fy2025-adopted: the 82 lines of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund\" add up to its stated total of 117,419,482,737 (within the book's rounding, 41.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-general-fund-by-agency",
+      "description": "fy2025-adopted: the total of \"New York State Enacted Budget Appropriations (Non-Capital): 2024-25, sum by Agency Name, rows whose Fund Type is General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Adoption is dated by the State Operations bill, the last of the five appropriation bills (State Operations, Legislature and Judiciary, Debt Service, Aid to Localities, Capital Projects) to pass both houses this year, per the Assembly's bill-status pages. The budget's Article VII language bills are not read.",
+    "No proposed snapshot: data.ny.gov has no Executive Budget non-capital appropriations dataset for 2024-25."
+  ]
+}

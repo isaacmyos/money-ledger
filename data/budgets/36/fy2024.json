@@ -1,0 +1,2962 @@
+{
+  "schemaVersion": 1,
+  "placeId": "36",
+  "placeName": "New York",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (April 1, 2023 to March 31, 2024)",
+  "fiscalYearStartMonth": 4,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "executive-2024-agency",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Agency Name (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$group=agency_name&$order=agency_name&$limit=5000",
+      "format": "json",
+      "sha256": "c4b9fa82831074d6cf0b75fedf858f9f18151ae781aff9ba8858326737d28d71",
+      "bytes": 7395,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-agency"
+    },
+    {
+      "id": "executive-2024-fund-type",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Fund Type (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=fund_type%2C%20sum(appropriations_recommended)%20AS%20amount&$group=fund_type&$order=fund_type&$limit=5000",
+      "format": "json",
+      "sha256": "e461ddbbeec45fd45bf11993d38a0185801cfe49453386461770907848631d9f",
+      "bytes": 559,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-fund-type"
+    },
+    {
+      "id": "executive-2024-category",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Appropriation Category (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=appropriation_category%2C%20sum(appropriations_recommended)%20AS%20amount&$group=appropriation_category&$order=appropriation_category&$limit=5000",
+      "format": "json",
+      "sha256": "13088eabe3c299711f9777ca9b4f5eaef2177a9945e2b097524bcfb3bd5c1ae5",
+      "bytes": 260,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-category"
+    },
+    {
+      "id": "executive-2024-gf-agency",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum by Agency Name, rows whose Fund Type is General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=agency_name%2C%20sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'&$group=agency_name&$order=agency_name&$limit=5000",
+      "format": "json",
+      "sha256": "a671d8f9fef1d4f2cd64f62de67126fd8341c5092805e27d84eb4ccaa19c89fb",
+      "bytes": 6394,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-gf-agency"
+    },
+    {
+      "id": "executive-2024-total",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount",
+      "format": "json",
+      "sha256": "1f345cdf170bc0eb9aaa86ccfa0a7497c1934696f995123a8c677895a192a45c",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-total"
+    },
+    {
+      "id": "executive-2024-gf-total",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows, rows whose Fund Type is General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type%3D'General%20Fund'",
+      "format": "json",
+      "sha256": "6b6920dbbb083cd1f45fbbc9947f65da9e86dc5a712d61d4791273744ec4422c",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-gf-total"
+    },
+    {
+      "id": "executive-2024-other-total",
+      "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024: Appropriations Recommended 2023-24, sum of all rows, rows whose Fund Type is not General Fund (data.ny.gov query)",
+      "publisher": "New York State Division of the Budget (data.ny.gov)",
+      "url": "https://data.ny.gov/resource/v82q-ugsn.json?$select=sum(appropriations_recommended)%20AS%20amount&$where=fund_type!%3D'General%20Fund'",
+      "format": "json",
+      "sha256": "723098acc970b2822b0f98e56edf143a9e67296bc2f005f29e2f1ac64e5c1912",
+      "bytes": 28,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-executive-2024-other-total"
+    },
+    {
+      "id": "assembly-a03000-2023",
+      "title": "New York State Assembly, bill A03000 (2023-24 session): State Operations Budget, summary and actions",
+      "publisher": "New York State Assembly",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A03000&term=2023&Summary=Y&Actions=Y",
+      "format": "html",
+      "sha256": "a8a8a7b2c99c9e64dc422fcda955ba7fda4332e56b2014b6eb8a3244788ba951",
+      "bytes": 17538,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-assembly-a03000-2023"
+    },
+    {
+      "id": "governor-fy2024-executive",
+      "title": "Governor Hochul Announces Highlights of FY 2024 Executive Budget",
+      "publisher": "Office of the Governor of New York",
+      "url": "https://www.governor.ny.gov/news/governor-hochul-announces-highlights-fy-2024-executive-budget",
+      "format": "html",
+      "sha256": "5124c2bd888642685e22d0dfcb94fa7768712d88d007102740eefd15e4e45897",
+      "bytes": 77550,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-36-governor-fy2024-executive"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2023-02-01",
+      "label": "The Governor releases the FY 2024 Executive Budget",
+      "status": "held",
+      "receipt": {
+        "doc": "governor-fy2024-executive",
+        "page": null,
+        "pageLabel": "press release",
+        "table": "Press release",
+        "row": null,
+        "column": null,
+        "quote": "February 1, 2023 Albany, NY Governor Hochul Announces Highlights of FY 2024 Executive Budget"
+      }
+    },
+    {
+      "kind": "proposed_filed",
+      "date": "2023-02-01",
+      "label": "The Governor's budget bills are introduced; the State Operations bill (S.4000-D / A.3000-D) is referred to the Assembly Ways and Means Committee",
+      "status": "held",
+      "receipt": {
+        "doc": "assembly-a03000-2023",
+        "page": null,
+        "pageLabel": "Assembly bill-status page, Actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "02/01/2023 referred to ways and means"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2023-05-02",
+      "label": "The Legislature completes passage of the appropriation bills: the State Operations bill (S.4000-D / A.3000-D) passes its second house",
+      "status": "held",
+      "receipt": {
+        "doc": "assembly-a03000-2023",
+        "page": null,
+        "pageLabel": "Assembly bill-status page, Actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "05/02/2023 passed assembly"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-proposed",
+      "fiscalYear": 2024,
+      "stage": "proposed",
+      "stageLabel": "Executive Budget",
+      "role": "budget_year",
+      "columnLabel": "Appropriations Recommended 2023-24",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations recommended in the Executive Budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), all funds, as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 391223779609,
+            "receipt": {
+              "doc": "executive-2024-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations recommended in the Executive Budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), General Fund only (rows whose fund type is General Fund), as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 140091328820,
+            "receipt": {
+              "doc": "executive-2024-gf-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is General Fund",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows, rows whose Fund Type is General Fund",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "basis": "New appropriations recommended in the Executive Budget's non-capital appropriation bills (State Operations, Legislature and Judiciary, Aid to Localities, Debt Service), every fund other than the General Fund (rows whose fund type is not General Fund), as the Division of the Budget's dataset lists them. Reappropriations of earlier years' authority and the separate capital projects appropriations are not included. An appropriation is a legal ceiling on spending in the year, not an estimate of spending.",
+          "value": {
+            "amount": 251132450789,
+            "receipt": {
+              "doc": "executive-2024-other-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is not General Fund",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows, rows whose Fund Type is not General Fund",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+          "total": {
+            "amount": 391223779609,
+            "receipt": {
+              "doc": "executive-2024-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          },
+          "lines": [
+            {
+              "key": "addiction-services-and-supports-office-of",
+              "name": "Addiction Services and Supports, Office of",
+              "original": "Addiction Services and Supports, Office of",
+              "amount": 1143196000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Addiction Services and Supports, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "adirondack-park-agency",
+              "name": "Adirondack Park Agency",
+              "original": "Adirondack Park Agency",
+              "amount": 6329000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Adirondack Park Agency",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "aging-office-for-the",
+              "name": "Aging, Office for the",
+              "original": "Aging, Office for the",
+              "amount": 303834144,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Aging, Office for the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "agriculture-and-markets-department-of",
+              "name": "Agriculture and Markets, Department of",
+              "original": "Agriculture and Markets, Department of",
+              "amount": 250290000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Agriculture and Markets, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-division-of",
+              "name": "Alcoholic Beverage Control, Division of",
+              "original": "Alcoholic Beverage Control, Division of",
+              "amount": 83211000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Alcoholic Beverage Control, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "arts-council-on-the",
+              "name": "Arts, Council on the",
+              "original": "Arts, Council on the",
+              "amount": 48026000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Arts, Council on the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "audit-and-control-department-of",
+              "name": "Audit and Control, Department of",
+              "original": "Audit and Control, Department of",
+              "amount": 554728000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Audit and Control, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "budget-division-of-the",
+              "name": "Budget, Division of the",
+              "original": "Budget, Division of the",
+              "amount": 50184000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Budget, Division of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "children-and-family-services-office-of",
+              "name": "Children and Family Services, Office of",
+              "original": "Children and Family Services, Office of",
+              "amount": 5755551450,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Children and Family Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "city-university-of-new-york",
+              "name": "City University of New York",
+              "original": "City University of New York",
+              "amount": 5069596300,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "City University of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "civil-service-department-of",
+              "name": "Civil Service, Department of",
+              "original": "Civil Service, Department of",
+              "amount": 84797000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Civil Service, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "commercial-gaming-payment-reduction-offsets",
+              "name": "Commercial Gaming Payment Reduction Offsets",
+              "original": "Commercial Gaming Payment Reduction Offsets",
+              "amount": 3750000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Commercial Gaming Payment Reduction Offsets",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "correction-commission-of",
+              "name": "Correction, Commission of",
+              "original": "Correction, Commission of",
+              "amount": 3861000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Correction, Commission of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "corrections-and-community-supervision-department-of",
+              "name": "Corrections and Community Supervision, Department of",
+              "original": "Corrections and Community Supervision, Department of",
+              "amount": 3057614000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Corrections and Community Supervision, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "criminal-justice-services-division-of",
+              "name": "Criminal Justice Services, Division of",
+              "original": "Criminal Justice Services, Division of",
+              "amount": 556515000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Criminal Justice Services, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 15568500000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Debt Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "deferred-compensation-board",
+              "name": "Deferred Compensation Board",
+              "original": "Deferred Compensation Board",
+              "amount": 953000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Deferred Compensation Board",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "department-of-veterans-services",
+              "name": "Department of Veterans' Services",
+              "original": "Department of Veterans' Services",
+              "amount": 25996000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Department of Veterans' Services",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "developmental-disabilities-planning-council",
+              "name": "Developmental Disabilities Planning Council",
+              "original": "Developmental Disabilities Planning Council",
+              "amount": 4760000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Developmental Disabilities Planning Council",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "economic-development-department-of",
+              "name": "Economic Development, Department of",
+              "original": "Economic Development, Department of",
+              "amount": 102898325,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Economic Development, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "education-department-state",
+              "name": "Education Department, State",
+              "original": "Education Department, State",
+              "amount": 43758892950,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Education Department, State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "elections-state-board-of",
+              "name": "Elections, State Board of",
+              "original": "Elections, State Board of",
+              "amount": 67797000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Elections, State Board of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "empire-state-development-corporation",
+              "name": "Empire State Development Corporation",
+              "original": "Empire State Development Corporation",
+              "amount": 271108000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Empire State Development Corporation",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "employee-relations-office-of",
+              "name": "Employee Relations, Office of",
+              "original": "Employee Relations, Office of",
+              "amount": 12018000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Employee Relations, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "environmental-conservation-department-of",
+              "name": "Environmental Conservation, Department of",
+              "original": "Environmental Conservation, Department of",
+              "amount": 562074200,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Environmental Conservation, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "ethics-and-lobbying-in-goverment-commission-on",
+              "name": "Ethics and Lobbying in Goverment, Commission on",
+              "original": "Ethics and Lobbying in Goverment, Commission on",
+              "amount": 7787000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Ethics and Lobbying in Goverment, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "executive-chamber",
+              "name": "Executive Chamber",
+              "original": "Executive Chamber",
+              "amount": 23303000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Executive Chamber",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "financial-control-board-new-york-state",
+              "name": "Financial Control Board, New York State",
+              "original": "Financial Control Board, New York State",
+              "amount": 3497000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Financial Control Board, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "financial-services-department-of",
+              "name": "Financial Services, Department of",
+              "original": "Financial Services, Department of",
+              "amount": 521322000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Financial Services, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "gaming-commission-new-york-state",
+              "name": "Gaming Commission, New York State",
+              "original": "Gaming Commission, New York State",
+              "amount": 345826000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Gaming Commission, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "general-services-office-of",
+              "name": "General Services, Office of",
+              "original": "General Services, Office of",
+              "amount": 1077584000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "General Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "general-state-charges",
+              "name": "General State Charges",
+              "original": "General State Charges",
+              "amount": 7062914000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "General State Charges",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "green-thumb-program",
+              "name": "Green Thumb Program",
+              "original": "Green Thumb Program",
+              "amount": 5250000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Green Thumb Program",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "greenway-heritage-conservancy-for-the-hudson-river-valley",
+              "name": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "original": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "amount": 250000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Greenway Heritage Conservancy for the Hudson River Valley",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "health-department-of",
+              "name": "Health, Department of",
+              "original": "Health, Department of",
+              "amount": 215036171345,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Health, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "health-insurance-contingency-reserve",
+              "name": "Health Insurance Contingency Reserve",
+              "original": "Health Insurance Contingency Reserve",
+              "amount": 773854000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Health Insurance Contingency Reserve",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "health-insurance-reserve-receipts-fund",
+              "name": "Health Insurance Reserve Receipts Fund",
+              "original": "Health Insurance Reserve Receipts Fund",
+              "amount": 292400000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Health Insurance Reserve Receipts Fund",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "higher-education-services-corporation-new-york-state",
+              "name": "Higher Education Services Corporation, New York State",
+              "original": "Higher Education Services Corporation, New York State",
+              "amount": 1206037000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Higher Education Services Corporation, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "homeland-security-and-emergency-services-division-of",
+              "name": "Homeland Security and Emergency Services, Division of",
+              "original": "Homeland Security and Emergency Services, Division of",
+              "amount": 9008516000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Homeland Security and Emergency Services, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "housing-and-community-renewal-division-of",
+              "name": "Housing and Community Renewal, Division of",
+              "original": "Housing and Community Renewal, Division of",
+              "amount": 292324000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Housing and Community Renewal, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "hudson-river-valley-greenway-communities-council",
+              "name": "Hudson River Valley Greenway Communities Council",
+              "original": "Hudson River Valley Greenway Communities Council",
+              "amount": 495000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Hudson River Valley Greenway Communities Council",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "human-rights-division-of",
+              "name": "Human Rights, Division of",
+              "original": "Human Rights, Division of",
+              "amount": 28888000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Human Rights, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "indigent-legal-services-office-of",
+              "name": "Indigent Legal Services, Office of",
+              "original": "Indigent Legal Services, Office of",
+              "amount": 366560000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Indigent Legal Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 863326000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Information Technology Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "inspector-general-office-of-the",
+              "name": "Inspector General, Office of the",
+              "original": "Inspector General, Office of the",
+              "amount": 9845000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Inspector General, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "insurance-and-securities-funds-reserve-guarantee",
+              "name": "Insurance and Securities Funds Reserve Guarantee",
+              "original": "Insurance and Securities Funds Reserve Guarantee",
+              "amount": 1605000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Insurance and Securities Funds Reserve Guarantee",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "interest-on-lawyer-account",
+              "name": "Interest on Lawyer Account",
+              "original": "Interest on Lawyer Account",
+              "amount": 54224000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Interest on Lawyer Account",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-conduct-commission-on",
+              "name": "Judicial Conduct, Commission on",
+              "original": "Judicial Conduct, Commission on",
+              "amount": 8128000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Judicial Conduct, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-nomination-commission-on",
+              "name": "Judicial Nomination, Commission on",
+              "original": "Judicial Nomination, Commission on",
+              "amount": 30000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Judicial Nomination, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-screening-committees-new-york-state",
+              "name": "Judicial Screening Committees, New York State",
+              "original": "Judicial Screening Committees, New York State",
+              "amount": 38000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Judicial Screening Committees, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3389414242,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Judiciary",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "justice-center-for-the-protection-of-people-with-special-needs",
+              "name": "Justice Center for the Protection of People with Special Needs",
+              "original": "Justice Center for the Protection of People with Special Needs",
+              "amount": 61434000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Justice Center for the Protection of People with Special Needs",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 7247838000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Labor, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "labor-management-committees",
+              "name": "Labor Management Committees",
+              "original": "Labor Management Committees",
+              "amount": 37793000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Labor Management Committees",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "law-department-of",
+              "name": "Law, Department of",
+              "original": "Law, Department of",
+              "amount": 342426000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Law, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 276021877,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Legislature",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "lieutenant-governor-office-of-the",
+              "name": "Lieutenant Governor, Office of the",
+              "original": "Lieutenant Governor, Office of the",
+              "amount": 746000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Lieutenant Governor, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "local-government-assistance",
+              "name": "Local Government Assistance",
+              "original": "Local Government Assistance",
+              "amount": 834524826,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Local Government Assistance",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "medicaid-inspector-general-office-of-the",
+              "name": "Medicaid Inspector General, Office of the",
+              "original": "Medicaid Inspector General, Office of the",
+              "amount": 57469000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Medicaid Inspector General, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mental-health-office-of",
+              "name": "Mental Health, Office of",
+              "original": "Mental Health, Office of",
+              "amount": 4911719000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Mental Health, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mental-hygiene-department-of",
+              "name": "Mental Hygiene, Department of",
+              "original": "Mental Hygiene, Department of",
+              "amount": 600000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Mental Hygiene, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "metropolitan-transportation-authority",
+              "name": "Metropolitan Transportation Authority",
+              "original": "Metropolitan Transportation Authority",
+              "amount": 892175000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Metropolitan Transportation Authority",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "military-and-naval-affairs-division-of",
+              "name": "Military and Naval Affairs, Division of",
+              "original": "Military and Naval Affairs, Division of",
+              "amount": 151382000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Military and Naval Affairs, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mortgage-agency-state-of-new-york",
+              "name": "Mortgage Agency, State of New York",
+              "original": "Mortgage Agency, State of New York",
+              "amount": 283815300,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Mortgage Agency, State of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "motor-vehicles-department-of",
+              "name": "Motor Vehicles, Department of",
+              "original": "Motor Vehicles, Department of",
+              "amount": 143722000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Motor Vehicles, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "national-and-community-service",
+              "name": "National and Community Service",
+              "original": "National and Community Service",
+              "amount": 30905900,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "National and Community Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "olympic-regional-development-authority",
+              "name": "Olympic Regional Development Authority",
+              "original": "Olympic Regional Development Authority",
+              "amount": 14090000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Olympic Regional Development Authority",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "parks-recreation-and-historic-preservation-office-of",
+              "name": "Parks, Recreation and Historic Preservation, Office of",
+              "original": "Parks, Recreation and Historic Preservation, Office of",
+              "amount": 365299000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Parks, Recreation and Historic Preservation, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "people-with-developmental-disabilities-office-for",
+              "name": "People with Developmental Disabilities, Office for",
+              "original": "People with Developmental Disabilities, Office for",
+              "amount": 7302778000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "People with Developmental Disabilities, Office for",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "prevention-of-domestic-violence-office-for-the",
+              "name": "Prevention of Domestic Violence, Office for the",
+              "original": "Prevention of Domestic Violence, Office for the",
+              "amount": 11981000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Prevention of Domestic Violence, Office for the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "prosecutorial-conduct-commission-on",
+              "name": "Prosecutorial Conduct, Commission on",
+              "original": "Prosecutorial Conduct, Commission on",
+              "amount": 1750000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Prosecutorial Conduct, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "public-employment-relations-board",
+              "name": "Public Employment Relations Board",
+              "original": "Public Employment Relations Board",
+              "amount": 4974000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Public Employment Relations Board",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "public-security-and-emergency-response",
+              "name": "Public Security and Emergency Response",
+              "original": "Public Security and Emergency Response",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Public Security and Emergency Response",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "public-service-department-of",
+              "name": "Public Service, Department of",
+              "original": "Public Service, Department of",
+              "amount": 317510000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Public Service, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "raise-the-age",
+              "name": "Raise the Age",
+              "original": "Raise the Age",
+              "amount": 250000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Raise the Age",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "reserve-for-federal-audit-disallowances",
+              "name": "Reserve for Federal Audit Disallowances",
+              "original": "Reserve for Federal Audit Disallowances",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Reserve for Federal Audit Disallowances",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "special-emergency-appropriation",
+              "name": "Special Emergency Appropriation",
+              "original": "Special Emergency Appropriation",
+              "amount": 2000000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Special Emergency Appropriation",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "special-federal-emergency-appropriation",
+              "name": "Special Federal Emergency Appropriation",
+              "original": "Special Federal Emergency Appropriation",
+              "amount": 10000000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Special Federal Emergency Appropriation",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "special-public-health-emergency-appropriation",
+              "name": "Special Public Health Emergency Appropriation",
+              "original": "Special Public Health Emergency Appropriation",
+              "amount": 6000000000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Special Public Health Emergency Appropriation",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-department-of",
+              "name": "State, Department of",
+              "original": "State, Department of",
+              "amount": 318524000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "State, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-police-division-of",
+              "name": "State Police, Division of",
+              "original": "State Police, Division of",
+              "amount": 1066454000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "State Police, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-university-of-new-york",
+              "name": "State University of New York",
+              "original": "State University of New York",
+              "amount": 12076806400,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "State University of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "statewide-financial-system",
+              "name": "Statewide Financial System",
+              "original": "Statewide Financial System",
+              "amount": 32009000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Statewide Financial System",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "tax-appeals-division-of",
+              "name": "Tax Appeals, Division of",
+              "original": "Tax Appeals, Division of",
+              "amount": 3378400,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Tax Appeals, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "taxation-and-finance-department-of",
+              "name": "Taxation and Finance, Department of",
+              "original": "Taxation and Finance, Department of",
+              "amount": 479823700,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Taxation and Finance, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "temporary-and-disability-assistance-office-of",
+              "name": "Temporary and Disability Assistance, Office of",
+              "original": "Temporary and Disability Assistance, Office of",
+              "amount": 8432865000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Temporary and Disability Assistance, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "transportation-department-of",
+              "name": "Transportation, Department of",
+              "original": "Transportation, Department of",
+              "amount": 5903830250,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Transportation, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "victim-services-office-of",
+              "name": "Victim Services, Office of",
+              "original": "Victim Services, Office of",
+              "amount": 216964000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Victim Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "welfare-inspector-general-office-of",
+              "name": "Welfare Inspector General, Office of",
+              "original": "Welfare Inspector General, Office of",
+              "amount": 1336000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Welfare Inspector General, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "workers-compensation-board",
+              "name": "Workers' Compensation Board",
+              "original": "Workers' Compensation Board",
+              "amount": 212381000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Workers' Compensation Board",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "workers-compensation-reserve",
+              "name": "Workers' Compensation Reserve",
+              "original": "Workers' Compensation Reserve",
+              "amount": 9590000,
+              "receipt": {
+                "doc": "executive-2024-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name",
+                "row": "Workers' Compensation Reserve",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+          "total": {
+            "amount": 391223779609,
+            "receipt": {
+              "doc": "executive-2024-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          },
+          "lines": [
+            {
+              "key": "capital-projects-funds-other",
+              "name": "Capital Projects Funds (Other)",
+              "original": "Cap Proj Other",
+              "amount": 100500000,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Cap Proj Other",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "debt-service-funds",
+              "name": "Debt Service Funds",
+              "original": "Debt Service",
+              "amount": 14355000000,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Debt Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Enterprise",
+              "amount": 9555545400,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Enterprise",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "fiduciary-funds",
+              "name": "Fiduciary Funds",
+              "original": "Fiduciary",
+              "amount": 1168301000,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Fiduciary",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 140091328820,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "General Fund",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internl Service",
+              "amount": 1458070400,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Internl Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "special-revenue-funds-federal",
+              "name": "Special Revenue Funds (Federal)",
+              "original": "Spec Rev Fedl",
+              "amount": 167070279045,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Spec Rev Fedl",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "special-revenue-funds-other",
+              "name": "Special Revenue Funds (Other)",
+              "original": "Spec Rev Other",
+              "amount": 38073754944,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Spec Rev Other",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "unspecified",
+              "name": "Unspecified",
+              "original": "Unspecified",
+              "amount": 19351000000,
+              "receipt": {
+                "doc": "executive-2024-fund-type",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Fund Type",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type",
+                "row": "Unspecified",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category",
+          "total": {
+            "amount": 391223779609,
+            "receipt": {
+              "doc": "executive-2024-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          },
+          "lines": [
+            {
+              "key": "aid-to-localities",
+              "name": "Aid To Localities",
+              "original": "Aid To Localities",
+              "amount": 304661535533,
+              "receipt": {
+                "doc": "executive-2024-category",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Appropriation Category",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category",
+                "row": "Aid To Localities",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 15568500000,
+              "receipt": {
+                "doc": "executive-2024-category",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Appropriation Category",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category",
+                "row": "Debt Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-operations",
+              "name": "State Operations",
+              "original": "State Operations",
+              "amount": 70993744076,
+              "receipt": {
+                "doc": "executive-2024-category",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Appropriation Category",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category",
+                "row": "State Operations",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dob-noncapital-appropriations",
+          "precision": 1,
+          "title": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+          "total": {
+            "amount": 140091328820,
+            "receipt": {
+              "doc": "executive-2024-gf-total",
+              "page": null,
+              "pageLabel": "data.ny.gov query: sum of all rows, rows whose Fund Type is General Fund",
+              "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum of all rows, rows whose Fund Type is General Fund",
+              "row": null,
+              "column": "Appropriations Recommended 2023-24"
+            }
+          },
+          "lines": [
+            {
+              "key": "addiction-services-and-supports-office-of",
+              "name": "Addiction Services and Supports, Office of",
+              "original": "Addiction Services and Supports, Office of",
+              "amount": 691764000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Addiction Services and Supports, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "adirondack-park-agency",
+              "name": "Adirondack Park Agency",
+              "original": "Adirondack Park Agency",
+              "amount": 6329000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Adirondack Park Agency",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "aging-office-for-the",
+              "name": "Aging, Office for the",
+              "original": "Aging, Office for the",
+              "amount": 177765144,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Aging, Office for the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "agriculture-and-markets-department-of",
+              "name": "Agriculture and Markets, Department of",
+              "original": "Agriculture and Markets, Department of",
+              "amount": 102354000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Agriculture and Markets, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-control-division-of",
+              "name": "Alcoholic Beverage Control, Division of",
+              "original": "Alcoholic Beverage Control, Division of",
+              "amount": 16211000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Alcoholic Beverage Control, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "arts-council-on-the",
+              "name": "Arts, Council on the",
+              "original": "Arts, Council on the",
+              "amount": 45717000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Arts, Council on the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "audit-and-control-department-of",
+              "name": "Audit and Control, Department of",
+              "original": "Audit and Control, Department of",
+              "amount": 160797000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Audit and Control, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "budget-division-of-the",
+              "name": "Budget, Division of the",
+              "original": "Budget, Division of the",
+              "amount": 38251000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Budget, Division of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "children-and-family-services-office-of",
+              "name": "Children and Family Services, Office of",
+              "original": "Children and Family Services, Office of",
+              "amount": 3710992450,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Children and Family Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "city-university-of-new-york",
+              "name": "City University of New York",
+              "original": "City University of New York",
+              "amount": 1915071900,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "City University of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "civil-service-department-of",
+              "name": "Civil Service, Department of",
+              "original": "Civil Service, Department of",
+              "amount": 42094000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Civil Service, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "commercial-gaming-payment-reduction-offsets",
+              "name": "Commercial Gaming Payment Reduction Offsets",
+              "original": "Commercial Gaming Payment Reduction Offsets",
+              "amount": 3750000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Commercial Gaming Payment Reduction Offsets",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "correction-commission-of",
+              "name": "Correction, Commission of",
+              "original": "Correction, Commission of",
+              "amount": 3861000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Correction, Commission of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "corrections-and-community-supervision-department-of",
+              "name": "Corrections and Community Supervision, Department of",
+              "original": "Corrections and Community Supervision, Department of",
+              "amount": 2835323000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Corrections and Community Supervision, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "criminal-justice-services-division-of",
+              "name": "Criminal Justice Services, Division of",
+              "original": "Criminal Justice Services, Division of",
+              "amount": 403172000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Criminal Justice Services, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 245000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Debt Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "deferred-compensation-board",
+              "name": "Deferred Compensation Board",
+              "original": "Deferred Compensation Board",
+              "amount": 111000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Deferred Compensation Board",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "department-of-veterans-services",
+              "name": "Department of Veterans' Services",
+              "original": "Department of Veterans' Services",
+              "amount": 20442000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Department of Veterans' Services",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "economic-development-department-of",
+              "name": "Economic Development, Department of",
+              "original": "Economic Development, Department of",
+              "amount": 81318325,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Economic Development, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "education-department-state",
+              "name": "Education Department, State",
+              "original": "Education Department, State",
+              "amount": 31698603850,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Education Department, State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "elections-state-board-of",
+              "name": "Elections, State Board of",
+              "original": "Elections, State Board of",
+              "amount": 30672000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Elections, State Board of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "empire-state-development-corporation",
+              "name": "Empire State Development Corporation",
+              "original": "Empire State Development Corporation",
+              "amount": 271108000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Empire State Development Corporation",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "employee-relations-office-of",
+              "name": "Employee Relations, Office of",
+              "original": "Employee Relations, Office of",
+              "amount": 9972000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Employee Relations, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "environmental-conservation-department-of",
+              "name": "Environmental Conservation, Department of",
+              "original": "Environmental Conservation, Department of",
+              "amount": 221404200,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Environmental Conservation, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "ethics-and-lobbying-in-goverment-commission-on",
+              "name": "Ethics and Lobbying in Goverment, Commission on",
+              "original": "Ethics and Lobbying in Goverment, Commission on",
+              "amount": 7787000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Ethics and Lobbying in Goverment, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "executive-chamber",
+              "name": "Executive Chamber",
+              "original": "Executive Chamber",
+              "amount": 23303000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Executive Chamber",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "financial-services-department-of",
+              "name": "Financial Services, Department of",
+              "original": "Financial Services, Department of",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Financial Services, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "gaming-commission-new-york-state",
+              "name": "Gaming Commission, New York State",
+              "original": "Gaming Commission, New York State",
+              "amount": 6109000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Gaming Commission, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "general-services-office-of",
+              "name": "General Services, Office of",
+              "original": "General Services, Office of",
+              "amount": 125503000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "General Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "general-state-charges",
+              "name": "General State Charges",
+              "original": "General State Charges",
+              "amount": 6662414000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "General State Charges",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "green-thumb-program",
+              "name": "Green Thumb Program",
+              "original": "Green Thumb Program",
+              "amount": 5250000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Green Thumb Program",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "greenway-heritage-conservancy-for-the-hudson-river-valley",
+              "name": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "original": "Greenway Heritage Conservancy for the Hudson River Valley",
+              "amount": 250000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Greenway Heritage Conservancy for the Hudson River Valley",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "health-department-of",
+              "name": "Health, Department of",
+              "original": "Health, Department of",
+              "amount": 59356763400,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Health, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "health-insurance-contingency-reserve",
+              "name": "Health Insurance Contingency Reserve",
+              "original": "Health Insurance Contingency Reserve",
+              "amount": 773854000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Health Insurance Contingency Reserve",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "higher-education-services-corporation-new-york-state",
+              "name": "Higher Education Services Corporation, New York State",
+              "original": "Higher Education Services Corporation, New York State",
+              "amount": 1144628000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Higher Education Services Corporation, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "homeland-security-and-emergency-services-division-of",
+              "name": "Homeland Security and Emergency Services, Division of",
+              "original": "Homeland Security and Emergency Services, Division of",
+              "amount": 186850000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Homeland Security and Emergency Services, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "housing-and-community-renewal-division-of",
+              "name": "Housing and Community Renewal, Division of",
+              "original": "Housing and Community Renewal, Division of",
+              "amount": 42234000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Housing and Community Renewal, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "hudson-river-valley-greenway-communities-council",
+              "name": "Hudson River Valley Greenway Communities Council",
+              "original": "Hudson River Valley Greenway Communities Council",
+              "amount": 495000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Hudson River Valley Greenway Communities Council",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "human-rights-division-of",
+              "name": "Human Rights, Division of",
+              "original": "Human Rights, Division of",
+              "amount": 22870000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Human Rights, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 677190000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Information Technology Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "inspector-general-office-of-the",
+              "name": "Inspector General, Office of the",
+              "original": "Inspector General, Office of the",
+              "amount": 9545000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Inspector General, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "insurance-and-securities-funds-reserve-guarantee",
+              "name": "Insurance and Securities Funds Reserve Guarantee",
+              "original": "Insurance and Securities Funds Reserve Guarantee",
+              "amount": 1605000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Insurance and Securities Funds Reserve Guarantee",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-conduct-commission-on",
+              "name": "Judicial Conduct, Commission on",
+              "original": "Judicial Conduct, Commission on",
+              "amount": 8128000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Conduct, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-nomination-commission-on",
+              "name": "Judicial Nomination, Commission on",
+              "original": "Judicial Nomination, Commission on",
+              "amount": 30000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Nomination, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judicial-screening-committees-new-york-state",
+              "name": "Judicial Screening Committees, New York State",
+              "original": "Judicial Screening Committees, New York State",
+              "amount": 38000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judicial Screening Committees, New York State",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3020434848,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Judiciary",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "justice-center-for-the-protection-of-people-with-special-needs",
+              "name": "Justice Center for the Protection of People with Special Needs",
+              "original": "Justice Center for the Protection of People with Special Needs",
+              "amount": 58254000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Justice Center for the Protection of People with Special Needs",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "labor-department-of",
+              "name": "Labor, Department of",
+              "original": "Labor, Department of",
+              "amount": 1287000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Labor, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "labor-management-committees",
+              "name": "Labor Management Committees",
+              "original": "Labor Management Committees",
+              "amount": 37543000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Labor Management Committees",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "law-department-of",
+              "name": "Law, Department of",
+              "original": "Law, Department of",
+              "amount": 152884000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Law, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 273921877,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Legislature",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "lieutenant-governor-office-of-the",
+              "name": "Lieutenant Governor, Office of the",
+              "original": "Lieutenant Governor, Office of the",
+              "amount": 746000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Lieutenant Governor, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "local-government-assistance",
+              "name": "Local Government Assistance",
+              "original": "Local Government Assistance",
+              "amount": 804524826,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Local Government Assistance",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "medicaid-inspector-general-office-of-the",
+              "name": "Medicaid Inspector General, Office of the",
+              "original": "Medicaid Inspector General, Office of the",
+              "amount": 21758000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Medicaid Inspector General, Office of the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mental-health-office-of",
+              "name": "Mental Health, Office of",
+              "original": "Mental Health, Office of",
+              "amount": 4737125000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mental Health, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mental-hygiene-department-of",
+              "name": "Mental Hygiene, Department of",
+              "original": "Mental Hygiene, Department of",
+              "amount": 600000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mental Hygiene, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "military-and-naval-affairs-division-of",
+              "name": "Military and Naval Affairs, Division of",
+              "original": "Military and Naval Affairs, Division of",
+              "amount": 94525000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Military and Naval Affairs, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "mortgage-agency-state-of-new-york",
+              "name": "Mortgage Agency, State of New York",
+              "original": "Mortgage Agency, State of New York",
+              "amount": 283815300,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Mortgage Agency, State of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "motor-vehicles-department-of",
+              "name": "Motor Vehicles, Department of",
+              "original": "Motor Vehicles, Department of",
+              "amount": 14012000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Motor Vehicles, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "national-and-community-service",
+              "name": "National and Community Service",
+              "original": "National and Community Service",
+              "amount": 815900,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "National and Community Service",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "olympic-regional-development-authority",
+              "name": "Olympic Regional Development Authority",
+              "original": "Olympic Regional Development Authority",
+              "amount": 13940000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Olympic Regional Development Authority",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "parks-recreation-and-historic-preservation-office-of",
+              "name": "Parks, Recreation and Historic Preservation, Office of",
+              "original": "Parks, Recreation and Historic Preservation, Office of",
+              "amount": 173782000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Parks, Recreation and Historic Preservation, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "people-with-developmental-disabilities-office-for",
+              "name": "People with Developmental Disabilities, Office for",
+              "original": "People with Developmental Disabilities, Office for",
+              "amount": 7298249000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "People with Developmental Disabilities, Office for",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "prevention-of-domestic-violence-office-for-the",
+              "name": "Prevention of Domestic Violence, Office for the",
+              "original": "Prevention of Domestic Violence, Office for the",
+              "amount": 9020000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Prevention of Domestic Violence, Office for the",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "prosecutorial-conduct-commission-on",
+              "name": "Prosecutorial Conduct, Commission on",
+              "original": "Prosecutorial Conduct, Commission on",
+              "amount": 1750000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Prosecutorial Conduct, Commission on",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "public-employment-relations-board",
+              "name": "Public Employment Relations Board",
+              "original": "Public Employment Relations Board",
+              "amount": 4579000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Public Employment Relations Board",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "public-service-department-of",
+              "name": "Public Service, Department of",
+              "original": "Public Service, Department of",
+              "amount": 200000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Public Service, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "raise-the-age",
+              "name": "Raise the Age",
+              "original": "Raise the Age",
+              "amount": 250000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Raise the Age",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "reserve-for-federal-audit-disallowances",
+              "name": "Reserve for Federal Audit Disallowances",
+              "original": "Reserve for Federal Audit Disallowances",
+              "amount": 500000000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Reserve for Federal Audit Disallowances",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-department-of",
+              "name": "State, Department of",
+              "original": "State, Department of",
+              "amount": 62687000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-police-division-of",
+              "name": "State Police, Division of",
+              "original": "State Police, Division of",
+              "amount": 886583000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State Police, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "state-university-of-new-york",
+              "name": "State University of New York",
+              "original": "State University of New York",
+              "amount": 2900857000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "State University of New York",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "statewide-financial-system",
+              "name": "Statewide Financial System",
+              "original": "Statewide Financial System",
+              "amount": 32009000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Statewide Financial System",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "tax-appeals-division-of",
+              "name": "Tax Appeals, Division of",
+              "original": "Tax Appeals, Division of",
+              "amount": 3378400,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Tax Appeals, Division of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "taxation-and-finance-department-of",
+              "name": "Taxation and Finance, Department of",
+              "original": "Taxation and Finance, Department of",
+              "amount": 297742300,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Taxation and Finance, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "temporary-and-disability-assistance-office-of",
+              "name": "Temporary and Disability Assistance, Office of",
+              "original": "Temporary and Disability Assistance, Office of",
+              "amount": 3006970000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Temporary and Disability Assistance, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "transportation-department-of",
+              "name": "Transportation, Department of",
+              "original": "Transportation, Department of",
+              "amount": 941504100,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Transportation, Department of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "victim-services-office-of",
+              "name": "Victim Services, Office of",
+              "original": "Victim Services, Office of",
+              "amount": 2530000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Victim Services, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "welfare-inspector-general-office-of",
+              "name": "Welfare Inspector General, Office of",
+              "original": "Welfare Inspector General, Office of",
+              "amount": 1186000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Welfare Inspector General, Office of",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            },
+            {
+              "key": "workers-compensation-reserve",
+              "name": "Workers' Compensation Reserve",
+              "original": "Workers' Compensation Reserve",
+              "amount": 9590000,
+              "receipt": {
+                "doc": "executive-2024-gf-agency",
+                "page": null,
+                "pageLabel": "data.ny.gov query: sum by Agency Name, rows whose Fund Type is General Fund",
+                "table": "New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund",
+                "row": "Workers' Compensation Reserve",
+                "column": "Appropriations Recommended 2023-24"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the Division of the Budget's appropriation dataset on data.ny.gov. The dataset prints no totals: each table's lines are a grouped sum and its total an ungrouped sum over the same rows, both computed by data.ny.gov; each query's URL is the receipt.",
+        "Fund types are shown with their abbreviations spelled out (\"Spec Rev Fedl\" is Special Revenue Funds (Federal)); the dataset's own label is kept with each line.",
+        "Not recorded: capital projects appropriations (separate datasets), budgeted revenue (no dataset; the Financial Plan is on www.budget.ny.gov, which refuses requests from the pipeline), and positions (the dataset's FTE columns are headed \"Estimated FTEs\")."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-proposed-spending-all-funds-by-agency",
+      "description": "fy2024-proposed: the 91 lines of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name\" add up to its stated total of 391,223,779,609 (within the book's rounding, 46)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-spending-all-funds-by-agency",
+      "description": "fy2024-proposed: the total of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-spending-all-funds-by-fund-type",
+      "description": "fy2024-proposed: the 9 lines of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type\" add up to its stated total of 391,223,779,609 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-spending-all-funds-by-fund-type",
+      "description": "fy2024-proposed: the total of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Fund Type\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-spending-all-funds-by-category",
+      "description": "fy2024-proposed: the 3 lines of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category\" add up to its stated total of 391,223,779,609 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-spending-all-funds-by-category",
+      "description": "fy2024-proposed: the total of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Appropriation Category\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-spending-general-fund-by-agency",
+      "description": "fy2024-proposed: the 80 lines of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund\" add up to its stated total of 140,091,328,820 (within the book's rounding, 40.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-spending-general-fund-by-agency",
+      "description": "fy2024-proposed: the total of \"New York State Executive Budget Appropriations (Non-Capital): 2023-2024, sum by Agency Name, rows whose Fund Type is General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-proposed-spending",
+      "description": "fy2024-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2024-proposed-spending",
+      "description": "fy2024-proposed: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-proposed",
+      "description": "fy2024-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-proposed",
+      "description": "fy2024-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Adoption is dated by the State Operations bill, the last of the five appropriation bills (State Operations, Legislature and Judiciary, Debt Service, Aid to Localities, Capital Projects) to pass both houses this year, per the Assembly's bill-status pages. The budget's Article VII language bills are not read.",
+    "No adopted snapshot: data.ny.gov has no Enacted Budget non-capital appropriations dataset for 2023-24."
+  ]
+}

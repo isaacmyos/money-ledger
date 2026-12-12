@@ -78,6 +78,17 @@ describe("stage-label aliases", () => {
     expect(stageProblems("adopted", "EOS 25 Fcst 2026")).toEqual([]);
   });
 
+  it("read New York's Executive Budget header as proposed, and leave its enacted header to the stage words", () => {
+    expect(aliasStage("Appropriations Recommended 2026-27")).toBe("proposed");
+    expect(stageProblems("proposed", "Appropriations Recommended 2026-27")).toEqual([]);
+    expect(stageProblems("adopted", "Appropriations Recommended 2026-27").join("\n")).toMatch(
+      /is not a adopted column/,
+    );
+    expect(aliasStage("Enacted Appropriations 2026-27")).toBeNull();
+    expect(stageProblems("adopted", "Enacted Appropriations 2026-27")).toEqual([]);
+    expect(aliasStage("Reappropriations Recommended 2026-27")).toBeNull();
+  });
+
   it("name only their own stage", () => {
     expect(stageProblems("adopted", "Governor's Rec 2026").join("\n")).toMatch(
       /is not a adopted column/,

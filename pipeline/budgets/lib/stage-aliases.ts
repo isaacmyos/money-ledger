@@ -29,6 +29,13 @@ export const STAGE_ALIASES: readonly StageAlias[] = [
     meaning:
       "End of Session forecast: Minnesota Management and Budget's end-of-session estimate of the enacted budget",
   },
+  {
+    pattern: /^Appropriations Recommended (19|20)\d{2}-\d{2}$/,
+    stage: "proposed",
+    publisher: "New York State Division of the Budget",
+    meaning:
+      'Appropriations recommended in the Governor\'s Executive Budget for the fiscal year (the general stage words read the noun "Appropriations" as the adopted stage)',
+  },
 ];
 
 /** The stage a column header names through an approved alias, or null. */
