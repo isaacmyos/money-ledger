@@ -11,11 +11,13 @@ import type { FinanceRecord, PlaceFile, Source } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { buildRecord, failedChecks, type Check } from "../../pipeline/census/build.ts";
+import { annotateSeries, stateSeries } from "../../pipeline/census/data-notes.ts";
 import { checkRecordInvariants } from "../../pipeline/census/invariants.ts";
 import { gs00Loader, loadOtherRelease, loadYear } from "../../pipeline/census/load.ts";
 import { MAPPING_ID, mappingTable, type CensusScope } from "../../pipeline/census/mapping.ts";
 import type { PublishedExtract } from "../../pipeline/census/published.ts";
 import { DC_FIPS, STATES } from "../../pipeline/census/states.ts";
+import { itemKey } from "../../pipeline/census/statetype.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "../../pipeline/census/years.ts";
 import type { FetchOptions } from "../../pipeline/lib/download.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
@@ -203,6 +205,9 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
       };
       const gs00 = gs00Loader(options);
       const checks: Check[] = [];
+      // Each series' records, and its debt for private borrowers (44T), for the review notes.
+      const series = new Map<string, FinanceRecord[]>();
+      const privatePurposeDebt = new Map<string, number>();
       for (const y of CENSUS_YEARS) {
         const data = {
           ...(await loadYear(options, y, gs00, [])),
@@ -220,9 +225,24 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
               generalExpenditure: pub.generalExpenditure,
               debt: pub.debtOutstanding,
             });
-            expect(built.record).toEqual(record(s.fips, y.year, scope));
+            const key = `${s.fips} ${scope}`;
+            series.set(key, [...(series.get(key) ?? []), built.record]);
+            privatePurposeDebt.set(
+              `${key} ${y.year}`,
+              data.items.get(itemKey(s.fips, scope))?.get("44T") ?? 0,
+            );
           }
         }
+      }
+      // The run adds the anomaly-review notes (pipeline/census/data-notes.ts) once every year is
+      // built; with them, every rebuilt record equals the committed one.
+      for (const [key, records] of series) {
+        annotateSeries(
+          "state",
+          stateSeries(records, (year) => privatePurposeDebt.get(`${key} ${year}`) ?? 0),
+        );
+        const [fips, scope] = key.split(" ") as [string, CensusScope];
+        for (const r of records) expect(r).toEqual(record(fips, r.fiscalYear, scope));
       }
       expect(checks.length).toBeGreaterThan(20_000);
       expect(failedChecks(checks)).toEqual([]);

@@ -11,6 +11,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEMA_VERSION, type PlaceFile, type Source } from "../../schema/types.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
+import { annotateSeries } from "../census/data-notes.ts";
 import { MAPPING_ID } from "../census/mapping.ts";
 import { STATES } from "../census/states.ts";
 import { parseStateType } from "../census/statetype.ts";
@@ -478,6 +479,16 @@ async function main() {
         notes,
       });
     });
+
+    // Notes from the anomaly review (census/data-notes.ts, docs/data-anomalies.md).
+    annotateSeries(
+      "city",
+      SERIES_YEARS.map((y, i) => ({
+        record: records[i]!,
+        surveyYear: y,
+        privatePurposeDebt: itemsOf(c, y)?.items.get("44T")?.amount ?? 0,
+      })),
+    );
 
     // A city whose own K-12 spending is a large share of its spending, without a school system
     // Census counts as its own, means the school table is incomplete. Payments to a school
