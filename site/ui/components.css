@@ -55,6 +55,15 @@ h4 {
   hyphens: auto;
 }
 
+/* Titles and figures in the display face, as MN sets them: Inter Tight 600, tracked tight. */
+h1,
+h2,
+h3,
+.fig,
+.brand {
+  font-family: var(--font-display);
+}
+
 button,
 input {
   font-family: inherit;
@@ -467,7 +476,7 @@ html:not(.js) .js-only {
 .fig--hero {
   font-size: var(--text-40);
   line-height: var(--leading-40);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
 }
 
@@ -2452,7 +2461,7 @@ html:not(.js) .js-only {
 .sg-h1 {
   font-size: var(--text-40);
   line-height: var(--leading-40);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
 }
 
@@ -2516,7 +2525,7 @@ html:not(.js) .js-only {
 .sg-h2 {
   font-size: var(--text-28);
   line-height: var(--leading-28);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-title);
 }
 
@@ -2689,13 +2698,13 @@ html:not(.js) .js-only {
   font-size: var(--text-56);
   line-height: var(--leading-56);
   letter-spacing: var(--tracking-display);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
 }
 .sg-t-40 {
   font-size: var(--text-40);
   line-height: var(--leading-40);
   letter-spacing: var(--tracking-display);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
 }
 .sg-t-28 {
   font-size: var(--text-28);

@@ -2,6 +2,7 @@
 // footer. Styles and the one script are external files, as the Content-Security-Policy requires.
 import { REPORT_URL } from "../../repo.ts";
 import { cx, esc } from "../html.ts";
+import { fontPreloads } from "../fonts.ts";
 import { icon } from "../icons.ts";
 
 /** Working name; the final name is still to be decided, so it lives in one place. */
@@ -103,6 +104,7 @@ export function page(p: PageProps): string {
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${fontPreloads()}
 <link rel="stylesheet" href="${esc(p.cssHref ?? UI_CSS_PATH)}">
 <script src="${esc(p.jsHref ?? UI_JS_PATH)}"></script>
 </head>

@@ -2,12 +2,13 @@
 // (see UI_CSS_PATH and UI_JS_PATH in components/frame.ts). One stylesheet and one script per page.
 import { readFileSync } from "node:fs";
 import { transformSync } from "esbuild";
+import { fontFaces } from "./fonts.ts";
 
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), "utf8");
 
-/** Tokens first, then components, then page layout, as one stylesheet. */
+/** Font faces, tokens, then components, then page layout, as one stylesheet. */
 export function uiCss(): string {
-  return `${read("./tokens.css")}\n${read("./components.css")}\n${read("./pages.css")}`;
+  return `${fontFaces()}\n${read("./tokens.css")}\n${read("./components.css")}\n${read("./pages.css")}`;
 }
 
 /** interactions.ts, with types removed and minified. */
