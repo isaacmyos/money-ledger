@@ -59,7 +59,12 @@ export function classifyPayee(
   const bulk = config.bulkLabels.find((l) => nameKey(l) === key);
   if (bulk !== undefined) return { bucket: "not_itemized", label: bulk };
   const verdict = classifyName(name);
-  if (verdict.kind === "person")
+  // A name the state's own records mark as a government is not a person by a guessed given name
+  // or initial ("LONG TERM CARE OMBUDSMAN"); an estate or honorific still is.
+  const governmentByList =
+    (config.knownGovernments?.has(key) ?? false) &&
+    (verdict.rule === "given_name" || verdict.rule === "initial");
+  if (verdict.kind === "person" && !governmentByList)
     return { bucket: "individual", reason: "person_like_name", rule: verdict.rule };
   const reviewed =
     config.knownOrganizations.has(key) || (config.knownGovernments?.has(key) ?? false);

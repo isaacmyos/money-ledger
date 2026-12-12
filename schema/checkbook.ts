@@ -289,6 +289,12 @@ export const checkbookFileSchema = z
       lastYear: fiscalYear,
       latestCompleteYear: fiscalYear,
       missingYears: z.array(missingYear),
+      /** Only for a place whose source publishes no total that covers the same lines: the reason
+       *  (at least 40 characters). The file then has no source_total checks, and the place's test
+       *  file must hold yearly totals summed by hand. Omit it when source_total checks exist. */
+      sourceTotal: z
+        .strictObject({ kind: z.literal("none"), reason: z.string().min(40) })
+        .optional(),
       /** What the checkbook includes and what it leaves out, in plain English: shown on the site
        *  beside the figures. Neutral words; every item comes from the state's own documentation. */
       scope: z.strictObject({
@@ -335,6 +341,11 @@ export const checkbookFileSchema = z
         ctx.addIssue({ code: "custom", message: `redaction log lacks fiscal year ${y}` });
     if (f.coverage.censusRatioBand.min >= f.coverage.censusRatioBand.max)
       ctx.addIssue({ code: "custom", message: "censusRatioBand: min must be below max" });
+    if (f.coverage.sourceTotal && f.reconciliation.some((r) => r.check === "source_total"))
+      ctx.addIssue({
+        code: "custom",
+        message: "coverage.sourceTotal is none, but the file has source_total checks",
+      });
     if (f.reconciliation.some((r) => r.status === "fail"))
       ctx.addIssue({ code: "custom", message: "a reconciliation check failed" });
   });

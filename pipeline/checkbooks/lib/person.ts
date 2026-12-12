@@ -90,7 +90,7 @@ const ORG_WORDS = new Set(
   RETIREMENT PENSION SOCIAL HUMAN LAW LEGAL ATTORNEYS FARMS RANCH DAIRY ORCHARD NURSERY LANDSCAPING
   PLUMBING HEATING ROOFING PAVING EXCAVATING TOWING CLEANING JANITORIAL MAINTENANCE REPAIR
   ENVIRONMENTAL WATER SANITARY SEWER WASTE RECYCLING DISPOSAL TESTING LAB OUTREACH SHELTER
-  VENTURE JOINT`
+  VENTURE JOINT SWCD PUD RFPD RFD YMCA YWCA`
     .split(/\s+/)
     .filter((w) => w !== ""),
 );
@@ -218,6 +218,14 @@ export function classifyName(name: string): NameVerdict {
   }
 
   const hasLegalForm = ws.some((w) => LEGAL_FORMS.has(w));
+  // "LAST,FIRST,MIDDLE" with no space after the comma (PeopleSoft VISION and others): a person
+  // unless a legal form or an institution word is present.
+  if (
+    !hasLegalForm &&
+    !ws.some((w) => ORG_WORDS.has(w)) &&
+    /^[A-Za-z'.-]+(,[A-Za-z'.-]+){1,2}( [A-Za-z'.-]+)*$/.test(name.trim())
+  )
+    return { kind: "person", rule: "comma_joined_name" };
   // A credential or generation suffix follows a person's name ("MARTIN MARK L DO", "SMITH JOHN JR").
   const hasOrgWord = ws.some((w) => ORG_WORDS.has(w));
   if (

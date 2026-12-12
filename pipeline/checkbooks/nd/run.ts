@@ -330,6 +330,11 @@ async function main(): Promise<void> {
       lastYear: ND.lastYear,
       latestCompleteYear: ND.lastYear,
       missingYears: ND_MISSING_YEARS,
+      sourceTotal: {
+        kind: "none",
+        reason:
+          "OMB publishes no total beside the workbooks that covers the same lines: its Cognos checkbook dashboard counts the whole ledger (payroll, transfers, revenues), for example about $16 billion for FY2025 against $6.8 billion of payee lines. Yearly totals are checked by hand in tests/checkbooks/nd.test.ts.",
+      },
       scope: SCOPE,
       censusRatioBand: {
         min: ND_CENSUS_BAND.low,

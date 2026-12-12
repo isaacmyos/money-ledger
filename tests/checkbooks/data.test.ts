@@ -49,9 +49,19 @@ function testFileFor(f: CheckbookFile): string {
   throw new Error(`No checkbooks-<code> sources file holds ${id} (place ${f.placeId})`);
 }
 
-// Census general expenditure for cities is published to fiscal 2023, so a city whose checkbook
-// starts in 2022 can have only two comparable years; states have Census through the latest year.
-const MIN_CENSUS_YEARS = { state: 5, city: 2 } as const;
+// Every complete year of the file that Census covers (data/places/<id>.json) is compared, and at
+// least one is required. Census city data ends earlier than states', and a source may start late.
+function censusYears(f: CheckbookFile): Set<number> {
+  const place = JSON.parse(readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8")) as {
+    records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
+  };
+  const scope = isCity(f) ? "city_government" : "state_government";
+  return new Set(
+    place.records
+      .filter((r) => r.scope === scope && r.spending.total.kind === "value")
+      .map((r) => r.fiscalYear),
+  );
+}
 // Each file declares the Census ratio it expects (coverage.censusRatioBand) and why; a checkbook
 // that leaves out payroll or whole agencies sits lower than a full one, and says so there.
 
@@ -73,7 +83,14 @@ describe("checkbook files", () => {
         const years = file.years.map((y) => y.fiscalYear);
         expect(years[0]).toBe(file.coverage.firstYear);
         expect(years.at(-1)).toBe(file.coverage.lastYear);
-        expect(years).toEqual(years.map((_, i) => file.coverage.firstYear + i));
+        // No gaps unless every missing year inside the range is listed with its reason.
+        const missing = new Set(file.coverage.missingYears.map((m) => m.fiscalYear));
+        const expected: number[] = [];
+        for (let y = file.coverage.firstYear; y <= file.coverage.lastYear; y++)
+          if (!missing.has(y)) expected.push(y);
+        expect(years).toEqual(expected);
+        for (const m of file.coverage.missingYears)
+          expect(m.reason.trim().length, `missing FY${m.fiscalYear} reason`).toBeGreaterThan(0);
         expect(file.years.every((y) => y.complete)).toBe(true);
       });
 
@@ -129,10 +146,11 @@ describe("checkbook files", () => {
 
       it("compares every complete year that Census covers, inside its declared band", () => {
         const census = file.reconciliation.filter((r) => r.check === "census_ratio");
-        const kind = isCity(file) ? "city" : "state";
         const { min, max, exceptions = [] } = file.coverage.censusRatioBand;
         expect(exceptions.length, "exceptions").toBeLessThanOrEqual(2);
-        expect(census.length).toBeGreaterThanOrEqual(MIN_CENSUS_YEARS[kind]);
+        const overlap = file.years.map((y) => y.fiscalYear).filter((y) => censusYears(file).has(y));
+        expect(overlap.length, "Census years overlapping the file's complete years").toBeGreaterThan(0);
+        expect(census.map((c) => c.fiscalYear).sort()).toEqual(overlap.sort());
         for (const c of census) {
           expect(c.status).toBe("explained");
           const outside = c.ratio < min || c.ratio > max;
@@ -151,6 +169,22 @@ describe("checkbook files", () => {
             `FY${c.fiscalYear} listed ratio`,
           ).toBeLessThanOrEqual(0.01);
         }
+      });
+
+      it("a file that documents no independent source total has hand-checked yearly totals", () => {
+        const totals = file.reconciliation.filter((r) => r.check === "source_total");
+        const none = file.coverage.sourceTotal;
+        if (!none) return; // other files keep whatever source_total checks they have
+        expect(totals.length, "source_total checks").toBe(0);
+        // The place's test file holds yearly totals summed by hand (at least five, or all years).
+        const text = readFileSync(join(ROOT, "tests", "checkbooks", testFileFor(file)), "utf8").replace(
+          /[_,]/g,
+          "",
+        );
+        const found = file.years.filter((y) => text.includes(String(y.total)));
+        expect(found.length, "yearly totals found in the place's test file").toBeGreaterThanOrEqual(
+          Math.min(5, file.years.length),
+        );
       });
 
       it("keeps the categories it maps, and few unmapped dollars", () => {
