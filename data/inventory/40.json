@@ -1,0 +1,136 @@
+{
+  "placeId": 40,
+  "name": "Oklahoma",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.ok.gov/dataset/state-of-oklahoma-vendor-payments-fiscal-year-2027",
+      "format": "CSV by month via CKAN (package_show / datastore)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2008-FY2027 (through Oct 2026)",
+      "update_frequency": "monthly (Oct 2026 file posted 2026-11-13)",
+      "notes": "Verified: header AGENCYNBR, AGENCYNAME, CALENDAR_YEAR/MONTH, VENDOR_NAME, CITY, STATE, POSTAL, VOUCHER_ID, PYMNT_AMT, PYMNT_DT, FUND_CODE/FUNDDESCR, CLASS_FLD, DEPTID, ACCOUNT/ACCTDESCR, OPERATING_UNIT. Payment-level, rich. Example: https://data.ok.gov/dataset/e3105034-9869-4f02-bc3a-a13b6748cc63/resource/eddb6015-8f88-4afd-91a6-73e776e78a27/download/vendor_public_202610_without-rowid.csv (follow redirects).",
+      "dataset_ids": [
+        "package ids state-of-oklahoma-vendor-payments-fiscal-year-YYYY",
+        "API: https://data.ok.gov/api/3/action/package_search?q=vendor+payments"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://oklahoma.gov/omes/divisions/budget-policy-gaming-compliance/budget-and-policy/annual-budget.html",
+      "format": "PDF (Executive Budget Book and Historical Document); older funding-summary CKAN datasets",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 and prior",
+      "update_frequency": null,
+      "notes": "Page returns 200. data.ok.gov has funding-summary datasets for FY2012-2017 only; no current machine-readable enacted budget found."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://oklahoma.gov/omes/divisions/budget-policy-gaming-compliance/budget-and-policy/annual-budget.html",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 executive budget book and summary",
+      "update_frequency": "annual",
+      "notes": "Process timeline not extracted."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.ok.gov/dataset/state-of-oklahoma-payroll-fiscal-year-2027",
+      "format": "CSV by month via CKAN",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2010-FY2027 (through Oct 2026)",
+      "update_frequency": "monthly",
+      "notes": "Verified header: REPORT_DATE, AGENCY_NUMBER, AGENCY_NAME, LAST_NAME, FIRST_INITIAL, MIDDLE_INITIAL, HOURS, AMOUNT, CHECK_DATE, ACCOUNT, ACCOUNT_DESCRIPTION. Names present: aggregate by agency and account only. No job title field, so headcount is agency-level only.",
+      "dataset_ids": [
+        "state-of-oklahoma-payroll-fiscal-year-2027"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.ok.gov/dataset/oklahoma-tuition-aid-grant-otag-award",
+      "format": "CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only program-specific grants datasets found (OTAG); no statewide grants-to-organizations dataset located."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.ok.gov/dataset/statewide-contracts-solicitations-search",
+      "format": "searchable; CKAN dataset",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Statewide contracts and solicitations search; purchase-card datasets also at data.ok.gov (purchase-card-pcard-fiscal-year-YYYY)."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Oklahoma has no state property tax; local levies are county based (not checked)."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://data.ok.gov/dataset/capital-improvements-plan-project-submittals-fiscal-year-2015",
+      "format": "CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2015 only",
+      "update_frequency": null,
+      "notes": "Old CIP dataset only; current debt in the ACFR."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://oklahoma.gov/content/dam/ok/en/omes/documents/acfr-2024.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2024 latest on OMES archive",
+      "update_frequency": "annual",
+      "notes": "Data portal also hosts ACFR datasets per transparency note."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.ok.gov/",
+      "format": "CKAN (also openbooks.ok.gov)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "CKAN API v3 works from the workspace without auth."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.ok.gov/dataset/tax-expenditures-report-links",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Tax expenditure report links, revolving funds datasets (FY2022-2024), non-appropriated agencies list."
+    }
+  },
+  "summary": "Oklahoma publishes monthly payment-level vendor payments and payroll as CSV on a CKAN portal reachable from the workspace; enacted and proposed budgets are PDFs."
+}

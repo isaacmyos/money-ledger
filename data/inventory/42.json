@@ -1,0 +1,132 @@
+{
+  "placeId": 42,
+  "name": "Pennsylvania",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://pennwatch.pa.gov/Spending/Payments",
+      "format": "web search; PDF download of results only",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2013-14 to FY2026-27",
+      "update_frequency": "monthly (through Nov 2026)",
+      "notes": "Individual payments searchable by payee, agency, amount; no CSV or API. Treasury OpenBookPA also on-screen only. Scraping would require a browser-driven approach."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://pennwatch.pa.gov/Budget",
+      "format": "web reports (appropriations by agency and fund)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27",
+      "update_frequency": null,
+      "notes": "HTML reports on PennWATCH; no export found."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.pa.gov/agencies/budget/publications-and-reports/commonwealth-budget",
+      "format": "PDF (Executive Budget, Budget in Brief)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-27",
+      "update_frequency": "annual",
+      "notes": "Page returns 200."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://pennwatch.pa.gov/Employees/Salaries",
+      "format": "web search by agency, salary range, monthly as-of date from July 201x",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "monthly",
+      "notes": "Individual-level web view; no bulk export found."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.patreasury.gov/openbookpa/e-library/",
+      "format": "web search (contracts of $5,000 or more)",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not probed from the workspace. Public Supplier Search on data.pa.gov (qq4v-6fbd) is a separate General Services dataset.",
+      "dataset_ids": [
+        "qq4v-6fbd"
+      ]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/budget/documents/publications-and-reports/annualfinancialreport/june-30-2026%20acfr.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2026 latest (auditor report 2026-12-10)",
+      "update_frequency": "annual",
+      "notes": ""
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.pa.gov/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Catalog API works, but no payment-level spending or state budget dataset found (mostly program data, COVID spending charts j6j5-3m7p, j7zg-ti49, uesa-9wju)."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    }
+  },
+  "summary": "Pennsylvania's PennWATCH has payment-level spending, salaries and enacted budget but only as searchable web pages or PDF, with no bulk CSV or API."
+}

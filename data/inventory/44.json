@@ -1,0 +1,129 @@
+{
+  "placeId": 44,
+  "name": "Rhode Island",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://www.ri.gov/opengovernment/browse",
+      "format": "web search with per-view CSV link",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2022-FY2025 (latest payments June 2025)",
+      "update_frequency": "annual lag (about 530 days behind)",
+      "notes": "Covers only listed agencies (19 for FY2025); no bulk file or API."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.rilegislature.gov/Budget/SitePages/FY27.aspx",
+      "format": "PDF by article; House Fiscal staff Budget as Enacted",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (2026-H 7127 Sub A)",
+      "update_frequency": "annual",
+      "notes": "Page returns 200."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://omb.ri.gov/budget-office/fy-2027-governors-budget",
+      "format": "PDF volumes",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2027",
+      "update_frequency": "annual",
+      "notes": "omb.ri.gov returned 403 to the workspace; use a browser."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://transparency.ri.gov/payroll/",
+      "format": "web search with Export to Excel",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "by fiscal year",
+      "update_frequency": "quarterly; page says last updated October 9, 2025",
+      "notes": "Earnings by job title and department. Individual-level, aggregate only."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://transparency.ri.gov/contracts/",
+      "format": "web search",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Purchasing awards over $1 million only."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Property tax is municipal in Rhode Island; no state levy checked."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://controller.admin.ri.gov/financial-reports/annual-comprehensive-financial-report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Site blocks automated access per transparency record; browser check needed."
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://www.rigis.org/",
+      "format": "ArcGIS Hub (geospatial only)",
+      "machine_readable": true,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No statewide fiscal open data portal found."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    }
+  },
+  "summary": "Rhode Island offers limited-agency payments and payroll with per-view CSV or Excel export, enacted budget PDFs on the legislature site, and 403s on the budget office site."
+}

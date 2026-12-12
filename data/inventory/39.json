@@ -1,0 +1,132 @@
+{
+  "placeId": 39,
+  "name": "Ohio",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://checkbook.ohio.gov/State/",
+      "format": "web search plus CSV download from views; DataOhio monthly and annual zip files",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "historical annual files on DataOhio (earliest year unverified)",
+      "update_frequency": "daily per portal; DataOhio files added semi-annually",
+      "notes": "checkbook.ohio.gov timed out from the workspace (no response); DataOhio and ohid.ohio.gov pages returned 200. Builders should use a browser for checkbook.ohio.gov and locate the DataOhio zip links.",
+      "dataset_ids": [
+        "https://ohid.ohio.gov/wps/wcm/connect/gov/ohio+content+english/data/view/ohio-checkbook"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-greenbook-as-enacted-136th-general-assembly.pdf",
+      "format": "PDF (LSC greenbook); checkbook.ohio.gov also has an interactive budget",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2026-27 (HB 96)",
+      "update_frequency": "biennial",
+      "notes": "Interactive budget lives on checkbook.ohio.gov (unreachable here); LSC PDF not fetched."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://archives.obm.ohio.gov/Files/Budget_and_Planning/Operating_Budget/Fiscal_Years_2026-2027/Blue%20Book%20FY%202026-2027.pdf",
+      "format": "PDF (Blue Book)",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2026-27",
+      "update_frequency": "biennial",
+      "notes": "Next executive budget (FY2028-29) due early 2027; timeline not checked. obm.ohio.gov root returned 200."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://checkbook.ohio.gov/Salaries/State.aspx",
+      "format": "web view by agency or employee; DataOhio State of Ohio Employee Salary Data dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Page timed out from workspace. Individual-level; we would aggregate by agency/title only."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://checkbook.ohio.gov/",
+      "format": "web section State Contracts",
+      "machine_readable": null,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not reachable from workspace."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Ohio levies no statewide property tax for the state general fund; local property tax is county/school based."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://obm.ohio.gov/reports-and-resources/01-acfr-and-pafr",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (files under archives.obm.ohio.gov)",
+      "update_frequency": "annual",
+      "notes": "FY2025 ACFR component PDFs at archives.obm.ohio.gov/Files/State_Accounting/Financial_Reporting/Comprehensive_Annual_Financial_Report/2025/; some files blocked automated access."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.ohio.gov/wps/portal/gov/data/",
+      "format": "DataOhio (IBM WebSphere portal, not Socrata)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Page loads (200); no catalog API identified."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://archives.obm.ohio.gov/Files/Budget_and_Planning/Operating_Budget/Fiscal_Years_2026-2027/Tax%20Expenditure%20Report%202026-2027.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2026-27",
+      "update_frequency": null,
+      "notes": "Biennial tax expenditure report; LSC also publishes budget analyses and forecasts."
+    }
+  },
+  "summary": "Ohio has a rich checkbook, salaries and interactive budget at checkbook.ohio.gov plus DataOhio downloads, but checkbook.ohio.gov times out from the workspace so a browser is needed."
+}

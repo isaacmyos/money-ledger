@@ -1,0 +1,148 @@
+{
+  "placeId": 41,
+  "name": "Oregon",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://data.oregon.gov/Revenue-Expense/Agency-Expenditures-Multi-Year-Report/y9g9-xsxs/about_data",
+      "format": "Socrata (JSON/CSV)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2019-FY2026",
+      "update_frequency": "annual summary (dataset updated 2026-11-21)",
+      "notes": "Verified columns: fiscal_year, agency, budget_class, expend_class, vendor, expense, vendor_st. Vendor totals per fiscal year, not individual payments. ODOT and Lottery separate (Lottery expenditures anxj-teqh).",
+      "dataset_ids": [
+        "y9g9-xsxs",
+        "anxj-teqh"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2025-2%20LAB%20Summary%202025-27.pdf",
+      "format": "PDF (LFO Legislatively Adopted Budget); Socrata budgeted revenue mwsa-rpk9",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "2025-27",
+      "update_frequency": "biennial",
+      "notes": "Not fetched; mwsa-rpk9 Budgeted Revenue on data.oregon.gov updated 2026-09-21 (scope unverified).",
+      "dataset_ids": [
+        "mwsa-rpk9"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.oregon.gov/das/Financial/Pages/Governors-Budget-Details.aspx",
+      "format": "PDF sections",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-29 Governor's Recommended Budget",
+      "update_frequency": "biennial",
+      "notes": "Page returns 200; session begins early 2027."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.oregon.gov/transparency/Pages/state-salaries.aspx",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year",
+      "update_frequency": "annual (updated 2026-09-22)",
+      "notes": "Verified columns: fiscal_year, agency_title, classification, annual_salary, full_part_time, service_type. Already aggregate by classification and agency (no names).",
+      "dataset_ids": [
+        "4cmg-5yp4",
+        "a4i6-ntr6 (Lottery)"
+      ]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No dedicated grants dataset found in quick Socrata search."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.oregon.gov/transparency/Pages/contracts.aspx",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year",
+      "update_frequency": "daily-ish (OregonBuys qyug-f2km updated 2026-12-04)",
+      "notes": "OregonBuys columns include po_nbr, org_name, purchase_order_total_amount, vendor_name, dates.",
+      "dataset_ids": [
+        "qyug-f2km",
+        "6e9e-sfc4",
+        "8izy-bwhd",
+        "4iz8-xm93",
+        "rkhh-35im",
+        "3wxk-gaen"
+      ]
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Oregon has no state property tax levy; local property tax data is published by counties and the Department of Revenue (not checked)."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.oregon.gov/das/Financial/Acctng/Documents/2025.ACFR.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2025 latest",
+      "update_frequency": "annual",
+      "notes": ""
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.oregon.gov/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Catalog API with domains=data.oregon.gov works from the workspace."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    }
+  },
+  "summary": "Oregon puts agency expenditures (annual vendor totals), salaries and purchases/contracts on Socrata reachable from the workspace; budgets are PDFs."
+}

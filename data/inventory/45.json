@@ -1,0 +1,129 @@
+{
+  "placeId": 45,
+  "name": "South Carolina",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://www.admin.sc.gov/transparency/insidesc-data-dashboards/finance/sc-vendor-payments",
+      "format": "embedded interactive dashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025-FY2027 (through Oct 2026)",
+      "update_frequency": "monthly, on the 15th",
+      "notes": "Vendor amounts by agency and month, not individual transactions; no download or API."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.scstatehouse.gov/budget.php",
+      "format": "web text and PDF appropriations bills",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY1996-97 to FY2027-28",
+      "update_frequency": "annual",
+      "notes": "Page returns 200. Bill text, not tabular."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.scstatehouse.gov/budget.php",
+      "format": "web text, PDF; Executive Budget Office on admin.sc.gov/services/budget",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027-28 bill versions",
+      "update_frequency": "annual",
+      "notes": "Governor's executive budget is on a separate site."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.admin.sc.gov/transparency/state-salaries",
+      "format": "web query by agency and job title",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current (last updated October 31, 2026)",
+      "update_frequency": "monthly",
+      "notes": "Page returns 200; individual-level, no export found."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://procurement.sc.gov/contracts",
+      "format": "web search (SCEIS Contract Search)",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": ""
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://osa.sc.gov/wp-content/uploads/2026/02/001-316-ACFR-FY2025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2025 latest",
+      "update_frequency": "annual",
+      "notes": ""
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://www.admin.sc.gov/transparency",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No statewide open data portal located."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://rfa.sc.gov/TER",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": "FY2024-25 to FY2026-27",
+      "update_frequency": null,
+      "notes": "Tax Expenditure Report from Revenue and Fiscal Affairs."
+    }
+  },
+  "summary": "South Carolina has dashboards and web queries for vendor payments and salaries plus legislature-hosted budget bills, but nothing bulk-downloadable or machine-readable."
+}

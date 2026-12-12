@@ -1,0 +1,135 @@
+{
+  "placeId": 46,
+  "name": "South Dakota",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://open.sd.gov/vendor.aspx",
+      "format": "CSV direct downloads",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current plus two prior fiscal years (checkbook detail); 5 years vendor totals",
+      "update_frequency": "as of 12/9/2026 (frequent)",
+      "notes": "Verified header (CheckbookDetailCurrentYear.csv): agency, document_date, document_number, vendor_name, vendor_number, vendor_group_number, ap_payment_date, voucher_number, amt. No object code. Covers about 82.5% of spend (some agencies excluded). VendorPmts.csv is about 1.4 MB.",
+      "dataset_ids": [
+        "https://bfm.sd.gov/ledger/VendorPmts.csv",
+        "https://bfm.sd.gov/ledger/CheckbookDetailCurrentYear.csv",
+        "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear1.csv",
+        "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear2.csv"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://southdakota.budget.socrata.com/#!/year/default",
+      "format": "OpenGov-style Socrata budget explorer (Angular app, JS-rendered)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": "current fiscal year (appropriated $7.47B)",
+      "update_frequency": "annual",
+      "notes": "Interactive; underlying API not probed. Budget documents at bfm.sd.gov/budget/."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://bfm.sd.gov/budget/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Governor's Recommended FY2028 Budget",
+      "update_frequency": "annual",
+      "notes": "Page returns 200."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://open.sd.gov/executive_salaries.aspx",
+      "format": "web table (executive salaries by title); employee salary query on Open SD",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Executive salaries by title only; other employees via individual lookups. Current Staffing Level report listed on the site."
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://open.sd.gov/contracts.aspx",
+      "format": "web search",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Grants share the contracts search."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://open.sd.gov/contracts.aspx",
+      "format": "web search (grants and contracts)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "updated as of 12/11/2026",
+      "notes": "Combined grants and contracts search; no export probed."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked within the time box."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://bfm.sd.gov/ACFR/SD_ACFR_2025.PDF",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest",
+      "update_frequency": "annual",
+      "notes": ""
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://open.sd.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Open SD is a transparency site, not a general open data portal."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://open.sd.gov/Tax_Expenditures.aspx",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Tax expenditure estimates FY2022-2027, Long Term Financial Plan, Budget in Brief, budget transfers, COVID spending."
+    }
+  },
+  "summary": "South Dakota offers direct CSV checkbook downloads reachable from the workspace, with budget and salary data mostly as web pages and PDFs."
+}
