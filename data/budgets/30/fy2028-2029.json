@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": 1,
+  "placeId": "30",
+  "placeName": "Montana",
+  "cycle": "fy2028-2029",
+  "cycleLabel": "The 2029 Biennium: fiscal years 2028 and 2029 (July 1, 2027 to June 30, 2029)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "mt-gov29-hb2-all-funds",
+      "title": "2029 Biennial Executive Budget - HB2 All Funds Summary (the Governor's proposed budget, November 15, 2026)",
+      "publisher": "Montana Governor's Office of Budget and Program Planning",
+      "url": "https://gov.mt.gov/_docs/budget_budget2029/AllFundsHB2BudgetSummary.pdf",
+      "format": "pdf",
+      "sha256": "56c848c12a81d95f9ca87913e7b45d3844a9cfbf1217dee7b54d226eda2c215e",
+      "bytes": 485500,
+      "retrieved": "2026-12-12",
+      "pages": 11,
+      "sourceId": "budgets-30-mt-gov29-hb2-all-funds"
+    },
+    {
+      "id": "mt-gov29-balance-sheet",
+      "title": "State of Montana 2029 Biennium Governor's General Fund Budget (the Governor's proposed budget, November 15, 2026)",
+      "publisher": "Montana Governor's Office of Budget and Program Planning",
+      "url": "https://gov.mt.gov/_docs/budget_budget2029/BiennialBalanceSheet.pdf",
+      "format": "pdf",
+      "sha256": "f974b33c8ace90314a03febd1fed1032f26be9ad2496d79675a7c422c815cff9",
+      "bytes": 82855,
+      "retrieved": "2026-12-12",
+      "pages": 1,
+      "sourceId": "budgets-30-mt-gov29-balance-sheet"
+    },
+    {
+      "id": "mt-gov29-letter",
+      "title": "Governor's letter presenting the 2029 Biennium Executive Budget (November 15, 2026)",
+      "publisher": "Office of the Governor of Montana",
+      "url": "https://gov.mt.gov/_docs/budget_budget2029/GovernorsLetter2029BExecutiveBudget.pdf",
+      "format": "pdf",
+      "sha256": "f1c6795658fe8d6070370fe4d0680191526199b6b511b55c362234dc0896a1e0",
+      "bytes": 115871,
+      "retrieved": "2026-12-12",
+      "pages": 1,
+      "sourceId": "budgets-30-mt-gov29-letter"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-11-15",
+      "label": "The Governor presents the 2029 biennium executive budget to the Seventieth Legislature",
+      "status": "held",
+      "receipt": {
+        "doc": "mt-gov29-letter",
+        "page": 1,
+        "pageLabel": "page 1",
+        "table": "Governor's letter",
+        "row": null,
+        "column": null,
+        "quote": "November 15, 2026"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2028-proposed",
+      "fiscalYear": 2028,
+      "stage": "proposed",
+      "stageLabel": "Governor's proposed budget for the 2029 biennium (Executive Budget, November 15, 2026)",
+      "role": "biennium_year",
+      "columnLabel": "28 Total Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "hb2",
+          "basis": "HB 2 appropriations of all funds the Governor proposes (general fund, state special revenue, federal special revenue and proprietary funds), by agency, as OBPP's HB2 All Funds Summary prints them",
+          "value": {
+            "amount": 9002663937,
+            "receipt": {
+              "doc": "mt-gov29-hb2-all-funds",
+              "page": 11,
+              "pageLabel": "page 11",
+              "table": "HB2 All Funds Summary",
+              "row": "Grand Total",
+              "column": "28 Total Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "hb2",
+          "basis": "HB 2 general fund appropriations the Governor proposes (base budget, statewide present law, present law, new proposals and one-time-only), in $ millions to three decimals",
+          "value": {
+            "amount": 2863108000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2028",
+              "derived": {
+                "method": "proposed HB 2 general fund for fiscal year 2028 = the sum of the balance sheet's five HB 2 rows (HB 2 Base Budget, HB 2 Statewide Present Law, HB 2 Present Law, HB 2 New Proposals, HB 2 One-Time-Only) under \"Proposed FY 2028\"; the sheet prints no HB 2 total",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Base Budget",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Statewide Present Law",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Present Law",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 New Proposals",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 One-Time-Only",
+                    "column": "Proposed FY 2028"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "obpp-general-fund-revenue",
+          "basis": "Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets): OBPP's November 15 general fund revenue estimate and the Governor's tax and revenue proposals, in $ millions to three decimals",
+          "value": {
+            "amount": 3722198000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2028",
+              "derived": {
+                "method": "proposed general fund revenue for fiscal year 2028 = OBPP's November 15 revenue estimate plus the Governor's tax and revenue proposals, both printed under \"Proposed FY 2028\"; the sheet's Total Funds Available adds the beginning fund balance and is not revenue of the year",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "OBPP November 15 Revenue Estimate",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "Governor's Tax and Revenue Proposals",
+                    "column": "Proposed FY 2028"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "hb2",
+          "precision": 1,
+          "title": "HB2 All Funds Summary",
+          "total": {
+            "amount": 9002663937,
+            "receipt": {
+              "doc": "mt-gov29-hb2-all-funds",
+              "page": 11,
+              "pageLabel": "page 11",
+              "table": "HB2 All Funds Summary",
+              "row": "Grand Total",
+              "column": "28 Total Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "board-of-public-education",
+              "name": "Board of Public Education",
+              "original": "Board of Public Education",
+              "amount": 674667,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Board of Public Education",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "commissioner-of-higher-education",
+              "name": "Commissioner of Higher Education",
+              "original": "Commissioner of Higher Education",
+              "amount": 412891558,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Commissioner of Higher Education",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "commissioner-of-political-practices",
+              "name": "Commissioner of Political Practices",
+              "original": "Commissioner of Political Practice",
+              "amount": 1181705,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Commissioner of Political Practice",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "consumer-counsel",
+              "name": "Consumer Counsel",
+              "original": "Consumer Counsel",
+              "amount": 1926446,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Consumer Counsel",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-justice",
+              "name": "Department of Justice",
+              "original": "Department of Justice",
+              "amount": 170948728,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Department of Justice",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Dept of Administration",
+              "amount": 82775924,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Administration",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Dept of Agriculture",
+              "amount": 23649981,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Agriculture",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Dept of Commerce",
+              "amount": 40077265,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Commerce",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Dept of Corrections",
+              "amount": 358379121,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Corrections",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Dept of Environmental Quality",
+              "amount": 78746229,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Environmental Quality",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-fish-wildlife-and-parks",
+              "name": "Department of Fish, Wildlife, and Parks",
+              "original": "Dept of Fish, Wildlife and Parks",
+              "amount": 163713178,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Fish, Wildlife and Parks",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-labor-and-industry",
+              "name": "Department of Labor and Industry",
+              "original": "Dept of Labor and Industry",
+              "amount": 120886488,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Labor and Industry",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-livestock",
+              "name": "Department of Livestock",
+              "original": "Dept of Livestock",
+              "amount": 19656438,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 5,
+                "pageLabel": "page 5",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Livestock",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-military-affairs",
+              "name": "Department of Military Affairs",
+              "original": "Dept of Military Affairs",
+              "amount": 67436718,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 5,
+                "pageLabel": "page 5",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Military Affairs",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-natural-resources-and-conservation",
+              "name": "Department of Natural Resources and Conservation",
+              "original": "Dept of Nat. Resources and Cons.",
+              "amount": 119057618,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Nat. Resources and Cons.",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Dept of Revenue",
+              "amount": 403754913,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Revenue",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Dept of Transporation",
+              "amount": 1123200130,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Transporation",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-public-health-and-human-services",
+              "name": "Department of Public Health and Human Services",
+              "original": "DPHHS",
+              "amount": 4055069439,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "HB2 All Funds Summary",
+                "row": "DPHHS",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "governors-office",
+              "name": "Governor's Office",
+              "original": "Governor's Office",
+              "amount": 9297005,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 8,
+                "pageLabel": "page 8",
+                "table": "HB2 All Funds Summary",
+                "row": "Governor's Office",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 74820736,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Judicial Branch",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 38728529,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Legislative Branch",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-arts-council",
+              "name": "Montana Arts Council",
+              "original": "Montana Arts Council",
+              "amount": 1759446,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Montana Arts Council",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-historical-society",
+              "name": "Montana Historical Society",
+              "original": "Montana Historical Society",
+              "amount": 11571784,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Montana Historical Society",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "office-of-state-public-defender",
+              "name": "Office of State Public Defender",
+              "original": "Office of the Public Defender",
+              "amount": 72181776,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "Office of the Public Defender",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "office-of-public-instruction",
+              "name": "Office of Public Instruction",
+              "original": "OPI",
+              "amount": 1459255347,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "OPI",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Regulation",
+              "amount": 7453347,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "Public Service Regulation",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "school-for-the-deaf-and-blind",
+              "name": "School for the Deaf and Blind",
+              "original": "School for the Deaf and Blind",
+              "amount": 12094465,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "School for the Deaf and Blind",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "state-auditors-office",
+              "name": "State Auditor's Office",
+              "original": "State Auditor's Office",
+              "amount": 62999023,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "State Auditor's Office",
+                "column": "28 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-state-library",
+              "name": "Montana State Library",
+              "original": "State Library Commission",
+              "amount": 8475933,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 11,
+                "pageLabel": "page 11",
+                "table": "HB2 All Funds Summary",
+                "row": "State Library Commission",
+                "column": "28 Total Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "obpp-general-fund-revenue",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)",
+          "total": {
+            "amount": 3722198000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2028",
+              "derived": {
+                "method": "proposed general fund revenue for fiscal year 2028 = OBPP's November 15 revenue estimate plus the Governor's tax and revenue proposals, both printed under \"Proposed FY 2028\"; the sheet's Total Funds Available adds the beginning fund balance and is not revenue of the year",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "OBPP November 15 Revenue Estimate",
+                    "column": "Proposed FY 2028"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "Governor's Tax and Revenue Proposals",
+                    "column": "Proposed FY 2028"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "obpp-november-15-revenue-estimate",
+              "name": "OBPP November 15 Revenue Estimate",
+              "original": "OBPP November 15 Revenue Estimate",
+              "amount": 3734544000,
+              "receipt": {
+                "doc": "mt-gov29-balance-sheet",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                "row": "OBPP November 15 Revenue Estimate",
+                "column": "Proposed FY 2028"
+              }
+            },
+            {
+              "key": "governors-tax-and-revenue-proposals",
+              "name": "Governor's Tax and Revenue Proposals",
+              "original": "Governor's Tax and Revenue Proposals",
+              "amount": -12346000,
+              "receipt": {
+                "doc": "mt-gov29-balance-sheet",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                "row": "Governor's Tax and Revenue Proposals",
+                "column": "Proposed FY 2028"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "General fund spending is recorded as a total only: the HB2 All Funds Summary prints the general fund by program, not by agency, and no agency figures are added up from programs.",
+        "The Revenue Interim Committee adopted its HJ 2 revenue estimates for the 2029 biennium in November 2026; the Legislature acts on them in the 2027 Session, so they are not yet the estimate of an adopted budget and are not recorded here."
+      ]
+    },
+    {
+      "id": "fy2029-proposed",
+      "fiscalYear": 2029,
+      "stage": "proposed",
+      "stageLabel": "Governor's proposed budget for the 2029 biennium (Executive Budget, November 15, 2026)",
+      "role": "biennium_year",
+      "columnLabel": "29 Total Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "hb2",
+          "basis": "HB 2 appropriations of all funds the Governor proposes (general fund, state special revenue, federal special revenue and proprietary funds), by agency, as OBPP's HB2 All Funds Summary prints them",
+          "value": {
+            "amount": 9168011534,
+            "receipt": {
+              "doc": "mt-gov29-hb2-all-funds",
+              "page": 11,
+              "pageLabel": "page 11",
+              "table": "HB2 All Funds Summary",
+              "row": "Grand Total",
+              "column": "29 Total Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "hb2",
+          "basis": "HB 2 general fund appropriations the Governor proposes (base budget, statewide present law, present law, new proposals and one-time-only), in $ millions to three decimals",
+          "value": {
+            "amount": 2920020000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2029",
+              "derived": {
+                "method": "proposed HB 2 general fund for fiscal year 2029 = the sum of the balance sheet's five HB 2 rows (HB 2 Base Budget, HB 2 Statewide Present Law, HB 2 Present Law, HB 2 New Proposals, HB 2 One-Time-Only) under \"Proposed FY 2029\"; the sheet prints no HB 2 total",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Base Budget",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Statewide Present Law",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 Present Law",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 New Proposals",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "HB 2 One-Time-Only",
+                    "column": "Proposed FY 2029"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "obpp-general-fund-revenue",
+          "basis": "Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets): OBPP's November 15 general fund revenue estimate and the Governor's tax and revenue proposals, in $ millions to three decimals",
+          "value": {
+            "amount": 3777039000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2029",
+              "derived": {
+                "method": "proposed general fund revenue for fiscal year 2029 = OBPP's November 15 revenue estimate plus the Governor's tax and revenue proposals, both printed under \"Proposed FY 2029\"; the sheet's Total Funds Available adds the beginning fund balance and is not revenue of the year",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "OBPP November 15 Revenue Estimate",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "Governor's Tax and Revenue Proposals",
+                    "column": "Proposed FY 2029"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "hb2",
+          "precision": 1,
+          "title": "HB2 All Funds Summary",
+          "total": {
+            "amount": 9168011534,
+            "receipt": {
+              "doc": "mt-gov29-hb2-all-funds",
+              "page": 11,
+              "pageLabel": "page 11",
+              "table": "HB2 All Funds Summary",
+              "row": "Grand Total",
+              "column": "29 Total Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "board-of-public-education",
+              "name": "Board of Public Education",
+              "original": "Board of Public Education",
+              "amount": 675939,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Board of Public Education",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "commissioner-of-higher-education",
+              "name": "Commissioner of Higher Education",
+              "original": "Commissioner of Higher Education",
+              "amount": 411338696,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Commissioner of Higher Education",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "commissioner-of-political-practices",
+              "name": "Commissioner of Political Practices",
+              "original": "Commissioner of Political Practice",
+              "amount": 1181391,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Commissioner of Political Practice",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "consumer-counsel",
+              "name": "Consumer Counsel",
+              "original": "Consumer Counsel",
+              "amount": 1925433,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Consumer Counsel",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-justice",
+              "name": "Department of Justice",
+              "original": "Department of Justice",
+              "amount": 170736575,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "HB2 All Funds Summary",
+                "row": "Department of Justice",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Dept of Administration",
+              "amount": 81471545,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 2,
+                "pageLabel": "page 2",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Administration",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Dept of Agriculture",
+              "amount": 23529149,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Agriculture",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Dept of Commerce",
+              "amount": 40039417,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Commerce",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Dept of Corrections",
+              "amount": 359621796,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Corrections",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Dept of Environmental Quality",
+              "amount": 78634395,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Environmental Quality",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-fish-wildlife-and-parks",
+              "name": "Department of Fish, Wildlife, and Parks",
+              "original": "Dept of Fish, Wildlife and Parks",
+              "amount": 163018549,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Fish, Wildlife and Parks",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-labor-and-industry",
+              "name": "Department of Labor and Industry",
+              "original": "Dept of Labor and Industry",
+              "amount": 116103967,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Labor and Industry",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-livestock",
+              "name": "Department of Livestock",
+              "original": "Dept of Livestock",
+              "amount": 19327867,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 5,
+                "pageLabel": "page 5",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Livestock",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-military-affairs",
+              "name": "Department of Military Affairs",
+              "original": "Dept of Military Affairs",
+              "amount": 67125863,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 5,
+                "pageLabel": "page 5",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Military Affairs",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-natural-resources-and-conservation",
+              "name": "Department of Natural Resources and Conservation",
+              "original": "Dept of Nat. Resources and Cons.",
+              "amount": 119536535,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Nat. Resources and Cons.",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Dept of Revenue",
+              "amount": 403690900,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Revenue",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Dept of Transporation",
+              "amount": 1122050682,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "HB2 All Funds Summary",
+                "row": "Dept of Transporation",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "department-of-public-health-and-human-services",
+              "name": "Department of Public Health and Human Services",
+              "original": "DPHHS",
+              "amount": 4190713031,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "HB2 All Funds Summary",
+                "row": "DPHHS",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "governors-office",
+              "name": "Governor's Office",
+              "original": "Governor's Office",
+              "amount": 9012006,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 8,
+                "pageLabel": "page 8",
+                "table": "HB2 All Funds Summary",
+                "row": "Governor's Office",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 74614211,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Judicial Branch",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 32939640,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Legislative Branch",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-arts-council",
+              "name": "Montana Arts Council",
+              "original": "Montana Arts Council",
+              "amount": 1761595,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Montana Arts Council",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-historical-society",
+              "name": "Montana Historical Society",
+              "original": "Montana Historical Society",
+              "amount": 11562299,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 9,
+                "pageLabel": "page 9",
+                "table": "HB2 All Funds Summary",
+                "row": "Montana Historical Society",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "office-of-state-public-defender",
+              "name": "Office of State Public Defender",
+              "original": "Office of the Public Defender",
+              "amount": 72433835,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "Office of the Public Defender",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "office-of-public-instruction",
+              "name": "Office of Public Instruction",
+              "original": "OPI",
+              "amount": 1504136436,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "OPI",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Regulation",
+              "amount": 7566199,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "Public Service Regulation",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "school-for-the-deaf-and-blind",
+              "name": "School for the Deaf and Blind",
+              "original": "School for the Deaf and Blind",
+              "amount": 11816548,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "School for the Deaf and Blind",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "state-auditors-office",
+              "name": "State Auditor's Office",
+              "original": "State Auditor's Office",
+              "amount": 62967933,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 10,
+                "pageLabel": "page 10",
+                "table": "HB2 All Funds Summary",
+                "row": "State Auditor's Office",
+                "column": "29 Total Proposed"
+              }
+            },
+            {
+              "key": "montana-state-library",
+              "name": "Montana State Library",
+              "original": "State Library Commission",
+              "amount": 8479102,
+              "receipt": {
+                "doc": "mt-gov29-hb2-all-funds",
+                "page": 11,
+                "pageLabel": "page 11",
+                "table": "HB2 All Funds Summary",
+                "row": "State Library Commission",
+                "column": "29 Total Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "obpp-general-fund-revenue",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)",
+          "total": {
+            "amount": 3777039000,
+            "receipt": {
+              "doc": "mt-gov29-balance-sheet",
+              "page": 1,
+              "pageLabel": "page 1",
+              "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+              "row": null,
+              "column": "Proposed FY 2029",
+              "derived": {
+                "method": "proposed general fund revenue for fiscal year 2029 = OBPP's November 15 revenue estimate plus the Governor's tax and revenue proposals, both printed under \"Proposed FY 2029\"; the sheet's Total Funds Available adds the beginning fund balance and is not revenue of the year",
+                "inputs": [
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "OBPP November 15 Revenue Estimate",
+                    "column": "Proposed FY 2029"
+                  },
+                  {
+                    "doc": "mt-gov29-balance-sheet",
+                    "page": 1,
+                    "pageLabel": "page 1",
+                    "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                    "row": "Governor's Tax and Revenue Proposals",
+                    "column": "Proposed FY 2029"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "obpp-november-15-revenue-estimate",
+              "name": "OBPP November 15 Revenue Estimate",
+              "original": "OBPP November 15 Revenue Estimate",
+              "amount": 3865449000,
+              "receipt": {
+                "doc": "mt-gov29-balance-sheet",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                "row": "OBPP November 15 Revenue Estimate",
+                "column": "Proposed FY 2029"
+              }
+            },
+            {
+              "key": "governors-tax-and-revenue-proposals",
+              "name": "Governor's Tax and Revenue Proposals",
+              "original": "Governor's Tax and Revenue Proposals",
+              "amount": -88410000,
+              "receipt": {
+                "doc": "mt-gov29-balance-sheet",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)",
+                "row": "Governor's Tax and Revenue Proposals",
+                "column": "Proposed FY 2029"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "General fund spending is recorded as a total only: the HB2 All Funds Summary prints the general fund by program, not by agency, and no agency figures are added up from programs.",
+        "The Revenue Interim Committee adopted its HJ 2 revenue estimates for the 2029 biennium in November 2026; the Legislature acts on them in the 2027 Session, so they are not yet the estimate of an adopted budget and are not recorded here."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2028-proposed-spending-all-funds-by-agency",
+      "description": "fy2028-proposed: the 29 lines of \"HB2 All Funds Summary\" add up to its stated total of 9,002,663,937 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-spending-all-funds-by-agency",
+      "description": "fy2028-proposed: the total of \"HB2 All Funds Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-revenue-by-source",
+      "description": "fy2028-proposed: the 2 lines of \"Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)\" add up to its stated total of 3,722,198,000 (within the book's rounding, 1,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-revenue-by-source",
+      "description": "fy2028-proposed: the total of \"Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2028-proposed-spending",
+      "description": "fy2028-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2028-proposed",
+      "description": "fy2028-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2028-proposed",
+      "description": "fy2028-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2029-proposed-spending-all-funds-by-agency",
+      "description": "fy2029-proposed: the 29 lines of \"HB2 All Funds Summary\" add up to its stated total of 9,168,011,534 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2029-proposed-spending-all-funds-by-agency",
+      "description": "fy2029-proposed: the total of \"HB2 All Funds Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2029-proposed-revenue-by-source",
+      "description": "fy2029-proposed: the 2 lines of \"Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)\" add up to its stated total of 3,777,039,000 (within the book's rounding, 1,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2029-proposed-revenue-by-source",
+      "description": "fy2029-proposed: the total of \"Budgeted revenue estimate (State of Montana 2029 Biennium Governor's General Fund Budget (Millions $): Revenues and Assets)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2029-proposed-spending",
+      "description": "fy2029-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2029-proposed",
+      "description": "fy2029-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2029-proposed",
+      "description": "fy2029-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The Governor's proposal only: the 70th Legislature convenes in January 2027 and has not yet acted on it.",
+    "Every figure is HB 2, the general appropriations act, as the Governor proposes it; statutory appropriations and other bills are outside it."
+  ]
+}
