@@ -24,6 +24,7 @@ import { MARYLAND } from "../md/24.ts";
 import { COLORADO } from "../co/08.ts";
 import { SAN_FRANCISCO } from "../san-francisco/0667000.ts";
 import { CHICAGO } from "../chicago/1714000.ts";
+import { LOS_ANGELES } from "../los-angeles/0644000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -49,4 +50,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   COLORADO,
   SAN_FRANCISCO,
   CHICAGO,
+  LOS_ANGELES,
 ];
