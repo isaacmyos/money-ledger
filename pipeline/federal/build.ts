@@ -21,6 +21,9 @@ const value = (amount: number): Amount => ({ kind: "value", amount });
 
 export const mtsSourceId = (fiscalYear: number): string => `treasury-mts-t9-fy${fiscalYear}`;
 export const mspdSourceId = (fiscalYear: number): string => `treasury-mspd-t1-fy${fiscalYear}`;
+/** A month-end Monthly Treasury Statement table used for the year to date: "treasury-mts-t1-2026-11". */
+export const mtsMonthSourceId = (table: "t1" | "t9", recordDate: string): string =>
+  `treasury-mts-${table}-${recordDate.slice(0, 7)}`;
 
 const sumCents = (values: number[]): number => values.reduce((sum, cents) => sum + cents, 0);
 

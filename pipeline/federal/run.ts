@@ -11,6 +11,7 @@ import {
   buildYear,
   buildYtdYear,
   mspdSourceId,
+  mtsMonthSourceId,
   mtsSourceId,
 } from "./build.ts";
 import {
@@ -221,6 +222,42 @@ async function main(): Promise<void> {
   if (!currentT1 || !priorT1 || !twoBackT1)
     throw new Error("MTS Table 1 does not cover the three fiscal years needed for year-over-year");
 
+  const monthName = (date: string) => monthLabel(date);
+  const ytdSources: [string, string, string, string][] = [
+    [
+      mtsMonthSourceId("t1", latestMts),
+      "Table 1. Summary of Receipts, Outlays, and the Deficit/Surplus",
+      table1Url(latestMts),
+      latestMts,
+    ],
+    [
+      mtsMonthSourceId("t9", latestMts),
+      "Table 9. Summary of Receipts by Source, and Outlays by Function",
+      table9Url(latestMts),
+      latestMts,
+    ],
+    [
+      mtsMonthSourceId("t1", yearAgoDate),
+      "Table 1. Summary of Receipts, Outlays, and the Deficit/Surplus",
+      table1Url(yearAgoDate),
+      yearAgoDate,
+    ],
+    [
+      mtsMonthSourceId("t9", yearAgoDate),
+      "Table 9. Summary of Receipts by Source, and Outlays by Function",
+      table9Url(yearAgoDate),
+      yearAgoDate,
+    ],
+  ];
+  for (const [id, table, url, date] of ytdSources) {
+    addSource(
+      id,
+      "US Treasury, Bureau of the Fiscal Service, Monthly Treasury Statement",
+      `${table} (${monthName(date)} report; dataset page ${MTS_DATASET_PAGE})`,
+      url,
+      fiscalYearOf(date),
+    );
+  }
   const ytd: YtdFile = {
     basis: "treasury_mts",
     outlaysBasis: "net",
@@ -233,6 +270,7 @@ async function main(): Promise<void> {
       buildYtdYear(priorT1, months, latestT9, "prior"),
       buildYtdYear(twoBackT1, months, yearAgoT9, "prior"),
     ],
+    sourceIds: ytdSources.map(([id]) => id),
     notes: [
       `Data through ${monthLabel(latestMts)}: the first ${months.length} month(s) of fiscal year ${currentFiscalYear} (October start), with the same months of the two prior fiscal years for comparison.`,
       "Outlays are net outlays. Monthly figures are what Treasury reported in the latest Monthly Treasury Statement and can be revised in later reports; the pipeline refreshes them each run.",

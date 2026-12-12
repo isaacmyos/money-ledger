@@ -82,6 +82,8 @@ const ytdFile = z.strictObject({
   monthsReported: z.number().int().min(1).max(12),
   /** Current year first, then the same months of the two prior fiscal years. */
   years: z.array(ytdYear),
+  /** The Monthly Treasury Statement tables these figures come from, so each one has a receipt. */
+  sourceIds: z.array(z.string().min(1)).min(1).optional(),
   notes,
 });
 
