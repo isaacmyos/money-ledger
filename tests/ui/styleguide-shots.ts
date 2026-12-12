@@ -106,6 +106,10 @@ async function main(): Promise<void> {
         await page.waitForTimeout(250);
         await page.screenshot({ path: join(OUT, `${name}-figure-popover.png`) });
         await page.keyboard.press("Escape");
+        await page.locator("#cards .fig--outside").first().click();
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: join(OUT, `${name}-not-counted.png`) });
+        await page.keyboard.press("Escape");
         await page.locator("#detail .chip").first().click();
         await page.waitForTimeout(250);
         await page.screenshot({ path: join(OUT, `${name}-receipt.png`) });
