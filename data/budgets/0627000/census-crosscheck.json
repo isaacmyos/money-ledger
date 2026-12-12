@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0627000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 1871906200,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Net City Budget, as the book prints it: appropriations of every appropriated fund (the General Fund, special revenue, capital, debt service, enterprise and internal service funds), operating, capital and debt service, less the interdepartmental charges departments pay to internal service funds, which the book removes so they are counted once."
+      },
+      "census": {
+        "amount": 1344157000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.393,
+      "differences": [
+        "Plan versus spending: the adopted budget is set before the year; Census counts what was spent during it.",
+        "Utilities and transit: the Net City Budget includes the Department of Public Utilities (water, wastewater, solid waste), Fresno Area Express, the Airports and the Convention Center, enterprise funds that Census counts outside general expenditure (utilities) or as business-type spending.",
+        "Capital: the budget appropriates the year's capital improvement program in full, including multi-year projects carried forward; Census counts capital outlay as it is spent, including from appropriations of earlier years.",
+        "Debt: the budget's debt service includes repayment of principal, which Census does not count as expenditure.",
+        "Internal service funds: the Net City Budget removes the interdepartmental charges departments pay internal service funds, but keeps the internal service funds' own spending (fleet, information services, risk and benefits), part of which Census also excludes.",
+        "Contingencies and reserves are appropriated but not necessarily spent."
+      ]
+    }
+  ],
+  "unavailable": null
+}
