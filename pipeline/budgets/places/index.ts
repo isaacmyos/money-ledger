@@ -51,6 +51,7 @@ import { FRESNO } from "../fresno/0627000.ts";
 import { SOUTH_CAROLINA } from "../sc/45.ts";
 import { TENNESSEE } from "../tn/47.ts";
 import { UTAH } from "../ut/49.ts";
+import { WEST_VIRGINIA } from "../wv/54.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -103,4 +104,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   SOUTH_CAROLINA,
   TENNESSEE,
   UTAH,
+  WEST_VIRGINIA,
 ];
