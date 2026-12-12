@@ -19,6 +19,7 @@ import { NORTH_CAROLINA } from "../nc/37.ts";
 import { NEW_JERSEY } from "../nj/34.ts";
 import { MASSACHUSETTS } from "../ma/25.ts";
 import { VIRGINIA } from "../va/51.ts";
+import { ARIZONA } from "../az/04.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -39,4 +40,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   VIRGINIA,
   MASSACHUSETTS,
   NEW_JERSEY,
+  ARIZONA,
 ];
