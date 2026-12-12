@@ -44,6 +44,7 @@ import { KENTUCKY } from "../ky/21.ts";
 import { HAWAII } from "../hi/15.ts";
 import { LOUISIANA } from "../la/22.ts";
 import { JACKSONVILLE } from "../jacksonville/1235000.ts";
+import { PHOENIX } from "../phoenix/0455000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -89,4 +90,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   KENTUCKY,
   LOUISIANA,
   JACKSONVILLE,
+  PHOENIX,
 ];
