@@ -14,6 +14,9 @@ You are a worker on "Every Tax Dollar" (repo /home/claude/money-ledger), a nonpa
 
 Always use an honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)". Never spoof headers (no fake Referer or cookies), never solve CAPTCHAs, never log in. If a source refuses all three routes, stop and report it.
 
+## No Chrome
+Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Don't weaken TLS or add certificates. If a source can't be fetched that way, record it as blocked.
+
 ## Check robots.txt first
 Before any download, fetch the host's robots.txt. If it disallows the paths you need for all agents or for ours, stop, record the place as blocked in your report, and don't use Chrome to get around it. Same if the only route is a one-search-at-a-time export, a login, or a backend the safety system denies.
 

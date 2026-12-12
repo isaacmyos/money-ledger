@@ -15,7 +15,9 @@
       "notes": "checkbook.ohio.gov timed out from the workspace (no response); DataOhio and ohid.ohio.gov pages returned 200. Builders should use a browser for checkbook.ohio.gov and locate the DataOhio zip links.",
       "dataset_ids": [
         "https://ohid.ohio.gov/wps/wcm/connect/gov/ohio+content+english/data/view/ohio-checkbook"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "checkbook.ohio.gov serves an incomplete TLS chain; ohid.ohio.gov answers with a CloudFront 403; data.ohio.gov 404s; the safety system denied Chrome. Not retried (lead 2026-12-12)."
     },
     "budget_enacted": {
       "exists": "yes",
