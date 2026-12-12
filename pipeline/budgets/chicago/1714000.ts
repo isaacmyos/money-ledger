@@ -519,9 +519,18 @@ const MEETINGS: Meeting[] = [
 
 const meetingDocId = (m: Meeting) => `clerk-meeting-budget-${m.date}`;
 
+// Pages write dates in words, never as ISO dates.
+const inWords = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 const meetingDocument = (m: Meeting): DocumentSpec => ({
   id: meetingDocId(m),
-  title: `City Clerk of Chicago, meeting record: Committee on Budget and Government Operations, ${m.date}`,
+  title: `City Clerk of Chicago, meeting record: Committee on Budget and Government Operations, ${inWords(m.date)}`,
   publisher: CLERK,
   url: `${CLERK_API}/meeting/${m.meetingId}`,
   format: "json",

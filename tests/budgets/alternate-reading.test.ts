@@ -1,5 +1,6 @@
 // The documented alternative to the pdfplumber second reading (lib/alternate-reading.ts): an exact
 // pdftotext -raw re-read of the same row, only for tables the place declares.
+import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -19,11 +20,15 @@ describe("pdftotext -raw re-read of a row", () => {
     expect(rawConfirms(FIXTURE, 1, "", 1234)).toBe(false);
   });
 
-  it("reads a two-digit position count that pdfplumber spaces apart (Los Angeles Exhibit C)", () => {
-    // pdfplumber reads "Cannibis Regulation 1 0.6 2 6"; the raw order prints "Cannibis Regulation 10.6 26".
-    expect(rawConfirms(LA, 193, "Cannibis Regulation", 26)).toBe(true);
-    // A figure of another row, or one digit off, is not confirmed by this row.
-    expect(rawConfirms(LA, 193, "Cannibis Regulation", 27)).toBe(false);
-    expect(rawConfirms(LA, 193, "Animal Services", 26)).toBe(false);
-  });
+  // The raw budget books are not committed, so this check runs only where they were fetched.
+  it.skipIf(!existsSync(LA))(
+    "reads a two-digit position count that pdfplumber spaces apart (Los Angeles Exhibit C)",
+    () => {
+      // pdfplumber reads "Cannibis Regulation 1 0.6 2 6"; the raw order prints "Cannibis Regulation 10.6 26".
+      expect(rawConfirms(LA, 193, "Cannibis Regulation", 26)).toBe(true);
+      // A figure of another row, or one digit off, is not confirmed by this row.
+      expect(rawConfirms(LA, 193, "Cannibis Regulation", 27)).toBe(false);
+      expect(rawConfirms(LA, 193, "Animal Services", 26)).toBe(false);
+    },
+  );
 });
