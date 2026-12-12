@@ -1,0 +1,1708 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0541000",
+  "placeName": "Little Rock",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (January 1 to December 31, 2026)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-adopted-book",
+      "title": "City of Little Rock 2026 Operating Budget (adopted budget book, corrected final, February 19, 2026)",
+      "publisher": "City of Little Rock, Department of Finance",
+      "url": "https://littlerock.gov/wp-content/uploads/2026-Budget-pdf-2-19-2026-Corrected-Final.pdf",
+      "format": "pdf",
+      "sha256": "bb7c9cba6a3c3c7b4265ba42480794b9e737edf2f6c17a423aadb8bf8b29c7b6",
+      "bytes": 19224974,
+      "retrieved": "2026-12-12",
+      "pages": 401,
+      "sourceId": "budgets-0541000-fy2026-adopted-book"
+    },
+    {
+      "id": "fy2026-proposed-presentation",
+      "title": "FY26 Budget Presentation: the City Manager's 2026 Proposed Budget, presented to the Board of Directors on November 25, 2025",
+      "publisher": "City of Little Rock, City Manager and Department of Finance",
+      "url": "https://littlerock.gov/wp-content/uploads/FY26-Budget-Presentation-112525.pdf",
+      "format": "pdf",
+      "sha256": "d5a9e2f865c4604bdf87c4de129a1341f997ba67a8fa7509ec0600d0ea2bbb27",
+      "bytes": 2453323,
+      "retrieved": "2026-12-12",
+      "pages": 85,
+      "sourceId": "budgets-0541000-fy2026-proposed-presentation"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2025-11-25",
+      "label": "The proposed 2026 operating budget is presented to the Board of Directors",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 12,
+        "pageLabel": "printed page 11",
+        "table": "Letter of Transmittals",
+        "row": null,
+        "column": null,
+        "quote": "The 2026 Annual Operating Budget was presented to the Board of Directors on November 25, 2025."
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2026-01-01",
+      "label": "Fiscal year 2026 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 21,
+        "pageLabel": "printed page 20",
+        "table": "How to Use the Budget Document",
+        "row": null,
+        "column": null,
+        "quote": "Each year, the City establishes a budget for operations in the coming fiscal year, January 1 to December 31."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-proposed",
+      "fiscalYear": 2026,
+      "stage": "proposed",
+      "stageLabel": "City Manager's Proposed Budget",
+      "role": "budget_year",
+      "columnLabel": "2026 Proposed Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "basic-operating",
+          "basis": "The Basic Operating Budget the Board adopts: the General Fund (with its transfers out) and the five other budgeted operating funds (Street, Fleet Services, Vehicle Storage Facility, Waste Disposal, Parking Garages). Transfers between these funds and Fleet Services' charges to the other funds are counted twice. Grant, capital project, debt service, special project and fiduciary funds, which the City does not budget annually, are outside it",
+          "value": {
+            "amount": 348698992,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 71,
+              "pageLabel": "slide 71",
+              "table": "2026 Proposed Budget Summary: Summary – All Funds",
+              "row": "Total - All Budgeted Funds",
+              "column": "Expenditures"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including transfers out (special projects, the transfer to the Street Fund and the contingency) and net of the budgeted vacancy savings",
+          "value": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 54,
+              "pageLabel": "slide 54",
+              "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+              "row": "Total Expenditures",
+              "column": "2026 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 17,
+              "pageLabel": "slide 17",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2026 Proposed Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "budgeted-funds-revenue",
+          "basis": "Budgeted revenue estimate of all budgeted operating funds (the General Fund and the five other operating funds), including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 350389573,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 71,
+              "pageLabel": "slide 71",
+              "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+              "row": "Total - All Budgeted Funds",
+              "column": "Revenues"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "basic-operating",
+          "precision": 1,
+          "title": "2026 Proposed Budget Summary: Summary – All Funds",
+          "total": {
+            "amount": 348698992,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 71,
+              "pageLabel": "slide 71",
+              "table": "2026 Proposed Budget Summary: Summary – All Funds",
+              "row": "Total - All Budgeted Funds",
+              "column": "Expenditures"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 271999104,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "General Fund",
+                "column": "Expenditures"
+              }
+            },
+            {
+              "key": "street-fund",
+              "name": "Street Fund",
+              "original": "Street Fund",
+              "amount": 27106700,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "Street Fund",
+                "column": "Expenditures"
+              }
+            },
+            {
+              "key": "waste-disposal-fund",
+              "name": "Waste Disposal Fund",
+              "original": "Waste Disposal Fund",
+              "amount": 27435300,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "Waste Disposal Fund",
+                "column": "Expenditures"
+              }
+            },
+            {
+              "key": "fleet-fund",
+              "name": "Fleet Fund",
+              "original": "Fleet Fund",
+              "amount": 18220453,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "Fleet Fund",
+                "column": "Expenditures"
+              }
+            },
+            {
+              "key": "vehicle-storage-fund",
+              "name": "Vehicle Storage Fund",
+              "original": "Vehicle Storage Fund",
+              "amount": 2550105,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "Vehicle Storage Fund",
+                "column": "Expenditures"
+              }
+            },
+            {
+              "key": "parking-garage-fund",
+              "name": "Parking Garage Fund",
+              "original": "Parking Garage Fund",
+              "amount": 1387330,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "2026 Proposed Budget Summary: Summary – All Funds",
+                "row": "Parking Garage Fund",
+                "column": "Expenditures"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+          "total": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 54,
+              "pageLabel": "slide 54",
+              "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+              "row": "Total Expenditures",
+              "column": "2026 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "executive-administration-general-and-employee-benefits",
+              "name": "Executive Administration - General and Employee Benefits",
+              "original": "EXECUTIVE ADMINISTRATION - GENERAL AND EMPLOYEE BENEFITS",
+              "amount": 32979207,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "EXECUTIVE ADMINISTRATION - GENERAL AND EMPLOYEE BENEFITS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "executive-administration-mayor-city-manager-and-all-other-divisions",
+              "name": "Executive Administration - Mayor, City Manager and All Other Divisions",
+              "original": "EXECUTIVE ADMINISTRATION - MAYOR, CITY MANAGER AND ALL OTHER DIVISIONS",
+              "amount": 4401577,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "EXECUTIVE ADMINISTRATION - MAYOR, CITY MANAGER AND ALL OTHER DIVISIONS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "board-of-directors",
+              "name": "Board of Directors",
+              "original": "BOARD OF DIRECTORS",
+              "amount": 410199,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "BOARD OF DIRECTORS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "community-programs",
+              "name": "Community Programs",
+              "original": "COMMUNITY PROGRAMS",
+              "amount": 301784,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "COMMUNITY PROGRAMS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 3067538,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "CITY ATTORNEY",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "district-court-first-division",
+              "name": "District Court First Division",
+              "original": "DISTRICT CRT-1ST DIV CRIMINAL",
+              "amount": 1539015,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-1ST DIV CRIMINAL",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "district-court-second-division",
+              "name": "District Court Second Division",
+              "original": "DISTRICT CRT-2ND DIV TRAFFIC",
+              "amount": 1463550,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-2ND DIV TRAFFIC",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "district-court-third-division",
+              "name": "District Court Third Division",
+              "original": "DISTRICT CRT-3RD DIV ENVIRON",
+              "amount": 640330,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-3RD DIV ENVIRON",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "FINANCE",
+              "amount": 5503712,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "FINANCE",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 3242717,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "HUMAN RESOURCES",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 8290011,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "PLANNING",
+              "amount": 3698692,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PLANNING",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "housing-and-neighborhood-programs",
+              "name": "Housing and Neighborhood Programs",
+              "original": "HOUSING AND NEIGHBORHOOD PROGS",
+              "amount": 8990016,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "HOUSING AND NEIGHBORHOOD PROGS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "PUBLIC WORKS GENERAL FUND",
+              "amount": 1120294,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PUBLIC WORKS GENERAL FUND",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 11927050,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PARKS AND RECREATION",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "river-market",
+              "name": "River Market",
+              "original": "RIVERMARKET",
+              "amount": 1164852,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "RIVERMARKET",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "golf",
+              "name": "Golf",
+              "original": "GOLF",
+              "amount": 1808479,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "GOLF",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "jim-dailey-fitness-and-aquatic-center",
+              "name": "Jim Dailey Fitness and Aquatic Center",
+              "original": "JIM DAILEY FITNESS & AQUATICS",
+              "amount": 945008,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "JIM DAILEY FITNESS & AQUATICS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 68671344,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "FIRE",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 98880495,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "POLICE",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "911-emergency-communications",
+              "name": "911 Emergency Communications",
+              "original": "911 OPERATIONS",
+              "amount": 5227671,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "911 OPERATIONS",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 7725563,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "ZOO",
+                "column": "2026 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+          "total": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 17,
+              "pageLabel": "slide 17",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2026 Proposed Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "General Property Taxes",
+              "amount": 41701839,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "General Property Taxes",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 146935516,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Sales and Use Taxes",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 14258620,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Licenses and Permits",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 12699831,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Intergovernmental",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 12782623,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Charges for Services",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "fines-and-fees",
+              "name": "Fines and Fees",
+              "original": "Fines and Fees",
+              "amount": 2256020,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Fines and Fees",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "utility-franchise-fees",
+              "name": "Utility Franchise Fees",
+              "original": "Utility Franchise Fees",
+              "amount": 36457651,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Utility Franchise Fees",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 625100,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Investment Income",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 1120900,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Miscellaneous",
+                "column": "2026 Proposed Budget"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 3161004,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Transfers In",
+                "column": "2026 Proposed Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "budgeted-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+          "total": {
+            "amount": 350389573,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 71,
+              "pageLabel": "slide 71",
+              "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+              "row": "Total - All Budgeted Funds",
+              "column": "Revenues"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 271999104,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "General Fund",
+                "column": "Revenues"
+              }
+            },
+            {
+              "key": "street-fund",
+              "name": "Street Fund",
+              "original": "Street Fund",
+              "amount": 27106700,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "Street Fund",
+                "column": "Revenues"
+              }
+            },
+            {
+              "key": "waste-disposal-fund",
+              "name": "Waste Disposal Fund",
+              "original": "Waste Disposal Fund",
+              "amount": 27435300,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "Waste Disposal Fund",
+                "column": "Revenues"
+              }
+            },
+            {
+              "key": "fleet-fund",
+              "name": "Fleet Fund",
+              "original": "Fleet Fund",
+              "amount": 18220453,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "Fleet Fund",
+                "column": "Revenues"
+              }
+            },
+            {
+              "key": "vehicle-storage-fund",
+              "name": "Vehicle Storage Fund",
+              "original": "Vehicle Storage Fund",
+              "amount": 2673200,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "Vehicle Storage Fund",
+                "column": "Revenues"
+              }
+            },
+            {
+              "key": "parking-garage-fund",
+              "name": "Parking Garage Fund",
+              "original": "Parking Garage Fund",
+              "amount": 2954816,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 71,
+                "pageLabel": "slide 71",
+                "table": "Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)",
+                "row": "Parking Garage Fund",
+                "column": "Revenues"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the City Manager's proposed 2026 budget as presented to the Board of Directors on November 25, 2025 (FY26 Budget Presentation). The summary of all budgeted funds (slide 71) heads its columns 'Revenues' and 'Expenditures' under the section '2026 Proposed Budget Summary'.",
+        "The proposed totals equal the adopted ones: General Fund expenditures of $271,999,104 and expenditures of all budgeted funds of $348,698,992 in both.",
+        "Revenue is the budget's revenue estimate, not money collected."
+      ]
+    },
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "FY 2026 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "basic-operating",
+          "basis": "The Basic Operating Budget the Board adopts: the General Fund (with its transfers out) and the five other budgeted operating funds (Street, Fleet Services, Vehicle Storage Facility, Waste Disposal, Parking Garages). Transfers between these funds and Fleet Services' charges to the other funds are counted twice. Grant, capital project, debt service, special project and fiduciary funds, which the City does not budget annually, are outside it",
+          "value": {
+            "amount": 348698992,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 66,
+              "pageLabel": "printed page 65",
+              "table": "Operating Fund Budget: Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including transfers out (special projects, the transfer to the Street Fund and the contingency) and net of the budgeted vacancy savings",
+          "value": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 68,
+              "pageLabel": "printed page 67",
+              "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopt"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 69,
+              "pageLabel": "printed page 68",
+              "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "budgeted-funds-revenue",
+          "basis": "Budgeted revenue estimate of all budgeted operating funds (the General Fund and the five other operating funds), including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 350389573,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 63",
+              "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "basic-operating",
+          "precision": 1,
+          "title": "Operating Fund Budget: Expenditures by Fund",
+          "total": {
+            "amount": 348698992,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 66,
+              "pageLabel": "printed page 65",
+              "table": "Operating Fund Budget: Expenditures by Fund",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 271999104,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "GENERAL FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "street-fund",
+              "name": "Street Fund",
+              "original": "PUBLIC WORKS STREET FUND",
+              "amount": 27106700,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "PUBLIC WORKS STREET FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-fund",
+              "name": "Fleet Fund",
+              "original": "FLEET FUND",
+              "amount": 18220453,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "FLEET FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-storage-fund",
+              "name": "Vehicle Storage Fund",
+              "original": "VEHICLE STORAGE FUND",
+              "amount": 2550105,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "VEHICLE STORAGE FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "waste-disposal-fund",
+              "name": "Waste Disposal Fund",
+              "original": "PUB WORKS-WASTE DISPOSAL FUND",
+              "amount": 27435300,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "PUB WORKS-WASTE DISPOSAL FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-garage-fund",
+              "name": "Parking Garage Fund",
+              "original": "RIVERMARKET GARAGE FUND",
+              "amount": 1387330,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 66,
+                "pageLabel": "printed page 65",
+                "table": "Operating Fund Budget: Expenditures by Fund",
+                "row": "RIVERMARKET GARAGE FUND",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "basic-operating",
+          "precision": 1,
+          "title": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+          "total": {
+            "amount": 348698992,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 63",
+              "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopt"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel-services",
+              "name": "Personnel Services",
+              "original": "PERSONNEL SERVICES",
+              "amount": 228622799,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 63,
+                "pageLabel": "printed page 62",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "PERSONNEL SERVICES",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "supplies-and-materials",
+              "name": "Supplies and Materials",
+              "original": "SUPPLIES AND MATERIALS",
+              "amount": 17160575,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 63,
+                "pageLabel": "printed page 62",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "SUPPLIES AND MATERIALS",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "repairs-and-maintenance",
+              "name": "Repairs and Maintenance",
+              "original": "REPAIRS AND MAINTENANCE",
+              "amount": 24900264,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 63,
+                "pageLabel": "printed page 62",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "REPAIRS AND MAINTENANCE",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "services-and-other-expenses",
+              "name": "Services and Other Expenses",
+              "original": "SERVICES AND OTHER EXPENSES",
+              "amount": 50589882,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 63,
+                "pageLabel": "printed page 62",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "SERVICES AND OTHER EXPENSES",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "CAPITAL OUTLAY",
+              "amount": 3195993,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "CAPITAL OUTLAY",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "DEBT SERVICE",
+              "amount": 5708755,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "DEBT SERVICE",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "TRANSFERS",
+              "amount": 18520724,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Operating Fund Budget: Comprehensive Fund Summary (Expenditures)",
+                "row": "TRANSFERS",
+                "column": "FY 2026 Adopt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund: Comprehensive Fund Summary (Expenditures)",
+          "total": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 68,
+              "pageLabel": "printed page 67",
+              "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+              "row": "Total Expenditures",
+              "column": "FY 2026 Adopt"
+            }
+          },
+          "lines": [
+            {
+              "key": "personnel-services",
+              "name": "Personnel Services",
+              "original": "PERSONNEL SERVICES",
+              "amount": 199265842,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 67,
+                "pageLabel": "printed page 66",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "PERSONNEL SERVICES",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "supplies-and-materials",
+              "name": "Supplies and Materials",
+              "original": "SUPPLIES AND MATERIALS",
+              "amount": 7032686,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 67,
+                "pageLabel": "printed page 66",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "SUPPLIES AND MATERIALS",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "repairs-and-maintenance",
+              "name": "Repairs and Maintenance",
+              "original": "REPAIRS AND MAINTENANCE",
+              "amount": 14436564,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 67,
+                "pageLabel": "printed page 66",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "REPAIRS AND MAINTENANCE",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "services-and-other-expenses",
+              "name": "Services and Other Expenses",
+              "original": "SERVICES AND OTHER EXPENSES",
+              "amount": 32741823,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 67,
+                "pageLabel": "printed page 66",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "SERVICES AND OTHER EXPENSES",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "CAPITAL OUTLAY",
+              "amount": 63325,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 68,
+                "pageLabel": "printed page 67",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "CAPITAL OUTLAY",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "DEBT SERVICE",
+              "amount": 5550644,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 68,
+                "pageLabel": "printed page 67",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "DEBT SERVICE",
+                "column": "FY 2026 Adopt"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "TRANSFERS",
+              "amount": 12908220,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 68,
+                "pageLabel": "printed page 67",
+                "table": "General Fund: Comprehensive Fund Summary (Expenditures)",
+                "row": "TRANSFERS",
+                "column": "FY 2026 Adopt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+          "total": {
+            "amount": 271999104,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 69,
+              "pageLabel": "printed page 68",
+              "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "GENERAL PROPERTY TAXES",
+              "amount": 41701839,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "GENERAL PROPERTY TAXES",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "SALES TAXES",
+              "amount": 146935516,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "SALES TAXES",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "utility-franchises",
+              "name": "Utility Franchises",
+              "original": "UTILITY FRANCHISES",
+              "amount": 36457651,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "UTILITY FRANCHISES",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "LICENSES AND PERMITS",
+              "amount": 14258620,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "LICENSES AND PERMITS",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "all-other-intergovernmental",
+              "name": "All Other - Intergovernmental",
+              "original": "ALL OTHER - INTERGOVERNMENTAL",
+              "amount": 12699831,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "ALL OTHER - INTERGOVERNMENTAL",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "all-other-charges-for-services",
+              "name": "All Other - Charges for Services",
+              "original": "ALL OTHER - CHARGES FOR SERVICES",
+              "amount": 12782623,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "ALL OTHER - CHARGES FOR SERVICES",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "all-other-fines-and-fees",
+              "name": "All Other - Fines and Fees",
+              "original": "ALL OTHER - FINES AND FEES",
+              "amount": 2256020,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "ALL OTHER - FINES AND FEES",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "all-other-miscellaneous",
+              "name": "All Other - Miscellaneous",
+              "original": "ALL OTHER - MISCELLANEOUS",
+              "amount": 1120900,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "ALL OTHER - MISCELLANEOUS",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "all-other-investment-income",
+              "name": "All Other - Investment Income",
+              "original": "ALL OTHER - INVESTMENT INCOME",
+              "amount": 625100,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "ALL OTHER - INVESTMENT INCOME",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "TRANSFERS IN",
+              "amount": 3161004,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 69,
+                "pageLabel": "printed page 68",
+                "table": "Budgeted revenue estimate (General Fund: Revenues by Source)",
+                "row": "TRANSFERS IN",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "budgeted-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+          "total": {
+            "amount": 350389573,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 63",
+              "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+              "row": "Total Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 271999104,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "GENERAL FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "street-fund",
+              "name": "Street Fund",
+              "original": "PUBLIC WORKS STREET FUND",
+              "amount": 27106700,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "PUBLIC WORKS STREET FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fleet-fund",
+              "name": "Fleet Fund",
+              "original": "FLEET FUND",
+              "amount": 18220453,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "FLEET FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-storage-fund",
+              "name": "Vehicle Storage Fund",
+              "original": "VEHICLE STORAGE FUND",
+              "amount": 2673200,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "VEHICLE STORAGE FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "waste-disposal-fund",
+              "name": "Waste Disposal Fund",
+              "original": "PUB WORKS-WASTE DISPOSAL FUND",
+              "amount": 27435300,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "PUB WORKS-WASTE DISPOSAL FUND",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-garage-fund",
+              "name": "Parking Garage Fund",
+              "original": "RIVERMARKET GARAGE FUND",
+              "amount": 2954816,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 63",
+                "table": "Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)",
+                "row": "RIVERMARKET GARAGE FUND",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the 2026 adopted budget as printed in the City's 2026 Operating Budget book (corrected final edition of February 19, 2026). Its comprehensive fund summaries head the budget year 'FY 2026 Adopt' (the header is cut short in the book); its other tables 'FY 2026 Adopted'.",
+        "The 2026 book prints no table of expenditures by department with a total (only a chart), so spending is recorded by fund and by category.",
+        "Positions are not recorded for 2026: the book's 'Full Time Personnel by Department' table heads the budget year '2026 Proposed Budget'. The book's text gives 2,265 full-time authorized personnel.",
+        "Revenue is the budget's revenue estimate, not money collected."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-proposed-spending-all-funds-by-fund",
+      "description": "fy2026-proposed: the 6 lines of \"2026 Proposed Budget Summary: Summary – All Funds\" add up to its stated total of 348,698,992 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-spending-all-funds-by-fund",
+      "description": "fy2026-proposed: the total of \"2026 Proposed Budget Summary: Summary – All Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-spending-general-fund-by-department",
+      "description": "fy2026-proposed: the 22 lines of \"General Fund – Expenditures by Department, Fiscal Years 2024 - 2026\" add up to its stated total of 271,999,104 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-spending-general-fund-by-department",
+      "description": "fy2026-proposed: the total of \"General Fund – Expenditures by Department, Fiscal Years 2024 - 2026\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-revenue-general-fund-by-source",
+      "description": "fy2026-proposed: the 10 lines of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" add up to its stated total of 271,999,104 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-revenue-general-fund-by-source",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-revenue-all-funds-by-fund",
+      "description": "fy2026-proposed: the 6 lines of \"Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)\" add up to its stated total of 350,389,573 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-revenue-all-funds-by-fund",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (2026 Proposed Budget Summary: Summary – All Funds)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-proposed-spending",
+      "description": "fy2026-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-proposed-revenue",
+      "description": "fy2026-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-proposed",
+      "description": "fy2026-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-proposed",
+      "description": "fy2026-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-spending-all-funds-by-fund",
+      "description": "fy2026-adopted: the 6 lines of \"Operating Fund Budget: Expenditures by Fund\" add up to its stated total of 348,698,992 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-all-funds-by-fund",
+      "description": "fy2026-adopted: the total of \"Operating Fund Budget: Expenditures by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-spending-all-funds-by-category",
+      "description": "fy2026-adopted: the 7 lines of \"Operating Fund Budget: Comprehensive Fund Summary (Expenditures)\" add up to its stated total of 348,698,992 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-all-funds-by-category",
+      "description": "fy2026-adopted: the total of \"Operating Fund Budget: Comprehensive Fund Summary (Expenditures)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-spending-general-fund-by-category",
+      "description": "fy2026-adopted: the 7 lines of \"General Fund: Comprehensive Fund Summary (Expenditures)\" add up to its stated total of 271,999,104 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-spending-general-fund-by-category",
+      "description": "fy2026-adopted: the total of \"General Fund: Comprehensive Fund Summary (Expenditures)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-revenue-general-fund-by-source",
+      "description": "fy2026-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund: Revenues by Source)\" add up to its stated total of 271,999,104 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-general-fund-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (General Fund: Revenues by Source)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-revenue-all-funds-by-fund",
+      "description": "fy2026-adopted: the 6 lines of \"Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)\" add up to its stated total of 350,389,573 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-revenue-all-funds-by-fund",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Operating Fund Budget: Revenues by Fund)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-spending",
+      "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-revenue",
+      "description": "fy2026-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The adoption date of the 2026 budget ordinance is not printed in the 2026 book (its calendar says only that the Board adopts the budget ordinance in December), so it is not on the timeline."
+  ]
+}

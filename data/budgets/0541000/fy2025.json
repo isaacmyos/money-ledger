@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0541000",
+  "placeName": "Little Rock",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (January 1 to December 31, 2025)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-adopted-book",
+      "title": "City of Little Rock 2026 Operating Budget (adopted budget book, corrected final, February 19, 2026)",
+      "publisher": "City of Little Rock, Department of Finance",
+      "url": "https://littlerock.gov/wp-content/uploads/2026-Budget-pdf-2-19-2026-Corrected-Final.pdf",
+      "format": "pdf",
+      "sha256": "bb7c9cba6a3c3c7b4265ba42480794b9e737edf2f6c17a423aadb8bf8b29c7b6",
+      "bytes": 19224974,
+      "retrieved": "2026-12-12",
+      "pages": 401,
+      "sourceId": "budgets-0541000-fy2026-adopted-book"
+    },
+    {
+      "id": "fy2026-proposed-presentation",
+      "title": "FY26 Budget Presentation: the City Manager's 2026 Proposed Budget, presented to the Board of Directors on November 25, 2025",
+      "publisher": "City of Little Rock, City Manager and Department of Finance",
+      "url": "https://littlerock.gov/wp-content/uploads/FY26-Budget-Presentation-112525.pdf",
+      "format": "pdf",
+      "sha256": "d5a9e2f865c4604bdf87c4de129a1341f997ba67a8fa7509ec0600d0ea2bbb27",
+      "bytes": 2453323,
+      "retrieved": "2026-12-12",
+      "pages": 85,
+      "sourceId": "budgets-0541000-fy2026-proposed-presentation"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fiscal_year_start",
+      "date": "2025-01-01",
+      "label": "Fiscal year 2025 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 21,
+        "pageLabel": "printed page 20",
+        "table": "How to Use the Budget Document",
+        "row": null,
+        "column": null,
+        "quote": "Each year, the City establishes a budget for operations in the coming fiscal year, January 1 to December 31."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Adopted 2025, as restated in the FY26 Budget Presentation",
+      "role": "prior_year_restated",
+      "columnLabel": "2025 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General Fund appropriations, including transfers out (special projects, the transfer to the Street Fund and the contingency) and net of the budgeted vacancy savings",
+          "value": {
+            "amount": 263108099,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 54,
+              "pageLabel": "slide 54",
+              "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+              "row": "Total Expenditures",
+              "column": "2025 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Fund, including transfers in; the budget's estimate, not collections",
+          "value": {
+            "amount": 263108099,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 17,
+              "pageLabel": "slide 17",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2025 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+          "total": {
+            "amount": 263108099,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 54,
+              "pageLabel": "slide 54",
+              "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+              "row": "Total Expenditures",
+              "column": "2025 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "executive-administration-general-and-employee-benefits",
+              "name": "Executive Administration - General and Employee Benefits",
+              "original": "EXECUTIVE ADMINISTRATION - GENERAL AND EMPLOYEE BENEFITS",
+              "amount": 31518106,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "EXECUTIVE ADMINISTRATION - GENERAL AND EMPLOYEE BENEFITS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "executive-administration-mayor-city-manager-and-all-other-divisions",
+              "name": "Executive Administration - Mayor, City Manager and All Other Divisions",
+              "original": "EXECUTIVE ADMINISTRATION - MAYOR, CITY MANAGER AND ALL OTHER DIVISIONS",
+              "amount": 4346748,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "EXECUTIVE ADMINISTRATION - MAYOR, CITY MANAGER AND ALL OTHER DIVISIONS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "board-of-directors",
+              "name": "Board of Directors",
+              "original": "BOARD OF DIRECTORS",
+              "amount": 412772,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "BOARD OF DIRECTORS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "community-programs",
+              "name": "Community Programs",
+              "original": "COMMUNITY PROGRAMS",
+              "amount": 236896,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "COMMUNITY PROGRAMS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 3079218,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "CITY ATTORNEY",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "district-court-first-division",
+              "name": "District Court First Division",
+              "original": "DISTRICT CRT-1ST DIV CRIMINAL",
+              "amount": 1590355,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-1ST DIV CRIMINAL",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "district-court-second-division",
+              "name": "District Court Second Division",
+              "original": "DISTRICT CRT-2ND DIV TRAFFIC",
+              "amount": 1418369,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-2ND DIV TRAFFIC",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "district-court-third-division",
+              "name": "District Court Third Division",
+              "original": "DISTRICT CRT-3RD DIV ENVIRON",
+              "amount": 650688,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "DISTRICT CRT-3RD DIV ENVIRON",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "FINANCE",
+              "amount": 5634627,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "FINANCE",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 3107836,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "HUMAN RESOURCES",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 8083237,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 53,
+                "pageLabel": "slide 53",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "PLANNING",
+              "amount": 3748704,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PLANNING",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-neighborhood-programs",
+              "name": "Housing and Neighborhood Programs",
+              "original": "HOUSING AND NEIGHBORHOOD PROGS",
+              "amount": 8997055,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "HOUSING AND NEIGHBORHOOD PROGS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "PUBLIC WORKS GENERAL FUND",
+              "amount": 1231876,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PUBLIC WORKS GENERAL FUND",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 11875529,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "PARKS AND RECREATION",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "river-market",
+              "name": "River Market",
+              "original": "RIVERMARKET",
+              "amount": 1055200,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "RIVERMARKET",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "golf",
+              "name": "Golf",
+              "original": "GOLF",
+              "amount": 1856684,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "GOLF",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "jim-dailey-fitness-and-aquatic-center",
+              "name": "Jim Dailey Fitness and Aquatic Center",
+              "original": "JIM DAILEY FITNESS & AQUATICS",
+              "amount": 938304,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "JIM DAILEY FITNESS & AQUATICS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 64568686,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "FIRE",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 95656413,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "POLICE",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "911-emergency-communications",
+              "name": "911 Emergency Communications",
+              "original": "911 OPERATIONS",
+              "amount": 5233507,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "911 OPERATIONS",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 7867289,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 54,
+                "pageLabel": "slide 54",
+                "table": "General Fund – Expenditures by Department, Fiscal Years 2024 - 2026",
+                "row": "ZOO",
+                "column": "2025 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+          "total": {
+            "amount": 263108099,
+            "receipt": {
+              "doc": "fy2026-proposed-presentation",
+              "page": 17,
+              "pageLabel": "slide 17",
+              "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+              "row": "Total General Fund Revenues",
+              "column": "2025 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "General Property Taxes",
+              "amount": 39748000,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "General Property Taxes",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "sales-and-use-taxes",
+              "name": "Sales and Use Taxes",
+              "original": "Sales and Use Taxes",
+              "amount": 143172400,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Sales and Use Taxes",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 14195900,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Licenses and Permits",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 12272100,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Intergovernmental",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 12169700,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Charges for Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-fees",
+              "name": "Fines and Fees",
+              "original": "Fines and Fees",
+              "amount": 1902500,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Fines and Fees",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "utility-franchise-fees",
+              "name": "Utility Franchise Fees",
+              "original": "Utility Franchise Fees",
+              "amount": 35313950,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Utility Franchise Fees",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "investment-income",
+              "name": "Investment Income",
+              "original": "Investment Income",
+              "amount": 174000,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Investment Income",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 1121200,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Miscellaneous",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "transfers-in",
+              "name": "Transfers In",
+              "original": "Transfers In",
+              "amount": 3038349,
+              "receipt": {
+                "doc": "fy2026-proposed-presentation",
+                "page": 17,
+                "pageLabel": "slide 17",
+                "table": "Budgeted revenue estimate (General Fund Revenue Forecast Summary)",
+                "row": "Transfers In",
+                "column": "2025 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Adopted 2025, as restated in the FY26 Budget Presentation (November 25, 2025), its '2025 Adopted' columns. The City's own 2025 budget book (FY 2025 Final Budget Packet) could not be read: littlerock.gov answered the download with a bot check on 2026-12-12, and the book was not requested again.",
+        "General Fund only: the presentation restates the 2025 adopted budget for the General Fund, not a total of all funds.",
+        "Revenue is the budget's revenue estimate, not money collected."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the 22 lines of \"General Fund – Expenditures by Department, Fiscal Years 2024 - 2026\" add up to its stated total of 263,108,099 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the total of \"General Fund – Expenditures by Department, Fiscal Years 2024 - 2026\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the 10 lines of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" add up to its stated total of 263,108,099 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (General Fund Revenue Forecast Summary)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The 2025 adopted book could not be read (bot check on littlerock.gov, 2026-12-12); the 2025 adopted General Fund is the restatement in the next year's budget presentation.",
+    "The City Manager's 2025 budget presentation prints its tables as images; no proposed 2025 figure can be read."
+  ]
+}

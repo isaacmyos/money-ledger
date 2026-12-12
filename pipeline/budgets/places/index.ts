@@ -55,6 +55,7 @@ import { WEST_VIRGINIA } from "../wv/54.ts";
 import { RHODE_ISLAND } from "../ri/44.ts";
 import { MISSISSIPPI } from "../ms/28.ts";
 import { BRIDGEPORT } from "../bridgeport/0908000.ts";
+import { LITTLE_ROCK } from "../littlerock/0541000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -111,4 +112,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   RHODE_ISLAND,
   MISSISSIPPI,
   BRIDGEPORT,
+  LITTLE_ROCK,
 ];
