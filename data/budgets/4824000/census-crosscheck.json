@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4824000",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 1171086079,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "All funds in the budget as the book totals them: general, special revenue, grant, enterprise (airport, transit, bridges, environmental services), internal service, debt service and capital project funds, counting transfers between funds in each fund that spends them"
+      },
+      "census": {
+        "amount": 1207844000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.97,
+      "differences": [
+        "Plan versus spending: the adopted budget is set before the year; Census counts what was spent during it.",
+        "Transfers: the book counts a transfer between the City's funds in both funds (operating transfers in were $120.8 million of FY 2023 adopted revenue); Census counts each dollar once.",
+        "Internal service funds: health and workers' compensation self-insurance and fleet charges are budgeted again in the funds that pay them; Census leaves out this internal billing.",
+        "Transit: Sun Metro is in the all-funds budget; Census puts transit with utilities, outside general expenditure.",
+        "Capital: the Capital Improvement Plan is appropriated outside the annual budget (the book prints no adopted amount for it), while Census counts capital outlay as it is spent, including from bond proceeds and grants appropriated in earlier years."
+      ]
+    }
+  ],
+  "unavailable": null
+}

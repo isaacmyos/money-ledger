@@ -1,0 +1,7 @@
+// Every place with a budgets place file. Add a place here after its file passes the checks
+// (docs/budgets-adding-a-place.md).
+import type { PlaceBudgetSpec } from "../lib/place.ts";
+import { MINNEAPOLIS } from "./2743000.ts";
+import { EL_PASO } from "./4824000.ts";
+
+export const PLACES: PlaceBudgetSpec[] = [MINNEAPOLIS, EL_PASO];

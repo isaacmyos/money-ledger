@@ -1,0 +1,67 @@
+// What a place file (pipeline/budgets/places/<placeId>.ts) declares, and what the runner hands it.
+// A place file lists the documents to download and, for each budget cycle, which page and table
+// holds which figure: that is the judgment a per-place agent makes and records. Everything else
+// (downloading, parsing, receipts, checks, writing) is shared.
+import type {
+  BudgetCycleFile,
+  BudgetDocument,
+  BudgetEvent,
+  BudgetSnapshot,
+} from "../../../schema/budgets.ts";
+
+export interface DocumentSpec {
+  id: string;
+  /** The document's own title, as on its cover or page. */
+  title: string;
+  publisher: string;
+  url: string;
+  format: BudgetDocument["format"];
+  /** File name under data/raw/budgets/<placeId>/. */
+  file: string;
+  /** The fiscal year the document is about (for data/sources). */
+  coversYear: number;
+  terms: string;
+}
+
+export interface LoadedDocument {
+  spec: DocumentSpec;
+  absPath: string;
+  document: BudgetDocument;
+}
+
+export interface PlaceContext {
+  doc(id: string): LoadedDocument;
+  /** pdftotext -layout text of one PDF page (1-based). */
+  pageText(docId: string, page: number): string;
+  /** A JSON document, parsed. */
+  json(docId: string): unknown;
+  /** An HTML document's visible text, tags removed and whitespace collapsed. */
+  htmlText(docId: string): string;
+}
+
+/** A cycle as a place file builds it; the runner adds the documents it cites and the checks. */
+export interface CycleDraft {
+  cycle: BudgetCycleFile["cycle"];
+  cycleLabel: string;
+  cadence: BudgetCycleFile["cadence"];
+  events: BudgetEvent[];
+  snapshots: BudgetSnapshot[];
+  notes: string[];
+}
+
+export interface CensusComparisonSpec {
+  fiscalYear: number;
+  cycle: string;
+  snapshot: string;
+  /** Why the two figures differ: what each counts that the other does not, for this place. */
+  differences: string[];
+}
+
+export interface PlaceBudgetSpec {
+  placeId: string;
+  placeName: string;
+  fiscalYearStartMonth: number;
+  documents: DocumentSpec[];
+  cycles(ctx: PlaceContext): CycleDraft[];
+  census: { comparisons: CensusComparisonSpec[]; unavailable: string | null };
+}

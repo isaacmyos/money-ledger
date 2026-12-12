@@ -1,0 +1,2186 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4824000",
+  "placeName": "El Paso",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (September 1, 2022 to August 31, 2023)",
+  "fiscalYearStartMonth": 9,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted-book",
+      "title": "City of El Paso Fiscal Year 2023 Budget, Adopted by City Council August 23, 2022",
+      "publisher": "City of El Paso, Office of Management and Budget",
+      "url": "https://www.elpasotexas.gov/assets/Documents/CoEP/OMB/FY23-Budget/FY-2023-Budget-Book-FINAL.pdf",
+      "format": "pdf",
+      "sha256": "6f398d0148ce9ee0c2c50ddd44eb7e9eb82810578ed2e1d8cef3323f9752b731",
+      "bytes": 88652672,
+      "retrieved": "2026-12-12",
+      "pages": 538,
+      "sourceId": "budgets-4824000-fy2023-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2022-08-23",
+      "label": "City Council adopts the FY 2023 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-adopted-book",
+        "page": 3,
+        "pageLabel": "title page",
+        "table": "Title page",
+        "row": null,
+        "column": null,
+        "quote": "Adopted by City Council August 23, 2022"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Adopted by City Council",
+      "role": "budget_year",
+      "columnLabel": "FY 2023 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "book-all-funds",
+          "basis": "All funds in the budget as the book totals them: general, special revenue, grant, enterprise (airport, transit, bridges, environmental services), internal service, debt service and capital project funds, counting transfers between funds in each fund that spends them",
+          "value": {
+            "amount": 1171086079,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 123,
+              "pageLabel": "printed page 120",
+              "table": "All Funds Expenditures Summary by Department",
+              "row": "Grand Total",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "The general fund, including its transfers out to other funds",
+          "value": {
+            "amount": 512751272,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 126,
+              "pageLabel": "printed page 123",
+              "table": "General Fund Expenditures Summary by Department",
+              "row": "Grand Total",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "book-all-funds",
+          "basis": "Revenue and other sources of all funds as the book totals them, including transfers in from other funds; equal to all-funds spending (a balanced budget)",
+          "value": {
+            "amount": 1171086079,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 84,
+              "pageLabel": "printed page 81",
+              "table": "Revenue by Source (all funds)",
+              "row": "TOTAL REVENUES",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund",
+          "basis": "General fund revenue, including transfers in and any use of fund balance",
+          "value": {
+            "amount": 512751272,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 107,
+              "pageLabel": "printed page 104",
+              "table": "General Fund Revenue Summary by Source",
+              "row": "TOTAL REVENUES",
+              "column": "FY 2023 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "authorized-fte",
+          "basis": "Authorized full-time equivalent positions",
+          "value": {
+            "amount": 7295.27,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 73,
+              "pageLabel": "printed page 70",
+              "table": "FTE Positions and Changes by Department, All Funds",
+              "row": "FTE Grand Total",
+              "column": "Adopted FY 2023"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "authorized-fte",
+          "basis": "Authorized full-time equivalent positions",
+          "value": {
+            "amount": 4450.07,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 74,
+              "pageLabel": "printed page 71",
+              "table": "FTE Positions and Changes by Department, General Fund",
+              "row": "FTE Grand Total",
+              "column": "Adopted FY 2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "book-all-funds",
+          "precision": 1,
+          "title": "All Funds Expenditures Summary by Department",
+          "total": {
+            "amount": 1171086079,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 123,
+              "pageLabel": "printed page 120",
+              "table": "All Funds Expenditures Summary by Department",
+              "row": "Grand Total",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "animal-services",
+              "name": "Animal Services",
+              "original": "ANIMAL SERVICES",
+              "amount": 9421883,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "ANIMAL SERVICES",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "AVIATION",
+              "amount": 63583662,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "AVIATION",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "capital-improvement-department",
+              "name": "Capital Improvement Department",
+              "original": "CAPITAL IMPROVEMENT DEPARTMENT",
+              "amount": 6951876,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "CAPITAL IMPROVEMENT DEPARTMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 4983109,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "CITY ATTORNEY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "CITY CLERK",
+              "amount": 1315254,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "CITY CLERK",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "CITY MANAGER",
+              "amount": 3994594,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "CITY MANAGER",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "community-and-human-development",
+              "name": "Community and Human Development",
+              "original": "COMMUNITY AND HUMAN DEVELOPMENT",
+              "amount": 14248535,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "COMMUNITY AND HUMAN DEVELOPMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "destination-el-paso",
+              "name": "Destination El Paso",
+              "original": "DESTINATION EL PASO",
+              "amount": 19770288,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "DESTINATION EL PASO",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "ECONOMIC DEVELOPMENT",
+              "amount": 26045885,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "ECONOMIC DEVELOPMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "environmental-services",
+              "name": "Environmental Services",
+              "original": "ENVIRONMENTAL SERVICES",
+              "amount": 96418320,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "ENVIRONMENTAL SERVICES",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 140586640,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "FIRE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 76131989,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "HUMAN RESOURCES",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 22916444,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "international-bridges",
+              "name": "International Bridges",
+              "original": "INTERNATIONAL BRIDGES",
+              "amount": 26358021,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "INTERNATIONAL BRIDGES",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "LIBRARY",
+              "amount": 9550248,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "LIBRARY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "MAYOR AND COUNCIL",
+              "amount": 2278547,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "MAYOR AND COUNCIL",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "MUNICIPAL COURT",
+              "amount": 6877787,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "MUNICIPAL COURT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "museum-and-cultural-affairs",
+              "name": "Museum and Cultural Affairs",
+              "original": "MUSEUM AND CULTURAL AFFAIRS",
+              "amount": 6098545,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "MUSEUM AND CULTURAL AFFAIRS",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "NON-DEPARTMENTAL",
+              "amount": 172612707,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "NON-DEPARTMENTAL",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-comptroller",
+              "name": "Office of the Comptroller",
+              "original": "OFFICE OF THE COMPTROLLER",
+              "amount": 3331431,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "OFFICE OF THE COMPTROLLER",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 46218639,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "PARKS AND RECREATION",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "planning-and-inspections",
+              "name": "Planning and Inspections",
+              "original": "PLANNING AND INSPECTIONS",
+              "amount": 9430712,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "PLANNING AND INSPECTIONS",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 192249635,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "POLICE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "PUBLIC HEALTH",
+              "amount": 18992865,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "PUBLIC HEALTH",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "purchasing-and-strategic-sourcing",
+              "name": "Purchasing and Strategic Sourcing",
+              "original": "PURCHASING AND STRATEGIC SOURCING",
+              "amount": 1855844,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "PURCHASING AND STRATEGIC SOURCING",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "streets-and-maintenance",
+              "name": "Streets and Maintenance",
+              "original": "STREETS AND MAINTENANCE",
+              "amount": 84411146,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "STREETS AND MAINTENANCE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "sun-metro",
+              "name": "Sun Metro",
+              "original": "SUN METRO",
+              "amount": 93165450,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "SUN METRO",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "tax-office",
+              "name": "Tax Office",
+              "original": "TAX",
+              "amount": 2324297,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "TAX",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 8961722,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 123,
+                "pageLabel": "printed page 120",
+                "table": "All Funds Expenditures Summary by Department",
+                "row": "ZOO",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Expenditures Summary by Department",
+          "total": {
+            "amount": 512751272,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 126,
+              "pageLabel": "printed page 123",
+              "table": "General Fund Expenditures Summary by Department",
+              "row": "Grand Total",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "capital-improvement-department",
+              "name": "Capital Improvement Department",
+              "original": "CAPITAL IMPROVEMENT DEPARTMENT",
+              "amount": 6872182,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "CAPITAL IMPROVEMENT DEPARTMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 4917866,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "CITY ATTORNEY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "CITY CLERK",
+              "amount": 1315254,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "CITY CLERK",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "CITY MANAGER",
+              "amount": 3994594,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "CITY MANAGER",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "community-and-human-development",
+              "name": "Community and Human Development",
+              "original": "COMMUNITY AND HUMAN DEVELOPMENT",
+              "amount": 1462977,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "COMMUNITY AND HUMAN DEVELOPMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "ECONOMIC DEVELOPMENT",
+              "amount": 3201468,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "ECONOMIC DEVELOPMENT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 133496335,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "FIRE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 2989834,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "HUMAN RESOURCES",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 22916444,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "LIBRARY",
+              "amount": 9392753,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "LIBRARY",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "MAYOR AND COUNCIL",
+              "amount": 2198547,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "MAYOR AND COUNCIL",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "MUNICIPAL COURT",
+              "amount": 5862214,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "MUNICIPAL COURT",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "museum-and-cultural-affairs",
+              "name": "Museum and Cultural Affairs",
+              "original": "MUSEUM AND CULTURAL AFFAIRS",
+              "amount": 4827549,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "MUSEUM AND CULTURAL AFFAIRS",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "NON-DEPARTMENTAL",
+              "amount": 25637760,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "NON-DEPARTMENTAL",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-comptroller",
+              "name": "Office of the Comptroller",
+              "original": "OFFICE OF THE COMPTROLLER",
+              "amount": 3241823,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "OFFICE OF THE COMPTROLLER",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 43073639,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "PARKS AND RECREATION",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "planning-and-inspections",
+              "name": "Planning and Inspections",
+              "original": "PLANNING AND INSPECTIONS",
+              "amount": 8362486,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "PLANNING AND INSPECTIONS",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 166295705,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "POLICE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "PUBLIC HEALTH",
+              "amount": 6841233,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "PUBLIC HEALTH",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "purchasing-and-strategic-sourcing",
+              "name": "Purchasing and Strategic Sourcing",
+              "original": "PURCHASING AND STRATEGIC SOURCING",
+              "amount": 1855844,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "PURCHASING AND STRATEGIC SOURCING",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "streets-and-maintenance",
+              "name": "Streets and Maintenance",
+              "original": "STREETS AND MAINTENANCE",
+              "amount": 47810899,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "STREETS AND MAINTENANCE",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 6183863,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 126,
+                "pageLabel": "printed page 123",
+                "table": "General Fund Expenditures Summary by Department",
+                "row": "ZOO",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "book-all-funds",
+          "precision": 1,
+          "title": "Revenue by Source (all funds)",
+          "total": {
+            "amount": 1171086079,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 84,
+              "pageLabel": "printed page 81",
+              "table": "Revenue by Source (all funds)",
+              "row": "TOTAL REVENUES",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 379533446,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Property Taxes",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 179860762,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Sales Taxes",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 88663168,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Franchise Fees",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 137316906,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Charges for Services",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 7621480,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 14714050,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Licenses and Permits",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 73446349,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Intergovernmental Revenues",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 352200,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Interest",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "rents-and-other",
+              "name": "Rents and Other",
+              "original": "Rents and Other",
+              "amount": 11371014,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Rents and Other",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "other-sources-uses",
+              "name": "Other Sources (Uses)",
+              "original": "Other Sources (Uses)",
+              "amount": 7212216,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Other Sources (Uses)",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "operating-transfers-in",
+              "name": "Operating Transfers In",
+              "original": "Operating Transfers In",
+              "amount": 120788941,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Operating Transfers In",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "sif-revenues",
+              "name": "SIF Revenues",
+              "original": "SIF Revenues",
+              "amount": 70803999,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "SIF Revenues",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "enterprise-revenues",
+              "name": "Enterprise Revenues",
+              "original": "Enterprise Revenues",
+              "amount": 79401548,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 84,
+                "pageLabel": "printed page 81",
+                "table": "Revenue by Source (all funds)",
+                "row": "Enterprise Revenues",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund",
+          "precision": 1,
+          "title": "General Fund Revenue Summary by Source",
+          "total": {
+            "amount": 512751272,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 107,
+              "pageLabel": "printed page 104",
+              "table": "General Fund Revenue Summary by Source",
+              "row": "TOTAL REVENUES",
+              "column": "FY 2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 251280449,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Property Taxes",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 112783370,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Sales Taxes",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "franchise-fees",
+              "name": "Franchise Fees",
+              "original": "Franchise Fees",
+              "amount": 56616885,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Franchise Fees",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 30250649,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Charges for Services",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 7097584,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Fines and Forfeitures",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 12944114,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Licenses and Permits",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 1268809,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Intergovernmental Revenues",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 125000,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Interest",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "rents-and-other",
+              "name": "Rents and Other",
+              "original": "Rents and Other",
+              "amount": 2277531,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Rents and Other",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "other-sources-uses",
+              "name": "Other Sources (Uses)",
+              "original": "Other Sources (Uses)",
+              "amount": 5321175,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Other Sources (Uses)",
+                "column": "FY 2023 Adopted"
+              }
+            },
+            {
+              "key": "operating-transfers-in",
+              "name": "Operating Transfers In",
+              "original": "Operating Transfers In",
+              "amount": 32785706,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 107,
+                "pageLabel": "printed page 104",
+                "table": "General Fund Revenue Summary by Source",
+                "row": "Operating Transfers In",
+                "column": "FY 2023 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-all-funds-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "authorized-fte",
+          "precision": 0.01,
+          "title": "FTE Positions and Changes by Department, All Funds",
+          "total": {
+            "amount": 7295.27,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 73,
+              "pageLabel": "printed page 70",
+              "table": "FTE Positions and Changes by Department, All Funds",
+              "row": "FTE Grand Total",
+              "column": "Adopted FY 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "animal-services",
+              "name": "Animal Services",
+              "original": "ANIMAL SERVICES",
+              "amount": 143.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "ANIMAL SERVICES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "AVIATION",
+              "amount": 231.6,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "AVIATION",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "capital-improvement-department",
+              "name": "Capital Improvement Department",
+              "original": "CAPITAL IMPROVEMENT DEPARTMENT",
+              "amount": 86,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "CAPITAL IMPROVEMENT DEPARTMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 45.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "CITY ATTORNEY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "CITY CLERK",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "CITY CLERK",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "CITY MANAGER",
+              "amount": 41.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "CITY MANAGER",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "community-and-human-development",
+              "name": "Community and Human Development",
+              "original": "COMMUNITY AND HUMAN DEVELOPMENT",
+              "amount": 56.3,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "COMMUNITY AND HUMAN DEVELOPMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "ECONOMIC DEVELOPMENT",
+              "amount": 30,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "ECONOMIC DEVELOPMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "environmental-services",
+              "name": "Environmental Services",
+              "original": "ENVIRONMENTAL SERVICES",
+              "amount": 408.7,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "ENVIRONMENTAL SERVICES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 1571.8,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "FIRE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 61,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "HUMAN RESOURCES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 91,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "international-bridges",
+              "name": "International Bridges",
+              "original": "INTERNATIONAL BRIDGES",
+              "amount": 70,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "INTERNATIONAL BRIDGES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "LIBRARY",
+              "amount": 171.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "LIBRARY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "MAYOR AND COUNCIL",
+              "amount": 28,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "MAYOR AND COUNCIL",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "MUNICIPAL COURT",
+              "amount": 98.65,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "MUNICIPAL COURT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "museum-and-cultural-affairs",
+              "name": "Museum and Cultural Affairs",
+              "original": "MUSEUM AND CULTURAL AFFAIRS",
+              "amount": 52.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "MUSEUM AND CULTURAL AFFAIRS",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "NON-DEPARTMENTAL",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "NON-DEPARTMENTAL",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "office-of-the-comptroller",
+              "name": "Office of the Comptroller",
+              "original": "OFFICE OF THE COMPTROLLER",
+              "amount": 38,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "OFFICE OF THE COMPTROLLER",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 555.87,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "PARKS AND RECREATION",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "planning-and-inspections",
+              "name": "Planning and Inspections",
+              "original": "PLANNING AND INSPECTIONS",
+              "amount": 141,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "PLANNING AND INSPECTIONS",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 1566.6,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "POLICE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "PUBLIC HEALTH",
+              "amount": 425,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "PUBLIC HEALTH",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "purchasing-and-strategic-sourcing",
+              "name": "Purchasing and Strategic Sourcing",
+              "original": "PURCHASING AND STRATEGIC SOURCING",
+              "amount": 29,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "PURCHASING AND STRATEGIC SOURCING",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "streets-and-maintenance",
+              "name": "Streets and Maintenance",
+              "original": "STREETS AND MAINTENANCE",
+              "amount": 531,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "STREETS AND MAINTENANCE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "sun-metro",
+              "name": "Sun Metro",
+              "original": "SUN METRO",
+              "amount": 621.25,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "SUN METRO",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "tax-office",
+              "name": "Tax Office",
+              "original": "TAX",
+              "amount": 24.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "TAX",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 148.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 73,
+                "pageLabel": "printed page 70",
+                "table": "FTE Positions and Changes by Department, All Funds",
+                "row": "ZOO",
+                "column": "Adopted FY 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "authorized-fte",
+          "precision": 0.01,
+          "title": "FTE Positions and Changes by Department, General Fund",
+          "total": {
+            "amount": 4450.07,
+            "receipt": {
+              "doc": "fy2023-adopted-book",
+              "page": 74,
+              "pageLabel": "printed page 71",
+              "table": "FTE Positions and Changes by Department, General Fund",
+              "row": "FTE Grand Total",
+              "column": "Adopted FY 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "AVIATION",
+              "amount": 0.3,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "AVIATION",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "capital-improvement-department",
+              "name": "Capital Improvement Department",
+              "original": "CAPITAL IMPROVEMENT DEPARTMENT",
+              "amount": 82.66,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "CAPITAL IMPROVEMENT DEPARTMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "CITY ATTORNEY",
+              "amount": 42,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "CITY ATTORNEY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "CITY CLERK",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "CITY CLERK",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "CITY MANAGER",
+              "amount": 38.57,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "CITY MANAGER",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "community-and-human-development",
+              "name": "Community and Human Development",
+              "original": "COMMUNITY AND HUMAN DEVELOPMENT",
+              "amount": 15.92,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "COMMUNITY AND HUMAN DEVELOPMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "ECONOMIC DEVELOPMENT",
+              "amount": 27.99,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "ECONOMIC DEVELOPMENT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "environmental-services",
+              "name": "Environmental Services",
+              "original": "ENVIRONMENTAL SERVICES",
+              "amount": 0.33,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "ENVIRONMENTAL SERVICES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "FIRE",
+              "amount": 1069.25,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "FIRE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "HUMAN RESOURCES",
+              "amount": 32.33,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "HUMAN RESOURCES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "INFORMATION TECHNOLOGY",
+              "amount": 90.75,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "INFORMATION TECHNOLOGY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "international-bridges",
+              "name": "International Bridges",
+              "original": "INTERNATIONAL BRIDGES",
+              "amount": 0.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "INTERNATIONAL BRIDGES",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "LIBRARY",
+              "amount": 167,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "LIBRARY",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "MAYOR AND COUNCIL",
+              "amount": 28,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "MAYOR AND COUNCIL",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "MUNICIPAL COURT",
+              "amount": 94.9,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "MUNICIPAL COURT",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "museum-and-cultural-affairs",
+              "name": "Museum and Cultural Affairs",
+              "original": "MUSEUM AND CULTURAL AFFAIRS",
+              "amount": 40.91,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "MUSEUM AND CULTURAL AFFAIRS",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "NON-DEPARTMENTAL",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "NON-DEPARTMENTAL",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "office-of-the-comptroller",
+              "name": "Office of the Comptroller",
+              "original": "OFFICE OF THE COMPTROLLER",
+              "amount": 35.95,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "OFFICE OF THE COMPTROLLER",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "PARKS AND RECREATION",
+              "amount": 549.87,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "PARKS AND RECREATION",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "planning-and-inspections",
+              "name": "Planning and Inspections",
+              "original": "PLANNING AND INSPECTIONS",
+              "amount": 126,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "PLANNING AND INSPECTIONS",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "POLICE",
+              "amount": 1435.3,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "POLICE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "public-health",
+              "name": "Public Health",
+              "original": "PUBLIC HEALTH",
+              "amount": 74.34,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "PUBLIC HEALTH",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "purchasing-and-strategic-sourcing",
+              "name": "Purchasing and Strategic Sourcing",
+              "original": "PURCHASING AND STRATEGIC SOURCING",
+              "amount": 23,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "PURCHASING AND STRATEGIC SOURCING",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "streets-and-maintenance",
+              "name": "Streets and Maintenance",
+              "original": "STREETS AND MAINTENANCE",
+              "amount": 302.7,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "STREETS AND MAINTENANCE",
+                "column": "Adopted FY 2023"
+              }
+            },
+            {
+              "key": "zoo",
+              "name": "Zoo",
+              "original": "ZOO",
+              "amount": 144.5,
+              "receipt": {
+                "doc": "fy2023-adopted-book",
+                "page": 74,
+                "pageLabel": "printed page 71",
+                "table": "FTE Positions and Changes by Department, General Fund",
+                "row": "ZOO",
+                "column": "Adopted FY 2023"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read for the cross-check with Census, whose latest year for El Paso is fiscal year 2023."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-adopted-spending-all-funds-by-department",
+      "description": "fy2023-adopted: the 29 lines of \"All Funds Expenditures Summary by Department\" add up to its stated total of 1,171,086,079 (within the book's rounding, 15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-all-funds-by-department",
+      "description": "fy2023-adopted: the total of \"All Funds Expenditures Summary by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-general-fund-by-department",
+      "description": "fy2023-adopted: the 22 lines of \"General Fund Expenditures Summary by Department\" add up to its stated total of 512,751,272 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-general-fund-by-department",
+      "description": "fy2023-adopted: the total of \"General Fund Expenditures Summary by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-all-funds-by-source",
+      "description": "fy2023-adopted: the 13 lines of \"Revenue by Source (all funds)\" add up to its stated total of 1,171,086,079 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-all-funds-by-source",
+      "description": "fy2023-adopted: the total of \"Revenue by Source (all funds)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-general-fund-by-source",
+      "description": "fy2023-adopted: the 11 lines of \"General Fund Revenue Summary by Source\" add up to its stated total of 512,751,272 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-general-fund-by-source",
+      "description": "fy2023-adopted: the total of \"General Fund Revenue Summary by Source\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-positions-all-funds-by-department",
+      "description": "fy2023-adopted: the 28 lines of \"FTE Positions and Changes by Department, All Funds\" add up to its stated total of 7,295.27 (within the book's rounding, 0.15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-positions-all-funds-by-department",
+      "description": "fy2023-adopted: the total of \"FTE Positions and Changes by Department, All Funds\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-positions-general-fund-by-department",
+      "description": "fy2023-adopted: the 25 lines of \"FTE Positions and Changes by Department, General Fund\" add up to its stated total of 4,450.07 (within the book's rounding, 0.13)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-positions-general-fund-by-department",
+      "description": "fy2023-adopted: the total of \"FTE Positions and Changes by Department, General Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-positions",
+      "description": "fy2023-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": ["Only the adopted budget is recorded for this cycle."]
+}

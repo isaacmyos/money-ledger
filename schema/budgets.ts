@@ -1,0 +1,386 @@
+// Shape of the budget files in data/budgets/<placeId>/<cycle>.json: what a government proposed and
+// adopted for a fiscal year, read from its own budget book, with a receipt (book URL, sha256, page
+// and table) for every number. The pipeline (pipeline/budgets/) writes only files that validate here
+// and pass the arithmetic checks; docs/budgets-method.md explains the figures and
+// docs/budgets-adding-a-place.md is the recipe for adding a place.
+import { z } from "zod";
+import { ValidationError } from "./validate.ts";
+
+export const BUDGETS_SCHEMA_VERSION = 1;
+
+/** Proposed: the executive's budget before the legislature acts. Adopted: what the legislature passed. */
+export const BUDGET_STAGES = ["proposed", "adopted"] as const;
+export type BudgetStage = (typeof BUDGET_STAGES)[number];
+
+/**
+ * Which money a table or total covers. "all_funds" is the book's own all-funds figure, whatever the
+ * book counts as all funds (the table's `basis` says what that is); "general_fund" is the main
+ * operating fund; "non_general_fund" is every other fund, where a book totals it separately.
+ */
+export const BUDGET_SCOPES = ["all_funds", "general_fund", "non_general_fund"] as const;
+export type BudgetScope = (typeof BUDGET_SCOPES)[number];
+
+export const BUDGET_MEASURES = ["spending", "revenue", "positions"] as const;
+export type BudgetMeasure = (typeof BUDGET_MEASURES)[number];
+
+/** How a table splits its total: by department or agency, by fund, by revenue source, or by object category. */
+export const BUDGET_DIMENSIONS = ["department", "fund", "source", "category"] as const;
+export type BudgetDimension = (typeof BUDGET_DIMENSIONS)[number];
+
+/**
+ * Where a snapshot's fiscal year sits in the book it was read from.
+ * - budget_year: the year the book proposes or adopts (an annual book's only year).
+ * - biennium_year: one year of a two-year budget appropriated together (many states).
+ * - planned_out_year: a later year a book shows as a plan but does not appropriate.
+ * - prior_year_restated: an earlier year's adopted figures as the next book restates them,
+ *   used only when that year's own book cannot be read; the snapshot's notes say why.
+ */
+export const SNAPSHOT_ROLES = [
+  "budget_year",
+  "biennium_year",
+  "planned_out_year",
+  "prior_year_restated",
+] as const;
+export type SnapshotRole = (typeof SNAPSHOT_ROLES)[number];
+
+export const BUDGET_EVENT_KINDS = [
+  "proposed_released",
+  "proposed_filed",
+  "notice_published",
+  "hearing",
+  "adopted",
+  "fiscal_year_start",
+] as const;
+export type BudgetEventKind = (typeof BUDGET_EVENT_KINDS)[number];
+
+/** One file the figures were read from. Every receipt names one of these by `id`. */
+export interface BudgetDocument {
+  id: string;
+  /** The document's own title, as on its cover or page. */
+  title: string;
+  publisher: string;
+  /** The exact file (https). */
+  url: string;
+  format: "pdf" | "json" | "html";
+  /** Fingerprint of the bytes the figures were read from (also in data/raw-manifests/budgets-<placeId>.json). */
+  sha256: string;
+  bytes: number;
+  retrieved: string;
+  /** Page count of a PDF; null for other formats. */
+  pages: number | null;
+  /** The matching entry in data/sources/budgets-<placeId>.json. */
+  sourceId: string;
+}
+
+/** Where a printed figure is: document, page, table, row and column, as a reader would find them. */
+export interface BudgetCite {
+  doc: string;
+  /** 1-based page index within the PDF (what a PDF viewer shows); null for JSON and HTML documents. */
+  page: number | null;
+  /** How to find the page: "printed page 151", or "ClearGov page 1133398". */
+  pageLabel: string;
+  /** The table's title as printed. */
+  table: string;
+  /** Row label as printed (null for a single figure). */
+  row: string | null;
+  /** Column header as printed. */
+  column: string | null;
+}
+
+/** A cite, plus how a figure was computed when the book does not print it directly. */
+export interface BudgetReceipt extends BudgetCite {
+  derived?: { method: string; inputs: BudgetCite[] };
+}
+
+/** Whole dollars (or FTE for positions), with where the figure is. */
+export interface BudgetValue {
+  amount: number;
+  receipt: BudgetReceipt;
+}
+
+export interface BudgetLine {
+  /** Normalized key, stable across a place's tables and years: "parks-and-recreation". */
+  key: string;
+  /** Normalized display name: "Parks and Recreation". */
+  name: string;
+  /** The row label exactly as printed: "PARKS & RECREATION". */
+  original: string;
+  amount: number;
+  receipt: BudgetReceipt;
+}
+
+/** A headline figure for one measure and scope, on a stated basis. */
+export interface BudgetTotal {
+  measure: BudgetMeasure;
+  scope: BudgetScope;
+  /** Short id of what the total includes; totals and tables with the same key must agree. */
+  basisKey: string;
+  /** Plain-English basis: "all appropriated funds, including interfund transfers". */
+  basis: string;
+  value: BudgetValue;
+}
+
+/** One printed table, split by one dimension, with the book's stated total. */
+export interface BudgetTable {
+  /** Unique within the snapshot. */
+  id: string;
+  measure: BudgetMeasure;
+  scope: BudgetScope;
+  dimension: BudgetDimension;
+  basisKey: string;
+  /** The printed precision: 1 for whole dollars, 0.01 for FTE to hundredths. */
+  precision: number;
+  title: string;
+  total: BudgetValue;
+  lines: BudgetLine[];
+}
+
+export interface BudgetSnapshot {
+  /** Unique within the cycle: "fy2027-adopted". */
+  id: string;
+  /** The year the fiscal year ends. */
+  fiscalYear: number;
+  stage: BudgetStage;
+  /** The book's own name for this version: "Adopted", "Mayor's Recommended", "Preliminary". */
+  stageLabel: string;
+  role: SnapshotRole;
+  /** The header of the column the figures come from, as printed: "FY 2027 ADOPTED". */
+  columnLabel: string;
+  totals: BudgetTotal[];
+  tables: BudgetTable[];
+  notes: string[];
+}
+
+export interface BudgetEvent {
+  kind: BudgetEventKind;
+  /** YYYY-MM-DD, or YYYY-MM when the source gives only a month. */
+  date: string;
+  label: string;
+  /** "held" once the source says it happened; "scheduled" for a date announced ahead. */
+  status: "held" | "scheduled";
+  receipt: BudgetCite & { quote: string };
+}
+
+/** A check the pipeline ran on the figures, kept with them so a reader can see what was verified. */
+export interface BudgetCheck {
+  id: string;
+  description: string;
+  passed: true;
+}
+
+/** One budget cycle of one place: data/budgets/<placeId>/<cycle>.json */
+export interface BudgetCycleFile {
+  schemaVersion: typeof BUDGETS_SCHEMA_VERSION;
+  placeId: string;
+  placeName: string;
+  /** "fy2027", or "fy2026-2027" for a biennium. */
+  cycle: string;
+  /** "Fiscal year 2027 (September 1, 2026 to August 31, 2027)". */
+  cycleLabel: string;
+  fiscalYearStartMonth: number;
+  /** annual: one year per book; biennial: two years appropriated together. */
+  cadence: "annual" | "biennial";
+  documents: BudgetDocument[];
+  events: BudgetEvent[];
+  snapshots: BudgetSnapshot[];
+  checks: BudgetCheck[];
+  notes: string[];
+}
+
+/** One comparison of an adopted all-funds budget with Census general expenditure for the same year. */
+export interface BudgetCensusComparison {
+  fiscalYear: number;
+  budget: { amount: number; snapshot: string; cycle: string; basis: string };
+  census: { amount: number; sourceId: string; basis: string };
+  /** budget / census, to 3 decimals. */
+  ratio: number;
+  differences: string[];
+}
+
+/** data/budgets/<placeId>/census-crosscheck.json */
+export interface BudgetCensusCrosscheck {
+  schemaVersion: typeof BUDGETS_SCHEMA_VERSION;
+  placeId: string;
+  comparisons: BudgetCensusComparison[];
+  /** Why a comparison could not be made, when none was. */
+  unavailable: string | null;
+}
+
+// ---- runtime validation ----
+
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const cite = z.strictObject({
+  doc: id,
+  page: z.number().int().positive().nullable(),
+  pageLabel: z.string().min(1),
+  table: z.string().min(1),
+  row: z.string().min(1).nullable(),
+  column: z.string().min(1).nullable(),
+});
+
+const receipt = cite.extend({
+  derived: z.strictObject({ method: z.string().min(1), inputs: z.array(cite).min(1) }).optional(),
+});
+
+const value = z.strictObject({ amount: z.number().finite(), receipt });
+
+const line = z.strictObject({
+  key: id,
+  name: z.string().min(1),
+  original: z.string().min(1),
+  amount: z.number().finite(),
+  receipt,
+});
+
+const measure = z.enum(BUDGET_MEASURES);
+const scope = z.enum(BUDGET_SCOPES);
+
+const total = z.strictObject({
+  measure,
+  scope,
+  basisKey: id,
+  basis: z.string().min(1),
+  value,
+});
+
+const table = z.strictObject({
+  id,
+  measure,
+  scope,
+  dimension: z.enum(BUDGET_DIMENSIONS),
+  basisKey: id,
+  precision: z.number().positive(),
+  title: z.string().min(1),
+  total: value,
+  lines: z.array(line).min(1),
+});
+
+const snapshot = z.strictObject({
+  id,
+  fiscalYear: z.number().int().min(1990).max(2100),
+  stage: z.enum(BUDGET_STAGES),
+  stageLabel: z.string().min(1),
+  role: z.enum(SNAPSHOT_ROLES),
+  columnLabel: z.string().min(1),
+  totals: z.array(total).min(1),
+  tables: z.array(table),
+  notes: z.array(z.string().min(1)),
+});
+
+const document = z.strictObject({
+  id,
+  title: z.string().min(1),
+  publisher: z.string().min(1),
+  url: z.string().url().startsWith("https://"),
+  format: z.enum(["pdf", "json", "html"]),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  bytes: z.number().int().positive(),
+  retrieved: isoDate,
+  pages: z.number().int().positive().nullable(),
+  sourceId: id,
+});
+
+const event = z.strictObject({
+  kind: z.enum(BUDGET_EVENT_KINDS),
+  date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/),
+  label: z.string().min(1),
+  status: z.enum(["held", "scheduled"]),
+  receipt: cite.extend({ quote: z.string().min(1) }),
+});
+
+const check = z.strictObject({
+  id,
+  description: z.string().min(1),
+  passed: z.literal(true),
+});
+
+const cycleFile = z
+  .strictObject({
+    schemaVersion: z.literal(BUDGETS_SCHEMA_VERSION),
+    placeId: z.string().regex(/^(us|\d{2}|\d{7})$/),
+    placeName: z.string().min(1),
+    cycle: z.string().regex(/^fy\d{4}(-\d{4})?$/),
+    cycleLabel: z.string().min(1),
+    fiscalYearStartMonth: z.number().int().min(1).max(12),
+    cadence: z.enum(["annual", "biennial"]),
+    documents: z.array(document).min(1),
+    events: z.array(event),
+    snapshots: z.array(snapshot).min(1),
+    checks: z.array(check).min(1),
+    notes: z.array(z.string().min(1)),
+  })
+  .superRefine((file, ctx) => {
+    const docs = new Set(file.documents.map((d) => d.id));
+    const unknown = (where: string, doc: string) =>
+      ctx.addIssue({ code: "custom", message: `${where}: unknown document "${doc}"` });
+    for (const e of file.events) if (!docs.has(e.receipt.doc)) unknown(e.label, e.receipt.doc);
+    const snapshotIds = new Set<string>();
+    for (const s of file.snapshots) {
+      if (snapshotIds.has(s.id))
+        ctx.addIssue({ code: "custom", message: `duplicate snapshot ${s.id}` });
+      snapshotIds.add(s.id);
+      const tableIds = new Set<string>();
+      for (const t of s.tables) {
+        if (tableIds.has(t.id))
+          ctx.addIssue({ code: "custom", message: `${s.id}: duplicate table ${t.id}` });
+        tableIds.add(t.id);
+      }
+      for (const r of snapshotReceipts(s)) {
+        if (!docs.has(r.doc)) unknown(s.id, r.doc);
+        for (const input of r.derived?.inputs ?? [])
+          if (!docs.has(input.doc)) unknown(s.id, input.doc);
+      }
+    }
+  });
+
+const crosscheckFile = z.strictObject({
+  schemaVersion: z.literal(BUDGETS_SCHEMA_VERSION),
+  placeId: z.string().regex(/^(us|\d{2}|\d{7})$/),
+  comparisons: z.array(
+    z.strictObject({
+      fiscalYear: z.number().int(),
+      budget: z.strictObject({
+        amount: z.number().finite(),
+        snapshot: id,
+        cycle: z.string().min(1),
+        basis: z.string().min(1),
+      }),
+      census: z.strictObject({
+        amount: z.number().finite(),
+        sourceId: z.string().min(1),
+        basis: z.string().min(1),
+      }),
+      ratio: z.number().finite(),
+      differences: z.array(z.string().min(1)).min(1),
+    }),
+  ),
+  unavailable: z.string().min(1).nullable(),
+});
+
+/** Every receipt in a snapshot: its totals, its tables' totals and every line. */
+export function snapshotReceipts<R = BudgetReceipt>(s: {
+  totals: { value: { receipt: R } }[];
+  tables: { total: { receipt: R }; lines: { receipt: R }[] }[];
+}): R[] {
+  return [
+    ...s.totals.map((t) => t.value.receipt),
+    ...s.tables.flatMap((t) => [t.total.receipt, ...t.lines.map((l) => l.receipt)]),
+  ];
+}
+
+export function validateBudgetCycle(input: unknown, label = "budget cycle"): BudgetCycleFile {
+  const result = cycleFile.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  return result.data as BudgetCycleFile;
+}
+
+export function validateBudgetCrosscheck(
+  input: unknown,
+  label = "budget census crosscheck",
+): BudgetCensusCrosscheck {
+  const result = crosscheckFile.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  return result.data as BudgetCensusCrosscheck;
+}
