@@ -541,6 +541,49 @@ describe("records Census mostly estimated (review B2, I1)", () => {
   });
 });
 
+describe("records Census is known to understate (review I1)", () => {
+  const header = (path: string): string => {
+    const html = page(path);
+    const start = html.indexOf('<header class="answer">');
+    return html.slice(start, html.indexOf("</header>", start));
+  };
+  const flagged = () =>
+    data.places.filter((f) => {
+      const latest = f.records
+        .filter((r) => r.scope === "city_government" && r.spending.total.kind === "value")
+        .sort((a, b) => b.fiscalYear - a.fiscalYear)[0];
+      return latest?.understates !== undefined;
+    });
+
+  it("exist in the data, as the data fixer's flag", () => {
+    expect(flagged().map((f) => f.place.slug)).toContain("mn/minneapolis");
+  });
+
+  it("say so next to the headline, as estimated records do, and lead with no change", () => {
+    for (const f of flagged()) {
+      const head = text(header(f.place.slug));
+      expect(head, f.place.slug).toMatch(/leave out part of what the city's own audited report/);
+      expect(head, f.place.slug).toMatch(
+        /Census counts \$[\d.,]+\s(billion|million) of spending by/,
+      );
+      expect(header(f.place.slug), f.place.slug).toContain('href="/methods/#understated"');
+      expect(head, f.place.slug).not.toMatch(/the most on|mostly on/);
+      expect(head, f.place.slug).not.toMatch(/(more|less) than fiscal/);
+      expect(header(f.place.slug), f.place.slug).not.toContain('class="compare"');
+    }
+  });
+
+  it("Minneapolis's first screen: the audited housing figure, no 11.2% fall", () => {
+    const head = text(header("mn/minneapolis"));
+    expect(head).toContain("$198.4 million");
+    expect(head).not.toMatch(/11\.2% less/);
+  });
+
+  it("are explained on the methods page", () => {
+    expect(page("methods")).toContain('id="understated"');
+  });
+});
+
 describe("federal awards wording (review I5, M5)", () => {
   it("never shows a bare $0 for a city government with no award found or a net negative", () => {
     const html = page("ak/anchorage");

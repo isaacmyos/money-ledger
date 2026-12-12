@@ -40,7 +40,7 @@ function placeCard(data: SiteData, file: PlaceFile, scope: Scope): PageCard {
       caption:
         lead === null || figure === null
           ? `${words}: not reported`
-          : `${words}, fiscal ${lead.year}${lead.estimated ? ", mostly Census's estimate" : ""}`,
+          : `${words}, fiscal ${lead.year}${lead.estimated ? ", mostly Census's estimate" : lead.understated ? ", Census's count, known to be low" : ""}`,
     },
   };
 }

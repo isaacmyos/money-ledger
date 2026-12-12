@@ -195,6 +195,13 @@ function largest(share: number, words: string[], preposition: string): string {
 const estimated = (r: FinanceRecord | undefined): boolean =>
   r?.imputedShare?.mostlyEstimated === true;
 
+/**
+ * Census is known to understate part of the record's spending or revenue (schema Understatement),
+ * from a check against the government's audited report. With no kind: either.
+ */
+const understated = (r: FinanceRecord | undefined, kind?: "spending" | "revenue"): boolean =>
+  r?.understates?.some((u) => kind === undefined || u.field.startsWith(`${kind}.`)) === true;
+
 /** The headline: "Minnesota's state government spent $60.7 billion in fiscal 2024." */
 function sentence(c: Context): string {
   const spent = c.latest.spending.total;
@@ -202,6 +209,9 @@ function sentence(c: Context): string {
   // A figure Census estimated is said to be its estimate in the headline itself (review B2).
   if (estimated(c.latest))
     return `Census estimates ${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
+  // And a total known to be short is said to be Census's count (review I1).
+  if (understated(c.latest, "spending"))
+    return `Census counts ${money(spent.amount, { words: true })} of spending by ${c.who} in ${c.fy}.`;
   return `${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
 }
 
@@ -220,6 +230,17 @@ function estimateNotice(c: Context): string | undefined {
 }
 
 /**
+ * Next to the headline when Census is known to leave out part of the record (review I1): the same
+ * place and weight as the estimate notice, with what Census counts and what the audit shows.
+ */
+function understatementNotice(c: Context): string | undefined {
+  const found = c.latest.understates;
+  if (found === undefined || found.length === 0) return undefined;
+  const says = found.map((u) => esc(u.note)).join(" ");
+  return `${icon("info", "icon")}<p>Census's figures for ${esc(c.fy)} leave out part of what the city's own audited report shows. ${says} <a href="/methods/#understated">Why Census's figures can fall short</a> · <a href="#about">Notes on ${esc(c.fy)}</a></p>`;
+}
+
+/**
  * The one sentence under it, for where the money comes from and goes: "It took in $63 billion,
  * mostly from federal aid and income taxes, and spent the most on Medicaid and welfare and on
  * K–12 schools."
@@ -227,8 +248,9 @@ function estimateNotice(c: Context): string | undefined {
 function lede(c: Context): string | undefined {
   const raised = c.latest.revenue.total;
   if (c.latest.spending.total.kind !== "value") return undefined;
-  // What an estimate "spent the most on" is the estimate's shape, not the city's.
-  if (estimated(c.latest)) return undefined;
+  // What an estimate, or a count known to be short, "spent the most on" is Census's shape, not
+  // the city's.
+  if (estimated(c.latest) || understated(c.latest)) return undefined;
   const out = topTwo(SPENDING_FUNCTIONS, c.latest.spending.byFunction);
   const where = largest(
     out.share,
@@ -274,8 +296,10 @@ function changeFrom(
 ): Comparison | null {
   if (current === null || previous === null || c.previous === undefined) return null;
   // A change to or from a year Census mostly estimated is the estimate's doing as much as the
-  // city's, so no page leads with one (review B2).
+  // city's, so no page leads with one (review B2); the same for a year Census is known to
+  // understate (review I1).
   if (estimated(c.latest) || estimated(c.previous)) return null;
+  if (understated(c.latest) || understated(c.previous)) return null;
   return realChange(
     c.data,
     c.file.place.fiscalYear,
@@ -327,18 +351,23 @@ function hundreds(c: Context): string {
   const inn = positive(revenueParts(c, c.latest));
   const out = positive(spendingParts(c, c.latest));
   const subject = c.their === "its" ? "it" : "they";
-  const asEstimated = estimated(c.latest) ? ", as Census estimated it" : "";
+  const as = (kind: "spending" | "revenue") =>
+    estimated(c.latest)
+      ? ", as Census estimated it"
+      : understated(c.latest, kind)
+        ? ", as Census counts it"
+        : "";
   return [
     has(inn)
       ? perHundredBar({
-          title: `Of every $100 ${subject} took in${asEstimated}`,
+          title: `Of every $100 ${subject} took in${as("revenue")}`,
           parts: inn,
           level: 2,
         })
       : "",
     has(out)
       ? perHundredBar({
-          title: `Of every $100 ${subject} spent${asEstimated}`,
+          title: `Of every $100 ${subject} spent${as("spending")}`,
           parts: out,
           level: 2,
         })
@@ -358,7 +387,7 @@ function firstScreen(c: Context): string {
   const header = answerHeader({
     context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short} · ${capital(fyOf(c, c.latest.fiscalYear, "long"))}`,
     sentence: sentence(c),
-    caveat: estimateNotice(c),
+    caveat: estimateNotice(c) ?? understatementNotice(c),
     lede: lede(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
@@ -967,7 +996,12 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
 export function headline(
   file: PlaceFile,
   scope: Scope,
-): { year: number; perResident: number | null; estimated: boolean } | null {
+): {
+  year: number;
+  perResident: number | null;
+  estimated: boolean;
+  understated: boolean;
+} | null {
   const latest = series(file, scope)
     .filter((r) => r.spending.total.kind === "value")
     .at(-1);
@@ -976,5 +1010,6 @@ export function headline(
     year: latest.fiscalYear,
     perResident: value(perResident(file, latest.fiscalYear, latest.spending.total)),
     estimated: estimated(latest),
+    understated: understated(latest, "spending"),
   };
 }
