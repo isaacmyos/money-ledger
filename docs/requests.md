@@ -16,3 +16,4 @@ Workers add requests here instead of editing folders they don't own. Use one lin
 - Population: per-person figures need a population estimate from the same year. Otherwise the per-person value is null and the page says the estimate isn't out yet. We never borrow another year's population.
 - Surplus or deficit: derived at display as revenue minus spending, so no field is needed.
 - Debt: added optional `debtKind`, either "held_by_public" (federal) or "gross_outstanding" (Census, the default). The compare tool only sets records of the same kind side by side.
+- 2026-12-12, lead: TODO after the pipelines settle: run every fetch in GitHub Actions (scheduled, public logs, raw files fingerprinted), so sites that block the cloud workspace are reached from GitHub's network. Use an honest User-Agent and respect robots.txt and site terms. No CAPTCHA or login bypass. EMMA terms forbid automated downloads, so get ACFRs from each government's own site.
