@@ -149,8 +149,10 @@ export const SPENDING_MAPPING: Record<SpendingFunction, FieldMapping> = {
       "J85",
       ...codes("M", "01 21 30 52 60 66 87 89 91 94"),
       "S89",
+      // Payments to the state government: only local governments report it (cities use this map).
+      "L89",
     ],
-    note: "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending.",
+    note: "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, payments to the state government (local governments only), other and unallocable spending.",
   },
 };
 
