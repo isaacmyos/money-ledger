@@ -11,6 +11,8 @@ import { deriveIndex } from "../../site/pages/index-data.ts";
 import { revenueLabel, spendingLabel } from "../../site/pages/labels.ts";
 import { largest } from "../../site/pages/place.ts";
 import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
+import { loadTransparency, type WithTransparency } from "../../site/pages/transparency-data.ts";
+import { renderTransparency } from "../../site/pages/transparency.ts";
 import { plainWords } from "../../site/ui/words.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -19,8 +21,13 @@ let pages: RenderedPage[];
 let placePages: { path: string; html: string; kind: "state" | "city"; scope: string }[];
 
 beforeAll(async () => {
-  data = await loadSiteData(join(ROOT, "data"));
-  pages = renderSite(data, deriveIndex(data.places));
+  // As the build renders: with the transparency data, so audit cards and evidence pages are in.
+  const base = await loadSiteData(join(ROOT, "data"));
+  const t = await loadTransparency(join(ROOT, "data"));
+  if (t === null) throw new Error("no transparency data");
+  const site: WithTransparency = { ...base, transparency: t };
+  data = site;
+  pages = [...renderSite(site, deriveIndex(site.places)), ...renderTransparency(site, t)];
   placePages = data.places
     .filter((f) => f.place.kind !== "federal")
     .flatMap((f) =>
@@ -88,7 +95,8 @@ function listRows(html: string, title: string): { label: string; percent: string
 describe("the District, consolidated governments and Commonwealths", () => {
   it("speaks of the District as one government, by its name in a sentence", () => {
     for (const path of ["dc", "dc/audit-findings", "transparency/dc"]) {
-      const html = pages.find((p) => p.path === path)?.html ?? "";
+      const html = pages.find((p) => p.path === path)?.html;
+      if (html === undefined) throw new Error(`no page at /${path}/`);
       const main = words(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
       expect(main, path).not.toMatch(
         /\b(They took|They spent|they took in|they spent|they run|their own budget)\b/,
@@ -215,6 +223,31 @@ describe("every place page's first screen", () => {
       const change = words(between(answer, /<p class="compare[^"]*">/, "</p>")[0] ?? "");
       if (change === "") continue;
       expect(change, p.path).toMatch(/per resident (than|as) fiscal \d{4}/);
+    }
+  });
+});
+
+describe("transparency evidence", () => {
+  it("never says we haven't checked under our own check of the state's pages (QA states-c 4)", () => {
+    let own = 0;
+    for (const p of pages.filter((x) => x.path.startsWith("transparency/"))) {
+      for (const item of p.html.split('<li class="tr-item').slice(1)) {
+        if (!item.includes("tr-own-check")) continue;
+        own += 1;
+        expect(words(item), p.path).toContain("The answer is still the Volcker Alliance's");
+        expect(words(item), p.path).not.toContain("haven't checked the state's own pages");
+      }
+    }
+    expect(own).toBeGreaterThan(0);
+  });
+
+  it("counts a No as an answer, never as a gap (QA states-b P2, states-c 3)", () => {
+    for (const p of pages.filter((x) => /^transparency\/[a-z]{2}$/.test(x.path))) {
+      const lede = words(between(p.html, /<p class="intro-lede">/, "</p>")[0] ?? "");
+      expect(lede, p.path).toMatch(
+        /We could check (all 16|\d+ of the 16) criteria; (none of the answers is no|1 of the answers is no|\d+ of the answers are no)\./,
+      );
+      expect(lede, p.path).not.toContain("evidence for");
     }
   });
 });

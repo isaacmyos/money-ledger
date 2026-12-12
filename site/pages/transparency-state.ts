@@ -88,11 +88,15 @@ function item(
   const volcker = isVolcker(e);
   // When the note already has our own check of the state's pages, the line under it says whose the
   // answer is rather than that we haven't checked (review states-c 4).
-  const ownCheck = /\bOur own check\b/i.test(e.note);
+  const ownCheck = e.ownCheck !== undefined;
+  const own =
+    e.ownCheck === undefined
+      ? ""
+      : `<p class="tr-item-note tr-own-check">${noteHtml(e.ownCheck)}</p>`;
   const stale = volcker
     ? `<p class="tr-flag">${icon("info", "icon")}<span>${
         ownCheck
-          ? `The answer is still the Volcker Alliance's, from fiscal 2019: our own check, in the note above, couldn't settle it from the state's pages${data.publishScores ? ", so it counts half" : ""}.`
+          ? `The answer is still the Volcker Alliance's, from fiscal 2019: our own look at the state's pages, above, didn't settle it${data.publishScores ? ", so it counts half" : ""}.`
           : data.publishScores
             ? "Older than our own checks, so it counts half until we check the state's own pages."
             : "Older than our own checks; we haven't checked the state's own pages for this yet."
@@ -128,7 +132,7 @@ function item(
       : `<p class="tr-item-receipt">${when === "" ? receipt.replace(/<span aria-hidden="true"> · <\/span>$/, "") : `${receipt}${when}`}</p>`;
   return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}">
 <div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong>${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
-<p class="tr-item-note">${noteHtml(e.note)}</p>${stale}${partial}${stamp}
+<p class="tr-item-note">${noteHtml(e.note)}</p>${own}${stale}${partial}${stamp}
 ${foot}
 </li>`;
 }
