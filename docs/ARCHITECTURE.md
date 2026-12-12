@@ -60,3 +60,5 @@ Parallel workers stay inside the folders they own. To change something outside t
 - **Debt.** `debtKind` decides what is comparable. Federal debt is held by the public; states and cities use Census gross outstanding debt.
 - **Federal breakdown.** `spending.byFederalFunction` holds Treasury's 19 functions. `byFunction` holds only the lines that truly match state and local ones.
 - **Fetching.** Pipelines and agents fetch with scripts (Node fetch with `NODE_USE_ENV_PROXY=1`, or curl), never with page-by-page web tools. Official data APIs come first.
+- **Mixed years.** Each dataset keeps its own year label: for example "Federal fiscal year 2025 (Oct 2024–Sep 2025)" for flows, and "State fiscal year 2024" for Census. Numbers from different years are shown side by side with their labels, never added together or divided into each other. A ratio (like "federal aid as a share of state revenue") only uses figures from the same year.
+- **Flows wording.** Say "federal awards obligated for work in <place>", not "money received". Every flows view shows the caveats: obligations, not cash; place of performance; pass-through to local governments is invisible.
