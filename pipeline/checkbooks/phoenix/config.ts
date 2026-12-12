@@ -52,7 +52,7 @@ export const PHX = {
   /** robots.txt of www.phoenixopendata.com: "Crawl-delay: 10" for every agent. */
   crawlDelayMs: 10_000,
   terms:
-    "Public record published by the City of Phoenix on its open data portal (phoenixopendata.com). The dataset pages and the portal's Terms of Use page (https://www.phoenixopendata.com/pages/terms-of-use) answer automated requests and the user's browser with a browser check, so no license could be read on 2026-12-12; none is recorded in the files.",
+    "Public record published by the City of Phoenix on its open data portal (phoenixopendata.com). The dataset pages and the portal's Terms of Use page (https://www.phoenixopendata.com/pages/terms-of-use) answer automated requests and the user's browser with a browser check, so no license could be read on December 12, 2026; none is recorded in the files.",
 } as const;
 
 /**
