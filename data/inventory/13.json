@@ -1,0 +1,129 @@
+{
+  "placeId": 13,
+  "name": "Georgia",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://open.ga.gov/openga/payment/index",
+      "format": "HTML (web app); ZIP of CSV claimed",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": "FY2015-FY2025 (annual)",
+      "update_frequency": "annual",
+      "notes": "Open Georgia payments by state organization; site says data is updated annually. Disclaimer letter dated 2025-12-30 covers fiscal years ended June 2015 to June 2025. Site description page (/description.html) mentions ZIP/CSV downloads but the links were not found in HTML; check in a browser. Not monthly, so FY2026 payments will not appear until about late 2026/2027."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://opb.georgia.gov/budget-information/budget-documents/appropriations-bills",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (HB 974) and AFY2026 (HB 973) current; prior years back to FY2014",
+      "update_frequency": "annual",
+      "notes": "Appropriations bills as PDFs, e.g. https://opb.georgia.gov/document/appropriations-bills-current-year/hb-974-fy-2027-appropriations-bill/download. Budget in Brief also on OPB (budget-briefs page)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://opb.georgia.gov/budget-information/budget-documents/governors-budget-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "AFY2026/FY2027 report current; prior years from AFY2015",
+      "update_frequency": "annual",
+      "notes": "Governor's Budget Report (https://opb.georgia.gov/document/governors-budget-reports-current-year/afy-2026-fy-2027-governors-budget-report/download). Governor presents in January; Legislature acts January to early April; agency requests are posted at /agency-budget-requests; budget instructions at /budget-instructions."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://open.ga.gov/openga/stHome/acceptDisclaimer",
+      "format": "HTML web app (search)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Salaries & Travel Reimbursement for executive branch personnel by name and title or functional area; bulk download not confirmed."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass; grants likely appear within payment data. Check GOPB/OPB and Georgia Grants Management."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://doas.ga.gov/state-purchasing/statewide-contracts/introduction",
+      "format": "Team Georgia Marketplace (web app)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Statewide Contract Index lives in Team Georgia Marketplace (guest ID posted publicly); not accessed."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Georgia state government does not levy a general property tax (local only). Not applicable at state level."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://gsfic.georgia.gov/",
+      "format": "HTML/PDF",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Georgia State Financing and Investment Commission (200) issues state debt; ACFR statistical section has Ratios of Outstanding Debt. Official statements and ratings not read."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Governor's Office monthly net tax collections press releases and Department of Revenue reports are likely; the sao.georgia.gov monthly-revenue URL guessed returned 404. Not verified."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://sao.georgia.gov/document/document/2025-acfr-21325-securedpdf/download",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-02-11)",
+      "update_frequency": "annual",
+      "notes": "Disclaimer of opinion on business-type activities and Unemployment Compensation Fund. Index at https://sao.georgia.gov/statewide-reporting/acfr"
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://open.ga.gov/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No general open data portal found (data.georgia.gov and opendata.georgia.gov do not resolve). Open Georgia is the transparency site."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://opb.georgia.gov/budget-information/budget-documents/tax-expenditure-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Annual Tax Expenditure Report (FY2027 edition; back to FY2017)."
+    }
+  },
+  "summary": "Georgia publishes annual (not monthly) payments and salaries on Open Georgia plus PDF-only budgets from OPB; only the payments site's ZIP/CSV claim could make anything machine-readable."
+}

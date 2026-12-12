@@ -1,0 +1,155 @@
+{
+  "placeId": 10,
+  "name": "Delaware",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/Government-and-Finance/State-of-Delaware-Checkbook/5s6n-7hpx",
+      "format": "Socrata (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2015-FY2027 (check dates 2014-07-10 to 2026-11-30)",
+      "update_frequency": "monthly",
+      "notes": "Fields: fiscal_year, fiscal_period, department, division, vendor, category, fund_type, check_number, check_date, amount. About 18.4 million rows. API: https://data.delaware.gov/resource/5s6n-7hpx.json (SoQL verified). Richer variant 'Delaware Checkbook Expenditure Details' adds fund, deptid, appropriation, account, program, scheduled code; FY2021-FY2027.",
+      "dataset_ids": [
+        "5s6n-7hpx",
+        "7bip-nb4g"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/resource/2fby-ie7g.json",
+      "format": "Socrata (CSV/JSON/API); also PDF bills at legis.delaware.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2016-present (expense and position budgets)",
+      "update_frequency": "annual (dataset last updated 2025-07-31; check whether FY2027 is loaded)",
+      "notes": "Annual Appropriated Expense and Positions Budgets: fields fiscalyear, budgettype (EXP/POS), deptid, department, apu, ipu, appropriation, fund, amount. FY2027 Operating Budget Act is SB 335 (signed 2026-06-30), PDF.",
+      "dataset_ids": [
+        "2fby-ie7g"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.delaware.gov/budget/fy2027/index.shtml",
+      "format": "HTML plus PDFs",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 posted; FY2028 development page started (budget.delaware.gov/budget/fy2028/index.shtml)",
+      "update_frequency": "annual",
+      "notes": "Governor's recommended operating (SB 225) and bond/capital (HB 275) bills, budget overview, financial summary, public hearing calendar (/budget/fy2027/documents/public-hearing-calendar.pdf). FY2028 page currently has only agency guidelines and a hearing calendar; the Governor's recommendation is expected in January 2027 (timeline from prior cycle, not verified for FY2028)."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "school staff only",
+      "update_frequency": "annual",
+      "notes": "No state-employee pay dataset found in the portal catalog (searches for salary, payroll, employee, positions). The budget dataset 2fby-ie7g includes position (POS) counts by agency and appropriation, usable for headcount. Educator Average Salary (rv4m-vy79) and Educator Salary Distribution (5tvj-rx46) cover school staff only.",
+      "dataset_ids": [
+        "2fby-ie7g",
+        "rv4m-vy79",
+        "5tvj-rx46"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.delaware.gov/resource/7bip-nb4g.json",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2021-FY2027",
+      "update_frequency": "monthly",
+      "notes": "No dedicated state grants dataset found; grants appear as checkbook payments (category field in 5s6n-7hpx). ARP reporting datasets (ee9q-vja8 budgets, e2rw-zi3s expenses) list pandemic-funds awards.",
+      "dataset_ids": [
+        "ee9q-vja8",
+        "e2rw-zi3s"
+      ]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/resource/xxed-9nm8.json",
+      "format": "Socrata (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current and archived contracts",
+      "update_frequency": "weekly (spend monthly)",
+      "notes": "Current Contracts xxed-9nm8 (number, title, agency, UNSPSC, effective/expiration dates, URL), Archived Contracts ey64-me86, Statewide Central Contract Spend sifm-293u and Central Contract Line Item Spend 75y3-eci7 (vendor, total_spend by month). Award dollar values are in the spend datasets, not the contract list. Source portal: https://mmp.delaware.gov/Contracts/",
+      "dataset_ids": [
+        "xxed-9nm8",
+        "ey64-me86",
+        "sifm-293u",
+        "75y3-eci7"
+      ]
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Delaware has no statewide property tax levy; counties and school districts levy it. Not applicable at state level."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://budget.delaware.gov/budget/fy2027/index.shtml",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027",
+      "update_frequency": "annual",
+      "notes": "Governor's recommended Bond and Capital Improvements Budget (HB 275) as PDFs. Debt schedules and ratings are in the ACFR notes; the State Treasurer posts debt and ratings information (not fetched in this pass)."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/resource/it4a-m3yd.json",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2015-FY2027",
+      "update_frequency": "annual/ongoing",
+      "notes": "Revenue by category and fund (general, federal, capital, special) for state organizations including schools and higher education; fields fiscal_year, department, division, category, funds. Archived Revenue vedm-c2pc is the older version. Monthly tax collections by source were not found (Division of Revenue and DEFAC reports not checked).",
+      "dataset_ids": [
+        "it4a-m3yd",
+        "vedm-c2pc"
+      ]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://accountingfiles.delaware.gov/docs/2025acfr.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report dated 2025-12-22); prior years on the same site",
+      "update_frequency": "annual",
+      "notes": "Auditor disclaimed an opinion on business-type activities and the Unemployment Fund."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Catalog API works with domains filter: https://data.delaware.gov/api/catalog/v1?domains=data.delaware.gov&q=..."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.delaware.gov/resource/nurt-5rqw.json",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "State Employee Credit Card Transactions (nurt-5rqw, updated 2026-12-06) and archived version c5fg-t3xx; Delaware Bids contracts at mmp.delaware.gov; DEFAC revenue forecasts (not fetched)."
+    }
+  },
+  "summary": "Delaware has an excellent Socrata checkbook (FY2015-2027, 18 million rows, monthly), machine-readable appropriated budgets and contract spend, but no state-employee payroll dataset."
+}

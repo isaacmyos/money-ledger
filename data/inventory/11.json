@@ -1,0 +1,143 @@
+{
+  "placeId": 11,
+  "name": "District of Columbia",
+  "kind": "state-equivalent",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://opendata.dc.gov/datasets/3ab69ad2cbf049b1851f14cb2fcdd440/about",
+      "format": "ArcGIS Hub / ArcGIS REST (JSON, CSV, GeoJSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "about 6 years (FAQ)",
+      "update_frequency": "daily (latest payments dated one day prior)",
+      "notes": "Payments from PASS: about 1,585,223 records. REST layer: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query (count query verified). Fields: AGENCYCODE, AGENCY_NAME, CONTRACTNUMBER, SUPPLIERNAME, INVOICENUMBER, PONUMBER, VOUCHERNUMBER, VOUCHERAMOUNT, PAYMENTDATE, PAYMENTAMOUNT, FISCALYEAR, PAYMENTTYPE. No object-code field. Page-through limit applies (use resultOffset). Portal UI: https://contracts.ocp.dc.gov/payments/search (CSV export).",
+      "dataset_ids": [
+        "3ab69ad2cbf049b1851f14cb2fcdd440"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://cfo.dc.gov/page/cab-budget",
+      "format": "PDF (text), volumes plus agency chapters",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 approved; prior years back through FY2025 and earlier on same page",
+      "update_frequency": "annual",
+      "notes": "FY2027 approved budget in six volumes plus agency chapters, tables, capital and crosswalks. Agency-level tables are PDF only; no machine-readable budget dataset found on Open Data DC (searched budget, forecast)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://cfo.dc.gov/sites/default/files/dc/sites/ocfo/publication/attachments/as0_ofrm_chapter_2027a_0.pdf",
+      "format": "PDF (text)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 proposed chapters",
+      "update_frequency": "annual",
+      "notes": "Mayor submits the proposed budget to the Council in spring (typically March to April), Council adopts about June to July, then Congress review (timeline from general practice, not verified for FY2028). Proposed and approved documents share cfo.dc.gov/page/cab-budget."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://opendata.dc.gov/datasets/c9a03cab565b44849bcfc57e63fd3591/about",
+      "format": "ArcGIS REST/Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current snapshot",
+      "update_frequency": "periodic (DCHR quarterly)",
+      "notes": "DC Public Employee Salary: 62,201 records; fields JOBTITLE, DESCRSHORT (agency), GRADE, COMPRATE, HIREDATE_STRING, GVT_TYPE_OF_APPT; includes names (we would aggregate by title and agency only). REST: .../Government_Operations/MapServer/35. DCHR also posts quarterly lists at https://dchr.dc.gov/publicbodyinfo.",
+      "dataset_ids": [
+        "c9a03cab565b44849bcfc57e63fd3591"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://opendata.dc.gov/datasets/a7da2b1796bd460a9b421824e6d63e9f",
+      "format": "ArcGIS REST",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only program-specific grant layers found (OVSJG Grant Recipients, DC Main Streets Business Sub Grants, My Out of School Time). No citywide grants dataset found; the Office of Partnerships and Grant Services (opgs.dc.gov) was not checked. Grants also appear in PASS payments.",
+      "dataset_ids": [
+        "a7da2b1796bd460a9b421824e6d63e9f",
+        "75c02ad80c8444a290d0ff1045919204"
+      ]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://opendata.dc.gov/datasets/dc4071b2f5fc47519ead7bc3e90ff180/about",
+      "format": "ArcGIS REST/Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "about 6 years",
+      "update_frequency": "regular",
+      "notes": "Contracts from PASS: 52,475 records; fields include AGENCY_NAME, AWARDDATE, CONTRACTAMOUNT, STARTDATE, ENDDATE, CONTRACTNUMBER, SUPPLIER, TITLE, PROCUREMENTMETHODDESCRIPTION, COMMODITYCODE. REST: .../Government_Operations/MapServer/37. Also Purchase Orders 28fffe702af44277956763e50c35f577 and Solicitations b8b18bf60f214460a827f8da7e28daae. Portal: https://contracts.ocp.dc.gov/contracts/search",
+      "dataset_ids": [
+        "dc4071b2f5fc47519ead7bc3e90ff180",
+        "28fffe702af44277956763e50c35f577"
+      ]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://otr.cfo.dc.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not fetched in this pass. District levies real property tax (rates by class set in annual budget support act); Office of Tax and Revenue publishes rates. Open Data DC has assessment neighborhood layers only."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://cfo.dc.gov/page/cab-budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027-FY2032 capital improvements plan",
+      "update_frequency": "annual",
+      "notes": "Capital Improvements Plan (Volume 6 operating appendices plus capital volumes) on the budget page. Bond ratings and debt schedules not located separately (cfo.dc.gov/page/bond-ratings returned 404); ACFR statistical section has debt tables."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://cfo.dc.gov/page/revenue-reports",
+      "format": "HTML/PDF (page needs JavaScript)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "OCFO Office of Revenue Analysis revenue reports page exists (200) but content is script-driven and was not read; verify in a browser."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://cfo.dc.gov/sites/default/files/dc/sites/ocfo/page_content/attachments/FY%202025%20ACFR%20021826_ADA%20Compliant_Independent%20Auditors%20Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (year ended 2025-09-30; auditor report 2026-01-23)",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata.dc.gov/",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Search API: https://opendata.dc.gov/api/search/v1/collections/dataset/items?q=... (verified). Layers are served from maps2.dcgis.dc.gov REST."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://contracts.ocp.dc.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "OCP Contracts and Procurement Transparency Portal (PASS) with payments, contracts, solicitations; Council budget office (dcbudgetoffice) and Council LIMS not checked."
+    }
+  },
+  "summary": "DC has machine-readable daily vendor payments, contracts and individual salaries via ArcGIS REST, but the approved and proposed budgets are PDF only."
+}

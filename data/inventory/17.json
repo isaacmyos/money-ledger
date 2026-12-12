@@ -1,0 +1,129 @@
+{
+  "placeId": 17,
+  "name": "Illinois",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/find-a-report/payments",
+      "format": "HTML search (Comptroller Vendor Payments)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "last 3 fiscal years (FY2025-FY2027)",
+      "update_frequency": "regular",
+      "notes": "Comptroller's payments search by payee; bulk or API not found (data.illinois.gov catalog search for vendor/salary returned no matching dataset). Related: Accounts Payable Statement and Warrant Inquiry; OpenBook searches contracts."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.illinois.gov/budget-books.html",
+      "format": "Excel (.xlsx/.xls) and PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2013-FY2027 enacted",
+      "update_frequency": "annual",
+      "notes": "FY2027: 'FY26 Final and FY27 Enacted Appropriations by Line Item.xlsx', Table I-A Operating and Capital xlsx, Operating Budget Line Item Detail (xls), Budgeting for Results Detail xlsx, Performance Measure Detail xlsx, Capital Projects List xlsx, plus Budget in Brief PDF and Enacted Financial Walkdown PDF under /content/dam/soi/en/web/budget/documents/budget-book/fy2027-budget/. Earlier years in sibling folders (fy2026-budget, fy16, etc.)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.illinois.gov/budget-books.html",
+      "format": "Excel and PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2027 proposed documents and FY2026 supplemental detail",
+      "update_frequency": "annual",
+      "notes": "Governor's proposal is delivered in the February budget address; GOMB posts proposed operating and capital books and data files; General Assembly passes by May 31 (typical, not verified for FY2028)."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/data-sets-portals/salary-database",
+      "format": "HTML database",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Comptroller's Salary Database lists state employee counts and total pay by agency; job-title detail not verified. Position Classification and Payroll Code Books also published."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked; the Governor's Office of Management and Budget's Illinois Grant Accountability and Transparency Act portal (GATA) at gata.illinois.gov likely lists grants but was not fetched."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/find-a-report/state-contracts",
+      "format": "HTML search",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Comptroller State Contracts search by agency, award and contract type, class; OpenBook also covers contracts."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Illinois does not levy a state property tax; counties and local bodies do. Not applicable at state level."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/find-a-report/special-fiscal-reports",
+      "format": "HTML/PDF",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Comptroller Debt Transparency Report and Special Fiscal Reports pages exist; GOMB capital budget PDF and Capital Projects List xlsx on budget.illinois.gov. Ratings not fetched."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://budget.illinois.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "GOMB monthly budget reports are described on the budget site; not fetched in this pass."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/CAFR/ACFR%20Final%202025%20-%20Bookmarked.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-06-09)",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.illinois.gov/",
+      "format": "Socrata-based catalog",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Socrata API is reachable but the domain-filtered catalog search returned 0 results for 'salary', so the main data lives elsewhere or is sparse; builders should browse in a browser."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/data-sets-portals",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Comptroller data sets and portals: Salary Database, Public Accountability Report, IT Milestone Report, Debt Transparency Report, Warrant Inquiry."
+    }
+  },
+  "summary": "Illinois has machine-readable (Excel) enacted and proposed budgets from GOMB, but checkbook, payroll and contracts are only HTML search tools on the Comptroller site."
+}

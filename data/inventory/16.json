@@ -1,0 +1,129 @@
+{
+  "placeId": 16,
+  "name": "Idaho",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://idaho.opengov.com/transparency-reporting/idaho/2b17eed6-3282-4416-ab38-656795512745/9711ec09-4057-47c6-8ebc-1f27ee4261d3?savedViewId=79113c65-e697-4dd8-a78a-9e92aca0d6d8",
+      "format": "OpenGov transparency report (JS app) with filtered CSV export",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": "July 2019 to present (FY2020-FY2027 to date)",
+      "update_frequency": "regular (data updated 2026-12-10, latest transactions 2026-11-26)",
+      "notes": "Transparent Idaho (State Controller, https://transparent.idaho.gov/state) vendor payments and transactions; no bulk file or documented API found; OpenGov front-end may expose an internal JSON API that a browser session can discover."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://legislature.idaho.gov/lso/bpa/pubs/",
+      "format": "PDF (LSO publications); Budget Dashboard page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current and prior years",
+      "update_frequency": "annual",
+      "notes": "Legislative Services Office Budget and Policy Analysis: Legislative Fiscal Report and budget books; Budget Dashboard at https://legislature.idaho.gov/lso/bpa/budget-dashboard/ (200, contents not parsed). Transparent Idaho also has a Monthly Actuals report against approved budget."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://dfm.idaho.gov/about-budget/agency-budget-requests/",
+      "format": "HTML/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 and FY2028 agency requests listed",
+      "update_frequency": "annual",
+      "notes": "Division of Financial Management posts agency budget requests and the Executive Budget Book (Governor presents in January; session January to about March/April; typical practice)."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://transparent.idaho.gov/state",
+      "format": "OpenGov report (JS)",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Employee Pay Rates report covers over 35,000 state employees; field detail and export not confirmed."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://transparent.idaho.gov/state-agreements-and-contracts",
+      "format": "HTML search",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Search of publicly reported state agreements and contracts by agency, type, date and subject."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Idaho property tax is levied locally; the State Tax Commission publishes levy data (tax.idaho.gov, 200, not read). State does not levy it."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Idaho Housing and Finance Association and State Treasurer debt pages not checked; ACFR has debt notes."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://dfm.idaho.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "DFM publishes monthly General Fund revenue reports (not located/verified in this pass)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.sco.idaho.gov/ViewerFiles/ACFR-Complete-2025/docs/2025-Annual-Comprehensive-Financial-Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-05-21, late)",
+      "update_frequency": "annual",
+      "notes": "Qualified opinions on several opinion units."
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://data.idaho.gov/",
+      "format": "WordPress resource page; GIS hub at gis-idaho.hub.arcgis.com",
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No Socrata catalog API on data.idaho.gov (catalog returned a web page, not JSON). Fiscal data is in Transparent Idaho (OpenGov)."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://legislature.idaho.gov/lso/bpa/budget-dashboard/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "LSO Budget Dashboard."
+    }
+  },
+  "summary": "Idaho's Transparent Idaho (OpenGov) has payments since 2019, pay rates and contracts, all reachable but behind a JavaScript app with filtered CSV export, and its budget documents are PDFs."
+}

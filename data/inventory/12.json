@@ -1,0 +1,129 @@
+{
+  "placeId": 12,
+  "name": "Florida",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://transparencyflorida.gov/Searches/SearchVendors.aspx?FY=27",
+      "format": "HTML (ASP.NET) with per-search Excel export",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2008-09 to FY2026-27 (19 years)",
+      "update_frequency": "nightly",
+      "notes": "Vendor to agency to line item to warrant drill-down; no bulk file or API found. Scraping needs ASP.NET viewstate posts; Download to Excel exports each search. Reports directory (/Reports/) returned 403 to the workspace."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://transparencyflorida.gov/OperatingBudget/Agency.aspx?FY=27",
+      "format": "HTML tables with Excel export (ExportToExcel)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 enacted; earlier years by FY parameter",
+      "update_frequency": "annual",
+      "notes": "Operating budget by agency, program and line item including vetoes. Appropriations bill text at flsenate.gov (e.g. https://www.flsenate.gov/Session/Bill/2026/2500, proposed GAA). Page FY= parameter is a year selector."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.flsenate.gov/Session/Bill/2026/2500",
+      "format": "HTML/PDF bill text",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-27 cycle",
+      "update_frequency": "annual",
+      "notes": "Governor's recommended budget (Executive Office of the Governor, floridabudget.com/flgov.com) is usually released in the winter before the January to March session; the Governor's site paths tried (flgov.com/budget, /eog/budget) returned 404 and floridabudget.com redirects through a script, so the location needs a browser check. Legislative GAA drafts and amendments are on flsenate.gov."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://transparencyflorida.gov/Positions/Positions_Summary.aspx?FY=27",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27",
+      "update_frequency": "annual",
+      "notes": "State Positions: authorized, filled and vacant positions by class title with pay plan and salary ranges (aggregate, no individual names). Individual payroll is not in this view."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://facts.fldfs.com/Search/ContractSearch.aspx",
+      "format": "HTML search",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "FACTS (CFO) searches agency contracts, grant awards and purchase orders; no bulk download found."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://facts.fldfs.com/Search/ContractSearch.aspx",
+      "format": "HTML search",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "FACTS: Florida Accountability Contract Tracking System. Also MyFloridaMarketPlace vendor bid system (not checked). Bulk export not confirmed."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Florida's state government does not levy a general property tax (constitutional exceptions are local). Not applicable at state level."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://edr.state.fl.us/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Division of Bond Finance (sbafla.com/fsb) returned 403 to the workspace; EDR (200) publishes the long-range financial outlook and debt affordability reports. Not read in this pass."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://edr.state.fl.us/Content/revenues/index.cfm",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Florida Office of Economic and Demographic Research (200) publishes general revenue monthly reports and estimating conference results; Department of Revenue data portal at floridarevenue.com/dataportal (200 without www). Formats and dataset URLs not examined."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://myfloridacfo.com/docs-sf/accounting-and-auditing-libraries/reports/florida's-annual-comprehensive-financial-report-(acfr)/state-of-fl-acfr-2025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-02-24)",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion."
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://geodata.floridagio.gov/",
+      "format": "ArcGIS Hub (geospatial only)",
+      "machine_readable": null,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No statewide Socrata or CKAN fiscal open data portal found; fiscal data lives in Transparency Florida and the CFO site. https://www.myfloridacfo.com/division/aa/reports (200) lists accounting reports."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://transparencyflorida.gov/",
+      "format": null,
+      "machine_readable": null,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Quick Facts and budget analyst views; Florida PALM replacement of the state accounting system may freeze data (per CFO contract site note); fldoge.gov did not resolve."
+    }
+  },
+  "summary": "Florida's Transparency Florida site is rich and reachable (payments FY2009-2027, budget, positions) but only as HTML with per-search Excel exports, with no bulk files or API."
+}
