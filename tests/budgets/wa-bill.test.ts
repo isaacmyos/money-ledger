@@ -1,0 +1,178 @@
+// Washington's reader for the omnibus operating appropriations bills (pipeline/budgets/wa/bill.ts):
+// sections and their headings, appropriation blocks and their printed totals, program blocks
+// inside a section, negative appropriations, the Governor's vetoes, page folios, and the count of
+// General Fund—State lines that guards against a line the reader missed. Also the stage alias in
+// pipeline/budgets/wa/aliases.ts and the place file's names.
+import { describe, expect, it } from "vitest";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { programName, sectionName } from "../../pipeline/budgets/wa/53.ts";
+import {
+  blockMismatches,
+  countGeneralFundStateLines,
+  generalFundState,
+  pageFolio,
+  readBill,
+} from "../../pipeline/budgets/wa/bill.ts";
+
+/** A bill page: numbered lines, then the folio footer. */
+const page = (lines: string[], folio: number) =>
+  [
+    ...lines.map((l, i) => `${String(i + 1).padStart(2)}   ${l}`),
+    "",
+    `                                    p. ${folio}                       SB 5167`,
+  ].join("\n");
+
+const PAGE_1 = page(
+  [
+    "    NEW SECTION.    Sec. 101.   FOR THE HOUSE OF REPRESENTATIVES",
+    "General Fund—State Appropriation (FY 2026). . . . . . . . $65,168,000",
+    "General Fund—State Appropriation (FY 2027). . . . . . . . $67,652,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . . $132,820,000",
+    "    NEW   SECTION.     Sec.   102.    FOR    THE   JOINT   LEGISLATIVE AUDIT AND",
+    "REVIEW COMMITTEE",
+    "Performance Audits of Government Account—State",
+    "    Appropriation. . . . . . . . . . . . . . . . . . . .          $13,690,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . .   $13,690,000",
+    "    The appropriations in this section are subject to the following",
+    "conditions and limitations: $300,000 of the general fund—state",
+  ],
+  1,
+);
+
+const PAGE_2 = page(
+  [
+    "    *NEW SECTION.   Sec. 201.   FOR THE DEPARTMENT OF SOCIAL AND HEALTH",
+    "SERVICES—DEVELOPMENTAL DISABILITIES PROGRAM",
+    "    (1) COMMUNITY SERVICES",
+    "General Fund—State Appropriation (FY 2026). . . . . . .  $1,000,000",
+    "General Fund—State Appropriation (FY 2027). . . . . . .  $2,000,000",
+    "General Fund—Federal Appropriation. . . . . . . . . . .  $3,000,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . .  $6,000,000",
+    "    (2) INSTITUTIONAL SERVICES",
+    "General Fund—State Appropriation (FY 2026). . . . . . .    $400,000",
+    "General Fund—State Appropriation (FY 2027). . . . . . .    $500,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . .    $900,000",
+    "    NEW SECTION. Sec. 701. FOR THE OFFICE OF FINANCIAL MANAGEMENT—",
+    "PERSONNEL SERVICES FEE RATE REDUCTION",
+    "General Fund—State Appropriation (FY 2026). . . . . . . .    ($839,000)",
+    "General Fund—State Appropriation (FY 2027). . . . . . . . ($839,000)",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . . ($1,678,000)",
+    "    NEW SECTION. Sec. 702. FOR THE DEPARTMENT OF RETIREMENT SYSTEMS—",
+    "CONTRIBUTIONS TO RETIREMENT SYSTEMS",
+    "    (1) There is appropriated for contributions to the judicial",
+    "retirement system:",
+    "General Fund—State Appropriation (FY 2026). . . . . . . .  $5,700,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . .  $5,800,000",
+    "    NEW SECTION.   Sec. 703.   COMPENSATION AND BENEFITS",
+    "General Fund—State Appropriation (FY 2026). . . . . . . .  $3,038,000",
+    "Recreational Fisheries Enhancement Account—State Appropriation $4,000",
+    "        TOTAL APPROPRIATION. . . . . . . . . . . . . . . .  $3,042,000",
+    "    Sec. 1101. 2024 c 376 s 101 (uncodified) is amended to read as",
+    "follows:",
+    "General Fund—State Appropriation (FY 2025). . . . . . . . $1,000",
+  ],
+  2,
+);
+const VETO =
+  "     *Sec. 201 was partially vetoed. See message at end of chapter.\n     *Sec. 701 was vetoed. See message at end of chapter.";
+const PAGES = [PAGE_1, `${PAGE_2}\n${VETO}`];
+
+describe("Washington operating budget bills", () => {
+  const { sections, folios } = readBill(PAGES);
+  const bySection = (n: number) => sections.find((s) => s.number === n);
+
+  it("reads every appropriation section with its heading, and skips sections that amend a law", () => {
+    expect(sections.map((s) => s.number)).toEqual([101, 102, 201, 701, 702, 703]);
+    expect(bySection(101)?.heading).toBe("FOR THE HOUSE OF REPRESENTATIVES");
+    expect(bySection(102)?.heading).toBe("FOR THE JOINT LEGISLATIVE AUDIT AND REVIEW COMMITTEE");
+    expect(bySection(201)?.heading).toBe(
+      "FOR THE DEPARTMENT OF SOCIAL AND HEALTH SERVICES—DEVELOPMENTAL DISABILITIES PROGRAM",
+    );
+    expect(bySection(703)?.heading).toBe("COMPENSATION AND BENEFITS");
+  });
+
+  it("reads account lines that wrap, and each block's printed total", () => {
+    const block = bySection(102)?.blocks[0];
+    expect(block?.entries).toEqual([
+      {
+        label: "Performance Audits of Government Account—State Appropriation",
+        amount: 13690000,
+        page: 1,
+      },
+    ]);
+    expect(block?.total?.amount).toBe(13690000);
+    expect(bySection(703)?.blocks[0]?.entries.map((e) => e.amount)).toEqual([3038000, 4000]);
+  });
+
+  it("splits a section into its program blocks, and reads negative appropriations", () => {
+    const dd = bySection(201);
+    expect(dd?.blocks.map((b) => b.program)).toEqual([
+      "(1) COMMUNITY SERVICES",
+      "(2) INSTITUTIONAL SERVICES",
+    ]);
+    expect(
+      generalFundState(dd!)
+        .get(2026)
+        ?.map((e) => e.amount),
+    ).toEqual([1000000, 400000]);
+    expect(generalFundState(bySection(701)!).get(2027)?.[0]?.amount).toBe(-839000);
+    expect(bySection(702)?.blocks[0]?.program).toBe(
+      "(1) There is appropriated for contributions to the judicial retirement system:",
+    );
+  });
+
+  it("marks the Governor's vetoes, whole and partial", () => {
+    expect(bySection(201)?.veto).toBe("partial");
+    expect(bySection(701)?.veto).toBe("full");
+    expect(bySection(101)?.veto).toBeNull();
+  });
+
+  it("finds blocks whose lines do not add to the printed total", () => {
+    expect(blockMismatches(sections)).toEqual([
+      { section: 702, block: 0, lines: 5700000, total: 5800000 },
+    ]);
+  });
+
+  it("counts every General Fund—State line the bill prints for a year, read or not", () => {
+    expect(countGeneralFundStateLines(PAGES, 2026)).toBe(6);
+    expect(countGeneralFundStateLines(PAGES, 2025)).toBe(1);
+  });
+
+  it("reads each page's folio from its footer", () => {
+    expect(folios).toEqual(["1", "2"]);
+    expect(pageFolio("no footer here")).toBeNull();
+  });
+
+  it("names sections and programs without the bill's FOR THE", () => {
+    expect(
+      sectionName("FOR THE DEPARTMENT OF SOCIAL AND HEALTH SERVICES—MENTAL HEALTH PROGRAM"),
+    ).toBe("Department of Social and Health Services—Mental Health Program");
+    expect(sectionName("FOR WASHINGTON STATE UNIVERSITY")).toBe("Washington State University");
+    expect(programName("(2) INSTITUTIONAL SERVICES")).toBe("Institutional Services");
+    expect(
+      programName("(3) There is appropriated for contributions to the judicial retirement system:"),
+    ).toBe("judicial retirement system");
+  });
+});
+
+describe("Washington stage alias", () => {
+  it("reads the Governor's bill as introduced as the proposed stage", () => {
+    for (const column of [
+      "SB 5167 as introduced, by request of Office of Financial Management: General Fund—State Appropriation (FY 2026)",
+      "HB 1067 as introduced, by request of Office of Financial Management: General Fund—State Appropriation (FY 2019)",
+      "SB 5092 as introduced, by request of Office of the Governor: General Fund—State Appropriation (FY 2022)",
+    ])
+      expect(aliasStage(column)).toBe("proposed");
+  });
+
+  it("does not match the enacted session law, other accounts, or the bare line", () => {
+    for (const column of [
+      "ESSB 5167, Chapter 424, Laws of 2025: General Fund—State Appropriation (FY 2026)",
+      "ESSB 5167 as introduced, by request of Office of Financial Management: General Fund—State Appropriation (FY 2026)",
+      "SB 5167 as introduced, by request of Office of Financial Management: General Fund—Federal Appropriation",
+      "SB 5167 as introduced, by request of Office of Financial Management: TOTAL APPROPRIATION",
+      "General Fund—State Appropriation (FY 2026)",
+    ])
+      expect(aliasStage(column)).toBeNull();
+  });
+});
