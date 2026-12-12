@@ -61,7 +61,7 @@ export const RULINGS: readonly Ruling[] = [
     "The Expenditures page offers a 'Download full expenditures data' button for the whole fiscal year, which the earlier note missed.",
     {
       url: "https://transparency.arkansas.gov/expenditures.php",
-      note: "The Expenditures page has a 'Download full expenditures data' button that offers the fiscal year's expenditures as CSV or Excel; the FAQ also describes downloads from each page. The file itself wasn't opened (the site's bot check blocked our script).",
+      note: "The Expenditures page has a 'Download full expenditures data' button that offers the fiscal year's expenditures as CSV or Excel, and the FAQ describes downloads from each page. We couldn't open the download itself.",
     },
   ),
 
@@ -179,7 +179,7 @@ export const RULINGS: readonly Ruling[] = [
     "The cited checkbook is spending-only, which doesn't count. The state's Socrata site holds only finance datasets; the Alaska Geoportal is a GIS hub.",
     {
       url: "https://akgeoportal.alaska.gov/",
-      note: "The Alaska Geoportal (gis.data.alaska.gov) is the state's map and GIS data hub. The state's Socrata site (stateofalaska.data.socrata.com) holds only finance datasets such as the checkbook, revenue and debt, which this criterion doesn't count; an open data law was not checked.",
+      note: "The Alaska Geoportal (gis.data.alaska.gov) is the state's map and GIS data hub. The state's Socrata site (stateofalaska.data.socrata.com) holds only finance datasets such as the checkbook, revenue and debt, which this criterion doesn't count; we haven't checked for an open data law.",
     },
   ),
   ...["04", "05", "12", "16", "20", "21", "23", "27", "31", "37", "44", "54"].map((fips) =>
@@ -193,7 +193,7 @@ export const RULINGS: readonly Ruling[] = [
     "c12",
     "The cited Sunshine Portal is a finance transparency site, which doesn't count, and its act is a finance transparency law, not an open data law. Nothing else was checked.",
     {
-      note: "The Sunshine Portal is a finance transparency site created by the Sunshine Portal Transparency Act (NMSA 10-16D-1 et seq.); finance-only sites don't count here, and a general open data portal or open data law was not checked.",
+      note: "The Sunshine Portal is a finance transparency site created by the Sunshine Portal Transparency Act (NMSA 10-16D-1 et seq.), and finance-only sites don't count here; we haven't checked for a general open data portal or open data law yet.",
     },
   ),
   ...["45", "46", "56"].map((fips) =>
@@ -218,6 +218,42 @@ export const RULINGS: readonly Ruling[] = [
     {
       url: "https://opendata.gis.utah.gov/",
       note: "The Utah Geospatial Resource Center runs the state's open data hub of map and GIS datasets (opendata.gis.utah.gov). The former general portal, opendata.utah.gov, says it has been decommissioned, and no open data law was verified.",
+    },
+  ),
+  // QA states-a, Florida row: the warrant pages show payments into mid-November 2026, so the
+  // nightly-update stamp the value was counted from isn't the data's date, and no page gives one.
+  r(
+    "12",
+    3,
+    1,
+    "unknown",
+    "c3",
+    "The pages show payments into mid-November 2026 but give no date the data runs to, so the stamp isn't the data's date.",
+    {
+      note: "The home page says expenditure records are updated nightly, and the current-year warrant pages list payments into mid-November 2026, but no page gives the latest date the data covers; the Chief Financial Officer's separate contract system notes a data freeze for the move to the new accounting system (Florida PALM).",
+    },
+  ),
+  // QA states-a and states-c: a portal we couldn't open can't be confirmed as general-purpose.
+  r(
+    "15",
+    12,
+    "yes",
+    "unknown",
+    "c12",
+    "The portal didn't open, so its contents (general-purpose or finance only) aren't confirmed.",
+    {
+      note: "The State Data Office's site links to the state open data portal at opendata.hawaii.gov, which didn't open for us, so we couldn't confirm what it holds.",
+    },
+  ),
+  r(
+    "47",
+    12,
+    "yes",
+    "unknown",
+    "c12",
+    "The portal didn't open, so its contents (general-purpose or finance only) aren't confirmed.",
+    {
+      note: "The Department of Finance and Administration's page says its budget, positions and debt datasets are on the state's open data portal (data.tn.gov), which didn't open for us, so we couldn't confirm it is a general open data portal.",
     },
   ),
 ];
@@ -257,7 +293,6 @@ export const CURRENCY: Readonly<Record<string, { asOf: string; basis: "data" | "
   "09": { asOf: "2026-12-11", basis: "data" },
   "10": { asOf: "2026-11-30", basis: "data" },
   "11": { asOf: "2026-12-11", basis: "data" },
-  "12": { asOf: "2026-12-11", basis: "stamp" },
   "13": { asOf: "2025-06-30", basis: "data" },
   "16": { asOf: "2026-11-26", basis: "data" },
   "18": { asOf: "2026-12-08", basis: "stamp" },

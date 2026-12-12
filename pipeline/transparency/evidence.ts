@@ -81,6 +81,8 @@ export const evidenceSchema = z.strictObject({
   url: z.string(),
   checked: z.string().regex(DATE),
   note: z.string().min(1),
+  /** For a Volcker Alliance value: what our own later look at the state's pages found. */
+  ownCheck: z.string().min(1).optional(),
   flags: z.array(z.enum(FLAGS)).min(1).optional(),
 });
 

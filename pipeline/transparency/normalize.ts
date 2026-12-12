@@ -159,7 +159,8 @@ function applyAudits(book: Book, fac: FacFile): void {
   }
 }
 
-const UNCHECKED = /^Not checked in this pass/;
+/** A note that records no check of the state's own pages. */
+const UNCHECKED = /^(?:We haven't checked|The Volcker Alliance's study covered)/;
 
 /** Criteria 13-16: Volcker's FY2019 indicators fill what a direct check left unknown. */
 function applyPending(book: Book, pending: PendingFile): void {
@@ -167,10 +168,12 @@ function applyPending(book: Book, pending: PendingFile): void {
     for (const p of entries) {
       const e = book.entry(fips, p.criterion);
       if (e === undefined || e.value !== "unknown") continue;
-      const own = UNCHECKED.test(e.note) ? "" : ` Our own check on ${e.checked}: ${e.note}`;
+      // What our own look found stays beside the Volcker value, not inside its sentence, so the
+      // page can say whose answer it is (QA states-c 4).
+      const own = UNCHECKED.test(e.note) ? {} : { ownCheck: e.note };
       book.set(
         fips,
-        { ...p, note: `${p.note}${own}` },
+        { ...p, ...own },
         "volcker",
         `Unknown after a direct check; the FY2019 indicator was "${p.value}".`,
       );

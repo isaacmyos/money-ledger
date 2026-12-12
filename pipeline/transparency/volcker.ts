@@ -27,18 +27,31 @@ const URL =
   "https://www.volckeralliance.org/sites/default/files/The%20Volcker%20Alliance%20-%20Truth%20and%20Integrity%20in%20State%20Budgeting%20FY%202015-2019%20-%20State%20Budgeting%20Category%20Grades%20and%20Indicator%20Results%20-%20Full%20Data%20Set_0.xlsx";
 const UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
-const EDITION = "2021 edition (Preparing for the Storm), FY2015-2019";
+/** What the state did, in words, when the indicator was followed and when it wasn't. */
+const DID: Record<number, readonly [string, string]> = {
+  13: [
+    "had one website for its budget documents",
+    "had no single website for its budget documents",
+  ],
+  14: ["published debt tables", "did not publish debt tables"],
+  15: [
+    "disclosed the cost of replacing deferred infrastructure",
+    "did not disclose the cost of replacing deferred infrastructure",
+  ],
+  16: ["published a tax expenditure report", "did not publish a tax expenditure report"],
+};
 const CHECKED = new Date().toISOString().slice(0, 10);
 
 /** FIPS files that a browser agent owns; their results go to the pending file. */
 const PENDING_FIPS = new Set(["45", "46", "47", "48", "49", "50", "51", "53", "54", "55", "56"]);
 
-/** Volcker indicator id -> our criterion, with a short plain description for the note. */
-const INDICATORS: Record<number, { criterion: number; what: string }> = {
-  15: { criterion: 13, what: "consolidated budget website" },
-  16: { criterion: 14, what: "debt tables" },
-  17: { criterion: 15, what: "disclosure of deferred infrastructure replacement costs" },
-  18: { criterion: 16, what: "tax expenditure disclosure" },
+/** Volcker indicator id -> our criterion (consolidated budget website, debt tables, deferred
+ *  infrastructure replacement costs, tax expenditures); DID says each in words. */
+const INDICATORS: Record<number, { criterion: number }> = {
+  15: { criterion: 13 },
+  16: { criterion: 14 },
+  17: { criterion: 15 },
+  18: { criterion: 16 },
 };
 
 /** The workbook covers the 50 states, named as census/states.ts names them; DC isn't in it. */
@@ -116,12 +129,11 @@ async function main() {
   let changed = 0;
   for (const { fips, name } of VOLCKER_STATES) {
     const found: Evidence[] = [];
-    for (const [idStr, { criterion, what }] of Object.entries(INDICATORS)) {
+    for (const [idStr, { criterion }] of Object.entries(INDICATORS)) {
       const byYear = credit.get(`${name}|${idStr}`);
       if (!byYear || !byYear.has(2019)) continue;
       const latest = byYear.get(2019)!;
       const years = [...byYear.keys()].sort();
-      const pattern = years.map((y) => `FY${y} ${byYear.get(y) ? "yes" : "no"}`).join(", ");
       const varies = new Set(byYear.values()).size > 1;
       const grade = grades.get(name)?.get(2019);
       found.push({
@@ -129,12 +141,17 @@ async function main() {
         value: latest ? "yes" : "no",
         url: URL,
         checked: CHECKED,
+        // QA states-a and states-c: one plain sentence, no nested parentheses (fiscal 2015 to 2019).
         note:
-          `Volcker Alliance (${EDITION}) scored the state's ${what} indicator ` +
-          `${latest ? "as followed" : "as not followed"} in FY2019` +
-          (varies ? ` (year by year: ${pattern})` : ` (the same in every year, FY2015-2019)`) +
-          (grade ? `; its overall Transparency category grade for FY2019 was ${grade}` : "") +
-          ".",
+          `In its 2021 report, Preparing for the Storm (fiscal 2015 to 2019), the Volcker Alliance found that the state ${DID[criterion]![latest ? 0 : 1]} in fiscal 2019` +
+          (varies
+            ? `; year by year from fiscal 2015 to 2019: ${years.map((y) => (byYear.get(y) ? "yes" : "no")).join(", ")}.`
+            : latest
+              ? ", as in every year from fiscal 2015."
+              : ", or in any year from fiscal 2015.") +
+          (grade
+            ? ` Its overall transparency grade for the state in fiscal 2019 was ${grade}.`
+            : ""),
       });
     }
     if (PENDING_FIPS.has(fips)) {
