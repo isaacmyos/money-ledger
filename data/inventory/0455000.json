@@ -1,0 +1,136 @@
+{
+  "placeId": "0455000",
+  "name": "Phoenix",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.phoenixopendata.com/dataset/city-checkbook",
+      "format": "CSV (one file per month)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Jan 2014 to present (2014-2025 in city-checkbook; 2026 in city-checkbook26)",
+      "update_frequency": "Monthly; Oct 2026 file present",
+      "notes": "Fields: Check/Payment Date, Department, Vendor Name, Commitment Item Name, Invoice Net Amt. CKAN API: /api/3/action/package_show?id=city-checkbook26. No fund or object code, only commitment item.",
+      "dataset_ids": [
+        "city-checkbook",
+        "city-checkbook26"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.phoenix.gov/administration/departments/budget/documents-reports/budget-library.html",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Multiple years in Budget Library",
+      "update_frequency": "Annual",
+      "notes": "Budget Library holds adopted budget books as PDFs; no CSV budget dataset found on phoenixopendata.com (CKAN search for budget returned none). Council budget decision PDF: /content/dam/phoenix/budgetsite/documents/2026-27-City-Council-Budget-Decision.pdf."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.phoenix.gov/administration/departments/budget/annual-budget-process.html",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 (and prior)",
+      "update_frequency": "Annual",
+      "notes": "FY runs Jul-Jun. 2026-27 Trial Budget, City Manager Proposed Budget, multi-year forecast, and 2026-31 Preliminary CIP PDFs under /content/dam/phoenix/budgetsite/documents/. Community budget hearings page and /calendar/budget-events.html list the timeline."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.phoenixopendata.com/dataset/employee-compensation",
+      "format": "CSV (one file per calendar year)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Calendar years 2016-2025",
+      "update_frequency": "Annual (snapshot as of Dec 31)",
+      "notes": "Columns: Name, Benefits Category, Department, Job Title, Compensation (regular, OT, shift, standby, incentive, leave payouts). Individual names present; aggregate only.",
+      "dataset_ids": [
+        "employee-compensation"
+      ]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://www.phoenixopendata.com/dataset/art-grant-funding-allocation",
+      "format": "CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "2020 (stale)",
+      "notes": "Only arts grant allocations; also ARPA funding PDFs (arpa-funding)."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No contract dataset on phoenixopendata.com; procurement is on a separate city system not checked."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked; Phoenix levies a primary property tax, details likely in budget PDFs."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.phoenix.gov/administration/departments/budget/documents-reports/budget-library.html",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-31 Preliminary CIP",
+      "update_frequency": null,
+      "notes": "CIP in PDF; GO bond program page at /administration/departments/budget/general-obligation-bond.html. Debt schedules not found as data."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.phoenix.gov/content/dam/phoenix/budgetsite/documents/2026-27-revenue-report-Month03.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 monthly revenue report",
+      "update_frequency": "Monthly",
+      "notes": "Monthly revenue reports are PDFs on the Budget and Research site."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://www.phoenix.gov/finance",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Finance site reachable; ACFR link not extracted in this pass."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://www.phoenixopendata.com",
+      "format": "CKAN (plus ArcGIS Hub egishub-phoenix.hub.arcgis.com for GIS)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "data.phoenix.gov returned HTTP 426; use www.phoenixopendata.com. CKAN API works."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.phoenix.gov/administration/departments/budget.html",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Truth-in-taxation notices, budget news and ARPA funding reports. Risk Management Claims dataset."
+    }
+  },
+  "summary": "Phoenix has machine-readable monthly checkbook and annual employee compensation CSVs on CKAN; budgets are PDFs."
+}

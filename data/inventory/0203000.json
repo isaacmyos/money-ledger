@@ -1,0 +1,129 @@
+{
+  "placeId": "0203000",
+  "name": "Anchorage",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No checkbook found from the reachable front pages; muni.org subpages (operating budgets, open data, ACFR) returned 403 to the workspace."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.muni.org/Departments/departments/management_budget/operating_budgets/index.php",
+      "format": "HTML/PDF (not confirmed)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "Unknown",
+      "update_frequency": "Annual",
+      "notes": "Budget office pages list Operating Budgets, Capital Budgets (2025 capital budgets page), Utilities and Enterprise Budgets (2027 page exists), bond and proposition fact sheets, mill rate page. Subpages are 403 for the workspace; the index at /Departments/budget loaded. Calendar-year fiscal year."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.muni.org/Departments/budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 proposed",
+      "update_frequency": "Annual (Oct proposal, Dec adoption per charter, not verified)",
+      "notes": "Front page links a press release 'Mayor LaFrance Proposes 2027 Municipal Budget' (link 404'd when re-fetched). Budget Advisory Commission meeting pages exist for 2020-2025."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.muni.org/Departments/departments/human_resources/central_payroll.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Central Payroll page is HR-internal; no public pay data found."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.muni.org/Departments/departments/purchasing/request_for_proposals.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Purchasing RFP page and Muni Vendor Portal (mvp.php) exist; awards not found."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://www.muni.org/Departments/departments/management_budget/moa_average_mill_rate.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "MOA Average Mill Rate page exists (403 on fetch); Anchorage levies property tax."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.muni.org/Departments/departments/management_budget/capital_budgets/2025_capital_budgets.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Capital budgets and Bond and Proposition Fact Sheets pages exist (403 on fetch)."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.muni.org/Departments/departments/finance/controller/controller_acfr.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Controller ACFR page linked from the Finance page; 403 on direct fetch."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data-muniofanchorage.opendata.arcgis.com",
+      "format": "ArcGIS Hub",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Hub search API answered 'private org id not accessible' (401) so catalog could not be read; muni.org/.../records_management/opendata.php is the city's landing page (403)."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Budget office also posts performance measures."
+    }
+  },
+  "summary": "Anchorage's budget office pages exist but most muni.org subpages and its ArcGIS Hub block the workspace, so a browser pass is needed."
+}

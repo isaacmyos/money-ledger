@@ -1,0 +1,129 @@
+{
+  "placeId": "0477000",
+  "name": "Tucson",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "tucsonaz.gov returned 403 to the workspace; gisdata.tucsonaz.gov (ArcGIS Hub) is reachable but its catalog search found no checkbook/vendor/payroll/budget datasets (only a few contract/grant/salary hits whose records could not be parsed)."
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://www.tucsonaz.gov/Departments/Finance/Budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "403 from workspace. FY runs Jul-Jun. Check in a browser."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.tucsonaz.gov/Departments/Budget-and-Internal-Audit",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "403 from workspace; City Manager recommended budget is typically released in spring with adoption in June (not verified)."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not reachable."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://gisdata.tucsonaz.gov",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Reachable, but appears to be GIS-focused; Hub search API: /api/search/v1/collections/dataset/items?q=... (a salary-keyword hit returned 1 record, a contract-keyword search returned 4, not examined)."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Main city site blocked, so transparency or performance portals could not be discovered."
+    }
+  },
+  "summary": "Tucson's main site blocks the workspace (403) and its ArcGIS Hub shows no finance datasets, so everything needs a browser pass."
+}

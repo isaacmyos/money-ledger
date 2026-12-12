@@ -1,0 +1,129 @@
+{
+  "placeId": "0627000",
+  "name": "Fresno",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No checkbook or vendor payment data found on fresno.gov finance pages; data.fresno.gov did not resolve; data-fresno.opendata.arcgis.com is a generic Hub shell."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.fresno.gov/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2024 to FY2027",
+      "update_frequency": "Annual",
+      "notes": "FY2027 Adopted Budget (FY-2027-Adopted-Budget-Web-Version.pdf, Nov 2026), FY2027 Adopted Line-Item Detail PDF (department/fund/account level, large), council motions, RFIs and Exhibit B budget reconciliation resolutions. Master Fee Schedules FY13-26. FY Jul-Jun."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.fresno.gov/finance/budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2024 to FY2027 proposed",
+      "update_frequency": "Annual (posted May)",
+      "notes": "FY2027 Proposed Budget posted May 2026; FY2026, FY2025, FY2024 mayor's proposed PDFs; council motions and RFI status updates (June) give the hearing/adoption timeline; FY2027 adopted via Reso 2026-159."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No payroll or position data found; line-item detail PDF may include position counts."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.fresno.gov/finance/financial-reports/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2025 ACDR",
+      "update_frequency": "Annual",
+      "notes": "Annual Comprehensive Debt Report FY2025 (2024-25-Annual-Comprehensive-Debt-Report-ACDR.pdf); capital projects at https://www.fresno.gov/capitalprojects/."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://www.fresno.gov/finance/financial-reports/",
+      "format": "PDF (monthly)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Monthly reports Nov 2023 to Dec 2025",
+      "update_frequency": "Monthly (lagging)",
+      "notes": "Monthly financial reports include revenue; also AB 2854 economic incentive reports and cash/CD holdings."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.fresno.gov/finance/financial-reports/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CAFR/ACFR 2016 to 2025",
+      "update_frequency": "Annual",
+      "notes": "2025 ACFR: https://www.fresno.gov/wp-content/uploads/2026/06/2025_Fresno-City-of_ACFR_FINAL-Report_-1.pdf"
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://data-fresno.opendata.arcgis.com",
+      "format": "ArcGIS Hub",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Page loads but returned only a generic shell; catalog not discoverable from workspace. data.fresno.gov did not connect."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass."
+    }
+  },
+  "summary": "Fresno has well organized budget, proposed budget, ACFR and debt PDFs but no machine-readable checkbook or payroll found."
+}

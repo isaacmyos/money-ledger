@@ -1,0 +1,149 @@
+{
+  "placeId": "0644000",
+  "name": "Los Angeles",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.lacity.org/d/pggv-e4fn",
+      "format": "Socrata (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018 to present (a few stray older rows)",
+      "update_frequency": "Updated through 2026-12-10 (about weekly)",
+      "notes": "~6.66M rows, 61 columns incl. fiscal year, department name, vendor name, transaction date, dollar amount, fund, account name/code, expenditure type. Powers the Controller's Checkbook LA. SODA API: /resource/pggv-e4fn.json. Controller also runs lacity.spending.socrata.com.",
+      "dataset_ids": [
+        "pggv-e4fn"
+      ]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.lacity.org/d/uyzw-yi8n",
+      "format": "Socrata (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Budget FY1987 to FY2027",
+      "update_frequency": "Updated 2026-12-08",
+      "notes": "City Budget and Expenditures: adopted budget, changes, transfers, total budget, expenditures by department, fund, account. Also Open Budget Appropriations/Revenue 2010-2025 (5242-pnmt, ih6g-qkwz, static since 2024). Narrative budget books are PDFs at cao.lacity.gov/budget.",
+      "dataset_ids": [
+        "uyzw-yi8n",
+        "5242-pnmt",
+        "ih6g-qkwz"
+      ]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://cao.lacity.gov/budget",
+      "format": "PDF / HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Annual",
+      "update_frequency": "Annual",
+      "notes": "Proposed budget books and the Mayor's budget are posted on the CAO site (page reachable but JS/boilerplate heavy; PDF links not extracted). Timeline per City Charter (not verified in this pass): Mayor proposes by April 20, Council adopts by June 1; FY runs Jul-Jun. Also Socrata ej2v-yd79 (ARP proposed 2021-22 only)."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.lacity.org/d/g9h8-fvhu",
+      "format": "Socrata (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Pay years 2017-2026 (2013-2018 legacy: pazn-qyym)",
+      "update_frequency": "Updated 2026-11-25 (bi-weekly per description)",
+      "notes": "City Employee Payroll (Current): department, job title, employment type, regular/overtime/other/total pay, benefit pay, plus gender and ethnicity. Includes Water and Power, Airports, Harbor. Row-level with names, so aggregate by dept/job title only. Also lacity-2.payroll.socrata.com viewer.",
+      "dataset_ids": [
+        "g9h8-fvhu",
+        "pazn-qyym"
+      ]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No city grants-to-organizations dataset found on data.lacity.org in catalog keyword search."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No contract-award dataset found on data.lacity.org by catalog search. Contract awards live in LA's procurement systems (LABAVN/RAMP) not checked here. Checkbook gives payments only."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Property tax is levied by the county, not the city; no city levy dataset found."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://data.lacity.org/d/xexk-jm8j",
+      "format": "Socrata external link (href)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "City of Los Angeles Debt Ratings is a link-type asset. CIP and debt schedules not found as datasets; likely PDFs on cao.lacity.gov.",
+      "dataset_ids": [
+        "xexk-jm8j"
+      ]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.lacity.org/d/ih6g-qkwz",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Open Budget Revenue 2010-2025",
+      "update_frequency": "Static since 2024-04",
+      "notes": "Also controllerdata.lacity.org revenue category and All City Funds (ej7u-di9z). Measure ULA revenue dataset jqan-regh updated 2026-06-09 (monthly-style).",
+      "dataset_ids": [
+        "ih6g-qkwz",
+        "jqan-regh",
+        "ej7u-di9z"
+      ]
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://controller.lacity.gov/reports",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Controller site has a Financials/Reports section; the guessed ACFR landing URL 404'd and /audits/financial-reports returned 500. Builder should locate the ACFR link from controller.lacity.gov/reports."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.lacity.org",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Also controllerdata.lacity.org (Controller data; did not respond from workspace) and lacity.spending.socrata.com / lacity-2.payroll.socrata.com viewers."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://controller.lacity.gov/data",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Controller Data hub with checkbook/payroll/revenue/all-city-funds apps. Also Measure ULA revenue and General Fund revenue (qrkr-kfbh)."
+    }
+  },
+  "summary": "Los Angeles has rich Socrata data for checkbook, adopted budget and payroll on data.lacity.org; proposed budget is PDF-based on the CAO site."
+}
