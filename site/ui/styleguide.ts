@@ -393,7 +393,7 @@ ${section(
   `<div class="sg-stack">
 ${example("Illustrative · of every $100", perHundredBar({ title: `Of every $100 ${STATE} spends`, description: "Fiscal 2024. Six biggest categories, then everything else.", parts: SPENDING }), true)}
 ${example("Illustrative · missing years break the line", trendChart({ id: "sg-trend-gaps", title: "Debt outstanding", description: "End of each fiscal year.", points: series(16_240_000_000, 0.04, [2019, 2020]), valueLabel: "Debt" }), true)}
-${example("Illustrative · huge values", trendChart({ id: "sg-trend-huge", title: "Federal spending", points: series(6_752_000_000_000, 0.05), valueLabel: "Spending", yearLabel: (y) => `FY ${y}` }), true)}
+${example("Illustrative · huge values", trendChart({ id: "sg-trend-huge", title: "Federal spending", points: series(6_752_000_000_000, 0.05), valueLabel: "Spending", yearLabel: (y) => `Fiscal ${y}` }), true)}
 ${example(
   "Illustrative · comparison with a long name and a missing value",
   comparisonBar({

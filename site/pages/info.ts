@@ -83,7 +83,7 @@ ${mappingTable(data)}
 <p>A fiscal year is named for the year it ends. Most states' fiscal 2024 ran July 2023 to June 2024; the federal fiscal year runs October to September. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>
 
 <h2 id="revisions">Revisions</h2>
-<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the record says "Census revised this figure" and gives the other figure. Treasury's monthly figures for the current year can also change in later reports; we update them when Treasury publishes a new one. Notes on earlier years, such as a revision or a change in what Census counts, are listed under the chart they explain, and the years are marked on it.</p>
+<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the page says so under the chart for that measure and gives the revised figure. Treasury's monthly figures for the current year can also change in later reports; we update them when Treasury publishes a new one. Notes on earlier years, such as a revision or a change in what Census counts, are listed under the chart they explain, and the years are marked on it.</p>
 
 <h2 id="federal">Federal money in the states</h2>
 <p>These figures come from USAspending and cover federal fiscal 2025. Three things to keep in mind:</p>
