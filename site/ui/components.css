@@ -1393,9 +1393,33 @@ html:not(.js) .js-only {
   outline-offset: 6px;
 }
 
+/* The value labels get a gutter of their own, sized by the build to the longest label, so the
+   line never runs through them. The plot takes the rest of the width. */
+.chart {
+  --chart-gutter: 3.5rem;
+}
+
+.chart--gutter-s {
+  --chart-gutter: 2.75rem;
+}
+
+.chart--gutter-l {
+  --chart-gutter: 4.5rem;
+}
+
+.chart-ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--chart-gutter);
+  overflow: visible;
+}
+
 .chart-svg {
   display: block;
   overflow: visible;
+  width: calc(100% - var(--chart-gutter));
+  margin-left: var(--chart-gutter);
 }
 
 .grid {
@@ -1411,10 +1435,6 @@ html:not(.js) .js-only {
 .tick {
   fill: var(--ink-2);
   font-size: var(--text-12);
-  paint-order: stroke;
-  stroke: var(--gap-color);
-  stroke-width: 3px;
-  stroke-linejoin: round;
 }
 
 .line {

@@ -1,9 +1,10 @@
 // A line over the years, drawn in SVG on an exact zero-based scale, with a table of the same
 // numbers one tap away. Missing years break the line; they never drop it to zero.
 //
-// Layout trick: the outer SVG is 100% wide with a fixed pixel height, and every x position is a
-// percentage, so text never stretches. Only the line itself sits in an inner SVG that stretches
-// horizontally, with non-scaling strokes. No inline styles are needed, which the site's
+// Layout trick: the plot SVG has a fixed pixel height and every x position in it is a percentage,
+// so text never stretches. Only the line itself sits in an inner SVG that stretches horizontally,
+// with non-scaling strokes. The value labels sit in their own narrow SVG in a gutter to the left,
+// so the line never runs through them. No inline styles are needed, which the site's
 // Content-Security-Policy requires.
 import type { Amount } from "../../../schema/types.ts";
 import { money, show, surfaceText } from "../format.ts";
@@ -72,6 +73,25 @@ function segments(points: readonly Plotted[]): Plotted[][] {
   return runs;
 }
 
+/** Every year from the first to the last; a year with no point at all is a gap, never skipped over. */
+function everyYear(points: readonly TrendPoint[]): TrendPoint[] {
+  const sorted = [...points].sort((a, b) => a.year - b.year);
+  const first = sorted[0]?.year;
+  const last = sorted.at(-1)?.year;
+  if (first === undefined || last === undefined) return sorted;
+  const byYear = new Map(sorted.map((pt) => [pt.year, pt]));
+  return Array.from(
+    { length: last - first + 1 },
+    (_, i) => byYear.get(first + i) ?? { year: first + i, amount: { kind: "not_reported" } },
+  );
+}
+
+/** Gutter widths for the value labels, by the longest label: "$0" … "$15,000" … "-$150,000". */
+export function gutterClass(labels: readonly string[]): string {
+  const longest = Math.max(0, ...labels.map((l) => l.length));
+  return longest <= 4 ? "chart--gutter-s" : longest <= 7 ? "chart--gutter-m" : "chart--gutter-l";
+}
+
 function listYears(years: readonly string[]): string {
   return years.length === 1
     ? (years[0] ?? "")
@@ -99,7 +119,7 @@ function missingNote(points: readonly TrendPoint[], yearLabel: (y: number) => st
 
 export function trendChart(p: TrendChartProps): string {
   const yearLabel = p.yearLabel ?? ((y: number) => String(y));
-  const sorted = [...p.points].sort((a, b) => a.year - b.year);
+  const sorted = everyYear(p.points);
   const values = sorted.flatMap((pt) => (pt.amount.kind === "value" ? [pt.amount.amount] : []));
   if (values.length === 0) throw new RangeError(`"${p.title}" has no values to draw`);
   const first = sorted[0]?.year ?? 0;
@@ -123,9 +143,13 @@ export function trendChart(p: TrendChartProps): string {
       return `<line class="${cx("grid", t === 0 && "grid--zero")}" x1="0" x2="100%" y1="${y}" y2="${y}"/>`;
     })
     .join("");
-  // Value labels are drawn after the line, so their halo keeps them readable where it crosses.
+  // Value labels sit in the gutter, right-aligned and centered on their grid line.
+  const tickTexts = scale.ticks.map((t) => money(t));
   const tickLabels = scale.ticks
-    .map((t) => `<text class="tick" x="0" y="${num(yOf(t) - 6)}">${esc(money(t))}</text>`)
+    .map(
+      (t, i) =>
+        `<text class="tick" x="100%" dx="-8" y="${num(yOf(t) + 4)}" text-anchor="end">${esc(tickTexts[i] ?? "")}</text>`,
+    )
     .join("");
   const years = labelledYears(first, last)
     .map((y) => {
@@ -191,11 +215,12 @@ export function trendChart(p: TrendChartProps): string {
 <div class="block-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}</div>
 <div class="toggle js-only" role="group" aria-label="Show as"><button type="button" data-show="chart" aria-pressed="true">Chart</button><button type="button" data-show="table" aria-pressed="false">Table</button></div>
 </figcaption>
-<div class="chart" role="group" tabindex="0" aria-label="${esc(`${summary} Use the arrow keys to read each year, or switch to the table.`)}" data-readings="${esc(JSON.stringify(readings))}">
+<div class="chart ${gutterClass(tickTexts)}" role="group" tabindex="0" aria-label="${esc(`${summary} Use the arrow keys to read each year, or switch to the table.`)}" data-readings="${esc(JSON.stringify(readings))}">
+<svg class="chart-ticks" width="1" height="${height}" aria-hidden="true">${tickLabels}</svg>
 <svg class="chart-svg" width="100%" height="${height}" role="img" aria-label="${esc(summary)}">
 ${grid}${years}
 <svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible">${paths}</svg>
-${tickLabels}${lone}${endMark}
+${lone}${endMark}
 <line class="cross" x1="0" x2="0" y1="${TOP}" y2="${TOP + PLOT_HEIGHT}"/><circle class="cross-dot" cx="0" cy="0" r="4"/>
 </svg>
 <div class="readout" aria-live="polite"></div>

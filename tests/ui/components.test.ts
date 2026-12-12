@@ -175,6 +175,38 @@ describe("missing data never renders as zero", () => {
     );
     expect(html).toContain("No figure reported for 2020");
   });
+  it("trend charts treat a year missing from the series as a gap, not a straight line", () => {
+    const points = [2012, 2013, 2016, 2017].map((year) => ({ year, amount: v(year * 10) }));
+    const html = trendChart({ id: "t", title: "Spending", points, valueLabel: "Spending" });
+    expect(html.match(/<path class="line"/g)).toHaveLength(2);
+    expect(html).toContain("No figure reported for 2014 and 2015");
+    expect(html).toContain(
+      '<tr><th scope="row">2014</th><td><span class="muted">Not reported</span></td></tr>',
+    );
+  });
+});
+
+describe("trend chart value labels", () => {
+  const html = trendChart({
+    id: "t",
+    title: "Spending",
+    points: [2020, 2021, 2022].map((year) => ({ year, amount: v(40_000_000_000 + year) })),
+    valueLabel: "Spending",
+  });
+  it("sit in their own gutter, outside the plot the line is drawn in", () => {
+    const ticks = /<svg class="chart-ticks"[^>]*>([\s\S]*?)<\/svg>/.exec(html)?.[1] ?? "";
+    const plot = /<svg class="chart-svg"[\s\S]*$/.exec(html)?.[0] ?? "";
+    expect(ticks).toContain("$40B");
+    expect(ticks).toContain('text-anchor="end"');
+    expect(plot).not.toMatch(/<text class="tick"[^>]*>\$/);
+    expect(html).toMatch(/class="chart chart--gutter-[sml]"/);
+  });
+  it("size the gutter to the longest label", async () => {
+    const { gutterClass } = await import("../../site/ui/components/trend-chart.ts");
+    expect(gutterClass(["$0", "$80B"])).toBe("chart--gutter-s");
+    expect(gutterClass(["$0", "$15,000"])).toBe("chart--gutter-m");
+    expect(gutterClass(["-$150,000"])).toBe("chart--gutter-l");
+  });
 });
 
 describe("splitTop", () => {

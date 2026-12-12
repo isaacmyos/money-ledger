@@ -156,9 +156,12 @@ function initChart(chart: HTMLElement): void {
     label.textContent = r.label;
     readout.replaceChildren(value, label);
     chart.classList.add("is-reading");
+    // The plot sits right of the value-label gutter, so place the readout over the plot's own x.
     const width = chart.clientWidth;
+    const plot = svg.getBoundingClientRect();
+    const at = plot.left - chart.getBoundingClientRect().left + r.x * plot.width;
     const half = readout.offsetWidth / 2;
-    readout.style.left = `${Math.round(Math.min(Math.max(r.x * width, half), width - half))}px`;
+    readout.style.left = `${Math.round(Math.min(Math.max(at, half), width - half))}px`;
     if (announce) live.textContent = `${r.label}: ${r.value}`;
   };
   const hide = () => chart.classList.remove("is-reading");
