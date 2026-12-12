@@ -16,6 +16,8 @@ export const PLOT_HEIGHT = 200;
 const TOP = 28; // room for the end label above the highest point
 const AXIS = 32; // room for year labels below
 const INNER_WIDTH = 1000;
+/** The share of the plot's width an end label covers, at most, on a phone. */
+const LABEL_ZONE = 0.2;
 
 export interface TrendPoint {
   year: number;
@@ -90,6 +92,21 @@ function everyYear(points: readonly TrendPoint[]): TrendPoint[] {
 export function gutterClass(labels: readonly string[]): string {
   const longest = Math.max(0, ...labels.map((l) => l.length));
   return longest <= 4 ? "chart--gutter-s" : longest <= 7 ? "chart--gutter-m" : "chart--gutter-l";
+}
+
+/**
+ * The line's heights (y) from x0 up to the last point: every point in that stretch, plus where
+ * the line crosses x0 itself, so a long segment entering the stretch counts too.
+ */
+function lineHeightsFrom(points: readonly Plotted[], x0: number, end: Plotted): number[] {
+  const drawn = points.filter((pt): pt is Plotted & { y: number } => pt.y !== null);
+  const heights = drawn.filter((pt) => pt !== end && pt.x >= x0).map((pt) => pt.y);
+  const after = drawn.findIndex((pt) => pt.x >= x0);
+  const a = drawn[after - 1];
+  const b = drawn[after];
+  if (a !== undefined && b !== undefined && b.year === a.year + 1 && b.x > a.x)
+    heights.push(a.y + ((b.y - a.y) * (x0 - a.x)) / (b.x - a.x));
+  return heights;
 }
 
 function listYears(years: readonly string[]): string {
@@ -179,11 +196,17 @@ export function trendChart(p: TrendChartProps): string {
     )
     .join("");
   const end = [...plotted].reverse().find((pt) => pt.value !== null);
-  // The end label goes above the last point, unless the line comes down into it from above: then
-  // the line would run through the label, so it goes below (when there is room above the axis).
-  const before = end === undefined ? undefined : plotted[plotted.indexOf(end) - 1];
+  // The end label goes above the last point, unless the line passes above the point in the
+  // stretch the label covers (the last fifth of the width, roughly a label's length on a phone):
+  // then the line would run through it, so it goes below, when nothing there is below the point
+  // and there is room above the axis.
+  const endY = end?.y ?? null;
+  const zone = end === undefined ? [] : lineHeightsFrom(plotted, end.x - LABEL_ZONE, end);
   const fromAbove =
-    end?.y != null && before?.y != null && before.y < end.y - 4 && end.y + 26 < TOP + PLOT_HEIGHT;
+    endY !== null &&
+    zone.some((y) => y < endY - 6) &&
+    !zone.some((y) => y > endY + 6) &&
+    endY + 26 < TOP + PLOT_HEIGHT;
   const endMark =
     end === undefined || end.value === null || end.y === null
       ? ""

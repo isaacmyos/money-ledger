@@ -245,6 +245,10 @@ describe("trend chart end label", () => {
     const html = chart([380, 400, 250]);
     expect(labelY(html)).toBeGreaterThan(endY(html));
   });
+  it("also moves below a drop just before a flat last year (the label's whole width counts)", () => {
+    const html = chart([300, 320, 310, 330, 320, 300, 310, 320, 400, 250, 252]);
+    expect(labelY(html)).toBeGreaterThan(endY(html));
+  });
 });
 
 describe("tap targets", () => {
