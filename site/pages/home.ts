@@ -1,22 +1,29 @@
-// The home page: what the site is in one sentence, a search, the national picture in three
-// numbers, the map, and the way into comparing.
+// The home page (redesign §6): a hero card with the national total, the headline, search and the
+// map of every state; the national figures as KPI tiles, each for its own year; link cards to
+// compare, transparency and audits; every state; and how to read the site.
 import type { IndexEntry } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
-import { linkList, searchField, section } from "../ui/components/layout.ts";
+import { card, grid, kpis, linkCard, note, stack, type Kpi } from "../ui/components/kit.ts";
+import { linkList, searchField } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
-import { statCard } from "../ui/components/stat-card.ts";
+import { figure } from "../ui/figure.ts";
 import { date, fiscalYear, money, show } from "../ui/format.ts";
+import { esc } from "../ui/html.ts";
 import { buckets } from "./buckets.ts";
 import { cities, federalFile, series, states, value, type SiteData } from "./data.ts";
 import { comparePath } from "./neighbors.ts";
 import { headline } from "./place.ts";
-import { chip, chips, sourceChip } from "./receipts.ts";
+import { chip, chips, receiptRows, sourceRows } from "./receipts.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
-function nationalPicture(data: SiteData): string {
-  const cards: string[] = [];
+/** The home page's figures, each for its own latest year (redesign §6). */
+function nationalKpis(data: SiteData): {
+  tiles: Kpi[];
+  sl: { sum: number; year: number; count: number } | null;
+} {
+  const tiles: Kpi[] = [];
   const us = federalFile(data);
   const federal =
     us === undefined
@@ -26,19 +33,13 @@ function nationalPicture(data: SiteData): string {
           .at(-1);
   if (federal !== undefined) {
     const label = fiscalYear(federal.fiscalYear, FEDERAL_FY);
-    cards.push(
-      statCard({
-        title: "Federal government spent",
-        figures: [
-          {
-            label: `Net outlays, ${label}`,
-            display: show(federal.spending.total),
-            exactLabel: `Federal net outlays, ${label}`,
-          },
-        ],
-        receipt: chip(data, federal, "spending.total", `Federal net outlays, ${label}`),
-      }),
-    );
+    tiles.push({
+      display: show(federal.spending.total),
+      label: `Federal government spent, ${label}`,
+      exactLabel: `Federal net outlays, ${label}`,
+      receipt: receiptRows(data, federal, "spending.total"),
+      accent: true,
+    });
   }
   // State and local spending in every state, same fiscal year, added up: Census's own measure,
   // one scope, one year, so the sum is meaningful.
@@ -49,54 +50,41 @@ function nationalPicture(data: SiteData): string {
     series(s, "state_and_local").filter((r) => r.fiscalYear === year),
   );
   const amounts = records.map((r) => value(r.spending.total));
+  let sl: { sum: number; year: number; count: number } | null = null;
   if (records.length > 0 && amounts.every((a) => a !== null)) {
     const sum = amounts.reduce<number>((a, b) => a + (b ?? 0), 0);
+    sl = { sum, year, count: records.length };
     const sourceId = records[0]?.receipts["spending.total"]?.sourceId ?? "";
-    cards.push(
-      statCard({
-        title: "State and local governments spent",
-        figures: [
-          {
-            label: `All ${records.length === 51 ? "50 states and DC" : `${records.length} states`}, ${fiscalYear(year, { startMonth: 7, endMonth: 6 })}`,
-            display: show({ kind: "value", amount: sum }),
-            exactLabel: `State and local general spending, all states, fiscal ${year}`,
-          },
-        ],
-        receipt: sourceChip(
-          data,
-          sourceId,
-          `State and local spending, fiscal ${year}`,
-          records[0]?.receipts["spending.total"]?.items ?? [],
-          `The sum of ${records.length} state-and-local general expenditure figures for fiscal ${year}, one per state and DC.`,
-        ),
-      }),
-    );
+    tiles.push({
+      display: show({ kind: "value", amount: sum }),
+      label: `State and local governments spent, ${fiscalYear(year, { startMonth: 7, endMonth: 6 })}`,
+      exactLabel: `State and local general spending, all states, fiscal ${year}`,
+      receipt: sourceRows(
+        data,
+        sourceId,
+        records[0]?.receipts["spending.total"]?.items ?? [],
+        `The sum of ${records.length} state-and-local general expenditure figures for fiscal ${year}, one per state and DC.`,
+      ),
+    });
   }
   if (federal !== undefined && federal.debtOutstanding.kind === "value") {
     const asOf = data.federal.summary?.years.find((y) => y.fiscalYear === federal.fiscalYear)
       ?.debtHeldByPublic.asOf;
     const when = asOf === undefined ? `end of fiscal ${federal.fiscalYear}` : date(asOf);
-    cards.push(
-      statCard({
-        title: "Federal debt held by the public",
-        figures: [
-          {
-            label: `On ${when}`,
-            display: show(federal.debtOutstanding),
-            exactLabel: `Federal debt held by the public, ${when}`,
-          },
-        ],
-        receipt: chip(data, federal, "debtOutstanding", `Federal debt held by the public, ${when}`),
-      }),
-    );
+    tiles.push({
+      display: show(federal.debtOutstanding),
+      label: `Federal debt held by the public, ${when}`,
+      exactLabel: `Federal debt held by the public, ${when}`,
+      receipt: receiptRows(data, federal, "debtOutstanding"),
+    });
   }
-  return section({
-    id: "national",
-    title: "The national picture",
-    intro:
-      "Each figure is for its own latest year. Tap a number for the exact amount, or the chip for its source.",
-    body: `<div class="cards">${cards.join("")}</div>`,
+  tiles.push({
+    display: show({ kind: "value", amount: data.places.length }, "count"),
+    label: "Places on this site",
+    exactLabel: "Places on this site",
+    sub: `<a href="/places/">Every state and city</a>`,
   });
+  return { tiles, sl };
 }
 
 /** States side by side use state and local together: the only fair comparison, whoever runs what. */
@@ -138,54 +126,93 @@ function map(data: SiteData): string {
       sortValue: each ?? undefined,
     };
   }
-  return section({
-    id: "map",
-    title: "State by state",
-    intro: `What state and local governments together spent per resident in fiscal ${year}. Tap a state for the full picture.`,
-    body: usMap({
-      id: "home-map",
+  return `<div id="map">${usMap({
+    id: "home-map",
+    title: `State and local spending per resident, fiscal ${year}`,
+    description:
+      "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.",
+    receipt,
+    values,
+    legend: {
       title: `State and local spending per resident, fiscal ${year}`,
-      description:
-        "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.",
-      receipt,
-      values,
-      legend: {
-        title: `State and local spending per resident, fiscal ${year}`,
-        buckets: groups.labels,
-      },
-      valueLabel: "Spending per resident",
-      level: 3,
-    }),
-  });
+      buckets: groups.labels,
+    },
+    valueLabel: "Spending per resident",
+    level: 2,
+  })}</div>`;
 }
 
 export function renderHome(data: SiteData, index: readonly IndexEntry[]): string {
   const names = index.filter((e) => e.kind !== "federal").map((e) => e.name);
   const hasCities = cities(data).length > 0;
   const stateLinks = states(data).map((s) => ({ label: s.place.name, href: `/${s.place.slug}/` }));
-  const body = `<header class="intro home-intro">
-<h1 class="intro-title">Where public money comes from, and where it goes</h1>
-<p class="intro-lede">A nonpartisan record of how the federal government, every state${hasCities ? " and the largest cities" : ""} raise and spend public money. Every number links to its official source.</p>
+  const { tiles, sl } = nationalKpis(data);
+  const us = federalFile(data);
+  const fedLatest =
+    us === undefined
+      ? undefined
+      : series(us, "federal")
+          .filter((r) => r.spending.total.kind === "value")
+          .at(-1);
+  const fedWords =
+    fedLatest?.spending.total.kind === "value"
+      ? `The federal government spent ${money(fedLatest.spending.total.amount, { words: true })} in ${fiscalYear(fedLatest.fiscalYear, FEDERAL_FY)}`
+      : "";
+  const slWords =
+    sl === null
+      ? ""
+      : `state and local governments ${money(sl.sum, { words: true })} in fiscal ${sl.year}`;
+  const heroCard = `<section class="card hero home-hero" aria-labelledby="hero-title">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="hero-body"><div class="hero-text">
+<p class="eyebrow"><span class="dot" aria-hidden="true"></span>${sl === null ? "Every state" : `All ${sl.count === 51 ? "50 states and DC" : `${sl.count} states`} · fiscal ${sl.year}`}</p>
+${sl === null ? "" : `<p class="hero-num">${figure({ display: show({ kind: "value", amount: sl.sum }), label: `State and local general spending, all states, fiscal ${sl.year}`, size: "hero-num" })}</p>`}
+<h1 class="hero-title" id="hero-title">Where public money comes from, and where it goes</h1>
+<p class="hero-detail">${esc([fedWords, slWords].filter((w) => w !== "").join(", and "))}${fedWords === "" && slWords === "" ? "" : "."} Each figure keeps its own year; they're never added.</p>
+</div>
 ${searchField({ id: "home-search", label: hasCities ? "Find a state or city" : "Find a state", placeholder: hasCities ? "Minnesota, Chicago…" : "Minnesota, Texas…", action: "/places/", suggestions: names })}
-</header>
-${nationalPicture(data)}
-${map(data)}
-${section({
-  id: "compare",
-  title: "Compare states",
-  intro: "Spending per resident, side by side, for the same year and the same governments.",
-  body: `${linkList({
-    items: [
-      { label: "Minnesota and Wisconsin", href: comparePath(["mn", "wi"]) },
-      { label: "California and Texas", href: comparePath(["ca", "tx"]) },
-      { label: "Florida and New York", href: comparePath(["fl", "ny"]) },
-      { label: "Pick any states", href: "/compare/" },
-    ],
-    label: "Comparisons",
-  })}`,
-})}
-${section({ id: "all", title: "Every state", body: linkList({ items: [{ label: "Federal government", href: "/federal/" }, ...stateLinks], short: true, label: "Every state" }) })}
-${section({ id: "about-site", title: "How to read this site", body: `<p class="section-intro">We show what governments reported to the Census Bureau, the Treasury and USAspending, and how we counted it. Missing figures say so; they are never shown as zero. <a href="/methods/">Read how we count</a>.</p>` })}`;
+</div>
+<div class="hero-chart"><div class="fig-panel">${map(data)}</div></div>
+</section>`;
+  const body = `${heroCard}
+${stack(
+  kpis("The national picture: each figure for its own latest year", tiles),
+  grid(
+    3,
+    linkCard({
+      href: comparePath(["mn", "wi"]),
+      eyebrow: "Compare states",
+      big: "Side by side",
+      text: 'Spending per resident for the same year and the same governments. <span class="lk-more">Minnesota and Wisconsin, California and Texas, or any states</span>',
+    }),
+    linkCard({
+      href: "/transparency/",
+      eyebrow: "Transparency",
+      big: "16 criteria",
+      text: "What each state publishes about its money, with the evidence for every answer",
+    }),
+    linkCard({
+      href: "/audit-findings/",
+      eyebrow: "What auditors found",
+      big: "Single audits",
+      text: "Findings in the federal single audits of every state and city here",
+    }),
+  ),
+  card({
+    id: "all",
+    title: "Every state",
+    body: linkList({
+      items: [{ label: "Federal government", href: "/federal/" }, ...stateLinks],
+      short: true,
+      label: "Every state",
+    }),
+  }),
+  note(
+    `<p>We show what governments reported to the Census Bureau, the Treasury and USAspending, and how we counted it. Missing figures say so; they are never shown as zero. Tap any number for its exact value and source. <a href="/methods/">Read how we count</a>.</p>`,
+    "How to read this site",
+    2,
+  ),
+)}`;
   return page({
     title: "Every Tax Dollar",
     description:

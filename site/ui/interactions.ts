@@ -397,9 +397,14 @@ function initChart(chart: HTMLElement): void {
 // JavaScript the form still submits and the full list shows. "?q=" fills the field; a search that
 // matches exactly one place goes straight to it.
 function initFilter(input: HTMLInputElement): void {
-  const list = document.getElementById(input.dataset["filter"] ?? "");
-  if (list === null) return;
-  const rows = [...list.querySelectorAll<HTMLElement>("li")];
+  // One list, or several by id ("places places-cities"); the first names the status and empty ids.
+  const lists = (input.dataset["filter"] ?? "")
+    .split(/\s+/)
+    .map((id) => document.getElementById(id))
+    .filter((l): l is HTMLElement => l !== null);
+  const list = lists[0];
+  if (list === undefined) return;
+  const rows = lists.flatMap((l) => [...l.querySelectorAll<HTMLElement>("li")]);
   const empty = document.getElementById(`${list.id}-empty`);
   const status = document.getElementById(`${list.id}-status`);
   const visible = () => rows.filter((row) => !row.hidden);
@@ -418,7 +423,8 @@ function initFilter(input: HTMLInputElement): void {
     const rows = visible();
     const words = input.value.trim().toLowerCase();
     const exact = rows.find(
-      (row) => row.querySelector(".link-label")?.textContent?.trim().toLowerCase() === words,
+      (row) =>
+        row.querySelector(".link-label, .kid-name")?.textContent?.trim().toLowerCase() === words,
     );
     const row = exact ?? (rows.length === 1 ? rows[0] : undefined);
     return row?.querySelector("a") ?? null;
