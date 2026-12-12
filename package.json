@@ -1,0 +1,35 @@
+{
+  "name": "money-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsx site/build.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit && eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "e2e": "playwright test",
+    "pipeline:census": "tsx pipeline/census/run.ts",
+    "pipeline:federal": "tsx pipeline/federal/run.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
