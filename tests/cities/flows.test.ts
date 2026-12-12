@@ -16,7 +16,12 @@ import { sha256Hex } from "../../pipeline/lib/hash.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import { STATES } from "../../pipeline/census/states.ts";
-import { normalizeName, STATE_CAPITALS } from "../../pipeline/flows/recipients.ts";
+import {
+  isCityDepartment,
+  isSeparateBody,
+  normalizeName,
+  STATE_CAPITALS,
+} from "../../pipeline/flows/recipients.ts";
 
 /** The recipient-name abbreviations pipeline/flows/run.ts accepts. */
 const ABBREVIATIONS: Record<string, string[]> = {
@@ -188,5 +193,48 @@ describe("New York City flows (review M5)", () => {
       );
       expect(centsToDollars(cents), type).toBe(nyc.file.byType[type]);
     }
+  });
+});
+
+describe("who counts as the city government (review round 2, R2-I6 and R2-M1)", () => {
+  const recipientsOf = (id: string) =>
+    flows
+      .find((f) => f.city.id === id)!
+      .file.byRecipient!.cityGovernmentRecipients.map((r) => r.name);
+
+  it("names a city department written 'NYC ...' or 'New York City Department of ...'", () => {
+    expect(isCityDepartment("NYC CONSUMER AFFAIRS DEPT", ["NEW YORK CITY", "NYC"])).toBe(true);
+    expect(
+      isCityDepartment("NEW YORK CITY DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES", [
+        "NEW YORK CITY",
+        "NYC",
+      ]),
+    ).toBe(true);
+    for (const separate of [
+      "NEW YORK CITY HOUSING AUTHORITY",
+      "NYC HEALTH + HOSPITALS",
+      "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
+      "NEW YORK CITY TRANSIT",
+    ])
+      expect(isCityDepartment(separate, ["NEW YORK CITY", "NYC"]), separate).toBe(false);
+    const nyc = recipientsOf("3651000");
+    expect(nyc).toContain("NYC CONSUMER AFFAIRS DEPT");
+    expect(nyc).toContain("NEW YORK CITY DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES");
+  });
+
+  it("never counts a hospital, housing authority, firm or trust as the city government", () => {
+    for (const name of [
+      "BANNER-UNIVERSITY MEDICAL CENTER TUCSON CAMPUS LLC",
+      "BURLINGTON HOUSING AUTHORITY",
+      "CITY OF PHILADELPHIA TRUSTEE UNDER THE WILL OF JAMES WILLS",
+    ])
+      expect(isSeparateBody(name), name).toBe(true);
+    expect(isSeparateBody("CITY OF PHOENIX AVIATION DEPARTMENT")).toBe(false);
+    for (const { file } of flows)
+      for (const r of file.byRecipient?.cityGovernmentRecipients ?? [])
+        expect(isSeparateBody(r.name), r.name).toBe(false);
+    expect(
+      flows.find((f) => f.city.id === "0477000")!.file.byRecipient!.cityGovernmentUeis,
+    ).not.toContain("Q6HJMJLAGKZ6");
   });
 });

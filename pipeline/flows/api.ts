@@ -143,17 +143,18 @@ export async function recipients(
 const profileResponse = z.object({
   uei: z.string().nullable(),
   parent_uei: z.string().nullable(),
+  parent_name: z.string().nullable().optional(),
 });
 
-/** A recipient's own UEI and its parent's UEI in SAM's hierarchy, from its USAspending profile. */
+/** A recipient's own UEI and its parent's UEI and name in SAM's hierarchy, from its USAspending profile. */
 export async function recipientParent(
   ctx: FlowsContext,
   recipientId: string,
   label: string,
-): Promise<{ uei: string | null; parentUei: string | null }> {
+): Promise<{ uei: string | null; parentUei: string | null; parentName: string | null }> {
   const text = await recordedRequest(ctx, `${RECIPIENT_URL}${recipientId}/`, null, label);
   const parsed = profileResponse.parse(JSON.parse(text));
-  return { uei: parsed.uei, parentUei: parsed.parent_uei };
+  return { uei: parsed.uei, parentUei: parsed.parent_uei, parentName: parsed.parent_name ?? null };
 }
 
 const recipientSearchResponse = z.object({

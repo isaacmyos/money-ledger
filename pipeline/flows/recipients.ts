@@ -157,6 +157,35 @@ export function governmentNames(auditeeNames: string[], stateName: string, posta
 
 const SEPARATE_BODY = /\b(AUTHORITY|DISTRICT|COMMISSION|CORPORATION|INC|LLC|FOUNDATION)\b/;
 
+/**
+ * Never the city government, however it was matched: a firm, a hospital, a housing authority, a
+ * university or a trust. (Other authorities can be city agencies: Census counts the Wichita
+ * Airport Authority's airport in the city's record. Municipal corporations such as Salt Lake City
+ * Corporation are the city, and a single audit's own UEI always counts.) SAM's hierarchy files some under a city (Tucson's SAM
+ * parent is a hospital company; Burlington's family holds its housing authority), and the name
+ * rule took "City of Philadelphia Trustee under the Will of ..." (review round 2, R2-M1).
+ */
+const NOT_GOVERNMENT =
+  /\b(HOUSING AUTHORITY|INC|LLC|LLP|FOUNDATION|HOSPITALS?|MEDICAL CENTER|UNIVERSITY|TRUSTEES?|TRUST)\b/;
+export const isSeparateBody = (recipient: string): boolean =>
+  NOT_GOVERNMENT.test(normalizeName(recipient));
+
+const DEPARTMENT = /\b(DEPARTMENT|DEPT|OFFICE|OFC|MAYOR|MAYORS|BUREAU|ADMINISTRATION)\b/;
+
+/**
+ * A city department named with another form of the city's name ("NYC CONSUMER AFFAIRS DEPT",
+ * "NEW YORK CITY DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES"; review round 2, R2-I6): the
+ * prefix, then words that name a department, and nothing that makes it a separate body.
+ */
+export function isCityDepartment(recipient: string, prefixes: readonly string[]): boolean {
+  const n = normalizeName(recipient);
+  return prefixes.some((p) => {
+    if (!n.startsWith(`${p} `)) return false;
+    const rest = n.slice(p.length);
+    return DEPARTMENT.test(rest) && !SEPARATE_BODY.test(rest) && !isSeparateBody(n);
+  });
+}
+
 export function isGovernmentName(recipient: string, names: string[]): boolean {
   const n = normalizeName(recipient);
   return names.some((name) => {
@@ -171,16 +200,25 @@ const chunks = <T>(items: T[], size: number): T[][] =>
     items.slice(i * size, (i + 1) * size),
   );
 
-/** The city government's UEIs: its single-audit UEIs, their SAM parents, and their children. */
+/**
+ * The city government's UEIs: its single-audit UEIs, their SAM parents, and their children. A SAM
+ * parent that is plainly not a government (SAM lists a hospital company as the City of Tucson's
+ * parent; review round 2, R2-M1) is still searched, so the cached requests stay the same, but it
+ * and its children are `excluded`: they never count as the city.
+ */
 async function cityFamily(ctx: FlowsContext, city: PlaceRef, ueis: string[]) {
   const roots = new Set(ueis);
+  const excluded = new Set<string>();
   for (const uei of ueis) {
     const ids = await recipientIds(ctx, uei, `recipient search ${uei} (${city.name} single audit)`);
     // The child-level record carries the SAM parent; a recipient-level record is the fallback.
     const record = ids.find((r) => r.level === "C") ?? ids.find((r) => r.level === "R");
     if (!record) continue;
     const profile = await recipientParent(ctx, record.id, `recipient profile ${uei}`);
-    if (profile.parentUei) roots.add(profile.parentUei);
+    if (!profile.parentUei) continue;
+    roots.add(profile.parentUei);
+    if (isSeparateBody(profile.parentName ?? "") && !ueis.includes(profile.parentUei))
+      excluded.add(profile.parentUei);
   }
   const family = new Set(roots);
   for (const root of roots) {
@@ -189,9 +227,10 @@ async function cityFamily(ctx: FlowsContext, city: PlaceRef, ueis: string[]) {
     if (!ids.some((r) => r.level === "P")) continue;
     for (const child of await childUeis(ctx, root, `children of ${root} (${city.name})`)) {
       family.add(child);
+      if (excluded.has(root) && !ueis.includes(child)) excluded.add(child);
     }
   }
-  return { roots: [...roots].sort(), family: [...family].sort() };
+  return { roots: [...roots].sort(), family: [...family].sort(), excluded };
 }
 
 export async function splitByRecipient(
@@ -202,12 +241,14 @@ export async function splitByRecipient(
   stateName: string,
   /** Words that name the city in recipient names ("MINNEAPOLIS", "NEW YORK", "NYC"). */
   cityWords: string[],
+  /** Forms of the city's name that, followed by a department, name the city government. */
+  departmentPrefixes: string[],
   totalCents: number,
   totalDollars: number,
 ): Promise<RecipientSplitResult> {
   if (audit.ueis.length === 0) throw new Error(`${city.name}: no single audit in ${FAC_FILE}`);
-  const { roots, family } = await cityFamily(ctx, city, audit.ueis);
-  const members = new Set(family);
+  const { roots, family, excluded } = await cityFamily(ctx, city, audit.ueis);
+  const members = new Set(family.filter((u) => !excluded.has(u)));
   const names = governmentNames(audit.names, stateName, city.stateCode);
   const label = `all awards to ${city.name}`;
   const where = { place_of_performance_locations: location };
@@ -229,8 +270,12 @@ export async function splitByRecipient(
       // member counts only if its name names the city.
       const normalized = ` ${normalizeName(row.name)} `;
       const namesCity = cityWords.some((w) => normalized.includes(` ${w} `));
-      const byUei = row.uei !== null && members.has(row.uei) && namesCity;
-      if (!byUei && !isGovernmentName(row.name, names)) {
+      const separate = isSeparateBody(row.name) && !audit.ueis.includes(row.uei ?? "");
+      const byUei = row.uei !== null && members.has(row.uei) && namesCity && !separate;
+      const byName =
+        (isGovernmentName(row.name, names) && !separate) ||
+        isCityDepartment(row.name, departmentPrefixes);
+      if (!byUei && !byName) {
         if (row.uei !== null && members.has(row.uei)) skipped.add(`${row.name} (${row.uei})`);
         continue;
       }
@@ -293,8 +338,8 @@ export async function splitByRecipient(
   >;
   return {
     dollars,
-    cityGovernmentUeis: roots,
-    family,
+    cityGovernmentUeis: roots.filter((u) => !excluded.has(u)),
+    family: family.filter((u) => !excluded.has(u)),
     names,
     cityRecipients,
     skipped: [...skipped].sort(),

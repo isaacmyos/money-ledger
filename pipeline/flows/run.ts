@@ -129,6 +129,16 @@ const CITY_ABBREVIATIONS: Record<string, string[]> = {
   "4967000": ["SALT LAKE"],
 };
 
+/**
+ * Forms of a city's name that recipients use for its departments and that the single-audit name
+ * ("City of New York") doesn't cover; followed by a department word they name the city government
+ * (review round 2, R2-I6). A check of every city's cached recipient searches found no other city
+ * with such a department left out (docs/flows-cities-verification.md).
+ */
+const CITY_DEPARTMENT_PREFIXES: Record<string, string[]> = {
+  "3651000": ["NEW YORK CITY", "NYC"],
+};
+
 const awardCity = (place: PlaceRef): string =>
   AWARD_CITY_NAMES[place.id] ?? place.name.replace(/ (city|town|village|CDP)$/, "");
 
@@ -369,6 +379,7 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
       audit,
       stateName,
       [normalizeName(awardCity(city)), ...(CITY_ABBREVIATIONS[city.id] ?? [])],
+      CITY_DEPARTMENT_PREFIXES[city.id] ?? [],
       sumOf(FLOW_TYPES.map((type) => typeCents[type])),
       totalDollars,
     );
