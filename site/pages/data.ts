@@ -1,6 +1,7 @@
 // What the pages read: every validated data file, gathered once by the build, plus small helpers
 // for finding a record, a population and a receipt. Pages never read files themselves.
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
+import type { FindingsSummary, PlaceFindings } from "../../schema/findings.ts";
 import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
 import type { MappingFile } from "../../schema/mappings.ts";
 import type { CpiFile } from "../../pipeline/prices/schema.ts";
@@ -25,6 +26,11 @@ export interface SiteData {
   flows: {
     byPlace: ReadonlyMap<string, FlowsPlaceFile>;
     national: FlowsNationalFile | null;
+  };
+  /** What auditors found: each place's two latest single audits, and the national roll-up. */
+  findings: {
+    byPlace: ReadonlyMap<string, PlaceFindings>;
+    summary: FindingsSummary | null;
   };
   /** Consumer prices for inflation adjustment; null until the prices pipeline has run. */
   cpi: CpiFile | null;

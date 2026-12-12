@@ -80,6 +80,8 @@ export function renderTransparencyState(
   file: PlaceFile,
   p: PlaceScore,
   evidence: readonly Evidence[],
+  /** The state's findings page, when it has audits there. */
+  findingsHref?: string,
 ): string {
   const name = file.place.name;
   const points = new Map(p.criteria.map((c) => [c.criterion, c.points]));
@@ -104,6 +106,9 @@ export function renderTransparencyState(
   const links = linkList({
     items: [
       { label: `${name}'s revenue, spending and debt`, href: `/${file.place.slug}/` },
+      ...(findingsHref === undefined
+        ? []
+        : [{ label: `What auditors found in ${name}'s federal programs`, href: findingsHref }]),
       { label: "Every state's transparency score", href: "/transparency/" },
       { label: "How we score", href: "/transparency/#how" },
     ],

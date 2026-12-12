@@ -16,6 +16,12 @@ import {
   type FlowsNationalFile,
   type FlowsPlaceFile,
 } from "../schema/flows.ts";
+import {
+  validateFindingsSummary,
+  validatePlaceFindings,
+  type FindingsSummary,
+  type PlaceFindings,
+} from "../schema/findings.ts";
 import { validateMapping, type MappingFile } from "../schema/mappings.ts";
 import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
@@ -85,6 +91,25 @@ async function loadFlows(DATA: string): Promise<SiteData["flows"]> {
     }),
   );
   return { byPlace, national };
+}
+
+/** Validates and loads data/findings/: one file per place plus summary.json. */
+async function loadFindings(DATA: string): Promise<SiteData["findings"]> {
+  const dir = join(DATA, "findings");
+  const byPlace = new Map<string, PlaceFindings>();
+  let summary: FindingsSummary | null = null;
+  await Promise.all(
+    (await jsonNames(dir)).map(async (name) => {
+      const label = `data/findings/${name}`;
+      const json = await readJson(join(dir, name));
+      if (name === "summary.json") summary = validateFindingsSummary(json, label);
+      else {
+        const file = validatePlaceFindings(json, label);
+        byPlace.set(file.placeId, file);
+      }
+    }),
+  );
+  return { byPlace, summary };
 }
 
 /** Validates and loads the mapping tables receipts point to: data/mappings/<id>.json. */
@@ -182,12 +207,13 @@ async function loadCpi(DATA: string): Promise<CpiFile | null> {
 
 /** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
 export async function loadSiteData(DATA: string): Promise<SiteData> {
-  const [places, sources, mappings, federal, flows, cpi] = await Promise.all([
+  const [places, sources, mappings, federal, flows, findings, cpi] = await Promise.all([
     loadPlaces(DATA),
     loadSources(DATA),
     loadMappings(DATA),
     loadFederal(DATA),
     loadFlows(DATA),
+    loadFindings(DATA),
     loadCpi(DATA),
   ]);
   checkSourceRefs(places, sources, mappings, [
@@ -206,6 +232,22 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
       label: `data/federal/functions-${f.fiscalYear}.json`,
       sourceIds: [f.sourceId],
     })),
+    ...[...findings.byPlace.values()].map((f) => ({
+      label: `data/findings/${f.placeId}.json`,
+      sourceIds: f.sourceIds,
+    })),
+    ...(findings.summary === null
+      ? []
+      : [{ label: "data/findings/summary.json", sourceIds: findings.summary.sourceIds }]),
   ]);
-  return { places, sources, mappings, federal, flows, cpi, updated: newestRetrieval(sources) };
+  return {
+    places,
+    sources,
+    mappings,
+    federal,
+    flows,
+    findings,
+    cpi,
+    updated: newestRetrieval(sources),
+  };
 }

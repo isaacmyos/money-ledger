@@ -1,0 +1,370 @@
+/* The findings pages: a place's findings by program, with type filters that work without
+   JavaScript, and the national tables. Built on the design system's tokens; findings are neutral
+   records, so nothing here uses the attention color. */
+
+/* ---------- What this covers ---------- */
+
+.af-about {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+  max-width: 46rem;
+  padding: var(--space-24);
+  border-radius: var(--radius-20);
+  background: var(--surface);
+}
+
+.af-about .block-title {
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+}
+
+.af-about p {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.af-about .chip {
+  background: var(--surface-raised);
+}
+
+/* ---------- One audit ---------- */
+
+.af-summary-block {
+  display: grid;
+  gap: var(--space-16);
+  max-width: 40rem;
+}
+
+.af-summary-block .af-sentence {
+  font-weight: var(--weight-regular);
+}
+
+/* ---------- Filter: anchors read by :target, so it works without JavaScript ---------- */
+
+.af-target {
+  display: block;
+  height: 0;
+  scroll-margin-top: var(--space-16);
+}
+
+.af-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  margin-top: var(--space-32);
+  padding-block: var(--space-12);
+  background: var(--bg);
+}
+
+/* Where the header stays on screen (900px and up), the filter stays under it, one line tall. On a
+   phone it wraps to two or three lines, too much to keep on screen. */
+@media (min-width: 900px) {
+  .af-target {
+    scroll-margin-top: 72px;
+  }
+
+  .af-filter {
+    position: sticky;
+    top: 65px;
+    z-index: 1;
+  }
+}
+
+.af-filter-label {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.af-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.af-f {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+/* 36px to see, 44px to tap. */
+.af-f::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.af-f:hover {
+  border-color: var(--line-strong);
+}
+
+.af-list:not(:has(.af-target:target)) .af-f--all,
+#material-weakness:target ~ .af-filter .af-f--mw,
+#significant-deficiency:target ~ .af-filter .af-f--sd,
+#repeat:target ~ .af-filter .af-f--rp,
+#questioned-costs:target ~ .af-filter .af-f--qc {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* A filter hides the findings, the programs and the counts of other types. */
+#material-weakness:target ~ .af-audit .af-item:not(.is-mw),
+#material-weakness:target ~ .af-audit .af-group:not(:has(.is-mw)),
+#significant-deficiency:target ~ .af-audit .af-item:not(.is-sd),
+#significant-deficiency:target ~ .af-audit .af-group:not(:has(.is-sd)),
+#repeat:target ~ .af-audit .af-item:not(.is-rp),
+#repeat:target ~ .af-audit .af-group:not(:has(.is-rp)),
+#questioned-costs:target ~ .af-audit .af-item:not(.is-qc),
+#questioned-costs:target ~ .af-audit .af-group:not(:has(.is-qc)) {
+  display: none;
+}
+
+.af-n:not(.af-n--all),
+.af-none,
+.af-list:has(.af-target:target) .af-n--all {
+  display: none;
+}
+
+#material-weakness:target ~ .af-audit .af-n--mw,
+#significant-deficiency:target ~ .af-audit .af-n--sd,
+#repeat:target ~ .af-audit .af-n--rp,
+#questioned-costs:target ~ .af-audit .af-n--qc {
+  display: inline;
+}
+
+#material-weakness:target ~ .af-audit:not(:has(.is-mw)) .af-none--mw,
+#significant-deficiency:target ~ .af-audit:not(:has(.is-sd)) .af-none--sd,
+#repeat:target ~ .af-audit:not(:has(.is-rp)) .af-none--rp,
+#questioned-costs:target ~ .af-audit:not(:has(.is-qc)) .af-none--qc {
+  display: block;
+  color: var(--ink-2);
+}
+
+/* ---------- Programs: one row each, open to their findings ---------- */
+
+.af-group {
+  border-top: 1px solid var(--line);
+}
+
+.af-group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-12);
+  min-height: var(--tap);
+  padding-block: var(--space-12);
+  cursor: pointer;
+  list-style: none;
+}
+
+.af-group-head::-webkit-details-marker {
+  display: none;
+}
+
+.af-group-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.af-group-name {
+  font-weight: var(--weight-semibold);
+}
+
+.af-group-agency,
+.af-group-count {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.af-group-count {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.af-chevron {
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.af-group[open] .af-chevron {
+  transform: rotate(90deg);
+}
+
+.af-group-head:hover .af-group-name {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+/* On a phone the count sits under the program's name, so long names keep the width. */
+@media (max-width: 639px) {
+  .af-group-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .af-group-count {
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .af-chevron {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+/* ---------- One finding ---------- */
+
+.af-items {
+  display: grid;
+  padding: 0 0 var(--space-16);
+  list-style: none;
+}
+
+.af-item {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 46rem;
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--grid);
+}
+
+.af-item:first-child {
+  border-top: 0;
+  padding-top: var(--space-4);
+}
+
+.af-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-12);
+}
+
+.af-ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+}
+
+/* The receipt sits at the end of the finding's first line, beside its reference number. */
+.af-item-head .af-receipt {
+  margin-left: auto;
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.af-req {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.af-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.af-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-medium);
+}
+
+.af-tag--flag {
+  border-color: var(--line);
+  background: none;
+  color: var(--ink-2);
+}
+
+.af-summary {
+  max-width: var(--measure);
+}
+
+.af-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Tight enough that the label and its link share one line on a 390px phone. */
+  gap: 0 var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.af-text-btn,
+.af-receipt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.af-text-btn:hover,
+.af-receipt:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Small words, full-size targets. */
+.af-text-btn::before,
+.af-receipt::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.af-receipt .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.af-quote {
+  padding-left: var(--space-12);
+  border-left: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}

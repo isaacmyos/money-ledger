@@ -15,6 +15,9 @@ import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { date, fiscalYear } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
+import { icon } from "../ui/icons.ts";
+import { NATIONAL_PATH } from "./findings-card.ts";
+import { findingsPath } from "./findings-words.ts";
 import { cities, states, type SiteData } from "./data.ts";
 import type { RenderedPage } from "./place.ts";
 import type { TransparencyData } from "./transparency-data.ts";
@@ -152,7 +155,8 @@ function citiesTable(data: SiteData, t: TransparencyData): string {
 <thead><tr><th scope="col">City</th><th scope="col">Audit of</th><th scope="col">Days after year end</th><th scope="col">Deadline</th></tr></thead>
 <tbody>
 ${rows}
-</tbody></table></div>`,
+</tbody></table></div>
+<p class="block-note">${icon("info", "icon")}<span>This table is about when each audit was filed. For what the audits found, see <a href="/${NATIONAL_PATH}/">what auditors found in every state and city</a>.</span></p>`,
   });
 }
 
@@ -256,7 +260,14 @@ export function renderTransparency(data: SiteData, t: TransparencyData): Rendere
       const file = byFips.get(p.fips);
       const evidence = t.evidence.get(p.fips);
       if (file === undefined || evidence === undefined) return [];
-      return [{ path: statePath(file), html: renderTransparencyState(t, file, p, evidence) }];
+      const audits = data.findings.byPlace.get(file.place.id)?.audits.length ?? 0;
+      const findings = audits === 0 ? undefined : `/${findingsPath(file.place.slug)}/`;
+      return [
+        {
+          path: statePath(file),
+          html: renderTransparencyState(t, file, p, evidence, findings),
+        },
+      ];
     }),
   ];
 }

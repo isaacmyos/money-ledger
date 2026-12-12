@@ -1,0 +1,377 @@
+// "What auditors found": the numbers on every page equal data/findings, every AI-written summary
+// is labeled and carries its receipt link, and the wording reads right in every case.
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import type { Audit, Finding, PlaceFindings } from "../../schema/findings.ts";
+import { loadSiteData } from "../../site/load.ts";
+import type { SiteData } from "../../site/pages/data.ts";
+import { findingsSection } from "../../site/pages/findings-card.ts";
+import { renderFindingsNational } from "../../site/pages/findings-national.ts";
+import { AI_LABEL, findingsPages } from "../../site/pages/findings-place.ts";
+import {
+  auditDetail,
+  auditPeriod,
+  auditSentence,
+  byProgram,
+  findingsPath,
+  findingTags,
+} from "../../site/pages/findings-words.ts";
+import { GLOSSARY } from "../../site/pages/labels.ts";
+import { renderPlace } from "../../site/pages/place.ts";
+import { NBSP } from "../../site/ui/format.ts";
+import { esc } from "../../site/ui/html.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+let data: SiteData;
+let detail: Map<string, string>;
+
+beforeAll(async () => {
+  data = await loadSiteData(join(ROOT, "data"));
+  detail = new Map(findingsPages(data).map((p) => [p.path, p.html]));
+});
+
+const files = (): PlaceFindings[] => [...data.findings.byPlace.values()];
+const placeOf = (id: string) => data.places.find((p) => p.place.id === id);
+
+/** Visible text, without tags or the popovers behind terms and buttons. */
+const text = (html: string): string =>
+  html
+    .replace(/<span class="pop [^"]*"[\s\S]*?<\/button><\/span>/g, "")
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replaceAll(NBSP, " ")
+    .replace(/\s+/g, " ")
+    .replace(/ ([,.;])/g, "$1");
+
+/** The three small counts, as rendered: { Findings: 25, ... }. */
+function stats(html: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const m of html.matchAll(
+    /<p class="stat-label">([^<]+)<\/p><span class="fig fig--medium">([\d,]+)<\/span>/g,
+  ))
+    out[m[1] as string] = Number((m[2] as string).replace(/,/g, ""));
+  return out;
+}
+
+function expectedStats(a: Audit): Record<string, number> {
+  return {
+    Findings: a.counts.findings,
+    "Material weaknesses": a.counts.materialWeaknesses,
+    "Repeat findings": a.counts.repeatFindings,
+  };
+}
+
+describe("the glossary", () => {
+  it("defines every findings term the pages use", () => {
+    for (const key of [
+      "single-audit",
+      "finding",
+      "material-weakness",
+      "significant-deficiency",
+      "questioned-costs",
+      "repeat-finding",
+      "modified-opinion",
+    ])
+      expect(GLOSSARY[key], key).toBeDefined();
+  });
+});
+
+describe("What auditors found on every state and city page", () => {
+  it("covers every place with a findings file, on every scope", () => {
+    for (const file of files()) {
+      const place = placeOf(file.placeId);
+      expect(place, file.placeId).toBeDefined();
+      if (place === undefined) continue;
+      for (const page of renderPlace(data, place))
+        expect(page.html, page.path).toContain('id="audit-findings"');
+    }
+  });
+
+  it("shows the latest audit's own counts and links to every finding", () => {
+    for (const file of files()) {
+      const place = placeOf(file.placeId);
+      if (place === undefined) continue;
+      const html = findingsSection(data, place, "state_government");
+      const latest = file.audits[0];
+      if (latest === undefined) {
+        expect(text(html)).toContain(file.note ?? "");
+        continue;
+      }
+      if (latest.counts.findings > 0) expect(stats(html), file.name).toEqual(expectedStats(latest));
+      else expect(text(html), file.name).toContain("the auditor reported no findings");
+      expect(text(html)).toContain(text(auditSentence(file, latest)));
+      expect(html).toContain(`href="${esc(latest.reportUrl)}"`);
+      expect(html).toContain(`href="/${findingsPath(place.place.slug)}/"`);
+      expect(text(html)).toContain("Federal programs only");
+    }
+  });
+
+  it("says on the state-and-local page that it is the state government's audit", () => {
+    const mn = placeOf("27");
+    if (mn === undefined) throw new Error("no Minnesota");
+    expect(text(findingsSection(data, mn, "state_and_local"))).toContain(
+      "This is the state government's audit",
+    );
+  });
+});
+
+describe("each place's findings page", () => {
+  it("exists for every place with an audit, and for no other", () => {
+    for (const file of files()) {
+      const place = placeOf(file.placeId);
+      if (place === undefined) continue;
+      expect(detail.has(findingsPath(place.place.slug)), file.name).toBe(file.audits.length > 0);
+    }
+  });
+
+  it("lists every finding of both audits, once, with the audits' own counts", () => {
+    for (const file of files()) {
+      const place = placeOf(file.placeId);
+      const html = place === undefined ? undefined : detail.get(findingsPath(place.place.slug));
+      if (html === undefined) continue;
+      const all = file.audits.flatMap((a) => a.findings);
+      expect(html.match(/<li class="af-item/g)?.length ?? 0, file.name).toBe(all.length);
+      for (const a of file.audits) {
+        const start = html.indexOf(`id="audit-${a.auditYear}"`);
+        const end = html.indexOf("</section>", start);
+        const section = html.slice(start, end);
+        if (a.counts.findings > 0) expect(stats(section), file.name).toEqual(expectedStats(a));
+        for (const f of a.findings)
+          expect(section, `${file.name} ${f.referenceNumber}`).toContain(
+            `<span class="af-ref">${esc(f.referenceNumber)}</span>`,
+          );
+      }
+    }
+  });
+
+  it("labels every summary as AI-written, next to its receipt link", () => {
+    let summaries = 0;
+    for (const file of files()) {
+      const place = placeOf(file.placeId);
+      const html = place === undefined ? undefined : detail.get(findingsPath(place.place.slug));
+      if (html === undefined) continue;
+      const items = html.split('<li class="af-item').slice(1);
+      const findings = file.audits.flatMap((a) => a.findings.map((f) => ({ a, f })));
+      expect(items.length).toBe(findings.length);
+      for (const chunk of items) {
+        // One finding, up to the end of its source line.
+        const item = chunk.slice(0, chunk.indexOf("</p>\n</li>"));
+        const summary = /<p class="af-summary">([^<]*)<\/p>/.exec(item);
+        expect(summary, file.name).not.toBeNull();
+        summaries += 1;
+        expect(item).toContain(`<span class="af-ai">${AI_LABEL}</span>`);
+        expect(item).toContain("Read the auditor's text");
+        expect(item).toMatch(
+          /<a class="af-receipt" href="https:\/\/app\.fac\.gov\/dissemination\/summary\/\d{4}-\d{2}-[A-Z]+-\d{10}">/,
+        );
+      }
+      // Each summary is the data's own, word for word, in the auditor's order within programs.
+      for (const { f } of findings)
+        expect(html).toContain(`<p class="af-summary">${esc(f.summary)}</p>`);
+    }
+    expect(summaries).toBe(
+      files().reduce((n, f) => n + f.audits.flatMap((a) => a.findings).length, 0),
+    );
+  });
+
+  it("never renders a summary without the label and a receipt link", () => {
+    for (const html of detail.values()) {
+      const summaries = html.match(/<p class="af-summary">/g)?.length ?? 0;
+      expect(
+        html.match(new RegExp(`<span class="af-ai">${AI_LABEL.replace(/[()]/g, "\\$&")}`, "g"))
+          ?.length ?? 0,
+      ).toBe(summaries);
+      expect(
+        html.match(/<a class="af-receipt" href="https:\/\/app\.fac\.gov\//g)?.length ?? 0,
+      ).toBe(summaries);
+    }
+  });
+
+  it("says when one audit covers two fiscal years (Montana)", () => {
+    const html = detail.get("mt/audit-findings") ?? "";
+    expect(text(html)).toContain("Fiscal 2024 and 2025 audit");
+    expect(text(html)).toContain("this one audit covers 24 months");
+  });
+
+  it("offers type filters on long lists only, each with a target", () => {
+    const mt = detail.get("mt/audit-findings") ?? "";
+    for (const id of [
+      "material-weakness",
+      "significant-deficiency",
+      "repeat",
+      "questioned-costs",
+    ]) {
+      expect(mt).toContain(`id="${id}"`);
+      expect(mt).toContain(`href="#${id}"`);
+    }
+    expect(detail.get("mn/minneapolis/audit-findings")).not.toContain('class="af-filter"');
+  });
+});
+
+describe("the national view", () => {
+  it("shows each place's latest counts, equal to its own findings file", () => {
+    const summary = data.findings.summary;
+    if (summary === null) throw new Error("no findings summary");
+    const html = renderFindingsNational(data, summary);
+    const byName = html.slice(html.indexOf('<tbody class="st-by-0">'));
+    for (const entry of summary.places) {
+      const file = data.findings.byPlace.get(entry.placeId);
+      const place = placeOf(entry.placeId);
+      if (place === undefined || file === undefined) continue;
+      const latest = entry.latest;
+      expect(latest?.reportId ?? null, entry.name).toBe(file.audits[0]?.reportId ?? null);
+      if (latest === null) continue;
+      expect(latest.counts, entry.name).toEqual(file.audits[0]?.counts);
+      const href = `href="/${findingsPath(place.place.slug)}/"`;
+      const row = byName.slice(byName.indexOf(href), byName.indexOf("</tr>", byName.indexOf(href)));
+      const cells = [...row.matchAll(/<td class="st-num">([^<]*)</g)].map((m) => m[1]);
+      expect(cells.slice(0, 3), entry.name).toEqual([
+        latest.counts.findings.toLocaleString("en-US"),
+        latest.counts.materialWeaknesses.toLocaleString("en-US"),
+        latest.counts.repeatFindings.toLocaleString("en-US"),
+      ]);
+    }
+  });
+
+  it("starts in name order, explains the counts and doesn't rank", () => {
+    const summary = data.findings.summary;
+    if (summary === null) throw new Error("no findings summary");
+    const html = renderFindingsNational(data, summary);
+    const words = text(html);
+    expect(words).toContain("a stricter auditor, not just weaker controls");
+    expect(words).not.toMatch(/\bworst\b|\bbest\b|\branked\b|\brank\b/i);
+    expect(html).toMatch(
+      /<input class="st-opt-0" type="radio" name="state-findings-sort" value="name" checked>/,
+    );
+  });
+});
+
+describe("findings wording", () => {
+  const types = {
+    materialWeakness: false,
+    significantDeficiency: false,
+    questionedCosts: false,
+    repeatFinding: false,
+    modifiedOpinion: false,
+    otherMatters: false,
+    otherFindings: false,
+  };
+  const finding = (t: Partial<typeof types>, ref = "2025-001", program = "Program A"): Finding => ({
+    referenceNumber: ref,
+    program,
+    agency: "Agency",
+    programs: [{ aln: "10.001", name: program, agency: "Agency" }],
+    programCount: 1,
+    complianceRequirements: [],
+    types: { ...types, ...t },
+    priorReferenceNumbers: t.repeatFinding === true ? ["2024-003"] : [],
+    summary: "A summary long enough to pass.",
+    summaryBy: "ai",
+    excerpt: "Finding text.",
+  });
+  const audit = (findings: Finding[], start = "2024-07-01", end = "2025-06-30"): Audit => {
+    const n = (f: (x: Finding) => boolean) => findings.filter(f).length;
+    return {
+      reportId: "2025-06-GSAFAC-0000000001",
+      auditee: "Example",
+      auditYear: 2025,
+      fiscalYearStart: start,
+      fiscalYearEnd: end,
+      auditorSigned: null,
+      accepted: "2026-03-01",
+      reportUrl: "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000000001",
+      pdfUrl: "https://app.fac.gov/dissemination/report/pdf/2025-06-GSAFAC-0000000001",
+      totalFederalExpended: 1,
+      counts: {
+        findings: findings.length,
+        materialWeaknesses: n((x) => x.types.materialWeakness),
+        significantDeficiencies: n((x) => x.types.significantDeficiency),
+        repeatFindings: n((x) => x.types.repeatFinding),
+        questionedCosts: n((x) => x.types.questionedCosts) > 0,
+        findingsWithQuestionedCosts: n((x) => x.types.questionedCosts),
+        modifiedOpinions: n((x) => x.types.modifiedOpinion),
+      },
+      findings,
+    };
+  };
+  const state = { placeKind: "state" as const, placeId: "27" };
+  const city = { placeKind: "city" as const, placeId: "2743000" };
+  const plain = (s: string) => s.replaceAll(NBSP, " ");
+
+  it("writes the lead's example sentence", () => {
+    const list = [
+      ...Array.from({ length: 3 }, (_, i) =>
+        finding({ materialWeakness: true, repeatFinding: i < 2 }, `2025-00${i}`),
+      ),
+      ...Array.from({ length: 9 }, (_, i) =>
+        finding({ significantDeficiency: true, repeatFinding: i < 3 }, `2025-1${i}`),
+      ),
+    ];
+    expect(plain(auditSentence(state, audit(list)))).toBe(
+      "In the state government's single audit of its federal programs for fiscal 2025, the auditor reported 12 findings, including 3 material weaknesses; 5 repeat earlier findings.",
+    );
+    expect(plain(auditDetail(audit(list)))).toBe("Of the 12, 9 were significant deficiencies.");
+  });
+
+  it("handles none, one and all", () => {
+    expect(plain(auditSentence(city, audit([])))).toBe(
+      "In the city government's single audit of its federal programs for fiscal 2025, the auditor reported no findings.",
+    );
+    expect(
+      plain(auditSentence(city, audit([finding({ materialWeakness: true, repeatFinding: true })]))),
+    ).toBe(
+      "In the city government's single audit of its federal programs for fiscal 2025, the auditor reported 1 finding, a material weakness; it repeats an earlier finding.",
+    );
+    const two = audit([
+      finding({ significantDeficiency: true, questionedCosts: true }),
+      finding({ significantDeficiency: true, questionedCosts: true }, "2025-002"),
+    ]);
+    expect(plain(auditSentence(city, two))).toContain(
+      "2 findings, none of them material weaknesses.",
+    );
+    expect(auditDetail(two)).toBe(
+      "Both were significant deficiencies, and the auditor questioned costs in both.",
+    );
+    expect(auditSentence({ placeKind: "state", placeId: "11" }, two)).toContain(
+      "the District government's",
+    );
+  });
+
+  it("names an audit of two fiscal years as both", () => {
+    const a = audit([finding({ materialWeakness: true })], "2023-07-01", "2025-06-30");
+    const period = auditPeriod(a);
+    expect(period.twoYears).toBe(true);
+    expect(plain(period.short)).toBe("fiscal 2024 and 2025");
+    expect(plain(period.months)).toBe("July 2023 to June 2025");
+    expect(plain(auditSentence(state, a))).toContain(
+      "for fiscal 2024 and 2025, one audit covering both years,",
+    );
+    expect(
+      plain(auditPeriod({ fiscalYearStart: "2025-01-01", fiscalYearEnd: "2025-12-31" }).months),
+    ).toBe("January to December 2025");
+  });
+
+  it("tags types before flags, and every finding has a type", () => {
+    expect(
+      findingTags(
+        finding({ materialWeakness: true, repeatFinding: true, questionedCosts: true }),
+      ).map((t) => t.label),
+    ).toEqual(["Material weakness", "Repeat of 2024-003", "Questioned costs"]);
+    expect(findingTags(finding({ otherMatters: true })).map((t) => t.label)).toEqual([
+      "Other matter",
+    ]);
+  });
+
+  it("groups by program, most findings first, keeping the auditor's order", () => {
+    const groups = byProgram([
+      finding({}, "2025-001", "B"),
+      finding({}, "2025-002", "A"),
+      finding({}, "2025-003", "A"),
+    ]);
+    expect(groups.map((g) => g.program)).toEqual(["A", "B"]);
+    expect(groups[0]?.findings.map((f) => f.referenceNumber)).toEqual(["2025-002", "2025-003"]);
+  });
+});

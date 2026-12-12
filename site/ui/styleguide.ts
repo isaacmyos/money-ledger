@@ -33,6 +33,7 @@ import {
 } from "./components/notices.ts";
 import { perHundredBar } from "./components/per-hundred.ts";
 import { receiptChip } from "./components/receipt.ts";
+import { sortTable } from "./components/sort-table.ts";
 import { dataStamp } from "./components/stamp.ts";
 import { statCard } from "./components/stat-card.ts";
 import { trendChart, type TrendPoint } from "./components/trend-chart.ts";
@@ -116,6 +117,34 @@ function sampleMap(): Record<string, MapValue> {
 }
 
 /** Pulls `--name: value;` pairs out of tokens.css, so the guide always shows the real tokens. */
+function sampleSortTable(): string {
+  const places: [string, number, number][] = [
+    ["Example State", 24, 9],
+    ["Sampleton", 7, 7],
+    ["Port Example", 0, 0],
+    ["Lakeview County", 15, 3],
+  ];
+  return sortTable({
+    id: "sg-sort",
+    caption: "Illustrative counts for fictional places",
+    columns: [
+      { label: "Place" },
+      { label: "Items", numeric: true },
+      { label: "Of which flagged", numeric: true },
+    ],
+    rows: places.map(([name, items, flagged]) => ({
+      name,
+      cells: [`<a href="#tables">${esc(name)}</a>`, String(items), String(flagged)],
+      values: { items, flagged },
+    })),
+    sorts: [
+      { id: "name", label: "Name" },
+      { id: "items", label: "Items" },
+      { id: "flagged", label: "Flagged" },
+    ],
+  });
+}
+
 function readTokens(): Map<string, string> {
   const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
   const root = css.slice(css.indexOf(":root {"), css.indexOf("}", css.indexOf(":root {")));
@@ -298,7 +327,7 @@ ${drawer({ id: "sg-drawer", title: "How we count spending", description: "Illust
 <p class="sg-lede">The tokens and components every page is built from, in every state they can be in.</p>
 <p class="sg-sample">${icon("info", "icon")}<span><strong>Sample values.</strong> Every number on this page is illustrative and every place is fictional. None of it is real data.</span></p>
 <nav class="sg-toc" aria-label="On this page"><ul>
-<li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#map">Map</a></li><li><a href="#lists">Lists</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
+<li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#map">Map</a></li><li><a href="#lists">Lists</a></li><li><a href="#tables">Sort table</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
 </ul></nav>
 </header>
 
@@ -414,6 +443,8 @@ ${section(
 )}
 
 ${section("lists", "Lists", "Top six plus everything else. The rest opens in a drawer with exact figures.", example("Illustrative · category list", categoryList({ title: "Where the money goes", description: "Fiscal 2024 spending by category.", parts: SPENDING, drawerId: "sg-rest", context: ", fiscal 2024" }), true))}
+
+${section("tables", "Sort table", "A table the reader sorts by name or by any figure, without JavaScript. Name order comes first, figures sort largest first with ties by name, and a wide table scrolls in its own frame on a phone.", example("Illustrative · sample counts for fictional places", sampleSortTable(), true))}
 
 ${section(
   "states",

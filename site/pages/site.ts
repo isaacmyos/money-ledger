@@ -4,6 +4,8 @@ import { compareData } from "./compare-data.ts";
 import { renderCompare } from "./compare.ts";
 import type { SiteData } from "./data.ts";
 import { renderFederal } from "./federal.ts";
+import { findingsNationalPage } from "./findings-national.ts";
+import { findingsPages } from "./findings-place.ts";
 import { renderHome } from "./home.ts";
 import { renderInfoPages } from "./info.ts";
 import { renderPlace, type RenderedPage } from "./place.ts";
@@ -18,6 +20,8 @@ export function renderSite(data: SiteData, index: readonly IndexEntry[]): Render
     ...data.places.filter((f) => f.place.kind !== "federal").flatMap((f) => renderPlace(data, f)),
     ...(data.federal.summary === null ? [] : [{ path: "federal", html: renderFederal(data) }]),
     ...renderCompare(data),
+    ...findingsPages(data),
+    ...findingsNationalPage(data),
     ...renderInfoPages(data),
   ];
 }

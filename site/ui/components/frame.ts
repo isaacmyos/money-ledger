@@ -20,6 +20,7 @@ export const NAV: readonly { key: NavKey; label: string; href: string }[] = [
 
 const FOOTER_LINKS = [
   { label: "Methods", href: "/methods/" },
+  { label: "What auditors found", href: "/audit-findings/" },
   { label: "Corrections", href: "/corrections/" },
   { label: "Data downloads", href: "/data/" },
   { label: "Glossary", href: "/glossary/" },

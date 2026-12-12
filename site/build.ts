@@ -13,6 +13,7 @@ import { renderStyleguide } from "./ui/styleguide.ts";
 import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
 import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
 import { renderTransparency } from "./pages/transparency.ts";
+import { FINDINGS_CSS_PATH, findingsStyles } from "./pages/findings-parts.ts";
 import { finishSite } from "./seo/index.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +80,13 @@ async function writeAssets(): Promise<void> {
     target: "chrome120",
   });
   await writeFile(join(DIST, TRANSPARENCY_CSS_PATH.slice(1)), transparencyCss.code);
+  // The findings pages' stylesheet, the same way.
+  const findingsCss = await transform(`${uiCss()}\n${findingsStyles()}`, {
+    loader: "css",
+    minify: true,
+    target: "chrome120",
+  });
+  await writeFile(join(DIST, FINDINGS_CSS_PATH.slice(1)), findingsCss.code);
   await writeFile(join(DIST, "ui.js"), uiJs());
   // The compare page's own script: the same renderer the build uses, bundled for the browser.
   await bundle({

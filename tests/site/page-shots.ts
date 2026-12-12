@@ -7,7 +7,7 @@ import { mkdir, readFile, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
+import { chromium, type Page } from "@playwright/test";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const OUT = join(ROOT, "docs", "screenshots", "pages");
@@ -24,6 +24,29 @@ export const SHOT_PAGES: Record<string, string> = {
   "compare-picker": "/compare/?s=ca&s=tx&s=ny&s=fl",
   minneapolis: "/mn/minneapolis/",
   methods: "/methods/",
+  "findings-national": "/audit-findings/",
+  "findings-national-sorted": "/audit-findings/",
+  "findings-minnesota": "/mn/audit-findings/",
+  "findings-montana": "/mt/audit-findings/",
+  "findings-montana-filtered": "/mt/audit-findings/#material-weakness",
+  "findings-minneapolis": "/mn/minneapolis/audit-findings/",
+};
+
+/** One section of a page, shot on its own: "What auditors found" on place pages. */
+export const SECTION_SHOTS: Record<string, { path: string; selector: string }> = {
+  "findings-section-minnesota": { path: "/mn/", selector: "#audit-findings" },
+  "findings-section-minneapolis": { path: "/mn/minneapolis/", selector: "#audit-findings" },
+  "findings-section-phoenix": { path: "/az/phoenix/", selector: "#audit-findings" },
+  "findings-section-new-mexico": { path: "/nm/", selector: "#audit-findings" },
+};
+
+/** Steps a shot takes after the page loads, such as choosing a sort order. */
+const BEFORE: Record<string, (page: Page) => Promise<void>> = {
+  "findings-national-sorted": async (page) => {
+    await page
+      .locator("#state-findings .st-sort label", { hasText: "Material weaknesses" })
+      .click();
+  },
 };
 
 const TYPES: Record<string, string> = {
@@ -86,8 +109,14 @@ async function main(): Promise<void> {
     for (const [name, path] of Object.entries(SHOT_PAGES)) {
       if (only.length > 0 && !only.includes(name)) continue;
       await page.goto(`${url}${path}`, { waitUntil: "networkidle" });
+      await BEFORE[name]?.(page);
       await page.screenshot({ path: join(OUT, `${name}-${width}-top.png`) });
       await page.screenshot({ path: join(OUT, `${name}-${width}-full.png`), fullPage: true });
+    }
+    for (const [name, { path, selector }] of Object.entries(SECTION_SHOTS)) {
+      if (only.length > 0 && !only.includes(name)) continue;
+      await page.goto(`${url}${path}`, { waitUntil: "networkidle" });
+      await page.locator(selector).screenshot({ path: join(OUT, `${name}-${width}.png`) });
     }
     await page.close();
   }

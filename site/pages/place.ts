@@ -59,6 +59,7 @@ import { realChange, trendPair } from "./inflation.ts";
 import { deepLinkFor } from "./deep-links.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
+import { findingsSection } from "./findings-card.ts";
 import { transparencyBlock } from "./transparency-card.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
@@ -879,6 +880,7 @@ export function renderScope(data: SiteData, file: PlaceFile, scope: Scope): stri
     trend(c),
     debt(c),
     flows === undefined ? "" : flowsSection(c, flows),
+    findingsSection(data, file, scope),
     responsibilities(c),
     about(c),
   ].join("\n");

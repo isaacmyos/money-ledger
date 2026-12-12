@@ -24,6 +24,7 @@ export * from "./components/map.ts";
 export * from "./components/notices.ts";
 export * from "./components/per-hundred.ts";
 export * from "./components/receipt.ts";
+export * from "./components/sort-table.ts";
 export * from "./components/stamp.ts";
 export * from "./components/stat-card.ts";
 export * from "./components/trend-chart.ts";

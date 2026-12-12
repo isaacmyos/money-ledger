@@ -233,6 +233,36 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
     definition:
       "The yearly audit of a government's federal awards, required once it spends a set amount of them in a year: $1 million for fiscal years starting in October 2024 or later, $750,000 before. It is due within nine months of the fiscal year's end and is filed with the Federal Audit Clearinghouse.",
   },
+  finding: {
+    term: "finding",
+    definition:
+      "A problem an auditor reports in a government's federal programs, with a reference number such as 2025-001. It states what the auditor found, the rule involved and a recommendation. A finding is the auditor's statement, and the government's response is in the same report.",
+  },
+  "material-weakness": {
+    term: "material weakness",
+    definition:
+      "The most serious kind of problem an auditor reports in a government's controls: its procedures could let a significant breach of the rules go uncaught. It is about the procedures, and isn't by itself a finding that money was lost.",
+  },
+  "significant-deficiency": {
+    term: "significant deficiency",
+    definition:
+      "A problem in a government's controls that is less serious than a material weakness but important enough for the auditor to report.",
+  },
+  "questioned-costs": {
+    term: "questioned costs",
+    definition:
+      "Spending the auditor couldn't confirm was allowed, because it broke a rule or wasn't documented. It isn't a finding of fraud. The federal agency decides later whether any money must be repaid.",
+  },
+  "repeat-finding": {
+    term: "repeat finding",
+    definition:
+      "A problem the auditor reported in an earlier audit that was still present. The finding names the earlier one's reference number.",
+  },
+  "modified-opinion": {
+    term: "modified opinion",
+    definition:
+      "The auditor's opinion on whether a federal program followed the rules was qualified or adverse, rather than clean, because of this finding.",
+  },
   "fiscal-year": {
     term: "fiscal year",
     definition:
