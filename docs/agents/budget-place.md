@@ -18,7 +18,6 @@ For states with biennial budgets, follow the recipe's guidance.
 ## Fetch routes, in order
 1. The workspace (curl).
 2. (Removed: fetching through the user's Mac is not allowed; the safety system blocks it, and you must not retry it or work around it.)
-3. If the workspace is blocked (403, timeout) or the data only exists behind a JavaScript app, the user's Chrome, using the Claude in Chrome tools in your own tab, closed at the end. The user approved downloading public data files from official government sites for this project.
 
 Always use an honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)". No spoofed headers, no CAPTCHA solving, no logins. If every route fails, report it.
 

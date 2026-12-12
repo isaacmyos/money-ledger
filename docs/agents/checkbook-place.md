@@ -10,7 +10,6 @@ You are a worker on "Every Tax Dollar" (repo /home/claude/money-ledger), a nonpa
 ## Fetch routes, in order
 1. The workspace (Bash: curl, or Node with NODE_USE_ENV_PROXY=1).
 2. (Removed: fetching through the user's Mac is not allowed; the safety system blocks it, and you must not retry it or work around it.)
-3. If the workspace is blocked (403, timeout) or the data only exists behind a JavaScript app, the user's Chrome (Claude in Chrome tools; one ToolSearch call to load them; your own tab, closed at the end). The user has approved downloading public data files from official government sites for this project. Download only official public data files.
 
 Always use an honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)". Never spoof headers (no fake Referer or cookies), never solve CAPTCHAs, never log in. If a source refuses all three routes, stop and report it.
 
