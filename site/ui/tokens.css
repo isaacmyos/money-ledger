@@ -93,29 +93,33 @@
   --attention-wash: light-dark(#fdf1e7, #2e1f0f);
 
   /* Charts. The other places in a comparison are neutral; the place in question is the accent. */
-  --bar-neutral: light-dark(#aeaeb2, #636366);
+  --bar-neutral: light-dark(#86868b, #636366);
 
   /* "Of every $100": one teal ramp, largest part strongest, with "Everything else" in gray.
-     Checked for monotone lightness and clear steps in both themes. */
-  --seg-1: light-dark(#073f39, #c2f0e6);
-  --seg-2: light-dark(#0a564d, #8eddcf);
-  --seg-3: light-dark(#0e6e62, #5cc6b3);
-  --seg-4: light-dark(#1f8778, #36a897);
-  --seg-5: light-dark(#45a192, #22887a);
-  --seg-6: light-dark(#72b9ac, #176b60);
-  --seg-rest: light-dark(#aeaeb2, #636366);
+     Checked for monotone lightness and clear steps in both themes. Every light step and the gray
+     are at least 3:1 on white (WCAG 1.4.11, review M21), with about 1.35:1 between steps. */
+  --seg-1: light-dark(#062e28, #c2f0e6);
+  --seg-2: light-dark(#0a453d, #8eddcf);
+  --seg-3: light-dark(#0d5c51, #5cc6b3);
+  --seg-4: light-dark(#107365, #36a897);
+  --seg-5: light-dark(#148c7a, #22887a);
+  --seg-6: light-dark(#18a691, #176b60);
+  --seg-rest: light-dark(#86868b, #636366);
 
-  /* Maps: a sequential teal ramp, lowest group to highest, so more always reads as stronger.
-     Lightness rises with the value in light mode and also in dark mode (brighter on black).
+  /* Maps: a sequential teal ramp, lowest group to highest, so more always reads as stronger:
+     darker on white in light mode, brighter on black in dark mode. Neighboring steps are at
+     least 1.4:1 apart, and the lowest dark step is 3:1 against black (review I8). 3:1 between
+     every neighbor isn't possible with five steps between black and white (it would need 81:1),
+     so every map also has a legend in words and the same values as a list.
      --map-ink-N is the label color that stays readable (4.5:1 or better) on --map-N. */
-  --map-1: light-dark(#bfe3db, #143f39);
-  --map-2: light-dark(#8cc9bd, #1c6358);
-  --map-3: light-dark(#4fa898, #247868);
-  --map-4: light-dark(#1b7a6c, #5cc6b3);
-  --map-5: light-dark(#0a564d, #aef0e3);
+  --map-1: light-dark(#81e0d0, #196457);
+  --map-2: light-dark(#2fbda6, #1f7d6e);
+  --map-3: light-dark(#269986, #2aa692);
+  --map-4: light-dark(#1c7163, #45d1b9);
+  --map-5: light-dark(#134d44, #c5f0e9);
   --map-ink-1: light-dark(#1d1d1f, #f5f5f7);
   --map-ink-2: light-dark(#1d1d1f, #f5f5f7);
-  --map-ink-3: light-dark(#1d1d1f, #f5f5f7);
+  --map-ink-3: light-dark(#1d1d1f, #00201c);
   --map-ink-4: light-dark(#ffffff, #00201c);
   --map-ink-5: light-dark(#ffffff, #00201c);
 
