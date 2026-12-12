@@ -12,6 +12,10 @@ export interface CompareRow {
   amount: Amount;
   /** The place this page is about. */
   subject?: boolean;
+  /** Where the row's name links, such as the place's own page. */
+  href?: string | undefined;
+  /** Trusted HTML from receiptBody(), shown under the exact value on tap. */
+  receipt?: string | undefined;
 }
 
 export interface ComparisonBarProps {
@@ -41,12 +45,13 @@ export function comparisonBar(p: ComparisonBarProps): string {
               label: `${r.label}${p.context ?? ""}`,
               size: "small",
             });
-      const label =
-        r.subject === true ? `${esc(r.label)}<span class="sr"> (this place)</span>` : esc(r.label);
+      const name =
+        r.href === undefined ? esc(r.label) : `<a href="${esc(r.href)}">${esc(r.label)}</a>`;
+      const label = r.subject === true ? `${name}<span class="sr"> (this place)</span>` : name;
       return `<li class="${cx("cmp-row", r.subject === true && "cmp-row--subject")}">
 <span class="cmp-label">${label}</span>
 <span class="cmp-track">${track}</span>
-<span class="cmp-value">${r.amount.kind === "value" ? figure({ display: show(r.amount, p.format ?? "money"), label: `${r.label}${p.context ?? ""}`, size: "small" }) : ""}</span>
+<span class="cmp-value">${r.amount.kind === "value" ? figure({ display: show(r.amount, p.format ?? "money"), label: `${r.label}${p.context ?? ""}`, size: "small", receipt: r.receipt }) : ""}</span>
 </li>`;
     })
     .join("\n");

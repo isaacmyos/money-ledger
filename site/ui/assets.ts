@@ -5,9 +5,9 @@ import { transformSync } from "esbuild";
 
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), "utf8");
 
-/** Tokens first, then components, as one stylesheet. */
+/** Tokens first, then components, then page layout, as one stylesheet. */
 export function uiCss(): string {
-  return `${read("./tokens.css")}\n${read("./components.css")}`;
+  return `${read("./tokens.css")}\n${read("./components.css")}\n${read("./pages.css")}`;
 }
 
 /** interactions.ts, with types removed and minified. */

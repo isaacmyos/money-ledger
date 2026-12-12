@@ -1,7 +1,7 @@
 // The biggest categories as a list: six rows plus "Everything else", which opens a drawer with
 // the rest. Each row has two numbers: the amount (exact on tap) and its share of the total.
 import { splitTop, type Part, type Slice } from "../categories.ts";
-import { money, percent, show } from "../format.ts";
+import { money, percent, show, type Display } from "../format.ts";
 import { figure } from "../figure.ts";
 import { esc, heading, pct, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
@@ -23,6 +23,19 @@ function bar(fraction: number): string {
   return `<svg class="cat-bar" width="100%" height="4" aria-hidden="true"><rect class="cat-track" width="100%" height="4" rx="2"/><rect class="cat-fill" width="${pct(fraction)}" height="4" rx="2"/></svg>`;
 }
 
+/** In the drawer the surface is already exact; a tap still shows the source when there is one. */
+function exactFigure(s: Slice, label: string): string {
+  const exact = money(s.amount, { style: "exact" });
+  if (s.receipt === undefined) return `<span>${esc(exact)}</span>`;
+  const display: Display = {
+    kind: "value",
+    text: exact,
+    exact,
+    spoken: money(s.amount, { words: true }),
+  };
+  return figure({ display, label, size: "small", receipt: s.receipt });
+}
+
 export function categoryList(p: CategoryListProps): string {
   const split = splitTop(p.parts);
   const largest = Math.max(split.top[0]?.amount ?? 0, split.restAmount ?? 0);
@@ -30,7 +43,7 @@ export function categoryList(p: CategoryListProps): string {
   const context = p.context ?? "";
   const row = (s: Slice) => `<li class="cat">
 <span class="cat-name">${esc(s.label)}</span>
-<span class="cat-figures">${figure({ display: show({ kind: "value", amount: s.amount }), label: `${s.label}${context}`, size: "small" })}<span class="cat-share">${percent(s.share)}</span></span>
+<span class="cat-figures">${figure({ display: show({ kind: "value", amount: s.amount }), label: `${s.label}${context}`, size: "small", receipt: s.receipt })}<span class="cat-share">${percent(s.share)}</span></span>
 ${bar(scale(s.amount))}
 </li>`;
   const rows = split.top.map(row);
@@ -46,7 +59,7 @@ ${bar(scale(split.restAmount))}`;
     const detail = split.rest
       .map(
         (s) =>
-          `<li class="detail-row"><span>${esc(s.label)}</span><span class="detail-figures"><span>${esc(money(s.amount, { style: "exact" }))}</span><span class="cat-share">${percent(s.share)}</span></span></li>`,
+          `<li class="detail-row"><span>${esc(s.label)}</span><span class="detail-figures">${exactFigure(s, `${s.label}${context}`)}<span class="cat-share">${percent(s.share)}</span></span></li>`,
       )
       .join("");
     restDrawer = drawer({

@@ -9,6 +9,8 @@ export interface Part {
   amount: Amount;
   /** A source's own catch-all ("Other"): it always joins "Everything else", whatever its size. */
   catchAll?: boolean;
+  /** Trusted HTML from receiptBody(): where this part's figure comes from. */
+  receipt?: string | undefined;
 }
 
 export interface Slice {
@@ -16,6 +18,7 @@ export interface Slice {
   amount: number;
   /** Fraction of the reported total. */
   share: number;
+  receipt?: string | undefined;
 }
 
 export interface Split {
@@ -54,6 +57,7 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
       amount: part.amount.amount,
       share: 0,
       catchAll: part.catchAll === true,
+      receipt: part.receipt,
     });
   }
   const total = reported.reduce((sum, s) => sum + s.amount, 0);
@@ -69,7 +73,8 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
     top = [...top, ...rest];
     rest = [];
   }
-  const strip = ({ label, amount, share }: Slice): Slice => ({ label, amount, share });
+  const strip = ({ label, amount, share, receipt }: Slice): Slice =>
+    receipt === undefined ? { label, amount, share } : { label, amount, share, receipt };
   const restAmount = rest.length === 0 ? null : rest.reduce((sum, s) => sum + s.amount, 0);
   return {
     top: top.map(strip),

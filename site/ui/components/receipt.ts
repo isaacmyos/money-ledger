@@ -1,5 +1,6 @@
 // The receipt behind a number: a small chip that opens the source's details.
-// Every figure on the site can show where it came from.
+// Every figure on the site can show where it came from. The same rows also appear under an exact
+// figure (figure({ receipt })), so tapping a number shows its value and its source together.
 import type { Source, SourceRef } from "../../../schema/types.ts";
 import { date } from "../format.ts";
 import { esc, stableId } from "../html.ts";
@@ -20,8 +21,11 @@ function row(key: string, value: string): string {
   return `<span class="pop-row"><span class="pop-key">${esc(key)}</span><span class="pop-val">${value}</span></span>`;
 }
 
-export function receiptChip({ source, ref, field, short, id }: ReceiptProps): string {
-  const popId = id ?? stableId("receipt", source.id, field, ref.items.join(","));
+/**
+ * The source's name, table, lines, fingerprint, note and link, as phrasing content for a popover.
+ * Receipts that point to a mapping table must be resolved (items filled in) before they get here.
+ */
+export function receiptBody(source: Source, ref: SourceRef): string {
   const fingerprint =
     source.sha256 === null
       ? "Not recorded yet"
@@ -37,9 +41,14 @@ export function receiptChip({ source, ref, field, short, id }: ReceiptProps): st
     row("Reuse", esc(source.terms)),
   ].join("");
   const note = ref.note === undefined ? "" : `<span class="pop-text">${esc(ref.note)}</span>`;
-  const body = `<span class="pop-label">${esc(field)}</span>
-<span class="pop-title">${esc(source.name)}</span>
+  return `<span class="pop-title">${esc(source.name)}</span>
 <span class="pop-rows">${rows}</span>${note}
 <a class="pop-link" href="${esc(source.url)}">Open the source${icon("external")}</a>`;
+}
+
+export function receiptChip({ source, ref, field, short, id }: ReceiptProps): string {
+  const popId = id ?? stableId("receipt", source.id, field, ref.items.join(","));
+  const body = `<span class="pop-label">${esc(field)}</span>
+${receiptBody(source, ref)}`;
   return `<button type="button" class="chip" popovertarget="${esc(popId)}">${icon("source")}<span>${esc(short ?? "Source")}</span><span class="sr">: where ${esc(field)} comes from</span></button>${popover({ id: popId, label: `Source for ${field}`, body, kind: "receipt" })}`;
 }

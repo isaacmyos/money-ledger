@@ -1,5 +1,5 @@
-// The site's only script: theme choice, popover placement, drawers, the chart/table toggle and
-// the chart readout. Everything it enhances already works or reads correctly without it.
+// The site's only script: theme choice, popover placement, drawers, the chart/table toggle,
+// the chart readout and filtering a list of places as the reader types. Everything it enhances already works or reads correctly without it.
 // Loaded in <head> without defer so the saved theme applies before first paint (no flash);
 // the rest waits for the DOM. No imports, so the build can ship it as one small file.
 
@@ -186,8 +186,49 @@ function initChart(chart: HTMLElement): void {
   });
 }
 
+// A search field with data-filter="<list id>" hides the list's rows that don't match. Without
+// JavaScript the form still submits and the full list shows. "?q=" fills the field; a search that
+// matches exactly one place goes straight to it.
+function initFilter(input: HTMLInputElement): void {
+  const list = document.getElementById(input.dataset["filter"] ?? "");
+  if (list === null) return;
+  const rows = [...list.querySelectorAll<HTMLElement>("li")];
+  const empty = document.getElementById(`${list.id}-empty`);
+  const status = document.getElementById(`${list.id}-status`);
+  const visible = () => rows.filter((row) => !row.hidden);
+  const apply = () => {
+    const words = input.value.trim().toLowerCase();
+    for (const row of rows)
+      row.hidden = words !== "" && !(row.textContent ?? "").toLowerCase().includes(words);
+    const shown = visible().length;
+    if (empty !== null) empty.hidden = shown > 0;
+    if (status !== null)
+      status.textContent = words === "" ? "" : `${shown} place${shown === 1 ? "" : "s"} found`;
+  };
+  const only = () => {
+    const [row, ...more] = visible();
+    return more.length === 0 ? (row?.querySelector("a") ?? null) : null;
+  };
+  const query = new URLSearchParams(location.search).get("q");
+  if (query !== null && input.value === "") input.value = query;
+  apply();
+  if (query !== null && query.trim() !== "") {
+    const match = only();
+    if (match !== null) location.replace(match.href);
+  }
+  input.addEventListener("input", apply);
+  input.form?.addEventListener("submit", (event) => {
+    const match = only();
+    if (match === null) return;
+    event.preventDefault();
+    location.href = match.href;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[data-filter]"))
+    initFilter(input);
   initPopovers();
   initDrawers();
   initToggles();

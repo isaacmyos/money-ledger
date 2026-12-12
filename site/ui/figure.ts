@@ -23,6 +23,8 @@ export interface FigureProps {
   id?: string | undefined;
   /** Why this figure is outside the measure, for "Not counted here". Defaults to a general note. */
   basisNote?: string | undefined;
+  /** Trusted HTML from receiptBody(): the figure's source, shown under the exact value on tap. */
+  receipt?: string | undefined;
 }
 
 export function figure({
@@ -32,6 +34,7 @@ export function figure({
   whyHref,
   id,
   basisNote,
+  receipt,
 }: FigureProps): string {
   const base = cx("fig", `fig--${size}`);
   if (display.kind === "not_reported") {
@@ -53,8 +56,10 @@ export function figure({
     display.spoken === display.text
       ? esc(display.text)
       : `<span aria-hidden="true">${esc(display.text)}</span><span class="sr">${esc(display.spoken)}</span>`;
-  if (display.exact === display.text) return `<span class="${base}">${words}</span>`;
+  if (display.exact === display.text && receipt === undefined)
+    return `<span class="${base}">${words}</span>`;
   const popId = id ?? stableId("fig", label, display.exact);
-  const body = `<span class="pop-label">${esc(label)}</span><span class="pop-exact">${esc(display.exact)}</span>`;
+  const source = receipt === undefined ? "" : `<span class="pop-source">${receipt}</span>`;
+  const body = `<span class="pop-label">${esc(label)}</span><span class="pop-exact">${esc(display.exact)}</span>${source}`;
   return `<button type="button" class="${base} fig--tap" popovertarget="${esc(popId)}">${words}<span class="sr">, show exact figure</span></button>${popover({ id: popId, label: `Exact figure: ${label}`, body, kind: "figure" })}`;
 }
