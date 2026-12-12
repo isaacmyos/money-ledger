@@ -9,7 +9,8 @@ export const SCHEMA_VERSION = 1;
 export type Amount =
   | { kind: "value"; amount: number } // whole US dollars (nominal, for the record's fiscal year)
   | { kind: "not_reported" } // the source has no figure for this place and year
-  | { kind: "not_applicable" }; // this government doesn't provide the service (see Responsibilities)
+  | { kind: "not_applicable" } // this government doesn't provide the service (see Responsibilities)
+  | { kind: "outside_basis" }; // the activity may exist but the record's accounting basis excludes it (e.g. utilities outside Census general spending)
 
 /** Census place / state FIPS codes. Federal = "us". State = 2 digits ("27"). City = 7 digits ("2743000"). */
 export type PlaceId = string;
@@ -106,6 +107,9 @@ export type DebtKind = "held_by_public" | "gross_outstanding";
 export interface SourceRef {
   sourceId: string; // id of a Source in data/sources/<pipeline>.json, e.g. "census-aslgf-2024"
   items: string[]; // the source's own line or item codes summed into this field
+  /** Instead of repeating items in every record: id of a mapping table in data/mappings/<id>.json
+   *  whose entry for this field path lists the items. Then items may be empty. */
+  mapping?: string;
   note?: string;
 }
 

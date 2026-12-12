@@ -15,6 +15,7 @@ const amount = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("value"), amount: z.number().finite() }).strict(),
   z.object({ kind: z.literal("not_reported") }).strict(),
   z.object({ kind: z.literal("not_applicable") }).strict(),
+  z.object({ kind: z.literal("outside_basis") }).strict(),
 ]);
 
 // Every key is required: a missing key is a missing record, never a zero.
@@ -38,11 +39,19 @@ const place = z.strictObject({
   }),
 });
 
-const sourceRef = z.strictObject({
-  sourceId: z.string().min(1),
-  items: z.array(z.string()),
-  note: z.string().optional(),
-});
+const sourceRef = z
+  .strictObject({
+    sourceId: z.string().min(1),
+    items: z.array(z.string()),
+    mapping: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .optional(),
+    note: z.string().optional(),
+  })
+  .refine((r) => r.items.length > 0 || r.mapping !== undefined, {
+    message: "a receipt needs items or a mapping",
+  });
 
 const financeRecord = z.strictObject({
   placeId: z.string().min(1),
