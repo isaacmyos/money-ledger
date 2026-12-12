@@ -15,6 +15,10 @@
 // - Adopted: the enacted session law (ESSB 5167, Chapter 424, Laws of 2025, and so on), with the
 //   Governor's vetoes marked. Sections vetoed in full are left out; sections vetoed in part keep
 //   their appropriations (those vetoes strike provisos).
+// - Dates: the prefiling from the cover of the bill as introduced; the first public hearing from
+//   the committee staff's report on the bill (the Senate Bill Report's staff summary of public
+//   testimony, or the House Bill Analysis's hearing date), also on lawfilesext.leg.wa.gov. The bill
+//   summary pages on app.leg.wa.gov are not used: its robots.txt disallows every path.
 //
 // What a fiscal year can hold. Washington's operating acts appropriate only the General
 // Fund—State by fiscal year ("General Fund—State Appropriation (FY 2026)"). Every other account
@@ -104,13 +108,19 @@ interface Biennium {
   years: [number, number];
   proposed: Edition;
   adopted: Edition;
-  /** The bill status page of the Governor's bill (app.leg.wa.gov). */
-  status: DocumentSpec;
+  /**
+   * The committee staff's report on the Governor's bill (lawfilesext.leg.wa.gov), for the date of
+   * the first public hearing: the Senate Bill Report with its public testimony, or the House Bill
+   * Analysis with its hearing date.
+   */
+  hearingReport: DocumentSpec;
   /** The Governor's bill: "SB 5167". */
   bill: string;
   /** The enacted bill: "ESSB 5167". */
   act: string;
+  /** The prefiling line on the cover of the bill as introduced. */
   prefiled: Quote;
+  /** Quoted from `hearingReport`. */
   hearing: Quote & { committee: string };
   passed: { date: string; quotes: [string, string] };
   approved: Quote;
@@ -155,15 +165,42 @@ function sessionLaw(
   };
 }
 
-function statusPage(number: string, year: number, bill: string): DocumentSpec {
+/** The Senate Bill Report on the Governor's bill, with its staff summary of public testimony. */
+function senateReport(
+  biennium: string,
+  number: string,
+  coversYear: number,
+  bill: string,
+): DocumentSpec {
+  const year = coversYear - 1;
   return {
-    id: `wa-bill-status-${number}-${year}`,
-    title: `Washington State Legislature: Bill Summary, ${bill} (${year} session)`,
+    id: `wa-sbr-${number}-${year}`,
+    title: `Senate Bill Report, ${bill} (${year} session), Senate Committee on Ways & Means`,
     publisher: LEGISLATURE,
-    url: `https://app.leg.wa.gov/billsummary?BillNumber=${number}&Year=${year}`,
-    format: "html",
-    file: `bill-status-${number}-${year}.html`,
-    coversYear: year + 1,
+    url: `${LAWFILES}/${biennium}/Pdf/Bill%20Reports/Senate/${number}%20SBR%20WM%20TA%20${String(year).slice(2)}.pdf`,
+    format: "pdf",
+    file: `sbr-${number}-wm-ta-${year}.pdf`,
+    coversYear,
+    terms: TERMS,
+  };
+}
+
+/** The House Bill Analysis of the Governor's bill, which gives its hearing dates. */
+function houseAnalysis(
+  biennium: string,
+  number: string,
+  coversYear: number,
+  bill: string,
+): DocumentSpec {
+  const year = coversYear - 1;
+  return {
+    id: `wa-hba-${number}-${year}`,
+    title: `House Bill Analysis, ${bill} (${year} session), Appropriations Committee`,
+    publisher: LEGISLATURE,
+    url: `${LAWFILES}/${biennium}/Pdf/Bill%20Reports/House/${number}%20HBA%20APP%20${String(year).slice(2)}.pdf`,
+    format: "pdf",
+    file: `hba-${number}-app-${year}.pdf`,
+    coversYear,
     terms: TERMS,
   };
 }
@@ -203,11 +240,11 @@ const BIENNIUMS: Biennium[] = [
       stageLabel: "Enacted budget (ESSB 5167, Chapter 424, Laws of 2025)",
       mismatches: [],
     },
-    status: statusPage("5167", 2025, "SB 5167"),
-    prefiled: { date: "2025-01-08", quote: "Jan 8 Prefiled for introduction." },
+    hearingReport: senateReport("2025-26", "5167", 2026, "SB 5167"),
+    prefiled: { date: "2025-01-08", quote: "Prefiled 01/08/25." },
     hearing: {
       date: "2025-01-14",
-      quote: "Jan 14 Public hearing in the Senate Committee on Ways & Means",
+      quote: "January 14, 2025 recording of the public hearing on the Senate Ways & Means",
       committee: "the Senate Ways & Means Committee",
     },
     passed: {
@@ -249,11 +286,11 @@ const BIENNIUMS: Biennium[] = [
       stageLabel: "Enacted budget (ESSB 5187, Chapter 475, Laws of 2023)",
       mismatches: [],
     },
-    status: statusPage("5187", 2023, "SB 5187"),
-    prefiled: { date: "2023-01-06", quote: "Jan 6 Prefiled for introduction." },
+    hearingReport: senateReport("2023-24", "5187", 2024, "SB 5187"),
+    prefiled: { date: "2023-01-06", quote: "Prefiled 01/06/23." },
     hearing: {
       date: "2023-01-10",
-      quote: "Jan 10 Public hearing in the Senate Committee on Ways & Means",
+      quote: "January 10, 2023 recording of the public hearing on the Senate Ways & Means",
       committee: "the Senate Ways & Means Committee",
     },
     passed: {
@@ -296,11 +333,11 @@ const BIENNIUMS: Biennium[] = [
       stageLabel: "Enacted budget (ESSB 5092, Chapter 334, Laws of 2021)",
       mismatches: [],
     },
-    status: statusPage("5092", 2021, "SB 5092"),
-    prefiled: { date: "2021-01-06", quote: "Jan 6 Prefiled for introduction." },
+    hearingReport: senateReport("2021-22", "5092", 2022, "SB 5092"),
+    prefiled: { date: "2021-01-06", quote: "Prefiled 01/06/21." },
     hearing: {
       date: "2021-01-12",
-      quote: "Jan 12 Public hearing in the Senate Committee on Ways & Means",
+      quote: "January 12, 2021 recording of the public hearing on the Senate WM Committee",
       committee: "the Senate Ways & Means Committee",
     },
     passed: {
@@ -350,12 +387,11 @@ const BIENNIUMS: Biennium[] = [
       stageLabel: "Enacted budget (ESHB 1109, Chapter 415, Laws of 2019)",
       mismatches: [],
     },
-    status: statusPage("1109", 2019, "HB 1109"),
-    prefiled: { date: "2019-01-10", quote: "Jan 10 Prefiled for introduction." },
+    hearingReport: houseAnalysis("2019-20", "1109", 2020, "HB 1109"),
+    prefiled: { date: "2019-01-10", quote: "Prefiled 01/10/19." },
     hearing: {
       date: "2019-01-14",
-      quote:
-        "Jan 14 First reading, referred to Appropriations. (View original bill) Public hearing in the House Committee on Appropriations",
+      quote: "Hearing Date: 1/14/19",
       committee: "the House Appropriations Committee",
     },
     passed: {
@@ -403,12 +439,11 @@ const BIENNIUMS: Biennium[] = [
       // "$25,276,00".
       mismatches: [{ section: 221, block: 0, lines: 7590600, total: 30339000 }],
     },
-    status: statusPage("1067", 2017, "HB 1067"),
-    prefiled: { date: "2017-01-06", quote: "Jan 6 Prefiled for introduction." },
+    hearingReport: houseAnalysis("2017-18", "1067", 2018, "HB 1067"),
+    prefiled: { date: "2017-01-06", quote: "Prefiled 01/06/17." },
     hearing: {
       date: "2017-01-09",
-      quote:
-        "Jan 9 First reading, referred to Appropriations (Not Officially read and referred until adoption of Introduction report). (View original bill) Public hearing in the House Committee on Appropriations",
+      quote: "Hearing Date: 1/9/17, 1/12/17",
       committee: "the House Appropriations Committee",
     },
     passed: {
@@ -855,16 +890,28 @@ function pdfQuote(ctx: PlaceContext, docId: string, table: string, quote: string
   };
 }
 
+/** A quote from a bill report: the first page whose text holds it. */
+function reportQuote(ctx: PlaceContext, doc: DocumentSpec, table: string, quote: string) {
+  const want = quote.replace(/\s+/g, " ");
+  const pages = ctx.doc(doc.id).document.pages ?? 0;
+  for (let page = 1; page <= pages; page++)
+    if (ctx.pageText(doc.id, page).replace(/\s+/g, " ").includes(want))
+      return {
+        doc: doc.id,
+        page,
+        pageLabel: `PDF page ${page}`,
+        table,
+        row: null,
+        column: null,
+        quote,
+      };
+  throw new Error(`${doc.id}: "${quote}" is on no page`);
+}
+
 function events(ctx: PlaceContext, b: Biennium): BudgetEvent[] {
-  const status = (quote: string) => ({
-    doc: b.status.id,
-    page: null,
-    pageLabel: "Bill history",
-    table: `Bill Summary, ${b.bill}: bill history`,
-    row: null,
-    column: null,
-    quote,
-  });
+  const hearingTable = b.hearingReport.id.startsWith("wa-sbr-")
+    ? "Staff Summary of Public Testimony on Original Bill"
+    : "Bill Analysis header";
   const act = b.adopted.doc.id;
   const [start] = b.years;
   return [
@@ -873,14 +920,14 @@ function events(ctx: PlaceContext, b: Biennium): BudgetEvent[] {
       date: b.prefiled.date,
       label: `The Governor's budget is prefiled as ${b.bill}, ${b.proposed.edition.split(", ")[1]}`,
       status: "held",
-      receipt: status(b.prefiled.quote),
+      receipt: pdfQuote(ctx, b.proposed.doc.id, "Cover", b.prefiled.quote),
     }),
     quotedEvent(ctx, {
       kind: "hearing",
       date: b.hearing.date,
       label: `Public hearing on the Governor's budget (${b.bill}) in ${b.hearing.committee}`,
       status: "held",
-      receipt: status(b.hearing.quote),
+      receipt: reportQuote(ctx, b.hearingReport, hearingTable, b.hearing.quote),
     }),
     quotedEvent(ctx, {
       kind: "adopted",
@@ -938,7 +985,7 @@ export const WASHINGTON: PlaceBudgetSpec = {
   placeId: "53",
   placeName: "Washington",
   fiscalYearStartMonth: 7,
-  documents: BIENNIUMS.flatMap((b) => [b.proposed.doc, b.adopted.doc, b.status]),
+  documents: BIENNIUMS.flatMap((b) => [b.proposed.doc, b.adopted.doc, b.hearingReport]),
   cycles: (ctx) => BIENNIUMS.map((b) => cycle(ctx, b)),
   census: {
     comparisons: [],
