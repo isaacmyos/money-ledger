@@ -1,0 +1,138 @@
+/*
+ * Design tokens: every color, size, space, radius and duration the site uses.
+ * Components read only these. Colors are written once with light-dark(), so each token holds its
+ * light and dark value side by side, and the theme follows the device unless the reader picks one.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type. Apple and Windows system faces first; Inter where it's installed (Linux); then
+     whatever the platform's UI face is. Nothing is downloaded. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui,
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* A fixed scale. Sizes in rem so the reader's own text size setting is respected;
+     line heights land on the 4px grid. */
+  --text-12: 0.75rem;
+  --leading-12: 1rem;
+  --text-14: 0.875rem;
+  --leading-14: 1.25rem;
+  --text-16: 1rem;
+  --leading-16: 1.5rem;
+  --text-20: 1.25rem;
+  --leading-20: 1.75rem;
+  --text-28: 1.75rem;
+  --leading-28: 2.25rem;
+  --text-40: 2.5rem;
+  --leading-40: 3rem;
+  --text-56: 3.5rem;
+  --leading-56: 3.75rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Large text is set slightly tighter, as optical sizing would. */
+  --tracking-display: -0.025em;
+  --tracking-title: -0.012em;
+
+  /* Space: an 8-point grid, with 4 and 12 for tight pairs. */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-20: 20px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --tap: 44px;
+  --measure: 40rem;
+  --page-max: 72rem;
+  --gutter: 16px;
+
+  /* Motion. Short and quiet; all of it switches off for reduced motion below. */
+  --duration-fast: 120ms;
+  --duration: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Neutrals */
+  --bg: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f5f5f7, #1c1c1e);
+  --surface-raised: light-dark(#ffffff, #2c2c2e);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --ink-2: light-dark(#6e6e73, #a1a1a6);
+  --line: light-dark(#d2d2d7, #38383a);
+  --line-strong: light-dark(#86868b, #636366);
+  --grid: light-dark(#e8e8ed, #2c2c2e);
+  --skeleton: light-dark(#e8e8ed, #2c2c2e);
+  --scrim: light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
+
+  /* The one accent: a teal, because red and blue read as party colors in the US. */
+  --accent: light-dark(#0b6e63, #5cd6c2);
+  --accent-ink: light-dark(#ffffff, #00201c);
+  --accent-wash: light-dark(#e6f3f1, #0f2b27);
+
+  /* Attention: errors and unmet criteria only, never spending. Orange against the teal stays
+     distinct for red-green colorblind readers, and it always comes with an icon and words. */
+  --attention: light-dark(#b35100, #ffa94d);
+  --attention-wash: light-dark(#fdf1e7, #2e1f0f);
+
+  /* Charts. The other places in a comparison are neutral; the place in question is the accent. */
+  --bar-neutral: light-dark(#aeaeb2, #636366);
+
+  /* "Of every $100": one teal ramp, largest part strongest, with "Everything else" in gray.
+     Checked for monotone lightness and clear steps in both themes. */
+  --seg-1: light-dark(#073f39, #c2f0e6);
+  --seg-2: light-dark(#0a564d, #8eddcf);
+  --seg-3: light-dark(#0e6e62, #5cc6b3);
+  --seg-4: light-dark(#1f8778, #36a897);
+  --seg-5: light-dark(#45a192, #22887a);
+  --seg-6: light-dark(#72b9ac, #176b60);
+  --seg-rest: light-dark(#aeaeb2, #636366);
+
+  /* Elevation, for popovers and drawers only. Dark mode adds a hairline ring instead of
+     relying on a shadow nobody can see. */
+  --shadow-color: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+  --ring-color: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+  --shadow-raised: 0 0 0 1px var(--ring-color), 0 12px 32px var(--shadow-color);
+
+  /* What separates touching marks: the color of whatever they sit on. Cards override it. */
+  --gap-color: var(--bg);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
+}
