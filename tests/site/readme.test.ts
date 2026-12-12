@@ -5,11 +5,15 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(import.meta.dirname, "..", "..");
 
 describe("README", () => {
-  it("lists a source for every publisher in data/sources and points to files that exist", () => {
+  it("lists a source for every national publisher in data/sources and points to files that exist", () => {
     const readme = readFileSync(join(ROOT, "README.md"), "utf8");
     const dir = join(ROOT, "data", "sources");
     const publishers = new Set<string>();
-    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    // Each state's and city's own publications (checkbooks, budget books) are too many to list one
+    // by one; the README covers them in one row, checked below, and each page lists its own.
+    const local = /^(checkbooks|budgets)-/;
+    expect(readme).toContain("own checkbooks and budget books");
+    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !local.test(f))) {
       const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as { name: string }[];
       for (const s of sources) publishers.add(s.name.split(",")[0] ?? s.name);
     }
