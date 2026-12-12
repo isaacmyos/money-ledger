@@ -112,3 +112,10 @@ Asked, a ruling only:
 
 ### Lead ruling (2026-12-12): Texas special sessions
 Keep the source's adopted figures as published (the LBB Fiscal Size-up, including appropriations from later special sessions). Each such snapshot carries a visible note: "Includes appropriations made in later special sessions (<session names>)." This is general: any place whose adopted figures include later supplemental appropriations gets the same note, never a silent mix.
+
+## Florida (12), 2026-12-12
+
+For information; nothing is blocked. Florida is registered and its data generated: FY 2019-20 to 2026-27, eight annual cycles, proposed (the Governor's recommended General Appropriations Act) and adopted (the enrolled act), every check passing, the pdfplumber second reading included. The two edition aliases are in `lib/stage-aliases.ts` with a test (commit 6808365).
+
+1. **TLS for floridabudgetfy2627.com** (the Governor's budget site, which holds every recommended act since FY 2019-20): the server sends its certificate without the "DigiCert EV RSA CA G2" intermediate, so curl reports "unable to get local issuer certificate". It verifies with the intermediate added (from https://cacerts.digicert.com/DigiCertEVRSACAG2.crt, chaining to DigiCert Global Root G2 in the system store): `CURL_CA_BUNDLE=<proxy CA bundle + that intermediate>`. Same situation as Connecticut's point 3; the cached books and `--offline` need no network.
+2. **`html.ts` does not decode `&bull;`**, which flsenate.gov's bill histories use between actions, so quotes there cannot span two actions. The Florida quotes avoid the bullet; if the entity is added later, nothing in Florida changes.
