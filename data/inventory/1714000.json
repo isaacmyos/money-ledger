@@ -1,0 +1,129 @@
+{
+  "placeId": "1714000",
+  "name": "Chicago",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/s4vu-giwb",
+      "format": "Socrata dataset (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "1996 to present; 1996-2002 rolled up as '2002'; data older than two years is summarized per vendor and contract number",
+      "update_frequency": "Catalog shows updated 2026-12-11 (about daily/weekly)",
+      "notes": "Payments dataset s4vu-giwb fields: voucher_number, amount, check_date, department_name, contract_number, vendor_name (about 494k rows in 2024 slice sampled). No object code or category field. Companion: mesh-jggc Vendors Receiving Payments of $30,000 or More FY2010-FY2024 (older). SODA endpoint https://data.cityofchicago.org/resource/s4vu-giwb.json. check_date is a text column, so date sorting needs care."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/6694-f78c",
+      "format": "Socrata dataset (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Ordinance datasets 2011 through 2026 (one dataset per year per part)",
+      "update_frequency": "Annual, after Council adopts",
+      "notes": "Per year, three datasets: Appropriations, Revenue, Positions and Salaries. 2026 ordinance: Appropriations 6694-f78c, Revenue nydj-5nax (fields fund_code, fund_name, revenue_group_type, revenue_category, revenue_source, estimated_revenue), Positions and Salaries v2t2-vajc. Earlier: 2025 Revenue e5cq-t86i, 2024 Appropriations x394-e874, 2024 Revenue rmi8-cugu, 2024 Positions jeta-egyx, 2023 Appropriations xbjh-7zvh, 2020 fyin-2vyd, 2017 7jem-9wyw, 2011 drv3-jzqp. Local (non-grant) funds only for operating budget; grants shown separately."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/pptx-hhw3",
+      "format": "Socrata dataset (CSV/JSON/API) plus PDFs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Recommendations datasets 2012 through 2027",
+      "update_frequency": "Annual, posted when the Mayor releases the recommendations",
+      "notes": "FY2027 Budget Recommendations (posted 2026-10-20): Appropriations pptx-hhw3 (about 3,630 rows), Positions and Salaries t952-rj49, Revenue p4pq-bxn9. Earlier: 2026 Revenue iiqa-6c55, 2025 Appropriations miyk-k49p, 2025 Revenue u72v-5iyn. Process pages: https://www.chicago.gov/city/en/depts/obm/provdrs/budget/svcs/BudgetHearings.html (hearing opening statements by department), BudgetInformation.html, FY2027BudgetEngagement.html, 2027 Budget Forecast PDF at /content/dam/city/depts/obm/2027_Budget/Budget_Forecast/2027_Chicago_Budget_Forecast.pdf. Council committee hearings and a final vote normally run late Oct to Dec; exact FY2027 vote date not confirmed from the workspace. Fiscal year is the calendar year."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/xzkq-xp2w",
+      "format": "Socrata dataset (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Current snapshot of active employees (about 32,276 rows); costing data by payroll_year in dawh-m56b",
+      "update_frequency": "xzkq-xp2w updated 2026-12-12 (frequent); dawh-m56b updated 2026-10-23",
+      "notes": "xzkq-xp2w fields: name, job_titles, department, full_or_part_time, salary_or_hourly, typical_hours, annual_salary, hourly_rate. Contains individual names; aggregate by department and job title only, never show names. Budget headcount by position is in the Positions and Salaries datasets (2026 v2t2-vajc, 2027 proposed t952-rj49). dawh-m56b Employee Payroll Data (FMPS Payroll Costing): amount, fund, department, appropriation, title, pay_element, payroll_year, payroll_period."
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/iyu8-jkf8",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Mid-year grants snapshot 2026 (updated 2026-07-08)",
+      "update_frequency": "Mid-year, annual",
+      "notes": "iyu8-jkf8 Mid-Year Grants is grants the City receives (grant_agency, budget, expended, aln_code), not grants it gives out. Grants the City gives: 9yp3-9pdz ARPA Road to Recovery Grants Summary; delegate agency funding via OBM page https://www.chicago.gov/city/en/depts/obm/provdrs/budget/svcs/DelegateAgencyInfo.html; vendor-style payments to delegates appear in the Payments dataset. TIF-related vendor payments: ijrh-ktm6."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/rsxa-ify5",
+      "format": "Socrata dataset (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "1993 to present",
+      "update_frequency": "Catalog shows updated 2026-12-11 (frequent)",
+      "notes": "Contracts and modifications: purchase_order_description, purchase_order_contract_number, contract_type, start_date, end_date, approval_date, department, vendor_name, vendor_id, award_amount, procurement_type, contract_pdf. Joins to Payments on contract_number."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://data.cityofchicago.org/d/xf8z-p453",
+      "format": "Socrata (budget revenue) plus Cook County sources",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "City property tax levy appears as a revenue line in the Budget Ordinance Revenue datasets (e.g. 2026 nydj-5nax). Rates and shares by taxing body are published by Cook County (Clerk agency tax rate reports, Assessor, Treasurer), not by the City; those were not probed. TIF district data: Socrata TIF Annual Report datasets (e.g. qm7s-3ctt, 72uz-ikdv, TIF Projections u7me-geeu 2026-2035) and SSA data cnf7-yj5k."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.chicago.gov/city/en/depts/obm/provdrs/budget/svcs/CapitalPublications.html",
+      "format": "PDF (CIP book, Aldermanic Menu reports); Appropriations datasets include capital-related fund lines",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Several; Q3 2026 Aldermanic Menu Report PDF found",
+      "update_frequency": "Annual CIP; quarterly menu reports",
+      "notes": "OBM Capital Publications page lists the CIP. Debt and bond ratings are on the Department of Finance site (https://www.chicago.gov/city/en/depts/fin.html, investor relations pages) and in the ACFR; not fetched in detail. Dataset id for a Socrata CIP table was not found by catalog search."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org/d/nydj-5nax",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Budget revenue estimates by source 2011 through 2027; actual collections by tax type not found as a dataset",
+      "update_frequency": "Annual",
+      "notes": "Revenue by fund, group, category and source (estimated, not actual). Operating Budget Revenue Data xf8z-p453 appeared in catalog search but metadata endpoint returned no JSON at probe time (not verified). Department of Finance revenue/tax reports URL was not confirmed (several guessed paths returned 404)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.chicago.gov/city/en/depts/fin/supp_info/comprehensive_annualfinancialstatements/cafr_disclosure.html",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Multiple years; latest year not confirmed",
+      "update_frequency": "Annual",
+      "notes": "Page exists on chicago.gov under Finance supplemental information (comprehensive annual financial statements). Individual PDF links and latest year were not extracted; builder should read the page."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.cityofchicago.org",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Catalog API works: https://data.cityofchicago.org/api/catalog/v1?q=... . Key IDs: payments s4vu-giwb, contracts rsxa-ify5, employees xzkq-xp2w, payroll costing dawh-m56b, 2026 budget 6694-f78c / nydj-5nax / v2t2-vajc, 2027 recommended pptx-hhw3 / p4pq-bxn9 / t952-rj49."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.chicago.gov/city/en/depts/obm.html",
+      "format": "PDF and web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-2027",
+      "update_frequency": "Annual",
+      "notes": "OBM: 2026 Mid-Year Budget Report, budget execution presentation, FY2027 budget engagement report, TIF Projection year-end report, employee reimbursements dataset g5h3-jkgt, Minority and Women Business Payments fa8m-mqz6, financial incentive projects (property tax abatement wy5s-xrw5), Chicago City Clerk eLMS for Council votes (not probed)."
+    }
+  },
+  "summary": "Chicago publishes payments, contracts, employee salaries, and adopted and proposed budget (appropriations, revenue, positions) as Socrata datasets on data.cityofchicago.org, all reachable; capital plan and ACFR are PDF pages."
+}

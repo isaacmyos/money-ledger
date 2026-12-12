@@ -1,0 +1,129 @@
+{
+  "placeId": "2079000",
+  "name": "Wichita",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "www.wichita.gov returns 403 to the workspace, including robots.txt. Open data hub (data-cityofwichita.hub.arcgis.com, redirect from opendata.wichita.gov) has no finance datasets (searches for checkbook, payments, budget, salary, contract, grant returned nothing). Guessed OpenGov and Questica subdomains do not exist."
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://www.wichita.gov/Budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual (calendar fiscal year)",
+      "notes": "Blocked (403). City budget books exist as PDFs on wichita.gov; builders should use a browser."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.wichita.gov/Budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Blocked. The City Manager's recommended budget is typically presented in July with adoption in August, to meet Kansas notice and hearing law; not verified."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found on Hub; main site blocked."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found; purchasing pages are on the blocked host."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Sedgwick County Appraiser and Clerk publish mill levies by taxing unit (not probed). Kansas Open Government site (kansasopengov.org) is reachable but returned 429 on a city path."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://gismaps.wichita.gov/cipmap/",
+      "format": "Web map application",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Hub item last modified 2020",
+      "update_frequency": "Stale",
+      "notes": "Wichita Capital Improvement Projects map on the Hub (item a5c934a8249447b48151477fdddaf0fb) and a Web Map of the CIP (92c63b370fd944b6bb1232d2109217fa); the Hub entries were last modified in 2020. The CIP book and debt schedules are on the blocked host."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Wichita publishes an ACFR on wichita.gov (blocked); no URL confirmed."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data-cityofwichita.hub.arcgis.com",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "opendata.wichita.gov redirects here. Hub search API works but holds only GIS content. GIS server: https://gismaps.wichita.gov (reachable)."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://wichita.legistar.com",
+      "format": "Legistar web calendar",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Per meeting",
+      "notes": "City Council meetings and legislation on Legistar (site loads). The Legistar Web API (webapi.legistar.com/v1/wichita) returned Access Denied from the workspace."
+    }
+  },
+  "summary": "Wichita's main site (wichita.gov) blocks the workspace and its open data hub holds only GIS layers, so no checkbook, budget, or payroll data could be confirmed."
+}

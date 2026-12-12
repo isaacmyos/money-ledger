@@ -1,0 +1,129 @@
+{
+  "placeId": "1517000",
+  "name": "Honolulu (City and County)",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not on the Socrata portal (46 public datasets in the catalog, none for payments or vendors; the portal's own Open Data Inventory 4eq6-pa9h lists about 95 items with no checkbook). honolulu.gov/bfs pages did not show a vendor payment register. State of Hawaii has its own Transparency/Checkbook, which does not cover the county."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.honolulu.gov/d/i2hb-dkds",
+      "format": "Socrata dataset (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Adopted FY2015 through FY2027 (FY2026 adopted not seen in the catalog; FY2026 proposed 7sq2-y9vx is)",
+      "update_frequency": "Annual (FY27 adopted updated 2026-07-14)",
+      "notes": "Fields: department_name, division_name, fund_name, object_code_name, department, division, fund, object_code, fy_2024_actual, fy_2025_actual, fy_2026_budget, fy_2027_current_services, fy_2027_budget_issues, fy_2027_proposed_budget (about 11,940 rows in FY27 adopted). IDs: FY25 4mj2-5un8, FY24 p45d-q3xd, FY23 rqrs-32nd, FY22 k8va-67va, FY21 dxdd-mf4t, FY20 cxe8-45ut, FY19 9nxw-kgwa, FY18 mqjq-jn8u, FY17 fpu3-7m4z, FY16 rk7y-5ruv, FY15 utqy-e8pg. Fiscal year July-June. Includes actuals two years back by object code, which is rich."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://data.honolulu.gov/d/puaw-t6sa",
+      "format": "Socrata dataset (CSV/JSON/API) plus PDFs on honolulu.gov/bfs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Proposed FY2014 through FY2027",
+      "update_frequency": "Annual (FY27 proposed posted 2026-03; about 12,704 rows)",
+      "notes": "Mayor submits proposed budget to Council in March; Council adopts by end of June (pattern from dataset dates: proposed Mar, adopted Jun). Next cycle FY2028 proposal expected March 2027. Process PDFs and bills are linked from https://www.honolulu.gov/bfs/executive-program-and-budget/ (docushare PDFs). Proposed IDs: FY26 7sq2-y9vx, FY25 mpdv-p8pt, FY24 ejp8-2fun, FY23 6s4t-8syz, FY22 hi8x-h7cf, FY21 cgu9-vsgm."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "http://www11.honolulu.gov/hrjobclass/index3.htm",
+      "format": "HTML (job class and pay schedules)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No employee payroll dataset on the portal. Budget datasets carry object codes (salaries) by department and division, and the budget program book PDFs list authorized positions. Pay schedules via Dept of Human Resources site."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No grants-awarded dataset found. Grants in Aid and Dept of Community Services awards are in budget PDFs; not located as data."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No contracts dataset on the portal. Procurement awards are posted by the Division of Purchasing on honolulu.gov and the state HANDS system (not probed)."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.honolulu.gov/rpa/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Real Property Assessment division sets class-based rates each budget cycle (rates adopted by ordinance with the budget). No dataset on the portal; rate bills are in the budget PDFs. The /rpa/ URL is a guess and was not verified."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.honolulu.gov/bfs/executive-program-and-budget/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Executive Capital Budget accompanies each year's budget",
+      "update_frequency": "Annual",
+      "notes": "Executive Program and Budget page links capital budget and operating budget bills and program PDFs on www4.honolulu.gov/docushare. Debt service is a budget line; bond ratings not probed."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Revenue estimates are in budget PDFs; no separate Socrata revenue dataset found (budget datasets appear expenditure-only by object code)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.honolulu.gov/bfs/annual-comprehensive-financial-report/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Multiple; page lists them (not enumerated)",
+      "update_frequency": "Annual",
+      "notes": "Page loads (200). PDF links were not extracted."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.honolulu.gov",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Catalog API works. Only budget datasets are finance-related; the rest are public safety, 311, permits, ALICE hardship data. Inventory dataset 4eq6-pa9h."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.honolulu.gov/d/4eq6-pa9h",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "HART (rail) proposed budget 2012 dataset ifzd-2k3p (old). ALICE hardship datasets (qchu-rzvf). The budget datasets are unusually deep (division by object code with actuals)."
+    }
+  },
+  "summary": "Honolulu publishes adopted and proposed budgets FY2014-FY2027 by department, division, fund and object code as Socrata datasets; no checkbook, payroll, grants or contracts data found."
+}

@@ -1,0 +1,129 @@
+{
+  "placeId": "1836000",
+  "name": "Indianapolis (consolidated city-county)",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No vendor payment dataset found on data.indy.gov (searches for checkbook, payments, vendor, spending found none). indy.gov is a JavaScript-rendered site, so its Controller and Finance pages show no content to curl; a transparency or checkbook page may exist there. Builders should check in a browser."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.indy.gov",
+      "format": "PDF documents catalogued on ArcGIS Hub",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2011 through 2025 adopted budgets on the Hub; 2026 and 2027 not found there",
+      "update_frequency": "Annual (fiscal year is the calendar year)",
+      "notes": "Hub 'Document Link' items titled 'YYYY Adopted Budget' and 'YYYY Proposed Budget' stored on gis.indy.gov, e.g. 2025 Adopted Budget item 5b30a6ce3f254877b57d3894682d27dc (PDF, about 12 MB): https://gis.indy.gov/portal/sharing/rest/content/items/40c3bd8edaf647538c5128c243f561ff/data . Others: 2024 865b7670725f44f2b340d5487530c8af, 2023 064e9073c5444f919d255101eecced0c, 2022 391620606ce44f80a9f57240d72e3dd5. Note one /data URL returned 400; item ids on the Hub differ from the content item ids in the URLs."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://data.indy.gov",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Proposed budgets 2012-2023 seen on Hub",
+      "update_frequency": "Annual",
+      "notes": "Mayor traditionally presents the proposed budget to the City-County Council in August with adoption in October (not verified from the workspace for 2027). Controller budget pages on indy.gov are not readable without a browser. Hub item 'City of Indianapolis Budget and Spending Information' links to indy.gov/agency/office-of-finance-and-management-controllers-office."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No employee salary dataset found on the Hub. State-level Indiana Transparency Portal (in.gov) and Indiana Gateway may carry local salary schedules; not confirmed."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only CDBG Area layer and DMD Tax Abatement Projects table (OpenData_NonSpatial MapServer layer 9) found; no grant awards list."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://www.indy.gov/activity/city-and-county-contracts",
+      "format": "Web page (JS-rendered)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Hub links this page as 'City of Indianapolis Contracts'. Contents not readable without a browser."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://gateway.ifionline.org/public/",
+      "format": "Web portal",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Indiana Gateway (Department of Local Government Finance) publishes local budgets, tax rates and levies for every unit, including Marion County/Indianapolis; portal loaded but not queried. Hub also has Parcel Bill Code table and Tax Sale Reports 2010-2017."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not located; Capital Improvement Board (separate body) budget and annual financial reports at capitalimprovementboard.org."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.indy.gov",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Monthly YTD Revenue Tracking Summary 2016 through 2025 (2024 months and 2025 April seen)",
+      "update_frequency": "Monthly",
+      "notes": "Hub PDFs: 'YYYY YTD Revenue Tracking Summary - <Mon>', 'YYYY Monthly Revenue Tracking', and Controller 'CCC - Monthly Budget Tracking' (all depts and fund by character). Example: item 730438d3dae44827a5e1fc6720047874 (2024 Sep). Also gives spending vs budget by department/fund monthly."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not on the Hub (ACFR/CAFR searches returned nothing). indy.gov/activity/comprehensive-annual-financial-report returned HTTP 200 but is a JS shell, so its content is unverified."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.indy.gov",
+      "format": "ArcGIS Hub (gis.indy.gov server)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub search API works: https://data.indy.gov/api/search/v1/collections/all/items?q=budget (120 hits). OpenData_NonSpatial MapServer (https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer) has IMPD, code enforcement, Mayor's Action Center and tax abatement tables, no finance tables."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.indy.gov/activity/city-county-budget",
+      "format": "JS-rendered web page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "indy.gov pages render client-side; use a browser to find the current budget, checkbook or transparency pages."
+    }
+  },
+  "summary": "Indianapolis posts adopted and proposed budgets (2011-2025) and monthly revenue and budget tracking as PDFs on its data hub; no checkbook, payroll or machine-readable finance data found, and indy.gov needs a browser."
+}

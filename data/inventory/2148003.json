@@ -1,0 +1,129 @@
+{
+  "placeId": "2148003",
+  "name": "Louisville (Louisville/Jefferson County Metro)",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS Feature Service (JSON/CSV via Hub), one service per fiscal year",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2011 through FY2027 (FY2027 = July 2026 onward, 61,054 rows at probe)",
+      "update_frequency": "Hub shows FY2022-FY2027 services modified late 2026 (current year updated regularly)",
+      "notes": "Fields: fiscal_year, invoice_date, invoice_number, invoice_amount, payee, payment_date, agency, expenditure_type, expenditure_category, spend_category, cost_center, project, program, grant_, fund, financing_source, region, extended_amount. Service URLs: https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/expenditures_2027/FeatureServer (FY2027); others named eExpenditures_* for FY2018-FY2026 (Hub item ids: FY2027 46ccdc4f641f45aa98d8c56d042e6b10, FY2026 3fa7db06f0ff41b8a9debef5f03f9b1e, FY2025 260d9a7e84dc4460b75915a264d3a2f6, FY2024 44e69aac32eb49dc9948448824d6f002, FY2023 9951a61b869c496082512fb56187c07b, FY2022 fa1c478cbb8744b097ea9e62cb8d56fa, FY2021 9508453e80564778a6cf3ee9db68a293, FY2011 d0c100e9f6ac4047b0597e7a254e5330). Query with /0/query?where=1=1&f=json (page size limit applies). Rich: agency, category, fund, grant flag."
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://louisvilleky.gov/government/management-budget",
+      "format": "PDF budget books (assumed)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual (fiscal year July-June)",
+      "notes": "louisvilleky.gov returns 403 to the workspace, so the budget pages could not be read. No adopted-budget dataset found on the open data Hub (searches for budget returned only COVID/CARES reports). Builders should use a browser. Expenditures by FY already give actuals by agency."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://louisvilleky.gov/government/management-budget",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Blocked (403). Mayor normally presents the proposed budget in spring and Metro Council adopts by end of June; the FY2028 cycle timeline was not verified."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "CalYear 2021 through 2026 (41,884 rows)",
+      "update_frequency": "Hub item modified 2026 (frequent)",
+      "notes": "Employee Salary Data: https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/SalaryData/FeatureServer (Hub item 8bd82421c9b94c37925fb37edaa1c5e8). Fields: CalYear, Employee_Name, Department, jobTitle, Annual_Rate, Regular_Rate, Overtime_Rate, Incentive_Allowance, Other, YTD_Total. Contains names; aggregate by department and job title only. Also Turnover and Absenteeism historical datasets."
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Varies",
+      "update_frequency": "Varies",
+      "notes": "Youth Development Grants (YDG, 1,993 rows, grantee by quarter with demographics, item f8b8b5735f8a44fbba6d8f2ae5157d5b), ARP affordable housing trust fund awards (1183cf5c402647c4b3c626a47e0b0215), down payment assistance. The checkbook also has a grant_ field and project/program fields."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://louisvilleky.diversitycompliance.com/?TN=louisvilleky",
+      "format": "Web application",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Contract Compliance and Certification System (MBE/WBE) listed on the Hub. No contract award dataset found. Procurement bids are on louisvilleky.gov (blocked) and eProcurement."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Rates set by Metro Council each summer; Jefferson County PVA and Revenue Commission publish. Not reached (louisvilleky.gov 403). Occupational license zip code report PDFs (2020-2022) are on the Hub."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Unknown",
+      "update_frequency": "Hub item modified 2024",
+      "notes": "Capital Projects feature service (item 4829372d9adf40cd9417ce7a9727c100, services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Capital_Projects_/FeatureServer). Capital budget book and debt schedules would be PDFs on louisvilleky.gov (blocked)."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No revenue dataset found on the Hub. Revenue Commission publishes occupational license data (zip code report PDFs 2020-2022)."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://louisvilleky.gov/government/finance/annual-comprehensive-financial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Guessed URL returned 403 (the whole host blocks the workspace); true location unverified."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub search API works: https://data.louisvilleky.gov/api/search/v1/collections/all/items?q=expenditures . Feature services live under services1.arcgis.com/79kfd2K6fskCAkyg."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.louisvilleky.gov",
+      "format": "ArcGIS",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Annual Open Data Report PDFs; short-term rental, LMPD datasets. louisvilleky.gov and Metro Council pages (louisville-ky.gov / Legistar) not probed beyond 403."
+    }
+  },
+  "summary": "Louisville Metro publishes payment-level expenditures FY2011-FY2027 and employee salaries 2021-2026 as ArcGIS services on its Hub, but its budget and ACFR pages block the workspace."
+}

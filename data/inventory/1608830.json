@@ -1,0 +1,129 @@
+{
+  "placeId": "1608830",
+  "name": "Boise",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No vendor payment register found on cityofboise.org finance pages or on the open data Hub (searches for checkbook, payments, vendor, expenditure returned nothing). OpenBook (below) shows monthly spending summaries, not payee-level."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/budget-library/",
+      "format": "PDF budget books",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2012-13 through FY2027",
+      "update_frequency": "Annual (fiscal year Oct 1 to Sep 30)",
+      "notes": "FY2027 adopted: https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf ; FY2026 /media/20517/adopted-budget-2026.pdf ; FY2025 /media/19352/fy-25-adopted-budget-ada-compressed.pdf ; FY2024 /media/17669/ada-boise-budget-adopted-fy24_amended.pdf ; FY2023 /media/15915/web-version-fy-2023-adopted-budget.pdf ; older back to FY2012-13. Boise OpenBook (Questica) is an interactive budget tool: https://cityofboise.openbook.questica.com/ (JavaScript app; export options not tested)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/annual-budget-process-and-timeline/",
+      "format": "HTML timeline; draft budget PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Current cycle",
+      "update_frequency": "Annual",
+      "notes": "Stated timeline: Dec-Feb early planning; Mar-May requests; May-June department presentations; draft budget released mid-June; council workshops; public hearings first half of July; Council adopts in August or September; property tax budget to Ada County early September; final book published before Oct 1. The FY2028 draft would appear around June 2027."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://cityofboise.openbook.questica.com/",
+      "format": "Interactive web app",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Monthly",
+      "notes": "City says OpenBook lets residents monitor monthly revenues, spending and staffing (headcount). No employee pay dataset found. Transparent Idaho (transparent.idaho.gov) is the state's site and was not found to cover city employees."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.cityofboise.org/departments/finance/grants/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Finance Grants page exists (grants management for the City; likely grants received). No awards-to-organizations dataset found."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found on Hub (contract search returned fire district boundary layers only). Purchasing pages not probed."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/property-taxes/",
+      "format": "HTML explainer",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Explains taxing districts on an Ada County bill (Boise City, Boise School District, Ada County are the three largest) and the 3 percent plus growth cap. Levy and rates by taxing district are published by Ada County (not probed) and in the budget book."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/budget-library/",
+      "format": "PDF (inside budget book)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Per budget year",
+      "update_frequency": "Annual",
+      "notes": "CIP and debt are sections of the adopted budget book; quarterly and monthly financial reports at /departments/finance/budget-and-financial-management/quarterly-financial-reports/ and /monthly-financial-reports/. Bond ratings not checked."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/monthly-financial-reports/",
+      "format": "PDF reports (assumed) and OpenBook",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Not enumerated",
+      "update_frequency": "Monthly and quarterly",
+      "notes": "Monthly and quarterly financial reports list revenues and expenditures against budget."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/annual-comprehensive-financial-report-library/",
+      "format": "PDF hosted on Issuu",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2021 through 2025 seen (library has older)",
+      "update_frequency": "Annual",
+      "notes": "Links are issuu.com/cityofboise/docs/... (e.g. annual_comprehensive_financial_report_2025, 2024_annual_comprehensive_annual_report, fy23_acfr_final). Issuu is not easy to scrape; look for a direct PDF in the page."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata.cityofboise.org",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub search API works (https://opendata.cityofboise.org/api/search/v1/collections/all/items?q=...) but has only geospatial datasets (zoning, streetlights, development tracker, council districts, Foothills Levy acquisitions fd9f2cb291c24665a654f275924bf085); no finance data."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://cityofboise.openbook.questica.com/",
+      "format": "Questica OpenBook web app",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Monthly",
+      "notes": "Budget transparency tool. A builder with a browser should check whether it exposes CSV export or a JSON API behind the app."
+    }
+  },
+  "summary": "Boise publishes adopted budget books FY2012-FY2027 and ACFRs as PDFs plus an OpenBook budget tool; no checkbook, payroll or finance datasets were found."
+}

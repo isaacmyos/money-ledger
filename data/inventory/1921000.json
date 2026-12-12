@@ -1,0 +1,129 @@
+{
+  "placeId": "1921000",
+  "name": "Des Moines",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No checkbook or vendor payment register found on dsm.city finance pages (Finance, Accounting, Procurement, Treasury) or on the data portal. Iowa's state checkbook on data.iowa.gov covers the state only."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.dsm.city/departments/finance/cip_and_operating_budgets.php",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Operating: FY2026 adopted seen; CIP adopted FY2021 through FY2027",
+      "update_frequency": "Annual (fiscal year July 1 to June 30)",
+      "notes": "FY2026 Adopted Operating Budget: https://www.dsm.city/FY2026 Adopted Operating Budget.pdf ; FY2026 Adopted CIP: /Documents/Departments/Finance/CIP Budget/FY2026 Adopted Capital Improvement Plan.pdf ; FY2027 Adopted CIP: https://www.dsm.city/FY2027 Adopted CIP - web version.pdf . Older CIPs under /Documents/Departments/Finance/CIP Budget/. Operating budgets for earlier years were not listed on the page. Notices of proposed property tax levy FY2022-FY2026 under /Documents/Departments/Finance/Maximum Property Tax Levy/."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.dsm.city/departments/finance/research_and_budget.php",
+      "format": "HTML page, PDFs, YouTube recordings",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2028 cycle (in progress); FY2029 also mentioned",
+      "update_frequency": "Annual",
+      "notes": "Page states the FY2028 General Fund process began about five months early: Council work session May 18, 2026; initial City Manager discussion June 17, 2026; public input June 29 through end of July; special meeting August 26, 2026 on an $11.5 million savings package; Council voted 6-1 on September 14, 2026 to approve it. State law requires adoption and submission of the budget by April 30, 2027. The page is city-authored text; figures not independently verified."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://www.dsm.city/departments/human_resources/contracts.php",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only union contracts and compensation descriptions found on the HR site. No employee pay dataset. Staffing counts (FTE) are inside the operating budget PDF."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. Single Audit Compliance Reports 2021-2024 (federal awards received) are on the Accounting page."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": "https://dsm.ionwave.net/SourcingEvents.aspx?SourceType=1",
+      "format": "Web app (IonWave sourcing)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Current bids",
+      "update_frequency": "Continuous",
+      "notes": "Bid opportunities only; construction bids at /departments/engineering/construction_project_bids.php. No award dataset found."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.dsm.city/departments/finance/cip_and_operating_budgets.php",
+      "format": "PDF notices",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2022 through FY2026 notices of proposed property tax levy; FY2023 hearing resolution",
+      "update_frequency": "Annual",
+      "notes": "Levy notices link under the Maximum Property Tax Levy folder. Research and Budget page says Iowa property tax law changed in May 2026 legislation. Polk County assessor and Iowa Dept of Management publish levy rates by taxing body (not probed)."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.dsm.city/departments/finance/cip_and_operating_budgets.php",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CIP FY2021 through FY2027",
+      "update_frequency": "Annual",
+      "notes": "Investor relations (debt, ratings, official statements): https://www.desmoinesbonds.com/des-moines-ia-investor-relations-ia/i2811 (not probed). Treasury page exists."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No monthly tax collections report found; revenue by source is in the operating budget and ACFR."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.dsm.city/departments/finance/accounting/index.php",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2021 through 2025",
+      "update_frequency": "Annual",
+      "notes": "2025 ACFR: https://www.dsm.city/ACFR FINAL 6.26.26.pdf ; 2024: /Documents/Departments/Finance/Annual Comp Fin Reports/Annual Comprehensive Financial Report 2024.pdf ; 2023, 2022, 2021 same folder named '<year> Annual Comprehensive Financial Report.pdf'. Single Audit reports 2021-2024 same folder."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.dsm.city",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "Hub search API works but holds only geospatial layers (boundaries, bridges, sidewalks, facilities); no finance datasets."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": "https://www.dsm.city/departments/police/community_data.php",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Community Data and Reports (police). Municode ordinances at library.municode.com/ia/des_moines."
+    }
+  },
+  "summary": "Des Moines publishes adopted CIP, FY2026 operating budget, levy notices and ACFRs 2021-2025 as PDFs, with a documented FY2028 budget process; no checkbook, payroll or finance datasets found."
+}

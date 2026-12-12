@@ -1,0 +1,129 @@
+{
+  "placeId": "1304000",
+  "name": "Atlanta",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "www.atlantaga.gov returns 403 to the workspace and opendata.atlantaga.gov, dashboard.atlantaga.gov, data.atlantaga.gov and opencheckbook.atlantaga.gov do not connect. Guessed OpenGov and Questica subdomains do not exist. Builders should try a browser for any city checkbook or open data portal."
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://www.atlantaga.gov/government/departments/finance/budget-and-fiscal-policy",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual (fiscal year July 1 to June 30)",
+      "notes": "Blocked (403). City publishes an adopted budget book and a Budget in Brief as PDFs (not verified from here)."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.atlantaga.gov/government/departments/finance/budget-and-fiscal-policy",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Blocked. Mayor traditionally proposes in late April or May with Council adoption by end of June for the July 1 fiscal year; not verified."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. Georgia's Open Georgia site covers state, school and some local data; not probed."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found; Office of Procurement is on the blocked host. Council legislation approving contracts is in Legistar."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Atlanta levies millage on Fulton and DeKalb parcels, collected by those counties; millage ordinance appears in Council legislation. Not probed."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not reached."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not reached."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Atlanta publishes an ACFR on atlantaga.gov (blocked); no URL confirmed."
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://atlanta-opendata.hub.arcgis.com",
+      "format": "ArcGIS Hub (shell only)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "The hub domain loads but the search API returned unscoped, non-Atlanta results, so it could not be used to list Atlanta datasets. dpcd-coaplangis.opendata.arcgis.com (planning) and gis.atlantaga.gov also respond. Not confirmed to hold finance data."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://atlantaga.legistar.com",
+      "format": "Legistar web calendar and Web API",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Council legislation history (body 'Atlanta City Council' id 138)",
+      "update_frequency": "Per meeting",
+      "notes": "Legistar Web API answers without a token: https://webapi.legistar.com/v1/atlantaga/bodies . Useful for council votes, budget and millage ordinances and contract approvals. Council's own site and iqm2 returned 403."
+    }
+  },
+  "summary": "Atlanta's official sites block or do not resolve from the workspace, so finance data could not be confirmed; only the Legistar API for council legislation and votes is reachable and machine-readable."
+}
