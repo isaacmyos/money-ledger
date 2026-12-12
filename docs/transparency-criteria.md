@@ -13,17 +13,17 @@ Unknown is recorded as `unknown`, never guessed.
 | # | Criterion | Value type | Notes |
 | --- | --- | --- | --- |
 | 1 | Payment-level spending (checkbook) is online and searchable | yes/no/partial | Partial = only some agencies or funds |
-| 2 | Payment data downloadable in bulk, machine-readable (CSV, JSON, API) | yes/no | |
-| 3 | Payment data current: latest month published | days behind (number) | Measured from check date |
+| 2 | Payment data downloadable in bulk, machine-readable (CSV, XLSX, JSON, API) | yes/partial/no | Yes = full bulk files or an API. Partial = only per-search export. No = PDF or screen only |
+| 3 | Payment data current | days behind (number) | Days from the end of the latest period published to the check date. An annual listing for the fiscal year ended June 30, 2026, counted on 2026-12-12, is 165 |
 | 4 | Years of payment history available | number | |
 | 5 | Contracts posted online | yes/no/partial | |
 | 6 | Enacted budget online, searchable or machine-readable (not only scanned PDF) | yes/no/partial | |
 | 7 | Proposed budget and amendments online while being debated | yes/no/partial | |
-| 8 | Days from fiscal year end to audited annual financial report (ACFR) release, latest year | number | GFOA's standard is 180 days |
+| 8 | Days from fiscal year end to the audited annual financial report, latest year | number | Measured to the date of the independent auditor's report in the ACFR (printed, objective). GFOA's standard is 180 days |
 | 9 | Latest ACFR audit opinion is unmodified (clean) | yes/no | |
 | 10 | Public employee pay published in aggregate by job title | yes/no/partial | Names not required |
-| 11 | Reports to the Census finance survey (present in latest data) | yes/no | |
-| 12 | Open data portal or open data law/policy exists | yes/no | |
+| 11 | Federal single audit filed on time (within 9 months of fiscal year end, as federal rules require) | yes/no + days | From the Federal Audit Clearinghouse: fac_accepted_date minus fy_end_date for the primary government's own audit. The same measure works for every state and city |
+| 12 | General open data portal (datasets beyond spending) or an open data law or policy | yes/no | A spending-only checkbook does not count |
 | 13 | One consolidated budget website (Volcker Alliance) | yes/no | |
 | 14 | Debt and debt-service tables disclosed (Volcker) | yes/no | |
 | 15 | Deferred infrastructure maintenance cost disclosed (Volcker) | yes/no | |
