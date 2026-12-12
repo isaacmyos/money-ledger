@@ -14,9 +14,11 @@ import { OHIO } from "../oh/39.ts";
 import { GEORGIA } from "../ga/13.ts";
 import { ILLINOIS } from "../il/17.ts";
 import { MICHIGAN } from "../mi/26.ts";
+import { WASHINGTON } from "../wa/53.ts";
 import { NORTH_CAROLINA } from "../nc/37.ts";
 import { NEW_JERSEY } from "../nj/34.ts";
 import { MASSACHUSETTS } from "../ma/25.ts";
+import { VIRGINIA } from "../va/51.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -33,6 +35,8 @@ export const PLACES: PlaceBudgetSpec[] = [
   ILLINOIS,
   MICHIGAN,
   NORTH_CAROLINA,
+  WASHINGTON,
+  VIRGINIA,
   MASSACHUSETTS,
   NEW_JERSEY,
 ];
