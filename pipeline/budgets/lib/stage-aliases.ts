@@ -100,6 +100,20 @@ export const STAGE_ALIASES: readonly StageAlias[] = [
     meaning:
       "A column, or the act total, of the enrolled General Appropriations Act: the conference report (CR) as both chambers passed it and presented it to the Governor, before line-item vetoes",
   },
+  // Pennsylvania's Governor's Executive Budget (the book, with its General Fund tracking run) heads
+  // the budget year's column "2026-27 Budget" (the Department Funding Summary heads its columns
+  // with fund names only), and the Office of the Budget's enacted General Fund run of 2026-27
+  // heads it the same way. The Pennsylvania place file records each proposed column as
+  // "Governor's Executive Budget <edition>, <table>: <column header>", so the stage comes from
+  // the edition; the "Budget" header must be the edition's own year.
+  {
+    pattern:
+      /^Governor's Executive Budget ((19|20)\d{2})-(\d{2}), (Summary of Revenues and Expenditures for the Operating Program|General Fund Revenue Summary|Authorized Salaried Complement by Agency|General Fund Tracking Run|Department Funding Summary): (\1-\3 Budget|General Fund|Motor License Fund|Lottery Fund|Federal Funds|Augmentations|Restricted|Other Funds)$/,
+    stage: "proposed",
+    publisher: "Pennsylvania Office of the Budget",
+    meaning:
+      "The budget year's column of a table in the Governor's Executive Budget (the Governor's proposal to the General Assembly), or a fund column of its Department Funding Summary",
+  },
 ];
 
 /** The stage a column header names through an approved alias, or null. */
