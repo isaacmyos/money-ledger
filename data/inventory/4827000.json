@@ -1,0 +1,141 @@
+{
+  "placeId": "4827000",
+  "name": "Fort Worth TX",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. The open data hub (ArcGIS Hub) search for checkbook, vendor payments, payment, spending, check register, procurement returned nothing. www.fortworthtexas.gov returns 403 to the workspace for every page tried (finance, budget, transparency), so the finance department's own pages could not be read. A builder should check fortworthtexas.gov finance pages in a browser.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://data.fortworthtexas.gov (item 7b4f5aeb7dd64c4eaabddc941d5c8444)",
+      "format": "Power BI dashboard (Budget vs Actual Dashboard) linked from ArcGIS Hub; budget book PDFs on fortworthtexas.gov (not reachable)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "dashboard item modified 2026-02",
+      "notes": "Hub item Budget vs Actual Dashboard points at an app.powerbigov.us embed; no downloadable table. Fiscal year starts Oct 1.",
+      "ids": ["7b4f5aeb7dd64c4eaabddc941d5c8444"]
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "fortworthtexas.gov budget pages return 403. Hub has a Budget Priorities Survey Dashboard (item a3501300273d42949bd8cf516bf15b21), which shows a budget engagement cycle exists.",
+      "ids": ["a3501300273d42949bd8cf516bf15b21"]
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.fortworthtexas.gov (item 1539cf30333d42e584ebc283be438028)",
+      "format": "Power BI dashboard (City of Fort Worth Employment Statistics Dashboard)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown",
+      "update_frequency": "dashboard modified 2026-02",
+      "notes": "Employment statistics in a Power BI embed; no salary table found. Not confirmed whether pay data is shown.",
+      "ids": ["1539cf30333d42e584ebc283be438028"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in hub search.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in hub search.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. Tarrant Appraisal District and the Tarrant County Tax Office hold rolls and rates by taxing body.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No capital improvement plan or debt data found through the hub. Finance pages blocked (403).",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "The Budget vs Actual Dashboard may include revenue; not verifiable from the workspace.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF (expected)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Finance pages on fortworthtexas.gov return 403 to the workspace, so the ACFR link could not be found.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.fortworthtexas.gov",
+      "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items?q=...)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Almost entirely GIS layers served from mapit.fortworthtexas.gov ArcGIS REST, plus a handful of Power BI dashboards. No finance tables found. The older Socrata-style catalog API returns 404.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "partial",
+      "url": "https://data.fortworthtexas.gov",
+      "format": "Power BI dashboards",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Dashboards: Budget vs Actual, Employment Statistics, Budget Priorities Survey.",
+      "ids": []
+    }
+  },
+  "summary": "Fort Worth's finance site is blocked (403) from the workspace and its open data hub holds only GIS layers and three Power BI dashboards, so no machine-readable checkbook, budget or payroll was found; a browser check of fortworthtexas.gov is needed."
+}

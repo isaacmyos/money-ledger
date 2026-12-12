@@ -1,0 +1,141 @@
+{
+  "placeId": "4752004",
+  "name": "Nashville TN (Metropolitan Government of Nashville and Davidson County)",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item 089bb596645b49dfa30a4c6fdd102b7d)",
+      "format": "ArcGIS Hub dataset backed by a Feature Service (query API, CSV download); 2,000 records per query page",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Payment_Date 2022-07-01 through 2025-12-31 (fiscal year starts July 1)",
+      "update_frequency": "item modified in 2026 (recent); latest payment date seen 2025-12-31, so there may be a lag",
+      "notes": "Metro Vendor Payments, 1,307,617 rows. Service: https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Metro_Vendor_Payments_view/FeatureServer/0 (table name Metro_Vendor_Payments_tbl). Fields: Operating_Unit, Supplier_Number, Invoice_Number, Distribution_Amount, Invoice_Date, Payment_Date, Payment_Number, Check_Amount, Department_Name, Department_Number. There is a supplier NUMBER but no payee name or object category in this table, so payee names would need a supplier lookup that was not found. Also Metro Credit Card Transactions (item 9f7075df431e4a8eb5218b43aee40f18).",
+      "ids": ["089bb596645b49dfa30a4c6fdd102b7d", "9f7075df431e4a8eb5218b43aee40f18"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item eed2428238124a05afd72bfa047fdcfa)",
+      "format": "ArcGIS Feature Service (wide table, one pair of columns per fiscal year); budget book PDFs on nashville.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010 through FY2025 budgeted and actual expenses (34,050 rows). Operating budget book PDFs FY2018 through FY2024 on the Documents and Resources page",
+      "update_frequency": "annual",
+      "notes": "Metro Budget to Actual Expenses: fields Fund, Department, Business_Unit, Object_Account (with descriptions) and FYxxxx_Budgeted_Expenses / FYxxxx_Actual_Expenses columns. Service: .../Metro_Budget_to_Actual_Expenses_(FY2010_-_Present)_/FeatureServer/0. Revenues: item 44186268870f4d2fa8efbd95692505ff (985 rows, FY2010 onward). FY2026 and FY2027 columns were not present; adopted budget books for later years are not linked on the page I read.",
+      "ids": ["eed2428238124a05afd72bfa047fdcfa", "44186268870f4d2fa8efbd95692505ff"]
+    },
+    "budget_proposed": {
+      "exists": "partial",
+      "url": "https://www.nashville.gov/departments/finance/management-and-budget/citizens-guide-budget/timeline-and-process",
+      "format": "HTML pages and PDFs",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Recommended Budget presentations FY2018 through FY2021 are linked; later ones not seen",
+      "update_frequency": "annual",
+      "notes": "The Timeline and Process page says the council passes the budget ordinances and the mayor signs them, and that if the council fails to pass a balanced budget by June 30 the Recommended Budget and tax rates take effect by default. Citizens Guide to the Budget has operating budget by department and by function pages. Budget Accountability Report (BAR) page and Revenue Manual also published.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item e413edb1a0854c5ab58102b001249e24)",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2015 through FY2025 (304,832 rows; about 24k to 32k per year)",
+      "update_frequency": "annual",
+      "notes": "Metro Government Employee Earnings fields: Employee_Name, Home_Business_Unit, Job_Class, Regular_Pay, Overtime_Pay, Supplemental_Pay, Longevity, Bonuses, Payouts, Other_Pay, Total_Pay, Fiscal_Year. It contains individual names, so builders must aggregate by Job_Class and business unit and discard names. Second set: General Government Employees Titles and Base Annual Salaries (item 8a9e12d4ab7045b8a6cc26c0f93e1c50, 11,622 rows, current snapshot, also has names) and Demographics (item 4fbf2e99c2444c9f9aa19be3af5c4f5f).",
+      "ids": ["e413edb1a0854c5ab58102b001249e24", "8a9e12d4ab7045b8a6cc26c0f93e1c50", "4fbf2e99c2444c9f9aa19be3af5c4f5f"]
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item bae7ef97ba18492b9a875e56337a9f55)",
+      "format": "ArcGIS Feature Services",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Direct Appropriation Awards (grants Metro gives to nonprofits); Community Enhancement Fund Awards 2009-2018; Arts Commission grant history 1988-2018",
+      "update_frequency": "varies",
+      "notes": "Schedule of Federal Grant Awards (item dd33b547e50c4e59b6ae88a98f1bd5a4, 1,964 rows, FY16-FY25) and State Grant Awards (item d927cd5c4a464c59b8a09cb1c234e2ed, 734 rows) are grants Metro RECEIVES (program, CFDA number, grantor, expenditures, pass-through to subrecipients), not grants it gives. Direct Appropriation Awards and the Community Enhancement Fund are the outgoing grants.",
+      "ids": ["bae7ef97ba18492b9a875e56337a9f55", "8d2f2200be5245d28bcc7eb1df57ab5e", "d628ca8fd1e94e08bb56fe7108978de4", "dd33b547e50c4e59b6ae88a98f1bd5a4", "d927cd5c4a464c59b8a09cb1c234e2ed"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.nashville.gov/departments/finance/procurement/contract-and-po-award-info/fy-2026",
+      "format": "web pages by fiscal year (file type not checked)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2016 through FY2026",
+      "update_frequency": "ongoing",
+      "notes": "Contract and PO Award Info pages exist for each fiscal year at /departments/finance/procurement/contract-and-po-award-info/fy-YYYY. Their contents were not opened. Registered Professional Contractors layer (8,167 rows) is a licensing list, not awards.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found as data. Metro has a single combined government with urban and general services districts; rates are in the budget book and the Davidson County Trustee. Not checked.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item 28ca2f7318ec49e993bdd4183a52ea7c); capital budget page https://www.nashville.gov/departments/finance/management-and-budget/capital-budget-and-planning",
+      "format": "Feature Services plus HTML/PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "ongoing",
+      "notes": "Capital_Projects_Public_View (454 points: ProjectName, Department_Agency, ProjectBudget, CostToDate, status, council district) at https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Capital_Projects_Public_View/FeatureServer. Other layers: NDOTCapitalProjects_view, Capital_Project_Management_System_view. Debt page and Continuing Disclosure Documents (2024 and 2025) under /departments/finance/office-treasurer/debt.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov (item 44186268870f4d2fa8efbd95692505ff)",
+      "format": "ArcGIS Feature Service; Revenue Manual PDF/HTML",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010 through FY2025",
+      "update_frequency": "annual",
+      "notes": "Budget-to-actual revenues by fund, department, business unit and object account. Revenue Manual at /departments/finance/management-and-budget/reports/revenue-manual.",
+      "ids": ["44186268870f4d2fa8efbd95692505ff"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.nashville.gov/departments/finance/division-accounts/comprehensive-financial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "not enumerated",
+      "update_frequency": "annual",
+      "notes": "Page is reachable (HTTP 200); the individual report links were not extracted.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.nashville.gov",
+      "format": "ArcGIS Hub (search API at /api/search/v1/collections/all/items?q=...; data from services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not Socrata: the /api/catalog/v1 endpoint returns HTML. List the services with https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services?f=json. Feature queries return at most 2,000 rows each, so page with resultOffset.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.nashville.gov/departments/finance",
+      "format": "web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Citizens' Guide to the Budget, Budget Accountability Report, purchasing KPI reports, fuel hedging reports, Grant Coordination Assistance.",
+      "ids": []
+    }
+  },
+  "summary": "Nashville has machine-readable ArcGIS feature services for vendor payments (to 2025-12), budget-to-actual (FY2010-FY2025), employee earnings (FY2015-FY2025), grants and capital projects, all reachable; payee names and a current proposed-budget file are the gaps."
+}

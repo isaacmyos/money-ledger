@@ -1,0 +1,141 @@
+{
+  "placeId": "4659020",
+  "name": "Sioux Falls SD",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "www.siouxfalls.gov (and siouxfalls.org, which redirects to it) returns 403 to the workspace for every path tried (/, /finance, /budget, /open-data, /sitemap.xml), so the city's finance pages could not be read. data.siouxfalls.gov and open.siouxfalls.org do not resolve. A builder should check the finance department pages in a browser.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "unknown",
+      "url": "https://www.siouxfalls.gov/budget",
+      "format": "unknown (PDF expected)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Blocked (403). siouxfalls.cleargov.com responds 200 but its page markup is a generic ClearGov shell and I could not confirm it belongs to the city or holds data.",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Blocked (403). Not verified.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. ArcGIS Online search for Sioux Falls salary or payroll returned only planning dashboard items (the text 'Salaried Workers' there is a product name, not city payroll).",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not checked. Minnehaha and Lincoln Counties hold the rolls and rates by taxing body.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Blocked (403).",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Blocked (403).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF (expected)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Blocked (403). The state's open.sd.gov (HTTP 200) is a state transparency site, not a city one.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://siouxfalls-sd.opendata.arcgis.com",
+      "format": "ArcGIS Hub",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "The hub root loads (200) but its search API answers 401 'private org id ... is not accessible', so datasets could not be listed. City GIS services are at https://gis.siouxfalls.gov/arcgis/rest/services (DashboardData/DashboardTables seen). No finance dataset located.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Nothing verified.",
+      "ids": []
+    }
+  },
+  "summary": "Sioux Falls was effectively not inventoried: siouxfalls.gov returns 403 to the workspace and its ArcGIS hub is private, so a browser-based check is needed to find any checkbook, budget or payroll data."
+}

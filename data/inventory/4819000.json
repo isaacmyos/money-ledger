@@ -1,0 +1,141 @@
+{
+  "placeId": "4819000",
+  "name": "Dallas TX",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.dallasopendata.com/d/x5ih-idh7",
+      "format": "Socrata dataset (SODA API, CSV)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2016 through FY2027 (FY2027 partial; fiscal year starts Oct 1). x5ih-idh7 is FY2019-present and awax-wfz9 is FY2016-2018",
+      "update_frequency": "monthly (rows updated 2026-12-01)",
+      "notes": "Vendor Payments, about 1.17M rows. Fields: rundate, fy, fm, docid, chksubtot (amount), vcode, vendor, zip5, ftyp/fundtype, dpt/department, actv/activity, ogrp/objectgroup, obj/object, comm/commoditydscr, invoicedate, invoicenumber. Has agency, payee, object category and date. Older register 64pp-jeba (2015-2016 checks).",
+      "ids": ["x5ih-idh7", "awax-wfz9", "wbxa-ny94", "64pp-jeba"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.dallasopendata.com/d/e2fs-y4nb",
+      "format": "Socrata dataset (CSV, API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "bfy 2026 and 2027 only in the current datasets (809 and 689 rows). Older: nr4f-efb3 Expenses Budget vs Actual (stale, 2021 upload) and FY2016-17 sets",
+      "update_frequency": "annual, updated 2026-10-27",
+      "notes": "Operating Budget fields: bfy, fundtype, appropriation, service, objectgroup, budcurr, encbfy, expbfy, encexp. Department-level grain is the appropriation. Revenue Budget rtn4-pmj9 has department, revenue source, budcurr, revbfy (bfy 2026 and 2027). Only two years are online, so multi-year history needs the older sets or the budget book PDFs.",
+      "ids": ["e2fs-y4nb", "rtn4-pmj9", "nr4f-efb3", "wkxp-wnc2"]
+    },
+    "budget_proposed": {
+      "exists": "partial",
+      "url": "https://dallascityhall.com/departments/budget/financialtransparency/Pages/Current-Budget.aspx",
+      "format": "HTML page linking PDFs and video",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY 2026-27 adopted is current",
+      "update_frequency": "annual",
+      "notes": "The Current Budget page lists the FY 2026-27 adopted budget and a City Manager FY 2026-2027 Budget Update video; older town hall decks. The page loads its documents dynamically, so no direct proposed-budget PDF URL was extracted. Usual Dallas cycle (not verified here): city manager recommends in early August, council amendments and adoption in September, FY starts Oct 1. Also a Budget Accountability Report page (monthly) at /departments/budget/financialtransparency/Pages/Budget-Accountability-Report.aspx.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://www.dallasopendata.com/d/qrgv-mijx",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "134 pay periods, last data upload 2019 (stale)",
+      "update_frequency": "stale",
+      "notes": "City of Dallas Payroll Registry has periodid, biweekly, payrolltype, period dates, employeecount, grosspayroll, taxes, insurance, health, retirement, total: citywide totals per pay period, not by department or job title. Per-year Payroll Registry FY2010-2016 filtered views exist (59bm-iv9d, vd4s-kg88, mwju-uckt, 8mwc-drrj, 7qym-fjj4, dwqa-wei7). No current employee salary by title dataset found.",
+      "ids": ["qrgv-mijx", "59bm-iv9d", "vd4s-kg88", "mwju-uckt", "8mwc-drrj", "7qym-fjj4", "dwqa-wei7"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No grants dataset in the Socrata catalog (searched grant, grants).",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No contracts dataset in the Socrata catalog (searched contract, contracts, procurement). The checkbook rows have docid and commodity fields only.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only parcel and tax account GIS layers (Tax Parcels y9i7-p37p, Tax Account Points jk5c-7csb, Tax Appraisal Hub). Levy and rates by taxing body not found; Dallas Central Appraisal District and the budget book would have them.",
+      "ids": ["y9i7-p37p", "jk5c-7csb"]
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.dallasopendata.com/d/vtsj-956s",
+      "format": "Socrata dataset and GIS layers",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Capital Improvement Program dataset is stale (2021 upload); Bond 2024 and Bond 2017 location layers updated Dec 2026",
+      "update_frequency": "varies",
+      "notes": "Bond 2024 Locations 85fu-45q3 and Bond 2017 Locations xd63-yaip are project location data. Debt schedules and ratings not found as data.",
+      "ids": ["vtsj-956s", "85fu-45q3", "xd63-yaip"]
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://www.dallasopendata.com/d/rtn4-pmj9",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "bfy 2026 and 2027",
+      "update_frequency": "annual",
+      "notes": "Revenue Budget by department and revenue source with current budget and year-to-date. No monthly tax collections report found.",
+      "ids": ["rtn4-pmj9", "wkxp-wnc2"]
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF (expected)",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "Controller's page paths tried (/departments/controller/...) returned 404. Not located in this pass.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://www.dallasopendata.com",
+      "format": "Socrata (catalog API at /api/catalog/v1?domains=www.dallasopendata.com&search_context=www.dallasopendata.com&q=...)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "data.dallascityhall.com does not resolve from the workspace; use www.dallasopendata.com.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://dallascityhall.com/departments/budget/financialtransparency/Pages/default.aspx",
+      "format": "web pages",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Financial Transparency hub with Budget Accountability Reports, Transparency Stars, budget town halls and community survey.",
+      "ids": []
+    }
+  },
+  "summary": "Dallas has a Socrata vendor-payment checkbook (FY2016-FY2027) and a current two-year operating and revenue budget, but payroll is only stale citywide totals and contracts, grants, ACFR and a proposed-budget file were not found."
+}

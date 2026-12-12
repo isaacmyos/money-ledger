@@ -1,0 +1,141 @@
+{
+  "placeId": "4824000",
+  "name": "El Paso TX",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No payment-level spending data found. The open data hub is GIS-only (hub search for checkbook, payment, vendor, budget, payroll returned only a subdivisions layer). The home page, OMB, Comptroller and Purchasing pages list no checkbook or vendor-payment file.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/omb/tax-and-budget",
+      "format": "PDF budget books",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2019 through FY2027 adopted budget books (also FY2027 workshop and adoption decks)",
+      "update_frequency": "annual",
+      "notes": "FY2027 Adopted Budget Book: https://www.elpasotexas.gov/assets/Documents/CoEP/OMB/FY27-Budget/FY-2027-Adopted-Budget-Book-Final-Compressed.pdf. FY2026: /assets/Documents/CoEP/OMB/FY26-Budget/FY2026-Budget-Book.pdf; FY2025: /FY25-Budget/FY25-Adopted-Budget-Book-new.pdf; FY2024, 23, 22, 21, 20, 19 follow the same folder pattern. Fiscal year in El Paso is believed to start Sept 1. No CSV or open data set of the budget.",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/omb/tax-and-budget",
+      "format": "PDF presentations and notices; interactive budget tool",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 cycle documented",
+      "update_frequency": "annual",
+      "notes": "FY2027 City Manager Budget Overview (dated 2026-05-27): /assets/Documents/CoEP/OMB/FY27-Budget/2026.05.27-FY-2027-City-Manager-Budget-Overview.pdf. Departmental workshop deck, community meeting series (June 2026), Budget Public Hearing Notice and Notice of Public Hearing on Tax Increase (both dated 2026-08-04), adoption presentation, tax rate ordinance No. 019904. Balancing Act budget simulation: https://el-paso-tx.abalancingact.com/city-of-el-paso-fy-2027-general-fund-budget-simulation. Earlier years' quarterly reports with next-year proposed budget (for example FY2023 3rd Quarter report with FY2024 proposed budget).",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No employee pay data found. Budget books probably give authorized positions (FTE) by department; not extracted.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.elpasotexas.gov/purchasing",
+      "format": "web page of bid postings",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Purchasing page lists bid postings; no award or contract-value dataset found.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/omb/tax-and-budget",
+      "format": "PDF notices and ordinance; El Paso Central Appraisal District / tax office site",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026 tax year",
+      "update_frequency": "annual",
+      "notes": "Notice About 2026 Tax Rates, Notice of Estimated Taxes, Tax Rate Calculation Worksheets (all dated 2026-08-04) and the FY2027 Tax Rate Ordinance, under /assets/Documents/CoEP/OMB/Tax-Budget/2026/. Tax rate information by taxing body: https://actweb.acttax.com/act_webdev/elpaso/ElPasoTaxTwo.jsp (not fetched).",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/office-of-the-comptroller",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "continuing disclosure reports FY2018 through FY2025 for General Obligation debt, Airport and Downtown Development Corp",
+      "update_frequency": "annual",
+      "notes": "Debt reports under /assets/Documents/CoEP/Office-of-the-Comptroller/Fiscal-Reports/Debt-Reporting/. Capital improvement page: https://www.elpasotexas.gov/capital-improvement (not opened). Full cost plans FY2018 and FY2019 also posted.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No monthly or annual tax collection report found beyond ACFR and quarterly financial reports in PDF (the OMB page lists Quarterly-Reports PDFs, for example FY2023 3rd Quarter).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/assets/Documents/CoEP/Office-of-the-Comptroller/Fiscal-Reports/Financial-Reports/FY-2025-ACFR.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2021 through FY2025 on the Comptroller page; FY2025 PAFR in English and Spanish",
+      "update_frequency": "annual",
+      "notes": "Older years in /Financial-Reports/Previous-Cafrs/ (FY-2021-ACFR.pdf to FY-2024-ACFR.pdf). Link text was read from the Comptroller page; PDFs were not downloaded.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata.elpasotexas.gov (redirects to https://city-of-el-paso-open-data-coepgis.hub.arcgis.com)",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "GIS layers only as far as the search API shows (gis.elpasotexas.gov REST). No finance data. data.elpasotexas.gov does not resolve.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.elpasotexas.gov/omb/tax-and-budget",
+      "format": "web tool and PDFs",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Balancing Act budget simulator (English and Spanish), Budget Policies PDF, I.R.M.A. registered municipal advisor exemption.",
+      "ids": []
+    }
+  },
+  "summary": "El Paso publishes budgets (FY2019-FY2027), proposed-budget decks, tax-rate notices, debt reports and ACFRs (FY2021-FY2025) as reachable PDFs, with no machine-readable checkbook, budget or payroll."
+}

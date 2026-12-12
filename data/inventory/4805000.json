@@ -1,0 +1,141 @@
+{
+  "placeId": "4805000",
+  "name": "Austin TX",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/8c6z-qnmj",
+      "format": "Socrata dataset (SODA API, CSV, JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2009 through FY2027 (FY2027 partial; fiscal year starts Oct 1)",
+      "update_frequency": "weekly or better (rows updated 2026-12-07)",
+      "notes": "Austin Finance Online eCheckbook flat file, about 2.16M rows. Fields include fy_dc, per_cd, dept_cd/dept_nm, fund_cd/fund_nm, div, gp, ocat_cd/ocat_nm, obj_cd/obj_nm, lgl_nm (payee legal name), vend_cust_cd, comm_cd/comm_dscr, chk_eft_iss_dt, amount, cal_year, cal_month. Has agency, payee, category/object and date, so it matches the Minnesota checkbook shape. Per-category filtered views exist. Companion: P-card transactions qtgj-aaqy (City Purchasing Card Transactions).",
+      "ids": ["8c6z-qnmj", "eqas-3yai (Commodities/Others view)", "k58w-wc5b (Capital Equipment view)", "s78c-gi5b (Contractual Services view)", "567b-4d24 (column definitions)", "qtgj-aaqy (purchasing card)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/yeeq-kk6v",
+      "format": "Socrata datasets (SODA API, CSV)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Expense Open Budget has fy 2022 to 2028 (about 251,700 rows); program budget vs expense raw data is current year",
+      "update_frequency": "daily to monthly",
+      "notes": "Expense Open Budget fields: fy, dept, fund, division, group, unit, obj_cat, obj_cd, obj_desc, act (actual), bud (budget), cye (current year estimate). Revenue Open Budget 5rhv-xasu. Program Budget Operating Budget vs Expense g5k8-8sud has department, fund, program, activity, unit, expense code with budget and expenditures by quarter (about 58k rows). Open Budget ATX front end at https://budget.austintexas.gov. Not verified which rows are adopted versus proposed; check the fy 2027/2028 rows before use.",
+      "ids": ["yeeq-kk6v", "5rhv-xasu", "g5k8-8sud", "ad5y-pg42 (capital)", "du7k-5nxt (program codes)"]
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://budget.austintexas.gov",
+      "format": "unknown (budget books are expected as PDF; Open Budget ATX is a web app over the Socrata data)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "www.austintexas.gov/budget redirects to a publicinput.com budget engagement site (publicinput.com/budgetfy2026), and the budget department pages I guessed returned 404. Austin's cycle is: manager proposes in July, hearings in July and August, adoption mid August, fiscal year starts Oct 1. This timeline is general knowledge and was not verified from an official page in this pass. A builder should find the current FY2027 proposed and adopted budget PDFs in a browser.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.austintexas.gov/d/fxtq-ff2c",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "workforce demographics from about 2020 on (data current as of 2025-06-14 per description)",
+      "update_frequency": "periodic",
+      "notes": "City of Austin Workforce Demographics has hr_f_year_id, department_desc, position_title_desc, staffing_level_desc, employee_count, employee_class, plus demographic fields. That gives headcount by department and job title but no pay. No Socrata salary-by-title dataset was found by catalog search (searched salary, payroll, compensation, wages, pay). Also City of Austin Staff Vacancies rwxt-hhfi and an HR story page gv8x-jf38 (All City of Austin Employees). Austin's individual salary list may exist elsewhere; not found.",
+      "ids": ["fxtq-ff2c", "rwxt-hhfi", "gv8x-jf38", "ym8w-n945 (attrition)"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No dataset of grants the city gives to organizations was found in the Socrata catalog. Related: Economic Development Chapter 380 payments and compliance p6pb-jvsm and 5a85-i8sd (incentive agreements with payments), and program-specific grant datasets such as Bright Green Future Grant Data 9pey-pbm5.",
+      "ids": ["p6pb-jvsm", "5a85-i8sd", "9pey-pbm5"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/84ih-p28j",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "active contracts snapshot (about 625 rows)",
+      "update_frequency": "weekly (updated 2026-12-07)",
+      "notes": "Fields include doc_id, doc_dscr, contract_synopsis, ma_prch_lmt_am (authorized limit), ma_itd_ord_am (ordered to date), efbgn_dt/efend_dt, brd_awd_dt (council award date), lgl_nm (vendor), cat_dscr. This is a current-contracts list, not a history of all awards.",
+      "ids": ["84ih-p28j", "5bhd-r39s (chart)"]
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in the Socrata catalog. Travis County Appraisal District and the county tax office hold the rates and levy by taxing body; the city budget book has the city rate. Not checked.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/ad5y-pg42",
+      "format": "Socrata datasets",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current",
+      "update_frequency": "daily to weekly",
+      "notes": "Capital Open Budget ad5y-pg42 (about 5,355 rows): fiscal_year, fund, department, project_id/name, subproject, appropriation_to_date, expenses_to_date. Public Improvement Bonds Overview s39q-8hvy has bond project financials. Debt schedules and bond ratings were not found as data; they are in the ACFR and budget book.",
+      "ids": ["ad5y-pg42", "s39q-8hvy"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov/d/5rhv-xasu",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year with the Open Budget set",
+      "update_frequency": "daily to weekly",
+      "notes": "Revenue Open Budget gives revenue budget and actuals by source. Also Revenue Breakdown by Category datasets (4inx-up84 FY24, emx9-wfyn 2023). No monthly tax collections report found.",
+      "ids": ["5rhv-xasu", "4inx-up84", "emx9-wfyn", "mwqy-3vde"]
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF (expected)",
+      "machine_readable": false,
+      "reachable_from_workspace": null,
+      "years": null,
+      "update_frequency": "annual",
+      "notes": "The city ACFR page was not located: the austintexas.gov department paths I tried returned 404. financeonline.austintexas.gov responds 200 and is the likely home of financial reports. Builder should confirm in a browser.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.austintexas.gov",
+      "format": "Socrata (catalog API at /api/catalog/v1?domains=data.austintexas.gov&search_context=data.austintexas.gov&q=...)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "SODA endpoints work without a login, for example /resource/8c6z-qnmj.json. Use the domains and search_context parameters, otherwise the catalog returns other cities.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://budget.austintexas.gov",
+      "format": "web app",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Open Budget ATX (story gb4y-wf3k), Austin Finance Online eCheckbook app at financeonline.austintexas.gov, performance measure datasets (Equity and strategic measures), Staff Vacancy dashboard dataset.",
+      "ids": ["gb4y-wf3k"]
+    }
+  },
+  "summary": "Austin has the strongest open data of this batch: a Socrata eCheckbook (FY2009-FY2027), multi-year open budget, contracts and capital datasets, but only headcount (no pay) for payroll and no verified proposed-budget source."
+}
