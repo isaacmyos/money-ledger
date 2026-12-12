@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0820000",
+  "placeName": "Denver",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (January 1 to December 31, 2026)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-proposed-october",
+      "title": "Mayor's Proposed 2026 Budget, October Draft",
+      "publisher": "City and County of Denver, Department of Finance, Budget and Management Office",
+      "url": "https://www.denvergov.org/files/assets/public/v/5/finance/documents/budget/2026/mayors-proposed-budget_final-october-draft_10-20-25.pdf",
+      "format": "pdf",
+      "sha256": "a74d211f01e1dbff313ebadf2f0e689afa22db0e412d9363ab884843015e3daa",
+      "bytes": 19900343,
+      "retrieved": "2026-12-12",
+      "pages": 685,
+      "sourceId": "budgets-0820000-fy2026-proposed-october"
+    },
+    {
+      "id": "finance-news-2026-04-28",
+      "title": "Denver Begins Budget Planning for 2027 (Department of Finance news, April 28, 2026)",
+      "publisher": "City and County of Denver, Department of Finance",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/News/2026/Denver-Begins-Budget-Planning-for-2027",
+      "format": "html",
+      "sha256": "1ee38c07838e4b92c1209f0218ad214259e1a6adae2bc3b862c2ecd5c4c081ef",
+      "bytes": 134846,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-0820000-finance-news-2026-04-28"
+    },
+    {
+      "id": "housing-news-2025-10-20",
+      "title": "Mayor Mike Johnston Shares Revised 2026 Budget Proposal (Department of Housing Stability news, October 20, 2025)",
+      "publisher": "City and County of Denver",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability/News/Mayor-Mike-Johnston-Shares-Revised-2026-Budget-Proposal",
+      "format": "html",
+      "sha256": "9c4aaf76ed14cec1170044c1a6e736b88f9ba361bef8f5965b223259a7678b94",
+      "bytes": 131196,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-0820000-housing-news-2025-10-20"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2025-09-15",
+      "label": "Mayor's budget message on the proposed 2026 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-proposed-october",
+        "page": 17,
+        "pageLabel": "printed page 17",
+        "table": "Mayor's Budget Message",
+        "row": null,
+        "column": null,
+        "quote": "September 15, 2025 Dear Denver City Council, city team members, and residents of Denver:"
+      }
+    },
+    {
+      "kind": "proposed_released",
+      "date": "2025-10-20",
+      "label": "Mayor shares the revised 2026 budget proposal in answer to City Council (the October Draft)",
+      "status": "held",
+      "receipt": {
+        "doc": "housing-news-2025-10-20",
+        "page": null,
+        "pageLabel": "news release of October 20, 2025",
+        "table": "Mayor Mike Johnston Shares Revised 2026 Budget Proposal",
+        "row": null,
+        "column": null,
+        "quote": "Published on October 20, 2025 Mayor Mike Johnston today responded to requests from Denver City Council for additions to the city’s 2026 budget."
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2026-01-01",
+      "label": "Fiscal year 2026 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "finance-news-2026-04-28",
+        "page": null,
+        "pageLabel": "news release of April 28, 2026",
+        "table": "Denver Begins Budget Planning for 2027",
+        "row": null,
+        "column": null,
+        "quote": "Denver’s fiscal year is January 1 – December 31."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-proposed-october",
+      "fiscalYear": 2026,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Budget (October Draft)",
+      "role": "budget_year",
+      "columnLabel": "2026 Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "all-funds-gross",
+          "basis": "Exhibit 2's total expenditures of all funds: the General Fund (net of estimated unspent appropriations), appropriated special revenue funds, internal service and enterprise fund operations, debt service funds and capital project funds, before removing internal service charges and transfers between funds (which are counted twice)",
+          "value": {
+            "amount": 5851053000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 71,
+              "pageLabel": "printed page 71",
+              "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+              "row": "Total Expenditures (All Funds)",
+              "column": "2026 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "all-funds-net",
+          "basis": "Exhibit 2's total net expenditures of all funds: the gross total less internal service charges and transfers between funds (the book's 'Less Duplications Budgeted')",
+          "value": {
+            "amount": 5403634000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 71,
+              "pageLabel": "printed page 71",
+              "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+              "row": "Total Net Expenditures (All Funds)",
+              "column": "2026 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "gf-uses",
+          "basis": "General Fund uses of resources: annual appropriations to agencies (operations and transfers out) plus the General Contingency, less the estimated unspent agency appropriations the budget assumes (Exhibit 2's General Fund total equals Schedule 100's total uses); the legal appropriation is this figure plus the estimated unspent amount",
+          "value": {
+            "amount": 1660326000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 70,
+              "pageLabel": "printed page 70",
+              "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+              "row": "General Fund Total Appropriations",
+              "column": "2026 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gf-resources",
+          "basis": "General Fund financial resources: taxes, intergovernmental revenue, general government revenue (licenses, fines, fees, charges, interest) and transfers in, as Schedule 100 prints them; the budget's estimate, not collections",
+          "value": {
+            "amount": 1664329000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 82,
+              "pageLabel": "printed page 82",
+              "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+              "row": "Total",
+              "column": "2026 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "gf-uses",
+          "precision": 1000,
+          "title": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+          "total": {
+            "amount": 1660326000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 70,
+              "pageLabel": "printed page 70",
+              "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+              "row": "General Fund Total Appropriations",
+              "column": "2026 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-administration",
+              "name": "General Administration",
+              "original": "General Administration",
+              "amount": 57803000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "General Administration",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "community-planning-and-development",
+              "name": "Community Planning and Development",
+              "original": "Community Planning and Development",
+              "amount": 36511000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Community Planning and Development",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 4514000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Economic Development",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 105322000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Finance",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 69514000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "General Services",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 71177000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Health",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "housing-stability",
+              "name": "Housing Stability",
+              "original": "Housing Stability",
+              "amount": 71637000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Housing Stability",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "independent-agencies",
+              "name": "Independent Agencies",
+              "original": "Independent Agencies",
+              "amount": 153440000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Independent Agencies",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "parks-recreation-and-culturals",
+              "name": "Parks, Recreation, and Culturals",
+              "original": "Parks, Recreation, and Culturals",
+              "amount": 138439000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Parks, Recreation, and Culturals",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 646980000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Public Safety",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "technology-services",
+              "name": "Technology Services",
+              "original": "Technology Services",
+              "amount": 96006000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Technology Services",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "transportation-and-infrastructure",
+              "name": "Transportation and Infrastructure",
+              "original": "Transportation and Infrastructure",
+              "amount": 114235000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Transportation and Infrastructure",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "general-fund-transfers",
+              "name": "General Fund Transfers",
+              "original": "General Fund Transfers",
+              "amount": 73646000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "General Fund Transfers",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "general-contingency",
+              "name": "General Contingency",
+              "original": "General Contingency",
+              "amount": 34351000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "General Contingency",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "unspent-agency-appropriations",
+              "name": "Unspent Agency Appropriations",
+              "original": "Unspent Agency Appropriations",
+              "amount": -13250000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)",
+                "row": "Unspent Agency Appropriations",
+                "column": "2026 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-uses",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "gf-uses",
+          "precision": 1000,
+          "title": "General Fund Financial Summary, Schedule 100 (Uses of Resources)",
+          "total": {
+            "amount": 1660326000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 82,
+              "pageLabel": "printed page 82",
+              "table": "General Fund Financial Summary, Schedule 100 (Uses of Resources)",
+              "row": "Total",
+              "column": "2026 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "annual-appropriations",
+              "name": "Annual Appropriations",
+              "original": "Annual Appropriations",
+              "amount": 1639225000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "General Fund Financial Summary, Schedule 100 (Uses of Resources)",
+                "row": "Annual Appropriations",
+                "column": "2026 Proposed"
+              }
+            },
+            {
+              "key": "general-contingency",
+              "name": "General Contingency",
+              "original": "General Contingency",
+              "amount": 34351000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "General Fund Financial Summary, Schedule 100 (Uses of Resources)",
+                "row": "General Contingency",
+                "column": "2026 Proposed"
+              }
+            },
+            {
+              "key": "estimated-unspent-appropriations",
+              "name": "Estimated Unspent Appropriations",
+              "original": "Estimated Unspent Appropriations",
+              "amount": -13250000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "General Fund Financial Summary, Schedule 100 (Uses of Resources)",
+                "row": "Estimated Unspent Appropriations",
+                "column": "2026 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "all-funds-gross",
+          "precision": 1000,
+          "title": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+          "total": {
+            "amount": 5851053000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 71,
+              "pageLabel": "printed page 71",
+              "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+              "row": "Total Expenditures (All Funds)",
+              "column": "2026 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund Total Appropriations",
+              "amount": 1660326000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "General Fund Total Appropriations",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "appropriated-special-revenue-funds",
+              "name": "Appropriated Special Revenue Funds",
+              "original": "Total Appropriated Special Revenue Funds",
+              "amount": 970522000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "Total Appropriated Special Revenue Funds",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Total Internal Service Funds",
+              "amount": 136943000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "Total Internal Service Funds",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Total Enterprise Funds",
+              "amount": 1272494000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "Total Enterprise Funds",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "debt-service-funds",
+              "name": "Debt Service Funds",
+              "original": "Total Debt Service Funds",
+              "amount": 864162000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "Total Debt Service Funds",
+                "column": "2026 Budget"
+              }
+            },
+            {
+              "key": "capital-projects-funds",
+              "name": "Capital Projects Funds",
+              "original": "Total Capital Projects Funds",
+              "amount": 946606000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 71,
+                "pageLabel": "printed page 71",
+                "table": "Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year",
+                "row": "Total Capital Projects Funds",
+                "column": "2026 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-category",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "gf-resources",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+          "total": {
+            "amount": 1664329000,
+            "receipt": {
+              "doc": "fy2026-proposed-october",
+              "page": 82,
+              "pageLabel": "printed page 82",
+              "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+              "row": "Total",
+              "column": "2026 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 313361000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+                "row": "General Government",
+                "column": "2026 Proposed"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 40051000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+                "row": "Intergovernmental",
+                "column": "2026 Proposed"
+              }
+            },
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 1254474000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+                "row": "Taxes",
+                "column": "2026 Proposed"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 56442000,
+              "receipt": {
+                "doc": "fy2026-proposed-october",
+                "page": 82,
+                "pageLabel": "printed page 82",
+                "table": "Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)",
+                "row": "Transfers",
+                "column": "2026 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are the Mayor's proposal as printed in the October Draft of the 2026 budget book, before City Council adopted the budget. Exhibits 1 and 2 and Schedule 100 print thousands of dollars.",
+        "Revenue is the budget's revenue estimate, not money collected.",
+        "Positions and Exhibit 1 (governmental funds) are not recorded for this book: on those pages the PDF's text layer prints every word twice, offset, so no figure can be read once."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-proposed-october-spending-general-fund-by-agency",
+      "description": "fy2026-proposed-october: the 15 lines of \"Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)\" add up to its stated total of 1,660,326,000 (within the book's rounding, 8,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-october-spending-general-fund-by-agency",
+      "description": "fy2026-proposed-october: the total of \"Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year (General Fund)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-october-spending-general-fund-uses",
+      "description": "fy2026-proposed-october: the 3 lines of \"General Fund Financial Summary, Schedule 100 (Uses of Resources)\" add up to its stated total of 1,660,326,000 (within the book's rounding, 2,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-october-spending-general-fund-uses",
+      "description": "fy2026-proposed-october: the total of \"General Fund Financial Summary, Schedule 100 (Uses of Resources)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-october-spending-all-funds-by-fund-type",
+      "description": "fy2026-proposed-october: the 6 lines of \"Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year\" add up to its stated total of 5,851,053,000 (within the book's rounding, 3,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-october-spending-all-funds-by-fund-type",
+      "description": "fy2026-proposed-october: the total of \"Budget Summary - Exhibit 2: 2025-2026 Expenditure Summary - Combined Funds by Year\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-october-revenue-general-fund-by-category",
+      "description": "fy2026-proposed-october: the 4 lines of \"Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)\" add up to its stated total of 1,664,329,000 (within the book's rounding, 2,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-october-revenue-general-fund-by-category",
+      "description": "fy2026-proposed-october: the total of \"Budgeted revenue estimate (General Fund Financial Summary, Schedule 100, Financial Resources)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-proposed-october-spending",
+      "description": "fy2026-proposed-october: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-proposed-october",
+      "description": "fy2026-proposed-october: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-proposed-october",
+      "description": "fy2026-proposed-october: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "The Mayor's revised proposal (October Draft), as posted with the Mayor's October 20, 2025 answer to City Council. The September 2025 draft and the adopted 2026 book are linked only from pages denvergov.org's robots.txt disallows, so they are not recorded; the 2026 'Appropriated' columns of the 2027 books are the budget as revised during 2026, not the adopted budget.",
+    "The file posted under this name is the fifth version of the document on denvergov.org (its PDF metadata gives November 14, 2025); every page read prints '2026 Proposed Budget - October Draft' and its cover says 'Mayor’s Proposed 2026 Budget October Draft', so it is recorded as the proposal.",
+    "Earlier books (proposed and adopted, 2021 onward) are linked only from the Budget Book and City Budget Archives pages under denvergov.org's Budget and Management Office, which the site's robots.txt disallows for all user agents; those pages were not requested."
+  ]
+}
