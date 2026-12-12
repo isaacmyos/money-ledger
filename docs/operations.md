@@ -34,6 +34,34 @@ One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minu
 
 Requests carry `EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)` (set in `pipeline/lib/useragent.ts`, overridable with `MONEY_LEDGER_USER_AGENT`). The FAC API uses the public `DEMO_KEY`, or the repository secret `FAC_API_KEY` when set (optional; never commit a key). `NODE_USE_ENV_PROXY` is only for the sandbox and is not needed in CI.
 
+Every download goes through the robots.txt guard (`pipeline/lib/robots.ts`). `NODE_USE_ENV_PROXY=1 npx tsx pipeline/lib/robots-check.ts` runs it over every URL in `data/raw-manifests/` without downloading anything else.
+
+### Documented public APIs: the robots.txt allowlist
+
+Ruling (site owner, in chat, 2026-12-12): the pipelines may keep using documented, public government open-data APIs whose robots.txt disallows `/api/`. robots.txt governs crawling of web pages, forms and file downloads, and we keep obeying it there. A documented public API that the publisher offers for programmatic use is governed by its own terms (keys, rate limits). Many open-data portals' default robots.txt blocks `/api/` only to keep search engines out.
+
+`API_EXEMPTIONS` in `pipeline/lib/robots.ts` is the reviewed list. For the exact host and path prefix of an entry, and nothing else, the guard skips the robots.txt rules for `User-agent: *`. It still obeys a group that names `EveryTaxDollarBot`, and it still refuses a host whose robots.txt can't be read. Every request to an allowlisted host is paced at least 1 second apart (no entry's documentation sets another limit), and the honest User-Agent, API keys and terms still apply.
+
+| Host | Path prefix | Documentation | Reason |
+| --- | --- | --- | --- |
+| data.ok.gov | `/api/3/action/` | [CKAN API guide](https://docs.ckan.org/en/latest/api/index.html) | Oklahoma's CKAN portal (CKAN 2.9.11): the Action API, including the DataStore `datastore_*` actions; its robots.txt is the OpenGov platform default |
+| data.boston.gov | `/api/3/action/` | [CKAN API guide](https://docs.ckan.org/en/latest/api/index.html) | Analyze Boston's CKAN Action API; same platform-default robots.txt |
+| data.houstontx.gov | `/api/3/action/` | [CKAN API guide](https://docs.ckan.org/en/latest/api/index.html) | Houston's CKAN Action API; same platform-default robots.txt |
+| azprod.ogopendata.com | `/api/3/action/` | [CKAN API guide](https://docs.ckan.org/en/latest/api/index.html) | Arizona's OpenGov-hosted CKAN Action API; same platform-default robots.txt |
+| southdakota.spending.socrata.com | `/resource/` | [SODA API endpoints](https://dev.socrata.com/docs/endpoints.html) | Socrata documents a SODA endpoint for every dataset on its platform |
+
+Reviewed and not on the list (checked 2026-12-12):
+
+- **CKAN `/datastore/dump/`**: CKAN documents it under "Downloading Resources", as a file download, not as part of the Data API, and these portals disallow `/datastore/*` separately.
+- **Socrata `/api/views/`**: not in the SODA documentation, which documents `/resource/` and, for SODA 3.0, `/api/v3/views/` (that one needs an app token; add it only if a pipeline uses it). The Open Checkbook app's own `/api/totals.json` is not a documented API and stays refused.
+- **api.sf.gov**: no API documentation found, and our URLs there are PDF file downloads, which robots.txt governs.
+- **api.bls.gov `/publicAPI/`**: the documentation (www.bls.gov/developers/) answers our User-Agent with an Akamai 403, and data.bls.gov disallows all, so we couldn't confirm it from the publisher's own pages. Until someone reads those pages by hand and adds the entry, `npm run pipeline:prices` is refused.
+- **drive.google.com, capitol.texas.gov, app.fac.gov, kanview.ks.gov**: web pages and file downloads; robots.txt applies.
+- **HTML pages, forms and every other path on the allowlisted hosts.** The CKAN portals other than data.ok.gov answer HTML pages with a Cloudflare Turnstile 403.
+- **Anything behind a bot block.** A CloudFront, Akamai or Cloudflare 403 (or a challenge page), even on an allowlisted path, stops the run. We never route around one.
+
+To add an entry: read the publisher's or platform's API documentation, confirm the path is offered for public programmatic use, add the entry (host, narrowest prefix, documentation link, one-line reason, `minIntervalMs` from the documented limit or 1000) to `API_EXEMPTIONS` and to the table above, and record the ruling it rests on.
+
 ## Merging a data-refresh branch
 
 1. Open a pull request from `data-refresh` to `main`. CI (`ci.yml`) runs on it, including the end-to-end tests that the refresh does not run.

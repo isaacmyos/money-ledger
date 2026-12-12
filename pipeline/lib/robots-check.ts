@@ -1,5 +1,6 @@
 // Dry check: run the robots.txt guard against every URL in data/raw-manifests/*.json, reading each
-// host's robots.txt once, and list the URLs it would refuse. Downloads nothing else.
+// host's robots.txt once, and list the URLs it would refuse, and how many fall under the
+// documented-API allowlist (API_EXEMPTIONS in robots.ts). Downloads nothing else.
 // Usage: NODE_USE_ENV_PROXY=1 npx tsx pipeline/lib/robots-check.ts   (exits 1 when any is refused)
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,6 +17,7 @@ for (const f of readdirSync(DIR)
 }
 
 const refused: string[] = [];
+const exempt = new Map<string, number>();
 const unreadable = new Map<string, string>();
 const origins = new Set<string>();
 for (const [url, files] of urls) {
@@ -24,6 +26,10 @@ for (const [url, files] of urls) {
   if (unreadable.has(origin)) continue;
   try {
     const v = await checkRobots(url);
+    if (v.allowed && v.exemption) {
+      const key = `${v.exemption.host}${v.exemption.pathPrefix}`;
+      exempt.set(key, (exempt.get(key) ?? 0) + 1);
+    }
     if (!v.allowed)
       refused.push(`${files.join(", ")}: ${url} (User-agent "${v.agent}", Disallow: ${v.rule})`);
   } catch (error) {
@@ -32,6 +38,7 @@ for (const [url, files] of urls) {
 }
 
 console.log(`${urls.size} URLs on ${origins.size} hosts`);
+for (const [prefix, n] of exempt) console.log(`EXEMPT (documented API allowlist) ${prefix}: ${n}`);
 for (const line of refused) console.log(`REFUSED ${line}`);
 for (const [origin, why] of unreadable) console.log(`UNREADABLE ${origin}: ${why}`);
 if (refused.length === 0 && unreadable.size === 0) console.log("No manifest URL is disallowed.");

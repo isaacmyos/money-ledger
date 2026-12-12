@@ -1,8 +1,8 @@
 // robots.txt guard for every download the pipelines make. Before the first request to a host in a
 // run, its /robots.txt is read once (honest User-Agent) and kept for the rest of the run; a URL
 // whose path is disallowed for all agents ("*") or for our agent token is refused with an error.
-// Nothing is allow-listed: the only way past a Disallow is to get the file from a host that allows
-// it. A host with no robots.txt (HTTP 404, and, as RFC 9309 says, any other 4xx) is allowed; a
+// The only way past a Disallow is to get the file from a host that allows it, with one reviewed
+// exception: the documented public APIs in API_EXEMPTIONS below. A host with no robots.txt (HTTP 404, and, as RFC 9309 says, any other 4xx) is allowed; a
 // robots.txt that cannot be read (5xx, network error) refuses the host, as RFC 9309 says.
 // Offline runs never reach this: the download helpers serve the cache before asking, and a run
 // started with --offline that gets here anyway is stopped before any network check.
@@ -27,7 +27,135 @@ export interface RobotsGroup {
   rules: RobotsRule[];
 }
 
-export type RobotsVerdict = { allowed: true } | { allowed: false; agent: string; rule: string };
+export type RobotsVerdict =
+  { allowed: true; exemption?: ApiExemption } | { allowed: false; agent: string; rule: string };
+
+// ---------------------------------------------------------------------------------------------
+// Reviewed allowlist: documented public government open-data APIs.
+//
+// Ruling (site owner, in chat, 2026-12-12; recorded in docs/operations.md, "Network etiquette"):
+// robots.txt governs crawling of web pages, forms and file downloads, and we keep obeying it
+// there. A documented public API that the publisher (or its platform) offers for programmatic use
+// is governed by its own terms: keys, rate limits. Many open-data portals' default robots.txt
+// disallows /api/ only to keep search engines out, so for the exact host and path prefix of such
+// an API, and nothing else, the guard skips the robots.txt rules of the "*" group.
+//
+// What still applies to an exempt URL:
+// - a robots.txt group that names our own token (a publisher that singles us out is not the
+//   search-engine default this ruling is about), and a robots.txt that cannot be read;
+// - our honest User-Agent, the API's keys and terms, and its rate limit: at least
+//   minIntervalMs between requests to the host (1 second unless the docs set another limit),
+//   enforced by assertRobotsAllowed, robotsFetch and assertRobotsAllowedSync;
+// - any bot block: a CloudFront, Akamai or Cloudflare 403 (or a challenge page) stops the run.
+//   We never route around one.
+// Not exempt: HTML pages, forms, file downloads and every other path on these hosts (including
+// CKAN's /datastore/dump/, which CKAN documents as a download, not as part of the API), and other
+// hosts entirely, such as drive.google.com, capitol.texas.gov, app.fac.gov and kanview.ks.gov.
+//
+// An entry is added only after its API documentation, from the publisher or its platform, has been
+// read and confirms the path is offered for public programmatic use. Reviewed and left out on
+// 2026-12-12: api.sf.gov (no API documentation found; our URLs there are PDF downloads),
+// api.bls.gov /publicAPI/ (the documentation at www.bls.gov/developers/ answers our User-Agent
+// with an Akamai 403 and data.bls.gov disallows all, so it could not be confirmed), and
+// Socrata's /api/views/ (not in the SODA docs; they document /resource/ and /api/v3/views/).
+// ---------------------------------------------------------------------------------------------
+
+export interface ApiExemption {
+  /** Exact host name, lower-case. */
+  host: string;
+  /** Narrow path prefix of the documented API, starting and ending with "/". */
+  pathPrefix: string;
+  /** The publisher's or platform's API documentation. */
+  docs: string;
+  /** One line: why this path is an API offered for public programmatic use. */
+  reason: string;
+  /** Minimum milliseconds between requests to this host. */
+  minIntervalMs: number;
+}
+
+const CKAN_DOCS = "https://docs.ckan.org/en/latest/api/index.html";
+const CKAN_REASON =
+  "CKAN Action API (incl. DataStore datastore_* actions); the portal's robots.txt is the platform default that blocks /api/ for search engines";
+const SODA_DOCS = "https://dev.socrata.com/docs/endpoints.html";
+
+/** The reviewed allowlist. Change it only with a reviewed ruling, and update docs/operations.md. */
+export const API_EXEMPTIONS: readonly ApiExemption[] = Object.freeze([
+  {
+    host: "data.ok.gov",
+    pathPrefix: "/api/3/action/",
+    docs: CKAN_DOCS,
+    reason: `Oklahoma open-data portal: ${CKAN_REASON}`,
+    minIntervalMs: 1000,
+  },
+  {
+    host: "data.boston.gov",
+    pathPrefix: "/api/3/action/",
+    docs: CKAN_DOCS,
+    reason: `Analyze Boston (City of Boston): ${CKAN_REASON}`,
+    minIntervalMs: 1000,
+  },
+  {
+    host: "data.houstontx.gov",
+    pathPrefix: "/api/3/action/",
+    docs: CKAN_DOCS,
+    reason: `City of Houston open-data portal: ${CKAN_REASON}`,
+    minIntervalMs: 1000,
+  },
+  {
+    host: "azprod.ogopendata.com",
+    pathPrefix: "/api/3/action/",
+    docs: CKAN_DOCS,
+    reason: `Arizona open-data portal (OpenGov-hosted CKAN): ${CKAN_REASON}`,
+    minIntervalMs: 1000,
+  },
+  {
+    host: "southdakota.spending.socrata.com",
+    pathPrefix: "/resource/",
+    docs: SODA_DOCS,
+    reason:
+      "Socrata SODA endpoint, which Socrata documents for every dataset on its platform; no published per-request limit without an app token, so 1 second",
+    minIntervalMs: 1000,
+  },
+]);
+
+/** The allowlist entry covering `url`, or undefined. Only plain https URLs on the exact host. */
+export function apiExemption(url: string): ApiExemption | undefined {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return undefined;
+  }
+  if (u.protocol !== "https:" || u.port !== "" || u.username !== "" || u.password !== "")
+    return undefined;
+  // new URL() has already resolved dot segments; refuse anything that could still reach another
+  // path once the server decodes it.
+  if (/%2f|%5c|%2e|\\/i.test(u.pathname)) return undefined;
+  const host = u.hostname.toLowerCase();
+  return API_EXEMPTIONS.find((e) => e.host === host && u.pathname.startsWith(e.pathPrefix));
+}
+
+/** When the last request to each allowlisted host was (or is) due, in ms since the epoch. */
+const lastApiRequest = new Map<string, number>();
+
+/**
+ * Book the next request to `url`'s host and return how many milliseconds to wait before making
+ * it: 0 for a host not on the allowlist, otherwise whatever keeps minIntervalMs between requests.
+ * Every request to an allowlisted host is paced, API or not.
+ */
+export function reserveApiSlot(url: string, now: number = Date.now()): number {
+  const host = new URL(url).hostname.toLowerCase();
+  const entry = API_EXEMPTIONS.find((e) => e.host === host);
+  if (!entry) return 0;
+  const last = lastApiRequest.get(host);
+  const due = last === undefined ? now : Math.max(now, last + entry.minIntervalMs);
+  lastApiRequest.set(host, due);
+  return due - now;
+}
+
+function sleepSync(ms: number): void {
+  if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
 
 export class RobotsDisallowedError extends Error {
   constructor(
@@ -107,19 +235,22 @@ export function matchingRule(rules: RobotsRule[], path: string): RobotsRule | un
 /**
  * Whether `pathAndQuery` may be fetched under this robots.txt. The rules of the "*" groups and of
  * the groups naming our token are each read on their own; a Disallow in either refuses the URL.
+ * With `ownGroupOnly` (allowlisted API paths) only the groups naming our token are read.
  */
 export function robotsVerdict(
   body: string,
   pathAndQuery: string,
   token: string = AGENT_TOKEN,
+  ownGroupOnly = false,
 ): RobotsVerdict {
   if (pathAndQuery === "/robots.txt") return { allowed: true };
   const groups = parseRobots(body);
   const own = token.toLowerCase();
   const sets: [string, RobotsRule[]][] = [
-    ["*", groups.filter((g) => g.agents.includes("*")).flatMap((g) => g.rules)],
     [token, groups.filter((g) => g.agents.includes(own)).flatMap((g) => g.rules)],
   ];
+  if (!ownGroupOnly)
+    sets.unshift(["*", groups.filter((g) => g.agents.includes("*")).flatMap((g) => g.rules)]);
   for (const [agent, rules] of sets) {
     const rule = matchingRule(rules, pathAndQuery);
     if (rule && !rule.allow) return { allowed: false, agent, rule: rule.pattern };
@@ -135,6 +266,7 @@ const pending = new Map<string, Promise<string | null>>();
 export function clearRobotsCache(): void {
   bodies.clear();
   pending.clear();
+  lastApiRequest.clear();
 }
 
 /**
@@ -176,9 +308,11 @@ async function readRobots(origin: string, fetchImpl: typeof fetch): Promise<stri
 }
 
 function verdictFor(url: string, body: string | null): RobotsVerdict {
-  if (body === null) return { allowed: true };
+  const exemption = apiExemption(url);
+  if (body === null) return exemption ? { allowed: true, exemption } : { allowed: true };
   const u = new URL(url);
-  return robotsVerdict(body, `${u.pathname}${u.search}`);
+  const verdict = robotsVerdict(body, `${u.pathname}${u.search}`, AGENT_TOKEN, !!exemption);
+  return verdict.allowed && exemption ? { allowed: true, exemption } : verdict;
 }
 
 function refuseIfDisallowed(url: string, verdict: RobotsVerdict): void {
@@ -212,9 +346,14 @@ export async function checkRobots(
   return verdictFor(url, bodies.get(origin) ?? null);
 }
 
-/** Throw a RobotsDisallowedError when robots.txt disallows `url`. */
+/**
+ * Throw a RobotsDisallowedError when robots.txt disallows `url`. Call it right before the request:
+ * for an allowlisted host it also waits out the host's minimum interval between requests.
+ */
 export async function assertRobotsAllowed(url: string, options: RobotsOptions = {}): Promise<void> {
   refuseIfDisallowed(url, await checkRobots(url, options));
+  const wait = reserveApiSlot(url);
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
 }
 
 /** fetch() behind the robots.txt guard. */
@@ -227,7 +366,7 @@ export async function robotsFetch(
   return (options.fetchImpl ?? fetch)(input, init);
 }
 
-/** The same check for synchronous (curl) downloads. */
+/** The same check (and pacing) for synchronous (curl) downloads. */
 export function assertRobotsAllowedSync(url: string): void {
   const origin = new URL(url).origin;
   if (!bodies.has(origin)) {
@@ -270,4 +409,5 @@ export function assertRobotsAllowedSync(url: string): void {
     }
   }
   refuseIfDisallowed(url, verdictFor(url, bodies.get(origin) ?? null));
+  sleepSync(reserveApiSlot(url));
 }

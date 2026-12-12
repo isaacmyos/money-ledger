@@ -6,10 +6,14 @@ import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cacheFile } from "../pipeline/checkbooks/lib/stream-download.ts";
 import {
   AGENT_TOKEN,
+  API_EXEMPTIONS,
+  apiExemption,
   assertRobotsAllowed,
+  assertRobotsAllowedSync,
   checkRobots,
   clearRobotsCache,
   parseRobots,
+  reserveApiSlot,
   RobotsDisallowedError,
   robotsVerdict,
   setRobotsBody,
@@ -191,6 +195,137 @@ describe("robots.txt guard", () => {
       );
       expect(calls).toHaveLength(1);
     });
+  });
+});
+
+/** The rules of https://data.ok.gov/robots.txt that matter here, as served on 2026-12-12 (the
+ * OpenGov CKAN default, also served by data.boston.gov, data.houstontx.gov, azprod.ogopendata.com). */
+const OPENGOV_CKAN =
+  "User-agent: *\nDisallow: /dataset/activity/*\nDisallow: /datastore/*\nDisallow: /user/*\n" +
+  "Disallow: /api/\nDisallow: /*.gz$\n\nUser-agent: *\nCrawl-delay: 10\n\nUser-agent: AhrefsBot\nDisallow: /\n";
+/** drive.google.com/robots.txt, 2026-12-12: the rules that refuse /uc downloads. */
+const DRIVE =
+  "User-agent: *\nCrawl-delay: 1\nAllow: /$\nAllow: /file\nDisallow: /open\nDisallow: /\n";
+/** kanview.ks.gov/robots.txt, 2026-12-12. */
+const KANVIEW = "User-agent: *\nDisallow: /\n";
+/** capitol.texas.gov/robots.txt, 2026-12-12 (excerpt). */
+const TEXAS = "User-agent: *\nDisallow: /BillLookup/\nDisallow: /Reports/\nDisallow: /Search/\n";
+/** api.sf.gov/robots.txt, 2026-12-12. */
+const ALL = "User-agent: *\nDisallow: /\n";
+
+describe("documented-API allowlist", () => {
+  beforeEach(() => clearRobotsCache());
+  afterEach(() => clearRobotsCache());
+
+  const OK_SQL =
+    "https://data.ok.gov/api/3/action/datastore_search_sql?sql=SELECT%20count(*)%20FROM%20%22x%22";
+
+  it("lets an allowlisted API path through the host's default /api/ block", async () => {
+    setRobotsBody("https://data.ok.gov", OPENGOV_CKAN);
+    expect(robotsVerdict(OPENGOV_CKAN, "/api/3/action/package_show?id=x").allowed).toBe(false);
+    const v = await checkRobots(OK_SQL);
+    expect(v).toMatchObject({ allowed: true, exemption: { host: "data.ok.gov" } });
+    await expect(assertRobotsAllowed(OK_SQL)).resolves.toBeUndefined();
+    for (const host of ["data.boston.gov", "data.houstontx.gov", "azprod.ogopendata.com"]) {
+      setRobotsBody(`https://${host}`, OPENGOV_CKAN);
+      expect((await checkRobots(`https://${host}/api/3/action/package_show?id=x`)).allowed).toBe(
+        true,
+      );
+    }
+    setRobotsBody("https://southdakota.spending.socrata.com", ALL);
+    expect(
+      (await checkRobots("https://southdakota.spending.socrata.com/resource/7uwr-juaf.json"))
+        .allowed,
+    ).toBe(true);
+  });
+
+  it("refuses every other path on an allowlisted host", async () => {
+    setRobotsBody("https://data.ok.gov", OPENGOV_CKAN);
+    setRobotsBody("https://southdakota.spending.socrata.com", ALL);
+    for (const url of [
+      "https://data.ok.gov/api/action/package_show?id=x",
+      "https://data.ok.gov/api/2/rest/dataset/x",
+      "https://data.ok.gov/api/3/action", // no trailing slash: not the prefix
+      "https://data.ok.gov/api/3/action/../../datastore/dump/abc",
+      "https://data.ok.gov/api/3/action/%2e%2e/%2e%2e/datastore/dump/abc",
+      "https://data.ok.gov/api/3/action/x%2F..%2F..%2Fuser%2Fx",
+      "https://data.ok.gov/datastore/dump/4206af0f-8ef1-4cb7-9d8d-b46906213f02",
+      "https://data.ok.gov/dataset/activity/x",
+      "https://data.ok.gov/user/login",
+      "https://southdakota.spending.socrata.com/api/totals.json?child_entity=expense_category",
+      "https://southdakota.spending.socrata.com/api/views/7uwr-juaf/rows.csv",
+      "https://southdakota.spending.socrata.com/",
+    ])
+      await expect(assertRobotsAllowed(url), url).rejects.toThrow(RobotsDisallowedError);
+    expect(apiExemption("http://data.ok.gov/api/3/action/package_show")).toBeUndefined();
+    expect(apiExemption("https://data.ok.gov:8443/api/3/action/package_show")).toBeUndefined();
+    expect(apiExemption("https://evil.data.ok.gov/api/3/action/package_show")).toBeUndefined();
+    expect(apiExemption("https://data.ok.gov.evil.com/api/3/action/package_show")).toBeUndefined();
+  });
+
+  it("still obeys a robots.txt group that names us, and a robots.txt that cannot be read", async () => {
+    const own = `${OPENGOV_CKAN}\nUser-agent: EveryTaxDollarBot\nDisallow: /api/\n`;
+    setRobotsBody("https://data.ok.gov", own);
+    await expect(assertRobotsAllowed(OK_SQL)).rejects.toThrow(/"EveryTaxDollarBot"/);
+    clearRobotsCache();
+    const fetchImpl = (async () => new Response("busy", { status: 503 })) as typeof fetch;
+    await expect(assertRobotsAllowed(OK_SQL, { fetchImpl })).rejects.toThrow(/Could not read/);
+  });
+
+  it("keeps app.fac.gov, kanview.ks.gov, drive.google.com, capitol.texas.gov and api.sf.gov refused", async () => {
+    const refused: [string, string][] = [
+      ["https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000424030", FAC_APP],
+      ["https://app.fac.gov/api/3/action/package_show?id=x", FAC_APP],
+      ["https://kanview.ks.gov/DataDownload.aspx", KANVIEW],
+      ["https://kanview.ks.gov/api/3/action/package_show?id=x", KANVIEW],
+      ["https://drive.google.com/uc?export=download&id=107s5Poa_QScaKEnYxbdKtZzIJw6CkBVw", DRIVE],
+      ["https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1", TEXAS],
+      ["https://api.sf.gov/documents/10951/AAO_FY2024-25__FY2025-26_-_FINAL_7.31.24.pdf", ALL],
+    ];
+    for (const [url, body] of refused) {
+      setRobotsBody(new URL(url).origin, body);
+      expect(apiExemption(url), url).toBeUndefined();
+      await expect(assertRobotsAllowed(url), url).rejects.toThrow(RobotsDisallowedError);
+      expect(() => assertRobotsAllowedSync(url), url).toThrow(RobotsDisallowedError);
+    }
+    const hosts = API_EXEMPTIONS.map((e) => e.host);
+    for (const host of [
+      "app.fac.gov",
+      "kanview.ks.gov",
+      "drive.google.com",
+      "capitol.texas.gov",
+      "api.sf.gov",
+      "api.bls.gov",
+    ])
+      expect(hosts).not.toContain(host);
+  });
+
+  it("records docs, a reason and a narrow prefix for every entry", () => {
+    for (const e of API_EXEMPTIONS) {
+      expect(e.host).toMatch(/^[a-z0-9.-]+$/);
+      expect(e.pathPrefix).toMatch(/^\/[^*$?]+\/$/);
+      expect(e.pathPrefix).not.toBe("/");
+      expect(e.docs).toMatch(/^https:\/\//);
+      expect(e.reason.length).toBeGreaterThan(20);
+      expect(e.reason).not.toMatch(/\n/);
+      expect(e.minIntervalMs).toBeGreaterThanOrEqual(1000);
+    }
+  });
+
+  it("paces requests to an allowlisted host at least a second apart", () => {
+    expect(reserveApiSlot(OK_SQL, 10_000)).toBe(0);
+    expect(reserveApiSlot("https://data.ok.gov/api/3/action/package_show?id=x", 10_200)).toBe(800);
+    // A third request booked at the same moment waits for the second one's slot too.
+    expect(reserveApiSlot("https://data.ok.gov/dataset/x/resource/y/download/z.csv", 10_200)).toBe(
+      1800,
+    );
+    expect(reserveApiSlot(OK_SQL, 20_000)).toBe(0);
+    // Other hosts, allowlisted or not, keep their own clocks.
+    expect(reserveApiSlot("https://data.boston.gov/api/3/action/package_show?id=x", 20_000)).toBe(
+      0,
+    );
+    expect(reserveApiSlot("https://data.example.gov/a.csv", 20_000)).toBe(0);
+    expect(reserveApiSlot("https://data.example.gov/b.csv", 20_000)).toBe(0);
   });
 });
 
