@@ -1,0 +1,253 @@
+# Scheduled data refresh. Runs each pipeline group on its own schedule, runs every check, and
+# pushes the result to `data-refresh` (or `data-refresh-failed` when a check fails). It never
+# pushes to main: a reviewer merges the branch. See docs/operations.md.
+name: Refresh data
+
+on:
+  schedule:
+    # UTC, at odd minutes. Which group runs is chosen from the cron string in the plan job.
+    - cron: "17 7 12 * *" # federal: Treasury MTS, a few days after release (about the 8th business day)
+    - cron: "17 7 20 * *" # federal: second pass in case the release was late
+    - cron: "41 9 17 * *" # prices: BLS CPI-U
+    - cron: "23 6 3 * *" # flows: USAspending
+    - cron: "47 5 * * 1" # transparency: FAC single audits and findings, Mondays
+    - cron: "13 4 5 1,4,7,10 *" # quarterly: census, cities, geo
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Pipeline group to refresh
+        type: choice
+        default: federal
+        options: [federal, prices, flows, transparency, quarterly, all]
+
+permissions:
+  contents: read
+
+# One refresh at a time, so two runs never write the same branch.
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+env:
+  MONEY_LEDGER_USER_AGENT: "MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)"
+  # Optional repository secret; the pipelines fall back to the public DEMO_KEY when it is empty.
+  FAC_API_KEY: ${{ secrets.FAC_API_KEY }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.pick.outputs.groups }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_GROUP: ${{ inputs.group }}
+        run: |
+          set -euo pipefail
+          group=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            group="$INPUT_GROUP"
+          else
+            case "$SCHEDULE" in
+              "17 7 12 * *" | "17 7 20 * *") group=federal ;;
+              "41 9 17 * *") group=prices ;;
+              "23 6 3 * *") group=flows ;;
+              "47 5 * * 1") group=transparency ;;
+              "13 4 5 1,4,7,10 *") group=quarterly ;;
+              *) echo "Unknown schedule: $SCHEDULE" >&2; exit 1 ;;
+            esac
+          fi
+          if [ "$group" = "all" ]; then
+            groups='["federal","prices","flows","transparency","quarterly"]'
+          else
+            groups="[\"$group\"]"
+          fi
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+
+  refresh:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Start from data-refresh, rebased on main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B work origin/main
+          if git ls-remote --exit-code --heads origin data-refresh > /dev/null; then
+            git fetch origin data-refresh
+            git checkout -B work origin/data-refresh
+            if ! git rebase origin/main; then
+              echo "Rebase on main conflicted; starting again from main." >&2
+              git rebase --abort
+              git checkout -B work origin/main
+            fi
+          fi
+          git rev-parse HEAD > "$RUNNER_TEMP/base-sha"
+
+      - name: Run pipelines
+        id: pipelines
+        continue-on-error: true
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
+          {
+            case "$GROUP" in
+              federal) npm run pipeline:federal ;;
+              prices) npm run pipeline:prices ;;
+              flows) npm run pipeline:flows ;;
+              transparency)
+                npx tsx pipeline/transparency/fac.ts
+                npx tsx pipeline/transparency/score.ts
+                if [ -f pipeline/findings/run.ts ]; then npx tsx pipeline/findings/run.ts; fi
+                ;;
+              quarterly)
+                # Each of these detects new releases and leaves data unchanged when there are none.
+                npm run pipeline:census
+                npx tsx pipeline/cities/run.ts
+                npm run pipeline:geo
+                ;;
+              *) echo "Unknown group: $GROUP" >&2; exit 1 ;;
+            esac
+          } 2>&1 | tee "$RUNNER_TEMP/logs/pipeline.log"
+
+      - name: Checks (types, lint, format, tests, build)
+        id: checks
+        if: steps.pipelines.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          status=0
+          for script in check test build; do
+            echo "::group::npm run $script"
+            npm run "$script" 2>&1 | tee "$RUNNER_TEMP/logs/$script.log"
+            code=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            if [ "$code" -ne 0 ]; then
+              echo "npm run $script failed with exit code $code" >&2
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Commit and push
+        id: push
+        env:
+          GROUP: ${{ matrix.group }}
+          PIPELINES: ${{ steps.pipelines.outcome }}
+          CHECKS: ${{ steps.checks.outcome }}
+        run: |
+          set -euo pipefail
+          git add -A -- data
+          if git diff --cached --quiet; then
+            echo "pushed=none" >> "$GITHUB_OUTPUT"
+            echo "No changes under data/."
+            exit 0
+          fi
+          git diff --cached --stat -- data > "$RUNNER_TEMP/diffstat.txt"
+          if [ "$PIPELINES" = "success" ] && [ "$CHECKS" = "success" ]; then
+            branch=data-refresh
+            heading="Refresh data: $GROUP"
+          else
+            branch=data-refresh-failed
+            heading="FAILED refresh (checks did not pass): $GROUP"
+          fi
+          {
+            echo "$heading"
+            echo
+            echo "Group: $GROUP, run ${GITHUB_RUN_ID}, $(date -u +%Y-%m-%d)"
+            echo
+            cat "$RUNNER_TEMP/diffstat.txt"
+          } > "$RUNNER_TEMP/message.txt"
+          git commit -F "$RUNNER_TEMP/message.txt"
+          # Never main: the target is one of two fixed branch names.
+          if [ "$branch" = data-refresh ]; then
+            git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          else
+            git push --force origin "HEAD:refs/heads/$branch"
+          fi
+          echo "pushed=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Job summary
+        if: always()
+        env:
+          GROUP: ${{ matrix.group }}
+          PIPELINES: ${{ steps.pipelines.outcome }}
+          CHECKS: ${{ steps.checks.outcome }}
+          PUSHED: ${{ steps.push.outputs.pushed }}
+        run: |
+          set -uo pipefail
+          logs="$RUNNER_TEMP/logs"
+          {
+            echo "## Data refresh: $GROUP"
+            echo
+            echo "| Step | Result |"
+            echo "| --- | --- |"
+            echo "| Pipelines | $PIPELINES |"
+            echo "| Checks and tests and build | ${CHECKS:-skipped} |"
+            echo "| Pushed to | ${PUSHED:-nothing} |"
+            echo
+            echo "### Changes under data/"
+            echo
+            if [ -s "$RUNNER_TEMP/diffstat.txt" ]; then
+              echo '```'; cat "$RUNNER_TEMP/diffstat.txt"; echo '```'
+            else
+              echo "No changes."
+            fi
+            echo
+            echo "### Reconciliation and test results"
+            echo
+            if [ -f "$logs/test.log" ]; then
+              echo '```'
+              grep -iE "reconcil|Test Files|Tests " "$logs/test.log" | tail -40
+              echo '```'
+            else
+              echo "Tests did not run."
+            fi
+            if [ "$PIPELINES" != "success" ] || [ "$CHECKS" = "failure" ]; then
+              echo
+              echo "### Failure logs (last 80 lines of each)"
+              for f in pipeline check test build; do
+                if [ -f "$logs/$f.log" ]; then
+                  echo
+                  echo "<details><summary>$f.log</summary>"
+                  echo
+                  echo '```'
+                  tail -n 80 "$logs/$f.log"
+                  echo '```'
+                  echo "</details>"
+                fi
+              done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail the job if the refresh failed
+        if: steps.pipelines.outcome != 'success' || steps.checks.outcome == 'failure'
+        run: |
+          echo "Refresh failed; see the job summary." >&2
+          exit 1

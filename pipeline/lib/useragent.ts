@@ -1,0 +1,23 @@
+// One honest User-Agent for every request the pipelines make. Scheduled runs set
+// MONEY_LEDGER_USER_AGENT (see .github/workflows/refresh.yml); local runs use the same default,
+// so the sites we read from can always tell who is asking and where to write to us.
+export const DEFAULT_USER_AGENT = "MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)";
+
+export function userAgent(env: NodeJS.ProcessEnv = process.env): string {
+  const value = env.MONEY_LEDGER_USER_AGENT?.trim();
+  return value ? value : DEFAULT_USER_AGENT;
+}
+
+/** Request headers with the User-Agent set; extra headers win only for other names. */
+export function requestHeaders(
+  extra: Record<string, string> = {},
+  env: NodeJS.ProcessEnv = process.env,
+): Record<string, string> {
+  return { ...extra, "user-agent": userAgent(env) };
+}
+
+/** FAC API key: the repository secret when provided, otherwise the public DEMO_KEY. */
+export function facApiKey(env: NodeJS.ProcessEnv = process.env): string {
+  const value = env.FAC_API_KEY?.trim();
+  return value ? value : "DEMO_KEY";
+}

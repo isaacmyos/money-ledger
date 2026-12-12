@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256Hex } from "../lib/hash.ts";
 import type { Manifest, RawFileEntry } from "../lib/manifest.ts";
+import { requestHeaders } from "../lib/useragent.ts";
 import { RAW_REL_DIR } from "./config.ts";
 
 export interface FlowsContext {
@@ -23,7 +24,7 @@ async function send(url: string, body: string | null): Promise<string> {
     try {
       const response = await fetch(url, {
         method: body === null ? "GET" : "POST",
-        headers: body === null ? {} : { "content-type": "application/json" },
+        headers: requestHeaders(body === null ? {} : { "content-type": "application/json" }),
         ...(body === null ? {} : { body }),
         signal: AbortSignal.timeout(180_000),
       });

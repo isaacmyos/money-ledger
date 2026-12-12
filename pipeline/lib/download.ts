@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { sha256Hex } from "./hash.ts";
+import { requestHeaders } from "./useragent.ts";
 import type { Manifest, RawFileEntry } from "./manifest.ts";
 
 export interface FetchOptions {
@@ -27,7 +28,10 @@ async function download(url: string): Promise<Buffer> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(300_000) });
+      const response = await fetch(url, {
+        headers: requestHeaders(),
+        signal: AbortSignal.timeout(300_000),
+      });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
       const body = Buffer.from(await response.arrayBuffer());
       if (body.length > MAX_BYTES) throw new Error(`${url} is larger than ${MAX_BYTES} bytes`);

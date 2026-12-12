@@ -1,0 +1,45 @@
+# Operations: scheduled data refresh
+
+`.github/workflows/refresh.yml` refreshes the data on a schedule, runs every check, and pushes the result to a branch. It never pushes to `main`.
+
+## What runs when (UTC)
+
+| Group | When | Runs |
+| --- | --- | --- |
+| federal | 12th and 20th of each month, 07:17 (about the 8th business day after the Treasury MTS release, then a second pass) | `npm run pipeline:federal` |
+| prices | 17th of each month, 09:41 | `npm run pipeline:prices` (BLS CPI-U) |
+| flows | 3rd of each month, 06:23 | `npm run pipeline:flows` (USAspending) |
+| transparency | Mondays, 05:47 | `pipeline/transparency/fac.ts`, `score.ts`, and `pipeline/findings/run.ts` if it exists |
+| quarterly | 5th of January, April, July and October, 04:13 | census, cities, geo; each detects new releases and leaves the data unchanged when there are none |
+
+Run any group by hand from the Actions tab: "Refresh data", Run workflow, pick a group (or `all`).
+
+One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minute limit.
+
+## What each run does
+
+1. Checks out `main`, installs Node 22 and `npm ci`.
+2. Starts from `data-refresh` if it exists, rebased on `main` (if the rebase conflicts, it starts again from `main`).
+3. Runs the group's pipelines, then `npm run check`, `npm test` and `npm run build`.
+4. If `data/` changed, commits as `github-actions[bot]` with the `git diff --stat` in the message.
+5. Pushes to `data-refresh` when everything passed, or to `data-refresh-failed` when a pipeline or check failed. Nothing changed means nothing is pushed.
+6. Writes a job summary: changes, reconciliation and test results, and (on failure) the log tails.
+
+## Network etiquette
+
+Requests carry `MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)` (set in `pipeline/lib/useragent.ts`, overridable with `MONEY_LEDGER_USER_AGENT`). The FAC API uses the public `DEMO_KEY`, or the repository secret `FAC_API_KEY` when set (optional; never commit a key). `NODE_USE_ENV_PROXY` is only for the sandbox and is not needed in CI.
+
+## Merging a data-refresh branch
+
+1. Open a pull request from `data-refresh` to `main`. CI (`ci.yml`) runs on it, including the end-to-end tests that the refresh does not run.
+2. Read the job summary of the refresh run: the diff stat should match what you expect (a new month, a new year, not a rewrite of old years).
+3. Skim the diff of `data/`. Revised past figures should carry notes.
+4. Merge, then delete the `data-refresh` branch so the next run starts from `main`.
+
+## When a refresh fails
+
+- The job is red and the summary shows which step failed, with log tails.
+- If the pipeline produced changes before a check failed, they are on `data-refresh-failed` (never `data-refresh`). Check it out to reproduce: `git fetch origin data-refresh-failed && git checkout data-refresh-failed && npm ci && npm run check && npm test`.
+- Common causes: the source changed its format (fix the pipeline), a reconciliation total no longer matches the source's published total (do not loosen the test; find out why), a rate limit or outage (re-run later), or a prettier or lint failure on regenerated files.
+- Fix on a normal branch through a pull request to `main`, then re-run the workflow. `data-refresh-failed` can be deleted once it is no longer needed.
+- Retrieved raw files are not committed (`data/raw/` is ignored); their sha256 values live in `data/raw-manifests/`.

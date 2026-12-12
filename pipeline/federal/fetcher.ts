@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ManifestEntry, recordEntry } from "./manifest.ts";
+import { requestHeaders } from "../lib/useragent.ts";
 
 export interface FetchContext {
   manifest: Map<string, ManifestEntry>;
@@ -25,7 +26,10 @@ async function download(url: string): Promise<string> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      const response = await fetch(url, {
+        headers: requestHeaders(),
+        signal: AbortSignal.timeout(60_000),
+      });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
       return await response.text();
     } catch (error) {
