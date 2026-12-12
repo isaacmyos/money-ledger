@@ -132,6 +132,7 @@
 }
 
 .switch-option {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 40px;
@@ -143,6 +144,13 @@
   font-weight: var(--weight-medium);
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* The pill's 2px padding counts as part of each option, so each is a full 44px target. */
+.switch-option::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
 }
 
 .switch-option:hover {

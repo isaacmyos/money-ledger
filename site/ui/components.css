@@ -523,10 +523,12 @@ html:not(.js) .js-only {
   text-decoration-color: var(--ink);
 }
 
+/* The hit area grows to the tap size around a figure shorter than it. min(), not max(): the inset
+   is negative exactly when the figure is shorter than --tap. */
 .fig--tap::before {
   content: "";
   position: absolute;
-  inset: max(0px, calc((var(--tap) - 100%) / -2)) -4px;
+  inset: min(0px, calc((var(--tap) - 100%) / -2)) -4px;
 }
 
 .fig--small.fig--tap::before {
@@ -642,7 +644,7 @@ html:not(.js) .js-only {
 .compare-tap::before {
   content: "";
   position: absolute;
-  inset: max(0px, calc((var(--tap) - 100%) / -2)) -4px;
+  inset: min(0px, calc((var(--tap) - 100%) / -2)) -4px;
 }
 
 /* ---------- Answer header ---------- */
@@ -829,7 +831,7 @@ html:not(.js) .js-only {
 .term::before {
   content: "";
   position: absolute;
-  inset: -10px -2px;
+  inset: -12px -2px;
 }
 
 /* ---------- Popover (exact figures, receipts, terms) ---------- */
@@ -1784,8 +1786,15 @@ html:not(.js) .js-only {
 }
 
 .stamp a {
+  position: relative;
   color: inherit;
   text-decoration: none;
+}
+
+.stamp a::before {
+  content: "";
+  position: absolute;
+  inset: -14px -4px;
 }
 
 .stamp a:hover {
@@ -2094,6 +2103,17 @@ html:not(.js) .js-only {
   color: var(--ink-2);
   font-size: var(--text-12);
   font-weight: var(--weight-medium);
+}
+
+/* Each state's name is the row's link: a full-size target in a 40px row. */
+.map-table a {
+  position: relative;
+}
+
+.map-table a::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
 }
 
 .map-table td:nth-child(2),

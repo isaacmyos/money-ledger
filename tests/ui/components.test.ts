@@ -209,6 +209,14 @@ describe("trend chart value labels", () => {
   });
 });
 
+describe("tap targets", () => {
+  const css = uiCss();
+  it("grow a short tappable figure's hit area to the tap size (min, not max)", () => {
+    expect(css).not.toMatch(/max\(0px, calc\(\(var\(--tap\) - 100%\) \/ -2\)\)/);
+    expect(css.match(/min\(0px, calc\(\(var\(--tap\) - 100%\) \/ -2\)\)/g)).toHaveLength(2);
+  });
+});
+
 describe("splitTop", () => {
   it("keeps the top six and folds the rest", () => {
     const split = splitTop(parts(10));
