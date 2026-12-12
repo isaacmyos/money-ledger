@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
 
 const SCRIPT = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -58,5 +59,28 @@ describe("pdf_numbers.py split digits", () => {
     expect(a?.closedNumbers).toEqual([223849039]);
     expect(b?.closedNumbers).toEqual([6960004]);
     expect(c?.closedNumbers).toEqual([-1234]);
+  });
+});
+
+// North Carolina's Tables 3 and 5 (2023-25, 2025-27 and 2026-27 books) are printed sideways on
+// portrait pages (/Rotate 0, characters not upright): pdfplumber returns each printed line with its
+// characters reversed ("549,165,049,21" for 12,940,561,945). The fixture is a two-page PDF with the
+// same layout: page 1 upright, page 2 an upright title over a table printed sideways.
+describe("pdf_numbers.py sideways pages", () => {
+  const FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "fixtures/sideways-table.pdf");
+  const read = (...pages: number[]): Record<string, number[]> =>
+    JSON.parse(
+      execFileSync("python3", ["-I", SCRIPT, FIXTURE, ...pages.map(String)], { encoding: "utf8" }),
+    ) as Record<string, number[]>;
+
+  it.skipIf(!hasPdfplumber())("reads the figures of a table printed sideways", () => {
+    const page2 = read(2)["2"] ?? [];
+    for (const figure of [12940561945, 13250001222, 549165049210]) expect(page2).toContain(figure);
+    // pdfplumber alone reads these lines backwards; the page's own text is still reported.
+    expect(page2).toContain(54916504921);
+  });
+
+  it.skipIf(!hasPdfplumber())("reads an upright page exactly as before", () => {
+    expect(read(1)["1"]).toEqual([2, 2, 1234, 1234]);
   });
 });

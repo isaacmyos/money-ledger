@@ -12,6 +12,7 @@ import {
 } from "../../schema/budgets.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
+import { figureFingerprint } from "../../pipeline/budgets/lib/fingerprint.ts";
 import { PLACES } from "../../pipeline/budgets/places/index.ts";
 import type { Manifest } from "../../pipeline/lib/manifest.ts";
 
@@ -69,7 +70,7 @@ describe("budget data", () => {
       it("cites pages that exist, and every PDF figure has a page", () => {
         for (const file of files) {
           const docs = new Map(file.documents.map((d) => [d.id, d]));
-          for (const s of file.snapshots)
+          for (const s of [...file.snapshots, ...(file.biennium?.snapshots ?? [])])
             for (const r of snapshotReceipts(s)) {
               for (const c of [r, ...(r.derived?.inputs ?? [])]) {
                 const doc = docs.get(c.doc);
@@ -79,6 +80,19 @@ describe("budget data", () => {
                 } else expect(c.page).toBeNull();
               }
             }
+        }
+      });
+
+      it("still hashes to the second-reading fingerprint it was committed with", () => {
+        // The fingerprint is recomputed from the figures and the documents' sha256, without
+        // pdfplumber: any figure, page or book changed since the pipeline read it breaks it.
+        for (const file of files) {
+          const stored = file.checks.find((c) => c.id === "second-reading")?.fingerprint;
+          if (stored === undefined) continue;
+          const docs = new Map(file.documents.map((d) => [d.id, d]));
+          expect(
+            figureFingerprint([...file.snapshots, ...(file.biennium?.snapshots ?? [])], docs),
+          ).toBe(stored);
         }
       });
 

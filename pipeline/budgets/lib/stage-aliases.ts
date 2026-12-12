@@ -20,6 +20,8 @@ export interface StageAlias {
   /** Whose shorthand this is and what it means. */
   publisher: string;
   meaning: string;
+  /** The date (YYYY-MM-DD) the budgets lead approved this alias, where it was approved by request. */
+  approved?: string;
 }
 
 /** The aliases the lib itself declares: none. Every approved alias so far is one publisher's. */
@@ -45,6 +47,8 @@ function checkAlias(a: unknown, where: string): StageAlias {
     problems.push('stage must be "proposed" or "adopted"');
   if (!e?.publisher?.trim()) problems.push("publisher is required");
   if (!e?.meaning?.trim()) problems.push("meaning is required");
+  if (e?.approved !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(e.approved))
+    problems.push("approved must be a date (YYYY-MM-DD)");
   if (problems.length) throw new Error(`${where}: bad stage alias: ${problems.join("; ")}`);
   return e as StageAlias;
 }
@@ -57,6 +61,7 @@ function pythonAliases(file: string): StageAlias[] {
     stage: BudgetStage;
     publisher: string;
     meaning: string;
+    approved?: string;
   }[];
   return list.map((a) => ({ ...a, pattern: new RegExp(a.pattern, a.flags ?? "") }));
 }

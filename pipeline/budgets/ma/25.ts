@@ -38,6 +38,8 @@
 //   answers 403 for summary/fyNN/page-data/section-1a), and the GAA's revenue is the consensus
 //   estimate the Governor's Section 1A already records for the proposal.
 // - Adopted positions: the GAA sets no FTE levels; the enacted summary has no employment tab.
+// - The proposed FTE cap is the measure "authorized_positions" (labeled "Authorized positions
+//   (cap)"): a ceiling the Governor proposes, not a count of FTE the state employs.
 // - Department detail of the proposal: the recommendation's Statewide Summary is by state
 //   organization (secretariat and independent offices); departments appear only on each
 //   organization's own page, with its own total, and are not added up here.
@@ -519,7 +521,7 @@ function proposedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     ...base(
       "positions-fte-cap-by-organization",
       {
-        measure: "positions",
+        measure: "authorized_positions",
         scope: "all_funds",
         dimension: "department",
         basisKey: FTE_CAP,
@@ -744,27 +746,27 @@ function events(ctx: PlaceContext, y: Year): BudgetEvent[] {
       y.governorBill,
     ),
     event(
-      "hearing",
+      "committee_report",
       y.waysAndMeans,
       `The House Ways and Means Committee reports its budget bill (${y.waysAndMeans[2]}) on the Governor's recommendation`,
       gov,
       y.governorBill,
     ),
     event(
-      "hearing",
+      "floor_vote",
       y.housePassed,
       `The House passes its budget (${billLabel(y.engrossedBill)})`,
       engrossed,
       y.engrossedBill,
     ),
     event(
-      "hearing",
+      "committee_report",
       y.senateWaysAndMeans,
       "The Senate Ways and Means Committee reports its budget as an amendment to the House bill",
       engrossed,
       y.engrossedBill,
     ),
-    event("hearing", y.senatePassed, "The Senate passes its budget", engrossed, y.engrossedBill),
+    event("floor_vote", y.senatePassed, "The Senate passes its budget", engrossed, y.engrossedBill),
     event(
       "adopted",
       y.enacted,
@@ -784,10 +786,7 @@ function cycle(ctx: PlaceContext, y: Year): CycleDraft {
     cadence: "annual",
     events: events(ctx, y),
     snapshots: [proposedSnapshot(ctx, y), adoptedSnapshot(ctx, y)],
-    notes: [
-      "Legislative steps (Ways and Means reports, House and Senate passage) are recorded as hearing events, the closest event kind the schema offers; each label says what happened.",
-      ...y.notes,
-    ],
+    notes: [...y.notes],
   };
 }
 

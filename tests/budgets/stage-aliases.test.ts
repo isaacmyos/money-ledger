@@ -78,6 +78,14 @@ describe("stage-label aliases", () => {
     }
   });
 
+  it("mark an alias approved on request with its date (Washington's proposed alias, 2026-12-12)", () => {
+    const wa = STAGE_ALIASES.filter((a) => a.publisher.startsWith("Washington State Legislature"));
+    expect(wa).toHaveLength(1);
+    expect(wa[0]?.approved).toBe("2026-12-12");
+    for (const a of STAGE_ALIASES)
+      if (a.approved !== undefined) expect(a.approved).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it("read Minnesota's headers as the stage the lead approved", () => {
     expect(aliasStage("Governor's Rec 2026")).toBe("proposed");
     expect(aliasStage("Gov Rec 2022")).toBe("proposed");

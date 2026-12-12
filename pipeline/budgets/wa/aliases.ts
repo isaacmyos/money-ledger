@@ -9,6 +9,8 @@
 // the general words; the alias says the introduced edition is the proposal. The enacted session law
 // needs no alias: its header ("ESSB 5167, Chapter 424, Laws of 2025: General Fund—State
 // Appropriation (FY 2026)") names only the adopted stage.
+//
+// APPROVED by the budgets lead 2026-12-12, as written (docs/budgets-requests.md, Washington 1).
 import type { StageAlias } from "../lib/stage-aliases.ts";
 
 export const ALIASES: readonly StageAlias[] = [
@@ -20,5 +22,6 @@ export const ALIASES: readonly StageAlias[] = [
       "Washington State Legislature (the Governor's operating budget bill, introduced by request of the Office of Financial Management)",
     meaning:
       "A fiscal year's General Fund—State appropriation line of the Governor's operating budget bill as introduced: the Governor's proposal, before the Legislature acts",
+    approved: "2026-12-12",
   },
 ];

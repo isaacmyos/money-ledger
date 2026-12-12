@@ -112,12 +112,18 @@ If Census's year has no readable adopted book, set `comparisons: []` and say why
 - `fiscalYear` is the year the fiscal year ends. "FY 2026-27" is 2027. Write the dates in `cycleLabel`.
 - Read only the budget year's column as the proposal or adoption. Record a later year only when the book calls it planned or proposed (`role: "planned_out_year"`), never an outlook, forecast or projection.
 - Use the prior year's "adopted" column of a newer book only when that year's own book cannot be read; mark it `prior_year_restated` and say why in the notes.
-- For a biennial budget, name the cycle `fy2026-2027`, set `cadence: "biennial"`, and record one snapshot per fiscal year with `role: "biennium_year"`, each from its own column. If the book prints only a biennial total for a table, record that table nowhere: a two-year figure is not a fiscal-year figure. Annual budgets printed in two-year books (Minneapolis) stay `annual`.
+- For a biennial budget, name the cycle `fy2026-2027`, set `cadence: "biennial"`, and record one snapshot per fiscal year with `role: "biennium_year"`, each from its own column. If the book prints only a biennial total for a table, put it in the cycle's `biennium` (a `CycleDraft.biennium`: label "2025-27", snapshots with no fiscal year), never in a year's snapshot: a two-year figure is not a fiscal-year figure (see "Two-year totals" in `docs/budgets-method.md`). Annual budgets printed in two-year books (Minneapolis) stay `annual`.
 - A state's enacted appropriations bill is an adopted document; the governor's recommendation is the proposal. Supplemental appropriations later in the year amend the adopted budget; do not record them as adopted.
+
+### Events, authorized positions and the second reading
+
+- Event kinds: `proposed_released`, `proposed_filed`, `notice_published`, `hearing`, `committee_report` (a committee reports the bill to its chamber), `floor_vote` (a chamber votes on it), `adopted`, `fiscal_year_start`. Record a committee's report or a chamber's vote as such, not as a `hearing`.
+- A cap on positions the budget authorizes (Massachusetts's FTE cap) is the measure `authorized_positions`, labeled "Authorized positions (cap)", not `positions`, which is a count of FTE.
+- A large book can set `secondReadingFingerprint: true` in the place spec so tests recheck a hash and not every page; see "The second reading and its fingerprint" in `docs/budgets-method.md`.
 
 ### Stage aliases
 
-The stage check reads a column header for a stage word ("Proposed", "Enacted"...). When a publisher's own shorthand names its stage but the general words do not recognise it (`Governor's Rec 2026`, `EOS 25 Fcst 2026`), the budgets lead may approve an alias (ask in `docs/budgets-requests.md`; never add one unapproved). Each place declares its approved aliases in its own folder, so places never edit a shared table:
+The stage check reads a column header for a stage word ("Proposed", "Enacted"...). When a publisher's own shorthand names its stage but the general words do not recognise it (`Governor's Rec 2026`, `EOS 25 Fcst 2026`), the budgets lead may approve an alias (ask in `docs/budgets-requests.md`; never add one unapproved; an alias the lead approved on request may carry `approved: "YYYY-MM-DD"`). Each place declares its approved aliases in its own folder, so places never edit a shared table:
 
 - `pipeline/budgets/<code>/aliases.ts`, exporting `ALIASES: readonly StageAlias[]` (`import type { StageAlias } from "../lib/stage-aliases.ts"`), or
 - `pipeline/budgets/<code>/aliases.py`, which prints a JSON list of `{pattern, flags?, stage, publisher, meaning}` when run as `python3 -I aliases.py` (`pattern` is JavaScript regular-expression source).

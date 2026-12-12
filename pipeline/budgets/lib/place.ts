@@ -3,6 +3,7 @@
 // holds which figure: that is the judgment a per-place agent makes and records. Everything else
 // (downloading, parsing, receipts, checks, writing) is shared.
 import type {
+  BudgetBiennium,
   BudgetCycleFile,
   BudgetDocument,
   BudgetEvent,
@@ -46,6 +47,8 @@ export interface CycleDraft {
   cadence: BudgetCycleFile["cadence"];
   events: BudgetEvent[];
   snapshots: BudgetSnapshot[];
+  /** Two-year figures of a biennial cycle (Washington's accounts other than the General Fund-State). */
+  biennium?: BudgetBiennium;
   notes: string[];
 }
 
@@ -62,6 +65,11 @@ export interface PlaceBudgetSpec {
   placeName: string;
   fiscalYearStartMonth: number;
   documents: DocumentSpec[];
+  /**
+   * Keep a fingerprint of the figures the second reading confirmed, so tests recheck the hash and
+   * not the pages (lib/fingerprint.ts). For places whose books are too large to read twice in a test.
+   */
+  secondReadingFingerprint?: boolean;
   cycles(ctx: PlaceContext): CycleDraft[];
   census: { comparisons: CensusComparisonSpec[]; unavailable: string | null };
 }

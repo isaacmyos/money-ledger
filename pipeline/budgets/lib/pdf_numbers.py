@@ -9,6 +9,12 @@ same page. Spreadsheet exports often space a number's first digits apart from th
 where the result is a correctly grouped number, or a lone digit apart from the two that end a line
 ("Lottery 8 27" reads 827); both readings are reported. "$", "," and "%" are
 dropped and "(1,234)" reads as -1234.
+
+Tables printed sideways on a portrait page (North Carolina's agency tables: /Rotate 0, characters
+not upright) come out of pdfplumber as one text line per printed line with its characters in
+reverse ("549,165,049,21" for 12,940,561,945). Where a page has sideways characters, their lines
+are read a second time, reversed, in addition to the page's text as pdfplumber gives it; a page of
+upright characters is read exactly as before.
 """
 import json
 import re
@@ -56,6 +62,23 @@ def numbers(line):
     return found
 
 
+def page_lines(page):
+    """The page's text lines as pdfplumber gives them, plus its sideways lines read the right way round.
+
+    `page` is a pdfplumber page. A sideways character has upright False. The page's own lines are
+    always reported, so a page of upright characters is read exactly as before and nothing read
+    earlier is lost; where some characters are sideways, the lines of those characters alone are
+    added, each reversed (an upright title over a sideways table gives both).
+    """
+    lines = (page.extract_text() or "").split("\n")
+    if any(not c.get("upright", True) for c in page.chars):
+        sideways = page.filter(
+            lambda o: o.get("object_type") != "char" or not o.get("upright", True)
+        )
+        lines.extend(line[::-1] for line in (sideways.extract_text() or "").split("\n"))
+    return lines
+
+
 def main():
     import pdfplumber
 
@@ -64,9 +87,8 @@ def main():
     result = {}
     with pdfplumber.open(path) as pdf:
         for page in pages:
-            text = pdf.pages[page - 1].extract_text() or ""
             values = []
-            for line in text.split("\n"):
+            for line in page_lines(pdf.pages[page - 1]):
                 values.extend(numbers(line))
                 values.extend(numbers(closed(line)))
             result[str(page)] = values

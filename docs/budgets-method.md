@@ -29,8 +29,10 @@ A **snapshot** is the budget for one fiscal year at one stage:
 - `stageLabel`: the book's own name for the version ("City Manager's Preliminary Budget", "Mayor's Recommended Budget"). A cycle may hold two proposed versions (El Paso's preliminary budget in May and the proposed budget filed in July); their ids differ.
 - `role`: `budget_year` (the year the book proposes or adopts), `biennium_year` (one year of a two-year appropriation), `planned_out_year` (a later year shown as a plan, not appropriated, such as Minneapolis's 2028), or `prior_year_restated` (an earlier year's adopted figures as the next book restates them, used only when that year's own book cannot be read, with a note saying so).
 - `columnLabel`: the header of the column the figures come from, exactly as printed.
-- `totals`: headline figures, each with a `measure` (`spending`, `revenue`, `positions`), a `scope` (`all_funds`, `general_fund`, `non_general_fund`) and a **basis**.
+- `totals`: headline figures, each with a `measure` (`spending`, `revenue`, `positions`, `authorized_positions`), a `scope` (`all_funds`, `general_fund`, `non_general_fund`) and a **basis**.
 - `tables`: printed tables, each split by one `dimension` (`department`, `fund`, `source`, `category`) with the book's stated total.
+
+**Positions and authorized positions.** `positions` counts full-time-equivalent positions (to the hundredth). `authorized_positions`, labeled "Authorized positions (cap)" (`MEASURE_LABELS`), is a legal ceiling the budget sets, such as Massachusetts's FTE cap: it is its own measure, never added to or compared with `positions`, and the site must not show it as actual FTE.
 
 Each table **line** keeps the normalized name and key and the label exactly as printed (`original`).
 
@@ -60,7 +62,7 @@ Printed page numbers (folios) often differ from PDF page indexes: El Paso's FY 2
 
 A **derived** figure is used only where the book prints the parts. El Paso's proposed budget as filed is not published as a separate book; its totals are printed in Schedule A of the adopted book ("Beginning Proposed All Funds Revenues/Expenditures"), and each department's proposed figure is the adopted figure minus the change Schedule A lists for it. The derived receipt cites both.
 
-Events (proposal released or filed, notice published, hearings, adoption, start of the fiscal year) carry a short quote from the cited page, which the pipeline confirms is on that page before writing. `status` is `held` only when the source says it happened; a date announced ahead is `scheduled`.
+Events (proposal released or filed, notice published, hearings, committee reports, floor votes, adoption, start of the fiscal year) carry a short quote from the cited page, which the pipeline confirms is on that page before writing. `status` is `held` only when the source says it happened; a date announced ahead is `scheduled`. Use `hearing` for a public hearing, `committee_report` where a committee reports the budget bill to its chamber (Ways and Means, Appropriations, Finance) and `floor_vote` where a chamber votes on it; `adopted` is final passage. A budget moves between chambers, so the three legislative kinds may fall in any order among themselves.
 
 ### Names
 
@@ -83,8 +85,18 @@ Every check runs before a cycle is written. **Any failure blocks the place**: th
 5. **Stage labels** (`stage-*`): the snapshot's column names its stage and not the other. Every printed figure comes from a column that names the snapshot's stage; where the column names no stage (a fund name, "FY 2027 Budgeted"), the document's title must. No figure may come from an actual, estimate, amended, revised, outlook, projected or year-to-date column. A derived figure's method must name the stage.
 6. **Proposed and adopted are distinct** (`proposed-adopted-distinct`): no printed figure is used as both a proposed and an adopted figure for the same year.
 7. **Units and names** (`units-*`): money is whole dollars; no two lines of a table normalize to the same key.
-8. **Timeline order** (`timeline-order`): proposal, notice, hearings and adoption run in that order.
-9. **Second reading** (`second-reading`): every figure read with `pdftotext -layout` is also among the numbers pdfplumber reads on the same page (`pdf_numbers.py`, which also closes the digit gaps spreadsheet exports leave, such as "2 23,849,039"). Runs when pdfplumber is installed (`pip install --break-system-packages pdfplumber`).
+8. **Timeline order** (`timeline-order`): proposal, notice, the legislative steps (hearings, committee reports, floor votes) and adoption run in that order.
+9. **Second reading** (`second-reading`): every figure read with `pdftotext -layout` is also among the numbers pdfplumber reads on the same page (`pdf_numbers.py`, which also closes the digit gaps spreadsheet exports leave, such as "2 23,849,039"). Runs when pdfplumber is installed (`pip install --break-system-packages pdfplumber`). Tables printed sideways on a portrait page (characters not upright, as in North Carolina's Tables 3 and 5) come out of pdfplumber with every line reversed; where a page has such characters, `pdf_numbers.py` reads their lines a second time, reversed, besides the page's own text, so their figures are confirmed too. A page of upright text is read exactly as before.
+
+### The second reading and its fingerprint
+
+The second reading opens every cited PDF page, which is slow for a large book (Virginia's acts run to 2,000 pages). A place may set `secondReadingFingerprint: true` in its spec. The pipeline (`run.ts`) then reads the pages once, always, and when every figure is confirmed stores on the `second-reading` check a `fingerprint`: the sha256 of every PDF figure as `<document sha256>|<page>|<amount>`, sorted (`lib/fingerprint.ts`; derived figures are not read and so not in it). A fingerprint says exactly which figures from which bytes pdfplumber confirmed.
+
+- `tests/budgets/data.test.ts` recomputes the fingerprint from the committed data alone, in milliseconds: a changed figure, page or document breaks it.
+- `tests/budgets/raw.test.ts` rebuilds the place from its cached books and, where the rebuilt figures hash to the committed fingerprint, does not read the pages again.
+- `tests/budgets/raw-slow.test.ts` reads every page again with pdfplumber and requires the same fingerprint. It is **skipped by default**; run it with `BUDGETS_FULL_REREAD=1 npx vitest run tests/budgets/raw-slow.test.ts` (it needs the cached books, `pdftotext` and pdfplumber, and takes minutes per place), for example before a release or after changing `pdf_numbers.py`.
+
+A place that does not set the flag is unchanged: no fingerprint is stored and `raw.test.ts` reads its pages each time.
 10. **Quotes**: each event's quote is on its cited page.
 
 Parsers check their own inputs too: a table row with the wrong number of figures, a missing header or total row, or a schedule whose rows do not add to its printed total stops the place.
@@ -113,6 +125,7 @@ Minneapolis has no comparison: Census's latest year is 2023, and the City's adop
 - **Fiscal year labels.** A fiscal year is named for the calendar year it ends in, as everywhere on the site: El Paso's FY 2027 is September 1, 2026 to August 31, 2027. Books that write "FY 2026-27" or "2026-2027" mean the year ending in 2027. `cycleLabel` spells out the dates; `fiscalYearStartMonth` is the first month.
 - **Multi-year books.** A book's columns usually run actuals, the current year's adopted, the budget year and sometimes later years. Only the budget year's column is the book's proposal or adoption. Later years are `planned_out_year` snapshots when the book presents them as a plan (Minneapolis's "FY 2028 Planned Budget"); outlooks and forecasts are not recorded. The current year's "adopted" column in next year's book is used only as `prior_year_restated`, when that year's own adopted book cannot be read, because books restate prior years for reorganizations.
 - **Biennial budgets.** Where a legislature appropriates two years at once (many states), the cycle is `fy2026-2027`, `cadence` is `biennial`, and each year is its own snapshot with role `biennium_year`. Never add the two years into one snapshot: a biennial total is the sum of two snapshots, computed at display.
+- **Two-year totals.** Where the book appropriates a table for the biennium as a whole (Washington's accounts other than the General Fund-State, each section's TOTAL APPROPRIATION), a cycle may carry an optional `biennium`: `{ label: "2025-27", snapshots: [...] }`, snapshots with the same totals, tables, stage and notes as a year's but **no fiscal year and no role**. The label is the cycle's two years as the state names them (`fy2026-2027` is "2025-27"); the schema refuses a biennium on an annual cycle, a label that is not the cycle's, a snapshot id repeated among the cycle's snapshots, and positions (a two-year table records money). Its figures are never split into fiscal years, halved or added to a year's; the site shows them as two-year figures. The same checks run on them (sums, totals, stage labels, whole dollars, the second reading), and the two-year all-funds total must be at least the years' General Fund added together (`biennium-covers-years-*`).
 - **Annual budgets in two-year books.** Minneapolis recommends two years but adopts one; its cycle is annual, and the second year is a `planned_out_year`.
 
 ## Pilots

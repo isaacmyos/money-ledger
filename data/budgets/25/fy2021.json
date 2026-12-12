@@ -181,7 +181,7 @@
       }
     },
     {
-      "kind": "hearing",
+      "kind": "committee_report",
       "date": "2020-11-05",
       "label": "The House Ways and Means Committee reports its budget bill (H.5150) on the Governor's recommendation",
       "status": "held",
@@ -196,7 +196,7 @@
       }
     },
     {
-      "kind": "hearing",
+      "kind": "floor_vote",
       "date": "2020-11-12",
       "label": "The House passes its budget (H.5151)",
       "status": "held",
@@ -211,7 +211,7 @@
       }
     },
     {
-      "kind": "hearing",
+      "kind": "committee_report",
       "date": "2020-11-16",
       "label": "The Senate Ways and Means Committee reports its budget as an amendment to the House bill",
       "status": "held",
@@ -226,7 +226,7 @@
       }
     },
     {
-      "kind": "hearing",
+      "kind": "floor_vote",
       "date": "2020-11-18",
       "label": "The Senate passes its budget",
       "status": "held",
@@ -349,7 +349,7 @@
           }
         },
         {
-          "measure": "positions",
+          "measure": "authorized_positions",
           "scope": "all_funds",
           "basisKey": "preliminary-fte-cap",
           "basis": "The preliminary cap on full-time-equivalent (FTE) positions the Governor's recommendation sets for each executive state organization, counting positions paid from budgetary accounts, capital, federal grants and trust funds. Organizations without a cap (the Judiciary, independent agencies and constitutional officers, and the Legislature, blank or zero in the table) are not included.",
@@ -1619,7 +1619,7 @@
         },
         {
           "id": "positions-fte-cap-by-organization",
-          "measure": "positions",
+          "measure": "authorized_positions",
           "scope": "all_funds",
           "dimension": "department",
           "basisKey": "preliminary-fte-cap",
@@ -6305,7 +6305,7 @@
     },
     {
       "id": "total-fy2021-proposed-positions-fte-cap-by-organization",
-      "description": "fy2021-proposed: the total of \"Governor's FY21 Budget Recommendation, Statewide Summary: Employment Levels\" equals the snapshot's positions all funds total on the same basis",
+      "description": "fy2021-proposed: the total of \"Governor's FY21 Budget Recommendation, Statewide Summary: Employment Levels\" equals the snapshot's authorized_positions all funds total on the same basis",
       "passed": true
     },
     {
@@ -6395,7 +6395,6 @@
     }
   ],
   "notes": [
-    "Legislative steps (Ways and Means reports, House and Senate passage) are recorded as hearing events, the closest event kind the schema offers; each label says what happened.",
     "The FY 2021 budget was delayed by the COVID-19 pandemic: the Commonwealth ran on interim budgets from July 1, 2020 until the GAA was signed in December 2020."
   ]
 }

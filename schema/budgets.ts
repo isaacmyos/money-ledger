@@ -20,8 +20,31 @@ export type BudgetStage = (typeof BUDGET_STAGES)[number];
 export const BUDGET_SCOPES = ["all_funds", "general_fund", "non_general_fund"] as const;
 export type BudgetScope = (typeof BUDGET_SCOPES)[number];
 
-export const BUDGET_MEASURES = ["spending", "revenue", "positions"] as const;
+/**
+ * What a figure counts. "positions" is a count of full-time-equivalent positions (budgeted or
+ * actual, as the table's basis says). "authorized_positions" is a legal ceiling on positions, which
+ * the budget sets and the government may leave unfilled (Massachusetts's FTE cap, Texas's FTE
+ * caps): it is its own measure and is never added to, compared with or shown as actual FTE.
+ */
+export const BUDGET_MEASURES = [
+  "spending",
+  "revenue",
+  "positions",
+  "authorized_positions",
+] as const;
 export type BudgetMeasure = (typeof BUDGET_MEASURES)[number];
+
+/** How a measure is labeled wherever it is shown. */
+export const MEASURE_LABELS: Record<BudgetMeasure, string> = {
+  spending: "Spending",
+  revenue: "Revenue",
+  positions: "Positions (FTE)",
+  authorized_positions: "Authorized positions (cap)",
+};
+
+/** Whether a measure counts positions (to the hundredth) and not dollars. */
+export const isPositionsMeasure = (m: BudgetMeasure): boolean =>
+  m === "positions" || m === "authorized_positions";
 
 /** How a table splits its total: by department or agency, by fund, by revenue source, or by object category. */
 export const BUDGET_DIMENSIONS = ["department", "fund", "source", "category"] as const;
@@ -48,6 +71,10 @@ export const BUDGET_EVENT_KINDS = [
   "proposed_filed",
   "notice_published",
   "hearing",
+  /** A committee reports the budget bill to its chamber (Ways and Means, Appropriations, Finance). */
+  "committee_report",
+  /** A chamber votes on the budget bill (passage on third reading, concurrence). */
+  "floor_vote",
   "adopted",
   "fiscal_year_start",
 ] as const;
@@ -155,6 +182,31 @@ export interface BudgetSnapshot {
   notes: string[];
 }
 
+/**
+ * One version of a two-year budget's figures for the whole biennium, kept apart from the fiscal
+ * years: Washington appropriates every account except the General Fund-State for the two years
+ * together, so its totals by fund/account and by section are two-year figures. A snapshot here has
+ * no fiscal year and no role: its figures are never split into years, halved or added to a
+ * year's.
+ */
+export interface BudgetBienniumSnapshot {
+  /** Unique within the cycle, among year snapshots too: "biennium-2025-27-adopted". */
+  id: string;
+  stage: BudgetStage;
+  stageLabel: string;
+  /** The header of the column the figures come from, as printed. */
+  columnLabel: string;
+  totals: BudgetTotal[];
+  tables: BudgetTable[];
+  notes: string[];
+}
+
+export interface BudgetBiennium {
+  /** The two years, as the state names them: "2025-27". */
+  label: string;
+  snapshots: BudgetBienniumSnapshot[];
+}
+
 export interface BudgetEvent {
   kind: BudgetEventKind;
   /** YYYY-MM-DD, or YYYY-MM when the source gives only a month. */
@@ -170,6 +222,12 @@ export interface BudgetCheck {
   id: string;
   description: string;
   passed: true;
+  /**
+   * The second reading only, for a place that keeps a fingerprint: the sha256 of every PDF figure
+   * (document sha256, page, amount) that pdfplumber confirmed when the pipeline ran. A test can
+   * recompute it from the data, without pdfplumber, to see that no figure has changed since.
+   */
+  fingerprint?: string;
 }
 
 /** One budget cycle of one place: data/budgets/<placeId>/<cycle>.json */
@@ -187,6 +245,8 @@ export interface BudgetCycleFile {
   documents: BudgetDocument[];
   events: BudgetEvent[];
   snapshots: BudgetSnapshot[];
+  /** Two-year figures of a biennial cycle, where the book appropriates for the biennium as a whole. */
+  biennium?: BudgetBiennium;
   checks: BudgetCheck[];
   notes: string[];
 }
@@ -302,10 +362,33 @@ const event = z.strictObject({
   receipt: cite.extend({ quote: z.string().min(1) }),
 });
 
-const check = z.strictObject({
+const check = z
+  .strictObject({
+    id,
+    description: z.string().min(1),
+    passed: z.literal(true),
+    fingerprint: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .optional(),
+  })
+  .refine((c) => c.fingerprint === undefined || c.id === "second-reading", {
+    message: "only the second reading has a fingerprint",
+  });
+
+const bienniumSnapshot = z.strictObject({
   id,
-  description: z.string().min(1),
-  passed: z.literal(true),
+  stage: z.enum(BUDGET_STAGES),
+  stageLabel: z.string().min(1),
+  columnLabel: z.string().min(1),
+  totals: z.array(total).min(1),
+  tables: z.array(table),
+  notes: z.array(z.string().min(1)),
+});
+
+const biennium = z.strictObject({
+  label: z.string().regex(/^(19|20)\d{2}-\d{2}$/),
+  snapshots: z.array(bienniumSnapshot).min(1),
 });
 
 const cycleFile = z
@@ -320,6 +403,7 @@ const cycleFile = z
     documents: z.array(document).min(1),
     events: z.array(event),
     snapshots: z.array(snapshot).min(1),
+    biennium: biennium.optional(),
     checks: z.array(check).min(1),
     notes: z.array(z.string().min(1)),
   })
@@ -349,6 +433,48 @@ const cycleFile = z
       else sheetRule(e.label, e.receipt);
     }
     const snapshotIds = new Set<string>();
+    if (file.biennium) {
+      const b = file.biennium;
+      const years = /^fy(\d{4})-(\d{4})$/.exec(file.cycle);
+      const first = Number(years?.[1]);
+      const second = Number(years?.[2]);
+      const label = `${first - 1}-${String(second).slice(2)}`;
+      if (file.cadence !== "biennial" || !years || second !== first + 1)
+        ctx.addIssue({
+          code: "custom",
+          message: "a biennium table belongs to a biennial cycle named for its two years",
+        });
+      else if (b.label !== label)
+        ctx.addIssue({
+          code: "custom",
+          message: `the biennium "${b.label}" is not the cycle ${file.cycle}'s (${label})`,
+        });
+      for (const s of b.snapshots) {
+        if (snapshotIds.has(s.id))
+          ctx.addIssue({ code: "custom", message: `duplicate snapshot ${s.id}` });
+        snapshotIds.add(s.id);
+        const tableIds = new Set<string>();
+        for (const t of s.tables) {
+          if (tableIds.has(t.id))
+            ctx.addIssue({ code: "custom", message: `${s.id}: duplicate table ${t.id}` });
+          tableIds.add(t.id);
+        }
+        const counted = [...s.totals, ...s.tables].filter((x) => isPositionsMeasure(x.measure));
+        if (counted.length > 0)
+          ctx.addIssue({
+            code: "custom",
+            message: `${s.id}: a two-year table records money, not positions`,
+          });
+        for (const r of snapshotReceipts(s)) {
+          if (!docs.has(r.doc)) unknown(s.id, r.doc);
+          else sheetRule(s.id, r);
+          for (const input of r.derived?.inputs ?? []) {
+            if (!docs.has(input.doc)) unknown(s.id, input.doc);
+            else sheetRule(s.id, input);
+          }
+        }
+      }
+    }
     for (const s of file.snapshots) {
       if (snapshotIds.has(s.id))
         ctx.addIssue({ code: "custom", message: `duplicate snapshot ${s.id}` });

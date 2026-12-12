@@ -2,7 +2,9 @@
 // problem blocks the place: the pipeline stops with the list, and the tests run the same checks
 // on the committed files. docs/budgets-method.md lists them in plain English.
 import {
+  isPositionsMeasure,
   snapshotReceipts,
+  type BudgetBienniumSnapshot,
   type BudgetCycleFile,
   type BudgetReceipt,
   type BudgetSnapshot,
@@ -15,7 +17,15 @@ export interface CheckOutcome {
   id: string;
   description: string;
   problems: string[];
+  /** The second reading's fingerprint, when the place keeps one (see assemble.ts). */
+  fingerprint?: string;
 }
+
+/** What the per-snapshot checks read: a year's snapshot or a biennium's. */
+type SnapshotLike = Pick<
+  BudgetSnapshot,
+  "id" | "stage" | "columnLabel" | "totals" | "tables" | "notes"
+>;
 
 type CycleInput = Omit<BudgetCycleFile, "checks">;
 
@@ -48,7 +58,7 @@ function notABudget(column: string): boolean {
   return aliasStage(column) === null && NOT_A_BUDGET.test(column);
 }
 
-function sumCheck(s: BudgetSnapshot, t: BudgetTable): CheckOutcome {
+function sumCheck(s: SnapshotLike, t: BudgetTable): CheckOutcome {
   const sum = t.lines.reduce((acc, l) => acc + l.amount, 0);
   const slack = roundingSlack(t.precision, t.lines.length + 1);
   const off = Math.abs(sum - t.total.amount);
@@ -64,7 +74,7 @@ function sumCheck(s: BudgetSnapshot, t: BudgetTable): CheckOutcome {
   };
 }
 
-function tableTotalCheck(s: BudgetSnapshot, t: BudgetTable): CheckOutcome {
+function tableTotalCheck(s: SnapshotLike, t: BudgetTable): CheckOutcome {
   const matches = s.totals.filter(
     (x) => x.measure === t.measure && x.scope === t.scope && x.basisKey === t.basisKey,
   );
@@ -84,8 +94,9 @@ function tableTotalCheck(s: BudgetSnapshot, t: BudgetTable): CheckOutcome {
   };
 }
 
-function generalWithinAll(s: BudgetSnapshot): CheckOutcome[] {
+function generalWithinAll(s: SnapshotLike): CheckOutcome[] {
   const out: CheckOutcome[] = [];
+  // Authorized positions (a cap) are not compared with the fund split: a cap is not a count of FTE.
   for (const measure of ["spending", "revenue", "positions"] as const) {
     const all = s.totals.filter((t) => t.measure === measure && t.scope === "all_funds");
     const general = s.totals.filter((t) => t.measure === measure && t.scope === "general_fund");
@@ -119,7 +130,7 @@ function generalWithinAll(s: BudgetSnapshot): CheckOutcome[] {
   return out;
 }
 
-function stageLabels(file: CycleInput, s: BudgetSnapshot): CheckOutcome {
+function stageLabels(file: CycleInput, s: SnapshotLike): CheckOutcome {
   const problems: string[] = [];
   const titles = new Map(file.documents.map((d) => [d.id, d.title]));
   if (!namesStage(s.columnLabel, s.stage) || notABudget(s.columnLabel))
@@ -176,13 +187,13 @@ function distinctStages(file: CycleInput): CheckOutcome {
   };
 }
 
-function wholeDollars(s: BudgetSnapshot): CheckOutcome {
+function wholeDollars(s: SnapshotLike): CheckOutcome {
   const problems: string[] = [];
   for (const t of s.totals)
-    if (t.measure !== "positions" && !Number.isInteger(t.value.amount))
+    if (!isPositionsMeasure(t.measure) && !Number.isInteger(t.value.amount))
       problems.push(`${s.id}: ${t.measure} total ${t.value.amount} is not whole dollars`);
   for (const t of s.tables) {
-    if (t.measure !== "positions" && !t.lines.every((l) => Number.isInteger(l.amount)))
+    if (!isPositionsMeasure(t.measure) && !t.lines.every((l) => Number.isInteger(l.amount)))
       problems.push(`${s.id} ${t.id}: a line is not whole dollars`);
     const keys = t.lines.map((l) => l.key);
     if (new Set(keys).size !== keys.length)
@@ -195,20 +206,27 @@ function wholeDollars(s: BudgetSnapshot): CheckOutcome {
   };
 }
 
-const EVENT_ORDER = [
-  "proposed_released",
-  "proposed_filed",
-  "notice_published",
-  "hearing",
-  "adopted",
-];
+/**
+ * The order the kinds of event run in. Hearings, committee reports and floor votes share a rank:
+ * a budget moves between the chambers (House committee, House vote, Senate committee, Senate
+ * vote), so no order among those kinds holds for every legislature.
+ */
+const EVENT_RANK: Partial<Record<BudgetCycleFile["events"][number]["kind"], number>> = {
+  proposed_released: 0,
+  proposed_filed: 1,
+  notice_published: 2,
+  hearing: 3,
+  committee_report: 3,
+  floor_vote: 3,
+  adopted: 4,
+};
 
 function timeline(file: CycleInput): CheckOutcome {
   const problems: string[] = [];
-  const held = file.events.filter((e) => EVENT_ORDER.includes(e.kind));
+  const held = file.events.filter((e) => EVENT_RANK[e.kind] !== undefined);
   for (const a of held)
     for (const b of held) {
-      const before = EVENT_ORDER.indexOf(a.kind) < EVENT_ORDER.indexOf(b.kind);
+      const before = (EVENT_RANK[a.kind] ?? 0) < (EVENT_RANK[b.kind] ?? 0);
       if (before && a.date.slice(0, b.date.length) > b.date.slice(0, a.date.length))
         problems.push(`${a.label} (${a.date}) comes after ${b.label} (${b.date})`);
     }
@@ -219,13 +237,45 @@ function timeline(file: CycleInput): CheckOutcome {
   };
 }
 
+/**
+ * A biennium's General Fund total is at least the sum of the years' General Fund totals at the same
+ * stage: the two-year all-funds figure holds the fiscal years' General Fund and more.
+ */
+function bienniumCoversYears(file: CycleInput, b: BudgetBienniumSnapshot): CheckOutcome[] {
+  const years = file.snapshots.filter((s) => s.stage === b.stage);
+  const sumOf = (scope: "general_fund") => {
+    const totals = years.flatMap((y) =>
+      y.totals.filter((t) => t.measure === "spending" && t.scope === scope),
+    );
+    return totals.length === years.length && years.length > 0
+      ? totals.reduce((acc, t) => acc + t.value.amount, 0)
+      : null;
+  };
+  const yearsGeneral = sumOf("general_fund");
+  const all = b.totals.filter((t) => t.measure === "spending" && t.scope === "all_funds");
+  if (yearsGeneral === null || all.length === 0) return [];
+  return [
+    {
+      id: `biennium-covers-years-${b.id}`,
+      description: `${b.id}: the two-year all-funds spending is at least the General Fund spending of the cycle's ${b.stage} years added together`,
+      problems: all
+        .filter((a) => a.value.amount < yearsGeneral)
+        .map(
+          (a) =>
+            `${b.id}: two-year all funds ${fmt(a.value.amount)} is less than the years' General Fund ${fmt(yearsGeneral)}`,
+        ),
+    },
+  ];
+}
+
 /** Every check for one cycle. A cycle may be written only when every outcome has no problems. */
 export function checkCycle(file: CycleInput): CheckOutcome[] {
   const out: CheckOutcome[] = [];
-  for (const s of file.snapshots) {
+  for (const s of [...file.snapshots, ...(file.biennium?.snapshots ?? [])]) {
     for (const t of s.tables) out.push(sumCheck(s, t), tableTotalCheck(s, t));
     out.push(...generalWithinAll(s), stageLabels(file, s), wholeDollars(s));
   }
+  for (const b of file.biennium?.snapshots ?? []) out.push(...bienniumCoversYears(file, b));
   out.push(distinctStages(file), timeline(file));
   return out;
 }
