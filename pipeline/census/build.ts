@@ -28,12 +28,15 @@ import {
   SPENDING_REMAINDER,
   type CensusScope,
   type FieldMapping,
+  fieldTreatment,
+  MAPPING_ID,
   type PublishedLine,
 } from "./mapping.ts";
 import { DC_FIPS } from "./states.ts";
 import { itemKey, type ItemTable } from "./statetype.ts";
 import { publishedKey, type LineValue, type PublishedTable } from "./summary.ts";
 import type { CensusYear } from "./years.ts";
+import { revisionNote, type OtherRelease } from "./revisions.ts";
 
 export interface YearData {
   year: CensusYear;
@@ -43,6 +46,8 @@ export interface YearData {
   unitsSourceId: string;
   summarySourceId: (fips: string) => string;
   populationSourceId: string;
+  /** Another Census release of this year's totals, to note revisions (revisions.ts). */
+  otherRelease: OtherRelease | null;
 }
 
 /** One comparison of our item sum with a published line, in thousands of dollars. */
@@ -69,6 +74,7 @@ const value = (thousands: number): Amount => ({
   amount: thousandsToDollars(thousands),
 });
 const NOT_APPLICABLE: Amount = { kind: "not_applicable" };
+const OUTSIDE_BASIS: Amount = { kind: "outside_basis" };
 const NOT_REPORTED: Amount = { kind: "not_reported" };
 
 /** Every code a level-1 or level-2 file may contain, so a new or renamed code stops the build. */
@@ -79,9 +85,6 @@ export const KNOWN_ITEMS: ReadonlySet<string> = new Set([
   ...INSURANCE_TRUST_SPENDING_ITEMS,
   ...NON_FLOW_ITEMS,
 ]);
-
-const inBasis = (m: FieldMapping, scope: CensusScope) =>
-  !m.outsideBasis && !(m.notApplicableIn ?? []).includes(scope);
 
 function sumItems(items: Map<string, number>, codes: readonly string[]) {
   let total = 0;
@@ -141,7 +144,7 @@ function emptyRecord(fips: string, scope: CensusScope, year: number, fill: Amoun
 }
 
 const BASIS_NOTE =
-  "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked not applicable.";
+  "Census general revenue and general expenditure: utility, liquor store and insurance trust (pension, unemployment, workers' compensation) revenue and spending are outside these totals and marked as not counted in this measure.";
 
 function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] {
   const notes = [BASIS_NOTE];
@@ -170,12 +173,22 @@ function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] 
   return notes;
 }
 
+function populationRef(data: YearData): SourceRef {
+  const year = data.year.year;
+  return {
+    sourceId: data.populationSourceId,
+    items: [`POPESTIMATE${year}`],
+    note: `Resident population on July 1, ${year}`,
+  };
+}
+
 export function buildRecord(data: YearData, fips: string, scope: CensusScope): BuiltRecord {
   const year = data.year.year;
   const none = { generalRevenue: null, generalExpenditure: null, debt: null };
 
   if (fips === DC_FIPS && scope === "state_government") {
     const record = emptyRecord(fips, scope, year, NOT_APPLICABLE);
+    record.receipts.population = populationRef(data);
     record.notes.push(
       "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record.",
     );
@@ -186,6 +199,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   const lines = data.published.lines.get(publishedKey(fips, scope));
   if (!items || !lines) {
     const record = emptyRecord(fips, scope, year, NOT_REPORTED);
+    record.receipts.population = populationRef(data);
     record.notes.push(
       `Census has no ${scope.replace(/_/g, " ")} figures for this place in ${year}.`,
     );
@@ -200,16 +214,24 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   const record = emptyRecord(fips, scope, year, NOT_REPORTED);
   record.notes.push(...scopeNotes(data, fips, scope));
   const checks: Check[] = [];
-  // Receipts list the codes Census actually reported for this place and year, so they name
-  // exactly what was summed (or, outside the basis, left out).
-  const unitsRef = (codes: readonly string[], note?: string): SourceRef => {
-    const present = codes.filter((code) => items.has(code));
+  // Receipts point to the shared mapping table (data/mappings/census-general.json) for the
+  // field's item codes instead of repeating them; notes carry what is specific to this record.
+  const unitsRef = (
+    codes: readonly string[],
+    note: string | undefined,
+    inBasis: boolean,
+  ): SourceRef => {
     const none =
-      present.length === 0
-        ? `Census reports none of this field's items (${codes.join(", ")}) for this place and year.`
+      inBasis && !codes.some((code) => items.has(code))
+        ? "Census reports none of this field's items for this place and year, so the amount is 0."
         : undefined;
     const text = [note, none].filter(Boolean).join(" ");
-    return { sourceId: data.unitsSourceId, items: present, ...(text ? { note: text } : {}) };
+    return {
+      sourceId: data.unitsSourceId,
+      items: [],
+      mapping: MAPPING_ID,
+      ...(text ? { note: text } : {}),
+    };
   };
   const summaryRef = (used: PublishedLine[], note?: string): SourceRef => ({
     sourceId: data.summarySourceId(fips),
@@ -243,11 +265,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     [LINES.debtOutstanding],
     "Total debt outstanding at the end of the fiscal year",
   );
-  record.receipts.population = {
-    sourceId: data.populationSourceId,
-    items: [`POPESTIMATE${year}`],
-    note: `Resident population on July 1, ${year}`,
-  };
+  record.receipts.population = populationRef(data);
 
   // Categories from items; the remainder field takes Census's rounding differences.
   const fill = <K extends string>(
@@ -264,16 +282,17 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     for (const key of Object.keys(mapping) as K[]) {
       const m = mapping[key];
       const path = `${pathPrefix}.${key}`;
-      if (!inBasis(m, scope)) {
-        target[key] = NOT_APPLICABLE;
-        record.receipts[path] = unitsRef(m.items, m.note);
+      const treatment = fieldTreatment(m, scope);
+      if (treatment !== "in_basis") {
+        target[key] = treatment === "outside_basis" ? OUTSIDE_BASIS : NOT_APPLICABLE;
+        record.receipts[path] = unitsRef(m.items, m.note, false);
         continue;
       }
       const s = sumItems(items, m.items);
       parts.set(key, s.total);
       sum += s.total;
       count += s.count;
-      record.receipts[path] = unitsRef(m.items, m.note);
+      record.receipts[path] = unitsRef(m.items, m.note, true);
     }
     if (total === null) {
       // Without a published total there is nothing to reconcile, so the parts stay unreported too.
@@ -327,7 +346,11 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     check(line.label, s.total, pub, s.count);
   }
 
-  return { record, checks, totals: { generalRevenue, generalExpenditure, debt } };
+  const totals = { generalRevenue, generalExpenditure, debt };
+  const revision = data.otherRelease && revisionNote(data.otherRelease, fips, scope, totals);
+  if (revision) record.notes.push(revision);
+
+  return { record, checks, totals };
 }
 
 /** Checks whose gap is larger than rounding can explain. */

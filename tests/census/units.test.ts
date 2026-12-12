@@ -218,6 +218,7 @@ describe("record builder", () => {
       unitsSourceId: "units",
       summarySourceId: () => "summary",
       populationSourceId: "pop",
+      otherRelease: null,
     };
   }
 
@@ -232,9 +233,16 @@ describe("record builder", () => {
     expect(record.revenue.bySource.property_tax).toEqual({ kind: "value", amount: 100_000 });
     expect(record.revenue.bySource.corporate_income_tax).toEqual({ kind: "value", amount: 0 });
     expect(record.revenue.bySource.other_revenue).toEqual({ kind: "value", amount: 1000 });
-    expect(record.revenue.bySource.utility_revenue).toEqual({ kind: "not_applicable" });
-    expect(record.revenue.bySource.insurance_trust_revenue).toEqual({ kind: "not_applicable" });
-    expect(record.revenue.bySource.state_aid).toEqual({ kind: "not_applicable" });
+    expect(record.revenue.bySource.utility_revenue).toEqual({ kind: "outside_basis" });
+    expect(record.revenue.bySource.insurance_trust_revenue).toEqual({ kind: "outside_basis" });
+    expect(record.revenue.bySource.state_aid).toEqual({ kind: "outside_basis" });
+    expect(record.spending.byFunction.utilities).toEqual({ kind: "outside_basis" });
+    expect(record.receipts["revenue.bySource.property_tax"]).toMatchObject({
+      items: [],
+      mapping: "census-general",
+    });
+    expect(record.receipts["revenue.bySource.corporate_income_tax"]!.note).toMatch(/none/);
+    expect(record.receipts.population).toBeDefined();
     expect(record.spending.total).toEqual({ kind: "value", amount: 100_000 });
     expect(record.spending.byFunction.k12_education).toEqual({ kind: "value", amount: 90_000 });
     expect(record.spending.byFunction.fire).toEqual({ kind: "not_applicable" });
@@ -265,6 +273,7 @@ describe("record builder", () => {
     const { record } = buildRecord(data({}, {}, "11"), "11", "state_government");
     expect(record.revenue.total).toEqual({ kind: "not_applicable" });
     expect(record.notes.join(" ")).toMatch(/no separate state government/);
+    expect(record.receipts.population).toBeDefined();
   });
 
   it("stops on an item code the mapping does not know", () => {

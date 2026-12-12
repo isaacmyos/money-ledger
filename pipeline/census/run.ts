@@ -6,19 +6,18 @@
 //
 // Idempotent: cached files are reused while their sha256 matches the manifest, manifest dates only
 // change when a file changes, and output files are rewritten only when their content changes.
-import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { IndexEntry, PlaceFile, Source } from "../../schema/types.ts";
+import type { PlaceFile, Source } from "../../schema/types.ts";
 import { SCHEMA_VERSION } from "../../schema/types.ts";
-import { validateIndex, validatePlaceFile, validateSources } from "../../schema/validate.ts";
+import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { fetchRaw, type FetchOptions } from "../lib/download.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { buildRecord, failedChecks, type Check, type YearData } from "./build.ts";
 import { checkRecordInvariants } from "./invariants.ts";
-import { gs00Loader, loadPopulation, loadYear, rawPath, TERMS } from "./load.ts";
-import type { CensusScope } from "./mapping.ts";
+import { gs00Loader, loadOtherRelease, loadPopulation, loadYear, rawPath, TERMS } from "./load.ts";
+import { MAPPING_ID, mappingTable, type CensusScope } from "./mapping.ts";
 import { type PublishedExtract, publishedExtractEntry } from "./published.ts";
 import { DC_FISCAL_YEAR_SOURCE, FISCAL_YEAR_SOURCE, STATES } from "./states.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "./years.ts";
@@ -102,6 +101,7 @@ async function main() {
     const data: YearData = {
       ...(await loadYear(options, y, gs00Text, sources)),
       populationSourceId: pop.sourceId,
+      otherRelease: await loadOtherRelease(options, y, gs00Text, sources),
     };
     for (const s of STATES) {
       const file = places.get(s.fips)!;
@@ -139,38 +139,9 @@ async function main() {
   validateSources(sources, "census sources");
   await writeJsonIfChanged(join(REPO, "data/sources/census.json"), sources);
   await writeJsonIfChanged(join(REPO, "data/census/published-lines.json"), extract);
-  await writeJsonIfChanged(join(REPO, "data/index.json"), mergeIndex([...places.values()]));
+  await writeJsonIfChanged(join(REPO, `data/mappings/${MAPPING_ID}.json`), mappingTable());
   await writeJsonIfChanged(MANIFEST_PATH, sortedManifest(manifest));
   log(`wrote ${places.size} place files for ${CENSUS_YEARS[0]!.year}-${LATEST_YEAR}`);
-}
-
-/** Replace the state entries of data/index.json, keeping entries other pipelines wrote. */
-function mergeIndex(files: PlaceFile[]): IndexEntry[] {
-  const path = join(REPO, "data/index.json");
-  const existing = existsSync(path) ? validateIndex(JSON.parse(readFileSync(path, "utf8"))) : [];
-  const states: IndexEntry[] = files.map((f) => {
-    const record = f.records.find(
-      (r) => r.fiscalYear === LATEST_YEAR && r.scope === "state_and_local",
-    );
-    const people = f.place.population[String(LATEST_YEAR)];
-    const total = record?.spending.total;
-    return {
-      id: f.place.id,
-      kind: "state",
-      name: f.place.name,
-      slug: f.place.slug,
-      latestYear: record ? LATEST_YEAR : null,
-      // Same-year population only; otherwise null (docs/ARCHITECTURE.md, Conventions).
-      spendingPerResident:
-        total?.kind === "value" && people ? Math.round(total.amount / people) : null,
-    };
-  });
-  const order = { federal: 0, state: 1, city: 2 } as const;
-  return validateIndex(
-    [...existing.filter((e) => e.kind !== "state"), ...states].sort(
-      (a, b) => order[a.kind] - order[b.kind] || a.name.localeCompare(b.name),
-    ),
-  );
 }
 
 await main();

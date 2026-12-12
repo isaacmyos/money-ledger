@@ -17,14 +17,24 @@ export interface FieldMapping {
   /** Census item codes summed into the field. */
   items: readonly string[];
   /**
-   * Outside the general basis: the field is `not_applicable` in every record, and its items are
-   * left out of the totals. The items are still listed so a reader can find them.
+   * Outside the general basis in every scope: the field is `outside_basis`, and its items are left
+   * out of the totals. The items are still listed so a reader can find them.
    */
   outsideBasis?: true;
-  /** Scopes where the field cannot exist; it is `not_applicable` there. */
+  /** Scopes whose accounting leaves the field out (transfers Census removes): `outside_basis`. */
+  outsideBasisIn?: readonly CensusScope[];
+  /** Scopes where the government doesn't do this at all: `not_applicable`. */
   notApplicableIn?: readonly CensusScope[];
   /** Shown with the receipt. */
   note?: string;
+}
+
+export type FieldTreatment = "in_basis" | "outside_basis" | "not_applicable";
+
+export function fieldTreatment(m: FieldMapping, scope: CensusScope): FieldTreatment {
+  if (m.outsideBasis || (m.outsideBasisIn ?? []).includes(scope)) return "outside_basis";
+  if ((m.notApplicableIn ?? []).includes(scope)) return "not_applicable";
+  return "in_basis";
 }
 
 const codes = (prefixes: string, suffixes: string): string[] =>
@@ -44,12 +54,12 @@ export const REVENUE_MAPPING: Record<RevenueSource, FieldMapping> = {
   federal_aid: { items: codes("B", "01 21 22 30 42 43 46 50 54 59 79 80 89 91 92 93 94") },
   state_aid: {
     items: codes("C", "21 30 42 46 50 79 80 89 91 92 93 94"),
-    notApplicableIn: ["state_government", "state_and_local"],
+    outsideBasisIn: ["state_government", "state_and_local"],
     note: "Aid from the state government is revenue only for local governments. In state-and-local totals Census removes it as a transfer within the state.",
   },
   local_aid: {
     items: codes("D", "21 30 42 46 50 79 80 89 91 92 93 94"),
-    notApplicableIn: ["state_and_local"],
+    outsideBasisIn: ["state_and_local"],
     note: "Payments from local governments to the state. In state-and-local totals Census removes them as a transfer within the state.",
   },
   charges_fees: {
@@ -142,6 +152,19 @@ export const SPENDING_MAPPING: Record<SpendingFunction, FieldMapping> = {
     note: "Airports, ports, parking, libraries, other education, employment security administration, veterans' services, protective inspection, general support aid to local governments, other and unallocable spending.",
   },
 };
+
+/** Id of the mapping table written to data/mappings/<id>.json and cited by receipts. */
+export const MAPPING_ID = "census-general";
+
+/** Field path -> item codes, the table receipts point to instead of repeating item lists. */
+export function mappingTable(): Record<string, string[]> {
+  const table: Record<string, string[]> = {};
+  for (const [key, m] of Object.entries(REVENUE_MAPPING))
+    table[`revenue.bySource.${key}`] = [...m.items];
+  for (const [key, m] of Object.entries(SPENDING_MAPPING))
+    table[`spending.byFunction.${key}`] = [...m.items];
+  return table;
+}
 
 /** Liquor store revenue and spending: outside the general basis and not a schema field. */
 export const LIQUOR_STORE_ITEMS: readonly string[] = ["A90", ...codes("EFG", "90")];

@@ -10,6 +10,7 @@ import {
 } from "../lib/population.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
 import type { YearData } from "./build.ts";
+import { ASFIN_2023_URL, asfinStateTotals, gs00Totals, type OtherRelease } from "./revisions.ts";
 import { parseStateType } from "./statetype.ts";
 import { parseGs00, parseSummaryWorkbook, type PublishedTable } from "./summary.ts";
 import { GS00_TABLE_PAGE, GS00_URL, POPULATION_FILES, type CensusYear } from "./years.ts";
@@ -27,7 +28,7 @@ export async function loadYear(
   y: CensusYear,
   gs00Text: () => Promise<string>,
   sources: Source[],
-): Promise<Omit<YearData, "populationSourceId">> {
+): Promise<Omit<YearData, "populationSourceId" | "otherRelease">> {
   const zip = await fetchRaw(
     options,
     y.unitZipUrl,
@@ -147,4 +148,52 @@ export function gs00Loader(options: FetchOptions): () => Promise<string> {
     }
     return text;
   };
+}
+
+/**
+ * The other Census release to compare this year's totals with, if there is one (revisions.ts):
+ * the newer GS00 time series for 2017-2021, the older 2023 State Government Finances table for 2023.
+ */
+export async function loadOtherRelease(
+  options: FetchOptions,
+  y: CensusYear,
+  gs00Text: () => Promise<string>,
+  sources: Source[],
+): Promise<OtherRelease | null> {
+  if (y.summary.kind === "workbook" && y.year >= 2017) {
+    const text = await gs00Text();
+    const retrieved = options.manifest.entries.find((e) => e.url === GS00_URL)!.retrieved;
+    return {
+      label: `GS00LOCALFIN time series on data.census.gov (retrieved ${retrieved})`,
+      ours: `${y.year} Table 1 workbook`,
+      newer: true,
+      totals: gs00Totals(text, y.year),
+    };
+  }
+  if (y.year === 2023) {
+    const file = await fetchRaw(
+      options,
+      ASFIN_2023_URL,
+      rawPath(ASFIN_2023_URL, "2023"),
+      "2023 State Government Finances table",
+    );
+    sources.push({
+      id: "census-asfin-state-totals-2023",
+      name: "US Census Bureau, Annual Survey of State Government Finances",
+      dataset:
+        "Table 1. State Government Finances by State: 2023 (last revised September 16, 2025), thousands of dollars",
+      url: ASFIN_2023_URL,
+      coversYear: 2023,
+      retrieved: file.entry.retrieved,
+      sha256: file.entry.sha256,
+      terms: TERMS,
+    });
+    return {
+      label: "2023 State Government Finances table (September 2025)",
+      ours: "GS00LOCALFIN time series on data.census.gov",
+      newer: false,
+      totals: asfinStateTotals(file.bytes),
+    };
+  }
+  return null;
 }

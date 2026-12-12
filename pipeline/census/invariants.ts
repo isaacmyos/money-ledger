@@ -6,6 +6,8 @@ import {
   type FinanceRecord,
 } from "../../schema/types.ts";
 import {
+  fieldTreatment,
+  MAPPING_ID,
   REVENUE_MAPPING,
   SPENDING_MAPPING,
   type CensusScope,
@@ -22,9 +24,17 @@ function partsProblems(
   const problems: string[] = [];
   for (const [key, amount] of parts) {
     const m = mapping[key]!;
-    const structurallyAbsent = m.outsideBasis || (m.notApplicableIn ?? []).includes(scope);
-    if (structurallyAbsent && amount.kind !== "not_applicable" && total.kind !== "not_reported") {
-      problems.push(`${label}.${key} should be not_applicable`);
+    const treatment = fieldTreatment(m, scope);
+    // Records without a total (DC's state government, or no Census figures) are uniform.
+    if (total.kind === "value") {
+      if (treatment !== "in_basis" && amount.kind !== treatment) {
+        problems.push(`${label}.${key} should be ${treatment}`);
+      }
+      if (treatment === "in_basis" && amount.kind !== "value") {
+        problems.push(`${label}.${key} is ${amount.kind} but is part of the basis`);
+      }
+    } else if (amount.kind !== total.kind) {
+      problems.push(`${label}.${key} is ${amount.kind} but the total is ${total.kind}`);
     }
     if (amount.kind === "value" && !Number.isSafeInteger(amount.amount)) {
       problems.push(`${label}.${key} is not whole dollars`);
@@ -63,8 +73,16 @@ export function checkRecordInvariants(record: FinanceRecord): string[] {
     ),
   ];
   if (record.basis !== "census_general") problems.push("basis must be census_general");
+  if (!record.receipts.population) problems.push("missing receipt for population");
+  for (const [path, ref] of Object.entries(record.receipts)) {
+    if (ref.mapping !== undefined && ref.mapping !== MAPPING_ID) {
+      problems.push(`receipt ${path} points to unknown mapping ${ref.mapping}`);
+    }
+    if (ref.items.length === 0 && ref.mapping === undefined)
+      problems.push(`receipt ${path} is empty`);
+  }
   if (record.revenue.total.kind === "value") {
-    for (const path of ["revenue.total", "spending.total", "debtOutstanding", "population"]) {
+    for (const path of ["revenue.total", "spending.total", "debtOutstanding"]) {
       if (!record.receipts[path]) problems.push(`missing receipt for ${path}`);
     }
     for (const k of REVENUE_SOURCES) {

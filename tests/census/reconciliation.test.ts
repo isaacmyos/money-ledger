@@ -8,11 +8,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FinanceRecord, PlaceFile, Source } from "../../schema/types.ts";
-import { validateIndex, validatePlaceFile, validateSources } from "../../schema/validate.ts";
+import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { buildRecord, failedChecks, type Check } from "../../pipeline/census/build.ts";
 import { checkRecordInvariants } from "../../pipeline/census/invariants.ts";
-import { gs00Loader, loadYear } from "../../pipeline/census/load.ts";
-import type { CensusScope } from "../../pipeline/census/mapping.ts";
+import { gs00Loader, loadOtherRelease, loadYear } from "../../pipeline/census/load.ts";
+import { MAPPING_ID, mappingTable, type CensusScope } from "../../pipeline/census/mapping.ts";
 import type { PublishedExtract } from "../../pipeline/census/published.ts";
 import { DC_FIPS, STATES } from "../../pipeline/census/states.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "../../pipeline/census/years.ts";
@@ -124,16 +124,46 @@ describe("Census state place files", () => {
     }
   });
 
-  it("are listed in data/index.json with same-year per-person spending", () => {
-    const index = validateIndex(readJson("data/index.json")).filter((e) => e.kind === "state");
-    expect(index).toHaveLength(51);
-    const mn = index.find((e) => e.id === "27")!;
-    const r = record("27", LATEST_YEAR, "state_and_local");
-    const people = places.get("27")!.place.population[String(LATEST_YEAR)]!;
-    expect(mn.latestYear).toBe(LATEST_YEAR);
-    expect(mn.spendingPerResident).toBe(
-      r.spending.total.kind === "value" ? Math.round(r.spending.total.amount / people) : null,
-    );
+  it("point receipts only to mapping entries that exist", () => {
+    const table = readJson<Record<string, string[]>>(`data/mappings/${MAPPING_ID}.json`);
+    expect(table).toEqual(mappingTable());
+    let resolved = 0;
+    for (const file of places.values()) {
+      for (const r of file.records) {
+        for (const [path, ref] of Object.entries(r.receipts)) {
+          if (ref.mapping === undefined) continue;
+          expect(ref.mapping, `${r.placeId} ${r.fiscalYear} ${path}`).toBe(MAPPING_ID);
+          expect(table[path], `${r.placeId} ${r.fiscalYear} ${path}`).toBeDefined();
+          resolved++;
+        }
+      }
+    }
+    // Every field of every record with figures: 51 places x 13 years x 2 scopes, less DC's
+    // state government, times 12 revenue sources + 18 spending functions.
+    expect(resolved).toBe((51 * YEARS.length * 2 - YEARS.length) * 30);
+  });
+
+  it("mark outside-basis fields apart from services a government doesn't provide", () => {
+    const mn = record("27", LATEST_YEAR, "state_government");
+    expect(mn.spending.byFunction.transit).toEqual({ kind: "outside_basis" });
+    expect(mn.revenue.bySource.insurance_trust_revenue).toEqual({ kind: "outside_basis" });
+    expect(mn.spending.byFunction.fire).toEqual({ kind: "not_applicable" });
+    expect(record("27", LATEST_YEAR, "state_and_local").revenue.bySource.local_aid).toEqual({
+      kind: "outside_basis",
+    });
+  });
+
+  it("note Census revisions found in another release", () => {
+    const revised = (fips: string, year: number) =>
+      record(fips, year, "state_government").notes.some((n) => n.startsWith("Census revised"));
+    expect(revised("18", 2020)).toBe(true); // Indiana federal aid, revised in GS00
+    expect(revised("06", 2023)).toBe(true); // California, versus the 2023 ASFIN table
+    for (const file of places.values()) {
+      for (const r of file.records) {
+        const hasNote = r.notes.some((n) => n.startsWith("Census revised"));
+        if (hasNote) expect([2017, 2018, 2019, 2020, 2021, 2023]).toContain(r.fiscalYear);
+      }
+    }
   });
 });
 
@@ -158,6 +188,7 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
         const data = {
           ...(await loadYear(options, y, gs00, [])),
           populationSourceId: `census-popest-state-${y.year}`,
+          otherRelease: await loadOtherRelease(options, y, gs00, []),
         };
         for (const s of STATES) {
           for (const scope of SCOPES) {
