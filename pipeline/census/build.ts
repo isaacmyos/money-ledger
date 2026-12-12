@@ -200,11 +200,17 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   const record = emptyRecord(fips, scope, year, NOT_REPORTED);
   record.notes.push(...scopeNotes(data, fips, scope));
   const checks: Check[] = [];
-  const unitsRef = (codes: readonly string[], note?: string): SourceRef => ({
-    sourceId: data.unitsSourceId,
-    items: [...codes],
-    ...(note ? { note } : {}),
-  });
+  // Receipts list the codes Census actually reported for this place and year, so they name
+  // exactly what was summed (or, outside the basis, left out).
+  const unitsRef = (codes: readonly string[], note?: string): SourceRef => {
+    const present = codes.filter((code) => items.has(code));
+    const none =
+      present.length === 0
+        ? `Census reports none of this field's items (${codes.join(", ")}) for this place and year.`
+        : undefined;
+    const text = [note, none].filter(Boolean).join(" ");
+    return { sourceId: data.unitsSourceId, items: present, ...(text ? { note: text } : {}) };
+  };
   const summaryRef = (used: PublishedLine[], note?: string): SourceRef => ({
     sourceId: data.summarySourceId(fips),
     items: used.map((l) => (data.year.summary.kind === "gs00" ? l.gs00 : `Line ${l.table}`)),
