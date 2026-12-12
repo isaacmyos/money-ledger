@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "place": {
+    "id": "3825700",
+    "kind": "city",
+    "name": "Fargo",
+    "stateId": "38",
+    "slug": "nd/fargo",
+    "population": {
+      "2020": 125989,
+      "2021": 129472,
+      "2022": 131776,
+      "2023": 133822,
+      "2024": 135187,
+      "2025": 136275
+    },
+    "fiscalYear": { "startMonth": 1, "endMonth": 12 }
+  },
+  "records": [
+    {
+      "placeId": "3825700",
+      "scope": "city_government",
+      "fiscalYear": 2023,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 412525000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 38737000 },
+          "sales_tax": { "kind": "value", "amount": 69250000 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 19149000 },
+          "federal_aid": { "kind": "value", "amount": 38543000 },
+          "state_aid": { "kind": "value", "amount": 75173000 },
+          "local_aid": { "kind": "value", "amount": 72000 },
+          "charges_fees": { "kind": "value", "amount": 96748000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 74853000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 402680000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 316000 },
+          "health": { "kind": "value", "amount": 17260000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 48162000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 28077000 },
+          "fire": { "kind": "value", "amount": 21079000 },
+          "corrections": { "kind": "value", "amount": 495000 },
+          "natural_resources": { "kind": "value", "amount": 3554000 },
+          "parks_recreation": { "kind": "value", "amount": 17949000 },
+          "housing_community_development": { "kind": "value", "amount": 5496000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 75357000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 26021000 },
+          "government_administration": { "kind": "value", "amount": 16662000 },
+          "other": { "kind": "value", "amount": 142252000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 935514000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Also includes L89, payments to the state government, an item only local governments report."
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [
+            "A01",
+            "A44",
+            "A50",
+            "A59",
+            "A60",
+            "A61",
+            "A80",
+            "A81",
+            "A89",
+            "B89",
+            "C89",
+            "D89",
+            "T01",
+            "T09",
+            "T15",
+            "T19",
+            "T29",
+            "T99",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": [
+            "E01",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E52",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F01",
+            "F23",
+            "F24",
+            "F25",
+            "F29",
+            "F31",
+            "F32",
+            "F44",
+            "F50",
+            "F52",
+            "F59",
+            "F60",
+            "F61",
+            "F62",
+            "F66",
+            "F80",
+            "F81",
+            "F89",
+            "I89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2024",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2025",
+          "items": ["POPESTIMATE2023"],
+          "note": "Resident population of Fargo (Fargo city) on July 1, 2023."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending December 31, 2023: Census survey year 2024, which covers fiscal years ending July 1, 2023 through June 30, 2024.",
+        "Census reports these figures for Fargo City (Census government ID 382017171371)."
+      ]
+    }
+  ],
+  "responsibilities": {
+    "placeId": "3825700",
+    "services": {
+      "k12_schools": "separate_body",
+      "higher_education": "unknown",
+      "hospitals": "unknown",
+      "police": "direct",
+      "fire": "direct",
+      "corrections": "direct",
+      "transit": "direct",
+      "water_utility": "direct",
+      "electric_utility": "unknown",
+      "sewer": "direct",
+      "housing": "direct",
+      "public_welfare": "direct"
+    },
+    "receipts": {
+      "k12_schools": {
+        "sourceId": "cities-census-gov-units-2024",
+        "items": ["DEP School Dist"],
+        "note": "Census's list of dependent school systems has none that is part of this city government, so its public schools are run by another government (a school district, a county or the state)."
+      },
+      "higher_education": null,
+      "hospitals": null,
+      "police": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E62", "F62"],
+        "note": "Census records the city government's own spending on police protection."
+      },
+      "fire": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E24", "F24"],
+        "note": "Census records the city government's own spending on fire protection."
+      },
+      "corrections": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E04"],
+        "note": "Census records the city government's own spending on corrections."
+      },
+      "transit": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E94", "F94"],
+        "note": "Census records the city government's own spending on a transit system."
+      },
+      "water_utility": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E91", "F91"],
+        "note": "Census records the city government's own spending on a water utility."
+      },
+      "electric_utility": null,
+      "sewer": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E80", "F80"],
+        "note": "Census records the city government's own spending on sewerage."
+      },
+      "housing": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E50", "F50"],
+        "note": "Census records the city government's own spending on housing and community development."
+      },
+      "public_welfare": {
+        "sourceId": "cities-census-aslgf-units-2024",
+        "items": ["E79"],
+        "note": "Census records the city government's own spending on public welfare."
+      }
+    }
+  }
+}
