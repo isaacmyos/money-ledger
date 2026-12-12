@@ -69,10 +69,12 @@ interface CityFlows {
     rows: Record<string, number>;
     total: number;
     cityGovernmentRecipients?: readonly unknown[];
+    /** True for a state capital, whose state agencies' awards are counted here. */
+    stateCapital?: boolean;
+    /** State agencies' share of the city's total. */
+    stateGovernmentShare?: number;
   };
   headline?: number;
-  /** True for a state capital, whose state agencies' awards are counted here. */
-  stateCapital?: boolean;
 }
 
 /**
@@ -991,6 +993,11 @@ function titleCase(name: string): string {
     .replace(/,\s*City Of$/i, ", City of");
 }
 
+/** A state capital, by the flows file's flag (or, in an older file, its note). */
+function isCapital(flows: FlowsPlaceFile & CityFlows): boolean {
+  return flows.byRecipient?.stateCapital ?? flows.notes.some((n) => CAPITAL_NOTE.test(n));
+}
+
 /**
  * Where state agencies based in a city hold a large part of its federal awards (every capital, and
  * San Francisco), the per-resident figure needs saying what it is: statewide money held here.
@@ -1000,8 +1007,8 @@ function stateAgenciesNote(c: Context, flows: FlowsPlaceFile & CityFlows): strin
   const split = flows.byRecipient;
   if (split === undefined || split.total <= 0) return "";
   const amount = split.rows.state_government ?? 0;
-  const share = amount / split.total;
-  const capital = flows.stateCapital ?? flows.notes.some((n) => CAPITAL_NOTE.test(n));
+  const share = split.stateGovernmentShare ?? amount / split.total;
+  const capital = isCapital(flows);
   if (!capital && share < 0.15) return "";
   if (amount <= 0) return "";
   const state = c.data.places.find((p) => p.place.id === c.file.place.stateId)?.place.name;
@@ -1017,6 +1024,15 @@ function stateAgenciesNote(c: Context, flows: FlowsPlaceFile & CityFlows): strin
         ? ", so part of the amount per resident isn't money residents receive"
         : "";
   return ` ${lead}, for programs across ${across}${tail}.`;
+}
+
+/**
+ * Whose population the federal per-resident figures divide by, named as the record's own
+ * population receipt names it ("Resident population of Raleigh (Raleigh city)"), for its year.
+ */
+function populationNote(c: Context, year: number): string | undefined {
+  const note = c.latest.receipts["population"]?.note;
+  return note?.replace(/ on July 1, \d{4}\.$/, ` on July 1, ${year}.`);
 }
 
 function flowsSection(c: Context, flows: FlowsPlaceFile): string {
@@ -1072,8 +1088,8 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
             c.data,
             popSource,
             `Population, July 1, ${people.year}`,
-            [],
-            undefined,
+            [`POPESTIMATE${people.year}`],
+            populationNote(c, people.year),
             "population",
           ),
     ),
@@ -1088,7 +1104,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   const censusAid = c.latest.revenue.bySource.federal_aid;
   const mayMiss =
     headline !== undefined && censusAid.kind === "value" && headline < censusAid.amount * 0.1
-      ? ` This may miss awards recorded under other names or federal IDs: Census counts ${money(censusAid.amount, { words: true })} of federal aid paid directly to ${c.who} in ${c.fy}.`
+      ? ` This may miss awards recorded under other names, federal IDs or places: Census counts ${money(censusAid.amount, { words: true })} of federal aid paid directly to ${c.who} in ${c.fy}.`
       : "";
   const cityCard =
     split === undefined || headline === undefined
@@ -1101,7 +1117,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
               headline < 0
                 ? `In ${esc(period)}, more federal money to ${esc(c.who)} was cancelled or returned than newly awarded: ${esc(money(headline, { style: "exact" }))} net, so it has no positive total to show.`
                 : `We found no federal awards recorded to ${esc(c.who)} itself in USAspending for ${esc(period)}; awards recorded under another name or federal ID would be missed.`
-            } ${esc(onlyCity)}</span></p>`,
+            } ${esc(`${onlyCity}${mayMiss}`)}</span></p>`,
             receipt: sourceChip(
               c.data,
               geo,
@@ -1239,8 +1255,18 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
       ? ""
       : `<h3 class="block-title">Counted as the ${esc(c.govNoun)}</h3><ol class="detail-list">${matched.join("")}</ol>`;
   const typeRows = types.map(([label, amount]) => row(label, awardAmount(amount, false))).join("");
+  // A note on a program in the list goes beside the list (Virginia's territories program).
+  const listed = new Set(flows.grants.byProgram.rows.map((r) => r.code));
+  const onProgram = (n: string) => {
+    const code = /\bAssistance Listing (\d{2}\.\d{3})\b/.exec(n)?.[1];
+    return code !== undefined && listed.has(code);
+  };
+  const programNotes = flows.notes
+    .filter(onProgram)
+    .map((n) => `<p class="block-note">${icon("info", "icon")}<span>${noteHtml(n)}</span></p>`)
+    .join("");
   const notesList = flows.notes
-    .filter((n) => !SAID_ON_PAGE.some((re) => re.test(n)))
+    .filter((n) => !SAID_ON_PAGE.some((re) => re.test(n)) && !onProgram(n))
     .map((n) => `<li>${noteHtml(n)}</li>`)
     .join("");
   const detail = drawer({
@@ -1259,7 +1285,9 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         : "";
   const passOn =
     c.file.place.kind === "city"
-      ? "Federal money that reaches the city through the state, such as highway or Medicaid aid, is counted where the state agency that received it is, usually the state capital."
+      ? isCapital(city)
+        ? "Federal money that reaches the city through the state, such as highway or Medicaid aid, is counted where the state agency that received it is located, which in a state capital is here."
+        : "Federal money that reaches the city through the state, such as highway or Medicaid aid, is counted where the state agency that received it is located, usually the state capital."
       : soleGovernment(c.file)
         ? "Money the District passes on to schools, nonprofits and people shows up as going to the District government; that pass-through isn't visible here."
         : "Money the state passes on to cities, schools and people shows up as going to the state; that pass-through isn't visible here.";
@@ -1274,7 +1302,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
     intro: `Federal awards obligated for work in ${c.inName} in ${period}.`,
     body: `<div class="cards">${cityCard ?? ""}${all}${cityCard === null ? grantCard : ""}</div>
 ${caveats}
-${columns(programs, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/#states">Federal grants per resident in every state</a></span></p></div>`)}
+${columns(`${programs}${programNotes}`, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/#states">Federal grants per resident in every state</a></span></p></div>`)}
 ${detail}`,
   });
 }

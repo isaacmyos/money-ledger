@@ -327,3 +327,43 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
     expect(words(debtCard("mn/state-and-local"))).not.toContain("general obligation debt");
   });
 });
+
+describe("federal money on city pages (QA cities-a I7, I8; cities-b rows 1–3)", () => {
+  const federal = (path: string): string => {
+    const html = pages.find((p) => p.path === path)?.html ?? "";
+    const at = html.indexOf('id="federal-money"');
+    // Up to the next page section: the program list inside is a section of its own.
+    return html.slice(at, html.indexOf('<section class="section"', at));
+  };
+
+  it("cites the city's own population file, never the state totals", () => {
+    for (const f of data.places.filter((p) => p.place.kind === "city")) {
+      const block = federal(f.place.slug);
+      if (block === "") continue;
+      expect(block, f.place.slug).not.toContain("NST-EST2025");
+      expect(block, f.place.slug).toContain("SUB-EST2025");
+    }
+  });
+
+  it("says how much of a capital's awards went to state agencies, and where pass-through is counted", () => {
+    let capitals = 0;
+    for (const f of data.places.filter((p) => p.place.kind === "city")) {
+      const flows = data.flows.byPlace.get(f.place.id) as
+        { byRecipient?: { stateCapital?: boolean } } | undefined;
+      if (flows?.byRecipient?.stateCapital !== true) continue;
+      capitals += 1;
+      const text = words(federal(f.place.slug));
+      expect(text, f.place.slug).toMatch(
+        /is [A-Z][\w ]+'s capital: \$[\d.]+ (billion|million) of this \((under 1|\d+)%\) went to state agencies based here/,
+      );
+      expect(text, f.place.slug).toContain("which in a state capital is here");
+    }
+    expect(capitals).toBe(20);
+    expect(words(federal("nc/raleigh"))).toContain(
+      "so the amount per resident isn't money residents receive",
+    );
+    expect(words(federal("nc/raleigh"))).toContain(
+      "This may miss awards recorded under other names",
+    );
+  });
+});
