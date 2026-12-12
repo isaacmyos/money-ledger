@@ -20,6 +20,8 @@ const entrySchema = z.object({
   onTime: z.boolean(),
   url: z.string().startsWith("https://"),
   nextAuditOverdueNotFiled: z.boolean(),
+  /** FAC serves only this later version of the audit, so its first filing date isn't known. */
+  resubmissionVersion: z.number().int().min(2).optional(),
 });
 
 export const facFileSchema = z.object({

@@ -163,7 +163,7 @@ const PROBLEM =
 const WEAK = /\b(not|no|instances?|without|continues? to|making progress)\b/i;
 /** A rule or a recommendation rather than an observation. */
 const RULE =
-  /\b(C\.?F\.?R\.?|U\.S\.C|USC|Uniform Guidance|requires?|stipulates?|must|shall|we recommend|recommends?|Compliance Supplement|is responsible for|are responsible for|may only|is required to|are required to|should(?! have)|may not|cannot exceed|is required|are required|AICPA|Audit Guide|definitions?|allows?|permits?|is allowed|are allowed|will (?:not )?be (?:recouped|returned|disallowed|required|subject))\b/i;
+  /\b(C\.?F\.?R\.?|U\.S\.C|USC|Uniform Guidance|requires?|mandates?|stipulates?|must|shall|we recommend|recommends?|Compliance Supplement|is responsible for|are responsible for|may only|is required to|are required to|should(?! have)|may not|cannot exceed|is required|are required|AICPA|Audit Guide|definitions?|allows?|permits?|is allowed|are allowed|will (?:not )?be (?:recouped|returned|disallowed|required|subject))\b/i;
 /** What auditors did, without what they found: "Auditors selected a random sample of ...". */
 const METHOD = new RegExp(
   `^(?:[^,]{0,200},\\s*)?(?:(?:[Aa]uditors|[Ww]e|[Tt]he audit|[Aa]udit procedures|[Oo]ur (?:audit|testing|procedures)|[Tt]he [Oo]ffice of the [Ss]tate [Aa]uditor|[Ss]taff)|[A-Z]{2,5}(?: staff)?)\\b[^.]{0,40}?\\b(?:selected|tested|reviewed|performed|examined|obtained|requested|compared|sampled|analy[sz]ed|inquired|include[sd]?|made inquir\\w*)\\b`,
@@ -381,6 +381,17 @@ function tidy(s: string): string {
       .replace(/^[•\-–—*·o]\s+/, "")
       .replace(/\s*•\s*/g, " ")
       .replace(/(^|[:;]\s+|\s)o\s+(?=[\dA-Z$])/g, "$1")
+      // An inline "o" bullet before a lower-case item: "including: o four overpayments".
+      .replace(/(^|[:;.]\s+)o\s+(?=[a-z\d$])/g, "$1")
+      // "It was noted that ..." says who noticed: the auditors.
+      .replace(
+        /^It (?:was|is) (noted|observed|determined|found|identified) that\s+/i,
+        "Auditors $1 that ",
+      )
+      // A footnote number glued to a word: "the 120 day deadline24 established".
+      .replace(/(?<=[a-z]{4})\d{1,2}(?=\s+[a-z])/g, "")
+      // "PR29– CDBG" spaced as a dash.
+      .replace(/(\w)\s?([–—])\s(?=\w)/g, "$1 $2 ")
       .replace(
         /\s*\((?:the )?["“]?(?:office|department|division|agency|university|board|commission|authority|bureau|council|state|city|college)["”]?\)/g,
         "",
@@ -457,6 +468,58 @@ export function aliasName(alias: string, text: string): string | null {
   return m ? m[1]!.trim() : null;
 }
 
+/** Acronyms readers know, or that name a form or a system rather than an agency. */
+const KNOWN_ACRONYMS = new Set([
+  "FFATA",
+  "SNAP",
+  "TANF",
+  "CHIP",
+  "WIC",
+  "LIHEAP",
+  "WIOA",
+  "HOME",
+  "FSRS",
+  "SAM",
+  "COVID",
+  "SEFA",
+  "CMS",
+  "HUD",
+  "FEMA",
+  "USDA",
+  "IT",
+  "UEI",
+  "FAIN",
+  "CFR",
+  "GAAP",
+  "ACF",
+  "SF",
+  "FY",
+  "FFY",
+  "SFY",
+  "HHS",
+  "ARPA",
+  "ARP",
+  "ESSER",
+  "CDBG",
+  "MCO",
+  "MCOs",
+  "EBT",
+  "PII",
+  "SSA",
+  "IRS",
+  "AL",
+  "ALN",
+  "CFDA",
+  "II",
+  "III",
+  "IV",
+  "IDEA",
+  "USDOL",
+  "USDHHS",
+  "USED",
+  "OMB",
+]);
+
 function spellOut(s: string, text: string, budget: number): string {
   let out = s;
   const subj = /^(?:The\s+)?([A-Z][A-Za-z]+)\b/.exec(out);
@@ -464,67 +527,28 @@ function spellOut(s: string, text: string, budget: number): string {
     const next = out.replace(from, to);
     if (next !== out && wordCount(next) <= budget) out = next;
   };
-  // The agency the auditor abbreviated, at its first mention.
-  const acr = /\b([A-Z]{2,7})\b/.exec(out);
-  // "4 DTSR’s": an acronym after a count is the thing counted, not the agency; "4 the Department
-  // Time Summary Report’s" would break the sentence.
-  const counted = acr !== null && /\d\s*$/.test(out.slice(0, acr.index));
-  if (
-    acr &&
-    !counted &&
-    ![
-      "FFATA",
-      "SNAP",
-      "TANF",
-      "CHIP",
-      "WIC",
-      "LIHEAP",
-      "WIOA",
-      "HOME",
-      "FSRS",
-      "SAM",
-      "COVID",
-      "SEFA",
-      "CMS",
-      "HUD",
-      "FEMA",
-      "USDA",
-      "IT",
-      "UEI",
-      "FAIN",
-      "CFR",
-      "GAAP",
-      "ACF",
-      "SF",
-      "FY",
-      "FFY",
-      "SFY",
-      "HHS",
-      "ARPA",
-      "ARP",
-      "ESSER",
-      "CDBG",
-      "MCO",
-      "MCOs",
-      "EBT",
-      "PII",
-      "SSA",
-      "IRS",
-      "AL",
-      "ALN",
-      "CFDA",
-      "II",
-      "III",
-      "IV",
-      "IDEA",
-      "USDOL",
-      "USDHHS",
-      "USED",
-      "OMB",
-    ].includes(acr[1]!)
-  ) {
-    const name = acronymName(acr[1]!, text);
-    if (name && wordCount(name) <= 8) tryReplace(new RegExp(`\\b${acr[1]}\\b`), `the ${name}`);
+  // The agencies the auditor abbreviated, each at its first mention, as the word budget allows.
+  const seen = new Set<string>();
+  for (const acr of s.matchAll(/\b([A-Z]{2,7})\b/g)) {
+    const word = acr[1]!;
+    if (KNOWN_ACRONYMS.has(word) || seen.has(word)) continue;
+    seen.add(word);
+    const at = out.search(new RegExp(`\\b${word}\\b`));
+    if (at < 0) continue;
+    const before = out.slice(0, at);
+    const after = out.slice(at + word.length);
+    // "4 DTSR’s": an acronym after a count is the thing counted; "ETA-9130" is a form's number.
+    if (/\d\s*$/.test(before) || /^[-/]/.test(after)) continue;
+    const name = acronymName(word, text);
+    if (!name || wordCount(name) > 8) continue;
+    // After an article the name takes its place: "the OSPS" -> "the Office ...", never "the the".
+    const prev = /(?:^|\s)(\S+)\s*$/.exec(before)?.[1]?.toLowerCase() ?? "";
+    const article = /^(?:the|a|an|its|their)$/.test(prev);
+    // "the Medicaid RAC program", "conduct weekly BAM investigations": after a name used as an
+    // adjective, or an adverb, "the" doesn't fit.
+    const last = before.trim().split(/\s+/).at(-1) ?? "";
+    if (!article && before.trim() !== "" && (/^[A-Z]/.test(last) || /ly$/.test(last))) continue;
+    tryReplace(new RegExp(`\\b${word}\\b`), article ? name : `the ${name}`);
   }
   if (
     subj &&
@@ -610,6 +634,12 @@ const SHORT: Readonly<Record<string, string>> = {
   "15.605": "Fish and Wildlife",
   "15.611": "Fish and Wildlife",
   "16.575": "Crime Victim Assistance",
+  // Long titles a word-count cut would leave mid-name (QA cities-a P10, cities-b).
+  "93.391": "Public health crisis response",
+  "66.468": "Drinking Water State Revolving Fund",
+  "66.458": "Clean Water State Revolving Fund",
+  "93.136": "Injury Prevention and Control",
+  "93.354": "Public health crisis response",
 };
 
 export interface ProgramInfo {
@@ -620,12 +650,18 @@ export interface ProgramInfo {
 
 /** The words that count as naming one program: its full name, short name and acronym. */
 function programTerms(p: Program, text: string): string[] {
-  const name = readableName(p.name);
+  // The title and the name the auditee filed both name the program in the auditor's text.
+  return [p.name, ...(p.filedName === undefined ? [] : [p.filedName])].flatMap((n) =>
+    nameTerms(readableName(n), p.aln, text),
+  );
+}
+
+function nameTerms(name: string, aln: string, text: string): string[] {
   const core = name
     .replace(/^COVID-19\s*[-–]?\s*/i, "")
     .replace(/\s*\(.*\)$/, "")
     .replace(/^FY\d+\s+/i, "");
-  const terms = [name, core, SHORT[p.aln] ?? "", p.aln];
+  const terms = [name, core, SHORT[aln] ?? "", aln];
   const m = new RegExp(
     `${esc(core.slice(0, 30))}[^()]{0,60}\\(([A-Z][A-Za-z&/-]{1,12})\\)`,
     "i",
@@ -643,7 +679,7 @@ function programTerms(p: Program, text: string): string[] {
     "Head Start",
     "Title I",
   ])
-    if (name.includes(word) || SHORT[p.aln] === word) terms.push(word);
+    if (name.includes(word) || SHORT[aln] === word) terms.push(word);
   return terms.filter((t) => t.length >= 3);
 }
 
@@ -679,6 +715,12 @@ function headOf(name: string): string {
     /^(?:and|or|of|the|for|to|in|on|with|a|an|[A-Z][a-z]+,)$/.test(head[head.length - 1]!)
   )
     head = head.slice(0, -1);
+  // A cut name doesn't end on half of a pair: "Control Research and State" loses "and State".
+  if (head.length < words.length && head.length > 4 && /^(?:and|or)$/i.test(head[head.length - 2]!))
+    head = head.slice(0, -2);
+  // Nor inside a list: "Activities to Support State, Tribal, Local" stops before the list.
+  const comma = head.findIndex((w) => w.endsWith(","));
+  if (head.length < words.length && comma >= 2) head = head.slice(0, comma + 1);
   return head.join(" ").replace(/[,;:(]$/, "");
 }
 
@@ -694,6 +736,15 @@ export function shortProgram(info: ProgramInfo): string {
 
 // ---------------------------------------------------------------------------------------------
 // 5. Assemble within the word limit.
+
+/**
+ * An abbreviation's periods stand in as DOT while clauses are dropped, so a clause pattern that
+ * stops at a period doesn't stop inside "42 U.S. Code" and leave ".S. Code of Federal Regulations"
+ * behind (QA states-b, Minnesota 2025-024).
+ */
+const guardAbbreviations = (s: string): string =>
+  s.replace(ABBREV, (m) => m.replace(/\./g, DOT)).replace(/\b([A-Z])\.(?=[A-Z]\.)/g, `$1${DOT}`);
+const unguard = (s: string): string => s.replace(new RegExp(DOT, "g"), ".");
 
 /** Clauses that can go without changing what the sentence says happened. */
 const PARENTHESIS = /\s*\([^()]*\)/g;
@@ -851,6 +902,36 @@ function fitSafely(body: string, budget: number): { text: string; cut: boolean }
   return first;
 }
 
+/** Opens by pointing back at a sentence the summary doesn't show: "These procedures were ...". */
+const POINTS_BACK = /^(?:This|These|That|Those|They|Them|It|Its|Such)\b/;
+
+/**
+ * A summary that points at something it doesn't show (QA states-a row 11, cities-a M16, states-b
+ * Maine, Missouri and New Hampshire rows): a pronoun with nothing before it, "the following"
+ * with no list, "this requirement" that names none, a list marker left at the end, or a sentence
+ * that starts in lower case (two list items run together).
+ */
+export function dangling(summary: string, label: string): boolean {
+  const body = summary.startsWith(`${label}: `) ? summary.slice(label.length + 2) : summary;
+  if (POINTS_BACK.test(body)) return true;
+  // "... the following errors: These errors occurred due to ...": the list's first item is missing.
+  if (/:\s+(?:This|These|They|It|Such|Those)\b/.test(body)) return true;
+  // A list item with no subject: "Incorrectly excluded $256 of expenditures ...".
+  if (/^[A-Z][a-z]+ly [a-z]+ed\b/.test(body)) return true;
+  if (/\bthe following\b(?![^.…]*:)/i.test(body)) return true;
+  // "that" is left out: "documentation that reports were reviewed" is a conjunction.
+  const ref = /\b(?:this|these|those) (requirement|report)s?\b/i.exec(body);
+  if (ref && !new RegExp(`\\b${ref[1]}`, "i").test(body.slice(0, ref.index))) return true;
+  if (/[:;]\s*(?:[a-z]|[ivx]{1,4})[.)]$/.test(body) || /\(E\.g\.$/i.test(body)) return true;
+  const plain = guardAbbreviations(body).replace(
+    /\b(?:e\.g|i\.e|etc|vs|approx|est|no|nos)\.\s/gi,
+    "",
+  );
+  if (/\.\s+[a-z]/.test(plain)) return true;
+  if (/:\s+(?:to|of|in|for|and|or|with|the)\b/.test(plain)) return true;
+  return false;
+}
+
 export interface Built {
   summary: string;
   source: ConditionSource;
@@ -895,13 +976,22 @@ export function buildSummary(raw: string, info: ProgramInfo, opts: PickOptions =
   });
   if (picked.length === 0 || prose < 4 || numeric > tokens.length * 0.4) return unreadable();
 
-  const assemble = (sents: string[], more: boolean): Built => {
+  const assemble = (given: string[], more: boolean): Built => {
+    // "The testing disclosed the following exceptions: The testing disclosed that ..." says the
+    // same thing twice; the item alone says it (QA states-c 28).
+    const opening = (x: string): string => x.split(/\s+/).slice(0, 3).join(" ").toLowerCase();
+    const sents =
+      given.length > 1 && INTRO.test(given[0]!) && opening(given[0]!) === opening(given[1]!)
+        ? given.slice(1)
+        : given;
     const named = sents.some((x) => namesProgram(x, info, raw));
     const prefix = named ? "" : `${label}: `;
     const budget = MAX_WORDS - wordCount(prefix);
     let body = sents.join(" ");
     if (sents.length > 1 && wordCount(body) > budget && !INTRO.test(sents[0]!)) body = sents[0]!;
-    let { text, cut } = fitSafely(body, budget);
+    const fitted = fitSafely(guardAbbreviations(body), budget);
+    let text = unguard(fitted.text);
+    let cut = fitted.cut;
     if (!cut) text = spellOut(text, raw, budget);
     text = balance(text)
       .replace(/[:;,]\s*$/, "")
@@ -943,6 +1033,7 @@ export function buildSummary(raw: string, info: ProgramInfo, opts: PickOptions =
     );
   const ok = (b: Built, lead: boolean): boolean =>
     !bareIntro(b.summary) &&
+    !dangling(b.summary, label) &&
     // A sentence cut before its complement ("Variances identified on each report are.").
     !/\b(?:are|is|was|were)[.…]$/.test(b.summary) &&
     (lead

@@ -3,12 +3,18 @@
 // reference number; a flag counts when any of its rows carries it.
 import { agencyName } from "./agencies.ts";
 import type { AwardRow, FacData, FindingRow } from "./fetch.ts";
+import { programTitles } from "./labels.ts";
 
 export interface Program {
   aln: string;
+  /** One title per Assistance Listing (labels.ts, programTitles). */
   name: string;
   agency: string;
+  /** The name the auditee filed, when it differs from the title. */
+  filedName?: string;
 }
+
+type TitleOf = (aln: string, name: string, agency: string) => string;
 
 export interface JoinedFinding {
   key: string; // `${reportId}#${referenceNumber}`
@@ -47,19 +53,23 @@ const NONE = /^(n\/?a|none|no|-+)?$/i;
 export const refSortKey = (ref: string): string =>
   ref.replace(/\d+/g, (d) => d.padStart(8, "0")).toLowerCase();
 
-function programsOf(rows: FindingRow[], awards: Map<string, AwardRow>): [Program[], string[]] {
+function programsOf(
+  rows: FindingRow[],
+  awards: Map<string, AwardRow>,
+  titleOf: TitleOf,
+): [Program[], string[]] {
   const programs = new Map<string, Program>();
   const clusters = new Set<string>();
   for (const r of rows) {
     const a = awards.get(`${r.report_id}|${r.award_reference}`);
     if (!a) continue;
     const aln = `${a.federal_agency_prefix}.${a.federal_award_extension}`;
-    if (!programs.has(aln))
-      programs.set(aln, {
-        aln,
-        name: a.federal_program_name.trim().replace(/\s+/g, " "),
-        agency: agencyName(a.federal_agency_prefix),
-      });
+    if (!programs.has(aln)) {
+      const filed = a.federal_program_name.trim().replace(/\s+/g, " ");
+      const agency = agencyName(a.federal_agency_prefix);
+      const name = titleOf(aln, filed, agency);
+      programs.set(aln, { aln, name, agency, ...(name === filed ? {} : { filedName: filed }) });
+    }
     const cluster = a.cluster_name.trim();
     if (cluster && !/^n\/?a$/i.test(cluster)) clusters.add(cluster);
   }
@@ -68,6 +78,13 @@ function programsOf(rows: FindingRow[], awards: Map<string, AwardRow>): [Program
 
 export function joinAudits(data: FacData, reportIds: string[]): Map<string, JoinedAudit> {
   const awards = new Map(data.awards.map((a) => [`${a.report_id}|${a.award_reference}`, a]));
+  const titleOf = programTitles(
+    data.awards.map((a) => ({
+      aln: `${a.federal_agency_prefix}.${a.federal_award_extension}`,
+      name: a.federal_program_name.trim().replace(/\s+/g, " "),
+      agency: agencyName(a.federal_agency_prefix),
+    })),
+  );
   const texts = new Map(
     data.texts.map((t) => [`${t.report_id}#${t.finding_ref_number.trim()}`, t.finding_text]),
   );
@@ -82,7 +99,7 @@ export function joinAudits(data: FacData, reportIds: string[]): Map<string, Join
   for (const [key, rows] of rowsByFinding) {
     const first = rows[0]!;
     const any = (f: (r: FindingRow) => string): boolean => rows.some((r) => yes(f(r)));
-    const [programs, clusters] = programsOf(rows, awards);
+    const [programs, clusters] = programsOf(rows, awards, titleOf);
     const prior = new Set<string>();
     for (const r of rows)
       for (const p of r.prior_finding_ref_numbers.split(/[,;]\s*/))

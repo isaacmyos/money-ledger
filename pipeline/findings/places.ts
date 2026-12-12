@@ -15,28 +15,53 @@ export interface PlaceAudits {
   reportIds: string[];
   /** Why a place has no audit in the dataset, when it has none. */
   missingNote: string | null;
+  /** What the audits leave out, when they cover only part of the government. */
+  scopeNote:
+    ((audits: readonly { auditYear: number; totalFederalExpended: number }[]) => string) | null;
 }
 
 /** FAC names New York City "New York"; our place files say "New York City". */
 const FAC_CITY_NAME: Readonly<Record<string, string>> = { "New York City": "New York" };
 
 /**
- * Report replacements. Des Moines's Municipal Housing Agency files under the city's UEI, and the
- * transparency file kept its earlier filing; the city's own audits are these. Tennessee filed its
- * 2024 audit twice a week apart; the later filing is the one in force.
+ * Resubmissions: the transparency file times an audit from its first filing, and the findings come
+ * from the filing in force. Tennessee filed its 2024 audit twice a week apart. Each is the same
+ * auditee's audit of the same year (tests/transparency/fac-audits.test.ts checks it).
  */
-const REPLACE: Readonly<Record<string, string>> = {
-  "2025-06-GSAFAC-0000405292": "2025-06-GSAFAC-0000422829",
-  "2024-06-GSAFAC-0000359773": "2024-06-GSAFAC-0000367481",
+export const RESUBMISSIONS: Readonly<Record<string, string>> = {
   "2024-06-GSAFAC-0000062368": "2024-06-GSAFAC-0000362954",
 };
 
 export const NEW_MEXICO_NOTE =
-  "The Federal Audit Clearinghouse has no statewide single audit for New Mexico for these years; its state agencies file separate single audits, which this dataset does not combine.";
+  "The Federal Audit Clearinghouse has no statewide single audit for New Mexico's state government for fiscal 2024 or 2025; its agencies file separate single audits, which this site doesn't combine.";
+
+/** Millions of dollars in words: 701375734 -> "$701 million". */
+const millions = (dollars: number): string =>
+  `$${Math.round(dollars / 1e6).toLocaleString("en-US")} million`;
+
+/**
+ * Hawaii's state government files no single audit of the whole government: its departments file
+ * their own, and the audit filed as the "State of Hawaii" is the Department of Accounting and
+ * General Services's (data/raw/transparency/fac-general-entity-state-2023-2025.json lists the
+ * others: Human Services F5SRLH4ZQGM4, Education SHCJHF9W2LN7, Health D2U8GUNKCHV7, the
+ * Transportation divisions, the Judiciary and more). QA states-a, Hawaii row.
+ */
+export const PARTIAL_STATE_AUDIT: Readonly<
+  Record<string, (audits: readonly { auditYear: number; totalFederalExpended: number }[]) => string>
+> = {
+  "15": (audits) => {
+    const [latest, ...earlier] = audits;
+    const spent = [
+      `${millions(latest!.totalFederalExpended)} of federal spending in fiscal ${latest!.auditYear}`,
+      ...earlier.map((a) => `${millions(a.totalFederalExpended)} in fiscal ${a.auditYear}`),
+    ].join(" and ");
+    return `Hawaii has no single audit of its whole state government: its departments file their own. The one shown here, filed by the Department of Accounting and General Services, covered ${spent}. The Departments of Human Services, Education, Health and Transportation, the Judiciary and other agencies file separate single audits, which this site doesn't combine, so these findings cover only part of the state's federal programs.`;
+  },
+};
 
 const reportIdOf = (e: FacEntry): string => {
   const id = e.url.split("/").pop() ?? "";
-  return REPLACE[id] ?? id;
+  return RESUBMISSIONS[id] ?? id;
 };
 
 interface CityRow {
@@ -78,6 +103,7 @@ export function placeAudits(): PlaceAudits[] {
       reportIds: entries.sort(byYear).map(reportIdOf),
       missingNote:
         entries.length === 0 ? (fips === "35" ? NEW_MEXICO_NOTE : "No audit found.") : null,
+      scopeNote: PARTIAL_STATE_AUDIT[fips] ?? null,
     });
   }
   for (const c of cities) {
@@ -93,6 +119,7 @@ export function placeAudits(): PlaceAudits[] {
       state: c.state,
       reportIds: entries.sort(byYear).map(reportIdOf),
       missingNote: null,
+      scopeNote: null,
     });
   }
   return out;

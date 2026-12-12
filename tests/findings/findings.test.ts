@@ -10,9 +10,13 @@ import {
   validatePlaceFindings,
 } from "../../schema/findings.ts";
 import { validateSources } from "../../schema/validate.ts";
-import { readableName } from "../../pipeline/findings/labels.ts";
+import {
+  cleanProgramName,
+  isNotAProgramName,
+  readableName,
+} from "../../pipeline/findings/labels.ts";
 import { excerpt } from "../../pipeline/findings/extract.ts";
-import { buildSummary, isUnsummarized } from "../../pipeline/findings/condition.ts";
+import { buildSummary, dangling, isUnsummarized } from "../../pipeline/findings/condition.ts";
 import { redact, REDACTIONS_PATH, type RedactionLog } from "../../pipeline/findings/redact.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -76,9 +80,16 @@ describe("findings dataset", () => {
         expect(p.note).toMatch(/no statewide single audit/);
       } else {
         expect(p.audits.length, p.name).toBeGreaterThan(0);
-        if (p.placeId !== "30") expect(p.note, p.name).toBeNull();
+        if (p.placeId !== "30" && p.placeId !== "15") expect(p.note, p.name).toBeNull();
       }
     }
+  });
+
+  it("says Hawaii's audit is one department's, with what it covered", () => {
+    const hi = places.find((p) => p.placeId === "15")!;
+    expect(hi.audits[0]!.auditee).toMatch(/Department of Accounting and General Services/);
+    expect(hi.note).toMatch(/^Hawaii has no single audit of its whole state government/);
+    expect(hi.note).toContain("covered $701 million of federal spending in fiscal 2025");
   });
 
   it("notes that Montana's 2025 audit covers two fiscal years", () => {
@@ -87,8 +98,11 @@ describe("findings dataset", () => {
     expect(latest.auditYear).toBe(2025);
     expect(latest.counts.materialWeaknesses).toBe(78);
     expect(mt.note).toMatch(/two fiscal years/);
-    expect(mt.note).toMatch(/July 1, 2023 to June 30, 2025/);
-    expect(mt.note).toMatch(/78 of them material weaknesses/);
+    // One name per audit, in the page's month style; the counts are in the sentence above it
+    // (QA states-b, Montana rows).
+    expect(mt.note).toMatch(/the fiscal 2024 and 2025 audit covers July 2023 to June 2025/);
+    expect(mt.note).toMatch(/These counts are for 24 months/);
+    expect(mt.note).not.toMatch(/material weaknesses/);
     // Every other audit covers a single year, so no other place needs the note.
     for (const p of places.filter((x) => x.placeId !== "30"))
       for (const a of p.audits) {
@@ -166,9 +180,11 @@ describe("finding summaries", () => {
     expect(() => validatePlaceFindings(place)).toThrow(); // "excerpt" needs a string
   });
 
-  it("has a null summary for exactly the 93 'could not be summarized' notices", () => {
-    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(93);
-    expect(summarized.length + 93).toBe(findings.length);
+  it("has a null summary for exactly the 129 'could not be summarized' notices", () => {
+    // 93 before the QA round; 36 more whose only candidate sentences point at text the summary
+    // doesn't show (condition.ts, dangling).
+    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(129);
+    expect(summarized.length + 129).toBe(findings.length);
   });
 
   it("keeps every summary non-empty and to at most 40 words", () => {
@@ -386,5 +402,115 @@ describe("finding helpers", () => {
     );
     expect(readableName("SNAP CLUSTER")).toBe("SNAP Cluster");
     expect(readableName("Medical Assistance Program")).toBe("Medical Assistance Program");
+  });
+
+  it("keeps acronyms and named parts when it puts names in readable case (QA cities-b)", () => {
+    expect(readableName("RYAN WHITE HIV/AIDS PROGRAM PARTS A AND B")).toBe(
+      "Ryan White HIV/AIDS Program Parts A and B",
+    );
+    expect(readableName("STAFFING FOR ADEQUATE FIRE AND EMERGENCY RESPONSE (SAFER)")).toBe(
+      "Staffing for Adequate Fire and Emergency Response (SAFER)",
+    );
+    expect(cleanProgramName("FY22-23 WIOA ADULT - AA-36324-21-55-A-24")).toBe("WIOA Adult");
+    expect(cleanProgramName("COVID-19 - Coronavirus State and Local Fiscal Recovery Funds")).toBe(
+      "Coronavirus State and Local Fiscal Recovery Funds",
+    );
+    expect(cleanProgramName("FY23 ENDING THE HIV EPIDEMIC (4380) - GRT001462")).toBe(
+      "Ending the HIV Epidemic",
+    );
+  });
+});
+
+describe("program names (QA states-b P7, states-c 7 and 29, cities-a M12)", () => {
+  it("knows an agency name or 'Various' is no program name", () => {
+    const hhs = "U.S. Department of Health and Human Services";
+    expect(isNotAProgramName("U.S. Department of Health and Human Services (HHS)", hhs)).toBe(true);
+    expect(isNotAProgramName("Department of Health and Human Services", hhs)).toBe(true);
+    expect(isNotAProgramName("Various", "Miscellaneous federal programs")).toBe(true);
+    expect(isNotAProgramName("Temporary Assistance for Needy Families", hhs)).toBe(false);
+  });
+
+  it("never files a finding under an agency name, and Texas's under programs", () => {
+    for (const { place, f } of findings) {
+      expect(f.program, `${place.name} ${f.referenceNumber}`).not.toMatch(
+        /^(?:the )?(?:U\.S\. )?Department of|^Various\b/i,
+      );
+      for (const p of f.programs)
+        expect(p.name, place.name).not.toMatch(/^(?:U\.S\. )?Department of/);
+    }
+    const tx = places.find((p) => p.placeId === "48")!;
+    const tanf = tx.audits.flatMap((a) => a.findings).find((f) => f.programs[0]!.aln === "93.558");
+    expect(tanf?.program).toBe("Temporary Assistance for Needy Families");
+  });
+
+  it("gives each Assistance Listing one name everywhere, and keeps what was filed", () => {
+    const names = new Map<string, Set<string>>();
+    for (const { f } of findings)
+      for (const p of f.programs) names.set(p.aln, (names.get(p.aln) ?? new Set()).add(p.name));
+    for (const [aln, set] of names) expect([...set], aln).toHaveLength(1);
+    const ky = places.find((p) => p.placeId === "21")!.audits.flatMap((a) => a.findings);
+    expect(
+      ky.some((f) => f.program === "MaryLee Allen Promoting Safe and Stable Families Program"),
+    ).toBe(true);
+    const balt = places.find((p) => p.placeId === "2404000")!.audits.flatMap((a) => a.findings);
+    const wioa = balt.flatMap((f) => f.programs).find((p) => p.aln === "17.258");
+    expect(wioa?.name).toBe("WIOA Adult Program");
+    expect(wioa?.filedName).toMatch(/AA-36324/);
+  });
+
+  it("files a finding under its cluster or first program, with that program's agency", () => {
+    for (const { f } of findings) {
+      expect(f.program).not.toMatch(/ and \d+ other programs?$/);
+      expect(f.agency).not.toBe("Several federal agencies");
+    }
+  });
+});
+
+describe("summaries that point at nothing (QA states-a 11, states-b, cities-a M15/M16, cities-b)", () => {
+  it("rejects a pronoun with nothing before it, a missing list and a lower-case run-on", () => {
+    const L = "Medicaid";
+    for (const bad of [
+      "Disaster Grants: These procedures were not in use during the audit period.",
+      "They did not report those subawards to the FSRS, as required.",
+      "CHIP: Such as review of premium collections, management indicated that reports were not available.",
+      "TANF: Auditors noted that the Department submitted the following reports after the due dates.",
+      "Medicaid: The City did not provide evidence supporting compliance with this requirement.",
+      "LIHEAP: The following elements were not communicated: a.",
+      "Medicaid: The Department excluded $1.2 million of food. incorrectly reported $4,481 of aid.",
+      "Medicaid: 18 had instances of noncompliance: to the errors noted in the table, reports were late.",
+      "Medicaid: Auditors noted the following errors: These errors occurred due to a lack of control.",
+    ])
+      expect(dangling(bad, bad.startsWith(`${L}: `) ? L : bad.split(":")[0]!), bad).toBe(true);
+    for (const good of [
+      "Medicaid: The Department could not provide documentation that reports were reviewed.",
+      "Medicaid: Auditors noted the following: four claims had payment errors.",
+      "Medicaid: The Agency failed to verify U.S. citizenship for participants.",
+      "Medicaid: The City monitored the reports; however, no documentation was kept.",
+    ])
+      expect(dangling(good, L), good).toBe(false);
+  });
+
+  it("leaves no stored summary pointing at nothing, or cut inside an abbreviation", () => {
+    for (const { place, f } of summarized) {
+      const body = f.summary.replace(/^[^:]{1,90}:\s/, "");
+      const where = `${place.name} ${f.referenceNumber}: ${f.summary}`;
+      expect(body, where).not.toMatch(/^(?:This|These|They|Them|It|Its|Such|Those)\b/);
+      expect(f.summary, where).not.toMatch(/[a-z]{2,}\.[A-Z]\.\s/);
+      expect(f.summary, where).not.toMatch(/\bthe following\b(?![^.…]*:)/i);
+      expect(f.summary, where).not.toMatch(
+        /\b(?:daily|weekly|monthly|quarterly|annually) the [A-Z]/,
+      );
+    }
+  });
+
+  it("cuts Minnesota 2025-024 before the citation, not inside 'U.S.'", () => {
+    const mn = places.find((p) => p.placeId === "27")!.audits.flatMap((a) => a.findings);
+    const f = mn.find((x) => x.referenceNumber === "2025-024")!;
+    expect(f.summary).toBe(
+      "Medicaid: The Minnesota Department of Human Services was unable to provide documentation that demonstrates the control of the utilization of inpatient services.",
+    );
+    expect(mn.find((x) => x.referenceNumber === "2025-005")!.summary).toContain(
+      "quarterly ETA-9130 reports",
+    );
   });
 });

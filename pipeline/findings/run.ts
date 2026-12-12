@@ -83,10 +83,9 @@ function toFinding(f: JoinedFinding, summary: string | undefined, names: string[
   };
 }
 
-const longDate = (iso: string): string =>
+const monthYear = (iso: string): string =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
-    day: "numeric",
     year: "numeric",
     timeZone: "UTC",
   });
@@ -104,17 +103,17 @@ const monthsCovered = (a: Audit): number => {
 export function periodNote(name: string, audits: Audit[]): string | null {
   const long = audits.filter((a) => monthsCovered(a) > 13);
   if (long.length === 0) return null;
-  const [latest, ...rest] = long;
-  const months = monthsCovered(latest!);
-  const c = latest!.counts;
-  const head = `${name}'s single audit${long.length > 1 ? "s each cover" : " covers"} two fiscal years. The ${latest!.auditYear} audit covers ${longDate(latest!.fiscalYearStart)} to ${longDate(latest!.fiscalYearEnd)} and reports ${c.findings} findings, ${c.materialWeaknesses} of them material weaknesses`;
-  const prev = rest
-    .map(
-      (a) =>
-        `; the ${a.auditYear} audit covers ${longDate(a.fiscalYearStart)} to ${longDate(a.fiscalYearEnd)}`,
-    )
-    .join("");
-  return `${head}${prev}. These counts are for ${months} months, so they are not comparable with one-year audits.`;
+  const months = monthsCovered(long[0]!);
+  // One name per audit, the one its heading uses ("fiscal 2024 and 2025"), and the page's month
+  // style; the counts are already in the sentence above the note (QA states-b, Montana rows).
+  const covers = long
+    .map((a) => {
+      const first =
+        Number(a.fiscalYearStart.slice(0, 4)) + (a.fiscalYearStart.slice(5) > "01-01" ? 1 : 0);
+      return `the fiscal ${first} and ${a.auditYear} audit covers ${monthYear(a.fiscalYearStart)} to ${monthYear(a.fiscalYearEnd)}`;
+    })
+    .join(", and ");
+  return `${name}'s single audit${long.length > 1 ? "s each cover" : " covers"} two fiscal years: ${covers}. These counts are for ${months} months, so they aren't comparable with one-year audits.`;
 }
 
 export function countsOf(findings: Finding[]): AuditCounts {
@@ -182,7 +181,7 @@ async function main(): Promise<void> {
         name: p.name,
         state: p.state,
         sourceIds,
-        note: p.missingNote ?? periodNote(p.name, audits),
+        note: p.missingNote ?? p.scopeNote?.(audits) ?? periodNote(p.name, audits),
         audits,
       },
       p.placeId,

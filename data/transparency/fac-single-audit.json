@@ -1,5 +1,5 @@
 {
-  "note": "Federal Audit Clearinghouse single audits of each primary government. days = fac_accepted_date minus fy_end_date; onTime = accepted by the last day of the ninth month after the fiscal year end. Where an audit was resubmitted, the earliest acceptance is used.",
+  "note": "Federal Audit Clearinghouse single audits of each primary government, chosen by UEI, FAC entity type and the government's own auditee name. days = fac_accepted_date minus fy_end_date; onTime = accepted by the last day of the ninth month after the fiscal year end. Where an audit was resubmitted, the earliest acceptance FAC serves is used; resubmissionVersion marks an audit whose first version FAC no longer serves, so its first filing date isn't known.",
   "source": "https://api.fac.gov/general",
   "retrieved": "2026-12-12",
   "entries": [
@@ -61,6 +61,7 @@
       "deadline": "2025-03-31",
       "onTime": false,
       "url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000435498",
+      "resubmissionVersion": 2,
       "nextAuditOverdueNotFiled": false
     },
     {
@@ -2148,32 +2149,32 @@
       "placeKind": "city",
       "cityName": "Des Moines",
       "state": "IA",
-      "auditeeName": "City of Des Moines, Iowa Municipal Housing Agency",
+      "auditeeName": "CITY OF DES MOINES",
       "uei": "P37WYX16LC16",
       "auditYear": 2025,
       "latest": true,
       "fyEnd": "2025-06-30",
-      "accepted": "2026-02-25",
-      "days": 240,
+      "accepted": "2026-06-29",
+      "days": 364,
       "deadline": "2026-03-31",
-      "onTime": true,
-      "url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405292",
+      "onTime": false,
+      "url": "https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000422829",
       "nextAuditOverdueNotFiled": false
     },
     {
       "placeKind": "city",
       "cityName": "Des Moines",
       "state": "IA",
-      "auditeeName": "City of Des Moines, Iowa Municipal Housing Agency",
+      "auditeeName": "City of Des Moines, Iowa",
       "uei": "P37WYX16LC16",
       "auditYear": 2024,
       "latest": false,
       "fyEnd": "2024-06-30",
-      "accepted": "2025-03-31",
-      "days": 274,
+      "accepted": "2025-05-15",
+      "days": 319,
       "deadline": "2025-03-31",
-      "onTime": true,
-      "url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000359773",
+      "onTime": false,
+      "url": "https://app.fac.gov/dissemination/summary/2024-06-GSAFAC-0000367481",
       "nextAuditOverdueNotFiled": false
     },
     {

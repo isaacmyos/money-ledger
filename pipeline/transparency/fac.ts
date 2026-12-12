@@ -12,6 +12,7 @@ import { sha256Hex } from "../lib/hash.ts";
 import { requestHeaders, facApiKey } from "../lib/useragent.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { type Manifest, type RawFileEntry, readManifest, sortedManifest } from "../lib/manifest.ts";
+import { cityRows, RESUBMITTED, stateRows as ownStateRows, type FacRow } from "./auditee.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -112,16 +113,7 @@ const CITIES: [string, string, string, RegExp][] = [
   ["Cheyenne", "WY", "city of cheyenne", /^city of cheyenne(, wyoming)?$/i],
 ];
 
-interface Row {
-  report_id: string;
-  auditee_name: string;
-  auditee_state: string;
-  auditee_uei: string;
-  fy_end_date: string;
-  fac_accepted_date: string;
-  audit_year: string;
-  entity_type: string;
-}
+type Row = FacRow;
 
 interface Result {
   placeKind: "state" | "city";
@@ -139,11 +131,21 @@ interface Result {
   deadline: string;
   onTime: boolean;
   url: string;
+  /** Set when FAC serves only a later version of this audit (auditee.ts, RESUBMITTED). */
+  resubmissionVersion?: number;
 }
 
-const today = new Date().toISOString().slice(0, 10);
 const offline = process.argv.includes("--offline");
 const manifest: Manifest = readManifest(MANIFEST, "transparency");
+// An offline run rebuilds the file as of the cached responses, so a rerun on a later day writes the
+// same file (the overdue test and the retrieved date follow the cache, not the clock).
+const today = offline
+  ? manifest.entries
+      .filter((e) => e.url.startsWith(API))
+      .map((e) => e.retrieved)
+      .sort()
+      .at(-1)!
+  : new Date().toISOString().slice(0, 10);
 
 async function cached(url: string, relPath: string, label: string): Promise<Row[]> {
   const abs = join(ROOT, relPath);
@@ -202,9 +204,10 @@ function deadline(fyEnd: string): string {
   return target.toISOString().slice(0, 10);
 }
 
-function summarize(rows: Row[], ueis: string[], base: Partial<Result>): Result[] {
+/** The latest two audit years of one government's own rows (auditee.ts picks them). */
+function summarize(own: Row[], base: Partial<Result>): Result[] {
   const byYear = new Map<number, Row>();
-  for (const r of rows.filter((x) => ueis.includes(x.auditee_uei))) {
+  for (const r of own) {
     const year = Number(r.audit_year);
     const prior = byYear.get(year);
     // A resubmitted audit gets a new report; the earliest acceptance shows when it was first filed.
@@ -227,6 +230,9 @@ function summarize(rows: Row[], ueis: string[], base: Partial<Result>): Result[]
       deadline: due,
       onTime: r.fac_accepted_date <= due,
       url: `https://app.fac.gov/dissemination/summary/${r.report_id}`,
+      ...(RESUBMITTED[r.report_id] === undefined
+        ? {}
+        : { resubmissionVersion: RESUBMITTED[r.report_id] }),
     } as Result;
   });
 }
@@ -268,25 +274,25 @@ async function main(): Promise<void> {
     }
     if (knownUei && !stateRows.some((r) => r.auditee_uei === uei))
       problems.push(`${name}: ${uei} not a state-type auditee`);
-    const out = summarize(rows, [uei], { placeKind: "state", fips });
+    const out = summarize(ownStateRows(rows, uei, name), { placeKind: "state", fips });
     if (out.length === 0) problems.push(`${name}: no rows for ${uei}`);
     results.push(...out);
   }
   for (const [cityName, state, , pattern] of CITIES) {
-    const matches = rows.filter(
-      (r) => r.auditee_state === state && pattern.test(r.auditee_name.trim()),
-    );
-    const ueis2 = [...new Set(matches.map((r) => r.auditee_uei))];
-    // A city can change UEI between years (Albuquerque did in 2025); every match has the same name.
-    if (ueis2.length === 0) {
+    // By name, not UEI: a city can change UEI between years (Albuquerque did in 2025), and its
+    // agencies can file under its UEI (Des Moines's housing agency does).
+    const st = STATES.find((s) => s.postal === state);
+    if (st === undefined) throw new Error(`${cityName}: unknown state ${state}`);
+    const own = cityRows(rows, st, pattern);
+    if (own.length === 0) {
       problems.push(`${cityName}, ${state}: no matching auditee`);
       continue;
     }
-    results.push(...summarize(rows, ueis2, { placeKind: "city", cityName, state }));
+    results.push(...summarize(own, { placeKind: "city", cityName, state }));
   }
 
   await writeJsonIfChanged(OUT, {
-    note: "Federal Audit Clearinghouse single audits of each primary government. days = fac_accepted_date minus fy_end_date; onTime = accepted by the last day of the ninth month after the fiscal year end. Where an audit was resubmitted, the earliest acceptance is used.",
+    note: "Federal Audit Clearinghouse single audits of each primary government, chosen by UEI, FAC entity type and the government's own auditee name. days = fac_accepted_date minus fy_end_date; onTime = accepted by the last day of the ninth month after the fiscal year end. Where an audit was resubmitted, the earliest acceptance FAC serves is used; resubmissionVersion marks an audit whose first version FAC no longer serves, so its first filing date isn't known.",
     source: "https://api.fac.gov/general",
     retrieved: today,
     entries: results.map((r) => ({

@@ -21,15 +21,16 @@ export const findingTypes = z.strictObject({
 
 const program = z.strictObject({
   aln: z.string().regex(/^\d{2}\.[\w.-]+$/), // Assistance Listing number, e.g. "93.778"
-  name: z.string().min(1),
+  name: z.string().min(1), // one title per Assistance Listing (pipeline/findings/labels.ts)
   agency: z.string().min(1),
+  filedName: z.string().min(1).optional(), // the name the auditee filed, when it differs
 });
 
 export const finding = z
   .strictObject({
     referenceNumber: z.string().min(1), // as the auditor numbered it, e.g. "2025-001"
-    program: z.string().min(1), // display label: one program, a cluster, or "X and N other programs"
-    agency: z.string().min(1), // federal awarding agency, or "Several federal agencies"
+    program: z.string().min(1), // the group it is filed under: its one cluster, else its first program
+    agency: z.string().min(1), // that program's federal awarding agency
     programs: z.array(program).min(1).max(10), // up to ten, by Assistance Listing number
     programCount: z.number().int().positive(),
     complianceRequirements: z.array(z.string().min(1)), // e.g. "Eligibility", "Reporting"
