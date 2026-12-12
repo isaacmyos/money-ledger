@@ -131,6 +131,20 @@ export interface FinanceRecord {
   notes: string[]; // plain-English caveats shown with the record
   /** City records: how much of the record Census estimated (imputed) for want of a survey response. */
   imputedShare?: ImputedShare;
+  /** Figures Census is known to understate, found by checking the government's audited report. */
+  understates?: Understatement[];
+}
+
+/**
+ * A figure in a record that Census is known to understate: checked against the government's own
+ * audited annual report (docs/data-anomalies.md), Census leaves out a large part of it. A page says
+ * so up front, as it does when `ImputedShare.mostlyEstimated`.
+ */
+export interface Understatement {
+  /** Field path, as in `receipts`: "spending.byFunction.housing_community_development". */
+  field: string;
+  /** One plain-English sentence for the first screen: what Census counts, and what the audit shows. */
+  note: string;
 }
 
 /**

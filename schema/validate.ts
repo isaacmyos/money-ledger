@@ -81,6 +81,15 @@ const financeRecord = z.strictObject({
       message: "mostlyEstimated must follow the shares",
     })
     .optional(),
+  understates: z
+    .array(
+      z.strictObject({
+        field: z.string().regex(/^(revenue|spending)\.(total|bySource\.\w+|byFunction\.\w+)$/),
+        note: z.string().min(1),
+      }),
+    )
+    .min(1)
+    .optional(),
 });
 
 const serviceStatus = z.enum(["direct", "separate_body", "not_provided", "unknown"]);

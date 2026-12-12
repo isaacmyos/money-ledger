@@ -61,6 +61,7 @@ import {
   parseDependentSystems,
 } from "./schools.ts";
 import { selectCities, type CityChoice } from "./select.ts";
+import { understatementsFor } from "./understated.ts";
 import {
   directoryFileFor,
   fiscalYearEnding,
@@ -491,6 +492,11 @@ async function main() {
         items: itemsOf(c, y)?.items ?? new Map(),
       })),
     );
+    // Figures checked against the city's audited report and found far too low (review I1).
+    for (const record of records) {
+      const understates = understatementsFor(record);
+      if (understates.length > 0) record.understates = understates;
+    }
 
     // A city whose own K-12 spending is a large share of its spending, without a school system
     // Census counts as its own, means the school table is incomplete. Payments to a school

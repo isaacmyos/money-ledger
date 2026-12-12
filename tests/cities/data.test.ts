@@ -214,6 +214,45 @@ describe("how much Census estimated (site review I1, B2)", () => {
   });
 });
 
+describe("figures Census is known to understate (site review I1)", () => {
+  const housing = "spending.byFunction.housing_community_development";
+
+  it("flag Minneapolis's housing and community development spending in fiscal 2021-2023 only", () => {
+    const flagged = file("2743000")
+      .records.filter((r) => r.understates !== undefined)
+      .map((r) => r.fiscalYear);
+    expect(flagged).toEqual([2021, 2022, 2023]);
+    for (const f of files.values())
+      if (f.place.id !== "2743000")
+        expect(
+          f.records.filter((r) => r.understates !== undefined),
+          f.place.name,
+        ).toEqual([]);
+  });
+
+  it("say what Census counts and what the audit shows, in step with the record and its note", () => {
+    const audited: Record<number, string> = {
+      2021: "$194.2 million",
+      2022: "$228.5 million",
+      2023: "$198.4 million",
+    };
+    for (const r of file("2743000").records.filter((x) => x.understates !== undefined)) {
+      expect(r.understates!.map((u) => u.field)).toEqual([housing]);
+      const note = r.understates![0]!.note;
+      const census = r.spending.byFunction.housing_community_development;
+      expect(note).toContain(
+        census.kind === "value"
+          ? `Census counts $${(census.amount / 1e6).toFixed(1)} million`
+          : "Census counts none",
+      );
+      expect(note).toContain(`were ${audited[r.fiscalYear]}.`);
+      // The longer case note (census/data-notes.ts) gives the same audited figure.
+      expect(r.notes.some((n) => n.includes(audited[r.fiscalYear]!))).toBe(true);
+      expect(r.receipts[housing]).toBeDefined();
+    }
+  });
+});
+
 describe("the series", () => {
   it("has one record for every survey year 2012-2024 for all 64 cities, none missing", () => {
     expect(SERIES_YEARS).toEqual([
