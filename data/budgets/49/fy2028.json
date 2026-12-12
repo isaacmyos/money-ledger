@@ -1,0 +1,2152 @@
+{
+  "schemaVersion": 1,
+  "placeId": "49",
+  "placeName": "Utah",
+  "cycle": "fy2028",
+  "cycleLabel": "Fiscal year 2028 (July 1, 2027 to June 30, 2028)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "gopb-fy2028",
+      "title": "Fiscal Year 2028 Governor's Budget Recommendations",
+      "publisher": "State of Utah, Governor's Office of Planning and Budget",
+      "url": "https://gopb.utah.gov/wp-content/uploads/FY28-Governors-Budget-Recommendations.pdf",
+      "format": "pdf",
+      "sha256": "444858e0225d858241fb15a3cf7b7b11709a90d689d2b99fb50528a3170dd35c",
+      "bytes": 26286954,
+      "retrieved": "2026-12-12",
+      "pages": 216,
+      "sourceId": "budgets-49-gopb-fy2028"
+    },
+    {
+      "id": "release-fy2028-proposed",
+      "title": "NEWS RELEASE: Gov. Cox unveils FY28 budget focused on affordability, strong communities and opportunity for the next generation",
+      "publisher": "State of Utah, Office of the Governor",
+      "url": "https://governor.utah.gov/uncategorized/news-release-gov-cox-unveils-fy28-budget-focused-on-affordability-strong-communities-and-opportunity-for-the-next-generation/",
+      "format": "html",
+      "sha256": "9718ca21cfa7424d6d4ba06dda92224866ed335b93397ab80b44d6dffa65b9ef",
+      "bytes": 101131,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-49-release-fy2028-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-12-02",
+      "label": "Governor Cox releases his fiscal year 2028 budget recommendations",
+      "status": "held",
+      "receipt": {
+        "doc": "release-fy2028-proposed",
+        "page": null,
+        "pageLabel": "news release",
+        "table": "News release",
+        "row": null,
+        "column": null,
+        "quote": "SALT LAKE CITY (Dec. 2, 2026) — Today, Gov. Spencer J. Cox unveiled his fiscal year 2028 budget recommendations"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2027-07-01",
+      "label": "Fiscal year 2028 begins",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "gopb-fy2028",
+        "page": 196,
+        "pageLabel": "printed page 190",
+        "table": "Figure 18: State of Utah Budget Timeline",
+        "row": null,
+        "column": null,
+        "quote": "the fiscal year that goes from July 1, 2027 to June 30, 2028 is fiscal year 2028"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2028-proposed",
+      "fiscalYear": 2028,
+      "stage": "proposed",
+      "stageLabel": "Governor's Budget Recommendations",
+      "role": "budget_year",
+      "columnLabel": "Governor's Recommendation: FY 2028 Total",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "gopb-operating-capital",
+          "basis": "Operating and capital budgets from all sources of funding, including expendable special revenue funds and accounts (state taxes and fees, federal funds, mineral lease revenue, higher education tuition and part of local school property taxes), as the Governor recommends them; transfers to restricted, enterprise, internal service, fiduciary and capital project funds are not included",
+          "value": {
+            "amount": 33338436000,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 61,
+              "pageLabel": "printed page 55",
+              "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+              "row": "Grand Total",
+              "column": "Governor's Recommendation: FY 2028 Total"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "gopb-operating-capital",
+          "basis": "General Fund operating and capital budgets (ongoing and one-time), as the Governor recommends them; transfers to other funds and accounts are not included",
+          "value": {
+            "amount": 4009912100,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 95,
+              "pageLabel": "printed page 89",
+              "table": "Table 21: Operating and Capital Budget by Agency and Source",
+              "row": "Total Funds",
+              "column": "2028 Recommended / General Fund"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "gopb-fte-excluding-higher-education",
+          "basis": "Full-time-equivalent positions of state agencies, whole FTE as printed, as the Governor recommends them; higher education FTE are not included",
+          "value": {
+            "amount": 24819,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 97,
+              "pageLabel": "printed page 91",
+              "table": "Table 23: Estimated FTE by Agency",
+              "row": "Total",
+              "column": "Recommended FY 2028"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gf-itf-revenue-estimate",
+          "basis": "Budgeted revenue estimate (Table 3: Comparison of Sources and Uses): the consensus revenue estimate for the General Fund and the Income Tax Fund (the unrestricted state funds, from which the Uniform School Fund is also appropriated) that GOPB and the Legislative Fiscal Analyst agreed in the autumn and the Governor's recommendation is built on. Not only the General Fund: Utah's income tax goes to the Income Tax Fund. An estimate, not actual collections.",
+          "value": {
+            "amount": 12801883000,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 58,
+              "pageLabel": "printed page 52",
+              "table": "Table 3: Comparison of Sources and Uses",
+              "row": "Revenue Estimate",
+              "column": "Governor's Recommendation: FY 2028 Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1000,
+          "title": "Table 5: Recommended Operating and Capital Budget (Continued)",
+          "total": {
+            "amount": 33338436000,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 61,
+              "pageLabel": "printed page 55",
+              "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+              "row": "Grand Total",
+              "column": "Governor's Recommendation: FY 2028 Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-food",
+              "name": "Agriculture and Food",
+              "original": "Agriculture and Food",
+              "amount": 123347000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Agriculture and Food",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-services",
+              "name": "Alcoholic Beverage Services",
+              "original": "Alcoholic Beverage Services",
+              "amount": 107500000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Alcoholic Beverage Services",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 151524000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Attorney General",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 11397000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Auditor",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 9097000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Board of Pardons and Parole",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 342939000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Capital Budget",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 9182000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Capitol Preservation Board",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 369000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Career Service Review Office",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 73631000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Commerce",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 587981000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Corrections",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 273462000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Courts",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "criminal-justice",
+              "name": "Criminal Justice",
+              "original": "Criminal Justice",
+              "amount": 116930000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Criminal Justice",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 76031000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Cultural and Community Engagement",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 208392000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Debt Service",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 308493000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Economic Development",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 255437000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Environmental Quality",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 13037000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Financial Institutions",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "government-operations",
+              "name": "Government Operations",
+              "original": "Government Operations",
+              "amount": 154891000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Government Operations",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "governor-and-lieutenant-governor",
+              "name": "Governor and Lieutenant Governor",
+              "original": "Governor and Lieutenant Governor",
+              "amount": 31175000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Governor and Lieutenant Governor",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 9926910000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Health and Human Services",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 3525802000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Higher Education",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 48163000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Insurance",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 19843000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Labor Commission",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 57188000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Legislature",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 94776000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "National Guard",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1139490000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Natural Resources",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "public-education",
+              "name": "Public Education",
+              "original": "Public Education",
+              "amount": 9180200000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Education",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 483789000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Safety",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 53242000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Service Commission",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-fund-office",
+              "name": "School and Inst. Trust Fund Office",
+              "original": "School and Inst. Trust Fund Office",
+              "amount": 6121000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "School and Inst. Trust Fund Office",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-lands-admin",
+              "name": "School and Inst. Trust Lands Admin.",
+              "original": "School and Inst. Trust Lands Admin.",
+              "amount": 30097000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "School and Inst. Trust Lands Admin.",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 150206000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Tax Commission",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 4102544000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Transportation",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 10693000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Treasurer",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "utah-communications-authority",
+              "name": "Utah Communications Authority",
+              "original": "Utah Communications Authority",
+              "amount": 32004000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Utah Communications Authority",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 109454000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Utah Education and Telehealth Network",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 72664000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Veterans and Military Affairs",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 1440436000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 61,
+                "pageLabel": "printed page 55",
+                "table": "Table 5: Recommended Operating and Capital Budget (Continued)",
+                "row": "Workforce Services",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1000,
+          "title": "Table 5: Recommended Operating and Capital Budget",
+          "total": {
+            "amount": 33338436000,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 60,
+              "pageLabel": "printed page 54",
+              "table": "Table 5: Recommended Operating and Capital Budget",
+              "row": "Grand Total",
+              "column": "Governor's Recommendation: FY 2028 Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 4075528000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "General Fund",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "general-fund-one-time",
+              "name": "General Fund, One-time",
+              "original": "General Fund, One-time",
+              "amount": -65616000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "General Fund, One-time",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "income-tax-fund",
+              "name": "Income Tax Fund",
+              "original": "Income Tax Fund",
+              "amount": 2117705000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Income Tax Fund",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "income-tax-fund-one-time",
+              "name": "Income Tax Fund, One-time",
+              "original": "Income Tax Fund, One-time",
+              "amount": 265159000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Income Tax Fund, One-time",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "uniform-school-fund",
+              "name": "Uniform School Fund",
+              "original": "Uniform School Fund",
+              "amount": 4929311000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Uniform School Fund",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 1001536000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Transportation Fund",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transportation-fund-one-time",
+              "name": "Transportation Fund, One-time",
+              "original": "Transportation Fund, One-time",
+              "amount": 5745000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Transportation Fund, One-time",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "general-fund-restricted",
+              "name": "General Fund Restricted",
+              "original": "General Fund Restricted",
+              "amount": 813444000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "General Fund Restricted",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "education-special-revenue",
+              "name": "Education Special Revenue",
+              "original": "Education Special Revenue",
+              "amount": 1064498000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Education Special Revenue",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "local-education-revenue",
+              "name": "Local Education Revenue",
+              "original": "Local Education Revenue",
+              "amount": 2117211000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Local Education Revenue",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transportation-special-revenue",
+              "name": "Transportation Special Revenue",
+              "original": "Transportation Special Revenue",
+              "amount": 81589000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Transportation Special Revenue",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 9707635000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Federal Funds",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "federal-funds-covid-19",
+              "name": "Federal Funds - COVID-19",
+              "original": "Federal Funds - COVID-19",
+              "amount": 1000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Federal Funds - COVID-19",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "dedicated-credits",
+              "name": "Dedicated Credits",
+              "original": "Dedicated Credits",
+              "amount": 2633672000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Dedicated Credits",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "federal-mineral-lease",
+              "name": "Federal Mineral Lease",
+              "original": "Federal Mineral Lease",
+              "amount": 59914000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Federal Mineral Lease",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 463036000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Special Revenue",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "private-purpose-trust-funds",
+              "name": "Private Purpose Trust Funds",
+              "original": "Private Purpose Trust Funds",
+              "amount": 8326000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Private Purpose Trust Funds",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "other-trust-and-agency-funds",
+              "name": "Other Trust and Agency Funds",
+              "original": "Other Trust and Agency Funds",
+              "amount": 7765000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Other Trust and Agency Funds",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "capital-project-funds",
+              "name": "Capital Project Funds",
+              "original": "Capital Project Funds",
+              "amount": 70793000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Capital Project Funds",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transportation-investment-fund",
+              "name": "Transportation Investment Fund",
+              "original": "Transportation Investment Fund",
+              "amount": 161772000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Transportation Investment Fund",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Enterprise Funds",
+              "amount": 247330000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Enterprise Funds",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 1095855000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Transfers",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1498213000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Other Financing Sources",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "pass-through",
+              "name": "Pass-through",
+              "original": "Pass-through",
+              "amount": 258000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Pass-through",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "beginning-balance",
+              "name": "Beginning Balance",
+              "original": "Beginning Balance",
+              "amount": 2961769000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Beginning Balance",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "closing-balance",
+              "name": "Closing Balance",
+              "original": "Closing Balance",
+              "amount": -2106203000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Closing Balance",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "lapsing-balance",
+              "name": "Lapsing Balance",
+              "original": "Lapsing Balance",
+              "amount": -395000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Lapsing Balance",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            },
+            {
+              "key": "income-tax-fund-restricted",
+              "name": "Income Tax Fund Restricted",
+              "original": "Income Tax Fund Restricted",
+              "amount": 122588000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 60,
+                "pageLabel": "printed page 54",
+                "table": "Table 5: Recommended Operating and Capital Budget",
+                "row": "Income Tax Fund Restricted",
+                "column": "Governor's Recommendation: FY 2028 Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1,
+          "title": "Table 21: Operating and Capital Budget by Agency and Source",
+          "total": {
+            "amount": 4009912100,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 95,
+              "pageLabel": "printed page 89",
+              "table": "Table 21: Operating and Capital Budget by Agency and Source",
+              "row": "Total Funds",
+              "column": "2028 Recommended / General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-food",
+              "name": "Agriculture and Food",
+              "original": "Agriculture and Food",
+              "amount": 27997700,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Agriculture and Food",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 52154000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Attorney General",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 6899700,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Auditor",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 8896000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Board of Pardons and Parole",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 108192700,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Capital Budget",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 8139400,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Capitol Preservation Board",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 369100,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Career Service Review Office",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 314000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Commerce",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 566054800,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Corrections",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 236564900,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Courts",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "criminal-justice",
+              "name": "Criminal Justice",
+              "original": "Criminal Justice",
+              "amount": 43821800,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Criminal Justice",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 44341000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 93,
+                "pageLabel": "printed page 87",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Cultural and Community Engagement",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 64102400,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Economic Development",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 29068000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Environmental Quality",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "government-operations",
+              "name": "Government Operations",
+              "original": "Government Operations",
+              "amount": 88804800,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Government Operations",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "governor-and-lieutenant-governor",
+              "name": "Governor and Lieutenant Governor",
+              "original": "Governor and Lieutenant Governor",
+              "amount": 23559600,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Governor and Lieutenant Governor",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 1900893100,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Health and Human Services",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 35604300,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Higher Education",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 30400,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Insurance",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 9464300,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Labor Commission",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 57177700,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Legislature",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 13831100,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "National Guard",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 230199300,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Natural Resources",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "public-education",
+              "name": "Public Education",
+              "original": "Public Education",
+              "amount": 9048900,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Public Education",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 200416000,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 94,
+                "pageLabel": "printed page 88",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Public Safety",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 38656800,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Tax Commission",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 33094700,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Transportation",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 1555200,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Treasurer",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 890500,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Utah Education and Telehealth Network",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 10488400,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Veterans and Military Affairs",
+                "column": "2028 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 159281500,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 95,
+                "pageLabel": "printed page 89",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Workforce Services",
+                "column": "2028 Recommended / General Fund"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fte-by-agency",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "gopb-fte-excluding-higher-education",
+          "precision": 1,
+          "title": "Table 23: Estimated FTE by Agency",
+          "total": {
+            "amount": 24819,
+            "receipt": {
+              "doc": "gopb-fy2028",
+              "page": 97,
+              "pageLabel": "printed page 91",
+              "table": "Table 23: Estimated FTE by Agency",
+              "row": "Total",
+              "column": "Recommended FY 2028"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-food",
+              "name": "Agriculture and Food",
+              "original": "Agriculture and Food",
+              "amount": 345,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Agriculture and Food",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-services",
+              "name": "Alcoholic Beverage Services",
+              "original": "Alcoholic Beverage Services",
+              "amount": 557,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Alcoholic Beverage Services",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 624,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Attorney General",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 60,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Auditor",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 43,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Board of Pardons and Parole",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 13,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Capitol Preservation Board",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 2,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Career Service Review Office",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 308,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Commerce",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 2965,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Corrections",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 1300,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Courts",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "criminal-justice",
+              "name": "Criminal Justice",
+              "original": "Criminal Justice",
+              "amount": 105,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Criminal Justice",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 163,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Cultural and Community Engagement",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 131,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Economic Development",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 440,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Environmental Quality",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 66,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Financial Institutions",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "government-operations",
+              "name": "Government Operations",
+              "original": "Government Operations",
+              "amount": 1573,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Government Operations",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "governor-and-lieutenant-governor",
+              "name": "Governor and Lieutenant Governor",
+              "original": "Governor and Lieutenant Governor",
+              "amount": 80,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Governor and Lieutenant Governor",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 5893,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Health and Human Services",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 102,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Insurance",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 121,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Labor Commission",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 217,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Legislature",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 267,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "National Guard",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1741,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Natural Resources",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "public-education",
+              "name": "Public Education",
+              "original": "Public Education",
+              "amount": 852,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Public Education",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 1517,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Public Safety",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 21,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Public Service Commission",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-fund-office",
+              "name": "School and Inst. Trust Fund Office",
+              "original": "School and Inst. Trust Fund Office",
+              "amount": 15,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "School and Inst. Trust Fund Office",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-lands-admin",
+              "name": "School and Inst. Trust Lands Admin.",
+              "original": "School and Inst. Trust Lands Admin.",
+              "amount": 83,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "School and Inst. Trust Lands Admin.",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 727,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Tax Commission",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 1918,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Transportation",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 73,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Treasurer",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 138,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Utah Education and Telehealth Network",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 45,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Veterans and Military Affairs",
+                "column": "Recommended FY 2028"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 2316,
+              "receipt": {
+                "doc": "gopb-fy2028",
+                "page": 97,
+                "pageLabel": "printed page 91",
+                "table": "Table 23: Estimated FTE by Agency",
+                "row": "Workforce Services",
+                "column": "Recommended FY 2028"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The revenue figure is the budgeted revenue estimate for the General Fund and Income Tax Fund together, recorded under the general-fund scope; it is wider than the General Fund spending figure."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2028-proposed-all-funds-by-agency",
+      "description": "fy2028-proposed: the 38 lines of \"Table 5: Recommended Operating and Capital Budget (Continued)\" add up to its stated total of 33,338,436,000 (within the book's rounding, 19,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-all-funds-by-agency",
+      "description": "fy2028-proposed: the total of \"Table 5: Recommended Operating and Capital Budget (Continued)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-all-funds-by-source",
+      "description": "fy2028-proposed: the 28 lines of \"Table 5: Recommended Operating and Capital Budget\" add up to its stated total of 33,338,436,000 (within the book's rounding, 14,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-all-funds-by-source",
+      "description": "fy2028-proposed: the total of \"Table 5: Recommended Operating and Capital Budget\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-general-fund-by-agency",
+      "description": "fy2028-proposed: the 31 lines of \"Table 21: Operating and Capital Budget by Agency and Source\" add up to its stated total of 4,009,912,100 (within the book's rounding, 16)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-general-fund-by-agency",
+      "description": "fy2028-proposed: the total of \"Table 21: Operating and Capital Budget by Agency and Source\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-fte-by-agency",
+      "description": "fy2028-proposed: the 34 lines of \"Table 23: Estimated FTE by Agency\" add up to its stated total of 24,819 (within the book's rounding, 17.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-fte-by-agency",
+      "description": "fy2028-proposed: the total of \"Table 23: Estimated FTE by Agency\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2028-proposed-spending",
+      "description": "fy2028-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2028-proposed",
+      "description": "fy2028-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2028-proposed",
+      "description": "fy2028-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "cb567e172985d683b5177d20ce5563e93556bf83a6d34beafaf74d95f7281bb1"
+    }
+  ],
+  "notes": [
+    "Utah budgets one year at a time. The proposal is the Governor's budget recommendations (Governor's Office of Planning and Budget); the adopted budget is the Legislature's appropriations for the year as the Office of the Legislative Fiscal Analyst reports them after the general session.",
+    "The Governor's operating and capital budget and LFA's state budget are both operating and capital budgets including expendable funds from all sources, but they are separate books and are not compared figure by figure.",
+    "The 2027 General Session (January to March 2027) will act on this proposal; LFA's report of the enacted budget follows in May."
+  ]
+}

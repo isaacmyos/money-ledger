@@ -1,0 +1,3800 @@
+{
+  "schemaVersion": 1,
+  "placeId": "49",
+  "placeName": "Utah",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "gopb-fy2024",
+      "title": "Fiscal Year 2024 Governor's Budget Recommendations",
+      "publisher": "State of Utah, Governor's Office of Planning and Budget",
+      "url": "https://gopb.utah.gov/wp-content/uploads/2022/12/2022_12_09-Gov.-Cox-FY-24-Budget-Book.pdf",
+      "format": "pdf",
+      "sha256": "bc9b295e353fa56ccab66d5db1c9228574414fd9d4f05abf0223b2458c154992",
+      "bytes": 19189310,
+      "retrieved": "2026-12-12",
+      "pages": 188,
+      "sourceId": "budgets-49-gopb-fy2024"
+    },
+    {
+      "id": "lfa-fy2024",
+      "title": "Budget of the State of Utah and Related Appropriations, Fiscal Years 2023 and 2024 (2023 General Session, including the 2023 First and Second Special Sessions, revised October 2023)",
+      "publisher": "Utah State Legislature, Office of the Legislative Fiscal Analyst",
+      "url": "https://le.utah.gov/interim/2023/pdf/00002644.pdf",
+      "format": "pdf",
+      "sha256": "f410cad0aa75d493a52eaa321b86a5c399291b39071e2910a86d4011d8b34acc",
+      "bytes": 6032685,
+      "retrieved": "2026-12-12",
+      "pages": 576,
+      "sourceId": "budgets-49-lfa-fy2024"
+    },
+    {
+      "id": "release-fy2024-proposed",
+      "title": "Gov. Cox and Lt. Gov. Henderson present major tax cuts, teacher pay raises, family supports and quality of life projects in their proposed FY 24 budget",
+      "publisher": "State of Utah, Office of the Governor",
+      "url": "https://governor.utah.gov/press/gov-cox-and-lt-gov-henderson-present-major-tax-cuts-teacher-pay-raises-family-supports-and-quality-of-life-projects-in-their-proposed-fy-24-budget/",
+      "format": "html",
+      "sha256": "a88922b3f31c6a354ae0cee8ad838d40e61908184656ff4bc93bde6d1885ed7f",
+      "bytes": 97480,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-49-release-fy2024-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2022-12-09",
+      "label": "Governor Cox and Lt. Governor Henderson release their fiscal year 2024 budget recommendations",
+      "status": "held",
+      "receipt": {
+        "doc": "release-fy2024-proposed",
+        "page": null,
+        "pageLabel": "news release",
+        "table": "News release",
+        "row": null,
+        "column": null,
+        "quote": "SOUTH JORDAN (Dec. 9, 2022) – Today, Gov. Spencer J. Cox and Lt. Gov. Deidre Henderson unveiled their full budget recommendations and priorities for fiscal year 2024"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2023-07-01",
+      "label": "Fiscal year 2024 begins (the state fiscal year runs from July 1 through June 30)",
+      "status": "held",
+      "receipt": {
+        "doc": "lfa-fy2024",
+        "page": 568,
+        "pageLabel": "printed page 10-4",
+        "table": "Glossary",
+        "row": null,
+        "column": null,
+        "quote": "The state fiscal year (FY) runs from July 1 through June 30"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-proposed",
+      "fiscalYear": 2024,
+      "stage": "proposed",
+      "stageLabel": "Governor's Budget Recommendations",
+      "role": "budget_year",
+      "columnLabel": "Governor's Recommendation: FY 2024 Total",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "gopb-operating-capital",
+          "basis": "Operating and capital budgets from all sources of funding, including expendable special revenue funds and accounts (state taxes and fees, federal funds, mineral lease revenue, higher education tuition and part of local school property taxes), as the Governor recommends them; transfers to restricted, enterprise, internal service, fiduciary and capital project funds are not included",
+          "value": {
+            "amount": 28371792000,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 70,
+              "pageLabel": "PDF page 70",
+              "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+              "row": "Total",
+              "column": "Governor's Recommendation: FY 2024 Total"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "gopb-operating-capital",
+          "basis": "General Fund operating and capital budgets (ongoing and one-time), as the Governor recommends them; transfers to other funds and accounts are not included",
+          "value": {
+            "amount": 3296054600,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 104,
+              "pageLabel": "PDF page 104",
+              "table": "Table 21: Operating and Capital Budget by Agency and Source",
+              "row": "Total",
+              "column": "FY 2024 Recommended / General Fund"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gf-itf-revenue-estimate",
+          "basis": "Budgeted revenue estimate (Table 3: Comparison of Sources and Uses): the consensus revenue estimate for the General Fund and the Income Tax Fund (the unrestricted state funds, from which the Uniform School Fund is also appropriated) that GOPB and the Legislative Fiscal Analyst agreed in the autumn and the Governor's recommendation is built on. Not only the General Fund: Utah's income tax goes to the Income Tax Fund. An estimate, not actual collections.",
+          "value": {
+            "amount": 11798265000,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 66,
+              "pageLabel": "PDF page 66",
+              "table": "Table 3: Comparison of Sources and Uses",
+              "row": "Revenue Estimate",
+              "column": "Governor's Recommendation: FY 2024 Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1000,
+          "title": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+          "total": {
+            "amount": 28371792000,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 70,
+              "pageLabel": "PDF page 70",
+              "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+              "row": "Total",
+              "column": "Governor's Recommendation: FY 2024 Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-food",
+              "name": "Agriculture and Food",
+              "original": "Agriculture and Food",
+              "amount": 280341000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Agriculture and Food",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-services",
+              "name": "Alcoholic Beverage Services",
+              "original": "Alcoholic Beverage Services",
+              "amount": 86113000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Alcoholic Beverage Services",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 50286000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Attorney General",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 8829000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Auditor",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 7710000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Board of Pardons and Parole",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 609287000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Capital Budget",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 5087000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Capitol Preservation Board",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 320000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Career Service Review Office",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 53555000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Commerce",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 436948000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Corrections",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 201565000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Courts",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 65285000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Cultural and Community Engagement",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 987231000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Debt Service",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "economic-opportunity",
+              "name": "Economic Opportunity",
+              "original": "Economic Opportunity",
+              "amount": 120355000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Economic Opportunity",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 124618000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Environmental Quality",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 10146000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Financial Institutions",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "government-operations",
+              "name": "Government Operations",
+              "original": "Government Operations",
+              "amount": 238745000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Government Operations",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "governor-and-lieutenant-governor",
+              "name": "Governor and Lieutenant Governor",
+              "original": "Governor and Lieutenant Governor",
+              "amount": 167811000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Governor and Lieutenant Governor",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 8005396000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Health and Human Services",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 2743247000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Higher Education",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 18480000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Insurance",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "juvenile-justice-services",
+              "name": "Juvenile Justice Services",
+              "original": "Juvenile Justice Services",
+              "amount": 110390000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Juvenile Justice Services",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 17609000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Labor Commission",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 43122000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Legislature",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 86003000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "National Guard",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 680471000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Natural Resources",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "public-education",
+              "name": "Public Education",
+              "original": "Public Education",
+              "amount": 7723578000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Education",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 489070000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Safety",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 33087000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Public Service Commission",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-fund-office",
+              "name": "School and Inst. Trust Fund Office",
+              "original": "School and Inst. Trust Fund Office",
+              "amount": 3605000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "School and Inst. Trust Fund Office",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-lands-admin",
+              "name": "School and Inst. Trust Lands Admin.",
+              "original": "School and Inst. Trust Lands Admin.",
+              "amount": 23906000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "School and Inst. Trust Lands Admin.",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 120958000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Tax Commission",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 2782100000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Transportation",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 5571000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Treasurer",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "utah-communications-authority",
+              "name": "Utah Communications Authority",
+              "original": "Utah Communications Authority",
+              "amount": 32000000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Utah Communications Authority",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 77809000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Utah Education and Telehealth Network",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 90643000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Veterans and Military Affairs",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 1830516000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 70,
+                "pageLabel": "PDF page 70",
+                "table": "Table 5b: Recommended Operating and Capital Budget (Continued)",
+                "row": "Workforce Services",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1000,
+          "title": "Table 5a: Recommended Operating and Capital Budget",
+          "total": {
+            "amount": 28371792000,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 69,
+              "pageLabel": "printed page 69",
+              "table": "Table 5a: Recommended Operating and Capital Budget",
+              "row": "Total",
+              "column": "Governor's Recommendation: FY 2024 Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 3524281000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "General Fund",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "general-fund-one-time",
+              "name": "General Fund, One-time",
+              "original": "General Fund, One-time",
+              "amount": -228226000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "General Fund, One-time",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "income-tax-fund",
+              "name": "Income Tax Fund",
+              "original": "Income Tax Fund",
+              "amount": 1888702000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Income Tax Fund",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "income-tax-fund-one-time",
+              "name": "Income Tax Fund, One-time",
+              "original": "Income Tax Fund, One-time",
+              "amount": 1330794000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Income Tax Fund, One-time",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "uniform-school-fund",
+              "name": "Uniform School Fund",
+              "original": "Uniform School Fund",
+              "amount": 4354165000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Uniform School Fund",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "uniform-school-fund-one-time",
+              "name": "Uniform School Fund, One-time",
+              "original": "Uniform School Fund, One-time",
+              "amount": 15921000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Uniform School Fund, One-time",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 750244000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transportation Fund",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation-fund-one-time",
+              "name": "Transportation Fund, One-time",
+              "original": "Transportation Fund, One-time",
+              "amount": 863000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transportation Fund, One-time",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "general-fund-restricted",
+              "name": "General Fund Restricted",
+              "original": "General Fund Restricted",
+              "amount": 528207000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "General Fund Restricted",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "education-special-revenue",
+              "name": "Education Special Revenue",
+              "original": "Education Special Revenue",
+              "amount": 746353000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Education Special Revenue",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "local-education-revenue",
+              "name": "Local Education Revenue",
+              "original": "Local Education Revenue",
+              "amount": 1533647000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Local Education Revenue",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation-special-revenue",
+              "name": "Transportation Special Revenue",
+              "original": "Transportation Special Revenue",
+              "amount": 61664000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transportation Special Revenue",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation-fund-restricted",
+              "name": "Transportation Fund Restricted",
+              "original": "Transportation Fund Restricted",
+              "amount": 366000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transportation Fund Restricted",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 7891753000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Federal Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "federal-funds-covid-19",
+              "name": "Federal Funds - COVID-19",
+              "original": "Federal Funds - COVID-19",
+              "amount": 84713000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Federal Funds - COVID-19",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "dedicated-credits",
+              "name": "Dedicated Credits",
+              "original": "Dedicated Credits",
+              "amount": 2111449000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Dedicated Credits",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "federal-mineral-lease",
+              "name": "Federal Mineral Lease",
+              "original": "Federal Mineral Lease",
+              "amount": 62042000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Federal Mineral Lease",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 272450000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Special Revenue",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "private-purpose-trust-funds",
+              "name": "Private Purpose Trust Funds",
+              "original": "Private Purpose Trust Funds",
+              "amount": 5051000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Private Purpose Trust Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "other-trust-and-agency-funds",
+              "name": "Other Trust and Agency Funds",
+              "original": "Other Trust and Agency Funds",
+              "amount": 3000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Other Trust and Agency Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "capital-project-funds",
+              "name": "Capital Project Funds",
+              "original": "Capital Project Funds",
+              "amount": 315968000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Capital Project Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transportation-investment-fund",
+              "name": "Transportation Investment Fund",
+              "original": "Transportation Investment Fund",
+              "amount": 1496805000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transportation Investment Fund",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internal Service Funds",
+              "amount": 995000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Internal Service Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Enterprise Funds",
+              "amount": 223676000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Enterprise Funds",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 939554000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Transfers",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 15547000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Other Financing Sources",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "pass-through",
+              "name": "Pass-through",
+              "original": "Pass-through",
+              "amount": 2729000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Pass-through",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "beginning-balance",
+              "name": "Beginning Balance",
+              "original": "Beginning Balance",
+              "amount": 2085632000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Beginning Balance",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "closing-balance",
+              "name": "Closing Balance",
+              "original": "Closing Balance",
+              "amount": -1641735000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Closing Balance",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            },
+            {
+              "key": "lapsing-balance",
+              "name": "Lapsing Balance",
+              "original": "Lapsing Balance",
+              "amount": -1818000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 69,
+                "pageLabel": "printed page 69",
+                "table": "Table 5a: Recommended Operating and Capital Budget",
+                "row": "Lapsing Balance",
+                "column": "Governor's Recommendation: FY 2024 Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "gopb-operating-capital",
+          "precision": 1,
+          "title": "Table 21: Operating and Capital Budget by Agency and Source",
+          "total": {
+            "amount": 3296054600,
+            "receipt": {
+              "doc": "gopb-fy2024",
+              "page": 104,
+              "pageLabel": "PDF page 104",
+              "table": "Table 21: Operating and Capital Budget by Agency and Source",
+              "row": "Total",
+              "column": "FY 2024 Recommended / General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-food",
+              "name": "Agriculture and Food",
+              "original": "Agriculture and Food",
+              "amount": 238799000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Agriculture and Food",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 30891100,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Attorney General",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 4985200,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Auditor",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 7708100,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Board of Pardons and Parole",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 124798100,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Capital Budget",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 4413100,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Capitol Preservation Board",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 320400,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Career Service Review Office",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 600,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Commerce",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 429467200,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Corrections",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 114635800,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 101,
+                "pageLabel": "printed page 101",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Courts",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 52994400,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Cultural and Community Engagement",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 592309200,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Debt Service",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "economic-opportunity",
+              "name": "Economic Opportunity",
+              "original": "Economic Opportunity",
+              "amount": 85485600,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Economic Opportunity",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 21630500,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Environmental Quality",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "government-operations",
+              "name": "Government Operations",
+              "original": "Government Operations",
+              "amount": 166829500,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Government Operations",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "governor-and-lieutenant-governor",
+              "name": "Governor and Lieutenant Governor",
+              "original": "Governor and Lieutenant Governor",
+              "amount": 97941400,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Governor and Lieutenant Governor",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 648893700,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Health and Human Services",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 17000,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Insurance",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 8115500,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 102,
+                "pageLabel": "PDF page 102",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Labor Commission",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 42857300,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Legislature",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 12724500,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "National Guard",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 196411900,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Natural Resources",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "public-education",
+              "name": "Public Education",
+              "original": "Public Education",
+              "amount": 8728800,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Public Education",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 164986700,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Public Safety",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 34448500,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Tax Commission",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 73627700,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Transportation",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 1285300,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 103,
+                "pageLabel": "printed page 103",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Treasurer",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 885900,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 104,
+                "pageLabel": "PDF page 104",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Utah Education and Telehealth Network",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 6852900,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 104,
+                "pageLabel": "PDF page 104",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Veterans and Military Affairs",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 123009700,
+              "receipt": {
+                "doc": "gopb-fy2024",
+                "page": 104,
+                "pageLabel": "PDF page 104",
+                "table": "Table 21: Operating and Capital Budget by Agency and Source",
+                "row": "Workforce Services",
+                "column": "FY 2024 Recommended / General Fund"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The revenue figure is the budgeted revenue estimate for the General Fund and Income Tax Fund together, recorded under the general-fund scope; it is wider than the General Fund spending figure.",
+        "The book prints no FTE table."
+      ]
+    },
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Appropriated (Legislature)",
+      "role": "budget_year",
+      "columnLabel": "FY 2024 Appropriated",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "lfa-operating-capital",
+          "basis": "Operating and capital budgets including expendable funds and accounts, from all sources of finance, as the Legislature appropriated them; appropriations to proprietary, fiduciary and capital project funds and transfers among funds and accounts are eliminated (LFA's state budget)",
+          "value": {
+            "amount": 29410428000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 32,
+              "pageLabel": "printed page 1-14",
+              "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+              "row": "Total",
+              "column": "FY 2024 Appropriated"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "lfa-operating-capital",
+          "basis": "General Fund (ongoing and one-time) appropriated to operating and capital budgets (LFA's subtotal before enterprise, internal service and transfer appropriations)",
+          "value": {
+            "amount": 3287984000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 36,
+              "pageLabel": "printed page 1-18",
+              "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+              "row": "Subtotal, Operating and Capital",
+              "column": "FY 2024 Appropriated"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "gf-itf-revenue-estimate",
+          "basis": "Budgeted revenue estimate (Table 11 - Comparison of Sources and Uses, FY 2023 - FY 2024): the revenue estimate for the General Fund and the Income Tax Fund (the unrestricted state funds, from which the Uniform School Fund is also appropriated) that the enacted budget is balanced on: the consensus estimate adjusted for the session's revenue legislation and net of set-asides (LFA's Table 7). Not only the General Fund: Utah's income tax goes to the Income Tax Fund. An estimate, not actual collections.",
+          "value": {
+            "amount": 11266960000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 43,
+              "pageLabel": "printed page 1-25",
+              "table": "Table 11 - Comparison of Sources and Uses, FY 2023 - FY 2024",
+              "row": "Revenue Estimates (from Table 7)",
+              "column": "FY 2024 Appropriated"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "lfa-operating-capital",
+          "precision": 1000,
+          "title": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+          "total": {
+            "amount": 29410428000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 32,
+              "pageLabel": "printed page 1-14",
+              "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+              "row": "Total",
+              "column": "FY 2024 Appropriated"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 3769792000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "General Fund",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "general-fund-one-time",
+              "name": "General Fund, One‐time",
+              "original": "General Fund, One‐time",
+              "amount": -481808000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "General Fund, One‐time",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "income-tax-fund",
+              "name": "Income Tax Fund",
+              "original": "Income Tax Fund",
+              "amount": 1714071000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Income Tax Fund",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "income-tax-fund-one-time",
+              "name": "Income Tax Fund, One‐time",
+              "original": "Income Tax Fund, One‐time",
+              "amount": 1749218000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Income Tax Fund, One‐time",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "uniform-school-fund",
+              "name": "Uniform School Fund",
+              "original": "Uniform School Fund",
+              "amount": 4433388000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Uniform School Fund",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "uniform-school-fund-one-time",
+              "name": "Uniform School Fund, One‐time",
+              "original": "Uniform School Fund, One‐time",
+              "amount": -96155000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Uniform School Fund, One‐time",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation-fund",
+              "name": "Transportation Fund",
+              "original": "Transportation Fund",
+              "amount": 769620000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation Fund",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation-fund-one-time",
+              "name": "Transportation Fund, One‐time",
+              "original": "Transportation Fund, One‐time",
+              "amount": -6008000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation Fund, One‐time",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "general-fund-restricted",
+              "name": "General Fund Restricted",
+              "original": "General Fund Restricted",
+              "amount": 882287000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "General Fund Restricted",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "education-special-revenue",
+              "name": "Education Special Revenue",
+              "original": "Education Special Revenue",
+              "amount": 806126000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Education Special Revenue",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "local-education-revenue",
+              "name": "Local Education Revenue",
+              "original": "Local Education Revenue",
+              "amount": 1660647000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Local Education Revenue",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "income-tax-fund-restricted",
+              "name": "Income Tax Fund Restricted",
+              "original": "Income Tax Fund Restricted",
+              "amount": 878000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Income Tax Fund Restricted",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation-special-revenue",
+              "name": "Transportation Special Revenue",
+              "original": "Transportation Special Revenue",
+              "amount": 61289000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation Special Revenue",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation-fund-restricted",
+              "name": "Transportation Fund Restricted",
+              "original": "Transportation Fund Restricted",
+              "amount": 366000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation Fund Restricted",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 8058252000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Federal Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "federal-funds-arpa",
+              "name": "Federal Funds ‐ ARPA",
+              "original": "Federal Funds ‐ ARPA",
+              "amount": 140000000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Federal Funds ‐ ARPA",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "federal-funds-cares-act",
+              "name": "Federal Funds ‐ CARES Act",
+              "original": "Federal Funds ‐ CARES Act",
+              "amount": 26333000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Federal Funds ‐ CARES Act",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "dedicated-credits",
+              "name": "Dedicated Credits",
+              "original": "Dedicated Credits",
+              "amount": 2073141000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Dedicated Credits",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "federal-mineral-lease",
+              "name": "Federal Mineral Lease",
+              "original": "Federal Mineral Lease",
+              "amount": 62080000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Federal Mineral Lease",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 294052000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Special Revenue",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "private-purpose-trust-funds",
+              "name": "Private Purpose Trust Funds",
+              "original": "Private Purpose Trust Funds",
+              "amount": 5167000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Private Purpose Trust Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "other-trust-and-agency-funds",
+              "name": "Other Trust and Agency Funds",
+              "original": "Other Trust and Agency Funds",
+              "amount": 167000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Other Trust and Agency Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "capital-project-funds",
+              "name": "Capital Project Funds",
+              "original": "Capital Project Funds",
+              "amount": 448163000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Capital Project Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation-investment-fund",
+              "name": "Transportation Investment Fund",
+              "original": "Transportation Investment Fund",
+              "amount": 1497705000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation Investment Fund",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internal Service Funds",
+              "amount": 995000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Internal Service Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "enterprise-funds",
+              "name": "Enterprise Funds",
+              "original": "Enterprise Funds",
+              "amount": 224319000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Enterprise Funds",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transfers",
+              "name": "Transfers",
+              "original": "Transfers",
+              "amount": 832034000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transfers",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 20004000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Other Financing Sources",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "pass-through",
+              "name": "Pass‐through",
+              "original": "Pass‐through",
+              "amount": 2546000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Pass‐through",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "beginning-balance",
+              "name": "Beginning Balance",
+              "original": "Beginning Balance",
+              "amount": 2840479000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Beginning Balance",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "closing-balance",
+              "name": "Closing Balance",
+              "original": "Closing Balance",
+              "amount": -2377157000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Closing Balance",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "lapsing-balance",
+              "name": "Lapsing Balance",
+              "original": "Lapsing Balance",
+              "amount": -1563000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 32,
+                "pageLabel": "printed page 1-14",
+                "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Lapsing Balance",
+                "column": "FY 2024 Appropriated"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-program",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "lfa-operating-capital",
+          "precision": 1000,
+          "title": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+          "total": {
+            "amount": 29410428000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 33,
+              "pageLabel": "printed page 1-15",
+              "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+              "row": "Total",
+              "column": "FY 2024 Appropriated"
+            }
+          },
+          "lines": [
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 176139000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Elected Officials",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "adult-corrections-and-bd-of-pardons",
+              "name": "Adult Corrections and Bd of Pardons",
+              "original": "Adult Corrections & Bd of Pardons",
+              "amount": 487652000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Adult Corrections & Bd of Pardons",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 207947000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Courts",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 535319000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Public Safety",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 2991391000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Transportation",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "other-capital-budgets",
+              "name": "Other Capital Budgets",
+              "original": "Other Capital Budgets",
+              "amount": 454514000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Other Capital Budgets",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 1166198000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Debt Service",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "admin-and-tech-services",
+              "name": "Admin and Tech Services",
+              "original": "Admin & Tech Services",
+              "amount": 207957000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Admin & Tech Services",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural & Community Engagement",
+              "amount": 62177000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Cultural & Community Engagement",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "business-economic-dev-and-labor",
+              "name": "Business, Economic Dev and Labor",
+              "original": "Business, Economic Dev & Labor",
+              "amount": 610911000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Business, Economic Dev & Labor",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-heath-and-human-svcs",
+              "name": "Soc Svcs ‐ Heath and Human Svcs",
+              "original": "Soc Svcs ‐ Heath & Human Svcs",
+              "amount": 8293180000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Heath & Human Svcs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-human-svcs-youth-corr",
+              "name": "Soc Svcs ‐ Human Svcs, Youth Corr",
+              "original": "Soc Svcs ‐ Human Svcs, Youth Corr",
+              "amount": 106699000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Human Svcs, Youth Corr",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-workforce-and-rehab-svcs",
+              "name": "Soc Svcs ‐ Workforce and Rehab Svcs",
+              "original": "Soc Svcs ‐ Workforce & Rehab Svcs",
+              "amount": 1867099000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Workforce & Rehab Svcs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-state-administration",
+              "name": "Higher Ed ‐ State Administration",
+              "original": "Higher Ed ‐ State Administration",
+              "amount": 93479000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ State Administration",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-colleges-and-univ",
+              "name": "Higher Ed ‐ Colleges and Univ.",
+              "original": "Higher Ed ‐ Colleges & Univ.",
+              "amount": 2611437000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Colleges & Univ.",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-applied-tech-college",
+              "name": "Higher Ed ‐ Applied Tech College",
+              "original": "Higher Ed ‐ Applied Tech College",
+              "amount": 163040000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Applied Tech College",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-utah-ed-network",
+              "name": "Higher Ed ‐ Utah Ed Network",
+              "original": "Higher Ed ‐ Utah Ed Network",
+              "amount": 60257000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Utah Ed Network",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-buildings",
+              "name": "Higher Ed ‐ Buildings",
+              "original": "Higher Ed ‐ Buildings",
+              "amount": 260477000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Buildings",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "natural-resources-and-energy-dev",
+              "name": "Natural Resources and Energy Dev",
+              "original": "Natural Resources & Energy Dev",
+              "amount": 759746000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Natural Resources & Energy Dev",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "ag-env-qual-and-public-lands",
+              "name": "Ag, Env Qual, and Public Lands",
+              "original": "Ag, Env Qual, & Public Lands",
+              "amount": 354765000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Ag, Env Qual, & Public Lands",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-ed-state-admin-and-agencies",
+              "name": "Public Ed ‐ State Admin and Agencies",
+              "original": "Public Ed ‐ State Admin & Agencies",
+              "amount": 1060533000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Public Ed ‐ State Admin & Agencies",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-ed-min-school-program",
+              "name": "Public Ed ‐ Min School Program",
+              "original": "Public Ed ‐ Min School Program",
+              "amount": 6607163000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Public Ed ‐ Min School Program",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-ed-school-building-prog",
+              "name": "Public Ed ‐ School Building Prog.",
+              "original": "Public Ed ‐ School Building Prog.",
+              "amount": 33250000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Public Ed ‐ School Building Prog.",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "cap-pres-bd-dhrm-and-career-svc",
+              "name": "Cap Pres Bd, DHRM, and Career Svc",
+              "original": "Cap Pres Bd, DHRM, & Career Svc",
+              "amount": 6949000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Cap Pres Bd, DHRM, & Career Svc",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "natl-guard-and-veterans-affairs",
+              "name": "Nat'l Guard and Veterans' Affairs",
+              "original": "Nat'l Guard & Veterans' Affairs",
+              "amount": 179517000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Nat'l Guard & Veterans' Affairs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 52636000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 33,
+                "pageLabel": "printed page 1-15",
+                "table": "Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+                "row": "Legislature",
+                "column": "FY 2024 Appropriated"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "lfa-operating-capital",
+          "precision": 1000,
+          "title": "Agencies (whole dollars), from each appropriations subcommittee's Operating and Capital Budget including Expendable Funds and Accounts; total from Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+          "total": {
+            "amount": 29410428000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 32,
+              "pageLabel": "printed page 1-14",
+              "table": "Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024",
+              "row": "Total",
+              "column": "FY 2024 Appropriated"
+            }
+          },
+          "lines": [
+            {
+              "key": "alcoholic-beverage-services",
+              "name": "Alcoholic Beverage Services",
+              "original": "Alcoholic Beverage Services",
+              "amount": 86882800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Alcoholic Beverage Services",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "commerce",
+              "name": "Commerce",
+              "original": "Commerce",
+              "amount": 55073200,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Commerce",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "governors-office-of-economic-opportunity",
+              "name": "Governor's Office of Economic Opportunity",
+              "original": "Governor's Office of Economic Opportunity",
+              "amount": 263458800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Governor's Office of Economic Opportunity",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 9875000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Financial Institutions",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural and Community Engagement",
+              "amount": 62176600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Cultural and Community Engagement",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "insurance",
+              "name": "Insurance",
+              "original": "Insurance",
+              "amount": 27233900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Insurance",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "labor-commission",
+              "name": "Labor Commission",
+              "original": "Labor Commission",
+              "amount": 17207100,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Labor Commission",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 30101900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Public Service Commission",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "tax-commission",
+              "name": "Tax Commission",
+              "original": "Tax Commission",
+              "amount": 121078700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 72,
+                "pageLabel": "printed page 2-18",
+                "table": "Business, Economic Development, and Labor Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Tax Commission",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 66011400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Attorney General",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "board-of-pardons-and-parole",
+              "name": "Board of Pardons and Parole",
+              "original": "Board of Pardons and Parole",
+              "amount": 7684700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Board of Pardons and Parole",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 479967500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Corrections",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 207946500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Courts",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "governors-office",
+              "name": "Governor's Office",
+              "original": "Governor's Office",
+              "amount": 131119800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Governor's Office",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "juvenile-justice-services",
+              "name": "Juvenile Justice Services",
+              "original": "Juvenile Justice Services",
+              "amount": 106698600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Juvenile Justice Services",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "office-of-the-state-auditor",
+              "name": "Office of the State Auditor",
+              "original": "Office of the State Auditor",
+              "amount": 8498100,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Office of the State Auditor",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 500299100,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Public Safety",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 5536800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "State Treasurer",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-communications-authority",
+              "name": "Utah Communications Authority",
+              "original": "Utah Communications Authority",
+              "amount": 32000000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 148,
+                "pageLabel": "printed page 3-18",
+                "table": "Executive Offices and Criminal Justice Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah Communications Authority",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "university-of-utah",
+              "name": "University of Utah",
+              "original": "University of Utah",
+              "amount": 1011889500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "University of Utah",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-state-university",
+              "name": "Utah State University",
+              "original": "Utah State University",
+              "amount": 512447400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah State University",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "weber-state-university",
+              "name": "Weber State University",
+              "original": "Weber State University",
+              "amount": 238327700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Weber State University",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "southern-utah-university",
+              "name": "Southern Utah University",
+              "original": "Southern Utah University",
+              "amount": 129043800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Southern Utah University",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-valley-university",
+              "name": "Utah Valley University",
+              "original": "Utah Valley University",
+              "amount": 344392300,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah Valley University",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "snow-college",
+              "name": "Snow College",
+              "original": "Snow College",
+              "amount": 61250700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Snow College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-tech-university",
+              "name": "Utah Tech University",
+              "original": "Utah Tech University",
+              "amount": 103112800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah Tech University",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "salt-lake-community-college",
+              "name": "Salt Lake Community College",
+              "original": "Salt Lake Community College",
+              "amount": 210972900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Salt Lake Community College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-board-of-higher-education",
+              "name": "Utah Board of Higher Education",
+              "original": "Utah Board of Higher Education",
+              "amount": 93479400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah Board of Higher Education",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "bridgerland-technical-college",
+              "name": "Bridgerland Technical College",
+              "original": "Bridgerland Technical College",
+              "amount": 24630100,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Bridgerland Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "davis-technical-college",
+              "name": "Davis Technical College",
+              "original": "Davis Technical College",
+              "amount": 29465300,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Davis Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "dixie-technical-college",
+              "name": "Dixie Technical College",
+              "original": "Dixie Technical College",
+              "amount": 20968600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Dixie Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "mountainland-technical-college",
+              "name": "Mountainland Technical College",
+              "original": "Mountainland Technical College",
+              "amount": 29437300,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Mountainland Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "ogden-weber-technical-college",
+              "name": "Ogden‐Weber Technical College",
+              "original": "Ogden‐Weber Technical College",
+              "amount": 26232700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Ogden‐Weber Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "southwest-technical-college",
+              "name": "Southwest Technical College",
+              "original": "Southwest Technical College",
+              "amount": 9551000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Southwest Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "tooele-technical-college",
+              "name": "Tooele Technical College",
+              "original": "Tooele Technical College",
+              "amount": 8815800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Tooele Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "uintah-basin-technical-college",
+              "name": "Uintah Basin Technical College",
+              "original": "Uintah Basin Technical College",
+              "amount": 13938900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 220,
+                "pageLabel": "printed page 4-18",
+                "table": "Higher Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Uintah Basin Technical College",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "department-of-government-operations",
+              "name": "Department of Government Operations",
+              "original": "Department of Government Operations",
+              "amount": 143675400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Department of Government Operations",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 714990600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Capital Budget",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 1166198200,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Debt Service",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3024426000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Transportation",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "career-service-review-office",
+              "name": "Career Service Review Office",
+              "original": "Career Service Review Office",
+              "amount": 320700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Career Service Review Office",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-education-and-telehealth-network",
+              "name": "Utah Education and Telehealth Network",
+              "original": "Utah Education and Telehealth Network",
+              "amount": 60256500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 285,
+                "pageLabel": "printed page 5-15",
+                "table": "Infrastructure and General Government Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah Education and Telehealth Network",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 196459800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 354,
+                "pageLabel": "printed page 6-20",
+                "table": "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Agriculture",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 116957000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 354,
+                "pageLabel": "printed page 6-20",
+                "table": "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Environmental Quality",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 777255800,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 354,
+                "pageLabel": "printed page 6-20",
+                "table": "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Natural Resources",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "school-and-inst-trust-lands",
+              "name": "School and Inst Trust Lands",
+              "original": "School and Inst Trust Lands",
+              "amount": 23837700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 354,
+                "pageLabel": "printed page 6-20",
+                "table": "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "School and Inst Trust Lands",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "minimum-school-program",
+              "name": "Minimum School Program",
+              "original": "Minimum School Program",
+              "amount": 6607162900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 428,
+                "pageLabel": "printed page 7-18",
+                "table": "Public Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Minimum School Program",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "school-building-program",
+              "name": "School Building Program",
+              "original": "School Building Program",
+              "amount": 33249700,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 428,
+                "pageLabel": "printed page 7-18",
+                "table": "Public Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "School Building Program",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "state-board-of-education",
+              "name": "State Board of Education",
+              "original": "State Board of Education",
+              "amount": 1056962400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 428,
+                "pageLabel": "printed page 7-18",
+                "table": "Public Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "State Board of Education",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "school-and-institutional-trust-fund-office",
+              "name": "School and Institutional Trust Fund Office",
+              "original": "School and Institutional Trust Fund Office",
+              "amount": 3570500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 428,
+                "pageLabel": "printed page 7-18",
+                "table": "Public Education Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "School and Institutional Trust Fund Office",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "workforce-services",
+              "name": "Workforce Services",
+              "original": "Workforce Services",
+              "amount": 1867098600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 482,
+                "pageLabel": "printed page 8-20",
+                "table": "Social Services Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Workforce Services",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "department-of-health-and-human-services",
+              "name": "Department of Health and Human Services",
+              "original": "Department of Health and Human Services",
+              "amount": 8293179600,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 482,
+                "pageLabel": "printed page 8-20",
+                "table": "Social Services Appropriations Subcommittee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Department of Health and Human Services",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "capitol-preservation-board",
+              "name": "Capitol Preservation Board",
+              "original": "Capitol Preservation Board",
+              "amount": 5866900,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 545,
+                "pageLabel": "printed page 9-11",
+                "table": "Executive Appropriations Committee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Capitol Preservation Board",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 52636200,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 545,
+                "pageLabel": "printed page 9-11",
+                "table": "Executive Appropriations Committee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Legislature",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "utah-national-guard",
+              "name": "Utah National Guard",
+              "original": "Utah National Guard",
+              "amount": 84721500,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 545,
+                "pageLabel": "printed page 9-11",
+                "table": "Executive Appropriations Committee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Utah National Guard",
+                "column": "2024 Appropriated"
+              }
+            },
+            {
+              "key": "veterans-and-military-affairs",
+              "name": "Veterans and Military Affairs",
+              "original": "Veterans and Military Affairs",
+              "amount": 94795400,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 545,
+                "pageLabel": "printed page 9-11",
+                "table": "Executive Appropriations Committee: Operating and Capital Budget including Expendable Funds and Accounts",
+                "row": "Veterans and Military Affairs",
+                "column": "2024 Appropriated"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-program",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "lfa-operating-capital",
+          "precision": 1000,
+          "title": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+          "total": {
+            "amount": 3287984000,
+            "receipt": {
+              "doc": "lfa-fy2024",
+              "page": 36,
+              "pageLabel": "printed page 1-18",
+              "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+              "row": "Subtotal, Operating and Capital",
+              "column": "FY 2024 Appropriated"
+            }
+          },
+          "lines": [
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 86949000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Elected Officials",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "adult-corrections-and-bd-of-pardons",
+              "name": "Adult Corrections and Bd of Pardons",
+              "original": "Adult Corrections & Bd of Pardons",
+              "amount": 429650000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Adult Corrections & Bd of Pardons",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "courts",
+              "name": "Courts",
+              "original": "Courts",
+              "amount": 180240000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Courts",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 186554000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Public Safety",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 229605000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Transportation",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "other-capital-budgets",
+              "name": "Other Capital Budgets",
+              "original": "Other Capital Budgets",
+              "amount": 136842000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Other Capital Budgets",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 35309000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Debt Service",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "admin-and-tech-services",
+              "name": "Admin and Tech Services",
+              "original": "Admin & Tech Services",
+              "amount": 70256000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Admin & Tech Services",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "cultural-and-community-engagement",
+              "name": "Cultural and Community Engagement",
+              "original": "Cultural & Community Engagement",
+              "amount": 44981000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Cultural & Community Engagement",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "business-economic-dev-and-labor",
+              "name": "Business, Economic Dev and Labor",
+              "original": "Business, Economic Dev & Labor",
+              "amount": 230316000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Business, Economic Dev & Labor",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-heath-and-human-svcs",
+              "name": "Soc Svcs ‐ Heath and Human Svcs",
+              "original": "Soc Svcs ‐ Heath & Human Svcs",
+              "amount": 731100000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Heath & Human Svcs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-human-svcs-and-youth-corr",
+              "name": "Soc Svcs ‐ Human Svcs and Youth Corr",
+              "original": "Soc Svcs ‐ Human Svcs & Youth Corr",
+              "amount": 102747000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Human Svcs & Youth Corr",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "soc-svcs-workforce-and-rehab-svcs",
+              "name": "Soc Svcs ‐ Workforce and Rehab Svcs",
+              "original": "Soc Svcs ‐ Workforce & Rehab Svcs",
+              "amount": 178004000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Soc Svcs ‐ Workforce & Rehab Svcs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-state-administration",
+              "name": "Higher Ed ‐ State Administration",
+              "original": "Higher Ed ‐ State Administration",
+              "amount": 3141000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ State Administration",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-colleges-and-universities",
+              "name": "Higher Ed ‐ Colleges and Universities",
+              "original": "Higher Ed ‐ Colleges & Universities",
+              "amount": 273466000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Colleges & Universities",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-applied-tech-college",
+              "name": "Higher Ed ‐ Applied Tech College",
+              "original": "Higher Ed ‐ Applied Tech College",
+              "amount": 6944000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Applied Tech College",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-utah-ed-network",
+              "name": "Higher Ed ‐ Utah Ed Network",
+              "original": "Higher Ed ‐ Utah Ed Network",
+              "amount": 881000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Utah Ed Network",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "higher-ed-buildings",
+              "name": "Higher Ed ‐ Buildings",
+              "original": "Higher Ed ‐ Buildings",
+              "amount": 5300000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Higher Ed ‐ Buildings",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "natural-resources-and-energy-dev",
+              "name": "Natural Resources and Energy Dev",
+              "original": "Natural Resources & Energy Dev",
+              "amount": 206600000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Natural Resources & Energy Dev",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "agriculture-env-qual-and-public-lands",
+              "name": "Agriculture, Env Qual, and Public Lands",
+              "original": "Agriculture, Env Qual, & Public Lands",
+              "amount": 55649000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Agriculture, Env Qual, & Public Lands",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "public-ed-state-admin-and-agencies",
+              "name": "Public Ed ‐ State Admin and Agencies",
+              "original": "Public Ed ‐ State Admin & Agencies",
+              "amount": 8758000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Public Ed ‐ State Admin & Agencies",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "cap-pres-bd-dhrm-and-career-svc",
+              "name": "Cap Pres Bd, DHRM, and Career Svc",
+              "original": "Cap Pres Bd, DHRM, and Career Svc",
+              "amount": 6260000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Cap Pres Bd, DHRM, and Career Svc",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "national-guard-and-veterans-affairs",
+              "name": "National Guard and Veterans' Affairs",
+              "original": "National Guard & Veterans' Affairs",
+              "amount": 26074000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "National Guard & Veterans' Affairs",
+                "column": "FY 2024 Appropriated"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 52359000,
+              "receipt": {
+                "doc": "lfa-fy2024",
+                "page": 36,
+                "pageLabel": "printed page 1-18",
+                "table": "Table 5 - General Fund Appropriations, FY 2023 - FY 2024",
+                "row": "Legislature",
+                "column": "FY 2024 Appropriated"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Line-item vetoes are already out of these figures: LFA's Statewide Summary lists the Governor's vetoes of items in S.B. 3, \"Appropriations Adjustments\", and H.B. 8, and its appropriation detail reverses each in a \"Vetoed\" row. Nothing is subtracted.",
+        "Includes appropriations made in later special sessions (the 2023 First and Second Special Sessions): LFA's report, revised October 2023, covers them.",
+        "Vetoes checked in LFA's appropriation detail: S.B. 105 and S.B. 178 (S.B. 3 items 174, 177) reversed as Vetoed (PDF page 192); H.B. 223 (S.B. 3 item 514) reversed as Vetoed (PDF page 193); S.B. 145 (S.B. 3 item 401) reversed as Vetoed (PDF page 260); S.B. 105 (S.B. 3 item 255) reversed as Vetoed (PDF page 321); H.B. 184 (S.B. 3 item 422) reversed as Vetoed (PDF page 393); H.B. 138 (S.B. 3 item 465) reversed as Vetoed (PDF page 454).",
+        "Supplemental appropriations for the year, made in the next session, are not included: the next report prints them in its \"Supplemental\" and \"Revised\" columns, which are not read.",
+        "Positions are not recorded: LFA prints budgeted FTE only by subcommittee and agency, with no statewide total.",
+        "The revenue figure is the budgeted revenue estimate for the General Fund and Income Tax Fund together, recorded under the general-fund scope; it is wider than the General Fund spending figure."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-proposed-all-funds-by-agency",
+      "description": "fy2024-proposed: the 38 lines of \"Table 5b: Recommended Operating and Capital Budget (Continued)\" add up to its stated total of 28,371,792,000 (within the book's rounding, 19,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-all-funds-by-agency",
+      "description": "fy2024-proposed: the total of \"Table 5b: Recommended Operating and Capital Budget (Continued)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-all-funds-by-source",
+      "description": "fy2024-proposed: the 30 lines of \"Table 5a: Recommended Operating and Capital Budget\" add up to its stated total of 28,371,792,000 (within the book's rounding, 15,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-all-funds-by-source",
+      "description": "fy2024-proposed: the total of \"Table 5a: Recommended Operating and Capital Budget\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-general-fund-by-agency",
+      "description": "fy2024-proposed: the 30 lines of \"Table 21: Operating and Capital Budget by Agency and Source\" add up to its stated total of 3,296,054,600 (within the book's rounding, 15.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-general-fund-by-agency",
+      "description": "fy2024-proposed: the total of \"Table 21: Operating and Capital Budget by Agency and Source\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-proposed-spending",
+      "description": "fy2024-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-proposed",
+      "description": "fy2024-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-proposed",
+      "description": "fy2024-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-source",
+      "description": "fy2024-adopted: the 32 lines of \"Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" add up to its stated total of 29,410,428,000 (within the book's rounding, 16,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-source",
+      "description": "fy2024-adopted: the total of \"Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-program",
+      "description": "fy2024-adopted: the 26 lines of \"Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" add up to its stated total of 29,410,428,000 (within the book's rounding, 13,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-program",
+      "description": "fy2024-adopted: the total of \"Table 2b - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-agency",
+      "description": "fy2024-adopted: the 56 lines of \"Agencies (whole dollars), from each appropriations subcommittee's Operating and Capital Budget including Expendable Funds and Accounts; total from Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" add up to its stated total of 29,410,428,000 (within the book's rounding, 28,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-agency",
+      "description": "fy2024-adopted: the total of \"Agencies (whole dollars), from each appropriations subcommittee's Operating and Capital Budget including Expendable Funds and Accounts; total from Table 2a - Operating and Capital Budgets Including Expendable Funds, FY 2023 - FY 2024\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-by-program",
+      "description": "fy2024-adopted: the 24 lines of \"Table 5 - General Fund Appropriations, FY 2023 - FY 2024\" add up to its stated total of 3,287,984,000 (within the book's rounding, 12,500)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-by-program",
+      "description": "fy2024-adopted: the total of \"Table 5 - General Fund Appropriations, FY 2023 - FY 2024\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "4ee46abb02c7364a0fda69c8f9a5890c2dbf99f7d366592356dedb88deb56325"
+    }
+  ],
+  "notes": [
+    "Utah budgets one year at a time. The proposal is the Governor's budget recommendations (Governor's Office of Planning and Budget); the adopted budget is the Legislature's appropriations for the year as the Office of the Legislative Fiscal Analyst reports them after the general session.",
+    "The Governor's operating and capital budget and LFA's state budget are both operating and capital budgets including expendable funds from all sources, but they are separate books and are not compared figure by figure.",
+    "No dated source for the Governor's signature of the 2023 General Session's appropriations acts was found on governor.utah.gov, so the cycle has no adoption date."
+  ]
+}
