@@ -653,21 +653,33 @@ function yearNotes(c: Context, series: Series): ChartNote[] {
       if (kind === series) add(u.note, r.fiscalYear);
     }
   }
-  return mergeRevisions([...byText])
+  // A note on nearly every earlier year describes the place, not a break in the line (Nashville's
+  // schools): it stays in the records and off the chart.
+  const earlier = c.records.filter((r) => r.fiscalYear < c.latest.fiscalYear).length;
+  const breaks = [...byText].filter(
+    ([, years]) => earlier < 5 || years.length < Math.max(5, earlier * 0.75),
+  );
+  return mergeRevisions(breaks, series)
     .map(([text, years]) => ({ years, html: noteHtml(text) }))
     .sort((a, b) => (a.years[0] ?? 0) - (b.years[0] ?? 0));
 }
 
 const REVISED =
-  /^Census revised this figure in (?:the )?(.+?) \(retrieved [^)]*\) \((general (?:expenditure|revenue)) (\$[\d,]+)\)\./;
+  /^Census revised this figure in (?:the )?(.+?) \(retrieved [^)]*\) \(((?:(?:general (?:expenditure|revenue)|debt outstanding) \$[\d,]+(?:, )?)+)\)\./;
+const MEASURE = /(general (?:expenditure|revenue)|debt outstanding) (\$[\d,]+)/g;
 
 /**
  * Census's later revisions, one note a year with the same words, as one note: "Census later
  * revised these years' general expenditure in its GS00LOCALFIN time series: $107.5 billion
  * (2017), …". Each year's own figure stays in it.
  */
-function mergeRevisions(notes: [string, number[]][]): [string, number[]][] {
-  const revised = new Map<string, { series: string; items: { year: number; amount: string }[] }>();
+function mergeRevisions(notes: [string, number[]][], series: Series): [string, number[]][] {
+  const measureOf: Record<Series, string> = {
+    spending: "general expenditure",
+    revenue: "general revenue",
+    debt: "debt outstanding",
+  };
+  const revised = new Map<string, { source: string; items: { year: number; amount: string }[] }>();
   const rest: [string, number[]][] = [];
   for (const [text, years] of notes) {
     const m = REVISED.exec(text);
@@ -676,22 +688,26 @@ function mergeRevisions(notes: [string, number[]][]): [string, number[]][] {
       rest.push([text, years]);
       continue;
     }
-    const [, named = "", measure = "", amount = ""] = m;
+    const [, named = "", figures = ""] = m;
     // "GS00LOCALFIN time series on data.census.gov": the table's code means nothing to a reader.
-    const series = named.replace(/^[A-Z0-9]{6,} /, "");
-    const entry = revised.get(measure) ?? { series, items: [] };
-    entry.items.push({ year, amount });
-    revised.set(measure, entry);
+    const source = named.replace(/^[A-Z0-9]{6,} /, "");
+    for (const [, measure = "", amount = ""] of figures.matchAll(MEASURE)) {
+      // Each chart lists only its own measure's revision.
+      if (measure !== measureOf[series]) continue;
+      const entry = revised.get(measure) ?? { source, items: [] };
+      entry.items.push({ year, amount });
+      revised.set(measure, entry);
+    }
   }
-  const merged = [...revised].map(([measure, { series, items }]): [string, number[]] => {
+  const merged = [...revised].map(([measure, { source, items }]): [string, number[]] => {
     const sorted = items.sort((a, b) => a.year - b.year);
     const amounts = sorted.map(
       (i) => `${money(Number(i.amount.replace(/[$,]/g, "")), { words: true })} (${i.year})`,
     );
     const lead =
       sorted.length === 1
-        ? `Census later revised this year's ${measure} in its ${series} to ${amounts[0] ?? ""}.`
-        : `Census later revised these years' ${measure} in its ${series}: ${listWords(amounts)}.`;
+        ? `Census later revised this year's ${measure} in its ${source} to ${amounts[0] ?? ""}.`
+        : `Census later revised these years' ${measure} in its ${source}: ${listWords(amounts)}.`;
     return [
       `${lead} We use the release that matches Census's item-level detail, so categories add up to the totals.`,
       sorted.map((i) => i.year),

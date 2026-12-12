@@ -251,3 +251,36 @@ describe("transparency evidence", () => {
     }
   });
 });
+
+describe("notes on the years a chart shows (QA states-c P1, cities-a I9 and I10)", () => {
+  const figure = (path: string, id: string): string => {
+    const html = pages.find((p) => p.path === path)?.html ?? "";
+    const at = html.indexOf(`id="${id}"`);
+    if (at < 0) throw new Error(`no ${id} on /${path}/`);
+    // The chart and the notes listed under it, up to the next section or chart pair.
+    return html.slice(at, html.indexOf("</section>", at));
+  };
+
+  it("rings the noted years and lists each note under its chart", () => {
+    const ohioDebt = figure("oh/state-and-local", "trend-debt");
+    expect(ohioDebt).toContain('class="dot-noted"');
+    expect(words(ohioDebt)).toMatch(
+      /2022 Census stopped counting debt issued for private borrowers/,
+    );
+    // Screen readers hear it in the chart's own label.
+    expect(ohioDebt).toContain("One year has a note under the chart: 2022.");
+    const mpls = figure("mn/minneapolis", "trend-spending");
+    expect(words(mpls)).toMatch(/2021 Census counts \$54\.4 million of the City's housing/);
+    expect(mpls).toContain('<span class="note-flag">(note)</span>');
+  });
+
+  it("lists one chart's own measure, merges yearly revisions and leaves routine notes off", () => {
+    const spending = words(figure("wv", "trend-spending"));
+    expect(spending).toContain("revised these years' general expenditure");
+    expect(spending).not.toContain("general revenue $");
+    expect(words(figure("tn/nashville", "trend-spending"))).not.toContain(
+      "Metro Nashville Public Schools",
+    );
+    expect(words(figure("oh/state-and-local", "trend-spending")).match(/revised/g)).toHaveLength(1);
+  });
+});
