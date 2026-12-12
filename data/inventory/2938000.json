@@ -1,0 +1,129 @@
+{
+  "placeId": "2938000",
+  "name": "Kansas City MO",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.kcmo.org/browse?q=vendor%20payments",
+      "format": "Socrata dataset per calendar year (CSV/JSON/API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "CY2016 to CY2026 (one dataset per year)",
+      "update_frequency": "Weekly for the current year (2026 data runs through 2026-12-11; 94,009 rows so far)",
+      "notes": "Fields: vendor_name, payment_no, payment_date, payment_amount, payment_method, voucher, sum_amount, fund, fund_descr, deptid, deptid_descr, account, account_descr. Note payment_amount is the check total while sum_amount/voucher are the line-level amounts, so do not add the two. Dataset IDs: 2016 4mdg-usvj; 2017 ajsz-qffb; 2018 m9b5-66q2; 2019 iq96-2r3h; 2020 ump5-5ufb; 2021 ivun-83kd; 2022 gbmr-uec3; 2023 4fvj-uyvc; 2024 39kh-2k2z; 2025 u8bc-eqh2 (101,799 rows); 2026 w3zd-mhbv. Resource API: https://data.kcmo.org/resource/<id>.json"
+    },
+    "budget_enacted": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/browse?q=line%20item%20budget",
+      "format": "Socrata line-item datasets (machine-readable) for FY2012 to FY2023-24; current adopted budget book is PDF on kcmo.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Portal: FY2011-12 to FY2023-24 line items (proposed, adopted, actuals columns). Adopted books for later years (FY2024-25 onward) not found on the portal.",
+      "update_frequency": "Stale since 2023 on the portal",
+      "notes": "Datasets: hqpu-fehi (FY2012-2022 submitted/adopted/actual expenditures), egma-42sk (same, revenue), rgpj-fr97 (FY2023-24 line item, columns year, goal, department, program, activity, division, deptid, expense_category, expenditure_type, fund_name, fund_type, budget_object_code, proposed, adopted, actuals), ygzn-3xmu (FY2023-24 expenditures), rv2u-bdnp (FY2023-24 revenue), y2h3-scv9 and ed7j-5yv9 (FY2019-20). The City's budget pages on www.kcmo.gov returned 403 to the workspace (reachable_from_workspace is false for kcmo.gov), so the newest adopted book (FY2026-27, fiscal year runs May 1 to April 30) could not be located; a builder should use a browser."
+    },
+    "budget_proposed": {
+      "exists": "unknown",
+      "url": "https://www.kcmo.gov/city-hall/departments/city-manager",
+      "format": "PDF (not confirmed)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "kcmo.gov blocks the workspace (403 on finance, budget and city-manager pages), so the FY2027-28 proposed budget and its hearing timeline could not be read. The portal has a 'submitted' column for earlier years only. Builders should check kcmo.gov in a browser; the City Manager normally submits in winter and the Council adopts in spring (unverified here)."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/resource/sa4n-bttq",
+      "format": "Socrata (CSV/JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Headcount snapshots 2021-06, 2021-10, 2022-03, 2022-06, 2024 autumn",
+      "update_frequency": "Irregular (updated 2026-03-27)",
+      "notes": "sa4n-bttq: KCMO Employee Count Over Time (filled positions by department, no seasonal). y5ky-3d6r: Employee Demographics by department (race, gender, age); haeg-zymj: employees by race and gender (late 2024). No salary or pay-by-job-title dataset found. btez-inz8 (Financial Trends Monitoring System) has some personnel trend series."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/resource/gqr2-24kw",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2022 to 2023",
+      "update_frequency": "Static",
+      "notes": "Only program-specific lists: Rebuild KC grant applications (gqr2-24kw, az64-ndac) and GO KC capital projects (5kdn-nmb7, updated 2025-11-25). No citywide grants-to-organizations list found. Outside-agency funding would be in the budget book (PDF)."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.kcmo.org/resource/c46m-hv6s",
+      "format": "Socrata (CSV/JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Last data update 2023-11-10",
+      "update_frequency": "Stale (no update since 2023)",
+      "notes": "List of KCMO City Contracts. Fields: contract_number, department, project_id, contract_amount, contract_date, vendor, description."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/resource/btez-inz8",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Financial Trends Monitoring System, updated 2023-12-28",
+      "update_frequency": "Stale",
+      "notes": "FTMS series cover revenue trends including property tax. Levy rates by taxing body would come from Jackson County, Clay County and Platte County assessors/clerks (KC spans several counties), not checked. TIF districts: 2ppv-ewvf."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/resource/s53g-jzn9",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Capital improvements 1996 to 2020 (s53g-jzn9; i7fu-gh3w to 2019); capital sales tax expenditures FY2008-2018 (qxuv-z5sf); GO KC capital project data (5kdn-nmb7, 2025)",
+      "update_frequency": "Mostly stale; GO KC updated Nov 2025",
+      "notes": "Current five-year CIP and debt schedules are in kcmo.gov PDFs (not reachable from the workspace). Bond ratings not checked."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://data.kcmo.org/resource/rv2u-bdnp",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2012 to FY2023-24 budget revenue line items (egma-42sk, rv2u-bdnp, ga97-he6g, kvqe-6z4p)",
+      "update_frequency": "Stale since 2023",
+      "notes": "No monthly tax collections report found. Business licenses dataset pnm4-68wg exists (not revenue)."
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": null,
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": "Annual (fiscal year ends April 30)",
+      "notes": "Expected on kcmo.gov finance pages, which return 403 to the workspace. Not verified."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.kcmo.org",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Catalog API works: https://data.kcmo.org/api/catalog/v1?domains=data.kcmo.org&search_context=data.kcmo.org&q=<term>. Metadata: /api/views/<id>.json."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.kcmo.org",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "City Planning and Development analysis, KCSTAT Financial Trends Monitoring System (btez-inz8), 311 monthly call volume. KC also has a Citizen Satisfaction survey and performance (KCStat) material on kcmo.gov (not reachable)."
+    }
+  },
+  "summary": "Kansas City has a strong weekly-updated, machine-readable vendor-payment checkbook (CY2016 to 2026) and contracts on Socrata, but its enacted budget data on the portal stops at FY2023-24, payroll is headcount only, and kcmo.gov blocks the workspace."
+}

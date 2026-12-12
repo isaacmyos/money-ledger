@@ -1,0 +1,129 @@
+{
+  "placeId": "2836000",
+  "name": "Jackson MS",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://jacksonms.gov/government/city-budget-and-financial-information/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No vendor-payment data found. The budget and financial information page lists only budget PDFs. data.jacksonms.gov does not resolve; jacksonms.opengov.com/transparency is an OpenGov 'Jackson - Sandbox' placeholder, not published data. The City's Vendor Self Service (selfservice.jacksonms.gov/vss) is a vendor login, not public. Mississippi's state transparency site (transparency.mississippi.gov) returned 403 and covers state, not city, spending."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://jacksonms.gov/government/city-budget-and-financial-information/",
+      "format": "PDF (adopted budget books)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2016-17 through FY2023-24 adopted; FY2024-25 proposed; FY2025-26 adopted (posted April 2026). Fiscal year runs Oct 1 to Sep 30. FY2026-27 (started Oct 1, 2026) not posted yet.",
+      "update_frequency": "Annual, with long lag (FY2025-26 book appeared April 2026)",
+      "notes": "FY2025-26: https://jacksonms.gov/wp-content/uploads/2026/04/Fiscal-Year-2025-2026-Adopted-Budget.pdf (200, PDF). Older books follow the pattern https://jacksonms.gov/wp-content/uploads/2026/12/City-of-Jackson-FY2023-24-Adopted-Budget.pdf, with FY2016-17 through FY2024-25 revenue-by-line-item links pointing at pages inside the PDFs. The site also lists a Budget department page: https://jacksonms.gov/government/city-departments/finance-and-administration/budget/"
+    },
+    "budget_proposed": {
+      "exists": "partial",
+      "url": "https://jacksonms.gov/government/city-budget-and-financial-information/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2024-25 Proposed Budget only (City-of-Jackson-FY2024-25-Proposed-Budget.pdf)",
+      "update_frequency": "Annual",
+      "notes": "Hearing and adoption timeline not published on the page; Council meetings are on the City Council page (https://jacksonms.gov/government/city-council/). Typically the Mayor presents in summer for adoption by Sept 30 (unverified)."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found. Position counts by department are in the adopted budget PDFs."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://jacksonms.gov/residents/grants/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Grants page for residents and organizations (what the City offers); grants received appear in the budget books. No awards list found."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://jacksonms.gov/business/business-procurement-and-contract/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Procurement, bid opportunities (https://jacksonms.gov/business/bid-opportunities/), MBE and EBO pages exist; no contract-award list found."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.co.hinds.ms.us/pgs/apps/landroll_query.asp",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "The City's budget page links Hinds County's land roll lookup; millage and levy are in the budget PDFs (revenue by line item) and the ACFR. Not parsed."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found separately; budget book may include a capital section."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://jacksonms.gov/government/city-budget-and-financial-information/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2016-17 to FY2024-25 revenue by line item (page anchors inside the budget PDFs)",
+      "update_frequency": "Annual",
+      "notes": null
+    },
+    "acfr": {
+      "exists": "unknown",
+      "url": "https://jacksonms.gov/government/city-budget-and-financial-information/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Annual (Sep 30 year end)",
+      "notes": "No ACFR link found on the budget or Finance pages in this pass. The Mississippi Office of the State Auditor (osa.ms.gov) returned 403 to the workspace and may hold the City's audit. Check in a browser."
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://jacksonms.gov/government/jackson-data-hub/",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "A 'Jackson Data Hub' page exists on the city site, but it carries no embedded dataset or portal link (only a map). jacksonms-open-data-cityofjackson.hub.arcgis.com is a guessed host that the Hub API says does not exist, and data.jacksonms.gov does not resolve. jacksonms.portal.opengov.com is the OpenGov permitting portal."
+    },
+    "other_notable": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "JXN Water has its own site (jxnwater.com) for the water system, which is a major separate finance story."
+    }
+  },
+  "summary": "Jackson MS publishes only PDF adopted budgets (FY2016-17 to FY2025-26, all reachable) and no checkbook, payroll, contracts list or open data portal was found."
+}

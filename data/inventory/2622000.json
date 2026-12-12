@@ -1,0 +1,129 @@
+{
+  "placeId": "2622000",
+  "name": "Detroit MI",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://data.detroitmi.gov/datasets/b064cbf3fd4c4ebc9ca74d15739a0820",
+      "format": "ArcGIS Feature Service (query API, CSV download)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2018 to FY2021 only (415,534 rows: FY2018 132,274; FY2019 140,008; FY2020 120,776; FY2021 22,476)",
+      "update_frequency": "Stale: last data edit January 2021",
+      "notes": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/Vendor_Spending/FeatureServer/0. Fields: check_number, check_date, check_amount, status_code, party_type, vendor_type, vendor_name, city, state, zip, payment_number, period_name, accounting_date, invoice_payment_dist_amount, invoice_source, invoice_number, invoice_amount, invoice_date, fund_desc, agency_desc, approp_desc, costcenter_desc, object_desc, fiscal_year. No newer checkbook feed found on the hub; a current one may exist on detroitmi.gov (blocked)."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://detroitmi.gov/departments/office-chief-financial-officer/ocfo-financial-reports",
+      "format": "PDF (Four-Year Financial Plan, Section C Legal Budget; Mayor and Council versions)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2017-2020 plan through FY2022-2025 plan confirmed in the reports index; FY2027-2030 plan (fiscal year starts July 1) expected but not confirmed",
+      "update_frequency": "Annual",
+      "notes": "detroitmi.gov returns 403 to the workspace. The OCFO Financial Reports index is on the hub as a Feature Service (item 84ed9e73522f4e848a2d7b25c3cb678a, 203 rows: Section, Report_Title, URL; last edited 2022, so newer reports are missing). Document links look like https://detroitmi.gov/sites/detroitmi.localhost/files/migrated_docs/financial-reports/FY2022-2025FourYearFinancialPlanCityCouncilSectionCLegalBudget.pdf. Builders should use a browser for the current budget."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://detroitmi.gov/departments/office-chief-financial-officer/office-budget",
+      "format": "PDF and presentations",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "Index confirms Mayor's recommended plans and budget presentations to Council back to FY2017-2020",
+      "update_frequency": "Annual",
+      "notes": "Page blocked (403). Process timeline not read. The City Council's Legislative Policy Division publishes fiscal analyses (hub item ab95e2a0972b42ceb03720bdcfe29466 'Fiscal Analysis Reports')."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Only 'Mayoral Appointee Salaries' (eb2dce7b5bb9416aa08c3a5cbda93052, 86 rows, 2019). No citywide payroll or headcount dataset found on the hub; headcount (positions by department) is in the budget PDFs."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.detroitmi.gov/datasets/76e09cb0417a452aba99608ccf40f116",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Motor City Match cash awardees (to about 2020)",
+      "update_frequency": "Stale",
+      "notes": "Only a program-level list. COVID-19 spending dashboard (Hub page 7dd7d711c4db4992bc04357bc865db1e) covers federal relief spending. ARPA reporting lives on detroitmi.gov (blocked)."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.detroitmi.gov/datasets/1d58bb7735bd4ab9b5dc07be2bfe7027",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "6,123 procurement agreements; latest start dates reach Dec 2026",
+      "update_frequency": "Current (edited Dec 2026)",
+      "notes": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0. Fields: number, description, supplier, amount, status, start_date, end_date, po_type, contract_link, city, state."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://data.detroitmi.gov/datasets/8220714b2bcd492fa861564e55cbd725",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Tentative assessment rolls 2024, 2025, 2026; parcels (current) 3c784c118e5c4083b37038e9b38573df",
+      "update_frequency": "Annual",
+      "notes": "Assessed values by parcel, not levy by taxing body. Millage rates and levy history would be in the ACFR and Assessor pages on detroitmi.gov (blocked)."
+    },
+    "capital_debt": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Capital agenda and debt are in the Four-Year Financial Plan and ACFR PDFs on detroitmi.gov (blocked). Not verified."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Revenue by source is in the budget and ACFR PDFs; no monthly collections report found."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://detroitmi.gov/departments/office-chief-financial-officer/ocfo-financial-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2002 to FY2021 confirmed in the (stale) hub index, e.g. https://detroitmi.gov/sites/detroitmi.localhost/files/migrated_docs/financial-reports/CityofDetroitFY2021ACFRFINAL12.20.2021.pdf; FY2022 onward not confirmed",
+      "update_frequency": "Annual (June 30 year end)",
+      "notes": "Single Audit reports FY2014 to FY2020 are in the same index. Site blocked from workspace."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.detroitmi.gov",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Hub search API works: https://data.detroitmi.gov/api/search/v1/collections/all/items?q=<term>. Services sit at services2.arcgis.com/qvkbeam7Wirps6zC. An openbudget.detroitmi.gov host did not respond."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://data.detroitmi.gov/datasets/ab95e2a0972b42ceb03720bdcfe29466",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Fiscal Analysis Reports from the Legislative Policy Division of City Council (index, edited 2020). Detroit also publishes a Financial Reports page, Four-Year plan and a Revenue Estimating Conference outlook on detroitmi.gov (blocked)."
+    }
+  },
+  "summary": "Detroit's open data hub has a machine-readable contracts feed (current) and a checkbook that stops at FY2021, but budgets and ACFRs are PDFs on detroitmi.gov, which blocks the workspace, and no payroll dataset was found."
+}

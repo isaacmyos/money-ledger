@@ -1,0 +1,129 @@
+{
+  "placeId": "2255000",
+  "name": "New Orleans LA",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "unknown",
+      "url": "https://datadriven.nola.gov",
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No vendor-payment or checkbook dataset found. Socrata catalog on data.nola.gov (searches for checkbook, expenditures, vendor, salaries, operating budget) returned nothing relevant; checkbook.nola.gov did not resolve. The nola.gov Finance home page (https://nola.gov/next/finance/home/) links to ARPA financial reports, Budget, the ACFR and city contracts but no payments file."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://nola.gov/next/mayors-office/topics/budget/",
+      "format": "PDF books plus a Questica OpenBook web viewer",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Adopted books 2011 to 2026 (calendar fiscal year). 2026 adopted total operating budget about $1,592,417,236 (from the City's own millage notice). Examples: /nola/media/Mayor-s-Office/Budget/2024/2024-Adopted-Budget-Book.pdf; /2025/2025-Operating-Budget-Final.pdf; /2026/2026-OperatingBudget_Presentation.pdf",
+      "update_frequency": "Annual",
+      "notes": "OpenBook (https://nola.openbook.questica.com/) is a JavaScript app (page loads; contents not reachable by curl, a download button inside the viewer exports PDF). The budget page says PDFs are exported from OpenBook. Capital budget books and 5-year Capital Improvement Plans back to 2020 are PDFs on the same page. Council adoption of the 2027 budget: the Budget/Audit/Board of Review Committee was still meeting Dec 8, 2026; adoption status not confirmed."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://nola.gov/nola/media/Mayor-s-Office/Budget/2027/2027_Proposed_Budget_Final-09222026.pdf",
+      "format": "PDF plus Council presentation PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 proposed (dated 2026-09-22). Past proposed books 2011 onward.",
+      "update_frequency": "Annual",
+      "notes": "Process (from the budget page and Council notes): resident budget survey and community meetings Sept 2026 (District A to E), Mayor's proposed budget presented about late Sept, Council committee hearings in Oct-Nov, Council adoption in December before the Jan 1 fiscal year. The Council's Budget/Audit/Board of Review Committee heard the CAO's October 2026 monthly budget report on Dec 8, 2026: year-to-date revenue about $649.3M versus a $595.1M forecast."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": "https://data.nola.gov (dataset wx2k-rsac)",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Updated 2025-12-05",
+      "notes": "Only 'City Jobs Hiring Data' (wx2k-rsac, hire actions from Civil Service). No salary or headcount-by-department dataset found. Positions (FTE) by department are in the adopted budget PDFs."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.nola.gov/resource/rtej-a36y",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "HUD grants (updated 2018, stale)",
+      "update_frequency": "Stale",
+      "notes": "HUD Grants dataset rtej-a36y from the Office of Community Development only. Council ARPA and Finance ARPA financial reports are on nola.gov (PDF)."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://nola.gov/next/services/doing-business-with-the-city/city-contracts/",
+      "format": "Web page (contracts page; Council runs a contracts section at council.nola.gov)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Page exists; a searchable contract list or bulk file was not confirmed. Certified DBE directory on Socrata (q42h-ptn2, 2019, stale). Builders should check the council.nola.gov contracts section in a browser."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://nola.gov/next/services/taxes/property-tax#browse",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027 bills released early (City news Dec 2, 2026)",
+      "update_frequency": "Annual",
+      "notes": "The City's millage notice says tax revenue from the increased millage next tax year is $297,337,596 versus $255,082,641 this year (+$42.3M). Millage history is in the ACFR statistical section. Assessment Areas dataset 9a4m-i64z on Socrata (geo only)."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://nola.gov/next/mayors-office/topics/budget/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Capital budget books 2011-2026 and CIPs 2020-2024, 2021-2025 and later; 2027 capital in the OpenBook viewer",
+      "update_frequency": "Annual",
+      "notes": "Bond ratings and debt service are in the ACFR statistical section; not parsed. Road projects datasets u5mk-y9z4 (DPW) and bsnu-de3a (SWB) on Socrata are current but are project locations, not financing."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://data.nola.gov/resource/qx7d-6vrr",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Sales tax revenue to the General Fund, 2003 on (dataset last updated 2016, stale)",
+      "update_frequency": "Stale; the monthly Budget Reports presented to Council (CAO/Finance) are PDFs",
+      "notes": "The monthly budget report to the Council's Budget Committee gives revenue by source year-to-date. Tax Increment Financing districts bwdf-rxmm."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://nola.gov/NEXT/Finance/Topics/Comprehensive-Annual-Financial-Report",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2003 to 2025. Latest: https://nola.gov/nola/media/Finance/2025-Annual-Comprehensive-Financial-Report.pdf (also 2024, 2023, 2022, and 2020-2021 under /Finance/Treasury/CAFR/)",
+      "update_frequency": "Annual",
+      "notes": null
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://datadriven.nola.gov",
+      "format": "Socrata (data.nola.gov)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Catalog API: https://data.nola.gov/api/catalog/v1?domains=data.nola.gov&search_context=data.nola.gov&q=<term>. Strong on permits, 311, public safety; thin on finance."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://nola.openbook.questica.com/",
+      "format": "Questica OpenBook (JavaScript)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Interactive budget viewer. Council budget committee summaries at council.nola.gov/news. City Council also publishes monthly budget reports in committee packets."
+    }
+  },
+  "summary": "New Orleans publishes its adopted and proposed budgets (through 2027 proposed) and ACFRs only as PDFs or a JavaScript OpenBook viewer, and no checkbook or payroll dataset was found, though the Socrata portal and nola.gov are reachable."
+}

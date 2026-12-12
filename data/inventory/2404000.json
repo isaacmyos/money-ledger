@@ -1,0 +1,129 @@
+{
+  "placeId": "2404000",
+  "name": "Baltimore MD",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.baltimorecity.gov/datasets/f11a8992be0e4b8e8c80fd846b776114",
+      "format": "ArcGIS Feature Service (query API, CSV, GeoJSON download)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2020 and FY2021 (older datasets), FY2022 through present (405,121 rows, payment dates 2022-08-10 to 2026-12-09)",
+      "update_frequency": "Frequent (current dataset edited into Dec 2026)",
+      "notes": "FY2022-present service: https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/OpenCheckbookFY2022_Through_Present/FeatureServer/0 with fields Category, Check_Number, Payment_Date, Supplier_Name, Supplier_Invoice_Number, Payment_Amount, Supplier_Contract_Name/Number, Agency_Code, Agency, Fund, Fund_Description, Cost_Center, Spend_Category(_Description). FY2020 item b5ba33ffb51d41d4a1a1caba029cdb97 (174,976 rows; fields Date, Agency, Service, Spending_Category, Fund, Amount, Vendor_Name); FY2021 item 5c14e56f10de4a59a20b7fd38b27529a (99,296 rows). Data dictionary item 010aa288f74c413b8bcc565cacadebb5. Web app: item 8822dd39cb6d4397a12724e95e46fd2b. Comptroller 'Open Checkbook 2.0' Power BI page: https://www.baltimorecity.gov/comptroller/our-work/accounts-payable/open-checkbook-20"
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.baltimorecity.gov/bbmr/budget-publications",
+      "format": "PDF books (Summary of Adopted Budget, Agency Detail volumes); line-item ArcGIS tables for FY2022 and FY2023 only",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "PDFs FY2025, FY2026 and FY2027 (agency detail vol I-III posted through Nov 2026). Machine-readable: FY2022 (e8f14ab665424a878dd32ddc150e9d75, 20,147 rows) and FY2023 (0ad6eeef91a342568312bc6f6a315a9d, 23,404 rows: agency, service, activity, fund, object, subobject, outcome, fy23_budget)",
+      "update_frequency": "Annual (July 1 fiscal year)",
+      "notes": "Fiscal 2027 Summary of Adopted budget listed; Community Guide marked TBD on the page. PDFs are on s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/ (URLs contain spaces, encode them as %20). Example: .../2026-06/fy27%20agency%20detail%20v1.pdf and .../2026-11/fy27%20agency%20detail%20v3.pdf. No line-item feed for FY2024 onward found on the portal."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.baltimorecity.gov/bbmr/budget-process",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 Preliminary Budget (April 22, 2026), FY2026 Preliminary (April 2025), FY2025 Preliminary",
+      "update_frequency": "Annual",
+      "notes": "Process timeline on the page: current-level-of-service projection Aug-Oct; agency proposals Nov-Dec; BBMR recommendations Jan-Mar; Mayor's Preliminary Budget April, introduced to the Board of Estimates; Board of Estimates hearings and Taxpayers' Night May; Ordinance of Estimates to City Council, hearings and a second Taxpayers' Night in June; budget in effect July 1. The City Council can move General Fund money between services (charter change since FY2024). FY2027 Preliminary: https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-05/2026-04-22%20FY2027%20Preliminary%20Budget%20(1).pdf. FY2028 cycle: expect guidance Nov-Dec 2026 and the Preliminary Budget about April 2027."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.baltimorecity.gov/datasets/0bceed42ed994e65bec410bdf9c383c8",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2011 to FY2025 (about 13,300 to 19,100 rows a year; 231,945 rows total)",
+      "update_frequency": "Annual (last edit Dec 2025)",
+      "notes": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/EmployeeSalaries_1/FeatureServer/0. Fields: ID, Name, JobTitle, AgencyID, AgencyName, HireDate, AnnualSalary, GrossPay, FiscalYear. Names are present, so aggregate by JobTitle or agency only. Headcount and positions by agency also appear in the Agency Detail volumes."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://www.baltimorecity.gov/finance/our-work/documents-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CY2020 to CY2025",
+      "update_frequency": "Annual",
+      "notes": "'Entities Doing Business with the City' reports (contracts, franchises, grants, discretionary awards) as PDFs, e.g. .../2026-01/Entities%20Doing%20Business%20with%20the%20City_CY2025.pdf. Grants given to organizations can also be filtered from the checkbook Spend_Category. Federal and state grant revenue is in agency detail volumes."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.baltimorecity.gov/datasets/13afa0cddb4a4e0aab9457a6f47a35fa",
+      "format": "ArcGIS Feature Service",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Snapshot (1,193 blanket contracts; last edited 2025)",
+      "update_frequency": "Stale (2025)",
+      "notes": "Bureau of Purchases blanket contracts: PO_Number, Short_Description, Vendor_Name, Blanket_Begin_Date, Blanket_End_Date, Department_Allowed_to_Purchase, Blanket_Dollar_Limit, Dollar_Amt_Spent_to_Date, Dollars_Left. Board of Estimates agendas (not checked) carry individual awards. MBE/WBE certification data: 40a8431fe43941aa9db08e72e0d206f2."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://www.baltimorecity.gov/finance/real-property-taxes",
+      "format": "HTML and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Annual",
+      "notes": "Finance Department real property tax page; rate and revenue history in the budget Summary and the ACFR statistical section. Real Property Information parcel data on the portal (item 64110b108565433d8da40dd0e422064e, edited Dec 2026). Tax credit datasets also on the portal."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.baltimorecity.gov/bbmr/budget-publications",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Capital budget is part of the Preliminary Budget and Executive Summary; Ten-Year Financial Plan 2025 ('Securing Baltimore's Future')",
+      "update_frequency": "Annual",
+      "notes": "Ten-Year Financial Plan page: https://www.baltimorecity.gov/bbmr/ten-year-financial-plan. Finance Department news announced S&P maintained its AA GO bond rating, stable outlook (https://www.baltimorecity.gov/finance/news/sp-maintains-aa-go-bond-rating-stable-outlook-for-city-of-baltimore)."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://www.baltimorecity.gov/bbmr/our-work/economic-fiscal-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": "Periodic",
+      "notes": "BBMR Economic and Fiscal Reports page (not parsed) and the Summary of the Adopted Budget give revenue by source."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.baltimorecity.gov/finance/our-work/documents-reports",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2019 to FY2025 (June 30 year end). FY2025: https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2025-12/City%20of%20Baltimore%20Audited%20ACFR%20FY'25%20Final.pdf; FY2025 Single Audit also posted",
+      "update_frequency": "Annual",
+      "notes": "Encode spaces in S3 URLs as %20."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.baltimorecity.gov",
+      "format": "ArcGIS Hub (Open Baltimore)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Hub search API works: https://data.baltimorecity.gov/api/search/v1/collections/all/items?q=<term>. Items resolve to Feature Services at services1.arcgis.com/UWYHeuuJISiGmgXx (https://www.arcgis.com/sharing/rest/content/items/<id>?f=json gives the service URL)."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.baltimorecity.gov/bbmr/about/budget-process/performance-management",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Outcome Budgeting since FY2011, performance management page, lobbyist registrations dataset (0d698ff70cab47d59214ac05ad0aa55f), employee residency by agency (dfbc49145d0b482688c004c153f542e9). The city site's budget pages are also at budget.baltimorecity.gov (redirects)."
+    }
+  },
+  "summary": "Baltimore has an ArcGIS-hosted checkbook (FY2020 to Dec 2026), employee salaries by job title (FY2011-FY2025) and contracts that are machine-readable, while the enacted and proposed budgets for recent years (FY2027) are PDFs only."
+}

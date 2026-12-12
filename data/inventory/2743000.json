@@ -1,0 +1,140 @@
+{
+  "placeId": "2743000",
+  "name": "Minneapolis MN",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "existing_site_sources": {
+    "site": "/home/claude/minneapolis-money-ledger (live: https://minneapolis-money-ledger.vercel.app), read-only; source list taken from source/research/NOTES.md, source/REVIEW.md, build_data.py and the links in index.html",
+    "city_budget_book": "2027-28 Mayor's Recommended Budget ClearGov budget book (city-minneapolis-mn-cleardoc.cleargov.com/26434/1075728/d), 99 pages crawled to source/research/raw/cgr (text plus *.data.json dynamic tables); used for budget by department and fund, revenue by category, levy table and components, FTEs (Schedule 5), five-year levy path, per-$1,000 of tax, CIP 2027-2032, LGA, sales taxes, reserves",
+    "city_web_pages": "minneapolismn.gov budget landing page and subpages (process, planning steps, quick facts, local government aid, budget archive), City Council budget committee page, news releases Aug 12 to Dec 10 2026 and Dec 16 2025 (budget deal), Mayor's budget addresses (2022, 2023-24, 2027)",
+    "acfr": "2025 Annual Comprehensive Financial Report PDF (minneapolismn.gov/media/-www-content-assets/documents/2025-City-of-Minneapolis-Annual-Comprehensive-Financial-Report.pdf); statistical Schedules 1-5, 8-12 and 14 for the levy history 2015-2025, expenses by function, GF fund balance, debt, pensions, population",
+    "adopted_budget_books": "2019, 2020 and 2021 Council Adopted Budget PDFs on minneapolismn.gov; the 2026 Adopted Budget on lims.minneapolismn.gov is linked but blocked (403) so not read",
+    "other_government": "Minnesota Office of the State Auditor 2026 city summary budget data PDF (read, not used in charts)",
+    "economic": "BLS CPI-U annual averages (api.bls.gov series CUUR0000SA0) for the inflation adjustment",
+    "news_and_newsletters_cited": "MPR News, FOX 9, KSTP, MinnPost, CBS Minnesota, Ward newsletters, City govdelivery bulletins (Insight News dropped; Star Tribune and Axios blocked and not used for numbers)",
+    "not_used_or_not_available": "No checkbook, payroll, grants or contracts data (the notes say no City payroll or spending dataset was found on opendata.minneapolismn.gov); LIMS (lims.minneapolismn.gov) returned 403, which blocked the 2026 adopted book, 2022-2025 adopted PDFs, the Council markup packet, quarterly reports and BET minutes"
+  },
+  "items": {
+    "checkbook": {
+      "exists": "no",
+      "url": "https://cleargov.com/minnesota/hennepin/city/minneapolis",
+      "format": "ClearGov OpenBook web app (budget, revenue and expense charts; JavaScript)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No payment-level vendor data found. The Finance transparency page (https://www.minneapolismn.gov/government/departments/finance/transparency/) points only to the ClearGov financial data page and to state grant transparency contacts. ClearGov page loads as a shell with no data in curl; pages like .../expense/2025 return 200 for any path, so a builder must use a browser to see whether any vendor-level view exists. opendata.minneapolismn.gov catalog search for checkbook, vendor, spending and expenditure returned nothing."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.minneapolismn.gov/government/budget/budget-archive/",
+      "format": "PDF books (adopted) and ClearGov book (HTML with data tables)",
+      "machine_readable": false,
+      "reachable_from_workspace": "partial",
+      "years": "Adopted books on the budget archive page; 2026 adopted at https://lims.minneapolismn.gov/Download/FileV2/52795/2026%20Adopted%20Budget%20-%20reduced%20file%20size.pdf (lims blocked, 403); 2019-2021 books on minneapolismn.gov; 2027-28 recommended book on ClearGov (reachable)",
+      "update_frequency": "Annual; 2027 adoption vote scheduled Dec 15, 2026 after Truth-in-Taxation hearing",
+      "notes": "State Auditor city summary budget data (osa.state.mn.us cibudget_26_report.pdf) gives governmental funds only. The City's dynamic tables in the ClearGov book can be pulled as JSON per page (the ledger already did this)."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://city-minneapolis-mn-cleardoc.cleargov.com/26434/1075728/d",
+      "format": "ClearGov budget book (HTML, dynamic tables)",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "2027-28 Mayor's Recommended (published Aug 12, 2026)",
+      "update_frequency": "Biennial book, annual levy decisions",
+      "notes": "Process page https://www.minneapolismn.gov/government/budget/planning-steps/ and https://www.minneapolismn.gov/government/budget/annual-budget-process/. 2026 timeline: Mayor's address Aug 12; Board of Estimate and Taxation maximum levy set; Council budget markup Dec 10, 11, 14; Truth-in-Taxation hearing Dec 15; levy certified to the county by Dec 28 (these dates are in the ledger's notes from City releases)."
+    },
+    "payroll": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "No payroll dataset found on the open data portal or Finance pages. FTEs by department are in the ClearGov book (Schedule 5), already used by the ledger."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://www.minneapolismn.gov/government/departments/finance/transparency/state-grants/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "State grant transparency page lists contacts for City grants from the State; the Consolidated Plan page (https://www.minneapolismn.gov/government/departments/finance/reports/consolidated-plan/) covers federal HUD grants. No grants-to-organizations dataset found."
+    },
+    "contracts": {
+      "exists": "unknown",
+      "url": null,
+      "format": null,
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Not found in this pass. Council contract approvals are in LIMS (blocked); the open data portal has no contracts dataset."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://city-minneapolis-mn-cleardoc.cleargov.com/26434/1075728/d",
+      "format": "HTML tables and ACFR statistical schedule PDF",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "Levy 2015-2025 (ACFR Schedule 8), levy plan 2026-2032 (budget book); Assessing parcel data 2017-2026 on the open data portal (ArcGIS items, e.g. f6748f040c6a4244bb2b314b26b44b48 for 2026)",
+      "update_frequency": "Annual",
+      "notes": "Per-$1,000 split and component levy table are in the ClearGov book. Hennepin County budget page linked from https://www.minneapolismn.gov/government/budget/related-budget-data/."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.minneapolismn.gov/government/departments/finance/reports/clic-reports/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "CLIC reports 2020 to 2025; Capital Budget Requests for 2021-2026 through 2026-2031; CIP 2027-2032 in the ClearGov book",
+      "update_frequency": "Annual",
+      "notes": "Debt outstanding is in ACFR Schedule 9. Bond ratings not checked."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.minneapolismn.gov/government/departments/finance/reports/quarterly-financial-reports/",
+      "format": "PDF (hosted on lims.minneapolismn.gov, which blocks the workspace)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "Quarterly financial status reports from Q2 2024 through Q3 2025 listed",
+      "update_frequency": "Quarterly",
+      "notes": "Example: https://lims.minneapolismn.gov/Download/FileV2/52589/2025%20Third%20Quarter%20Financial%20Status%20Report.pdf (403 from workspace). ClearGov book has revenue by category and the GF schedule 2."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.minneapolismn.gov/government/departments/finance/reports/annual-financial-report/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2021 to 2025 listed (2025 dated June 30, 2026): https://www.minneapolismn.gov/media/-www-content-assets/documents/2025-City-of-Minneapolis-Annual-Comprehensive-Financial-Report.pdf",
+      "update_frequency": "Annual",
+      "notes": "Already used by the ledger."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata.minneapolismn.gov",
+      "format": "ArcGIS Hub",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Hub search API works (https://opendata.minneapolismn.gov/api/search/v1/collections/all/items?q=<term>) but has no budget, checkbook, payroll or contracts datasets. It does hold Assessing Department Parcel Data 2017-2026."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.minneapolismn.gov/government/budget/quick-facts/",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Budget quick facts, Local Government Aid page, American Rescue Plan page (https://www.minneapolismn.gov/government/budget/american-rescue-plan/), Board of Estimate and Taxation page, LIMS legislative system (calendar, files, council votes; blocked 403 from the workspace, a browser works), Park Board budget (minneapolisparks.org/about_us/budget__financial/). Not yet used by the ledger: ARP page, consolidated plan, CLIC reports, quarterly status reports, ClearGov OpenBook."
+    }
+  },
+  "summary": "Minneapolis publishes its budget as a ClearGov book and PDFs and its ACFR as PDFs, but has no machine-readable checkbook, payroll or contracts data, and its LIMS site (adopted books, quarterly reports) blocks the workspace."
+}

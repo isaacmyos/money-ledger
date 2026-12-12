@@ -1,0 +1,129 @@
+{
+  "placeId": "2507000",
+  "name": "Boston MA",
+  "kind": "city",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/checkbook-explorer",
+      "format": "CKAN datastore CSV (one resource per fiscal year; API via datastore_search)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2012 (July 2011) to present; FY2027 resource updated 2026-12-02 (34,951 rows so far), FY2026 has 101,465 rows",
+      "update_frequency": "Regularly (monthly or better; current-year resource updated 2026-12-02)",
+      "notes": "Fields: Voucher, Voucher Line, Distribution Line, Entered, Month, Fiscal Month, Fiscal Year, Year, Vendor Name, Account, Account Descr, Dept, Dept Name, 6 Digit Org Name, Monetary Amount. Excludes payroll and independent agencies. Resource IDs: FY27 7afd05bc-34ec-4a1c-b470-bf43ea584f81; FY26 d22fdd5c-7e4c-41b7-a3eb-dfc57a87b245; FY25 84dfc1af-28bd-4f17-804a-9cc0c09a237e; FY24 0b7c9c5f-d1c2-46e7-b738-6ab37a110eef; older years are further resources in the same dataset (package id eed1e776-e26e-4123-a3a4-648f286bfa1e). API: https://data.boston.gov/api/3/action/datastore_search?resource_id=<id>"
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/operating-budget",
+      "format": "CKAN CSV + PDF budget books",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY27 adopted ($4.9B, +0.6% over FY26), with FY24 and FY25 actuals and FY26 appropriation in the same table; older budget books back to FY2006 as PDFs on boston.gov",
+      "update_frequency": "Annual (resource updated 2026-08-03)",
+      "notes": "Operating budget CSV resource 8f2971f0-7a0d-401d-8376-0289e3b810ba (918 rows; columns Cabinet, Dept, Program, Expense Category, FY24 Actual Expense, FY25 Actual Expense, FY26 Appropriation, FY27 Budget). Revenue budget: dataset revenue-budget, CSV 9c58a0c8-02c3-4712-850b-7b06f16e8fd5. Capital plan: dataset capital-budget (FY27-31, $4.4B), CSV c62d666e-27ea-4c03-9cb1-d3a81a1fb641. Budget pages: https://www.boston.gov/departments/budget/fiscal-year-2027. Older fiscal-year tables are replaced each year, so history needs the archived PDFs or past resource versions."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.boston.gov/departments/budget/how-budget-works",
+      "format": "PDF and CSV (proposed volumes published each spring; the portal dataset now shows the adopted version)",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "FY27 proposed released about April 2026 (PDF resources dated 2026-04-08)",
+      "update_frequency": "Annual",
+      "notes": "The how-budget-works page carries a timeline table: departments submit about mid-January, school superintendent to School Committee by first Wednesday of February, School Committee action by fourth Wednesday of March, Mayor's recommended budget in April, Council hearings and adoption by about June (FY26 dates were shown; FY28 dates not yet posted). Budget hearings listed on the FY27 page."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/employee-earnings-report",
+      "format": "CKAN CSV (one per calendar year)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2011 to 2025 (annual; latest resource 29b3544f-752a-4cb1-a6af-a1de153d20a0 has 25,397 rows)",
+      "update_frequency": "Annual (dataset updated 2026-03-02)",
+      "notes": "Row per employee, with NAME (we must never display individuals; aggregate only), DEPARTMENT_NAME, TITLE, REGULAR, RETRO, OTHER, OVERTIME, INJURED, DETAIL, QUINN_EDUCATION, TOTAL GROSS, POSTAL. Aggregate by department or title for headcount and overtime. Headcount (FTEs) also in the budget book."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://data.boston.gov/dataset/city-of-boston-contract-award",
+      "format": "CKAN CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2021 onward (dataset updated 2026-11-13)",
+      "update_frequency": "Roughly quarterly",
+      "notes": "The contract award dataset covers procurement contracts and 'other agreements, such as grants'. Grants received by the city are in the budget book (external funds) as PDF."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/city-of-boston-contract-award",
+      "format": "CKAN CSV + PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2021 to present (23,765 rows)",
+      "update_frequency": "Roughly quarterly (updated 2026-11-13)",
+      "notes": "Resource fe05fdc4-ea9d-43b1-a3cc-a87b55c1d6d5. Fields include contract id, vendor_name1, description, begin and expire dates, amt_cntrct_max, department, MBE/WBE certification flags, procurement category and method. Related: discretionary spending (dataset city-of-boston-discretionary-spending, resource e44079a8-b64d-4aa8-8570-6a69398892c3, FY2019 on) and certified business directory."
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://data.boston.gov/dataset/revenue-budget",
+      "format": "CKAN CSV",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY27 budget with prior-year comparisons",
+      "update_frequency": "Annual",
+      "notes": "Property tax levy appears in the revenue budget table. Annual tax rates and levy history are published by the Assessing Department (not fetched; see boston.gov/departments/assessing) and in the ACFR statistical section. Property assessment dataset: property-assessment (updated 2026-05-22)."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/capital-budget",
+      "format": "CKAN CSV + PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY27-31 Capital Plan ($4.4B)",
+      "update_frequency": "Annual (2026-08-03)",
+      "notes": "Capital plan CSV c62d666e-27ea-4c03-9cb1-d3a81a1fb641. Debt service shows in the operating budget. Treasury page https://www.boston.gov/departments/treasury has debt and rating information (page reachable, not parsed). Capital Projects FY2023 geo dataset: capital-projects-fy2023."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.boston.gov/dataset/revenue-budget",
+      "format": "CKAN CSV + PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY27 adopted ($4.9B total revenue) with history in the book",
+      "update_frequency": "Annual",
+      "notes": "CSV resource 9c58a0c8-02c3-4712-850b-7b06f16e8fd5. No monthly collections report found in this pass."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.boston.gov/departments/auditing",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2003-era to FY2025 (June 30 fiscal year end). Latest: https://www.boston.gov/sites/default/files/file/2026/01/FY25-ACFR-FINAL.pdf; prior: /sites/default/files/file/2025/07/acfr-Final-Draft-12.31.2024.pdf",
+      "update_frequency": "Annual",
+      "notes": "Listed on the Auditing Department page."
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.boston.gov",
+      "format": "CKAN 2.9 (Analyze Boston)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Search API: https://data.boston.gov/api/3/action/package_search?q=<term>. Dataset names: checkbook-explorer, operating-budget, capital-budget, revenue-budget, employee-earnings-report, city-of-boston-contract-award, city-of-boston-discretionary-spending."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.boston.gov/departments/budget/fiscal-year-2027",
+      "format": "HTML dashboards and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": null,
+      "update_frequency": null,
+      "notes": "Budget site has the FY27 operating-by-category visuals, capital plan, hearing schedule and a budget glossary; the CAO also runs a quarterly budget update report page (#budget-update-reports on the Budget page). A checkbook.boston.gov host did not respond."
+    }
+  },
+  "summary": "Boston publishes machine-readable checkbook (FY2012 to present), FY27 adopted operating, revenue and capital budgets, employee earnings and contract awards on its CKAN portal, all reachable."
+}
