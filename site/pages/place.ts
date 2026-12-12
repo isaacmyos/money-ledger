@@ -227,8 +227,17 @@ const estimated = (r: FinanceRecord | undefined): boolean =>
  * Census is known to understate part of the record's spending or revenue (schema Understatement),
  * from a check against the government's audited report. With no kind: either.
  */
-const understated = (r: FinanceRecord | undefined, kind?: "spending" | "revenue"): boolean =>
-  r?.understates?.some((u) => kind === undefined || u.field.startsWith(`${kind}.`)) === true;
+const understated = (
+  r: FinanceRecord | undefined,
+  kind?: "spending" | "revenue" | "debt",
+): boolean =>
+  r?.understates?.some((u) =>
+    kind === undefined
+      ? u.field !== "debtOutstanding"
+      : kind === "debt"
+        ? u.field === "debtOutstanding"
+        : u.field.startsWith(`${kind}.`),
+  ) === true;
 
 /** The headline: "Minnesota's state government spent $60.7 billion in fiscal 2024." */
 function sentence(c: Context): string {
@@ -327,9 +336,14 @@ function gaps(record: FinanceRecord, kind: "spending" | "revenue"): string {
     .join(",");
 }
 
-/** Census estimated the debt itself (data-notes.ts says so in the record's notes). */
-const debtEstimated = (r: FinanceRecord): boolean =>
-  r.notes.some((n) => /^Census estimated this year's debt\b/.test(n));
+/** Census estimated the debt itself: the record's `estimated` fields, or its note saying so. */
+const debtEstimated = (r: FinanceRecord): boolean => {
+  const fields = (r as { estimated?: unknown }).estimated;
+  return (
+    (Array.isArray(fields) && fields.includes("debtOutstanding")) ||
+    r.notes.some((n) => /^Census estimated this year's debt\b/.test(n))
+  );
+};
 
 /** The latest local figures are from Census's sample of local governments, not a full count. */
 const sampleYear = (r: FinanceRecord): boolean =>
@@ -354,7 +368,15 @@ function changeFrom(
   // city's, so no page leads with one (review B2); the same for a year Census is known to
   // understate (review I1).
   if (estimated(c.latest) || estimated(c.previous)) return null;
-  if (understated(c.latest) || understated(c.previous)) return null;
+  // A total Census is known to understate changes by what it leaves out. Spending's and revenue's
+  // understatements also mute each other (one measure's gap moves the other's balance), but a debt
+  // understatement says nothing about spending.
+  if (
+    kind === "debt"
+      ? understated(c.latest, "debt") || understated(c.previous, "debt")
+      : understated(c.latest) || understated(c.previous)
+  )
+    return null;
   // A total missing a part in one year and not the other changes by that part's absence.
   if (kind !== "debt" && gaps(c.latest, kind) !== gaps(c.previous, kind)) return null;
   // A debt figure Census estimated changes with the estimate, not with borrowing.
@@ -467,7 +489,11 @@ function firstScreen(c: Context): string {
   const header = answerHeader({
     context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : c.file.place.kind === "city" ? capitalFirst(c.govNoun) : SCOPE_LABELS[c.scope].short} · ${periodWords(c)}`,
     sentence: sentence(c),
-    caveat: estimateNotice(c) ?? understatementNotice(c),
+    // A record can be both mostly estimated and known to fall short (Salt Lake City): both say so.
+    caveat:
+      [estimateNotice(c), understatementNotice(c)]
+        .filter((n): n is string => n !== undefined)
+        .join("") || undefined,
     lede: lede(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
@@ -637,29 +663,41 @@ function yearNotes(c: Context, series: Series): ChartNote[] {
     byText.set(text, years);
   };
   for (const r of c.records) {
-    if (r.fiscalYear >= c.latest.fiscalYear) continue;
+    if (r.fiscalYear > c.latest.fiscalYear) continue;
     const given = yearNotesOf(r);
     if (given !== undefined) {
       for (const n of given)
         if (n.series === series || n.series === "all") add(n.note, r.fiscalYear);
     } else {
       for (const n of readerNotes(r.notes)) {
-        if (latest.has(n) || ROUTINE.some((re) => re.test(n))) continue;
+        if (ROUTINE.some((re) => re.test(n))) continue;
         if (seriesOf(n).includes(series)) add(n, r.fiscalYear);
       }
     }
-    for (const u of r.understates ?? []) {
-      const kind = u.field.split(".")[0];
-      if (kind === series) add(u.note, r.fiscalYear);
-    }
+    if (r.fiscalYear < c.latest.fiscalYear)
+      for (const u of r.understates ?? []) {
+        const kind = u.field === "debtOutstanding" ? "debt" : u.field.split(".")[0];
+        if (kind === series) add(u.note, r.fiscalYear);
+      }
   }
   // A note on nearly every earlier year describes the place, not a break in the line (Nashville's
   // schools): it stays in the records and off the chart.
   const earlier = c.records.filter((r) => r.fiscalYear < c.latest.fiscalYear).length;
+  // A note on the latest year alone is in "About these numbers"; one carried into the latest year
+  // from an earlier one (conduit debt, COVID-19 relief) still marks the years it began.
   const breaks = [...byText].filter(
-    ([, years]) => earlier < 5 || years.length < Math.max(5, earlier * 0.75),
+    ([text, years]) =>
+      !(years.length === 1 && years[0] === c.latest.fiscalYear && latest.has(text)) &&
+      (earlier < 5 || years.length < Math.max(5, earlier * 0.75)),
   );
-  return mergeRevisions(breaks, series)
+  // A note carried through later records that names the year it explains ("in its 2022 survey",
+  // "drops in fiscal 2022") rings that year alone.
+  const onset = breaks.map(([text, years]): [string, number[]] => {
+    const named = /\b(?:in|from) (?:fiscal |its )(\d{4})\b/.exec(text)?.[1];
+    const year = named === undefined ? undefined : Number(named);
+    return year !== undefined && years.includes(year) ? [text, [year]] : [text, years];
+  });
+  return mergeRevisions(onset, series)
     .map(([text, years]) => ({ years, html: noteHtml(text) }))
     .sort((a, b) => (a.years[0] ?? 0) - (b.years[0] ?? 0));
 }

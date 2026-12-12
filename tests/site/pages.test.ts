@@ -555,7 +555,8 @@ describe("records Census is known to understate (review I1)", () => {
       const latest = f.records
         .filter((r) => r.scope === "city_government" && r.spending.total.kind === "value")
         .sort((a, b) => b.fiscalYear - a.fiscalYear)[0];
-      return latest?.understates !== undefined;
+      // Debt Census is known to understate mutes only the debt card (see the debt tests).
+      return latest?.understates?.some((u) => u.field !== "debtOutstanding") === true;
     });
 
   it("exist in the data, as the data fixer's flag", () => {
@@ -566,8 +567,9 @@ describe("records Census is known to understate (review I1)", () => {
     for (const f of flagged()) {
       const head = text(header(f.place.slug));
       expect(head, f.place.slug).toMatch(/leave out part of what the city's own audited report/);
+      // A mostly estimated record says it is Census's estimate; otherwise, Census's count.
       expect(head, f.place.slug).toMatch(
-        /Census counts \$[\d.,]+\s(billion|million) of spending by/,
+        /Census counts \$[\d.,]+\s(billion|million) of spending by|Census estimates .+ spent \$/,
       );
       expect(header(f.place.slug), f.place.slug).toContain('href="/methods/#understated"');
       expect(head, f.place.slug).not.toMatch(/the most on|mostly on/);
