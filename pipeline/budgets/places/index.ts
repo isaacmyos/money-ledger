@@ -22,6 +22,7 @@ import { VIRGINIA } from "../va/51.ts";
 import { ARIZONA } from "../az/04.ts";
 import { MARYLAND } from "../md/24.ts";
 import { COLORADO } from "../co/08.ts";
+import { INDIANA } from "../in/18.ts";
 import { NEW_YORK_CITY } from "../nyc/3651000.ts";
 import { SAN_FRANCISCO } from "../san-francisco/0667000.ts";
 import { CHICAGO } from "../chicago/1714000.ts";
@@ -49,6 +50,7 @@ export const PLACES: PlaceBudgetSpec[] = [
   ARIZONA,
   MARYLAND,
   COLORADO,
+  INDIANA,
   NEW_YORK_CITY,
   SAN_FRANCISCO,
   CHICAGO,
