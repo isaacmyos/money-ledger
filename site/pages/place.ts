@@ -708,16 +708,24 @@ function yearNotes(c: Context, series: Series): ChartNote[] {
   for (const r of c.records) {
     if (r.fiscalYear > c.latest.fiscalYear) continue;
     const given = yearNotesOf(r);
+    let explained = false;
     if (given !== undefined) {
       for (const n of given)
-        if (n.series === series || n.series === "all") add(n.note, r.fiscalYear);
+        if (n.series === series || n.series === "all") {
+          add(n.note, r.fiscalYear);
+          explained = true;
+        }
     } else {
       for (const n of readerNotes(r.notes)) {
-        if (ROUTINE.some((re) => re.test(n))) continue;
-        if (seriesOf(n).includes(series)) add(n, r.fiscalYear);
+        if (ROUTINE.some((re) => re.test(n)) || !seriesOf(n).includes(series)) continue;
+        add(n, r.fiscalYear);
+        // COVID-19 relief is on every year it was paid; it explains no single year's figure.
+        if (!/^Federal aid includes federal COVID-19/.test(n)) explained = true;
       }
     }
-    if (r.fiscalYear < c.latest.fiscalYear)
+    // The first-screen sentence on what Census leaves out, for a year whose own notes don't
+    // already explain this chart's line.
+    if (r.fiscalYear < c.latest.fiscalYear && !explained)
       for (const u of r.understates ?? []) {
         const kind = u.field === "debtOutstanding" ? "debt" : u.field.split(".")[0];
         if (kind === series) add(u.note, r.fiscalYear);
@@ -736,7 +744,11 @@ function yearNotes(c: Context, series: Series): ChartNote[] {
   // A note carried through later records that names the year it explains ("in its 2022 survey",
   // "drops in fiscal 2022") rings that year alone.
   const onset = breaks.map(([text, years]): [string, number[]] => {
-    const named = /\b(?:in|from) (?:fiscal |its )(\d{4})\b/.exec(text)?.[1];
+    // "in fiscal 2022 and 2023" spans years: it keeps every year it is on.
+    const named =
+      /\b(?:in|from) (?:fiscal |its )(\d{4})\b(?! (?:and|to|through) (?:fiscal )?\d{4})/i.exec(
+        text,
+      )?.[1];
     const year = named === undefined ? undefined : Number(named);
     return year !== undefined && years.includes(year) ? [text, [year]] : [text, years];
   });

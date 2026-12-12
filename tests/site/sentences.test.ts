@@ -270,7 +270,8 @@ describe("notes on the years a chart shows (QA states-c P1, cities-a I9 and I10)
     // Screen readers hear it in the chart's own label.
     expect(ohioDebt).toContain("One year has a note under the chart: 2022.");
     const mpls = figure("mn/minneapolis", "trend-spending");
-    expect(words(mpls)).toMatch(/2021 Census counts \$54\.4 million of the City's housing/);
+    // Minneapolis's housing undercount, ringed where it begins (QA cities-a I10).
+    expect(words(mpls)).toMatch(/2021 Census's housing and community development spending/);
     expect(mpls).toContain('<span class="note-flag">(note)</span>');
   });
 
