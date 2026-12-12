@@ -180,11 +180,11 @@ describe("finding summaries", () => {
     expect(() => validatePlaceFindings(place)).toThrow(); // "excerpt" needs a string
   });
 
-  it("has a null summary for exactly the 129 'could not be summarized' notices", () => {
-    // 93 before the QA round; 36 more whose only candidate sentences point at text the summary
+  it("has a null summary for exactly the 130 'could not be summarized' notices", () => {
+    // 93 before the QA round; 37 more whose only candidate sentences point at text the summary
     // doesn't show (condition.ts, dangling).
-    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(129);
-    expect(summarized.length + 129).toBe(findings.length);
+    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(130);
+    expect(summarized.length + 130).toBe(findings.length);
   });
 
   it("keeps every summary non-empty and to at most 40 words", () => {

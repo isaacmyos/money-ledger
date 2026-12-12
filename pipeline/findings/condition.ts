@@ -354,12 +354,21 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
 // 3. Rewrite in the third person and spell out the auditee, without adding facts.
 
 function thirdPerson(s: string): string {
-  return s
-    .replace(/\bWe\b/g, "Auditors")
-    .replace(/\bwe\b/g, "auditors")
-    .replace(/\bOur\b/g, "The")
-    .replace(/\bour\b/g, "the")
-    .replace(/\b(to|for|with|by|from) us\b/g, "$1 auditors");
+  return (
+    s
+      .replace(/\bWe\b/g, "Auditors")
+      .replace(/\bwe\b/g, "auditors")
+      .replace(/\bOur\b/g, "The")
+      .replace(/\bour\b/g, "the")
+      .replace(/\b(to|for|with|by|from) us\b/g, "$1 auditors")
+      // Auditor-firm initials stand for the auditors (QA cities-b: "D&T selected the 5 ...").
+      .replace(/\bD&T\b/g, "Auditors")
+      // The schedule of expenditures of federal awards, in words (QA cities-a P13).
+      .replace(
+        /\b(?:the )?(draft |original |proposed agency )?SEFA\b/g,
+        (_, kind: string | undefined) => `the ${kind ?? ""}schedule of federal awards`,
+      )
+  );
 }
 
 /** Aliases and citations in parentheses add words, not facts. Amounts and counts stay. */
