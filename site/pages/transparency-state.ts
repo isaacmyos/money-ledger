@@ -7,7 +7,7 @@ import {
   isVolcker,
   type Evidence,
 } from "../../pipeline/transparency/evidence.ts";
-import { NOT_ENOUGH_EVIDENCE, type PlaceScore } from "../../pipeline/transparency/scores-schema.ts";
+import type { PlaceScore } from "../../pipeline/transparency/scores-schema.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
 import { linkList, pageIntro, section } from "../ui/components/layout.ts";
@@ -19,6 +19,7 @@ import type { TransparencyData } from "./transparency-data.ts";
 import { correctionsNote, miniBar, TRANSPARENCY_CSS_PATH } from "./transparency-parts.ts";
 import {
   bandLabel,
+  DRAFT_NOTE,
   NOT_CHECKED,
   ordinal,
   pointsWords,
@@ -28,14 +29,15 @@ import {
   valueWords,
 } from "./transparency-words.ts";
 
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
 function lede(name: string, p: PlaceScore, ranked: number): string {
   const who = subject(name);
   const evidence = `We found evidence for ${p.known} of the 16 criteria.`;
   if (p.score === null) return `We couldn't confirm any criterion for ${who} yet.`;
   if (p.rank === null)
-    return `${who} scores ${scoreText(p.score)} of 100 on what we could check, but with evidence for only ${p.known} of 16 criteria it isn't ranked: ${NOT_ENOUGH_EVIDENCE.toLowerCase()}.`;
-  const capital = who.charAt(0).toUpperCase() + who.slice(1);
-  return `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${ordinal(p.rank)} of ${ranked}. ${evidence}`;
+    return `${capital(who)} scores ${scoreText(p.score)} of 100 on what we could check. Not ranked yet: we checked ${p.known} of 16 criteria. Criteria we couldn't confirm are left out rather than counted against ${who}, so we rank a place once we've checked at least 14.`;
+  return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${ordinal(p.rank)} of ${ranked}. ${evidence}`;
 }
 
 function summary(p: PlaceScore): string {
@@ -103,6 +105,7 @@ export function renderTransparencyState(
     label: "More",
   });
   const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t.scores.rankedCount) })}
+<p class="tr-draft">${esc(DRAFT_NOTE)}</p>
 ${summary(p)}
 ${groups}
 <section class="section" aria-label="More">${links}</section>

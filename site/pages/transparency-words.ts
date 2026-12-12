@@ -3,7 +3,7 @@
 import type { FacEntry } from "../../pipeline/transparency/audits.ts";
 import { criterion, isVolcker, type Evidence } from "../../pipeline/transparency/evidence.ts";
 import {
-  NOT_ENOUGH_EVIDENCE,
+  notRankedLabel,
   SCORE_BANDS,
   type PlaceScore,
 } from "../../pipeline/transparency/scores-schema.ts";
@@ -22,9 +22,14 @@ export function ordinal(n: number): string {
 export const scoreText = (score: number): string =>
   Number.isInteger(score) ? String(score) : score.toFixed(1);
 
-/** "Very high" for a ranked state, or "Not enough evidence yet". */
-export const bandLabel = (p: PlaceScore): string =>
-  p.band === null ? NOT_ENOUGH_EVIDENCE : (SCORE_BANDS[p.band]?.label ?? NOT_ENOUGH_EVIDENCE);
+/** "Very high" for a ranked state, or "Not ranked yet: we checked 13 of 16". */
+export const bandLabel = (p: PlaceScore): string => {
+  const band = p.band === null ? undefined : SCORE_BANDS[p.band];
+  return band === undefined ? notRankedLabel(p.known) : band.label;
+};
+
+/** The draft notice shown until the criteria are approved. */
+export const DRAFT_NOTE = "Draft criteria: under review.";
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 

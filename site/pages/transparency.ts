@@ -5,7 +5,7 @@ import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
 import { CATEGORIES, CRITERIA } from "../../pipeline/transparency/evidence.ts";
 import { BANDS, MIN_COVERAGE } from "../../pipeline/transparency/score.ts";
 import {
-  NOT_ENOUGH_EVIDENCE,
+  NOT_RANKED,
   SCORE_BANDS,
   type PlaceScore,
 } from "../../pipeline/transparency/scores-schema.ts";
@@ -26,7 +26,7 @@ import {
   TRANSPARENCY_CSS_PATH,
 } from "./transparency-parts.ts";
 import { renderTransparencyState } from "./transparency-state.ts";
-import { bandLabel, NOT_CHECKED, ordinal, scoreText } from "./transparency-words.ts";
+import { bandLabel, DRAFT_NOTE, NOT_CHECKED, ordinal, scoreText } from "./transparency-words.ts";
 
 /** Plain code-unit order, so the list never depends on the machine's locale. */
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -40,8 +40,16 @@ function mapValues(data: SiteData, t: TransparencyData): Record<string, MapValue
     const p = t.scores.places.find((x) => x.fips === s.fips);
     const file = byFips.get(s.fips);
     const href = file === undefined ? "/transparency/" : `/${statePath(file)}/`;
-    if (p === undefined || p.score === null || p.band === null) {
-      values[s.fips] = { bucket: null, label: NOT_ENOUGH_EVIDENCE, href };
+    if (p === undefined || p.score === null) {
+      values[s.fips] = { bucket: null, label: NOT_CHECKED, href };
+      continue;
+    }
+    if (p.band === null) {
+      values[s.fips] = {
+        bucket: null,
+        label: `${scoreText(p.score)} of 100 so far, ${bandLabel(p).toLowerCase()}`,
+        href,
+      };
       continue;
     }
     values[s.fips] = {
@@ -56,8 +64,7 @@ function mapValues(data: SiteData, t: TransparencyData): Record<string, MapValue
 
 function map(data: SiteData, t: TransparencyData): string {
   const ranks: Record<string, string> = {};
-  for (const p of t.scores.places)
-    ranks[p.fips] = p.rank === null ? NOT_ENOUGH_EVIDENCE : ordinal(p.rank);
+  for (const p of t.scores.places) ranks[p.fips] = p.rank === null ? NOT_RANKED : ordinal(p.rank);
   return usMap({
     id: "transparency-map",
     title: "Transparency score, out of 100",
@@ -67,7 +74,7 @@ function map(data: SiteData, t: TransparencyData): string {
     legend: {
       title: "Score, out of 100",
       buckets: SCORE_BANDS.map((b) => `${b.label}: ${b.range}`),
-      noData: NOT_ENOUGH_EVIDENCE,
+      noData: NOT_RANKED,
     },
     valueLabel: "Score",
     secondary: { label: "Rank", values: ranks },
@@ -169,7 +176,7 @@ function howWeScore(): string {
 <li><strong>Days to the audited annual financial report:</strong> within ${BANDS[8].full} days, the Government Finance Officers Association's standard, earns 1 point; within ${BANDS[8].half} days ½.</li>
 <li><strong>Federal single audit:</strong> on time earns 1 point. Late but within ${BANDS[11].half} days of the year's end earns ½, unless the next audit is already overdue.</li>
 </ul>
-<p>The score is the points earned divided by the points possible, out of 100. Criteria we couldn't confirm are left out of both, so a state isn't marked down for our gaps. A state needs evidence for at least ${MIN_COVERAGE * 100}% of the criteria (12 of 16) to be ranked; below that it is marked "${NOT_ENOUGH_EVIDENCE.toLowerCase()}".</p>
+<p>The score is the points earned divided by the points possible, out of 100. Criteria we couldn't confirm are left out of both, so a state isn't marked down for our gaps. Because unknowns don't count against a state, a score from only a few criteria could look better or worse than the state really is. So a state needs evidence for at least ${MIN_COVERAGE * 100}% of the criteria (${Math.ceil(MIN_COVERAGE * 16)} of 16) to be ranked. Below that it still shows its score and evidence, marked "${NOT_RANKED.toLowerCase()}".</p>
 <p>Some values for criteria 13 to 16 come from the Volcker Alliance's assessment of fiscal 2019. They are older than our own checks, so each counts half as much until we check the state's own pages.</p>
 <p>The bands are fixed score ranges, so one state's evidence never moves another state's band:</p>
 <ul>${bands}</ul>
@@ -207,7 +214,7 @@ function couldntCheck(data: SiteData, t: TransparencyData): string {
 <ul>${unknown}</ul>
 <p>For how current the payment data is, these states' pages show only a "last updated" date or an update schedule, not the latest date the data covers, so the number of days may be smaller than the real lag: ${esc(stamped.join(", "))}.</p>
 <p>For ${volcker} states, at least one of criteria 13 to 16 rests on the Volcker Alliance's fiscal 2019 assessment rather than our own check.</p>
-<p>${short.length === 0 ? `Every state and DC has evidence for at least 12 of the 16 criteria, so all are ranked.` : `Not ranked yet, with too little evidence: ${esc(short.join(", "))}.`}${dcGap ? " The Volcker Alliance assessed the 50 states, not the District of Columbia, so DC's criteria 13 to 16 wait for our own check." : ""}</p>
+<p>${short.length === 0 ? `Every state and DC has evidence for enough criteria to be ranked.` : `Not ranked yet, until we can check more criteria: ${esc(short.join(", "))}. Their scores and evidence are on their pages.`}${dcGap ? " The Volcker Alliance assessed the 50 states, not the District of Columbia, so DC's criteria 13 to 16 wait for our own check." : ""}</p>
 `),
   });
 }
@@ -218,6 +225,7 @@ function renderIndex(data: SiteData, t: TransparencyData): string {
     title: "What each state publishes about its money",
     lede: "We check 16 things every state government and DC can publish about its spending, budgets, audits and debt, and score what each publishes, never how much it spends.",
   })}
+<p class="tr-draft">${esc(DRAFT_NOTE)}</p>
 ${map(data, t)}
 ${rankedList(data, t)}
 ${citiesTable(data, t)}

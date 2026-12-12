@@ -3,7 +3,7 @@
 // - every criterion is worth 1 point: yes = 1, partial = 0.5, no = 0; numbers are banded (BANDS);
 // - Volcker Alliance values (FY2019, stale) count at half weight;
 // - unknowns are left out of both the points earned and the points possible, so a state isn't
-//   marked down for our gaps; coverage says how much is known, and under 75% there is no rank.
+//   marked down for our gaps; coverage says how much is known, and under 85% (14 of 16) there is no rank.
 // Each state's score depends only on its own evidence; only the rank compares states.
 // Usage: npx tsx pipeline/transparency/score.ts
 import { readFileSync } from "node:fs";
@@ -20,8 +20,11 @@ import {
 } from "./evidence.ts";
 import { SCORE_BANDS, type PlaceScore, type ScoresFile } from "./scores-schema.ts";
 
-/** Below this share of criteria with evidence, a state gets a score but no rank. */
-export const MIN_COVERAGE = 0.75;
+/**
+ * Below this share of criteria with evidence, a state gets a score but no rank: unknowns are left
+ * out rather than counted against it, so a fair rank needs most of the criteria checked.
+ */
+export const MIN_COVERAGE = 0.85;
 export const VOLCKER_WEIGHT = 0.5 as const;
 
 /** Bands for the measured criteria: at or under the first limit is 1 point, the second 0.5. */

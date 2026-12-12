@@ -12,7 +12,10 @@ export const SCORE_BANDS: readonly { min: number; label: string; range: string }
   { min: 90, label: "Very high", range: "90 to 100" },
 ];
 
-export const NOT_ENOUGH_EVIDENCE = "Not enough evidence yet";
+export const NOT_RANKED = "Not ranked yet";
+
+/** "Not ranked yet: we checked 13 of 16". */
+export const notRankedLabel = (known: number): string => `${NOT_RANKED}: we checked ${known} of 16`;
 
 const share = z.number().min(0).max(1);
 const score = z.number().min(0).max(100).nullable();
@@ -24,7 +27,7 @@ const placeSchema = z.strictObject({
   /** Share of the 16 criteria with evidence. */
   coverage: share,
   known: z.number().int().min(0).max(16),
-  /** 1 is the highest score; ties share a rank. Null when coverage is under 75%. */
+  /** 1 is the highest score; ties share a rank. Null when coverage is under 85%. */
   rank: z.number().int().positive().nullable(),
   /** Index into SCORE_BANDS; null when unranked. */
   band: z

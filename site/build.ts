@@ -117,12 +117,9 @@ async function build(): Promise<void> {
   await mkdir(join(DIST, "data"), { recursive: true });
   await writeFile(join(DIST, "data", "index.json"), `${JSON.stringify(index, null, 2)}\n`);
 
-  // The transparency pages replace the placeholder at /transparency/ once scores exist.
-  const scored = transparency === null ? [] : renderTransparency(data, transparency);
-  const replaced = new Set(scored.map((p) => p.path));
   const rendered = [
-    ...renderSite(data, index).filter((p) => !replaced.has(p.path)),
-    ...scored,
+    ...renderSite(data, index),
+    ...(transparency === null ? [] : renderTransparency(data, transparency)),
     { path: "styleguide", html: renderStyleguide() },
   ];
   const seen = new Set<string>();

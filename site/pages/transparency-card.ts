@@ -18,7 +18,7 @@ function stateBlock(data: SiteData, file: PlaceFile): string {
   const capital = who.charAt(0).toUpperCase() + who.slice(1);
   const line =
     p.rank === null
-      ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far; there isn't enough evidence yet to rank it.`
+      ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far. ${bandLabel(p)}; unknowns are left out, not counted against it.`
       : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${ordinal(p.rank)} of ${t.scores.rankedCount}.`;
   return `<div class="block"><h3 class="block-title">Transparency</h3><p>${esc(line)}</p>${linkList(
     {

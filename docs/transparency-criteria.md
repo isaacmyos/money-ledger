@@ -46,7 +46,7 @@ Evidence files: `data/transparency/<state id>.json` with fields `{ criterion, va
 - Each criterion is worth 1 point: yes 1, partial 0.5, no 0.
 - Bands: criterion 3, ≤31 days 1, ≤92 days 0.5; criterion 4, ≥10 years 1, ≥5 years 0.5; criterion 8, ≤180 days 1 (GFOA), ≤270 days 0.5; criterion 11, on time 1, late but within 365 days and the next audit not overdue 0.5.
 - Volcker Alliance values count at half weight.
-- Unknowns are left out of both points earned and points possible. Coverage = criteria with evidence / 16; under 75% a state gets no rank ("not enough evidence yet").
+- Unknowns are left out of both points earned and points possible. Coverage = criteria with evidence / 16; under 85% (fewer than 14 of 16) a state gets no rank; it still shows its score and evidence, labeled "Not ranked yet: we checked X of 16".
 - Score = 100 × earned / possible, one decimal; equal scores share a rank. Fixed bands: very high 90+, high 80–89.9, middle 70–79.9, low 60–69.9, very low under 60.
 - Categories shown as bars: where the money goes (1–5, 10), budgets (6, 7, 13, 16), audits (8, 9, 11), debt and long-term costs (14, 15). Criterion 12 (open data) counts in the score but fits none of them.
 

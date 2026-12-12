@@ -111,7 +111,17 @@ describe("scorePlace()", () => {
     expect(p.known).toBe(15);
   });
 
-  it("gives no rank or band below 75% coverage", () => {
+  it("ranks at 14 of 16 criteria checked (85%), not at 13", () => {
+    const unknown = (ns: number[]): Record<number, Evidence> =>
+      Object.fromEntries(ns.map((n) => [n, e(n, "unknown")]));
+    const fourteen = scorePlace("99", state(unknown([1, 2])), fac);
+    const thirteen = scorePlace("99", state(unknown([1, 2, 3])), fac);
+    expect(fourteen.band).not.toBeNull();
+    expect(thirteen.band).toBeNull();
+    expect(thirteen.score).toBe(100);
+  });
+
+  it("gives no rank or band below the coverage bar", () => {
     const sparse = state(
       Object.fromEntries([1, 2, 3, 4, 5].map((n) => [n, e(n, "unknown")])) as Record<
         number,

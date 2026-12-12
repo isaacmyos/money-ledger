@@ -1,5 +1,5 @@
-// The plain-English pages: methods, corrections, glossary, about, data downloads and the
-// transparency placeholder. Short on purpose; each links to the full notes in the repository.
+// The plain-English pages: methods, corrections, glossary, about and data downloads.
+// Short on purpose; each links to the full notes in the repository.
 import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose } from "../ui/components/layout.ts";
@@ -161,17 +161,6 @@ ${prose(`
   return page({ title: "Data downloads", description: "Download the data behind the site.", body });
 }
 
-function transparency(): string {
-  const body = `${pageIntro({ context: "Transparency", title: "How open is each government?", lede: "A ranking of what each state publishes about its money, never of how much it spends." })}
-${emptyState({ title: "Coming soon", body: "We are checking each state against the criteria now. Until then, every state's page shows its finances.", action: { href: "/places/", label: "Browse every state" }, level: 2 })}`;
-  return page({
-    title: "Transparency",
-    description: "What each state publishes about its money.",
-    body,
-    current: "transparency",
-  });
-}
-
 export function renderInfoPages(data: SiteData): RenderedPage[] {
   return [
     { path: "methods", html: methods(data) },
@@ -179,6 +168,5 @@ export function renderInfoPages(data: SiteData): RenderedPage[] {
     { path: "glossary", html: glossary() },
     { path: "about", html: about() },
     { path: "data", html: downloads() },
-    { path: "transparency", html: transparency() },
   ];
 }
