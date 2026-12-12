@@ -60,6 +60,12 @@
   border-top: 1px solid var(--line);
 }
 
+/* The last section ends at the main column's padding, not 48px above it: three stacked spaces
+   (section, main, footer) left 176px of nothing before the footer. */
+.main > .section:last-child {
+  padding-bottom: 0;
+}
+
 .section-head {
   display: grid;
   gap: var(--space-8);

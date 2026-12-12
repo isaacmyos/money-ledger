@@ -324,8 +324,9 @@ html:not(.js) .js-only {
 
 /* ---------- Footer ---------- */
 
+/* The main column's own bottom padding is the space above the footer: no margin on top of it. */
 .site-foot {
-  margin-top: var(--space-64);
+  margin-top: 0;
   padding-block: var(--space-48) var(--space-64);
   border-top: 1px solid var(--line);
   color: var(--ink-2);
