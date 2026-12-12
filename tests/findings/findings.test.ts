@@ -513,4 +513,11 @@ describe("summaries that point at nothing (QA states-a 11, states-b, cities-a M1
       "quarterly ETA-9130 reports",
     );
   });
+
+  it("drops a lead-in that the next sentence repeats, past a '(continued)' (Pennsylvania 2025-014)", () => {
+    const pa = places.find((p) => p.placeId === "42")!.audits.flatMap((a) => a.findings);
+    const f = pa.find((x) => x.referenceNumber === "2025-014")!;
+    expect(f.summary).not.toMatch(/the following[^:]*: The testing/);
+    expect(f.summary).toContain("the Pennsylvania Department of Aging did not have");
+  });
 });

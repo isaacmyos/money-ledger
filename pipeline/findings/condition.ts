@@ -988,7 +988,14 @@ export function buildSummary(raw: string, info: ProgramInfo, opts: PickOptions =
   const assemble = (given: string[], more: boolean): Built => {
     // "The testing disclosed the following exceptions: The testing disclosed that ..." says the
     // same thing twice; the item alone says it (QA states-c 28).
-    const opening = (x: string): string => x.split(/\s+/).slice(0, 3).join(" ").toLowerCase();
+    // A page-break "(continued)" before the lead-in doesn't count (Pennsylvania 2025-014).
+    const opening = (x: string): string =>
+      x
+        .replace(/^\([^)]*\)\s*/, "")
+        .split(/\s+/)
+        .slice(0, 3)
+        .join(" ")
+        .toLowerCase();
     const sents =
       given.length > 1 && INTRO.test(given[0]!) && opening(given[0]!) === opening(given[1]!)
         ? given.slice(1)
