@@ -267,6 +267,23 @@
               "column": "Recommended FY 2023"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)): General Fund revenue by source for the year, the Consensus Forecasting Group's official estimate as the Governor's Executive Budget prints it, in millions of dollars to one decimal. Revenue changes the Governor proposes are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 14085800000,
+            "receipt": {
+              "doc": "exec-2022-2024-bib",
+              "page": 24,
+              "pageLabel": "printed page 21",
+              "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+              "row": "Total",
+              "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+            }
+          }
         }
       ],
       "tables": [
@@ -746,6 +763,140 @@
                 "table": "General Fund Summary: Appropriations",
                 "row": "Total Legislative Branch",
                 "column": "Recommended FY 2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2023-proposed-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))",
+          "total": {
+            "amount": 14085800000,
+            "receipt": {
+              "doc": "exec-2022-2024-bib",
+              "page": 24,
+              "pageLabel": "printed page 21",
+              "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+              "row": "Total",
+              "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5650300000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Individual Income",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 5239400000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Sales & Use",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 912000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Corp. Inc. & LLET",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 740000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Property",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 335000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Lottery",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 322000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Cigarettes",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 76600000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Coal Severance",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 810600000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Other",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY23 Estimate"
               }
             }
           ]
@@ -1582,7 +1733,8 @@
         "Read from OSBD's Budget of the Commonwealth, the budget \"as enacted by the Regular Session of the 2022 General Assembly\". The Governor vetoed line items of HB 1 on April 11, 2022; on April 13 the General Assembly sustained the vetoes of items (3), (5), (7), (8), (9) and (13) and overrode the others. OSBD's figures follow the acts as they became law, with sustained vetoes left out and overridden vetoes kept (its Appropriations and Revenue Bills volume prints each act with the vetoes that were not overridden struck out), so nothing is subtracted.",
         "The General Fund Summary's revenue row is headed \"Revenue Estimate\" in this book; the tax and revenue changes the session enacted are printed on their own row and are not included in it.",
         "Spending by unit is read twice: by branch from the Commonwealth of Kentucky summary (all three branches) and by cabinet from the Executive Branch summary. Each has its own basis; they are not added.",
-        "Positions are not recorded: OSBD's summaries print no statewide count of positions."
+        "Positions are not recorded: OSBD's summaries print no statewide count of positions.",
+        "Revenue by source is not recorded for this edition: its revenue estimate tables are not in the layout the approved alias covers (the Budget in Brief's \"General Fund / Official Revenue Estimate\" table of the 2022-2024 Executive Budget and later editions)."
       ]
     },
     {
@@ -1641,6 +1793,23 @@
               "table": "General Fund Summary: Resources",
               "row": "Official Revenue Estimate",
               "column": "Recommended FY 2024"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)): General Fund revenue by source for the year, the Consensus Forecasting Group's official estimate as the Governor's Executive Budget prints it, in millions of dollars to one decimal. Revenue changes the Governor proposes are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 14684000000,
+            "receipt": {
+              "doc": "exec-2022-2024-bib",
+              "page": 24,
+              "pageLabel": "printed page 21",
+              "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+              "row": "Total",
+              "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
             }
           }
         }
@@ -2122,6 +2291,140 @@
                 "table": "General Fund Summary: Appropriations",
                 "row": "Total Legislative Branch",
                 "column": "Recommended FY 2024"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2024-proposed-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))",
+          "total": {
+            "amount": 14684000000,
+            "receipt": {
+              "doc": "exec-2022-2024-bib",
+              "page": 24,
+              "pageLabel": "printed page 21",
+              "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+              "row": "Total",
+              "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5868800000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Individual Income",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 5519000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Sales & Use",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 967500000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Corp. Inc. & LLET",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 765600000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Property",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 347000000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Lottery",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 309100000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Cigarettes",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 75200000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Coal Severance",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 831800000,
+              "receipt": {
+                "doc": "exec-2022-2024-bib",
+                "page": 24,
+                "pageLabel": "printed page 21",
+                "table": "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+                "row": "Other",
+                "column": "2022-2024 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars): FY24 Estimate"
               }
             }
           ]
@@ -2958,7 +3261,8 @@
         "Read from OSBD's Budget of the Commonwealth, the budget \"as enacted by the Regular Session of the 2022 General Assembly\". The Governor vetoed line items of HB 1 on April 11, 2022; on April 13 the General Assembly sustained the vetoes of items (3), (5), (7), (8), (9) and (13) and overrode the others. OSBD's figures follow the acts as they became law, with sustained vetoes left out and overridden vetoes kept (its Appropriations and Revenue Bills volume prints each act with the vetoes that were not overridden struck out), so nothing is subtracted.",
         "The General Fund Summary's revenue row is headed \"Revenue Estimate\" in this book; the tax and revenue changes the session enacted are printed on their own row and are not included in it.",
         "Spending by unit is read twice: by branch from the Commonwealth of Kentucky summary (all three branches) and by cabinet from the Executive Branch summary. Each has its own basis; they are not added.",
-        "Positions are not recorded: OSBD's summaries print no statewide count of positions."
+        "Positions are not recorded: OSBD's summaries print no statewide count of positions.",
+        "Revenue by source is not recorded for this edition: its revenue estimate tables are not in the layout the approved alias covers (the Budget in Brief's \"General Fund / Official Revenue Estimate\" table of the 2022-2024 Executive Budget and later editions)."
       ]
     }
   ],
@@ -3001,6 +3305,16 @@
     {
       "id": "total-fy2023-proposed-fy2023-proposed-general-fund-by-branch",
       "description": "fy2023-proposed: the total of \"General Fund Summary: Appropriations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-fy2023-proposed-general-fund-revenue-by-source",
+      "description": "fy2023-proposed: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))\" add up to its stated total of 14,085,800,000 (within the book's rounding, 450,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fy2023-proposed-general-fund-revenue-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -3144,6 +3458,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2024-proposed-fy2024-proposed-general-fund-revenue-by-source",
+      "description": "fy2024-proposed: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))\" add up to its stated total of 14,684,000,000 (within the book's rounding, 450,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-fy2024-proposed-general-fund-revenue-by-source",
+      "description": "fy2024-proposed: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars))\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2024-proposed-spending",
       "description": "fy2024-proposed: general fund spending is no more than all-funds spending",
       "passed": true
@@ -3256,6 +3580,11 @@
     {
       "id": "second-reading",
       "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "6 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber spaces the leading digits of some figures in the 2022-2024 Executive Budget's General Fund revenue estimate in millions (\"9 12.0\" for 912.0)",
       "passed": true
     }
   ],

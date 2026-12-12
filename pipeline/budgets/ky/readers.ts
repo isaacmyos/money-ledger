@@ -256,3 +256,80 @@ export function recordQuote(text: string, date: string, action: string, nth = 1)
   }
   return day.slice(0, found + action.length).trim();
 }
+
+// ---- the official General Fund revenue estimate by source ----
+
+/** A figure of the revenue estimate tables: "5,382,800,000", "$5,319.2", "-26.6", "0.0". */
+const REVENUE_FIGURE = /^\$?-?(\d{1,3}(,\d{3})*|\d+)(\.\d+)?$/;
+
+export interface RevenueEstimateTable {
+  /** "General Fund Official Revenue Estimate FY2026 - FY2028", with "(Millions of Dollars)" if printed. */
+  title: string;
+  /** 1 for whole dollars, 1000000 for millions. */
+  scale: number;
+  /** Each figure column's header: "FY25 Actual", "FY27 Estimate", "%Chg". */
+  columns: string[];
+  rows: { label: string; values: number[] }[];
+}
+
+/**
+ * The General Fund table "Official Revenue Estimate FY20xx - FY20xx" of the Budget in Brief: the
+ * title, the years over "Actual"/"Estimate %Chg", and its rows to the first total (a Road Fund table
+ * may follow on the same page). Every row prints every column.
+ */
+export function readRevenueEstimate(text: string): RevenueEstimateTable {
+  const lines = text.split("\n");
+  const at = lines.findIndex(
+    (l, i) =>
+      l.trim() === "General Fund" &&
+      /^Official Revenue Estimate FY20\d\d - FY20\d\d$/.test((lines[i + 1] ?? "").trim()),
+  );
+  if (at < 0)
+    throw new Error('no "General Fund / Official Revenue Estimate FY20xx - FY20xx" table');
+  let title = `General Fund ${(lines[at + 1] ?? "").trim()}`;
+  let i = at + 2;
+  while ((lines[i] ?? "").trim() === "") i++;
+  let scale = 1;
+  if ((lines[i] ?? "").trim() === "(Millions of Dollars)") {
+    title += " (Millions of Dollars)";
+    scale = 1_000_000;
+    i++;
+    while ((lines[i] ?? "").trim() === "") i++;
+  }
+  const years = (lines[i] ?? "").trim().split(/\s+/);
+  const heads = (lines[i + 1] ?? "").trim().split(/\s+/);
+  if (
+    !years.every((y) => /^FY\d\d$/.test(y)) ||
+    !heads.every((h) => /^(Actual|Estimate|%Chg)$/.test(h))
+  )
+    throw new Error(`${title}: unexpected column headers`);
+  const columns: string[] = [];
+  let y = 0;
+  for (const h of heads) {
+    if (h === "%Chg") columns.push("%Chg");
+    else columns.push(`${years[y++] ?? "?"} ${h}`);
+  }
+  if (y !== years.length)
+    throw new Error(`${title}: ${years.length} years over ${y} figure columns`);
+  const rows: { label: string; values: number[] }[] = [];
+  for (const line of lines.slice(i + 2)) {
+    const words = line
+      .trim()
+      .split(/\s+/)
+      .filter((w) => w !== "");
+    if (words.length === 0) continue;
+    let first = words.length;
+    while (first > 0 && REVENUE_FIGURE.test(words[first - 1] ?? "")) first--;
+    const label = words.slice(0, first).join(" ");
+    const figures = words.slice(first);
+    if (figures.length === 0) continue;
+    if (figures.length !== columns.length)
+      throw new Error(
+        `${title}: "${line.trim()}" has ${figures.length} figures, expected ${columns.length}`,
+      );
+    if (label === "") throw new Error(`${title}: figures with no label`);
+    rows.push({ label, values: figures.map((f) => Number(f.replace(/[$,]/g, ""))) });
+    if (/^Total( General Fund)?$/.test(label)) return { title, scale, columns, rows };
+  }
+  throw new Error(`${title}: no total row`);
+}

@@ -267,6 +267,23 @@
               "column": "FY 2025"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)): General Fund revenue by source for the year, the Consensus Forecasting Group's official estimate as the Governor's Executive Budget prints it, in millions of dollars to one decimal. Revenue changes the Governor proposes are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 15549500000,
+            "receipt": {
+              "doc": "exec-2024-2026-bib",
+              "page": 27,
+              "pageLabel": "printed page 24",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+              "row": "Total General Fund",
+              "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+            }
+          }
         }
       ],
       "tables": [
@@ -763,6 +780,140 @@
               }
             }
           ]
+        },
+        {
+          "id": "fy2025-proposed-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))",
+          "total": {
+            "amount": 15549500000,
+            "receipt": {
+              "doc": "exec-2024-2026-bib",
+              "page": 27,
+              "pageLabel": "printed page 24",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+              "row": "Total General Fund",
+              "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5548100000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Individual Income",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 6082100000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Sales & Use",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 1283300000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Corp. Inc. & LLET",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 837200000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Property",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 360000000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Lottery",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 249500000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Cigarettes",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 74400000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Coal Severance",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 1114900000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Other",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY25 Estimate"
+              }
+            }
+          ]
         }
       ],
       "notes": [
@@ -845,6 +996,23 @@
               "table": "General Fund Summary: Resources",
               "row": "Official Revenue Estimate",
               "column": "Enacted FY 2025"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026): General Fund revenue by source for the year as the enacted Budget of the Commonwealth prints it: the Consensus Forecasting Group's official estimate with the session's tax changes. An estimate, not actual collections.",
+          "value": {
+            "amount": 15572879200,
+            "receipt": {
+              "doc": "boc-2024-2026-bib",
+              "page": 32,
+              "pageLabel": "PDF page 32",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+              "row": "Total General Fund",
+              "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
             }
           }
         }
@@ -1591,6 +1759,140 @@
               }
             }
           ]
+        },
+        {
+          "id": "fy2025-adopted-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)",
+          "total": {
+            "amount": 15572879200,
+            "receipt": {
+              "doc": "boc-2024-2026-bib",
+              "page": 32,
+              "pageLabel": "PDF page 32",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+              "row": "Total General Fund",
+              "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5546300000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Individual Income",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 6081100000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Sales & Use",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 1327800000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Corp. Inc. & LLET",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 837200000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Property",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 350679200,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Lottery",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 249500000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Cigarettes",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 65400000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Coal Severance",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 1114900000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Other",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY25 Estimate"
+              }
+            }
+          ]
         }
       ],
       "notes": [
@@ -1655,6 +1957,23 @@
               "table": "General Fund Summary: Resources",
               "row": "Revenue Estimate",
               "column": "FY 2026"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)): General Fund revenue by source for the year, the Consensus Forecasting Group's official estimate as the Governor's Executive Budget prints it, in millions of dollars to one decimal. Revenue changes the Governor proposes are not included. An estimate, not actual collections.",
+          "value": {
+            "amount": 16002600000,
+            "receipt": {
+              "doc": "exec-2024-2026-bib",
+              "page": 27,
+              "pageLabel": "printed page 24",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+              "row": "Total General Fund",
+              "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
             }
           }
         }
@@ -2153,6 +2472,140 @@
               }
             }
           ]
+        },
+        {
+          "id": "fy2026-proposed-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))",
+          "total": {
+            "amount": 16002600000,
+            "receipt": {
+              "doc": "exec-2024-2026-bib",
+              "page": 27,
+              "pageLabel": "printed page 24",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+              "row": "Total General Fund",
+              "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5742100000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Individual Income",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 6315900000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Sales & Use",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 1313400000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Corp. Inc. & LLET",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 861900000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Property",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 370000000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Lottery",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 231700000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Cigarettes",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 57700000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Coal Severance",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 1110000000,
+              "receipt": {
+                "doc": "exec-2024-2026-bib",
+                "page": 27,
+                "pageLabel": "printed page 24",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars)",
+                "row": "Other",
+                "column": "2024-2026 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars): FY26 Estimate"
+              }
+            }
+          ]
         }
       ],
       "notes": [
@@ -2235,6 +2688,23 @@
               "table": "General Fund Summary: Resources",
               "row": "Official Revenue Estimate",
               "column": "Enacted FY 2026"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "basis": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026): General Fund revenue by source for the year as the enacted Budget of the Commonwealth prints it: the Consensus Forecasting Group's official estimate with the session's tax changes. An estimate, not actual collections.",
+          "value": {
+            "amount": 16017800000,
+            "receipt": {
+              "doc": "boc-2024-2026-bib",
+              "page": 32,
+              "pageLabel": "PDF page 32",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+              "row": "Total General Fund",
+              "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
             }
           }
         }
@@ -2981,6 +3451,140 @@
               }
             }
           ]
+        },
+        {
+          "id": "fy2026-adopted-general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "ky-general-fund-revenue-estimate-by-source",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)",
+          "total": {
+            "amount": 16017800000,
+            "receipt": {
+              "doc": "boc-2024-2026-bib",
+              "page": 32,
+              "pageLabel": "PDF page 32",
+              "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+              "row": "Total General Fund",
+              "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income",
+              "name": "Individual Income",
+              "original": "Individual Income",
+              "amount": 5740100000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Individual Income",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "sales-and-use",
+              "name": "Sales and Use",
+              "original": "Sales & Use",
+              "amount": 6304400000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Sales & Use",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "corp-inc-and-llet",
+              "name": "Corp. Inc. and LLET",
+              "original": "Corp. Inc. & LLET",
+              "amount": 1352900000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Corp. Inc. & LLET",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "property",
+              "name": "Property",
+              "original": "Property",
+              "amount": 861900000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Property",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "lottery",
+              "name": "Lottery",
+              "original": "Lottery",
+              "amount": 370000000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Lottery",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "cigarettes",
+              "name": "Cigarettes",
+              "original": "Cigarettes",
+              "amount": 231700000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Cigarettes",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "coal-severance",
+              "name": "Coal Severance",
+              "original": "Coal Severance",
+              "amount": 47900000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Coal Severance",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 1108900000,
+              "receipt": {
+                "doc": "boc-2024-2026-bib",
+                "page": 32,
+                "pageLabel": "PDF page 32",
+                "table": "General Fund Official Revenue Estimate FY2024 - FY2026",
+                "row": "Other",
+                "column": "2024-2026 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2024 - FY2026: FY26 Estimate"
+              }
+            }
+          ]
         }
       ],
       "notes": [
@@ -3029,6 +3633,16 @@
     {
       "id": "total-fy2025-proposed-fy2025-proposed-general-fund-by-branch",
       "description": "fy2025-proposed: the total of \"General Fund Summary: Appropriations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-fy2025-proposed-general-fund-revenue-by-source",
+      "description": "fy2025-proposed: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))\" add up to its stated total of 15,549,500,000 (within the book's rounding, 450,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-fy2025-proposed-general-fund-revenue-by-source",
+      "description": "fy2025-proposed: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -3117,6 +3731,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2025-adopted-fy2025-adopted-general-fund-revenue-by-source",
+      "description": "fy2025-adopted: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)\" add up to its stated total of 15,572,879,200 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-fy2025-adopted-general-fund-revenue-by-source",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2025-adopted-spending",
       "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -3169,6 +3793,16 @@
     {
       "id": "total-fy2026-proposed-fy2026-proposed-general-fund-by-branch",
       "description": "fy2026-proposed: the total of \"General Fund Summary: Appropriations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-fy2026-proposed-general-fund-revenue-by-source",
+      "description": "fy2026-proposed: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))\" add up to its stated total of 16,002,600,000 (within the book's rounding, 450,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-fy2026-proposed-general-fund-revenue-by-source",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026 (Millions of Dollars))\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -3254,6 +3888,16 @@
     {
       "id": "total-fy2026-adopted-fy2026-adopted-general-fund-by-branch",
       "description": "fy2026-adopted: the total of \"General Fund Summary: Appropriations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the 8 lines of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)\" add up to its stated total of 16,017,800,000 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (General Fund Official Revenue Estimate FY2024 - FY2026)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {

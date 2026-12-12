@@ -4,11 +4,13 @@
 // blank cells placed by where each figure ends, the General Fund Summary's rows, and quotes from the
 // General Assembly's bill record.
 import { describe, expect, it } from "vitest";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import {
   columnIndex,
   gfSummaryRows,
   placeFigures,
   readColumns,
+  readRevenueEstimate,
   readSection,
   recordQuote,
   splitLine,
@@ -226,5 +228,85 @@ describe("Kentucky bill record quotes", () => {
   it("refuses an action the date's entries do not hold", () => {
     expect(() => recordQuote(history, "2026-02-27", "passed 81-18")).toThrow(/do not include/);
     expect(() => recordQuote(history, "2026-03-01", "passed")).toThrow(/no action dated/);
+  });
+});
+
+describe("Kentucky revenue estimate by source", () => {
+  it("reads the Budget in Brief's table to its first total, in millions where printed", () => {
+    const text = [
+      "                                    General Fund",
+      "                     Official Revenue Estimate FY2026 - FY2028",
+      "                                 (Millions of Dollars)",
+      "",
+      "                       FY25             FY26                FY27                 FY28",
+      "                         Actual     Estimate   %Chg      Estimate   %Chg      Estimate   %Chg",
+      "",
+      "Individual Income     $5,319.2     5,382.8       1.2    5,521.6       2.6    5,659.9       2.5",
+      "Corp. Inc. & LLET      1,834.5     1,347.1     -26.6    1,448.1       7.5    1,458.3       0.7",
+      "Total General Fund   $7,153.7     6,729.9      -5.9    6,969.7       3.6    7,118.2       2.1",
+      "                                              Road Fund",
+      "Motor Fuels                  806,200,000    -3.6       768,750,000     -4.6      808,650,000     5.2",
+    ].join("\n");
+    const t = readRevenueEstimate(text);
+    expect(t.title).toBe(
+      "General Fund Official Revenue Estimate FY2026 - FY2028 (Millions of Dollars)",
+    );
+    expect(t.scale).toBe(1_000_000);
+    expect(t.columns).toEqual([
+      "FY25 Actual",
+      "FY26 Estimate",
+      "%Chg",
+      "FY27 Estimate",
+      "%Chg",
+      "FY28 Estimate",
+      "%Chg",
+    ]);
+    expect(t.rows.map((r) => [r.label, r.values[3]])).toEqual([
+      ["Individual Income", 5521.6],
+      ["Corp. Inc. & LLET", 1448.1],
+      ["Total General Fund", 6969.7],
+    ]);
+  });
+});
+
+describe("Kentucky stage aliases (ky/aliases.ts)", () => {
+  it("reads the edition's stage from the revenue estimate's column", () => {
+    expect(
+      aliasStage(
+        "2026-2028 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2026 - FY2028 (Millions of Dollars): FY27 Estimate",
+      ),
+    ).toBe("proposed");
+    expect(
+      aliasStage(
+        "2026-2028 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2026 - FY2028: FY27 Estimate",
+      ),
+    ).toBe("adopted");
+  });
+
+  it("does not match spending tables, other columns or other editions", () => {
+    for (const column of [
+      "Enacted FY 2027",
+      "Recommended FY 2027",
+      "FY27 Estimate",
+      "2026-2028 Budget of the Commonwealth: Executive Branch: Expenditures by Unit: Enacted FY 2027",
+      "2026-2028 Executive Budget Recommendation: Executive Branch: Expenditures by Fund Source: Recommended FY 2027",
+      "2026-2028 Budget of the Commonwealth: General Fund Summary: Enacted FY 2027",
+      "2026-2028 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2026 - FY2028: FY25 Actual",
+      "2026-2028 Budget of the Commonwealth: Road Fund Official Revenue Estimate FY2026 - FY2028: FY27 Estimate",
+      "2026-2028 Executive Budget Recommendation: General Fund Detailed Consensus Estimates: Estimate 2027",
+      "2022-2024 Budget of the Commonwealth: General Fund Official Enacted Forecast FY22-FY24: FY23 Estimate",
+    ])
+      expect(aliasStage(column)).toBeNull();
+    // The Governor's table (in millions) is never read as the enacted one, nor the reverse.
+    expect(
+      aliasStage(
+        "2026-2028 Budget of the Commonwealth: General Fund Official Revenue Estimate FY2026 - FY2028 (Millions of Dollars): FY27 Estimate",
+      ),
+    ).toBeNull();
+    expect(
+      aliasStage(
+        "2026-2028 Executive Budget Recommendation: General Fund Official Revenue Estimate FY2026 - FY2028: FY27 Estimate",
+      ),
+    ).toBeNull();
   });
 });

@@ -40,12 +40,14 @@ import type {
 } from "../../../schema/budgets.ts";
 import { lineOf, quotedEvent, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
+import { aliasStage } from "../lib/stage-aliases.ts";
 import {
   columnIndex,
   folioOf,
   gfSummaryRows,
   placeFigures,
   readColumns,
+  readRevenueEstimate,
   readSection,
   recordQuote,
   type Columns,
@@ -213,6 +215,8 @@ interface Edition {
   exec: Where;
   /** The Commonwealth of Kentucky summary (all three branches), in the enacted book only. */
   commonwealth?: Where;
+  /** The Budget in Brief's "General Fund / Official Revenue Estimate FY20xx - FY20xx" table. */
+  revenue?: Where;
   notes: (fy: number) => string[];
 }
 
@@ -250,6 +254,7 @@ const CYCLES: CycleSpec[] = [
       stageLabel: "Governor's Executive Budget Recommendation",
       word: "Recommended",
       gf: { doc: EXEC_2026, pages: [18] },
+      revenue: { doc: EXEC_2026, pages: [20] },
       exec: { doc: EXEC_2026_V1, pages: [9, 10] },
       notes: () => [PROPOSED_NOTE("Budget in Brief and Volume I, January 2026")],
     },
@@ -257,6 +262,7 @@ const CYCLES: CycleSpec[] = [
       stageLabel: "Budget of the Commonwealth (enacted)",
       word: "Enacted",
       gf: { doc: BOC_2026, pages: [6] },
+      revenue: { doc: BOC_2026, pages: [13] },
       commonwealth: { doc: BOC_2026, pages: [20, 21] },
       exec: { doc: BOC_2026, pages: [22, 23] },
       notes: () => [
@@ -362,6 +368,7 @@ const CYCLES: CycleSpec[] = [
       stageLabel: "Governor's Executive Budget Recommendation",
       word: "Recommended",
       gf: { doc: EXEC_2024, pages: [25] },
+      revenue: { doc: EXEC_2024, pages: [27] },
       exec: { doc: EXEC_2024_V1, pages: [8, 9] },
       notes: () => [
         PROPOSED_NOTE("Budget in Brief and Volume I, December 2023"),
@@ -372,6 +379,7 @@ const CYCLES: CycleSpec[] = [
       stageLabel: "Budget of the Commonwealth (enacted)",
       word: "Enacted",
       gf: { doc: BOC_2024, pages: [25] },
+      revenue: { doc: BOC_2024, pages: [32] },
       commonwealth: { doc: BOC_2024, pages: [41, 42] },
       exec: { doc: BOC_2024, pages: [44, 45] },
       notes: () => [
@@ -468,6 +476,7 @@ const CYCLES: CycleSpec[] = [
       stageLabel: "Governor's Executive Budget Recommendation",
       word: "Recommended",
       gf: { doc: EXEC_2022, pages: [22] },
+      revenue: { doc: EXEC_2022, pages: [24] },
       exec: { doc: EXEC_2022_V1, pages: [9, 10] },
       notes: () => [PROPOSED_NOTE("Budget in Brief and Volume I, Part A, January 2022")],
     },
@@ -880,6 +889,7 @@ const BASIS_KEY = {
   executive: "ky-executive-branch-expenditures",
   gf: "ky-general-fund-appropriations",
   revenue: "ky-general-fund-official-revenue-estimate",
+  revenueBySource: "ky-general-fund-revenue-estimate-by-source",
 };
 
 // Names that need judgment: the General Fund Summary prints each branch as "Total Executive
@@ -1083,6 +1093,82 @@ function gfSummary(
   return { table, revenue };
 }
 
+/**
+ * The official General Fund revenue estimate by source (Budget in Brief), the budget year's
+ * "Estimate" column. The column is recorded with its edition and table title, and the approved
+ * alias (ky/aliases.ts) must read the edition's stage from it, or the table is refused.
+ */
+function revenueBySource(
+  ctx: PlaceContext,
+  w: Where,
+  fy: number,
+  stage: "proposed" | "adopted",
+  idPrefix: string,
+): { table: BudgetTable; total: BudgetTotal } {
+  const page = w.pages[0] ?? 0;
+  const t = readRevenueEstimate(ctx.pageText(w.doc.id, page));
+  const header = `FY${String(fy).slice(2)} Estimate`;
+  const col = t.columns.indexOf(header);
+  if (col < 0 || t.columns.lastIndexOf(header) !== col)
+    throw new Error(`${w.doc.id} p${page}: no single "${header}" column in ${t.title}`);
+  const edition = w.doc.title.split(":")[0] ?? "";
+  const column = `${edition}: ${t.title}: ${header}`;
+  if (aliasStage(column) !== stage)
+    throw new Error(`${w.doc.id}: "${column}" is not read as the ${stage} stage`);
+  const label = `Budgeted revenue estimate (${t.title})`;
+  const pageLabel = folioOf(ctx, w.doc.id, page);
+  const dollars = (v: number) => Math.round(v * t.scale);
+  const meta: TableMeta = {
+    id: `${idPrefix}-general-fund-revenue-by-source`,
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: BASIS_KEY.revenueBySource,
+    precision: t.scale === 1 ? 1 : t.scale / 10,
+    doc: w.doc.id,
+    page,
+    pageLabel,
+    title: t.title,
+  };
+  const totalRow = t.rows.at(-1);
+  const totalValue = totalRow?.values[col];
+  if (!totalRow || totalValue === undefined) throw new Error(`${t.title}: no total`);
+  const lines = t.rows
+    .slice(0, -1)
+    .filter((r) => (r.values[col] ?? 0) !== 0)
+    .map((r) => lineOf(meta, r.label, dollars(r.values[col] ?? 0), column));
+  const table: BudgetTable = {
+    id: meta.id,
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: BASIS_KEY.revenueBySource,
+    precision: meta.precision,
+    title: label,
+    total: {
+      amount: dollars(totalValue),
+      receipt: { doc: w.doc.id, page, pageLabel, table: t.title, row: totalRow.label, column },
+    },
+    lines,
+  };
+  const basis =
+    stage === "adopted"
+      ? `${label}: General Fund revenue by source for the year as the enacted Budget of the Commonwealth prints it: the Consensus Forecasting Group's official estimate with the session's tax changes. An estimate, not actual collections.`
+      : `${label}: General Fund revenue by source for the year, the Consensus Forecasting Group's official estimate as the Governor's Executive Budget prints it, in millions of dollars to one decimal. Revenue changes the Governor proposes are not included. An estimate, not actual collections.`;
+  return { table, total: totalOfTable(table, basis) };
+}
+
+/**
+ * Revenue tables whose printed lines do not add up to their printed total, left out with a note.
+ * Each entry names the exact difference; any other mismatch still blocks the cycle.
+ */
+const UNBALANCED_REVENUE: { doc: string; fy: number; linesMinusTotal: number }[] = [
+  // The 2026-2028 Budget of the Commonwealth's FY27 column: the sources add up to $15,896,120,000
+  // and the printed Total General Fund is $15,896,100,000 (the General Fund Summary's $15,882,000,000
+  // official estimate plus $14,100,000 of tax changes).
+  { doc: BOC_2026.id, fy: 2027, linesMinusTotal: 20_000 },
+];
+
 const totalOfTable = (t: BudgetTable, basis: string): BudgetTotal => ({
   measure: t.measure,
   scope: t.scope,
@@ -1121,6 +1207,22 @@ function snapshot(
   const gf = gfSummary(ctx, e.gf, fy, e.word, id);
   tables.push(gf.table);
   totals.push(totalOfTable(gf.table, BASIS.gf), gf.revenue);
+  const extraNotes: string[] = [];
+  if (e.revenue) {
+    const r = revenueBySource(ctx, e.revenue, fy, stage, id);
+    const sum = r.table.lines.reduce((acc, l) => acc + l.amount, 0);
+    const known = UNBALANCED_REVENUE.find((u) => u.doc === e.revenue?.doc.id && u.fy === fy);
+    if (known) {
+      if (sum - r.table.total.amount !== known.linesMinusTotal)
+        throw new Error(`${id}: the known revenue mismatch is no longer ${known.linesMinusTotal}`);
+      extraNotes.push(
+        `Revenue by source is not recorded for this year: in "${r.table.total.receipt.table}" (${e.revenue.doc.title}, ${r.table.total.receipt.pageLabel}) the FY${String(fy).slice(2)} sources add up to $${sum.toLocaleString("en-US")} while the printed total is $${r.table.total.amount.toLocaleString("en-US")}. The General Fund Summary's official revenue estimate is recorded.`,
+      );
+    } else {
+      tables.push(r.table);
+      totals.push(r.total);
+    }
+  }
   return {
     id,
     fiscalYear: fy,
@@ -1136,6 +1238,12 @@ function snapshot(
         ? "Spending by unit is read twice: by branch from the Commonwealth of Kentucky summary (all three branches) and by cabinet from the Executive Branch summary. Each has its own basis; they are not added."
         : "Spending by cabinet is the Executive Branch summary's; the Governor's book prints no all-branch summary of all funds. The Legislative and Judicial Branches appear in the General Fund table.",
       "Positions are not recorded: OSBD's summaries print no statewide count of positions.",
+      ...extraNotes,
+      ...(e.revenue
+        ? []
+        : [
+            'Revenue by source is not recorded for this edition: its revenue estimate tables are not in the layout the approved alias covers (the Budget in Brief\'s "General Fund / Official Revenue Estimate" table of the 2022-2024 Executive Budget and later editions).',
+          ]),
     ],
   };
 }
@@ -1239,6 +1347,18 @@ export const KENTUCKY: PlaceBudgetSpec = {
   placeId: "21",
   placeName: "Kentucky",
   fiscalYearStartMonth: 7,
+  // pdfplumber spaces the leading digits of the 2022-2024 Executive Budget's revenue estimate in
+  // millions ("9 12.0" for 912.0, where the next column follows closely); those rows are confirmed
+  // by the exact pdftotext -raw re-read of the same row instead.
+  secondReadingAlternates: [
+    {
+      doc: EXEC_2022.id,
+      table: "General Fund Official Revenue Estimate FY2022 - FY2024 (Millions of Dollars)",
+      method: "pdftotext-raw",
+      reason:
+        'pdfplumber spaces the leading digits of some figures in the 2022-2024 Executive Budget\'s General Fund revenue estimate in millions ("9 12.0" for 912.0)',
+    },
+  ],
   documents: [
     BOC_2026,
     BILLS_2026,
