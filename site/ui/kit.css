@@ -482,6 +482,12 @@
   line-height: 1.35;
 }
 
+/* A glossary term is a button: in the grid it would stretch and center its words. */
+.row-name > .term {
+  justify-self: start;
+  text-align: left;
+}
+
 .row-name small {
   color: var(--ink-2);
   font-size: var(--text-13);
@@ -1005,20 +1011,6 @@
 
 /* ---------- Tables: MN's look over the sort table ---------- */
 
-.tbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: var(--space-8);
-}
-
-.tbar-count {
-  margin-left: auto;
-  color: var(--ink-2);
-  font-size: var(--text-13);
-}
-
 .st-table thead th {
   color: var(--ink-2);
   font-size: var(--text-13);
@@ -1052,12 +1044,6 @@
 
 .st-sort-options span {
   border-radius: var(--radius-full);
-}
-
-@media (max-width: 760px) {
-  .hide-s {
-    display: none;
-  }
 }
 
 /* ---------- Notices inside a card: the note look ---------- */

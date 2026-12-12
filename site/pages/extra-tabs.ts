@@ -189,7 +189,7 @@ export function agenciesTab(c: Context): string {
 
   const scope = (file.coverage as { scope?: { includes?: string[]; excludes?: string[] } }).scope;
   const what = note(
-    `<p>These are payments recorded in ${esc(who)}'s own accounting system for ${esc(y.label)}. They're a different measure from the Census figures on the other tabs and won't match them: payroll is paid outside the checkbook, and some money is counted again when it moves between accounts.${esc(exactPrecision)}</p>${
+    `<p>These are payments recorded in ${esc(who)}'s own accounting system for ${esc(y.label)}. They're a different measure from the Census figures on the other tabs and won't match them: payroll is paid outside the checkbook, and some money is counted again when it moves between accounts.${esc(exactPrecision)}</p><p>${noteHtml(file.basis)}</p>${
       scope?.includes === undefined
         ? ""
         : `<p><strong>Included:</strong></p><ul>${scope.includes.map((s) => `<li>${noteHtml(s)}</li>`).join("")}</ul>`
@@ -471,7 +471,7 @@ export function agenciesTab(c: Context): string {
   const body = `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Payments through ${esc(y.label)}</span></p>`,
     title: c.file.place.kind === "city" ? "Departments and payees" : "Agencies and payees",
-    sub: `Who ${esc(who)} paid, which ${c.file.place.kind === "city" ? "departments" : "agencies"} paid them and what for, from its checkbook. ${esc(file.basis)}`,
+    sub: `Who ${esc(who)} paid, which ${c.file.place.kind === "city" ? "departments" : "agencies"} paid them and what for, from its checkbook.`,
   })}${stack(tiles, what, bought, agencies, payeesCard, months, withheld, later, missing, checkbookTerms(data, file))}`;
   return body;
 }
@@ -858,14 +858,21 @@ export function workforceTab(c: Context): string {
       title: "By function",
       cap: `Employees in ${esc(r.payPeriod)}, grouped under the categories of <a href="${esc(spendingHref)}">Where it goes</a>. A different measure and year from the spending figures, so the two are never divided.`,
       body: barRows(
-        sorted.map(([sf, g]) => ({
-          name: esc(spendingLabel(sf as Parameters<typeof spendingLabel>[0], kind).list),
-          small: `${esc(percent(total > 0 ? g.employees / total : 0))} of employees${g.fte === null ? "" : ` · ${esc(count(g.fte))} full-time equivalent`} · ${esc(g.fns.slice(0, 3).join(", "))}${g.fns.length > 3 ? ` and ${g.fns.length - 3} more` : ""}`,
-          display: show(v(g.employees), "count"),
-          exactLabel: `Employees, ${spendingLabel(sf as Parameters<typeof spendingLabel>[0], kind).list}, ${r.payPeriod}`,
-          receipt: workforceRows(data, r.receipts.byFunction),
-          bar: max > 0 ? g.employees / max : null,
-        })),
+        sorted.map(([sf, g]) => {
+          const name = spendingLabel(sf as Parameters<typeof spendingLabel>[0], kind).list;
+          // Census's own function names, unless the one name only repeats the category's
+          // ("Transit · Transit", "Public hospitals · Hospitals").
+          const same =
+            g.fns.length === 1 && name.toLowerCase().includes((g.fns[0] ?? "").toLowerCase());
+          return {
+            name: esc(name),
+            small: `${esc(percent(total > 0 ? g.employees / total : 0))} of employees${g.fte === null ? "" : ` · ${esc(count(g.fte))} full-time equivalent`}${same ? "" : ` · ${esc(g.fns.slice(0, 3).join(", "))}${g.fns.length > 3 ? ` and ${g.fns.length - 3} more` : ""}`}`,
+            display: show(v(g.employees), "count"),
+            exactLabel: `Employees, ${spendingLabel(sf as Parameters<typeof spendingLabel>[0], kind).list}, ${r.payPeriod}`,
+            receipt: workforceRows(data, r.receipts.byFunction),
+            bar: max > 0 ? g.employees / max : null,
+          };
+        }),
       ),
     });
   } else {

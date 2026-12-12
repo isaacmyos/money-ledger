@@ -191,50 +191,6 @@ a.chip {
   padding-bottom: var(--space-48);
 }
 
-.switch-options {
-  display: inline-flex;
-  justify-self: start;
-  max-width: 100%;
-  padding: 2px;
-  list-style: none;
-  border-radius: var(--radius-full);
-  background: var(--surface);
-}
-
-.switch-option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 var(--space-16);
-  border-radius: var(--radius-full);
-  color: var(--ink);
-  font-size: var(--text-14);
-  line-height: var(--leading-14);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* The pill's 2px padding counts as part of each option, so each is a full 44px target. */
-.switch-option::before {
-  content: "";
-  position: absolute;
-  inset: -2px 0;
-}
-
-.switch-option:hover {
-  background: var(--grid);
-}
-
-.switch-option.is-current {
-  background: var(--surface-raised);
-  box-shadow:
-    0 0 0 1px var(--ring-color),
-    0 1px 3px var(--shadow-color);
-  font-weight: var(--weight-semibold);
-}
-
 .switch-note {
   max-width: var(--measure);
   color: var(--ink-2);
@@ -434,25 +390,6 @@ a.chip {
   overflow-x: auto;
 }
 
-/* ---------- A slot another part of the site fills later ---------- */
-
-.slot {
-  display: grid;
-  place-items: center;
-  gap: var(--space-8);
-  min-height: 12rem;
-  padding: var(--space-32) var(--space-24);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-20);
-  color: var(--ink-2);
-  text-align: center;
-}
-
-.slot-title {
-  color: var(--ink);
-  font-weight: var(--weight-semibold);
-}
-
 /* ---------- Forms on the compare page ---------- */
 
 .picker {
@@ -600,11 +537,6 @@ a.chip {
 .answer + .switch {
   margin-top: calc(-1 * var(--space-24));
   padding-bottom: var(--space-32);
-}
-
-/* On wide screens the answer and switch share the left column; the $100 bars sit to the right. */
-.first-main .answer {
-  padding-bottom: var(--space-48);
 }
 
 /* ---------- Adjusted for inflation, or actual dollars ---------- */
