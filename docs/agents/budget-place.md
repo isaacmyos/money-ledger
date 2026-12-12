@@ -25,6 +25,9 @@ Always use an honest User-Agent: "EveryTaxDollarBot/1.0 (+https://github.com/isa
 ## Stages
 Decide each snapshot's stage (proposed or adopted) from the document edition: governor's or mayor's recommended budget = proposed; the enacted act or adopted budget = adopted. Never decide it from column headings. Use the shared edition-based stage logic in pipeline/budgets/lib. If a new edition name needs mapping, add it to the shared alias table with a test.
 
+## Revenue
+Record the budget's revenue tables even when they're headed "Estimate", "Estimated" or "Forecast". That's what a budget's revenue is. Label them "Budgeted revenue estimate (<table>)", per the lead's ruling in docs/budgets-requests.md. Skip revenue only if the book prints none.
+
 ## Accuracy is the product
 Every number needs a receipt: URL, sha256 and page. Every arithmetic check must pass, or the place is blocked with an explanation. Never estimate a number. Never mix proposed and adopted figures.
 
