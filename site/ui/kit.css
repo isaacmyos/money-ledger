@@ -489,10 +489,20 @@
 }
 
 .row-link {
-  display: grid;
-  gap: 2px;
+  display: block;
   color: var(--ink);
   text-decoration: none;
+}
+
+.row-link small {
+  display: block;
+  margin-top: 2px;
+}
+
+.row-link .cat-chevron {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
 }
 
 .row-link:hover {
@@ -1416,4 +1426,140 @@
   .hero-seg {
     grid-auto-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Overview and tab pages (§4, §5) ---------- */
+
+.main > .page-head:first-child {
+  padding-top: var(--page-top);
+}
+
+.main > .switch {
+  margin-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.main > .stack {
+  margin-top: var(--gap-grid);
+}
+
+.more {
+  margin-left: auto;
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+}
+
+.chips-h {
+  margin-bottom: 10px;
+  font-size: var(--text-17);
+  letter-spacing: var(--tracking-h3);
+}
+
+.end-asof {
+  margin-top: var(--space-32);
+}
+
+/* The household calculator (MN): input left, result pushed right. */
+.calc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-15);
+}
+
+.calc input {
+  width: 5em;
+  height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.calc-res {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+.calc-res output {
+  margin-left: 6px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-what {
+  max-width: 72ch;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .calc-res {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+/* The Cities tab: cards on phones, the sortable table on wider screens. */
+.cities-cards {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .cities-cards {
+    display: block;
+  }
+
+  .cities-table {
+    display: none;
+  }
+}
+
+.notes-year + .notes-year {
+  margin-top: var(--space-24);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--line);
+}
+
+.notes-year h3 {
+  margin-bottom: var(--space-8);
+  font-size: var(--text-17);
+}
+
+.notes-scope {
+  margin: var(--space-12) 0 4px;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+
+.kcard .seg-bar,
+.kcard .legend {
+  max-width: none;
+}
+
+/* The card's title already says "Of every $100": the bar's own heading stays for no one. */
+.per100-card .per100 > .block-head {
+  display: none;
+}
+
+.row-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--text-13);
 }

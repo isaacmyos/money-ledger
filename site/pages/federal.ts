@@ -456,7 +456,7 @@ function toStates(data: SiteData): string {
     values[p.fips] = {
       bucket: each === null ? null : groups.of(each),
       label: each === null ? "No population estimate" : `${money(each)} in grants per resident`,
-      href: f === undefined ? "/places/" : `/${f.place.slug}/#federal-money`,
+      href: f === undefined ? "/places/" : `/${f.place.slug}/federal-money/`,
       sortValue: each ?? undefined,
     };
     const total = f?.flows.perPerson.total ?? null;

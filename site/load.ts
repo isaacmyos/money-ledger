@@ -205,17 +205,57 @@ async function loadCpi(DATA: string): Promise<CpiFile | null> {
   return validateCpi(await readJson(path), "data/prices/cpi-u.json");
 }
 
+/** Names in a folder (files or folders), or none when it doesn't exist. */
+async function names(dir: string): Promise<string[]> {
+  return (await exists(dir)) ? readdir(dir) : [];
+}
+
+/**
+ * What exists beyond what the pages read yet: the place ids with a checkbook, workforce, pension
+ * or budget file, and the states and places a checkbook or budget pipeline covers. The Sources
+ * tab says "Coming" from these, and "Not available" for the rest (redesign §4.1).
+ */
+async function loadAvailability(DATA: string): Promise<NonNullable<SiteData["availability"]>> {
+  const pipeline = join(DATA, "..", "pipeline");
+  const ids = async (dir: string) =>
+    new Set(
+      (await names(join(DATA, dir)))
+        .map((n) => n.replace(/\.json$/, ""))
+        .filter((n) => /^\d{2}$|^\d{7}$/.test(n)),
+    );
+  const [checkbooks, workforce, pensions, budgets, cbPipes, budgetPipes, budgetPlaces] =
+    await Promise.all([
+      ids("checkbooks"),
+      ids("workforce"),
+      ids("pensions"),
+      ids("budgets"),
+      names(join(pipeline, "checkbooks")),
+      names(join(pipeline, "budgets")),
+      names(join(pipeline, "budgets", "places")),
+    ]);
+  return {
+    files: { checkbooks, workforce, pensions, budgets },
+    checkbookPipelines: new Set(cbPipes.filter((n) => n !== "lib")),
+    budgetPipelines: new Set([
+      ...budgetPipes.filter((n) => !["lib", "places"].includes(n) && !n.includes(".")),
+      ...budgetPlaces.filter((n) => /^\d+\.ts$/.test(n)).map((n) => n.replace(/\.ts$/, "")),
+    ]),
+  };
+}
+
 /** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
 export async function loadSiteData(DATA: string): Promise<SiteData> {
-  const [places, sources, mappings, federal, flows, findings, cpi] = await Promise.all([
-    loadPlaces(DATA),
-    loadSources(DATA),
-    loadMappings(DATA),
-    loadFederal(DATA),
-    loadFlows(DATA),
-    loadFindings(DATA),
-    loadCpi(DATA),
-  ]);
+  const [places, sources, mappings, federal, flows, findings, cpi, availability] =
+    await Promise.all([
+      loadPlaces(DATA),
+      loadSources(DATA),
+      loadMappings(DATA),
+      loadFederal(DATA),
+      loadFlows(DATA),
+      loadFindings(DATA),
+      loadCpi(DATA),
+      loadAvailability(DATA),
+    ]);
   checkSourceRefs(places, sources, mappings, [
     ...[...flows.byPlace.values()].map((f) => ({
       label: `data/flows/${f.placeId}.json`,
@@ -248,6 +288,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     flows,
     findings,
     cpi,
+    availability,
     updated: newestRetrieval(sources),
   };
 }

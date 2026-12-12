@@ -36,12 +36,15 @@ describe("fonts", () => {
     expect(css).toContain("size-adjust: 96%");
   });
 
-  it("preload the body face and the figures' face on every page", () => {
+  // Three, not the spec's two: the tab bar and controls are Inter 500, and without its preload the
+  // swap moved them (layout shift on /mn/ once the tab bar arrived, step 6).
+  it("preload the body, controls' and figures' faces on every page", () => {
     const html = page({ title: "T", description: "D", body: "<h1>T</h1>" });
     expect(html).toContain(
       '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Inter-400.woff2">',
     );
     expect(html).toContain('href="/fonts/InterTight-600.woff2"');
-    expect(html.match(/rel="preload" as="font"/g)?.length).toBe(2);
+    expect(html).toContain('href="/fonts/Inter-500.woff2"');
+    expect(html.match(/rel="preload" as="font"/g)?.length).toBe(3);
   });
 });

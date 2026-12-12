@@ -36,6 +36,14 @@ export interface SiteData {
   cpi: CpiFile | null;
   /** The newest retrieval date of any source: when the data was last refreshed. */
   updated: string;
+  /** Files and pipelines beyond what the pages read yet (site/load.ts), for the Sources tab. */
+  availability?: {
+    files: Record<"checkbooks" | "workforce" | "pensions" | "budgets", ReadonlySet<string>>;
+    /** Folder names under pipeline/checkbooks: state codes ("mn") or city names ("chicago"). */
+    checkbookPipelines: ReadonlySet<string>;
+    /** State codes or place ids under pipeline/budgets. */
+    budgetPipelines: ReadonlySet<string>;
+  };
 }
 
 export const states = (data: SiteData): PlaceFile[] =>

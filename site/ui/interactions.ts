@@ -439,7 +439,58 @@ function initFilter(input: HTMLInputElement): void {
   });
 }
 
+// The household calculator (redesign §5.4): each row's per-resident amount times the people in
+// the household, whole dollars at display. The rows' exact figures on tap stay the per-resident
+// receipts; only the visible text changes.
+const dollars = (n: number): string => `$${Math.round(n).toLocaleString("en-US")}`;
+
+function initCalc(form: HTMLFormElement): void {
+  const input = form.querySelector<HTMLInputElement>("input[type=number]");
+  const out = form.querySelector("output");
+  const card = form.closest(".card");
+  const each = Number(form.dataset["perPerson"]);
+  if (input === null || out === null || card === null || !Number.isFinite(each)) return;
+  const apply = () => {
+    const n = Math.min(20, Math.max(1, Math.round(Number(input.value) || 1)));
+    out.textContent = dollars(each * n);
+    for (const cell of card.querySelectorAll<HTMLElement>("[data-per-person]")) {
+      if (cell === form) continue;
+      const per = Number(cell.dataset["perPerson"]);
+      const shown = cell.querySelector<HTMLElement>('[aria-hidden="true"]');
+      const spoken = cell.querySelector<HTMLElement>(".fig .sr");
+      if (shown === null || !Number.isFinite(per)) continue;
+      shown.textContent = dollars(per * n);
+      if (spoken !== null)
+        spoken.textContent =
+          n === 1 ? `${dollars(per)} per resident` : `${dollars(per * n)} for ${n} people`;
+    }
+  };
+  form.addEventListener("input", apply);
+  form.addEventListener("submit", (event) => event.preventDefault());
+}
+
+// Links to sections of a place's old single page (/mn/#debt) go to the tab that has them now.
+const OLD_ANCHORS: Record<string, string> = {
+  categories: "spending",
+  trend: "spending",
+  debt: "debt",
+  "federal-money": "federal-money",
+  about: "sources",
+  "who-runs-what": "spending",
+};
+
+function oldAnchor(): void {
+  const key = location.hash.slice(1);
+  const tab = OLD_ANCHORS[key];
+  const overview = document.querySelector('.tabs li:first-child a[aria-current="page"]');
+  if (tab === undefined || overview === null || document.getElementById(key) !== null) return;
+  const link = document.querySelector<HTMLAnchorElement>(`.tabs a[href$="/${tab}/"]`);
+  if (link !== null) location.replace(key === "who-runs-what" ? `${link.href}#${key}` : link.href);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  oldAnchor();
+  for (const form of document.querySelectorAll<HTMLFormElement>("form.calc")) initCalc(form);
   initTheme();
   initShare();
   for (const input of document.querySelectorAll<HTMLInputElement>("input[role=combobox]"))

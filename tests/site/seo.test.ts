@@ -58,7 +58,9 @@ describe("link-preview tags", () => {
       expect(p.html, p.path).toContain('<link rel="manifest" href="/manifest.webmanifest">');
     }
   });
-});
+  // The whole site (about 1,300 pages since the redesign's tabs) renders here: give it time
+  // on a busy runner.
+}, 60_000);
 
 describe("preview images", () => {
   const files = (): Map<string, Buffer | string> =>

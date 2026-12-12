@@ -1,0 +1,84 @@
+// The datasets beyond Census finances that light up a place's extra tabs: its checkbook
+// (Agencies & payees), its workforce (Workforce), its pensions (Pensions & debt), its budgets
+// (Budget) and its transparency evidence. Each is looked up by the place's id in whatever the
+// build loaded, so a file that lands in data/ shows up with no code naming the place.
+import type { BudgetCensusCrosscheck, BudgetCycleFile } from "../../schema/budgets.ts";
+import type { CheckbookFile } from "../../schema/checkbook.ts";
+import type { CityPensionFile, StatePensionFile } from "../../schema/pensions.ts";
+import type { WorkforceFile, WorkforceRecord, WorkforceScope } from "../../schema/workforce.ts";
+import type { PlaceFile, Scope } from "../../schema/types.ts";
+import type { SiteData } from "./data.ts";
+
+export type PensionFile = StatePensionFile | CityPensionFile;
+
+export interface PlaceBudgets {
+  cycles: readonly BudgetCycleFile[];
+  crosscheck: BudgetCensusCrosscheck | null;
+}
+
+/** What the build loaded beyond Census finances; every map is keyed by place id. */
+export interface ExtraData {
+  checkbooks: ReadonlyMap<string, CheckbookFile>;
+  workforce: ReadonlyMap<string, WorkforceFile>;
+  pensions: ReadonlyMap<string, PensionFile>;
+  budgets: ReadonlyMap<string, PlaceBudgets>;
+  /** Place ids with a transparency evidence page in the place's tabs. */
+  transparency: ReadonlySet<string>;
+}
+
+export const NO_EXTRAS: ExtraData = {
+  checkbooks: new Map(),
+  workforce: new Map(),
+  pensions: new Map(),
+  budgets: new Map(),
+  transparency: new Set(),
+};
+
+export function extraData(data: SiteData): ExtraData {
+  return (data as SiteData & { extras?: ExtraData }).extras ?? NO_EXTRAS;
+}
+
+export interface PlaceExtras {
+  checkbook: CheckbookFile | null;
+  workforce: WorkforceFile | null;
+  pensions: PensionFile | null;
+  budgets: readonly BudgetCycleFile[];
+  crosscheck: BudgetCensusCrosscheck | null;
+  transparency: boolean;
+  /** The workforce records for a scope, oldest first, when the latest has a value. */
+  workforceFor: (scope: Scope) => WorkforceRecord[] | null;
+  /** The pensions file, when it covers the scope's level of government. */
+  pensionsFor: (scope: Scope) => PensionFile | null;
+}
+
+const hasValue = (r: WorkforceRecord): boolean => r.totals.totalEmployees.kind === "value";
+
+export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
+  const x = extraData(data);
+  const id = file.place.id;
+  const workforce = x.workforce.get(id) ?? null;
+  const pensions = x.pensions.get(id) ?? null;
+  const budgets = x.budgets.get(id);
+  return {
+    checkbook: x.checkbooks.get(id) ?? null,
+    workforce,
+    pensions,
+    budgets: budgets?.cycles ?? [],
+    crosscheck: budgets?.crosscheck ?? null,
+    transparency: x.transparency.has(id),
+    workforceFor: (scope) => {
+      if (workforce === null || scope === "federal") return null;
+      const records = workforce.records
+        .filter((r) => r.scope === (scope as WorkforceScope))
+        .sort((a, b) => a.year - b.year);
+      const latest = records.at(-1);
+      return latest !== undefined && hasValue(latest) ? records : null;
+    },
+    pensionsFor: (scope) => {
+      if (pensions === null) return null;
+      // A state's levels map to its scopes; a city's systems are the city government's.
+      if (file.place.kind === "city") return scope === "city_government" ? pensions : null;
+      return scope === "state_government" || scope === "state_and_local" ? pensions : null;
+    },
+  };
+}

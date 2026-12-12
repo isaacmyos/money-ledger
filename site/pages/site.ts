@@ -32,5 +32,10 @@ export function extraFiles(data: SiteData): { path: string; body: string }[] {
   return [
     { path: "compare/data.json", body: JSON.stringify(compareData(data)) },
     { path: "data/search.json", body: JSON.stringify(searchIndex(data)) },
+    // Each place's own file, linked from its Sources tab ("Download this place's data").
+    ...data.places.map((f) => ({
+      path: `data/places/${f.place.id}.json`,
+      body: JSON.stringify(f),
+    })),
   ];
 }

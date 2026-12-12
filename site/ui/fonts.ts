@@ -23,7 +23,7 @@ export interface FontFile {
   from: string;
   package: string;
   sha256: string;
-  /** Preloaded on every page: the body face and the display face of the figures. */
+  /** Preloaded on every page: the body face, the controls' face and the figures' face. */
   preload: boolean;
 }
 
@@ -57,7 +57,8 @@ export const FONT_FILES: readonly FontFile[] = [
     from: "files/inter-latin-500-normal.woff2",
     package: "@fontsource/inter",
     sha256: "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
-    preload: false,
+    // The nav, the tabs and the segmented controls are 500: preloaded too, or the swap shifts them.
+    preload: true,
   },
   {
     file: "Inter-600.woff2",
@@ -113,7 +114,7 @@ export function fontFaces(): string {
   ].join("\n");
 }
 
-/** <link rel="preload"> tags for the two faces every page shows first. */
+/** <link rel="preload"> tags for the three faces every page shows first. */
 export function fontPreloads(): string {
   return FONT_FILES.filter((f) => f.preload)
     .map(

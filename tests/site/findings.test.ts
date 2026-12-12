@@ -31,7 +31,9 @@ let detail: Map<string, string>;
 beforeAll(async () => {
   data = await loadSiteData(join(ROOT, "data"));
   detail = new Map(findingsPages(data).map((p) => [p.path, p.html]));
-});
+  // The whole site (about 1,300 pages since the redesign's tabs) renders here: give it time
+  // on a busy runner.
+}, 60_000);
 
 const files = (): PlaceFindings[] => [...data.findings.byPlace.values()];
 const placeOf = (id: string) => data.places.find((p) => p.place.id === id);
@@ -83,15 +85,24 @@ describe("the glossary", () => {
 });
 
 describe("What auditors found on every state and city page", () => {
-  it("covers every place with a findings file, on every scope", () => {
+  // The redesign moves the findings into the Audits tab (§4.1): every page of the place links to
+  // it from the tab bar, and the Overview's card gives the latest audit's count.
+  it("covers every place with a findings file, on every page and scope", () => {
     for (const file of files()) {
       const place = placeOf(file.placeId);
       expect(place, file.placeId).toBeDefined();
       if (place === undefined) continue;
-      for (const page of renderPlace(data, place))
-        expect(page.html, page.path).toContain('id="audit-findings"');
+      const tab = `<li><a href="/${findingsPath(place.place.slug)}/">Audits</a></li>`;
+      for (const page of renderPlace(data, place)) expect(page.html, page.path).toContain(tab);
+      const overview = renderPlace(data, place)[0]?.html ?? "";
+      const latest = file.audits[0];
+      expect(text(overview), place.place.slug).toContain(
+        latest === undefined
+          ? "No audit on file"
+          : `${latest.counts.findings} finding${latest.counts.findings === 1 ? "" : "s"}`,
+      );
     }
-  });
+  }, 60_000);
 
   it("shows the latest audit's own counts and links to every finding", () => {
     for (const file of files()) {
@@ -122,11 +133,18 @@ describe("What auditors found on every state and city page", () => {
 });
 
 describe("each place's findings page", () => {
-  it("exists for every place with an audit, and for no other", () => {
+  // A place with no single audit on file keeps its Audits tab and says so in the file's words
+  // (redesign §4.1: "that's a finding in itself, not an empty tab").
+  it("exists for every place with a findings file, saying so when no audit is on file", () => {
     for (const file of files()) {
       const place = placeOf(file.placeId);
       if (place === undefined) continue;
-      expect(detail.has(findingsPath(place.place.slug)), file.name).toBe(file.audits.length > 0);
+      const path = findingsPath(place.place.slug);
+      expect(detail.has(path), file.name).toBe(true);
+      if (file.audits.length === 0)
+        expect(text(detail.get(path) ?? ""), file.name).toContain(
+          file.note ?? "No single audit on file",
+        );
     }
   });
 
@@ -208,7 +226,7 @@ describe("each place's findings page", () => {
     }
   });
 
-  it('says "AI-written" nowhere, on any page', () => {
+  it('says "AI-written" nowhere, on any page', { timeout: 60_000 }, () => {
     const pages = [
       ...detail.values(),
       renderFindingsNational(data, data.findings.summary!),

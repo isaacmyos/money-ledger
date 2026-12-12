@@ -35,7 +35,7 @@ beforeAll(async () => {
         .filter((p) => p.path === f.place.slug || p.path === `${f.place.slug}/state-and-local`)
         .map((p) => ({
           path: p.path,
-          html: p.html,
+          html: joinPlace(pages, p.path),
           kind: f.place.kind as "state" | "city",
           scope:
             f.place.kind === "city"
@@ -45,7 +45,44 @@ beforeAll(async () => {
                 : "state",
         })),
     );
-});
+  // The whole site (about 1,300 pages since the redesign's tabs) renders here: give it time
+  // on a busy runner.
+}, 60_000);
+
+/** The tabs of a place's pages, after its address (redesign §4.1). */
+const TAB_KEYS = [
+  "revenue",
+  "spending",
+  "agencies",
+  "workforce",
+  "debt",
+  "federal-money",
+  "audit-findings",
+  "transparency",
+  "cities",
+  "budget",
+  "sources",
+];
+
+/**
+ * A place's pages in one scope, joined: the Overview and every tab. The redesign moved the
+ * sections of the old single place page into tabs, so what a test read on /mn/ it now reads
+ * across /mn/, /mn/spending/, /mn/debt/ and the rest.
+ */
+function joinPlace(all: readonly { path: string; html: string }[], path: string): string {
+  const slug = path.replace(/\/state-and-local$/, "");
+  const scoped = new Set(["revenue", "spending", "workforce", "debt"]);
+  const mine = (p: { path: string }) =>
+    p.path === path ||
+    TAB_KEYS.some(
+      (k) =>
+        p.path === `${scoped.has(k) ? path : slug}/${k}` ||
+        (!scoped.has(k) && p.path === `${slug}/${k}`),
+    );
+  const found = all.filter(mine);
+  if (found.length === 0) throw new Error(`No pages for /${path}/`);
+  return found.map((p) => p.html).join("\n");
+}
 
 const words = (html: string): string =>
   html
@@ -74,20 +111,27 @@ function barRows(html: string, title: RegExp): { label: string; dollars: number 
 }
 
 /** The rows of one category list: label and whole percent, in order. */
-function listRows(html: string, title: string): { label: string; percent: string }[] {
-  const section = html.split('<section class="block">').find((s) => s.includes(`>${title}</h3>`));
-  if (section === undefined) return [];
+/**
+ * The rows of the Overview's "Where it comes from" card (redesign §5.3), each with its whole
+ * share of revenue: "31% of revenue".
+ */
+function listRows(html: string): { label: string; percent: string }[] {
+  const at = html.indexOf('id="where-it-comes-from"');
+  if (at < 0) return [];
+  // Up to the card's footer: the $100 bar inside is a section of its own.
+  const section = html.slice(at, html.indexOf('class="card-end"', at));
   return section
-    .split(/<li class="cat(?: cat--rest)?">/)
+    .split(/<li class="row[^"]*">/)
     .slice(1)
     .map((row) => {
-      // The name, without a definition's popover or the "Everything else" note.
-      const name = (row.split('<span class="cat-figures">')[0] ?? "")
-        .replace(/<span class="pop[\s\S]*$/, "")
-        .replace(/<span class="cat-note">[\s\S]*$/, "");
+      // The visible name only: a glossary term's definition popover follows it.
+      const name =
+        (row.split("<small>")[0] ?? "").split(/<div|<span class="sr">|<span class="pop/)[0] ?? "";
       return {
-        label: words(name),
-        percent: /<span class="cat-share">([^<]*)<\/span>/.exec(row)?.[1] ?? "",
+        label: plainWords(name.replace(/<[^>]+>/g, ""))
+          .replace(/&amp;/g, "&")
+          .trim(),
+        percent: /(\d+%) of revenue/.exec(row)?.[1] ?? "",
       };
     });
 }
@@ -106,7 +150,7 @@ describe("the District, consolidated governments and Commonwealths", () => {
       expect(main, path).not.toMatch(/(?<!the |The )District of Columbia's/);
       expect(main, path).not.toMatch(/\b(in|of|for|with|Compare) District of Columbia\b/);
     }
-    const dc = words(pages.find((p) => p.path === "dc")?.html ?? "");
+    const dc = words(joinPlace(pages, "dc"));
     expect(dc).toContain("The District of Columbia's government spent");
     expect(dc).toMatch(/It took in \$[\d.]+ billion/);
     expect(dc).toContain("Of every $100 it took in");
@@ -196,8 +240,8 @@ describe("every place page's first screen", () => {
     let compared = 0;
     for (const p of placePages) {
       for (const [bar, list] of [
-        [/^Of every \$100 (it|they) took in/, "Where the money comes from"],
-        [/^Of every \$100 (it|they) spent/, "Where the money goes"],
+        [/^Of every \$100 (it|they) took in/, "revenue"],
+        [/^Of every \$100 (it|they) spent/, "spending"],
       ] as const) {
         const rows = barRows(p.html, bar);
         if (rows.length === 0) continue;
@@ -209,14 +253,16 @@ describe("every place page's first screen", () => {
           rows.every((r) => r.dollars >= 1),
           `${p.path}: a row under $1`,
         ).toBe(true);
-        const shares = new Map(listRows(p.html, list).map((r) => [r.label, r.percent]));
-        for (const r of rows) {
+        // The revenue rows give each source's whole share, from the bar's one rounding.
+        if (list !== "revenue") continue;
+        const shares = new Map(listRows(p.html).map((r) => [r.label, r.percent]));
+        for (const r of rows.filter((x) => x.label !== "Everything else")) {
           expect(shares.get(r.label), `${p.path}: ${r.label}`).toBe(`${r.dollars}%`);
           compared += 1;
         }
       }
     }
-    expect(compared).toBeGreaterThan(1500);
+    expect(compared).toBeGreaterThan(700);
   });
 
   it("says the first screen's change is per resident", () => {
@@ -258,7 +304,7 @@ describe("transparency evidence", () => {
 
 describe("notes on the years a chart shows (QA states-c P1, cities-a I9 and I10)", () => {
   const figure = (path: string, id: string): string => {
-    const html = pages.find((p) => p.path === path)?.html ?? "";
+    const html = joinPlace(pages, path);
     const at = html.indexOf(`id="${id}"`);
     if (at < 0) throw new Error(`no ${id} on /${path}/`);
     // The chart and the notes listed under it, up to the next section or chart pair.
@@ -291,11 +337,8 @@ describe("notes on the years a chart shows (QA states-c P1, cities-a I9 and I10)
 });
 
 describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)", () => {
-  const page = (path: string): string => {
-    const html = pages.find((p) => p.path === path)?.html;
-    if (html === undefined) throw new Error(`no page at /${path}/`);
-    return html;
-  };
+  /** A place's pages, all tabs joined (the sections moved into tabs). */
+  const page = (path: string): string => joinPlace(pages, path);
   /** The hero's text: eyebrow, figure, headline, caveat and sentence. */
   const answer = (path: string): string =>
     page(path).split('<div class="hero-body">')[1]?.split('<div class="hero-chart">')[0] ?? "";
@@ -322,7 +365,7 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
     expect(words(answer("ct/bridgeport"))).toContain("figures changes sharply in fiscal 2024");
     expect(words(answer("mn/minneapolis"))).not.toContain("changes sharply");
     expect(words(page("mn"))).toMatch(
-      /Corporate income taxesLikely includes the state's pass-through entity tax, from fiscal 2022/,
+      /Corporate income taxes[^.]*?Likely includes the state's pass-through entity tax, from fiscal 2022/,
     );
     expect(words(page("tx"))).not.toContain("pass-through entity tax, from");
   });
@@ -335,7 +378,7 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
 
 describe("federal money on city pages (QA cities-a I7, I8; cities-b rows 1–3)", () => {
   const federal = (path: string): string => {
-    const html = pages.find((p) => p.path === path)?.html ?? "";
+    const html = joinPlace(pages, path);
     const at = html.indexOf('id="federal-money"');
     // Up to the next page section: the program list inside is a section of its own.
     return html.slice(at, html.indexOf('<section class="section"', at));

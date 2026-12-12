@@ -75,17 +75,19 @@ test.describe("findings numbers equal the data files", () => {
     await expect(page.locator("h2", { hasText: "Fiscal 2024 and 2025 audit" })).toBeVisible();
   });
 
-  test("Minneapolis's state page section shows the latest audit's counts", async ({ page }) => {
+  // The redesign moved the findings section into the Audits tab (§4.1); the Overview keeps a
+  // link card with the latest audit's count.
+  test("Minneapolis's Overview card shows the latest audit's count and opens the Audits tab", async ({
+    page,
+  }) => {
     await page.goto("/mn/minneapolis/");
     const latest = minneapolis.audits[0];
     if (latest === undefined) throw new Error("no audit");
-    await expect(page.locator("#audit-findings .af-stats .fig")).toHaveText([
-      String(latest.counts.findings),
-      String(latest.counts.materialWeaknesses),
-      String(latest.counts.repeatFindings),
-    ]);
-    await page.getByRole("link", { name: "Every finding, program by program" }).click();
+    const card = page.locator("a.lk", { hasText: "What auditors found" });
+    await expect(card).toContainText(`${latest.counts.findings} finding`);
+    await card.click();
     await expect(page).toHaveURL(/\/mn\/minneapolis\/audit-findings\/$/);
+    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText("Audits");
   });
 
   test("the national view sorts by material weaknesses, largest first", async ({ page }) => {

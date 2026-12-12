@@ -11,6 +11,10 @@ const PAGES = {
   home: "/",
   minnesota: "/mn/",
   "minnesota state and local": "/mn/state-and-local/",
+  "minnesota spending": "/mn/spending/",
+  "minnesota sources": "/mn/sources/",
+  "minnesota cities": "/mn/cities/",
+  "minneapolis federal money": "/mn/minneapolis/federal-money/",
   california: "/ca/",
   dc: "/dc/",
   federal: "/federal/",
@@ -95,7 +99,7 @@ test.describe("Minnesota's numbers equal the data file", () => {
 test.describe("interaction", () => {
   test("a number opens its exact value and source by keyboard", async ({ page }) => {
     await page.goto("/mn/");
-    const first = page.locator(".cats .fig--tap").first();
+    const first = page.locator(".rows .fig--tap").first();
     await first.focus();
     await page.keyboard.press("Enter");
     const pop = page.locator(".pop:popover-open");
@@ -121,8 +125,9 @@ test.describe("interaction", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/mn/");
-    const button = page.locator('.dollars button[data-show="actual"]').nth(2);
+    // The dollar charts moved to the tabs (redesign §4.2): the spending tab has the trend.
+    await page.goto("/mn/spending/");
+    const button = page.locator('.dollars button[data-show="actual"]').first();
     await button.scrollIntoViewIfNeeded();
     const before = (await button.boundingBox())?.y;
     await button.click();
@@ -133,7 +138,9 @@ test.describe("interaction", () => {
     expect(Math.abs(((await button.boundingBox())?.y ?? 0) - (before ?? 0))).toBeLessThanOrEqual(1);
   });
 
-  test("the hero's three views switch, and sync the page's dollar charts", async ({ page }) => {
+  // The Overview's other charts moved to the tabs, so the hero is its only view control; the
+  // sync with dollar toggles is in ui.js for any page that has both.
+  test("the hero's three views switch", async ({ page }) => {
     await page.goto("/mn/");
     const hero = page.locator(".hero");
     await expect(hero).toHaveAttribute("data-view", "per-person");
@@ -141,14 +148,8 @@ test.describe("interaction", () => {
     await expect(hero).toHaveAttribute("data-view", "actual");
     await expect(page.locator(".hero .view--actual")).toBeVisible();
     await expect(page.locator(".hero .view--per-person")).toBeHidden();
-    const views = await page
-      .locator(".dollars")
-      .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset["view"]));
-    expect(new Set(views)).toEqual(new Set(["actual"]));
-    // Per person exists only in the hero: the dollar charts keep their own view.
     await page.locator('.hero-seg [data-show="per-person"]').click();
     await expect(hero).toHaveAttribute("data-view", "per-person");
-    await expect(page.locator(".dollars").first()).toHaveAttribute("data-view", "actual");
     // Each view's chart summary names its own measure.
     await expect(page.locator(".hero .view--per-person .chart")).toHaveAttribute(
       "aria-label",
@@ -166,6 +167,32 @@ test.describe("interaction", () => {
     expect(animation).toBe("none");
   });
 
+  test("the household calculator multiplies every row and the total", async ({ page }) => {
+    await page.goto("/mn/");
+    const total = page.locator("#hh-total");
+    const before = await total.textContent();
+    await page.locator("#hh").fill("4");
+    const each = Number((before ?? "").replace(/[$,]/g, ""));
+    await expect(total).toHaveText(`$${Math.round(each * 4).toLocaleString("en-US")}`);
+    const cell = page
+      .locator('#where-it-goes .row-val[data-per-person] [aria-hidden="true"]')
+      .first();
+    const per = Number(
+      await page
+        .locator("#where-it-goes .row-val[data-per-person]")
+        .first()
+        .getAttribute("data-per-person"),
+    );
+    await expect(cell).toHaveText(`$${Math.round(per * 4).toLocaleString("en-US")}`);
+  });
+
+  test("an old link to a section of the place page goes to its tab", async ({ page }) => {
+    await page.goto("/mn/#debt");
+    await expect(page).toHaveURL(/\/mn\/debt\/$/);
+    await page.goto("/mn/state-and-local/#federal-money");
+    await expect(page).toHaveURL(/\/mn\/federal-money\/$/);
+  });
+
   test("the compare picker renders any pick", async ({ page }) => {
     await page.goto("/compare/?s=ca&s=tx&s=ny&scope=state_government");
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
@@ -174,6 +201,21 @@ test.describe("interaction", () => {
     // The list of every pair gives way to one link under a comparison.
     await expect(page.locator("#pairs")).toBeHidden();
     await expect(page.getByRole("link", { name: "Every common comparison" })).toBeVisible();
+  });
+});
+
+test.describe("the tab bar on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("brings the current tab into view, and sticks under the scrolled header", async ({
+    page,
+  }) => {
+    await page.goto("/mn/sources/");
+    const current = page.locator('.tabs a[aria-current="page"]');
+    await expect(current).toHaveText("Sources");
+    await expect(current).toBeInViewport({ ratio: 1 });
+    await page.mouse.wheel(0, 1500);
+    await expect.poll(async () => (await page.locator(".tabs").boundingBox())?.y ?? -1).toBe(0);
   });
 });
 

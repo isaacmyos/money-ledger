@@ -4,6 +4,7 @@
 import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
+import { linkCard } from "../ui/components/kit.ts";
 import { linkList } from "../ui/components/layout.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
@@ -69,4 +70,25 @@ export function transparencyBlock(data: SiteData, file: PlaceFile, mainScope: bo
   if (file.place.kind === "city") return cityLine(data, file);
   if (file.place.kind === "state" && mainScope) return stateBlock(data, file);
   return "";
+}
+
+/**
+ * The Overview's Transparency link card for a state (redesign §5.5): how many of the 16 criteria
+ * we found evidence for, and where the evidence is. No score until the criteria are approved.
+ */
+export function transparencyLinkCard(data: SiteData, file: PlaceFile, href?: string): string {
+  if (file.place.kind !== "state") return "";
+  const t = transparencyOf(data);
+  const evidence = t?.evidence.get(file.place.id);
+  if (t === null || evidence === undefined || evidence.length === 0) return "";
+  const answered = evidence.filter((e) => e.value !== "unknown").length;
+  const who = subject(file.place.name);
+  return linkCard({
+    href: href ?? `/${statePath(file)}/`,
+    eyebrow: "Transparency",
+    big: `${answered} of ${evidence.length}`,
+    text: esc(
+      `What ${who} publishes about its money: evidence for ${answered} of ${evidence.length} criteria.`,
+    ),
+  });
 }

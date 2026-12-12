@@ -7,6 +7,7 @@
 import type { Audit, Finding, PlaceFindings } from "../../schema/findings.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { page } from "../ui/components/frame.ts";
+import { card, pageHead, stack } from "../ui/components/kit.ts";
 import { linkList, section } from "../ui/components/layout.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { date, money } from "../ui/format.ts";
@@ -37,6 +38,7 @@ import {
   type ProgramGroup,
 } from "./findings-words.ts";
 import { capitalFirst, inSentence, possessiveName } from "./names.ts";
+import { placeScopes, placeTabs } from "./tabs.ts";
 import { NBSP } from "../ui/format.ts";
 import { FINDINGS_CSS_PATH } from "./findings-parts.ts";
 import { sourceChip } from "./receipts.ts";
@@ -274,6 +276,7 @@ ${deeper}
 ${more(place)}`;
   const label = placeLabel(data, place);
   return page({
+    tabs: auditsTabs(data, place),
     title: `${label}: what auditors found`,
     description: `Every finding in the latest single audits of ${possessiveName(label)} federal programs, grouped by program, each with a short summary from the auditor's description and a link to the auditor's report.`,
     body,
@@ -286,12 +289,43 @@ ${more(place)}`;
   });
 }
 
+/** The place's tab bar, with Audits current (redesign §4.1). */
+function auditsTabs(data: SiteData, place: PlaceFile): string {
+  const [scope] = placeScopes(place);
+  return scope === undefined ? "" : placeTabs(data, place, scope, "audits");
+}
+
+/**
+ * A place with a findings file but no single audit in it (New Mexico) keeps its Audits tab: that
+ * no audit is on file is a finding in itself, said in the file's own words.
+ */
+function renderNoAudit(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
+  const label = placeLabel(data, place);
+  const body = `${pageHead({ title: "What auditors found", sub: esc(`${label}: federal single audits.`) })}
+${stack(card({ id: "findings", title: "No single audit on file", body: `<p class="af-sentence">${esc(file.note ?? "The Federal Audit Clearinghouse has no single audit for this government in these years.")}</p>${overdueNote(data, place)}` }), more(place))}`;
+  return page({
+    tabs: auditsTabs(data, place),
+    title: `${label}: what auditors found`,
+    description: `What the Federal Audit Clearinghouse holds for ${possessiveName(label)} federal single audits.`,
+    body,
+    current: "places",
+    cssHref: FINDINGS_CSS_PATH,
+  });
+}
+
 /** One findings page per place with a findings file. */
 export function findingsPages(data: SiteData): { path: string; html: string }[] {
   return data.places.flatMap((place) => {
     const file = data.findings.byPlace.get(place.place.id);
-    // A place with no audit in the data (New Mexico) has nothing to list; its note shows on its page.
-    if (file === undefined || file.audits.length === 0 || place.place.kind === "federal") return [];
-    return [{ path: findingsPath(place.place.slug), html: renderFindingsPlace(data, place, file) }];
+    if (file === undefined || place.place.kind === "federal") return [];
+    return [
+      {
+        path: findingsPath(place.place.slug),
+        html:
+          file.audits.length === 0
+            ? renderNoAudit(data, place, file)
+            : renderFindingsPlace(data, place, file),
+      },
+    ];
   });
 }

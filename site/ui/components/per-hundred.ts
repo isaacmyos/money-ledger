@@ -14,6 +14,8 @@ export interface PerHundredProps {
   parts: readonly Part[];
   description?: string | undefined;
   level?: HeadingLevel;
+  /** Inside a card with its own rows: the legend is read aloud but not shown twice. */
+  compact?: boolean;
 }
 
 function dollars(d: number): string {
@@ -48,7 +50,7 @@ export function perHundredBar(p: PerHundredProps): string {
   items.forEach((item, i) => {
     const words = `${item.label}: ${dollars(whole[i] ?? 0)} of every $100`;
     rects.push(
-      `<rect class="seg ${item.tone}" x="${pct(start)}" y="0" width="${pct(item.share)}" height="${BAR_HEIGHT}"><title>${esc(words)}</title></rect>`,
+      `<rect class="seg-part ${item.tone}" x="${pct(start)}" y="0" width="${pct(item.share)}" height="${BAR_HEIGHT}"><title>${esc(words)}</title></rect>`,
     );
     if (i > 0)
       gaps.push(
@@ -63,12 +65,13 @@ export function perHundredBar(p: PerHundredProps): string {
         `<li class="legend-row"><span class="swatch ${item.tone}" aria-hidden="true"></span><span class="legend-label">${esc(item.label)}${item.note === "" ? "" : `<span class="legend-note">${esc(item.note)}</span>`}</span><span class="legend-value">${dollars(whole[i] ?? 0)}</span></li>`,
     )
     .join("");
-  const missing = splitNotes(split);
+  // In a compact card the rows below say what isn't counted, once.
+  const missing = p.compact === true ? "" : splitNotes(split);
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block per100">
 <header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>
 <div class="seg-bar"><svg width="100%" height="${num(BAR_HEIGHT)}" role="img" aria-label="${esc(`${p.title}: ${summary}`)}">${rects.join("")}${gaps.join("")}</svg></div>
-<ul class="legend">${legend}</ul>
+<ul class="${p.compact === true ? "legend sr" : "legend"}">${legend}</ul>
 ${missing}
 </section>`;
 }

@@ -4,14 +4,26 @@ import type { FinanceRecord, Source, SourceRef } from "../../schema/types.ts";
 import { receiptBody, receiptChip } from "../ui/components/receipt.ts";
 import { receiptOf, resolveReceipt, shortSource, type SiteData } from "./data.ts";
 
+// A record's receipts appear on several pages (the Overview, the tabs, both scopes): each is built
+// once per record and field (redesign §9: shared, memoized parts).
+const rowsCache = new WeakMap<FinanceRecord, Map<string, string | undefined>>();
+
 /** Rows for figure({ receipt }) and Part.receipt. */
 export function receiptRows(
   data: SiteData,
   record: FinanceRecord,
   field: string,
 ): string | undefined {
+  let byField = rowsCache.get(record);
+  if (byField === undefined) {
+    byField = new Map();
+    rowsCache.set(record, byField);
+  }
+  if (byField.has(field)) return byField.get(field);
   const r = receiptOf(data, record, field);
-  return r === null ? undefined : receiptBody(r.source, r.ref);
+  const html = r === null ? undefined : receiptBody(r.source, r.ref);
+  byField.set(field, html);
+  return html;
 }
 
 /** A chip for a record's field. `what` names the figure on the chip when several sit together. */

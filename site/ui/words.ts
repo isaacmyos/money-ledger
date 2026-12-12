@@ -92,7 +92,19 @@ function host(url: string): string {
  * pass urls: false, since theirs are API endpoints a reader can't open; the source's own page is
  * the receipt's link.
  */
+// A note is written once and shown on many pages (every tab, both scopes): its HTML is kept.
+const noteCache = new Map<string, string>();
+
 export function noteHtml(text: string, options: { urls?: boolean } = {}): string {
+  const key = `${options.urls === false ? "0" : "1"}${text}`;
+  const hit = noteCache.get(key);
+  if (hit !== undefined) return hit;
+  const html = noteHtmlUncached(text, options);
+  noteCache.set(key, html);
+  return html;
+}
+
+function noteHtmlUncached(text: string, options: { urls?: boolean }): string {
   let out = "";
   let last = 0;
   for (const m of text.matchAll(LINKABLE)) {
