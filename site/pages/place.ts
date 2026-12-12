@@ -600,6 +600,8 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
               `Federal awards to ${c.name}'s city government, ${period}`,
             ),
           });
+  // DC has no state government: what USAspending files as "state government" is the District's.
+  const stateWord = soleGovernment(c.file) ? "District" : "state";
   const grantCard = statCard({
     title: "Grants",
     figures: [
@@ -617,9 +619,9 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         ? []
         : [
             {
-              label: "To the state government",
+              label: `To the ${stateWord} government`,
               display: show({ kind: "value", amount: grants.stateGovernmentShare }, "percent"),
-              exactLabel: `Share of grants to the state government, ${period}`,
+              exactLabel: `Share of grants to the ${stateWord} government, ${period}`,
             },
           ]),
     ],

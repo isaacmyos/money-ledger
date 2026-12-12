@@ -111,6 +111,12 @@ describe("missing is never zero", () => {
     expect(debt.slice(0, debt.indexOf("Census has no debt figure"))).not.toMatch(DOLLAR_ZERO);
   });
 
+  it("DC's federal grants go to the District government, not a state government (review M3)", () => {
+    expect(text(page("dc"))).toContain("To the District government");
+    expect(text(page("dc"))).not.toMatch(/To the state government|grants to the state government/);
+    expect(text(page("mn"))).toContain("To the state government");
+  });
+
   it("an unreported year says so instead of showing $0", () => {
     const mn = data.places.find((p) => p.place.slug === "mn") as PlaceFile;
     const blank = (r: FinanceRecord): FinanceRecord => {
