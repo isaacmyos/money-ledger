@@ -49,6 +49,15 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
   const base = fiscalYearIndex(cpi, baseYear, fy);
   if (base === null) return null;
   const latestSource = cpi.sourceIds.at(-1) ?? "";
+  // The index comes in more than one download (2011-2020, 2021 on); the chip opens the latest,
+  // so its receipt names the others, or an adjusted 2012 figure would cite a 2021-2026 table.
+  const earlier = cpi.sourceIds
+    .slice(0, -1)
+    .map((id) => data.sources.get(id))
+    .filter((src) => src !== undefined)
+    .map((src) => `${src.dataset}, retrieved ${date(src.retrieved)}`);
+  const alsoFrom =
+    earlier.length === 0 ? "" : ` Earlier months come from the same series: ${earlier.join("; ")}.`;
   const label = `${fiscalYear(baseYear, fy)} dollars`;
   return {
     baseYear,
@@ -86,7 +95,7 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
         latestSource,
         `Consumer prices (CPI-U) used to adjust for inflation`,
         [],
-        `Each fiscal year's price level is the average CPI-U over its months. Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}, retrieved ${date(data.sources.get(latestSource)?.retrieved ?? "2000-01-01")}.${extra === undefined || extra === null ? "" : ` ${extra}`}`,
+        `Each fiscal year's price level is the average CPI-U over its months. Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}, retrieved ${date(data.sources.get(latestSource)?.retrieved ?? "2000-01-01")}.${alsoFrom}${extra === undefined || extra === null ? "" : ` ${extra}`}`,
         "prices",
       ),
   };
