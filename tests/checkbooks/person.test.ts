@@ -141,3 +141,86 @@ describe("looksGovernmental", () => {
     "JP MORGAN - P CARD",
   ])("%s is a company, not a public body", (name) => expect(looksGovernmental(name)).toBe(false));
 });
+
+describe("district and entity words are never a person", () => {
+  it.each([
+    "BRANDON VALLEY SCHOOL DISTRICT",
+    "BRANDON VALLEY SCH DIST",
+    "BRANDON VALLEY SCHOOL DISTRICT 49-2",
+    "JAMES COUNTY",
+    "MARY BOARD OF EDUCATION",
+    "DR JOHN SMITH SCHOOL DISTRICT",
+    "ESTATE OF JOHN SMITH COUNTY",
+    "SMITH JOHN DBA BROWN COUNTY",
+    "CITY OF JOHN SMITH",
+    "TOWN OF GRACE",
+    "ROBERT SMITH COMMISSION",
+    "MARY AUTHORITY",
+    "JOHN A SMITH COUNTY BOARD",
+  ])("%s is an organization", (name) => {
+    expect(classifyName(name).kind).toBe("organization");
+    expect(isPersonLike(name)).toBe(false);
+  });
+  it("still reads real people as people", () => {
+    for (const n of ["BRANDON VALLEY", "JOHN SMITH", "ESTATE OF JOHN SMITH", "MR BRANDON LEE"])
+      expect(isPersonLike(n), n).toBe(true);
+  });
+  it.each(["BRANDON VALLEY SCHOOL DISTRICT", "CITY OF JOHN SMITH", "JAMES COUNTY"])(
+    "%s is a public body",
+    (name) => expect(looksGovernmental(name)).toBe(true),
+  );
+});
+
+describe("place names are not first names; Houston regressions", () => {
+  it.each([
+    "HOUSTON WATERWORKS TEAM",
+    "HOUSTON WATERWORKS",
+    "TEXAS JV",
+    "HOUSTON AIRPORT SYSTEM PARTNERS",
+    "WASHINGTON STATE LOTTERY TEAM",
+    "DALLAS COUNTY",
+    "HARRIS COUNTY ESD 5",
+    "CITY OF HOUSTON",
+    "PORT HOUSTON AUTHORITY",
+    "HOUSTON FIRST CORPORATION BOARD",
+    "TEXAS AGENCY FOR PUBLIC EDUCATION",
+    "AUSTIN COMMUNITY TRUST",
+    "HOUSTON ENDOWMENT TRUST",
+  ])("%s is an organization", (name) => expect(classifyName(name).kind, name).toBe("organization"));
+  it.each(["HOUSTON JOHN", "WASHINGTON GEORGE", "JOHN SMITH TRUST", "SMITH FAMILY TRUST"])(
+    "%s stays withheld as a person",
+    (name) => expect(isPersonLike(name), name).toBe(true),
+  );
+  it("an ambiguous single word is never shown as an organization", () => {
+    expect(classifyName("HOUSTON").kind).toBe("unknown");
+  });
+});
+
+describe("a company suffix or organization word beats an honorific or a first name (Mesa)", () => {
+  it.each([
+    "MR Tanner Development and Construction Inc",
+    "Kinder Morgan Operating LP 'A'",
+    "KINDER MORGAN OPERATING LP A",
+    "DR JOHN SMITH INC",
+    "MRS BROWN CONSTRUCTION",
+    "KINDER MORGAN OPERATING",
+  ])("%s is an organization", (name) => expect(classifyName(name).kind, name).toBe("organization"));
+  it("an honorific alone still marks a person", () => {
+    expect(isPersonLike("MR JOHN SMITH")).toBe(true);
+  });
+});
+
+describe("geographic words mark an entity (Denver)", () => {
+  it.each([
+    "ROCKY MOUNTAIN PUBLIC MEDIA",
+    "Rocky Mountain Health Plans",
+    "ROCKY MOUNTAIN RIVER",
+    "PACIFIC COAST BUILDERS",
+    "WESTERN SLOPE ALLIANCE",
+    "AMERICAN MOUNTAIN WEST",
+  ])("%s is an organization", (name) => expect(classifyName(name).kind, name).toBe("organization"));
+  it.each(["JOHN LAKE", "BRANDON VALLEY", "JOHN A LAKE", "MARY RIVER"])(
+    "%s stays withheld as a person",
+    (name) => expect(isPersonLike(name), name).toBe(true),
+  );
+});

@@ -151,10 +151,24 @@ describe("checkbook files", () => {
         const { min, max, exceptions = [] } = file.coverage.censusRatioBand;
         expect(exceptions.length, "exceptions").toBeLessThanOrEqual(2);
         const overlap = file.years.map((y) => y.fiscalYear).filter((y) => censusYears(file).has(y));
-        expect(
-          overlap.length,
-          "Census years overlapping the file's complete years",
-        ).toBeGreaterThan(0);
+        if (overlap.length === 0) {
+          // No complete year of the file is a Census year (a source that publishes only the latest
+          // years, while Census lags): no Census check, but at least one explained ACFR comparison
+          // year, and the coverage notes must say Census could not be compared.
+          expect(census, "no census_ratio checks without overlap").toHaveLength(0);
+          const acfr = file.reconciliation.filter(
+            (r) =>
+              r.check === "state_ledger_ratio" &&
+              r.status === "explained" &&
+              file.years.some((y) => y.fiscalYear === r.fiscalYear),
+          );
+          expect(acfr.length, "explained ACFR comparison years").toBeGreaterThanOrEqual(1);
+          expect(
+            /census/i.test(file.coverage.censusRatioBand.justification),
+            "coverage band justification says no Census year overlaps",
+          ).toBe(true);
+          return;
+        }
         expect(census.map((c) => c.fiscalYear).sort()).toEqual(overlap.sort());
         for (const c of census) {
           expect(c.status).toBe("explained");

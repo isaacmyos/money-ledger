@@ -10,7 +10,7 @@ import { REPO_ROOT, runOptions } from "../lib/output.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 // The streaming .xlsx reader written for North Dakota; a request to move it to lib/ is in
 // docs/checkbooks-requests.md.
-import { xlsxRows } from "../nd/xlsx.ts";
+import { xlsxRows } from "../lib/xlsx.ts";
 import {
   BIENNIA,
   bienniumCode,

@@ -32,6 +32,21 @@ const NOT_GIVEN = new Set(
     .filter((w) => w !== ""),
 );
 
+/**
+ * State names and large Census place names: as the first word of a payee name they name a place
+ * ("HOUSTON WATERWORKS TEAM", "TEXAS ..."), not a person. A later word that is a given name still
+ * counts, so ambiguous names stay withheld.
+ */
+const PLACE_FIRST_WORDS = new Set(
+  `ALABAMA ALASKA ARIZONA ARKANSAS CALIFORNIA COLORADO CONNECTICUT DELAWARE FLORIDA GEORGIA HAWAII
+  IDAHO ILLINOIS INDIANA IOWA KANSAS KENTUCKY LOUISIANA MAINE MARYLAND MASSACHUSETTS MICHIGAN
+  MINNESOTA MISSISSIPPI MISSOURI MONTANA NEBRASKA NEVADA OHIO OKLAHOMA OREGON PENNSYLVANIA
+  TENNESSEE TEXAS UTAH VERMONT VIRGINIA WASHINGTON WISCONSIN WYOMING HOUSTON DALLAS AUSTIN ATLANTA
+  BOSTON CHICAGO PHOENIX DENVER SEATTLE PORTLAND DETROIT MEMPHIS NASHVILLE TULSA ORLANDO TAMPA
+  CLEVELAND BALTIMORE MILWAUKEE ALBANY BUFFALO LINCOLN SPRINGFIELD COLUMBUS CHARLESTON JACKSON
+  RICHMOND AURORA`.split(/\s+/),
+);
+
 /** Census 1990 given names (built by given-names-build.ts), less the common words above. */
 const GIVEN: ReadonlySet<string> = new Set(
   (
@@ -90,10 +105,38 @@ const ORG_WORDS = new Set(
   RETIREMENT PENSION SOCIAL HUMAN LAW LEGAL ATTORNEYS FARMS RANCH DAIRY ORCHARD NURSERY LANDSCAPING
   PLUMBING HEATING ROOFING PAVING EXCAVATING TOWING CLEANING JANITORIAL MAINTENANCE REPAIR
   ENVIRONMENTAL WATER SANITARY SEWER WASTE RECYCLING DISPOSAL TESTING LAB OUTREACH SHELTER
-  VENTURE JOINT SWCD PUD RFPD RFD YMCA YWCA`
+  TEAM WATERWORKS JV OPERATING VENTURE JOINT SWCD PUD RFPD RFD YMCA YWCA`
     .split(/\s+/)
     .filter((w) => w !== ""),
 );
+
+/**
+ * Words and phrases that make a name a public body or an institution, whatever else it holds: no
+ * given name, honorific, estate or "doing business as" reading can make "BRANDON VALLEY SCHOOL
+ * DISTRICT" or "CITY OF JOHN SMITH" a person. (Only words that are not surnames in practice.)
+ */
+const ENTITY_WORDS = new Set(
+  `DISTRICT DISTRICTS DIST COUNTY COUNTIES CNTY BOARD COMMISSION COMMISSIONS COMMISSIONERS AUTHORITY
+  AUTHORITIES TOWNSHIP TWP BOROUGH MUNICIPAL MUNICIPALITY DEPARTMENT DEPT AGENCY COUNCIL BUREAU
+  SCHOOL SCHOOLS SCH TEAM WATERWORKS JV PARTNERS`.split(/\s+/),
+);
+const ENTITY_LEADS = new Set(
+  "CITY TOWN VILLAGE STATE COUNTY COMMONWEALTH DEPT DEPARTMENT OFFICE".split(" "),
+);
+/** Geographic and scope words ("ROCKY MOUNTAIN ...", "PACIFIC ..."): some are surnames or given
+ *  names (Lake, Rivers, Valley), so they mark an entity only in a name of three or more words
+ *  with no initial. */
+const GEO_WORDS = new Set(
+  `MOUNTAIN MOUNTAINS VALLEY RIVER LAKE COAST COASTAL BAY PACIFIC ATLANTIC NORTHERN SOUTHERN WESTERN
+  EASTERN CENTRAL NORTHWEST NORTHEAST SOUTHWEST SOUTHEAST NATIONAL AMERICAN UNITED`.split(/\s+/),
+);
+function isEntityName(ws: string[]): boolean {
+  if (ws.some((w) => ENTITY_WORDS.has(w))) return true;
+  if (ws.length >= 3 && ws.every((w) => w.length > 1) && ws.some((w) => GEO_WORDS.has(w)))
+    return true;
+  const lead = ws[0] === "THE" ? 1 : 0;
+  return ENTITY_LEADS.has(ws[lead] ?? "") && ws[lead + 1] === "OF";
+}
 
 /** Two-letter and short state and place abbreviations that mark a public body ("MINN UNIV", "CT"). */
 const PLACE_ABBREVIATIONS = new Set(["MINN", "MN", "CONN", "CT", "US", "USA"]);
@@ -179,7 +222,8 @@ function personLike(ws: string[]): string | null {
   if (plain.length < 2 || plain.length > (joined ? 6 : 4)) return null;
   if (plain[0] === "SAINT" || plain[0] === "ST") return null;
   if (plain.some((w) => PLACE_ABBREVIATIONS.has(w))) return null;
-  if (plain.some((w) => GIVEN.has(w))) return "given_name";
+  if (plain.some((w, i) => GIVEN.has(w) && !(i === 0 && PLACE_FIRST_WORDS.has(w))))
+    return "given_name";
   const initials = plain.filter((w) => w.length === 1).length;
   if (initials >= 1 && initials < plain.length && plain.length <= 4) return "initial";
   return null;
@@ -202,12 +246,22 @@ export function classifyName(name: string): NameVerdict {
   if (ws.length === 0) return { kind: "unknown", rule: "empty" };
   const text = ` ${ws.join(" ")} `;
 
+  // A district, county, board, "CITY OF ..." and the like is never a person.
+  if (isEntityName(ws)) return { kind: "organization", rule: "entity_word" };
+
   // Signals that a person is named, whatever else the name holds.
   if (/ (ESTATE|EST) OF /.test(text) || ws[0] === "ESTATE" || / (DECEASED|DECD|HEIRS) /.test(text))
     return { kind: "person", rule: "estate_of_person" };
   if (/ (LIVING|REVOCABLE|IRREVOCABLE|FAMILY) TRUST /.test(text))
     return { kind: "person", rule: "personal_trust" };
-  if (HONORIFICS.has(ws[0]!) && ws.length >= 2) return { kind: "person", rule: "honorific" };
+  // An honorific counts only when no company suffix or organization word follows ("MR TANNER
+  // DEVELOPMENT AND CONSTRUCTION INC" is a company).
+  if (
+    HONORIFICS.has(ws[0]!) &&
+    ws.length >= 2 &&
+    !ws.some((w) => LEGAL_FORMS.has(w) || ORG_WORDS.has(w))
+  )
+    return { kind: "person", rule: "honorific" };
   const bank = bankOrCardProgram(ws);
   if (bank) return { kind: "organization", rule: bank };
   const dba = ws.indexOf("DBA");
@@ -259,6 +313,9 @@ export function classifyName(name: string): NameVerdict {
   // the strength of its words alone; the state's own entity type or a reviewed list must say so.
   if (embedsPersonName(ws)) return { kind: "unknown", rule: "embedded_person_name" };
   if (hasOrgWord) return { kind: "organization", rule: "institution_word" };
+  // "TRUST" is an organization word only when nothing in the name reads as a person ("JOHN SMITH
+  // TRUST" stays withheld, above); a trust with no person signal is a fund or an institution.
+  if (ws.includes("TRUST") && ws.length >= 2) return { kind: "organization", rule: "trust_word" };
   if (ws.some((w) => PLACE_ABBREVIATIONS.has(w)) && ws.length >= 2)
     return { kind: "unknown", rule: "place_abbreviation" };
   return { kind: "unknown", rule: ws.length === 1 ? "single_word" : "no_signal" };
@@ -273,7 +330,7 @@ export function isPersonLike(name: string): boolean {
 const GOVERNMENT_WORDS = new Set(
   `COUNTY COUNTIES CITY TOWN TOWNSHIP TWP VILLAGE BOROUGH STATE DEPARTMENT DEPT FEDERAL GOVERNMENT
   MUNICIPAL TREASURER TREASURY COMPTROLLER DISTRICT DIST ISD USD BOARD COMMISSION AUTHORITY COURT
-  COURTS POLICE SHERIFF TRIBE TRIBAL NATION`.split(/\s+/),
+  COURTS POLICE SHERIFF TRIBE TRIBAL NATION CNTY COMMISSIONERS DISTRICTS`.split(/\s+/),
 );
 
 /** "COUNTY OF X", "STATE OF X", "DEPT OF X": the body itself, whatever else the name holds. */

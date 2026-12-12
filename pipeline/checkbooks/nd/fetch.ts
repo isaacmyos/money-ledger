@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { cacheFile, type CacheOptions } from "../lib/stream-download.ts";
 import { workbookPath, workbookUrl, ND_ACFR } from "./config.ts";
-import { excelDate, xlsxRows } from "./xlsx.ts";
+import { excelDate, xlsxRows } from "../lib/xlsx.ts";
 
 export async function cacheNdYear(options: CacheOptions, fy: number): Promise<void> {
   await cacheFile(

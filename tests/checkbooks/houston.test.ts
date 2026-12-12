@@ -138,7 +138,8 @@ describe("Houston", () => {
       if (!("rows" in y.payees)) continue;
       expect(y.payees.notItemized.labels).toContain("GENERAL ONE-TIME VENDOR");
       expect(y.payees.notItemized.amount).toBeGreaterThan(30_000_000);
-      expect(y.payees.individuals.amount).toBeGreaterThan(50_000_000);
+      // cents: the least year is about $331,000 now that place names and public bodies ("HOUSTON WATERWORKS TEAM" and others) are no longer read as people.
+      expect(y.payees.individuals.amount).toBeGreaterThan(30_000_000);
     }
   });
 

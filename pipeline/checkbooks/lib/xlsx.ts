@@ -1,7 +1,7 @@
 // Stream the rows of an .xlsx workbook one at a time, without loading the workbook into memory and
 // without unpacking it to disk. An .xlsx file is a zip of XML parts: this reads the zip's central
 // directory, inflates each worksheet part as a stream (node:zlib) and cuts it into <row> elements.
-// Only what North Dakota's mass-download files use is supported: shared strings, inline strings and
+// Shared by North Dakota and Washington. Only what their workbooks use is supported: shared strings, inline strings and
 // plain values. The bytes are untrusted: they are parsed as text, never executed.
 import { closeSync, openSync, readSync, statSync, createReadStream } from "node:fs";
 import { createInflateRaw } from "node:zlib";
