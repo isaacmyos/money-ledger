@@ -28,6 +28,9 @@ Decide each snapshot's stage (proposed or adopted) from the document edition: go
 ## Revenue
 Record the budget's revenue tables even when they're headed "Estimate", "Estimated" or "Forecast". That's what a budget's revenue is. Label them "Budgeted revenue estimate (<table>)", per the lead's ruling in docs/budgets-requests.md. Skip revenue only if the book prints none.
 
+## Check robots.txt first
+Before any download, fetch the host's robots.txt. If it disallows the paths you need for all agents or for ours, stop, record the place as blocked in your report, and don't use Chrome to get around it.
+
 ## Accuracy is the product
 Every number needs a receipt: URL, sha256 and page. Every arithmetic check must pass, or the place is blocked with an explanation. Never estimate a number. Never mix proposed and adopted figures.
 

@@ -25,7 +25,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 17 | Illinois | done | MR | todo | pdf/web |
 | 18 | Indiana | done | MR | todo | pdf/web |
 | 19 | Iowa | todo | pdf/web | todo | MR |
-| 20 | Kansas | todo | pdf/web | todo | MR |
+| 20 | Kansas | todo | pdf/web | todo | MR (blocked) |
 | 21 | Kentucky | todo | pdf/web | todo | MR |
 | 22 | Louisiana | todo | pdf/web | todo | pdf/web |
 | 23 | Maine | todo | pdf/web | todo | MR |

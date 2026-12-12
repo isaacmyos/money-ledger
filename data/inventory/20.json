@@ -9,10 +9,12 @@
       "url": "https://kanview.ks.gov/DataDownload.aspx",
       "format": "CSV via KanView Data Download Center (ASP.NET postback form)",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2011-FY2026 (completed years; summary to FY2006)",
       "update_frequency": "Annual after year end (by Aug 14); latest FY2026",
-      "notes": "Vendor payments for all agencies by fiscal year, then quarter or month (monthly/quarterly files because of volume). Fields: fiscal year, agency (business unit), account description, funding, vendor name, document number, payment date, amount. The download form (MainContent_uxVendorYearList, uxQtrList, uxMonthList, uxVendorDownloadBtn) needs a scripted postback with __VIEWSTATE; no direct file URLs. Search UI: https://kanview.ks.gov/Expenditures/VendorExpenditures.aspx."
+      "notes": "Vendor payments for all agencies by fiscal year, then quarter or month (monthly/quarterly files because of volume). Fields: fiscal year, agency (business unit), account description, funding, vendor name, document number, payment date, amount. The download form (MainContent_uxVendorYearList, uxQtrList, uxMonthList, uxVendorDownloadBtn) needs a scripted postback with __VIEWSTATE; no direct file URLs. Search UI: https://kanview.ks.gov/Expenditures/VendorExpenditures.aspx.",
+      "blocked": true,
+      "blockedReason": "robots.txt disallows all automated access; owner may download by hand from kanview.ks.gov/DataDownload.aspx"
     },
     "budget_enacted": {
       "exists": "yes",
