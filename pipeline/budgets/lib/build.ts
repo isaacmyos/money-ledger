@@ -33,6 +33,9 @@ export interface TableMeta {
   doc: string;
   page: number | null;
   pageLabel: string;
+  /** Spreadsheet documents (xlsx, xls) only: the sheet and cell range, with `page: null`. */
+  sheet?: string;
+  range?: string;
   title: string;
   aliases?: Readonly<Record<string, string>>;
 }
@@ -49,6 +52,8 @@ function cite(meta: TableMeta, row: string | null, column: string | null): Budge
     doc: meta.doc,
     page: meta.page,
     pageLabel: meta.pageLabel,
+    ...(meta.sheet !== undefined ? { sheet: meta.sheet } : {}),
+    ...(meta.range !== undefined ? { range: meta.range } : {}),
     table: meta.title,
     row,
     column,

@@ -1,9 +1,17 @@
 // Approved stage-label aliases (pipeline/budgets/lib/stage-aliases.ts): a publisher's shorthand
 // names its stage, only that stage, and only as a whole column header.
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BudgetCycleFile, BudgetSnapshot } from "../../schema/budgets.ts";
 import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
-import { aliasStage, STAGE_ALIASES } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import {
+  aliasStage,
+  assertNoDuplicates,
+  loadPlaceAliases,
+  STAGE_ALIASES,
+} from "../../pipeline/budgets/lib/stage-aliases.ts";
 
 function cycleWith(
   stage: BudgetSnapshot["stage"],
@@ -190,5 +198,62 @@ describe("stage-label aliases", () => {
     expect(stageProblems("adopted", "February Forecast 2026").join("\n")).toMatch(
       /not a proposed or adopted budget/,
     );
+  });
+});
+
+describe("place alias files", () => {
+  const dir = mkdtempSync(join(tmpdir(), "aliases-"));
+  const place = (code: string, file: string, body: string) => {
+    mkdirSync(join(dir, code), { recursive: true });
+    writeFileSync(join(dir, code, file), body);
+  };
+  const entry = (pattern: string, stage = "proposed") =>
+    `{ pattern: ${pattern}, stage: "${stage}", publisher: "P", meaning: "M" }`;
+
+  it("loads each place's aliases.ts and aliases.py, and skips lib, places and folders without one", async () => {
+    place("aa", "aliases.ts", `export const ALIASES = [${entry("/^Alpha 20\\d{2}$/")}];`);
+    place(
+      "bb",
+      "aliases.py",
+      `import json\nprint(json.dumps([{"pattern": "^Beta (19|20)\\\\d{2}$", "flags": "i", "stage": "adopted", "publisher": "P", "meaning": "M"}]))\n`,
+    );
+    mkdirSync(join(dir, "lib"));
+    mkdirSync(join(dir, "cc"));
+    const loaded = await loadPlaceAliases(dir);
+    expect(loaded.map((a) => [a.pattern.source, a.stage])).toEqual([
+      ["^Alpha 20\\d{2}$", "proposed"],
+      ["^Beta (19|20)\\d{2}$", "adopted"],
+    ]);
+    expect(loaded[1]?.pattern.test("beta 2026")).toBe(true);
+  });
+
+  it("refuses an unanchored pattern, a missing meaning and a bad stage", async () => {
+    // Each case gets its own place code: a module is imported once per path.
+    const only = (code: string, body: string) => {
+      for (const c of ["dd", "ee", "ff"]) rmSync(join(dir, c), { recursive: true, force: true });
+      place(code, "aliases.ts", body);
+    };
+    only("dd", `export const ALIASES = [${entry("/Gov Rec/")}];`);
+    await expect(loadPlaceAliases(dir)).rejects.toThrow(
+      /dd\/aliases.ts: bad stage alias.*whole column header/,
+    );
+    only("ee", `export const ALIASES = [{ pattern: /^X$/, stage: "final", publisher: "P" }];`);
+    await expect(loadPlaceAliases(dir)).rejects.toThrow(
+      /ee\/aliases.ts.*stage must be.*meaning is required/,
+    );
+    only("ff", `export const x = 1;`);
+    await expect(loadPlaceAliases(dir)).rejects.toThrow(/must export ALIASES/);
+    for (const c of ["dd", "ee", "ff"]) rmSync(join(dir, c), { recursive: true, force: true });
+  });
+
+  it("refuses the same pattern declared twice", () => {
+    const a = { pattern: /^X$/, stage: "proposed", publisher: "P", meaning: "M" } as const;
+    expect(() => assertNoDuplicates([a, { ...a }])).toThrow(/declared twice/);
+  });
+
+  it("loads every committed place's file into the table, each from its own folder", () => {
+    for (const code of ["mn", "ny", "ca", "ct", "fl", "il", "pa"])
+      expect(existsSync(join("pipeline/budgets", code, "aliases.ts"))).toBe(true);
+    expect(STAGE_ALIASES.length).toBeGreaterThanOrEqual(11);
   });
 });

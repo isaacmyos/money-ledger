@@ -6,14 +6,14 @@ This is the second, independent reading of a budget book page: the pipeline take
 from pdftotext -layout and confirms each one appears among the numbers pdfplumber finds on the
 same page. Spreadsheet exports often space a number's first digits apart from the rest
 ("2 23,849,039", "6 ,960,004"), so each line is read twice, as printed and with such gaps closed
-where the result is a correctly grouped number; both readings are reported. "$", "," and "%" are
+where the result is a correctly grouped number, or a lone digit apart from the two that end a line
+("Lottery 8 27" reads 827); both readings are reported. "$", "," and "%" are
 dropped and "(1,234)" reads as -1234.
 """
 import json
 import re
 import sys
 
-import pdfplumber
 
 NUMBER = re.compile(r"\(?\s?-?\$?\s?(?:\d[\d,]*(?:\.\d+)?|\.\d+)\s?\)?")
 # A lone 1-2 digit fragment before a comma-grouped number whose first group is short,
@@ -21,6 +21,9 @@ NUMBER = re.compile(r"\(?\s?-?\$?\s?(?:\d[\d,]*(?:\.\d+)?|\.\d+)\s?\)?")
 SPLIT_LEAD = re.compile(r"(?<![\d,.])(\d{1,2}) (\d{1,2}(?:,\d{3})+)(?![\d])")
 SPLIT_COMMA = re.compile(r"(\d) (,\d{3})")
 SPLIT_PAREN = re.compile(r"\( (\d)")
+# A lone digit spaced from the two digits that end the line, where the number has no comma group
+# to anchor the join: "Public Utility Taxes 7 04" -> "704", "Lottery 8 27" -> "827".
+SPLIT_SHORT = re.compile(r"(?<![\d,.])(\d) (\d{2})$")
 
 
 def closed(line):
@@ -33,7 +36,8 @@ def closed(line):
             return lead + rest
         return match.group(0)
 
-    return SPLIT_LEAD.sub(join, line)
+    line = SPLIT_LEAD.sub(join, line)
+    return SPLIT_SHORT.sub(r"\1\2", line.rstrip())
 
 
 def numbers(line):
@@ -53,6 +57,8 @@ def numbers(line):
 
 
 def main():
+    import pdfplumber
+
     path = sys.argv[1]
     pages = [int(p) for p in sys.argv[2:]]
     result = {}

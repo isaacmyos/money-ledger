@@ -61,7 +61,7 @@ export interface BudgetDocument {
   publisher: string;
   /** The exact file (https). */
   url: string;
-  format: "pdf" | "json" | "html";
+  format: "pdf" | "json" | "html" | "xlsx" | "xls";
   /** Fingerprint of the bytes the figures were read from (also in data/raw-manifests/budgets-<placeId>.json). */
   sha256: string;
   bytes: number;
@@ -75,10 +75,14 @@ export interface BudgetDocument {
 /** Where a printed figure is: document, page, table, row and column, as a reader would find them. */
 export interface BudgetCite {
   doc: string;
-  /** 1-based page index within the PDF (what a PDF viewer shows); null for JSON and HTML documents. */
+  /** 1-based page index within the PDF (what a PDF viewer shows); null for JSON, HTML and spreadsheets. */
   page: number | null;
   /** How to find the page: "printed page 151", or "ClearGov page 1133398". */
   pageLabel: string;
+  /** A spreadsheet document (xlsx, xls) only: the sheet's name as in the workbook's tab. */
+  sheet?: string;
+  /** A spreadsheet document only: the cell or cell range, A1 style ("F455" or "B455:F455"). */
+  range?: string;
   /** The table's title as printed. */
   table: string;
   /** Row label as printed (null for a single figure). */
@@ -211,10 +215,18 @@ export interface BudgetCensusCrosscheck {
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/** A1-style cell or range: "F455", "B455:F455", "$B$2:$F$40". */
+export const CELL_RANGE = /^\$?[A-Z]{1,3}\$?[1-9]\d*(:\$?[A-Z]{1,3}\$?[1-9]\d*)?$/;
+
+/** The document formats whose receipts name a sheet and cell range instead of a page. */
+export const SPREADSHEET_FORMATS = ["xlsx", "xls"] as const;
+
 const cite = z.strictObject({
   doc: id,
   page: z.number().int().positive().nullable(),
   pageLabel: z.string().min(1),
+  sheet: z.string().min(1).max(31).optional(),
+  range: z.string().regex(CELL_RANGE).optional(),
   table: z.string().min(1),
   row: z.string().min(1).nullable(),
   column: z.string().min(1).nullable(),
@@ -274,7 +286,7 @@ const document = z.strictObject({
   title: z.string().min(1),
   publisher: z.string().min(1),
   url: z.string().url().startsWith("https://"),
-  format: z.enum(["pdf", "json", "html"]),
+  format: z.enum(["pdf", "json", "html", ...SPREADSHEET_FORMATS]),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   bytes: z.number().int().positive(),
   retrieved: isoDate,
@@ -315,7 +327,27 @@ const cycleFile = z
     const docs = new Set(file.documents.map((d) => d.id));
     const unknown = (where: string, doc: string) =>
       ctx.addIssue({ code: "custom", message: `${where}: unknown document "${doc}"` });
-    for (const e of file.events) if (!docs.has(e.receipt.doc)) unknown(e.label, e.receipt.doc);
+    const formats = new Map(file.documents.map((d) => [d.id, d.format as string]));
+    // A spreadsheet receipt names a sheet and cells and no page; any other receipt names no sheet.
+    const sheetRule = (where: string, c: BudgetCite) => {
+      const spreadsheet = (SPREADSHEET_FORMATS as readonly string[]).includes(
+        formats.get(c.doc) ?? "",
+      );
+      if (spreadsheet && (c.page !== null || !c.sheet || !c.range))
+        ctx.addIssue({
+          code: "custom",
+          message: `${where}: a receipt for the spreadsheet "${c.doc}" needs a sheet and a cell range, and no page`,
+        });
+      if (!spreadsheet && (c.sheet !== undefined || c.range !== undefined))
+        ctx.addIssue({
+          code: "custom",
+          message: `${where}: a sheet or cell range is only for spreadsheet documents ("${c.doc}" is not one)`,
+        });
+    };
+    for (const e of file.events) {
+      if (!docs.has(e.receipt.doc)) unknown(e.label, e.receipt.doc);
+      else sheetRule(e.label, e.receipt);
+    }
     const snapshotIds = new Set<string>();
     for (const s of file.snapshots) {
       if (snapshotIds.has(s.id))
@@ -329,8 +361,11 @@ const cycleFile = z
       }
       for (const r of snapshotReceipts(s)) {
         if (!docs.has(r.doc)) unknown(s.id, r.doc);
-        for (const input of r.derived?.inputs ?? [])
+        else sheetRule(s.id, r);
+        for (const input of r.derived?.inputs ?? []) {
           if (!docs.has(input.doc)) unknown(s.id, input.doc);
+          else sheetRule(s.id, input);
+        }
       }
     }
   });

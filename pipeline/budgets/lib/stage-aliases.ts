@@ -4,6 +4,13 @@
 // A header matching an alias names that stage, and only that stage; the general "not a budget"
 // words (actual, estimate, forecast...) are not applied to it, because the alias was approved
 // knowing what the publisher's label says.
+//
+// The aliases themselves live with their place, in pipeline/budgets/<code>/aliases.ts (or .py),
+// and are loaded here (see docs/budgets-adding-a-place.md); nothing place-specific is kept in this file.
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import type { BudgetStage } from "../../../schema/budgets.ts";
 
 export interface StageAlias {
@@ -15,117 +22,83 @@ export interface StageAlias {
   meaning: string;
 }
 
-/** A California summary schedule column: "SCHEDULE 9 AT 2026 BUDGET ACT: Estimated 2026-27 / Budget Total". */
-function CA_SCHEDULE_COLUMN(edition: string): RegExp {
-  return new RegExp(
-    `^SCHEDULE \\d{1,2} ${edition}: ((Estimated|Proposed) )?(19|20)\\d{2}-\\d{2}\\*? / ` +
-      "(General Fund|Special Funds|Selected Bond Funds|Budget Total|Federal Funds|Total|Expenditure Totals|Positions)$",
-  );
+/** The aliases the lib itself declares: none. Every approved alias so far is one publisher's. */
+const GENERIC_ALIASES: readonly StageAlias[] = [];
+
+const BUDGETS_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/**
+ * Each place declares its own aliases in pipeline/budgets/<code>/aliases.ts (exporting `ALIASES`)
+ * or aliases.py (printing a JSON list of {pattern, flags?, stage, publisher, meaning} when run as
+ * `python3 -I aliases.py`; the pattern is JavaScript regex source). The lib loads every such file,
+ * so a place never edits a shared table.
+ */
+export const PLACE_ALIAS_FILES = ["aliases.ts", "aliases.py"] as const;
+
+function checkAlias(a: unknown, where: string): StageAlias {
+  const e = a as Partial<StageAlias> | null;
+  const problems: string[] = [];
+  if (!e || !(e.pattern instanceof RegExp)) problems.push("pattern must be a RegExp");
+  else if (!e.pattern.source.startsWith("^") || !e.pattern.source.endsWith("$"))
+    problems.push("pattern must match a whole column header (start with ^, end with $)");
+  if (e?.stage !== "proposed" && e?.stage !== "adopted")
+    problems.push('stage must be "proposed" or "adopted"');
+  if (!e?.publisher?.trim()) problems.push("publisher is required");
+  if (!e?.meaning?.trim()) problems.push("meaning is required");
+  if (problems.length) throw new Error(`${where}: bad stage alias: ${problems.join("; ")}`);
+  return e as StageAlias;
 }
 
-export const STAGE_ALIASES: readonly StageAlias[] = [
-  {
-    pattern: /^(Gov Rec|Governor's Rec) (19|20)\d{2}$/,
-    stage: "proposed",
-    publisher: "Minnesota Management and Budget",
-    meaning: "The Governor's budget recommendation for the fiscal year",
-  },
-  {
-    pattern: /^EOS \d{2} Fcst (19|20)\d{2}$/,
-    stage: "adopted",
-    publisher: "Minnesota Management and Budget",
-    meaning:
-      "End of Session forecast: Minnesota Management and Budget's end-of-session estimate of the enacted budget",
-  },
-  {
-    pattern: /^Appropriations Recommended (19|20)\d{2}-\d{2}$/,
-    stage: "proposed",
-    publisher: "New York State Division of the Budget",
-    meaning:
-      'Appropriations recommended in the Governor\'s Executive Budget for the fiscal year (the general stage words read the noun "Appropriations" as the adopted stage)',
-  },
-  // California's Department of Finance heads the budget year's column "Estimated 2026-27" (Schedule
-  // 4: "Proposed 2026-27*") in both editions of its summary schedules; only the schedule's title
-  // names the edition. The California place file records each column as "<schedule title>:
-  // <column header> / <fund>", so the stage comes from the edition, never from the header alone.
-  {
-    pattern: CA_SCHEDULE_COLUMN("AT (19|20)\\d{2}-\\d{2} GOVERNOR'S BUDGET"),
-    stage: "proposed",
-    publisher: "California Department of Finance",
-    meaning:
-      "The budget year's column of a summary schedule printed at the Governor's Budget (January)",
-  },
-  {
-    pattern: CA_SCHEDULE_COLUMN("AT (19|20)\\d{2} BUDGET ACT"),
-    stage: "adopted",
-    publisher: "California Department of Finance",
-    meaning:
-      "The budget year's column of a summary schedule printed at the Budget Act (the enacted budget), whatever its header says",
-  },
-  {
-    pattern: /^May Revision Total (State|General|Special|Bond) Fund\*$/,
-    stage: "proposed",
-    publisher: "California Department of Finance (eBudget)",
-    meaning:
-      "The Governor's May Revision of the proposed budget, before the Legislature acts (not a revised enacted budget)",
-  },
-  // Connecticut's budget acts head their two columns with the bare fiscal year ("2025-2026"). The
-  // Connecticut place file records each column as "<act>: <column header>"; a bill receives a Public
-  // Act or Special Act number only once both chambers have passed it, so the act names the stage.
-  {
-    pattern: /^(Public|Special) Act No\. \d{2}-\d{1,3}: (19|20)\d{2}-(19|20)\d{2}$/,
-    stage: "adopted",
-    publisher: "Connecticut General Assembly",
-    meaning:
-      "A fiscal year's column of the appropriation sections of an enacted Connecticut budget act (public or special act)",
-  },
-  // Florida's Governor's recommended act and the enacted General Appropriations Act print the same
-  // summary schedules, headed "GOV REC FY 2026-27" or "CR/HB 5001E 2026" (CR: the conference
-  // report), and the same act total. The Florida place file records each column as "<edition
-  // printed at the top of the page>: <column header> / <column>", so the stage comes from the
-  // edition: the Governor's recommended act, or the enrolled act as both chambers passed it.
-  {
-    pattern:
-      /^FISCAL YEAR (19|20)\d{2}-((19|20)\d{2}|\d{2}) GOVERNOR[’']S RECOMMENDED GENERAL APPROPRIATIONS ACT: (GOV RECS? FY (19|20)\d{2}-\d{2} \/ (GEN REVENUE|TRUST FUNDS|ALL FUNDS|GENERAL REVENUE|LOTTERY|PECO|TOBACCO|OTHER TRUST|POSITIONS)|TOTAL THIS GENERAL APPROPRIATION ACT)$/,
-    stage: "proposed",
-    publisher: "Executive Office of the Governor of Florida",
-    meaning:
-      "A column, or the act total, of the Governor's recommended General Appropriations Act (GOV REC: the Governor's recommendation), before the Legislature acts",
-  },
-  {
-    pattern:
-      /^ENROLLED ((19|20)\d{2} LEGISLATURE (SB|HB) \d{4}[A-Z]?, (FIRST|SECOND|THIRD|1ST|2ND|3RD) ENGROSSED|(SB|HB) \d{4}[A-Z]?, ENGROSSED \d (19|20)\d{2} LEGISLATURE): (CR\/(SB|HB) \d{4}[A-Z]?( FY ?((19|20)\d{2}|\d{2})-\d{2}| (19|20)\d{2})? \/ (GEN REVENUE|TRUST FUNDS|ALL FUNDS|GENERAL REVENUE|LOTTERY|PECO|TOBACCO|OTHER TRUST|POSITIONS)|TOTAL THIS GENERAL APPROPRIATION ACT)$/,
-    stage: "adopted",
-    publisher: "Florida Legislature",
-    meaning:
-      "A column, or the act total, of the enrolled General Appropriations Act: the conference report (CR) as both chambers passed it and presented it to the Governor, before line-item vetoes",
-  },
-  // Pennsylvania's Governor's Executive Budget (the book, with its General Fund tracking run) heads
-  // the budget year's column "2026-27 Budget" (the Department Funding Summary heads its columns
-  // with fund names only), and the Office of the Budget's enacted General Fund run of 2026-27
-  // heads it the same way. The Pennsylvania place file records each proposed column as
-  // "Governor's Executive Budget <edition>, <table>: <column header>", so the stage comes from
-  // the edition; the "Budget" header must be the edition's own year.
-  {
-    pattern:
-      /^Governor's Executive Budget ((19|20)\d{2})-(\d{2}), (Summary of Revenues and Expenditures for the Operating Program|General Fund Revenue Summary|Authorized Salaried Complement by Agency|General Fund Tracking Run|Department Funding Summary): (\1-\3 Budget|General Fund|Motor License Fund|Lottery Fund|Federal Funds|Augmentations|Restricted|Other Funds)$/,
-    stage: "proposed",
-    publisher: "Pennsylvania Office of the Budget",
-    meaning:
-      "The budget year's column of a table in the Governor's Executive Budget (the Governor's proposal to the General Assembly), or a fund column of its Department Funding Summary",
-  },
-  // Illinois's Governor's Operating Budget book heads the budget year's column of Table I-A
-  // "FY 2027 Recommended Appropriation": the Governor's recommendation, before the General
-  // Assembly acts. The general words read "Appropriation" as the adopted stage, so the header
-  // names both. The prior years' columns in the same table read "FY 2026 Enacted Appropriation".
-  {
-    pattern: /^FY (19|20)\d{2} Recommended Appropriation$/,
-    stage: "proposed",
-    publisher: "Illinois Governor's Office of Management and Budget",
-    meaning:
-      "The Governor's recommended appropriation for the fiscal year, in Table I-A of the proposed Operating Budget book",
-  },
-];
+function pythonAliases(file: string): StageAlias[] {
+  const out = execFileSync("python3", ["-I", file], { encoding: "utf8" });
+  const list = JSON.parse(out) as {
+    pattern: string;
+    flags?: string;
+    stage: BudgetStage;
+    publisher: string;
+    meaning: string;
+  }[];
+  return list.map((a) => ({ ...a, pattern: new RegExp(a.pattern, a.flags ?? "") }));
+}
+
+/** Every place's aliases under `budgetsDir` (pipeline/budgets), places in code order. */
+export async function loadPlaceAliases(budgetsDir: string = BUDGETS_DIR): Promise<StageAlias[]> {
+  const found: StageAlias[] = [];
+  const codes = readdirSync(budgetsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== "lib" && d.name !== "places")
+    .map((d) => d.name)
+    .sort();
+  for (const code of codes) {
+    for (const name of PLACE_ALIAS_FILES) {
+      const file = join(budgetsDir, code, name);
+      if (!existsSync(file)) continue;
+      const where = `pipeline/budgets/${code}/${name}`;
+      const list =
+        name === "aliases.ts"
+          ? ((await import(pathToFileURL(file).href)) as { ALIASES?: unknown }).ALIASES
+          : pythonAliases(file);
+      if (!Array.isArray(list))
+        throw new Error(`${where}: must export ALIASES, a list of stage aliases`);
+      for (const a of list) found.push(checkAlias(a, where));
+    }
+  }
+  return found;
+}
+
+const placeAliases = await loadPlaceAliases();
+
+/** Two declarations of the same pattern would make the stage depend on load order. */
+export function assertNoDuplicates(aliases: readonly StageAlias[]): void {
+  const seen = new Set<string>();
+  for (const a of aliases) {
+    const key = `${a.pattern.source}/${a.pattern.flags}`;
+    if (seen.has(key)) throw new Error(`stage alias declared twice: ${a.pattern}`);
+    seen.add(key);
+  }
+}
+assertNoDuplicates([...GENERIC_ALIASES, ...placeAliases]);
+
+export const STAGE_ALIASES: readonly StageAlias[] = [...GENERIC_ALIASES, ...placeAliases];
 
 /** The stage a column header names through an approved alias, or null. */
 export function aliasStage(column: string): BudgetStage | null {

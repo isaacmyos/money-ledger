@@ -6,7 +6,7 @@ You make the judgments (which document, which table, which column, which basis).
 
 ## Rules
 
-- Touch only `pipeline/budgets/places/<placeId>.ts` (plus a helper file next to it if the place needs a parser, like `el-paso-changes.ts`), `pipeline/budgets/places/index.ts`, and the outputs the runner writes: `data/budgets/<placeId>/`, `data/sources/budgets-<placeId>.json`, `data/raw-manifests/budgets-<placeId>.json`. Shared code changes go through the budgets owner.
+- Touch only `pipeline/budgets/places/<placeId>.ts` (plus a helper file next to it if the place needs a parser, like `el-paso-changes.ts`), or, for a state, your own folder `pipeline/budgets/<code>/` (place file, readers and your `aliases.ts`, see "Stage aliases" below); `pipeline/budgets/places/index.ts`; and the outputs the runner writes: `data/budgets/<placeId>/`, `data/sources/budgets-<placeId>.json`, `data/raw-manifests/budgets-<placeId>.json`. Shared code changes go through the budgets owner.
 - Fetch only with curl or the runner (both send the shared User-Agent from `pipeline/lib/useragent.ts`). No page-by-page web tools, no added headers (Referer, cookies), no CAPTCHA or login workarounds. A site that refuses (403, a login page) is recorded as unavailable in the place file's notes, with the URL and the status you saw.
 - Downloads are untrusted: put scratch copies in a new empty folder (for example `/tmp/budgets-<placeId>/`), and run Python on them only with `python3 -I`.
 
@@ -99,6 +99,7 @@ export const PLACE: PlaceBudgetSpec = {
   - `scale: 1000` with `precision: 1000` for a table printed in thousands (1000000 for millions).
 - **Totals** use `totalOf(table, basis)`; single printed figures use `printedFigure(ctx, { ...cite, match })`.
 - **Positions** use `measure: "positions"`, `precision: 0.01`.
+- **Spreadsheets**: a document may be `format: "xlsx"` or `"xls"` (read it yourself, for example with a small `python3 -I` reader that prints stored cell values only, never formulas or macros; `pipeline/lib/xlsx.ts` reads only .xlsx). A spreadsheet has no pages, so its receipts carry `page: null` plus `sheet` (the tab's name, as in the workbook) and `range` (the cell or cells in A1 form, `"F455"` or `"B455:F455"`); `pageLabel` still says in words where to look (`sheet "TableTrack", row 455`). The schema requires a sheet and range on every spreadsheet receipt and refuses them on any other format. `TableMeta` takes `sheet` and `range` as well, for tables built with `lineOf`. The second reading skips spreadsheets, so check a few cells by eye in the workbook.
 - **Names**: put renames that need judgment (one agency printed two ways) in the place's alias table, keyed by the tidied name.
 - **Events** use `quotedEvent(ctx, ...)` with a short quote copied from the page (whitespace may differ; words may not). Mark `status: "held"` only when the source says it happened.
 - **Derived figures** (only when the book prints the parts, as El Paso's Schedule A does) carry `derived: { method, inputs }`; the method must name the stage ("proposed = adopted minus ...").
@@ -113,6 +114,15 @@ If Census's year has no readable adopted book, set `comparisons: []` and say why
 - Use the prior year's "adopted" column of a newer book only when that year's own book cannot be read; mark it `prior_year_restated` and say why in the notes.
 - For a biennial budget, name the cycle `fy2026-2027`, set `cadence: "biennial"`, and record one snapshot per fiscal year with `role: "biennium_year"`, each from its own column. If the book prints only a biennial total for a table, record that table nowhere: a two-year figure is not a fiscal-year figure. Annual budgets printed in two-year books (Minneapolis) stay `annual`.
 - A state's enacted appropriations bill is an adopted document; the governor's recommendation is the proposal. Supplemental appropriations later in the year amend the adopted budget; do not record them as adopted.
+
+### Stage aliases
+
+The stage check reads a column header for a stage word ("Proposed", "Enacted"...). When a publisher's own shorthand names its stage but the general words do not recognise it (`Governor's Rec 2026`, `EOS 25 Fcst 2026`), the budgets lead may approve an alias (ask in `docs/budgets-requests.md`; never add one unapproved). Each place declares its approved aliases in its own folder, so places never edit a shared table:
+
+- `pipeline/budgets/<code>/aliases.ts`, exporting `ALIASES: readonly StageAlias[]` (`import type { StageAlias } from "../lib/stage-aliases.ts"`), or
+- `pipeline/budgets/<code>/aliases.py`, which prints a JSON list of `{pattern, flags?, stage, publisher, meaning}` when run as `python3 -I aliases.py` (`pattern` is JavaScript regular-expression source).
+
+`lib/stage-aliases.ts` finds and loads every such file when it starts; you register nothing. Each entry names a `pattern` that matches a **whole** column header as your place file records it (it must start with `^` and end with `$`), the `stage` (`proposed` or `adopted`), the `publisher` whose shorthand it is and what it `meaning`s. A header matching an alias names that stage and only that stage; the general "not a budget" words (estimate, forecast...) are not applied to it. The loader refuses an unanchored pattern, a missing field, or the same pattern declared twice. Aliases apply to every place's headers, so keep each pattern specific to its publisher's wording. Cover each alias with a case in `tests/budgets/stage-aliases.test.ts` (or your own test file) including a header it must not match. Only an alias that would serve every place belongs in `GENERIC_ALIASES` in the lib, and that goes through the budgets owner.
 
 ## 4. Run and fix
 
