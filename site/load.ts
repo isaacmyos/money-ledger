@@ -1,0 +1,198 @@
+// Reads every data file the site needs, validates it, checks that every receipt points to a
+// real source and mapping entry, and returns it as SiteData. Used by the build and by tests.
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  validateFederalFunctions,
+  validateFederalSummary,
+  validateFederalYtd,
+  type FunctionsFile,
+  type SummaryFile,
+  type YtdFile,
+} from "../schema/federal.ts";
+import {
+  validateFlowsNationalFile,
+  validateFlowsPlaceFile,
+  type FlowsNationalFile,
+  type FlowsPlaceFile,
+} from "../schema/flows.ts";
+import { validateMapping, type MappingFile } from "../schema/mappings.ts";
+import { validatePlaceFile, validateSources } from "../schema/validate.ts";
+import type { PlaceFile, Source } from "../schema/types.ts";
+import type { SiteData } from "./pages/data.ts";
+
+export const exists = (path: string): Promise<boolean> =>
+  stat(path).then(
+    () => true,
+    () => false,
+  );
+
+async function readJson(path: string): Promise<unknown> {
+  return JSON.parse(await readFile(path, "utf8"));
+}
+
+async function loadPlaces(DATA: string): Promise<PlaceFile[]> {
+  const dir = join(DATA, "places");
+  return Promise.all(
+    (await jsonNames(dir)).map(async (name) =>
+      validatePlaceFile(await readJson(join(dir, name)), `data/places/${name}`),
+    ),
+  );
+}
+
+/** Every .json file name in a data folder, sorted; empty when the folder does not exist yet. */
+async function jsonNames(dir: string): Promise<string[]> {
+  if (!(await exists(dir))) return [];
+  return (await readdir(dir)).filter((n) => n.endsWith(".json")).sort();
+}
+
+/** Validates and loads the federal-only files in data/federal/. */
+async function loadFederal(DATA: string): Promise<SiteData["federal"]> {
+  const dir = join(DATA, "federal");
+  let summary: SummaryFile | null = null;
+  let ytd: YtdFile | null = null;
+  const functions = new Map<number, FunctionsFile>();
+  await Promise.all(
+    (await jsonNames(dir)).map(async (name) => {
+      const label = `data/federal/${name}`;
+      const json = await readJson(join(dir, name));
+      if (name === "summary.json") summary = validateFederalSummary(json, label);
+      else if (name === "ytd.json") ytd = validateFederalYtd(json, label);
+      else if (/^functions-\d{4}\.json$/.test(name)) {
+        const file = validateFederalFunctions(json, label);
+        functions.set(file.fiscalYear, file);
+      } else throw new Error(`${label}: unexpected file in data/federal/`);
+    }),
+  );
+  return { summary, ytd, functions };
+}
+
+/** Validates and loads data/flows/: one file per place plus national.json. */
+async function loadFlows(DATA: string): Promise<SiteData["flows"]> {
+  const dir = join(DATA, "flows");
+  const byPlace = new Map<string, FlowsPlaceFile>();
+  let national: FlowsNationalFile | null = null;
+  await Promise.all(
+    (await jsonNames(dir)).map(async (name) => {
+      const label = `data/flows/${name}`;
+      const json = await readJson(join(dir, name));
+      if (name === "national.json") national = validateFlowsNationalFile(json, label);
+      else {
+        const file = validateFlowsPlaceFile(json, label);
+        byPlace.set(file.placeId, file);
+      }
+    }),
+  );
+  return { byPlace, national };
+}
+
+/** Validates and loads the mapping tables receipts point to: data/mappings/<id>.json. */
+async function loadMappings(DATA: string): Promise<Map<string, MappingFile>> {
+  const dir = join(DATA, "mappings");
+  const entries = await Promise.all(
+    (await jsonNames(dir)).map(
+      async (name) =>
+        [
+          name.replace(/\.json$/, ""),
+          validateMapping(await readJson(join(dir, name)), `data/mappings/${name}`),
+        ] as const,
+    ),
+  );
+  return new Map(entries);
+}
+
+/** Merges data/sources/*.json; a duplicate id across files is an error. */
+async function loadSources(DATA: string): Promise<Map<string, Source>> {
+  const dir = join(DATA, "sources");
+  const merged = new Map<string, Source>();
+  for (const name of await jsonNames(dir)) {
+    const label = `data/sources/${name}`;
+    for (const source of validateSources(await readJson(join(dir, name)), label)) {
+      const first = merged.get(source.id);
+      if (first)
+        throw new Error(`Duplicate source id "${source.id}" in ${label} (also defined earlier)`);
+      merged.set(source.id, source);
+    }
+  }
+  return merged;
+}
+
+/**
+ * Fails if a SourceRef points at an unknown source. When no source has been published yet
+ * (its pipeline has not run), that place file is skipped with a warning, not silently.
+ */
+function checkSourceRefs(
+  files: PlaceFile[],
+  sources: Map<string, Source>,
+  mappings: Map<string, MappingFile>,
+  extra: { label: string; sourceIds: readonly string[] }[],
+): void {
+  const problems: string[] = [];
+  for (const file of files) {
+    const refs = file.records.flatMap((record) =>
+      Object.entries(record.receipts).map(([field, ref]) => ({
+        year: record.fiscalYear,
+        field,
+        ref,
+      })),
+    );
+    const responsibilityRefs = Object.entries(file.responsibilities?.receipts ?? {}).flatMap(
+      ([service, ref]) => (ref ? [{ year: null, field: `responsibilities.${service}`, ref }] : []),
+    );
+    const all = [...refs, ...responsibilityRefs];
+    if (all.length > 0 && sources.size === 0) {
+      console.warn(
+        `Warning: data/sources/ has no sources, so source ids in ${file.place.id} were not checked (has its pipeline run?)`,
+      );
+      continue;
+    }
+    for (const { year, field, ref } of all) {
+      const where = `${file.place.id}${year === null ? "" : ` FY${year}`} ${field}`;
+      if (!sources.has(ref.sourceId)) problems.push(`${where}: unknown source "${ref.sourceId}"`);
+      if (ref.mapping !== undefined) {
+        const table = mappings.get(ref.mapping);
+        if (table === undefined) problems.push(`${where}: unknown mapping "${ref.mapping}"`);
+        else if (ref.items.length === 0 && table[field] === undefined)
+          problems.push(`${where}: mapping "${ref.mapping}" has no entry for this field`);
+      }
+    }
+  }
+  for (const { label, sourceIds } of extra) {
+    for (const id of sourceIds)
+      if (!sources.has(id)) problems.push(`${label}: unknown source "${id}"`);
+  }
+  if (problems.length > 0)
+    throw new Error(`Source ids with no source:\n  ${problems.join("\n  ")}`);
+}
+
+/** Every JSON source (sources are retrieved on many days); the newest is when data last changed. */
+function newestRetrieval(sources: Map<string, Source>): string {
+  let newest = "";
+  for (const source of sources.values()) if (source.retrieved > newest) newest = source.retrieved;
+  return newest;
+}
+
+/** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
+export async function loadSiteData(DATA: string): Promise<SiteData> {
+  const [places, sources, mappings, federal, flows] = await Promise.all([
+    loadPlaces(DATA),
+    loadSources(DATA),
+    loadMappings(DATA),
+    loadFederal(DATA),
+    loadFlows(DATA),
+  ]);
+  checkSourceRefs(places, sources, mappings, [
+    ...[...flows.byPlace.values()].map((f) => ({
+      label: `data/flows/${f.placeId}.json`,
+      sourceIds: f.sourceIds,
+    })),
+    ...(flows.national === null
+      ? []
+      : [{ label: "data/flows/national.json", sourceIds: flows.national.sourceIds }]),
+    ...[...federal.functions.values()].map((f) => ({
+      label: `data/federal/functions-${f.fiscalYear}.json`,
+      sourceIds: [f.sourceId],
+    })),
+  ]);
+  return { places, sources, mappings, federal, flows, updated: newestRetrieval(sources) };
+}

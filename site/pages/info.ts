@@ -1,0 +1,184 @@
+// The plain-English pages: methods, corrections, glossary, about, data downloads and the
+// transparency placeholder. Short on purpose; each links to the full notes in the repository.
+import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
+import { page } from "../ui/components/frame.ts";
+import { pageIntro, prose } from "../ui/components/layout.ts";
+import { emptyState } from "../ui/components/notices.ts";
+import { dataStamp } from "../ui/components/stamp.ts";
+import { date, NOT_APPLICABLE, NOT_COUNTED, NOT_REPORTED } from "../ui/format.ts";
+import { esc } from "../ui/html.ts";
+import type { SiteData } from "./data.ts";
+import { GLOSSARY, REVENUE_LABELS, SPENDING_LABELS } from "./labels.ts";
+import type { RenderedPage } from "./place.ts";
+
+function mappingTable(data: SiteData): string {
+  const table = data.mappings.get("census-general");
+  if (table === undefined) return "";
+  const rows = [
+    ...REVENUE_SOURCES.map((k) => ({
+      label: REVENUE_LABELS[k].list,
+      path: `revenue.bySource.${k}`,
+    })),
+    ...SPENDING_FUNCTIONS.map((k) => ({
+      label: SPENDING_LABELS[k].list,
+      path: `spending.byFunction.${k}`,
+    })),
+  ]
+    .map(({ label, path }) => {
+      const entry = table[path];
+      if (entry === undefined) return "";
+      const items =
+        entry.items.length > 12
+          ? `${entry.items.slice(0, 12).join(", ")} and ${entry.items.length - 12} more`
+          : entry.items.join(", ");
+      return `<tr><th scope="row">${esc(label)}</th><td>${esc(items)}${entry.note === undefined ? "" : `<br><span class="muted">${esc(entry.note)}</span>`}</td></tr>`;
+    })
+    .join("");
+  return `<div class="chart-table"><table><caption class="sr">How Census items map to our categories</caption><thead><tr><th scope="col">Category</th><th scope="col">Census items</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function methods(data: SiteData): string {
+  const body = `${pageIntro({ context: "Methods", title: "How we count", lede: "Where every number comes from, what it includes and what it leaves out, in plain words." })}
+${prose(`
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>States and cities:</strong> the US Census Bureau's Annual Survey of State and Local Government Finances, fiscal 2012 to 2024. It is the only source that counts every state the same way.</li>
+<li><strong>Federal:</strong> the Treasury's Monthly Treasury Statement for receipts and spending, and its Monthly Statement of the Public Debt for debt.</li>
+<li><strong>Federal money in the states:</strong> USAspending.gov, the Treasury's database of federal awards.</li>
+<li><strong>Population:</strong> Census Bureau estimates for July 1 of the same year as each figure.</li>
+</ul>
+<p>Every figure has a receipt: tap a number or a source chip to see the table, the lines added up, the date we downloaded the file and its fingerprint (sha256), and a link to the original.</p>
+
+<h2 id="basis">What the totals include</h2>
+<p>State and city figures are Census <strong>general revenue</strong> and <strong>general spending</strong>. They cover taxes, aid, fees and spending on public services. They leave out utilities, liquor stores and pension and insurance funds, which some governments run as businesses and others don't. Pension fund investment gains and losses also swing by hundreds of billions a year, which would hide everything else. Where a category falls outside these totals we say <em>${NOT_COUNTED}</em>, never zero.</p>
+<p>Federal figures are <strong>net outlays</strong>: spending after money that flows back in, such as Medicare premiums. Receipts are net of refunds. The deficit is receipts minus net outlays; we compute it, Treasury doesn't publish it as a line. Federal debt is <strong>debt held by the public</strong>, which leaves out what the government owes its own trust funds. State debt is Census's total debt outstanding. The two are different measures and are never set side by side.</p>
+
+<h2 id="scope">State government, or state and local</h2>
+<p><strong>State government</strong> is the state's own budget, including the aid it sends to cities, counties and school districts, counted under what it pays for (school aid under K–12 schools). <strong>State and local</strong> adds every city, county, school district and special district in the state, and counts money passed between them once. States split work differently between levels, so state and local is the fairer way to compare states. Census's local figures for 2024 are estimates from a sample of local governments.</p>
+<p>City figures are the city government alone. Schools, transit and other services run by a separate government are not in them, and comparisons only use services both places run.</p>
+
+<h2 id="mapping">Categories</h2>
+<p>Census reports hundreds of item codes. We add them up into about 30 categories, following Census's own groupings. Some choices to know: Medicaid is in public welfare, as Census classes it. "Sales taxes" means general sales taxes; fuel, tobacco and alcohol taxes are in other taxes. General aid to local governments, such as Minnesota's Local Government Aid, is in other, because it pays for whatever the local government does.</p>
+${mappingTable(data)}
+
+<h2 id="missing">Missing, zero and doesn't apply</h2>
+<ul>
+<li><strong>${NOT_REPORTED}:</strong> the source has no figure for this place and year. We leave a gap, and charts break the line instead of dropping to zero.</li>
+<li><strong>Zero:</strong> the source lists the place but no amount for that item, such as income tax in a state that has none.</li>
+<li><strong>${NOT_APPLICABLE}:</strong> the government doesn't do this. For example, Census records fire protection only for local governments, and the District of Columbia has no separate state government.</li>
+<li><strong>${NOT_COUNTED}:</strong> the activity may exist, but this measure leaves it out by definition, like utilities under general spending.</li>
+</ul>
+
+<h2 id="per-resident">Per resident and inflation</h2>
+<p>Per-resident figures divide by the population on July 1 of the same year. When Census hasn't published that year's estimate yet, we don't borrow another year's; the figure waits. For city-counties such as Jacksonville or Nashville, the county's population is used, because the government serves the whole county. Figures are in each year's dollars and are not yet adjusted for inflation.</p>
+
+<h2 id="years">Fiscal years</h2>
+<p>A fiscal year is named for the year it ends. Most states' fiscal 2024 ran July 2023 to June 2024; the federal fiscal year runs October to September. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>
+
+<h2 id="revisions">Revisions</h2>
+<p>Census sometimes revises a year's figures after publishing them. We use Census's latest release that matches its item-level detail, so categories add up to the totals. Where a later release changed a total, the record says "Census revised this figure" and gives the other figure. Treasury's monthly figures for the current year can also change in later reports; we refresh them each run.</p>
+
+<h2 id="federal">Federal money in the states</h2>
+<p>These figures come from USAspending and cover federal fiscal 2025. Three things to keep in mind:</p>
+<ul>
+<li>They are <strong>obligations</strong>: commitments recorded in the year, not cash paid out in it.</li>
+<li>They are counted by <strong>place of performance</strong>, where the work is done or the program runs, not where residents live.</li>
+<li>Money a state passes on to local governments, schools and people appears as going to the state. That <strong>pass-through</strong> isn't visible.</li>
+</ul>
+<p>Loans count at their federal subsidy cost, which can be small or negative, not their face value. Some benefit payments have no state and are left out of the state figures. We never describe states as "givers" or "takers".</p>
+
+<h2 id="checks">How we check</h2>
+<p>Every Census total must equal the source's own published total to the dollar, after converting units, or the data isn't accepted. Category sums are checked against the published lines too, and Treasury's lines must add up to its reported totals to the cent. USAspending grants are cross-checked against the federal aid states report to Census.</p>
+`)}`;
+  return page({
+    title: "How we count",
+    description:
+      "Sources, definitions, categories, missing data, revisions and the caveats for federal money in the states.",
+    body,
+    current: "about",
+  });
+}
+
+function corrections(data: SiteData): string {
+  const body = `${pageIntro({ context: "Corrections", title: "Corrections and updates", lede: "When we get something wrong, we fix it and say so here." })}
+${dataStamp({ through: "the latest published year", updated: data.updated })}
+${emptyState({ title: "No corrections yet", body: "Nothing published on this site has needed correcting so far. Every correction will be listed here with its date, what changed and why.", level: 2 })}
+${prose(`
+<h2 id="updates">Data updates</h2>
+<p>The data was last refreshed on ${esc(date(data.updated))}. Census publishes state and local finances about two years after each fiscal year; the Treasury reports federal figures every month.</p>
+<h2 id="revisions">Revisions by the source</h2>
+<p>When Census or the Treasury revises a figure, it isn't our correction, but we still say so: the record carries a note, and <a href="/methods/#revisions">How we count</a> explains which release we use.</p>
+<h2 id="report">Report a problem</h2>
+<p>If a number looks wrong, tap it to see its source, and check the source's own figure. If they differ, please tell us which page and which number.</p>
+`)}`;
+  return page({
+    title: "Corrections",
+    description: "Corrections and data updates, listed publicly.",
+    body,
+  });
+}
+
+function glossary(): string {
+  const items = Object.entries(GLOSSARY)
+    .sort(([, a], [, b]) => a.term.localeCompare(b.term))
+    .map(
+      ([id, g]) =>
+        `<h2 id="${esc(id)}">${esc(g.term.charAt(0).toUpperCase() + g.term.slice(1))}</h2><p>${esc(g.definition)}</p>`,
+    )
+    .join("");
+  const body = `${pageIntro({ context: "Glossary", title: "Words we use", lede: "Short definitions of the budget terms on this site." })}${prose(items)}`;
+  return page({
+    title: "Glossary",
+    description: "Plain definitions of the budget terms used on the site.",
+    body,
+  });
+}
+
+function about(): string {
+  const body = `${pageIntro({ context: "About", title: "About this site", lede: "A nonpartisan record of how governments raise and spend public money." })}
+${prose(`
+<p>We show what governments reported and what official sources published. We don't grade spending as good or bad, total up our own "waste" or "savings", or take sides.</p>
+<p>Every number links to its source. Comparisons are per resident, for the same year and the same governments, and only count services both places run.</p>
+<p>The site is open source. <a href="/methods/">How we count</a> explains the sources and choices; <a href="/corrections/">Corrections</a> lists every fix.</p>
+`)}`;
+  return page({
+    title: "About",
+    description: "What this site is and the principles it follows.",
+    body,
+    current: "about",
+  });
+}
+
+function downloads(): string {
+  const body = `${pageIntro({ context: "Data", title: "Data downloads", lede: "The data behind every page, free to reuse." })}
+${prose(`
+<ul>
+<li><a href="/data/index.json">Every place, with spending per resident</a> (JSON)</li>
+<li><a href="/compare/data.json">Spending by function per state, the last three years</a> (JSON)</li>
+</ul>
+<p>The full place files, sources and mapping tables are in the project's repository, with the scripts that rebuild them from the official files. Census, Treasury and USAspending data are public domain US government works.</p>
+`)}`;
+  return page({ title: "Data downloads", description: "Download the data behind the site.", body });
+}
+
+function transparency(): string {
+  const body = `${pageIntro({ context: "Transparency", title: "How open is each government?", lede: "A ranking of what each state publishes about its money, never of how much it spends." })}
+${emptyState({ title: "Coming soon", body: "We are checking each state against the criteria now. Until then, every state's page shows its finances.", action: { href: "/places/", label: "Browse every state" }, level: 2 })}`;
+  return page({
+    title: "Transparency",
+    description: "What each state publishes about its money.",
+    body,
+    current: "transparency",
+  });
+}
+
+export function renderInfoPages(data: SiteData): RenderedPage[] {
+  return [
+    { path: "methods", html: methods(data) },
+    { path: "corrections", html: corrections(data) },
+    { path: "glossary", html: glossary() },
+    { path: "about", html: about() },
+    { path: "data", html: downloads() },
+    { path: "transparency", html: transparency() },
+  ];
+}

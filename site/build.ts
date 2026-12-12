@@ -1,124 +1,26 @@
 // Reads data/, validates it, renders pages and writes dist/. Fails on any error.
-import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  validateFederalFunctions,
-  validateFederalSummary,
-  validateFederalYtd,
-} from "../schema/federal.ts";
-import { validateIndex, validatePlaceFile, validateSources } from "../schema/validate.ts";
-import type { IndexEntry, PlaceFile, Source } from "../schema/types.ts";
-import { renderHome, renderPlace } from "./pages/placeholder.ts";
+import { build as bundle, transform } from "esbuild";
+import { validateIndex } from "../schema/validate.ts";
+import { exists, loadSiteData } from "./load.ts";
+import { deriveIndex } from "./pages/index-data.ts";
+import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
+import { uiCss, uiJs } from "./ui/assets.ts";
+import { renderStyleguide } from "./ui/styleguide.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = join(ROOT, "data");
-const DIST = join(ROOT, "dist");
+const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
+// ML_DIST builds somewhere else, so a screenshot run can't collide with another build of dist/.
+const DIST = resolve(process.env["ML_DIST"] ?? join(ROOT, "dist"));
 const STATIC = join(ROOT, "site", "static");
 
 export const MAX_JS_BYTES_PER_PAGE = 50 * 1024;
 const BUILD_TARGET_MS = 5000;
 
-const exists = (path: string): Promise<boolean> =>
-  stat(path).then(
-    () => true,
-    () => false,
-  );
-
-async function readJson(path: string): Promise<unknown> {
-  return JSON.parse(await readFile(path, "utf8"));
-}
-
-async function loadIndex(): Promise<IndexEntry[]> {
-  const path = join(DATA, "index.json");
-  if (!(await exists(path))) return [];
-  return validateIndex(await readJson(path), "data/index.json");
-}
-
-async function loadPlaces(): Promise<PlaceFile[]> {
-  const dir = join(DATA, "places");
-  return Promise.all(
-    (await jsonNames(dir)).map(async (name) =>
-      validatePlaceFile(await readJson(join(dir, name)), `data/places/${name}`),
-    ),
-  );
-}
-
-/** Every .json file name in a data folder, sorted; empty when the folder does not exist yet. */
-async function jsonNames(dir: string): Promise<string[]> {
-  if (!(await exists(dir))) return [];
-  return (await readdir(dir)).filter((n) => n.endsWith(".json")).sort();
-}
-
-/** Validates the federal-only files in data/federal/. */
-async function validateFederal(): Promise<void> {
-  const dir = join(DATA, "federal");
-  await Promise.all(
-    (await jsonNames(dir)).map(async (name) => {
-      const label = `data/federal/${name}`;
-      const json = await readJson(join(dir, name));
-      if (name === "summary.json") validateFederalSummary(json, label);
-      else if (name === "ytd.json") validateFederalYtd(json, label);
-      else if (/^functions-\d{4}\.json$/.test(name)) validateFederalFunctions(json, label);
-      else throw new Error(`${label}: unexpected file in data/federal/`);
-    }),
-  );
-}
-
-/** Merges data/sources/*.json; a duplicate id across files is an error. */
-async function loadSources(): Promise<Map<string, Source>> {
-  const dir = join(DATA, "sources");
-  const merged = new Map<string, Source>();
-  for (const name of await jsonNames(dir)) {
-    const label = `data/sources/${name}`;
-    for (const source of validateSources(await readJson(join(dir, name)), label)) {
-      const first = merged.get(source.id);
-      if (first)
-        throw new Error(`Duplicate source id "${source.id}" in ${label} (also defined earlier)`);
-      merged.set(source.id, source);
-    }
-  }
-  return merged;
-}
-
-/**
- * Fails if a SourceRef points at an unknown source. When no source has been published yet
- * (its pipeline has not run), that place file is skipped with a warning, not silently.
- */
-function checkSourceRefs(files: PlaceFile[], sources: Map<string, Source>): void {
-  const problems: string[] = [];
-  for (const file of files) {
-    const refs = file.records.flatMap((record) =>
-      Object.entries(record.receipts).map(([field, ref]) => ({
-        year: record.fiscalYear,
-        field,
-        ref,
-      })),
-    );
-    const responsibilityRefs = Object.entries(file.responsibilities?.receipts ?? {}).flatMap(
-      ([service, ref]) => (ref ? [{ year: null, field: `responsibilities.${service}`, ref }] : []),
-    );
-    const all = [...refs, ...responsibilityRefs];
-    if (all.length > 0 && sources.size === 0) {
-      console.warn(
-        `Warning: data/sources/ has no sources, so source ids in ${file.place.id} were not checked (has its pipeline run?)`,
-      );
-      continue;
-    }
-    for (const { year, field, ref } of all) {
-      if (!sources.has(ref.sourceId)) {
-        problems.push(
-          `${file.place.id}${year === null ? "" : ` FY${year}`} ${field}: unknown source "${ref.sourceId}"`,
-        );
-      }
-    }
-  }
-  if (problems.length > 0)
-    throw new Error(`Source ids with no source:\n  ${problems.join("\n  ")}`);
-}
-
-async function writePage(slug: string, html: string): Promise<string> {
-  const dir = slug === "" ? DIST : join(DIST, slug);
+async function writePage({ path, html }: RenderedPage): Promise<string> {
+  const dir = path === "" ? DIST : join(DIST, path);
   await mkdir(dir, { recursive: true });
   const file = join(dir, "index.html");
   await writeFile(file, html);
@@ -161,22 +63,48 @@ async function checkPageWeight(pages: string[]): Promise<void> {
   }
 }
 
+/** The design system's stylesheet, minified, and its one script. */
+async function writeAssets(): Promise<void> {
+  const css = await transform(uiCss(), { loader: "css", minify: true, target: "chrome120" });
+  await writeFile(join(DIST, "ui.css"), css.code);
+  await writeFile(join(DIST, "ui.js"), uiJs());
+  // The compare page's own script: the same renderer the build uses, bundled for the browser.
+  await bundle({
+    entryPoints: [join(ROOT, "site", "pages", "compare-client.ts")],
+    outfile: join(DIST, "compare.js"),
+    bundle: true,
+    minify: true,
+    format: "iife",
+    target: "es2022",
+    logLevel: "silent",
+  });
+}
+
 async function build(): Promise<void> {
   const started = performance.now();
-  const [index, places, sources] = await Promise.all([
-    loadIndex(),
-    loadPlaces(),
-    loadSources(),
-    validateFederal(),
-  ]);
-  checkSourceRefs(places, sources);
+  const data = await loadSiteData(DATA);
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   if (await exists(STATIC)) await cp(STATIC, DIST, { recursive: true });
+  await writeAssets();
 
-  const pages = [await writePage("", renderHome(index))];
-  for (const file of places) pages.push(await writePage(file.place.slug, renderPlace(file)));
+  // The national index is derived here from the place files; no pipeline writes it.
+  const index = validateIndex(deriveIndex(data.places), "derived index");
+  await mkdir(join(DIST, "data"), { recursive: true });
+  await writeFile(join(DIST, "data", "index.json"), `${JSON.stringify(index, null, 2)}\n`);
+
+  const rendered = [...renderSite(data, index), { path: "styleguide", html: renderStyleguide() }];
+  const seen = new Set<string>();
+  for (const p of rendered) {
+    if (seen.has(p.path)) throw new Error(`Two pages share the path "/${p.path}/"`);
+    seen.add(p.path);
+  }
+  const pages = await Promise.all(rendered.map(writePage));
+  for (const extra of extraFiles(data)) {
+    await mkdir(dirname(join(DIST, extra.path)), { recursive: true });
+    await writeFile(join(DIST, extra.path), extra.body);
+  }
   await checkPageWeight(pages);
 
   const ms = performance.now() - started;

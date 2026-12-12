@@ -1,0 +1,28 @@
+// Every page on the site, by path. The build writes each one to dist/<path>/index.html.
+import type { IndexEntry } from "../../schema/types.ts";
+import { compareData } from "./compare-data.ts";
+import { renderCompare } from "./compare.ts";
+import type { SiteData } from "./data.ts";
+import { renderFederal } from "./federal.ts";
+import { renderHome } from "./home.ts";
+import { renderInfoPages } from "./info.ts";
+import { renderPlace, type RenderedPage } from "./place.ts";
+import { renderPlaces } from "./places.ts";
+
+export type { RenderedPage };
+
+export function renderSite(data: SiteData, index: readonly IndexEntry[]): RenderedPage[] {
+  return [
+    { path: "", html: renderHome(data, index) },
+    { path: "places", html: renderPlaces(data) },
+    ...data.places.filter((f) => f.place.kind !== "federal").flatMap((f) => renderPlace(data, f)),
+    ...(data.federal.summary === null ? [] : [{ path: "federal", html: renderFederal(data) }]),
+    ...renderCompare(data),
+    ...renderInfoPages(data),
+  ];
+}
+
+/** Files that aren't pages: the compare tool's data. */
+export function extraFiles(data: SiteData): { path: string; body: string }[] {
+  return [{ path: "compare/data.json", body: JSON.stringify(compareData(data)) }];
+}

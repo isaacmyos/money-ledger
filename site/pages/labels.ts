@@ -1,0 +1,180 @@
+// Plain words for every field. One place, so the same category is named the same way on every
+// page. "list" is the label in a list; "phrase" is the lower-case form used inside a sentence.
+import type {
+  FederalFunction,
+  RevenueSource,
+  Scope,
+  Service,
+  SpendingFunction,
+} from "../../schema/types.ts";
+
+export interface Label {
+  list: string;
+  phrase: string;
+}
+
+const l = (list: string, phrase: string): Label => ({ list, phrase });
+
+export const SPENDING_LABELS: Record<SpendingFunction, Label> = {
+  k12_education: l("K–12 schools", "K–12 schools"),
+  higher_education: l("Colleges and universities", "colleges and universities"),
+  public_welfare: l("Public welfare, including Medicaid", "Medicaid and welfare"),
+  health: l("Public health", "public health"),
+  hospitals: l("Public hospitals", "public hospitals"),
+  highways: l("Highways and roads", "highways and roads"),
+  transit: l("Transit", "transit"),
+  police: l("Police", "police"),
+  fire: l("Fire protection", "fire protection"),
+  corrections: l("Prisons and corrections", "prisons and corrections"),
+  natural_resources: l("Natural resources", "natural resources"),
+  parks_recreation: l("Parks and recreation", "parks and recreation"),
+  housing_community_development: l(
+    "Housing and community development",
+    "housing and community development",
+  ),
+  sewerage_solid_waste: l("Sewers and trash", "sewers and trash"),
+  utilities: l("Utilities", "utilities"),
+  interest_on_debt: l("Interest on debt", "interest on debt"),
+  government_administration: l("Administration and courts", "administration and courts"),
+  other: l("Other", "other services"),
+};
+
+export const REVENUE_LABELS: Record<RevenueSource, Label> = {
+  property_tax: l("Property taxes", "property taxes"),
+  sales_tax: l("General sales taxes", "sales taxes"),
+  individual_income_tax: l("Individual income taxes", "income taxes"),
+  corporate_income_tax: l("Corporate income taxes", "corporate income taxes"),
+  other_taxes: l("Other taxes: fuel, tobacco, licenses and more", "other taxes"),
+  federal_aid: l("Federal aid", "federal aid"),
+  state_aid: l("Aid from the state", "aid from the state"),
+  local_aid: l("Payments from local governments", "payments from local governments"),
+  charges_fees: l("Charges and fees: tuition, tolls and more", "charges and fees"),
+  utility_revenue: l("Utility revenue", "utility revenue"),
+  insurance_trust_revenue: l("Pension and insurance funds", "pension and insurance funds"),
+  other_revenue: l("Other revenue: interest, lottery and more", "other revenue"),
+};
+
+/** Categories that are a source's own catch-all: they always fold into "Everything else". */
+export const CATCH_ALL = new Set<string>(["other", "other_revenue"]);
+
+export const FEDERAL_FUNCTION_LABELS: Record<FederalFunction, string> = {
+  national_defense: "National defense",
+  international_affairs: "International affairs",
+  general_science_space_technology: "Science, space and technology",
+  energy: "Energy",
+  natural_resources_environment: "Natural resources and environment",
+  agriculture: "Agriculture",
+  commerce_housing_credit: "Commerce and housing credit",
+  transportation: "Transportation",
+  community_regional_development: "Community and regional development",
+  education_training_employment_social_services: "Education, training, jobs and social services",
+  health: "Health, including Medicaid",
+  medicare: "Medicare",
+  income_security: "Income security: food aid, tax credits, federal pensions",
+  social_security: "Social Security",
+  veterans_benefits_services: "Veterans' benefits and services",
+  administration_of_justice: "Justice: courts, law enforcement, prisons",
+  general_government: "General government",
+  net_interest: "Interest on the debt, net",
+  undistributed_offsetting_receipts: "Offsetting receipts",
+};
+
+/** Treasury's receipt lines (Monthly Treasury Statement), in plain words, by line code. */
+export const FEDERAL_RECEIPT_LABELS: Record<string, string> = {
+  "1.1": "Individual income taxes",
+  "1.2": "Corporate income taxes",
+  "1.3.1": "Social Security and Medicare payroll taxes",
+  "1.3.2": "Unemployment insurance taxes",
+  "1.3.3": "Other retirement contributions",
+  "1.4": "Excise taxes: fuel, alcohol, tobacco and more",
+  "1.5": "Estate and gift taxes",
+  "1.6": "Customs duties (tariffs)",
+  "1.7": "Other receipts, including Federal Reserve earnings",
+};
+
+/** Sentence case for a Treasury line name with no label of its own. */
+export function sentenceCase(name: string): string {
+  const lower = name.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
+export const SCOPE_LABELS: Record<Scope, { short: string; who: (name: string) => string }> = {
+  state_government: {
+    short: "State government",
+    who: (name) => `${name}'s state government`,
+  },
+  state_and_local: {
+    short: "State and local",
+    who: (name) => `${name}'s state and local governments`,
+  },
+  city_government: { short: "City government", who: (name) => `${name}'s city government` },
+  federal: { short: "Federal government", who: () => "The federal government" },
+};
+
+/** Who runs what: the service behind each spending function, for comparisons. */
+export const SERVICE_OF: Partial<Record<SpendingFunction, Service>> = {
+  k12_education: "k12_schools",
+  higher_education: "higher_education",
+  hospitals: "hospitals",
+  police: "police",
+  fire: "fire",
+  corrections: "corrections",
+  transit: "transit",
+  sewerage_solid_waste: "sewer",
+  housing_community_development: "housing",
+  public_welfare: "public_welfare",
+};
+
+export const SERVICE_LABELS: Record<Service, string> = {
+  k12_schools: "K–12 schools",
+  higher_education: "Colleges and universities",
+  hospitals: "Hospitals",
+  police: "Police",
+  fire: "Fire protection",
+  corrections: "Jails and corrections",
+  transit: "Transit",
+  water_utility: "Water utility",
+  electric_utility: "Electric utility",
+  sewer: "Sewers",
+  housing: "Public housing",
+  public_welfare: "Public welfare",
+};
+
+/** Short definitions for terms readers may not know; the glossary page lists them all. */
+export const GLOSSARY: Record<string, { term: string; definition: string }> = {
+  "general-spending": {
+    term: "general spending",
+    definition:
+      "The Census Bureau's measure of what governments spend on public services. It leaves out utilities, liquor stores and pension and insurance funds, which some governments run as businesses, so every state is counted the same way.",
+  },
+  "general-revenue": {
+    term: "general revenue",
+    definition:
+      "Taxes, aid from other governments, fees and other income for public services. It leaves out utility, liquor store and pension fund income.",
+  },
+  "debt-outstanding": {
+    term: "debt outstanding",
+    definition:
+      "Everything a government owed on its bonds and other borrowing at the end of the fiscal year. It doesn't include promises like future pensions.",
+  },
+  "debt-held-by-the-public": {
+    term: "debt held by the public",
+    definition:
+      "What the federal government owes to investors, including foreign governments and the Federal Reserve. It leaves out what it owes its own trust funds, such as Social Security's.",
+  },
+  "net-outlays": {
+    term: "net outlays",
+    definition:
+      "Federal spending after subtracting money that flows back in from the public, such as Medicare premiums. It is the basis of the official budget totals.",
+  },
+  obligation: {
+    term: "obligated",
+    definition:
+      "Committed by a federal agency in a contract, grant or loan. It isn't the same as cash paid out in that year.",
+  },
+  "fiscal-year": {
+    term: "fiscal year",
+    definition:
+      "A government's budget year, named for the year it ends. Most states' fiscal 2024 ran from July 2023 to June 2024; the federal one runs October to September.",
+  },
+};

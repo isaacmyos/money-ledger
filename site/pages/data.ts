@@ -1,0 +1,113 @@
+// What the pages read: every validated data file, gathered once by the build, plus small helpers
+// for finding a record, a population and a receipt. Pages never read files themselves.
+import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
+import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
+import type { MappingFile } from "../../schema/mappings.ts";
+import type {
+  Amount,
+  FinanceRecord,
+  PlaceFile,
+  Scope,
+  Source,
+  SourceRef,
+} from "../../schema/types.ts";
+
+export interface SiteData {
+  places: readonly PlaceFile[];
+  sources: ReadonlyMap<string, Source>;
+  mappings: ReadonlyMap<string, MappingFile>;
+  federal: {
+    summary: SummaryFile | null;
+    ytd: YtdFile | null;
+    functions: ReadonlyMap<number, FunctionsFile>;
+  };
+  flows: {
+    byPlace: ReadonlyMap<string, FlowsPlaceFile>;
+    national: FlowsNationalFile | null;
+  };
+  /** The newest retrieval date of any source: when the data was last refreshed. */
+  updated: string;
+}
+
+export const states = (data: SiteData): PlaceFile[] =>
+  data.places
+    .filter((f) => f.place.kind === "state")
+    .sort((a, b) => a.place.name.localeCompare(b.place.name));
+
+export const cities = (data: SiteData): PlaceFile[] =>
+  data.places
+    .filter((f) => f.place.kind === "city")
+    .sort((a, b) => a.place.name.localeCompare(b.place.name));
+
+export const federalFile = (data: SiteData): PlaceFile | undefined =>
+  data.places.find((f) => f.place.kind === "federal");
+
+/** Records of one scope, oldest first. */
+export function series(file: PlaceFile, scope: Scope): FinanceRecord[] {
+  return file.records.filter((r) => r.scope === scope).sort((a, b) => a.fiscalYear - b.fiscalYear);
+}
+
+/** True when a scope holds at least one figure (DC's state-government records hold none). */
+export function hasFigures(file: PlaceFile, scope: Scope): boolean {
+  return series(file, scope).some(
+    (r) => r.spending.total.kind === "value" || r.revenue.total.kind === "value",
+  );
+}
+
+/** The population for a fiscal year, or null when Census has not published that year's estimate. */
+export function population(file: PlaceFile, year: number): number | null {
+  return file.place.population[String(year)] ?? null;
+}
+
+export const value = (amount: Amount): number | null =>
+  amount.kind === "value" ? amount.amount : null;
+
+/** Dollars per resident for an Amount in a given year, or the Amount itself when it isn't a value. */
+export function perResident(file: PlaceFile, year: number, amount: Amount): Amount {
+  if (amount.kind !== "value") return amount;
+  const people = population(file, year);
+  return people === null
+    ? { kind: "not_reported" }
+    : { kind: "value", amount: amount.amount / people };
+}
+
+export interface Receipt {
+  source: Source;
+  ref: SourceRef;
+}
+
+/**
+ * A receipt with its items and note filled in. Receipts that point to a mapping table take the
+ * table's items for their field path, and the table's note followed by the record's own note
+ * (a record's note, such as a revision, adds to the general one).
+ */
+export function resolveReceipt(data: SiteData, field: string, ref: SourceRef): Receipt | null {
+  const source = data.sources.get(ref.sourceId);
+  if (source === undefined) return null;
+  if (ref.mapping === undefined) return { source, ref };
+  const entry = data.mappings.get(ref.mapping)?.[field];
+  if (entry === undefined) return { source, ref };
+  const items = ref.items.length > 0 ? ref.items : entry.items;
+  const notes = [entry.note, ref.note].filter((n): n is string => n !== undefined);
+  const resolved: SourceRef = { sourceId: ref.sourceId, items };
+  if (notes.length > 0) resolved.note = notes.join(" ");
+  return { source, ref: resolved };
+}
+
+/** A record's receipt for a field path ("spending.byFunction.police"), resolved. */
+export function receiptOf(data: SiteData, record: FinanceRecord, field: string): Receipt | null {
+  const ref = record.receipts[field];
+  return ref === undefined ? null : resolveReceipt(data, field, ref);
+}
+
+/** Short words for a receipt chip: "Census 2024", "Treasury 2026", "USAspending 2025". */
+export function shortSource(source: Source): string {
+  const who = source.name.startsWith("USAspending")
+    ? "USAspending"
+    : source.name.startsWith("US Treasury")
+      ? "Treasury"
+      : source.name.startsWith("US Census")
+        ? "Census"
+        : source.name.split(",")[0];
+  return `${who} ${source.coversYear}`;
+}

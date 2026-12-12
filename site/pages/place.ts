@@ -1,0 +1,750 @@
+// The page for one state (or city), in one scope. The first screen answers three questions in
+// plain words: where the money comes from, where it goes and how it has changed. Below: every
+// category, the trend, debt and federal money, each figure with its source one tap away.
+import type { FlowsPlaceFile } from "../../schema/flows.ts";
+import {
+  REVENUE_SOURCES,
+  SPENDING_FUNCTIONS,
+  type Amount,
+  type FinanceRecord,
+  type PlaceFile,
+  type RevenueSource,
+  type Scope,
+  type SpendingFunction,
+} from "../../schema/types.ts";
+import type { Part } from "../ui/categories.ts";
+import { categoryList } from "../ui/components/category-list.ts";
+import { answerHeader } from "../ui/components/answer-header.ts";
+import { drawer, drawerLink } from "../ui/components/drawer.ts";
+import { page } from "../ui/components/frame.ts";
+import { glossaryTerm } from "../ui/components/glossary.ts";
+import { columns, linkList, scopeSwitch, section } from "../ui/components/layout.ts";
+import { notApplicable } from "../ui/components/notices.ts";
+import { dataStamp } from "../ui/components/stamp.ts";
+import { statCard } from "../ui/components/stat-card.ts";
+import { trendChart } from "../ui/components/trend-chart.ts";
+import {
+  compare,
+  fiscalYear,
+  money,
+  percent,
+  show,
+  showPerPerson,
+  type Display,
+} from "../ui/format.ts";
+import { esc } from "../ui/html.ts";
+import { icon } from "../ui/icons.ts";
+import {
+  cities,
+  hasFigures,
+  population,
+  perResident,
+  series,
+  states,
+  value,
+  type SiteData,
+} from "./data.ts";
+import {
+  CATCH_ALL,
+  GLOSSARY,
+  REVENUE_LABELS,
+  SCOPE_LABELS,
+  SERVICE_LABELS,
+  SPENDING_LABELS,
+} from "./labels.ts";
+import { comparePath, neighbors } from "./neighbors.ts";
+import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
+
+const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
+
+export interface RenderedPage {
+  /** URL path without slashes at either end: "mn", "mn/state-and-local". */
+  path: string;
+  html: string;
+}
+
+/** The scopes a place's page offers, main one first. */
+export function scopesOf(file: PlaceFile): Scope[] {
+  const order: Scope[] =
+    file.place.kind === "city" ? ["city_government"] : ["state_government", "state_and_local"];
+  return order.filter((s) => hasFigures(file, s));
+}
+
+export function scopePath(file: PlaceFile, scope: Scope): string {
+  const [main] = scopesOf(file);
+  return scope === main ? file.place.slug : `${file.place.slug}/state-and-local`;
+}
+
+export function term(key: keyof typeof GLOSSARY, words?: string): string {
+  const entry = GLOSSARY[key];
+  if (entry === undefined) return esc(words ?? key);
+  return glossaryTerm({
+    term: words ?? entry.term,
+    definition: entry.definition,
+    href: `/glossary/#${key}`,
+  });
+}
+
+interface Context {
+  data: SiteData;
+  file: PlaceFile;
+  scope: Scope;
+  name: string;
+  records: FinanceRecord[];
+  latest: FinanceRecord;
+  previous: FinanceRecord | undefined;
+  fy: string;
+  /** "Minnesota's state government" */
+  who: string;
+  their: "its" | "their";
+}
+
+function fyOf(c: Pick<Context, "file">, year: number, form: "short" | "long" = "short"): string {
+  return fiscalYear(year, c.file.place.fiscalYear, form);
+}
+
+function spendingParts(c: Context, record: FinanceRecord): Part[] {
+  return SPENDING_FUNCTIONS.map((f) => ({
+    label: SPENDING_LABELS[f].list,
+    amount: record.spending.byFunction[f],
+    catchAll: CATCH_ALL.has(f),
+    receipt: receiptRows(c.data, record, `spending.byFunction.${f}`),
+  }));
+}
+
+/**
+ * Aid between levels that can't exist in a scope (aid from the state, for the state itself; any
+ * transfer inside state and local, which Census nets out) is left out of lists rather than shown
+ * as "not counted", which would suggest something is missing. Real figures always show.
+ */
+function relevant(scope: Scope, source: RevenueSource, amount: Amount): boolean {
+  if (amount.kind === "value") return true;
+  if (scope === "state_government") return source !== "state_aid";
+  if (scope === "state_and_local") return source !== "state_aid" && source !== "local_aid";
+  return true;
+}
+
+function revenueParts(c: Context, record: FinanceRecord): Part[] {
+  return REVENUE_SOURCES.filter((s) => relevant(c.scope, s, record.revenue.bySource[s])).map(
+    (s) => ({
+      label: REVENUE_LABELS[s].list,
+      amount: record.revenue.bySource[s],
+      catchAll: CATCH_ALL.has(s),
+      receipt: receiptRows(c.data, record, `revenue.bySource.${s}`),
+    }),
+  );
+}
+
+/** The two largest named categories, largest first, with their share of the reported total. */
+function topTwo<K extends string>(
+  keys: readonly K[],
+  amounts: Record<K, Amount>,
+): { keys: K[]; share: number } {
+  const named = keys.filter((k) => !CATCH_ALL.has(k));
+  const values = named.flatMap((k) => {
+    const a = amounts[k];
+    return a.kind === "value" ? [{ k, v: a.amount }] : [];
+  });
+  const total = keys.reduce((sum, k) => sum + (value(amounts[k]) ?? 0), 0);
+  const top = values.sort((a, b) => b.v - a.v).slice(0, 2);
+  return {
+    keys: top.map((t) => t.k),
+    share: total > 0 ? top.reduce((s, t) => s + t.v, 0) / total : 0,
+  };
+}
+
+/** "mostly from A and B" when the two make up at least half, otherwise "the most from A and B". */
+function largest(share: number, words: string[], preposition: string): string {
+  const [a, b] = words;
+  if (a === undefined || b === undefined) return "";
+  const join = a.includes(" and ") ? ` and ${preposition} ` : " and ";
+  return `, ${share >= 0.5 ? "mostly" : "the most"} ${preposition} ${a}${join}${b}`;
+}
+
+/**
+ * The one sentence that answers where the money comes from and where it goes:
+ * "Minnesota's state government took in $63 billion in fiscal 2024, mostly from federal aid and
+ * income taxes, and spent $60.7 billion, mostly on Medicaid and welfare and on K–12 schools."
+ */
+function sentence(c: Context): string {
+  const spent = c.latest.spending.total;
+  const raised = c.latest.revenue.total;
+  if (spent.kind !== "value") return `${c.who} hasn't reported its ${c.fy} spending.`;
+  const out = topTwo(SPENDING_FUNCTIONS, c.latest.spending.byFunction);
+  const where = largest(
+    out.share,
+    out.keys.map((k: SpendingFunction) => SPENDING_LABELS[k].phrase),
+    "on",
+  );
+  const spentWords = money(spent.amount, { words: true });
+  if (raised.kind !== "value") return `${c.who} spent ${spentWords} in ${c.fy}${where}.`;
+  const inn = topTwo(REVENUE_SOURCES, c.latest.revenue.bySource);
+  const from = largest(
+    inn.share,
+    inn.keys.map((k: RevenueSource) => REVENUE_LABELS[k].phrase),
+    "from",
+  );
+  return `${c.who} took in ${money(raised.amount, { words: true })} in ${c.fy}${from}, and spent ${spentWords}${where}.`;
+}
+
+function perResidentDisplay(
+  c: Context,
+  record: FinanceRecord | undefined,
+  amount: Amount | undefined,
+): Display {
+  if (record === undefined || amount === undefined) return { kind: "not_reported" };
+  return showPerPerson(amount, population(c.file, record.fiscalYear));
+}
+
+function perResidentValue(
+  c: Context,
+  record: FinanceRecord | undefined,
+  pick: (r: FinanceRecord) => Amount,
+): number | null {
+  if (record === undefined) return null;
+  return value(perResident(c.file, record.fiscalYear, pick(record)));
+}
+
+function changeFrom(
+  current: number | null,
+  previous: number | null,
+  label: string,
+): ReturnType<typeof compare> {
+  return current === null || previous === null ? null : compare(current, previous, label);
+}
+
+function scopeNote(c: Context): string {
+  const name = esc(c.name);
+  switch (c.scope) {
+    case "state_government":
+      return `The state's own budget, including the aid it sends to cities, counties and school districts. Figures are Census ${term("general-spending")}.`;
+    case "state_and_local":
+      return `${name}'s state government plus every city, county, school district and special district in it, with money passed between them counted once. Figures are Census ${term("general-spending")}.`;
+    case "city_government":
+      return `The city government itself. Schools, transit or other services run by separate governments aren't included. Figures are Census ${term("general-spending")}.`;
+    case "federal":
+      return "";
+  }
+}
+
+function switcher(c: Context): string {
+  const scopes = scopesOf(c.file);
+  if (scopes.length < 2) {
+    return `<div class="switch"><p class="switch-note">${scopeNote(c)}</p></div>`;
+  }
+  return scopeSwitch({
+    label: "Which governments",
+    options: scopes.map((s) => ({
+      label: SCOPE_LABELS[s].short,
+      href: `/${scopePath(c.file, s)}/`,
+      current: s === c.scope,
+    })),
+    note: scopeNote(c),
+  });
+}
+
+function firstScreen(c: Context): string {
+  const total = c.latest.spending.total;
+  const perNow = perResidentValue(c, c.latest, (r) => r.spending.total);
+  const perBefore = perResidentValue(c, c.previous, (r) => r.spending.total);
+  const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
+  const stamp = `${chips(
+    chip(c.data, c.latest, "spending.total", `Spending, ${c.fy}`, "spending"),
+    chip(c.data, c.latest, "population", `Population, ${c.fy}`, "population"),
+  )}${dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" })}`;
+  const header = answerHeader({
+    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${SCOPE_LABELS[c.scope].short}`,
+    sentence: sentence(c),
+    display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
+    label: `Spending per resident, ${c.fy}`,
+    unit: "spent per resident",
+    comparison: changeFrom(perNow, perBefore, prevLabel),
+    stamp,
+    whyHref: "/methods/#missing",
+  });
+  const points = c.records.map((r) => ({
+    year: r.fiscalYear,
+    amount: perResident(c.file, r.fiscalYear, r.spending.total),
+  }));
+  const first = c.records[0]?.fiscalYear ?? c.latest.fiscalYear;
+  const chart =
+    points.some((p) => p.amount.kind === "value") && c.records.length > 1
+      ? trendChart({
+          id: "trend-per-resident",
+          title: `Spending per resident, ${first} to ${c.latest.fiscalYear}`,
+          description:
+            "Each fiscal year's spending divided by that year's population. Not adjusted for inflation.",
+          points,
+          valueLabel: "Spending per resident",
+          yearLabel: (y) => String(y),
+          level: 2,
+        })
+      : "";
+  return `${header}${switcher(c)}${chart}`;
+}
+
+function categories(c: Context): string {
+  const spend = categoryList({
+    title: "Where the money goes",
+    description: `${capital(c.fy)} spending by category.`,
+    parts: spendingParts(c, c.latest),
+    drawerId: "spending-rest",
+    context: `, ${c.fy}`,
+  });
+  const raise = categoryList({
+    title: "Where the money comes from",
+    description: `${capital(c.fy)} revenue by source.`,
+    parts: revenueParts(c, c.latest),
+    drawerId: "revenue-rest",
+    context: `, ${c.fy}`,
+  });
+  return section({
+    id: "categories",
+    title: "By category",
+    intro:
+      "The six biggest categories, then everything else. Tap a number for its exact value and source.",
+    body: columns(spend, raise),
+  });
+}
+
+function capital(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function totalsCard(c: Context, kind: "spending" | "revenue"): string {
+  const pick = (r: FinanceRecord) => (kind === "spending" ? r.spending.total : r.revenue.total);
+  const now = pick(c.latest);
+  const before = c.previous === undefined ? null : value(pick(c.previous));
+  const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
+  const title = kind === "spending" ? "Spending" : "Revenue";
+  return statCard({
+    title,
+    level: 3,
+    figures: [
+      {
+        label: `Total, ${c.fy}`,
+        display: show(now),
+        comparison: changeFrom(value(now), before, prevLabel),
+        exactLabel: `${title}, ${c.fy}`,
+      },
+      {
+        label: "Per resident",
+        display: perResidentDisplay(c, c.latest, now),
+        exactLabel: `${title} per resident, ${c.fy}`,
+      },
+    ],
+    receipt: chip(c.data, c.latest, `${kind}.total`, `${title}, ${c.fy}`),
+    whyHref: "/methods/#missing",
+  });
+}
+
+function trend(c: Context): string {
+  const first = c.records[0]?.fiscalYear;
+  if (first === undefined || c.records.length < 2) return "";
+  const chart = (kind: "spending" | "revenue") =>
+    trendChart({
+      id: `trend-${kind}`,
+      title: kind === "spending" ? "Spending" : "Revenue",
+      description: "Total each fiscal year.",
+      points: c.records.map((r) => ({
+        year: r.fiscalYear,
+        amount: kind === "spending" ? r.spending.total : r.revenue.total,
+      })),
+      valueLabel: kind === "spending" ? "Spending" : "Revenue",
+    });
+  return section({
+    id: "trend",
+    title: "How it has changed",
+    intro: `Fiscal ${first} to ${c.latest.fiscalYear}, in each year's dollars, not adjusted for inflation.`,
+    body: `<div class="cards">${totalsCard(c, "spending")}${totalsCard(c, "revenue")}</div>${columns(chart("spending"), chart("revenue"))}`,
+  });
+}
+
+function debt(c: Context): string {
+  const now = c.latest.debtOutstanding;
+  if (now.kind === "not_applicable") return "";
+  const before = c.previous === undefined ? null : value(c.previous.debtOutstanding);
+  const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
+  const card = statCard({
+    title: "Debt outstanding",
+    figures: [
+      {
+        label: `End of ${c.fy}`,
+        display: show(now),
+        comparison: changeFrom(value(now), before, `the end of ${prevLabel}`),
+        exactLabel: `Debt outstanding, end of ${c.fy}`,
+      },
+      {
+        label: "Per resident",
+        display: perResidentDisplay(c, c.latest, now),
+        exactLabel: `Debt per resident, end of ${c.fy}`,
+      },
+    ],
+    receipt: chip(c.data, c.latest, "debtOutstanding", `Debt outstanding, end of ${c.fy}`),
+    whyHref: "/methods/#missing",
+  });
+  const chart =
+    c.records.length > 1 && c.records.some((r) => r.debtOutstanding.kind === "value")
+      ? trendChart({
+          id: "trend-debt",
+          title: "Debt at the end of each fiscal year",
+          points: c.records.map((r) => ({ year: r.fiscalYear, amount: r.debtOutstanding })),
+          valueLabel: "Debt outstanding",
+        })
+      : "";
+  return section({
+    id: "debt",
+    title: "Debt",
+    body: `<p class="section-intro">Everything ${esc(c.who)} owed on bonds and other borrowing, the Census measure of ${term("debt-outstanding")}. It doesn't include future pension promises.</p>
+<div class="columns"><div class="column">${card}</div><div class="column">${chart}</div></div>`,
+  });
+}
+
+function flowsSection(c: Context, flows: FlowsPlaceFile): string {
+  const period = `federal fiscal ${flows.fiscalYear}, ${fiscalYear(flows.fiscalYear, FEDERAL_FY, "long").replace(/^fiscal\s\d{4}, /, "")}`;
+  const geo = flows.sourceIds.find((id) => id.includes("geography")) ?? flows.sourceIds[0] ?? "";
+  const category = flows.sourceIds.find((id) => id.includes("category")) ?? geo;
+  const people = flows.population;
+  const perPersonDisplay = (amount: number, each: number | null): Display =>
+    each === null || people === null
+      ? { kind: "not_reported" }
+      : {
+          kind: "value",
+          text: money(each),
+          exact: `${money(each, { style: "exact" })} per person: ${money(amount, { style: "exact" })} ÷ ${people.value.toLocaleString("en-US")} people`,
+          spoken: `${money(each, { words: true })} per person`,
+        };
+  const direct = flows.byType.direct_payments;
+  const directShare = flows.byType.total > 0 ? direct / flows.byType.total : 0;
+  const all = statCard({
+    title: "All federal awards",
+    note:
+      directShare >= 0.5
+        ? `<p class="block-note">${icon("info", "icon")}<span>${esc(percent(directShare))} of this is direct payments, such as Social Security and Medicare, counted where they are paid.</span></p>`
+        : undefined,
+    figures: [
+      {
+        label: "Total obligated",
+        display: show({ kind: "value", amount: flows.byType.total }),
+        exactLabel: `All federal awards for ${c.name}, ${period}`,
+      },
+      {
+        label: "Per resident",
+        display: perPersonDisplay(flows.byType.total, flows.perPerson.total),
+        exactLabel: `All federal awards per resident, ${period}`,
+      },
+    ],
+    receipt: chips(
+      sourceChip(c.data, geo, `All federal awards for ${c.name}, ${period}`),
+      people === null
+        ? ""
+        : sourceChip(
+            c.data,
+            flows.sourceIds.find((id) => id.includes("popest")) ?? "",
+            `Population, July 1, ${people.year}`,
+          ),
+    ),
+  });
+  const grants = flows.grants.byRecipientType;
+  const split = flows.byRecipient;
+  const cityCard =
+    split === undefined || flows.headline === undefined
+      ? null
+      : statCard({
+          title: "To the city government",
+          figures: [
+            {
+              label: "Total obligated",
+              display: show({ kind: "value", amount: flows.headline }),
+              exactLabel: `Federal awards to ${c.name}'s city government, ${period}`,
+            },
+            {
+              label: "Per resident",
+              display: perPersonDisplay(
+                flows.headline,
+                people === null ? null : flows.headline / people.value,
+              ),
+              exactLabel: `Federal awards to the city government per resident, ${period}`,
+            },
+            ...(split.total > 0
+              ? [
+                  {
+                    label: "Of all awards in the city",
+                    display: show(
+                      { kind: "value", amount: flows.headline / split.total },
+                      "percent",
+                    ),
+                    exactLabel: `City government's share of federal awards for work in ${c.name}, ${period}`,
+                  },
+                ]
+              : []),
+          ],
+          note: `<p class="block-note">${icon("info", "icon")}<span>The city and its departments only. Money to school districts, state agencies, universities and others located in the city isn't the city government's.</span></p>`,
+          receipt: sourceChip(
+            c.data,
+            geo,
+            `Federal awards to ${c.name}'s city government, ${period}`,
+          ),
+        });
+  const grantCard = statCard({
+    title: "Grants",
+    figures: [
+      {
+        label: "Total obligated",
+        display: show({ kind: "value", amount: flows.byType.grants }),
+        exactLabel: `Federal grants for ${c.name}, ${period}`,
+      },
+      {
+        label: "Per resident",
+        display: perPersonDisplay(flows.byType.grants, flows.perPerson.grants),
+        exactLabel: `Federal grants per resident, ${period}`,
+      },
+      ...(grants.stateGovernmentShare === null
+        ? []
+        : [
+            {
+              label: "To the state government",
+              display: show({ kind: "value", amount: grants.stateGovernmentShare }, "percent"),
+              exactLabel: `Share of grants to the state government, ${period}`,
+            },
+          ]),
+    ],
+    receipt: sourceChip(c.data, geo, `Federal grants for ${c.name}, ${period}`),
+  });
+  const programs = categoryList({
+    title: "Grants by program",
+    description:
+      c.file.place.kind === "city"
+        ? `The largest federal grant programs for work in ${c.name}, to every recipient there, ${period}.`
+        : `The largest federal grant programs, ${period}.`,
+    parts: [
+      ...flows.grants.byProgram.rows.map((r) => ({
+        label: r.name,
+        amount: { kind: "value" as const, amount: r.amount },
+        receipt: sourceRows(
+          c.data,
+          category,
+          [r.code],
+          "Assistance listing (CFDA) number shown as the line.",
+        ),
+      })),
+      ...(flows.grants.byProgram.other > 0
+        ? [
+            {
+              label: "All other programs",
+              amount: { kind: "value" as const, amount: flows.grants.byProgram.other },
+              catchAll: true,
+            },
+          ]
+        : []),
+    ],
+    drawerId: "grant-programs-rest",
+    context: `, ${period}`,
+  });
+  const types: [string, number][] = [
+    ["Grants", flows.byType.grants],
+    ["Direct payments, such as Social Security and Medicare", flows.byType.direct_payments],
+    ["Contracts", flows.byType.contracts],
+    ["Loans (federal subsidy cost)", flows.byType.loans],
+    ["Other financial assistance", flows.byType.other_financial_assistance],
+  ];
+  const recipientNames: Record<string, string> = {
+    city_government: "The city government",
+    other_local_public: "School districts, counties, housing and transit authorities",
+    state_government: "State agencies located in the city",
+    everyone_else: "Universities, nonprofits, businesses and people",
+  };
+  const recipientRows =
+    split === undefined
+      ? ""
+      : `<h3 class="block-title">By recipient</h3><ol class="detail-list">${Object.entries(
+          split.rows,
+        )
+          .map(
+            ([key, amount]) =>
+              `<li class="detail-row"><span>${esc(recipientNames[key] ?? key)}</span><span class="detail-figures"><span>${esc(money(amount, { style: "exact" }))}</span></span></li>`,
+          )
+          .join("")}</ol>`;
+  const typeRows = types
+    .map(
+      ([label, amount]) =>
+        `<li class="detail-row"><span>${esc(label)}</span><span class="detail-figures"><span>${esc(money(amount, { style: "exact" }))}</span></span></li>`,
+    )
+    .join("");
+  const notesList = flows.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  const detail = drawer({
+    id: "flows-detail",
+    title: "Federal awards in detail",
+    description: `${c.name}, ${period}`,
+    body: `${recipientRows}<h3 class="block-title">By type of award</h3><ol class="detail-list">${typeRows}</ol><h3 class="block-title">Notes from the data</h3><ul class="notes">${notesList}</ul>`,
+  });
+  const censusAid = c.latest.revenue.bySource.federal_aid;
+  const sideBySide =
+    censusAid.kind === "value"
+      ? `<p class="block-note">${icon("info", "icon")}<span>For comparison, Census counts ${esc(money(censusAid.amount, { words: true }))} of federal aid in the revenue of ${esc(c.who)} for ${esc(c.fy)}. That is a different year and a different measure, so the two are shown side by side and never added or divided.</span></p>`
+      : "";
+  const caveats = `<ul class="notes">
+<li>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out.</li>
+<li>Place is where the work is done or the program runs, not where residents live.</li>
+<li>${c.file.place.kind === "city" ? "Federal money that reaches the city through the state, such as highway or Medicaid aid, is counted where the state received it, not here." : "Money the state passes on to cities, schools and people shows up as going to the state; that pass-through isn't visible here."}</li>
+</ul>`;
+  return section({
+    id: "federal-money",
+    title: "Federal money",
+    intro: `Federal awards obligated for work in ${c.name} in ${period}.`,
+    body: `<div class="cards">${cityCard ?? ""}${all}${cityCard === null ? grantCard : ""}</div>
+${caveats}
+${columns(programs, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/#states">Federal grants per resident in every state</a></span></p></div>`)}
+${detail}`,
+  });
+}
+
+function responsibilities(c: Context): string {
+  const r = c.file.responsibilities;
+  if (r === null) return "";
+  const notRun = Object.entries(r.services).filter(
+    ([, status]) => status === "not_provided" || status === "separate_body",
+  );
+  if (notRun.length === 0) return "";
+  const notes = notRun
+    .map(([service, status]) =>
+      notApplicable({
+        title: `${SERVICE_LABELS[service as keyof typeof SERVICE_LABELS]}: not run by the city`,
+        body:
+          status === "separate_body"
+            ? "A separate government with its own budget runs this here, so its spending isn't in these figures."
+            : "The city doesn't provide this service.",
+        level: 3,
+      }),
+    )
+    .join("");
+  return section({
+    id: "who-runs-what",
+    title: "Who runs what",
+    intro: "Comparisons with other places only count services both run.",
+    body: `<div class="cards">${notes}</div>`,
+  });
+}
+
+function about(c: Context): string {
+  const notes = c.latest.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  const near = neighbors(c.file.place.slug);
+  const names = new Map(states(c.data).map((s) => [s.place.slug, s.place.name]));
+  const compareLinks =
+    c.file.place.kind === "state" && near.length > 0
+      ? `<div class="block"><h3 class="block-title">Compare ${esc(c.name)} with</h3>${linkList({
+          items: near
+            .filter((n) => names.has(n))
+            .map((n) => ({
+              label: names.get(n) ?? n,
+              href: comparePath(
+                [c.file.place.slug, n],
+                c.scope === "state_government" ? "state_government" : undefined,
+              ),
+            })),
+          label: `Compare ${c.name} with a neighboring state`,
+        })}</div>`
+      : "";
+  const notesBlock = `<div class="block"><h3 class="block-title">About these numbers</h3><ul class="notes">${notes}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/">How we count</a> · <a href="/corrections/">Corrections</a></span></p></div>`;
+  return section({
+    id: "about",
+    title: "More",
+    body: columns(notesBlock, `${compareLinks}${cityLinks(c)}${stateLink(c)}`),
+  });
+}
+
+function cityContext(c: Context): string {
+  const state = c.data.places.find((p) => p.place.id === c.file.place.stateId);
+  return state === undefined ? c.name : `${c.name}, ${state.place.name}`;
+}
+
+function cityLinks(c: Context): string {
+  if (c.file.place.kind !== "state") return "";
+  const list = cities(c.data).filter((p) => p.place.stateId === c.file.place.id);
+  if (list.length === 0) return "";
+  return `<div class="block"><h3 class="block-title">Cities in ${esc(c.name)}</h3>${linkList({
+    items: list.map((p) => ({ label: p.place.name, href: `/${p.place.slug}/` })),
+    label: `Cities in ${c.name}`,
+  })}<p class="block-note">${icon("info", "icon")}<span>City governments only. Their budgets are part of the state-and-local figures, not the state government's.</span></p></div>`;
+}
+
+function stateLink(c: Context): string {
+  if (c.file.place.kind !== "city") return "";
+  const state = c.data.places.find((p) => p.place.id === c.file.place.stateId);
+  if (state === undefined) return "";
+  return `<div class="block"><h3 class="block-title">${esc(state.place.name)}</h3>${linkList({
+    items: [
+      { label: `${state.place.name} state government`, href: `/${state.place.slug}/` },
+      ...(hasFigures(state, "state_and_local")
+        ? [
+            {
+              label: `${state.place.name} state and local governments`,
+              href: `/${scopePath(state, "state_and_local")}/`,
+            },
+          ]
+        : []),
+    ],
+  })}</div>`;
+}
+
+export function renderScope(data: SiteData, file: PlaceFile, scope: Scope): string {
+  const records = series(file, scope);
+  const withFigures = records.filter((r) => r.spending.total.kind === "value");
+  const latest = withFigures.at(-1) ?? records.at(-1);
+  if (latest === undefined) throw new Error(`${file.place.id} has no ${scope} records`);
+  const previous = records.find((r) => r.fiscalYear === latest.fiscalYear - 1);
+  const name = file.place.name;
+  const c: Context = {
+    data,
+    file,
+    scope,
+    name,
+    records,
+    latest,
+    previous,
+    fy: fiscalYear(latest.fiscalYear, file.place.fiscalYear),
+    who: SCOPE_LABELS[scope].who(name),
+    their: scope === "state_and_local" ? "their" : "its",
+  };
+  const flows = data.flows.byPlace.get(file.place.id);
+  const body = [
+    firstScreen(c),
+    categories(c),
+    trend(c),
+    debt(c),
+    flows === undefined ? "" : flowsSection(c, flows),
+    responsibilities(c),
+    about(c),
+  ].join("\n");
+  const scopeWords = SCOPE_LABELS[scope].short.toLowerCase();
+  return page({
+    title: scopesOf(file).length > 1 ? `${name}, ${scopeWords}` : name,
+    description: `Where ${name}'s public money comes from and where it goes: ${scopeWords} revenue, spending and debt, with every figure linked to its official source.`,
+    body,
+    current: "places",
+    stamp: dataStamp({ through: c.fy, updated: data.updated, href: "/corrections/" }),
+  });
+}
+
+/** Every page for one place: one per scope. */
+export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
+  return scopesOf(file).map((scope) => ({
+    path: scopePath(file, scope),
+    html: renderScope(data, file, scope),
+  }));
+}
+
+/** What a place's main page leads with, for lists: per-resident spending in its latest year. */
+export function headline(
+  file: PlaceFile,
+  scope: Scope,
+): { year: number; perResident: number | null } | null {
+  const latest = series(file, scope)
+    .filter((r) => r.spending.total.kind === "value")
+    .at(-1);
+  if (latest === undefined) return null;
+  return {
+    year: latest.fiscalYear,
+    perResident: value(perResident(file, latest.fiscalYear, latest.spending.total)),
+  };
+}

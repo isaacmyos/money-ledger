@@ -205,9 +205,16 @@ function initFilter(input: HTMLInputElement): void {
     if (status !== null)
       status.textContent = words === "" ? "" : `${shown} place${shown === 1 ? "" : "s"} found`;
   };
+  // The one place meant: the only row left, or the row whose name is exactly what was typed
+  // ("Minnesota" also matches "Minneapolis, Minnesota").
   const only = () => {
-    const [row, ...more] = visible();
-    return more.length === 0 ? (row?.querySelector("a") ?? null) : null;
+    const rows = visible();
+    const words = input.value.trim().toLowerCase();
+    const exact = rows.find(
+      (row) => row.querySelector(".link-label")?.textContent?.trim().toLowerCase() === words,
+    );
+    const row = exact ?? (rows.length === 1 ? rows[0] : undefined);
+    return row?.querySelector("a") ?? null;
   };
   const query = new URLSearchParams(location.search).get("q");
   if (query !== null && input.value === "") input.value = query;

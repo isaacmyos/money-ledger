@@ -1,0 +1,66 @@
+// Receipts as HTML: a chip for a stat card, or rows under an exact figure. A figure whose receipt
+// can't be found gets no chip rather than a wrong one; the build's source check fails long before.
+import type { FinanceRecord, SourceRef } from "../../schema/types.ts";
+import { receiptBody, receiptChip } from "../ui/components/receipt.ts";
+import { receiptOf, resolveReceipt, shortSource, type SiteData } from "./data.ts";
+
+/** Rows for figure({ receipt }) and Part.receipt. */
+export function receiptRows(
+  data: SiteData,
+  record: FinanceRecord,
+  field: string,
+): string | undefined {
+  const r = receiptOf(data, record, field);
+  return r === null ? undefined : receiptBody(r.source, r.ref);
+}
+
+/** A chip for a record's field. `what` names the figure on the chip when several sit together. */
+export function chip(
+  data: SiteData,
+  record: FinanceRecord,
+  field: string,
+  label: string,
+  what?: string,
+): string {
+  const r = receiptOf(data, record, field);
+  if (r === null) return "";
+  const short = what === undefined ? shortSource(r.source) : `${shortSource(r.source)} · ${what}`;
+  return receiptChip({ source: r.source, ref: r.ref, field: label, short });
+}
+
+/** A chip for a source that isn't tied to one record field (federal files, flows). */
+export function sourceChip(
+  data: SiteData,
+  sourceId: string,
+  label: string,
+  items: string[] = [],
+  note?: string,
+  what?: string,
+): string {
+  const ref: SourceRef = { sourceId, items };
+  if (note !== undefined) ref.note = note;
+  const r = resolveReceipt(data, label, ref);
+  if (r === null) return "";
+  const short = what === undefined ? shortSource(r.source) : `${shortSource(r.source)} · ${what}`;
+  return receiptChip({ source: r.source, ref: r.ref, field: label, short });
+}
+
+/** Receipt rows for a source that isn't tied to one record field. */
+export function sourceRows(
+  data: SiteData,
+  sourceId: string,
+  items: string[] = [],
+  note?: string,
+): string | undefined {
+  const source = data.sources.get(sourceId);
+  if (source === undefined) return undefined;
+  const ref: SourceRef = { sourceId, items };
+  if (note !== undefined) ref.note = note;
+  return receiptBody(source, ref);
+}
+
+/** Several chips in one row. */
+export function chips(...items: string[]): string {
+  const present = items.filter((c) => c !== "");
+  return present.length === 0 ? "" : `<div class="row">${present.join("")}</div>`;
+}

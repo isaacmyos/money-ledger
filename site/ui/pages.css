@@ -239,6 +239,7 @@
 
 .find {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   max-width: 34rem;
 }
@@ -361,6 +362,7 @@
 
 .picker label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   font-size: var(--text-14);
   line-height: var(--leading-14);
@@ -368,6 +370,8 @@
 }
 
 .picker select {
+  width: 100%;
+  min-width: 0;
   height: var(--tap);
   padding: 0 var(--space-12);
   border: 1px solid var(--line);
