@@ -15,6 +15,8 @@ import { DC_FIPS, STATES } from "../census/states.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
+import { robotsFetch } from "../lib/robots.ts";
+import { requestHeaders } from "../lib/useragent.ts";
 import type { Source } from "../../schema/types.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -25,8 +27,6 @@ const RAW = join(RAW_DIR, "state-budgeting-full-data-set.xlsx");
 const PENDING = join(ROOT, "data/transparency/volcker-and-acfr-pending.json");
 const URL =
   "https://www.volckeralliance.org/sites/default/files/The%20Volcker%20Alliance%20-%20Truth%20and%20Integrity%20in%20State%20Budgeting%20FY%202015-2019%20-%20State%20Budgeting%20Category%20Grades%20and%20Indicator%20Results%20-%20Full%20Data%20Set_0.xlsx";
-const UA =
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 /** What the state did, in words, when the indicator was followed and when it wasn't. */
 const DID: Record<number, readonly [string, string]> = {
   13: [
@@ -88,7 +88,7 @@ function readSheet(file: string, n: number): string[][] {
 async function fetchRaw(offline: boolean): Promise<Buffer> {
   if (existsSync(RAW)) return readFileSync(RAW);
   if (offline) throw new Error(`--offline and no cached file at ${RAW}`);
-  const res = await fetch(URL, { headers: { "User-Agent": UA } });
+  const res = await robotsFetch(URL, { headers: requestHeaders() });
   if (!res.ok) throw new Error(`${URL}: HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
   mkdirSync(RAW_DIR, { recursive: true });

@@ -11,6 +11,7 @@ import type { Source } from "../../schema/types.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
+import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import {
@@ -60,7 +61,7 @@ async function post(start: number, end: number): Promise<Buffer> {
   });
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await robotsFetch(ENDPOINT, {
         method: "POST",
         headers: requestHeaders({ "content-type": "application/json" }),
         body,

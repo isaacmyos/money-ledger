@@ -8,6 +8,8 @@ import { dirname, join } from "node:path";
 import { sha256Hex } from "../lib/hash.ts";
 import { formatJson } from "../lib/json.ts";
 import { type Manifest, readManifest, sortedManifest } from "../lib/manifest.ts";
+import { robotsFetch } from "../lib/robots.ts";
+import { facApiKey, requestHeaders } from "../lib/useragent.ts";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
 export const MANIFEST_PATH = join(ROOT, "data/raw-manifests/findings.json");
@@ -73,8 +75,8 @@ export async function cachedGet<T>(
     return JSON.parse(body.toString("utf8")) as T[];
   }
   if (offline) throw new Error(`Offline and no cached copy of ${label}`);
-  const response = await fetch(url, {
-    headers: { "X-Api-Key": "DEMO_KEY" },
+  const response = await robotsFetch(url, {
+    headers: requestHeaders({ "X-Api-Key": facApiKey() }),
     signal: AbortSignal.timeout(600_000),
   });
   const remaining = response.headers.get("x-ratelimit-remaining");

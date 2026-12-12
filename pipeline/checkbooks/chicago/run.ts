@@ -32,9 +32,10 @@ import {
   chiCleanName,
 } from "./config.ts";
 import {
+  acfrRawPath,
+  checkAcfrTotal,
   contractDepartment,
   contractType,
-  facReportUrl,
   fetchAcfrReports,
   fetchBudgetDepartments,
   fetchChiYear,
@@ -301,22 +302,34 @@ async function main(): Promise<void> {
     }),
   );
 
-  await fetchAcfrReports(options);
   const acfr = new Map<number, { amount: number; sourceId: string }>();
-  for (const [key, r] of Object.entries(CHI_ACFR)) {
-    const fy = Number(key);
+  const acfrMissing: number[] = [];
+  for (const report of await fetchAcfrReports(options)) {
+    const fy = report.fiscalYear;
+    const r = CHI_ACFR[fy]!;
+    if (report.path === null) {
+      acfrMissing.push(fy);
+      continue;
+    }
+    checkAcfrTotal(fy, report.path);
     acfr.set(fy, { amount: r.totalExpendituresThousands * 1000, sourceId: acfrSourceId(fy) });
     sources.push(
-      sourceFromManifest(options.manifest, `${CHI.rawDir}/acfr/${r.reportId}.pdf`, {
+      sourceFromManifest(options.manifest, acfrRawPath(fy), {
         id: acfrSourceId(fy),
         name: "City of Chicago, Annual Comprehensive Financial Report",
-        dataset: `Audited basic financial statements for the year ended December 31, ${fy}, in the City's single audit report on the Federal Audit Clearinghouse (report ${r.reportId}): Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds, Total Expenditures, $${r.totalExpendituresThousands.toLocaleString("en-US")} thousand (${r.page})`,
-        url: facReportUrl(r.reportId),
+        dataset: `Annual Comprehensive Financial Report for the year ended December 31, ${fy}, published by the Comptroller on chicago.gov (${r.page}): Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds (Exhibit 4), Total Governmental Funds column, Total Expenditures, $${r.totalExpendituresThousands.toLocaleString("en-US")} thousand`,
+        url: r.url,
         coversYear: fy,
-        terms: "Public record (single audit filed with the Federal Audit Clearinghouse)",
+        terms: "Public record of the City of Chicago",
       }),
     );
   }
+  const acfrNote =
+    acfrMissing.length === 0
+      ? []
+      : [
+          `No comparison with the City's audited financial statements (ACFR) for ${acfrMissing.join(", ")}: the City publishes its ACFRs on chicago.gov, but the site did not serve the PDFs to our pipeline, and we do not use copies from sites whose robots.txt disallows automated access.`,
+        ];
 
   reconciliation.push(
     ...ratioChecks(
@@ -383,6 +396,7 @@ async function main(): Promise<void> {
       "The Payments dataset has no expense code. Categories come from each contract's type in the Contracts dataset and, for direct vouchers and ordinance agreements, from what the payee is (an employee health plan, a pension fund, a bond trustee, another government).",
       "Refunds, settlements and reimbursements are paid to people by name in the City's data; they are counted only in payments to individuals.",
       "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for.",
+      ...acfrNote,
     ],
   };
   await writeOutputs(CHI.code, file, sources, options.manifest);

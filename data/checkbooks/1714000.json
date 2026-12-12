@@ -6407,10 +6407,11 @@
             "payees": 16593,
             "amount": 82370210,
             "rules": {
+              "comma_joined_name": 1,
               "credential_or_suffix": 288,
               "dba_person": 3,
               "estate_of_person": 3,
-              "given_name": 15922,
+              "given_name": 15921,
               "honorific": 27,
               "initial": 342,
               "personal_trust": 4,
@@ -6429,10 +6430,11 @@
             "payees": 18726,
             "amount": 49038195,
             "rules": {
+              "comma_joined_name": 5,
               "credential_or_suffix": 551,
               "dba_person": 4,
               "estate_of_person": 2,
-              "given_name": 17303,
+              "given_name": 17298,
               "honorific": 23,
               "initial": 833,
               "personal_trust": 3,
@@ -6451,10 +6453,11 @@
             "payees": 10177,
             "amount": 65073127,
             "rules": {
+              "comma_joined_name": 1,
               "credential_or_suffix": 239,
               "dba_person": 26,
               "estate_of_person": 3,
-              "given_name": 9444,
+              "given_name": 9443,
               "honorific": 16,
               "initial": 440,
               "personal_trust": 2,
@@ -6676,46 +6679,6 @@
       "status": "explained",
       "note": "Ratio 0.67, within the expected range 0.5–0.9. Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
       "sourceId": "cities-census-aslgf-units-2024"
-    },
-    {
-      "check": "state_ledger_ratio",
-      "fiscalYear": 2022,
-      "ours": 8437197184,
-      "theirs": 9953090000,
-      "ratio": 0.8477,
-      "status": "explained",
-      "note": "Ratio 0.85, within the expected range 0.65–1. Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
-      "sourceId": "chicago-acfr-fy2022"
-    },
-    {
-      "check": "state_ledger_ratio",
-      "fiscalYear": 2023,
-      "ours": 9940745605,
-      "theirs": 12532385000,
-      "ratio": 0.7932,
-      "status": "explained",
-      "note": "Ratio 0.79, within the expected range 0.65–1. Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
-      "sourceId": "chicago-acfr-fy2023"
-    },
-    {
-      "check": "state_ledger_ratio",
-      "fiscalYear": 2024,
-      "ours": 10414755616,
-      "theirs": 13004877000,
-      "ratio": 0.8008,
-      "status": "explained",
-      "note": "Ratio 0.80, within the expected range 0.65–1. Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
-      "sourceId": "chicago-acfr-fy2024"
-    },
-    {
-      "check": "state_ledger_ratio",
-      "fiscalYear": 2025,
-      "ours": 10683274726,
-      "theirs": 12838417000,
-      "ratio": 0.8321,
-      "status": "explained",
-      "note": "Ratio 0.83, within the expected range 0.65–1. Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
-      "sourceId": "chicago-acfr-fy2025"
     }
   ],
   "notes": [
@@ -6724,6 +6687,7 @@
     "Direct vouchers are payments without a contract: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases. The dataset records no department for them; the department is taken from the voucher number where it has one.",
     "The Payments dataset has no expense code. Categories come from each contract's type in the Contracts dataset and, for direct vouchers and ordinance agreements, from what the payee is (an employee health plan, a pension fund, a bond trustee, another government).",
     "Refunds, settlements and reimbursements are paid to people by name in the City's data; they are counted only in payments to individuals.",
-    "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for."
+    "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for.",
+    "No comparison with the City's audited financial statements (ACFR) for 2022, 2023, 2024, 2025: the City publishes its ACFRs on chicago.gov, but the site did not serve the PDFs to our pipeline, and we do not use copies from sites whose robots.txt disallows automated access."
   ]
 }

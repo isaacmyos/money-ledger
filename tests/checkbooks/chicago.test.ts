@@ -17,7 +17,12 @@ import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
 import { CHI_CATEGORY_RULES } from "../../pipeline/checkbooks/chicago/categories.ts";
 import { CHI, CHI_ACFR, chiCleanName } from "../../pipeline/checkbooks/chicago/config.ts";
-import { contractType, type ContractInfo } from "../../pipeline/checkbooks/chicago/fetch.ts";
+import {
+  acfrRawPath,
+  checkAcfrTotal,
+  contractType,
+  type ContractInfo,
+} from "../../pipeline/checkbooks/chicago/fetch.ts";
 import { resolveDepartment, voucherDepartment } from "../../pipeline/checkbooks/chicago/run.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -66,7 +71,6 @@ describe("Chicago", () => {
     const census = chi.reconciliation.filter((r) => r.check === "census_ratio");
     expect(census.map((r) => r.fiscalYear)).toEqual([2022, 2023]);
     const acfr = chi.reconciliation.filter((r) => r.check === "state_ledger_ratio");
-    expect(acfr.map((r) => r.fiscalYear)).toEqual([2022, 2023, 2024, 2025]);
     for (const r of [...census, ...acfr]) {
       expect(r.status).toBe("explained");
       expect(r.ratio).toBeGreaterThan(0.6);
@@ -74,6 +78,23 @@ describe("Chicago", () => {
     }
     for (const r of acfr)
       expect(r.theirs).toBe(CHI_ACFR[r.fiscalYear]!.totalExpendituresThousands * 1000);
+    // A year without the comparison says why in the notes.
+    const missing = Object.keys(CHI_ACFR)
+      .map(Number)
+      .filter((fy) => !acfr.some((r) => r.fiscalYear === fy));
+    if (missing.length > 0)
+      expect(chi.notes.some((n) => n.includes(`ACFR) for ${missing.join(", ")}:`))).toBe(true);
+  });
+
+  it("takes the ACFR only from the City's own site", () => {
+    for (const r of Object.values(CHI_ACFR)) {
+      expect(new URL(r.url).host).toBe("www.chicago.gov");
+      expect(new URL(r.page).host).toBe("www.chicago.gov");
+    }
+    const sources = read(join(ROOT, "data", "sources", "checkbooks-chicago.json")) as {
+      url: string;
+    }[];
+    for (const s of sources) expect(new URL(s.url).host).not.toBe("app.fac.gov");
   });
 
   it("points every receipt and check at a published source", () => {
@@ -163,28 +184,12 @@ describe("Chicago", () => {
     }
   })();
   it.skipIf(!existsSync(raw) || !hasPdftotext)(
-    "reads each audited total from the cached single audit report",
+    "reads each compared audited total from the City's cached ACFR",
     () => {
-      for (const [fy, r] of Object.entries(CHI_ACFR)) {
-        const pdf = join(raw, "acfr", `${r.reportId}.pdf`);
-        const page = Number(/PDF page (\d+)/.exec(r.page)![1]);
-        const text = execFileSync(
-          "pdftotext",
-          ["-layout", "-f", `${page}`, "-l", `${page}`, pdf, "-"],
-          {
-            encoding: "utf8",
-          },
-        );
-        const total = r.totalExpendituresThousands.toLocaleString("en-US");
-        expect(text, `${fy}`).toContain(total);
-        const before = execFileSync(
-          "pdftotext",
-          ["-layout", "-f", `${page - 1}`, "-l", `${page - 1}`, pdf, "-"],
-          { encoding: "utf8" },
-        );
-        expect(before, `${fy}`).toContain(`Year Ended December 31, ${fy}`);
-        expect(before, `${fy}`).toContain("GOVERNMENTAL FUNDS");
-      }
+      for (const r of chi.reconciliation.filter((c) => c.check === "state_ledger_ratio"))
+        expect(() =>
+          checkAcfrTotal(r.fiscalYear, join(ROOT, acfrRawPath(r.fiscalYear))),
+        ).not.toThrow();
     },
   );
 });

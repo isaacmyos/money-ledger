@@ -23,6 +23,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import type { RawFileEntry } from "../../lib/manifest.ts";
+import { assertRobotsAllowed } from "../../lib/robots.ts";
 import { userAgent } from "../../lib/useragent.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { REPO_ROOT, runOptions } from "../lib/output.ts";
@@ -372,6 +373,7 @@ async function* streamCsv(
   hash: ReturnType<typeof createHash>,
   progress: { bytes: number },
 ): AsyncGenerator<Uint8Array> {
+  await assertRobotsAllowed(url);
   let resumes = 0;
   for (;;) {
     const from = progress.bytes;
@@ -407,6 +409,7 @@ async function aggregateFile(f: AzFile, keep: boolean) {
   const zipPath = join(REPO_ROOT, AZ.rawDir, "tmp", `${f.id}.zip`);
   mkdirSync(dirname(zipPath), { recursive: true });
   if (!existsSync(zipPath)) {
+    await assertRobotsAllowed(f.url);
     await run("curl", ["--output", `${zipPath}.partial`, "--retry", "5", ...curlArgs(f.url)]);
     renameSync(`${zipPath}.partial`, zipPath);
   }

@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } fro
 import { dirname, join } from "node:path";
 import { sha256Hex } from "../../lib/hash.ts";
 import type { Manifest, RawFileEntry } from "../../lib/manifest.ts";
+import { assertRobotsAllowedSync } from "../../lib/robots.ts";
 import { userAgent } from "../../lib/useragent.ts";
 
 export interface BudgetFetchOptions {
@@ -52,6 +53,7 @@ export function fetchBudgetFile(
   }
   if (options.offline) throw new Error(`Offline and no verified cached copy of ${url}`);
 
+  assertRobotsAllowedSync(url);
   mkdirSync(dirname(absPath), { recursive: true });
   const partial = `${absPath}.partial`;
   options.log(`downloading ${url}`);

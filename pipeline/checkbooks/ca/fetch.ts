@@ -15,6 +15,7 @@ import { Readable } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest, type RawFileEntry } from "../../lib/manifest.ts";
+import { robotsFetch } from "../../lib/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { parseCents } from "../lib/normalize.ts";
@@ -169,7 +170,7 @@ async function streamAggregate(
     const headers: Record<string, string> = { accept: "text/csv, */*;q=0.5" };
     if (from > 0) headers.range = `bytes=${from}-`;
     if (from > 0 && etag) headers["if-match"] = etag;
-    const response = await fetch(url, {
+    const response = await robotsFetch(url, {
       headers: requestHeaders(headers),
       signal: AbortSignal.timeout(3_600_000),
     });

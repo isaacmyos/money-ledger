@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { sha256Hex } from "./hash.ts";
+import { assertRobotsAllowed } from "./robots.ts";
 import { requestHeaders } from "./useragent.ts";
 import type { Manifest, RawFileEntry } from "./manifest.ts";
 
@@ -25,6 +26,7 @@ const RETRIES = 3;
 const MAX_BYTES = 400 * 1024 * 1024;
 
 async function download(url: string): Promise<Buffer> {
+  await assertRobotsAllowed(url);
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {

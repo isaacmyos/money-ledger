@@ -2,8 +2,9 @@
 // payee and voucher prefix (agencies, categories), by payee, by month, and with no grouping but
 // the date format (the independent total). The Contracts dataset gives each contract's department
 // and type; each year's budget ordinance names the department numbers in voucher numbers; the
-// City's single audit reports on the Federal Audit Clearinghouse give the audited totals. All of it
-// is cached under data/raw/checkbooks/1714000/ and streamed back, so --offline reproduces a run.
+// City's ACFRs on chicago.gov give the audited totals, when the site serves them. All of it is
+// cached under data/raw/checkbooks/1714000/ and streamed back, so --offline reproduces a run.
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
@@ -235,17 +236,48 @@ export async function fetchBudgetDepartments(
   return { departments, receipt: soqlUrl(q), dataset };
 }
 
-export function facReportUrl(reportId: string): string {
-  return `https://app.fac.gov/dissemination/report/pdf/${reportId}`;
+export const acfrRawPath = (fy: number) => `${CHI.rawDir}/acfr/acfr-${fy}.pdf`;
+
+export interface AcfrReport {
+  fiscalYear: number;
+  /** Absolute path of the cached PDF, or null when the City's site did not serve it. */
+  path: string | null;
 }
 
-/** Cache the single audit report (with the audited financial statements) for each year. */
-export async function fetchAcfrReports(options: CacheOptions): Promise<Map<number, string>> {
-  const paths = new Map<number, string>();
-  for (const [fy, r] of Object.entries(CHI_ACFR)) {
-    const rel = `${CHI.rawDir}/acfr/${r.reportId}.pdf`;
-    await cacheFile(options, facReportUrl(r.reportId), rel, `City of Chicago single audit ${fy}`);
-    paths.set(Number(fy), join(options.repoRoot, rel));
+/**
+ * Cache the City's ACFR PDF for each year from chicago.gov. A year whose PDF the site will not
+ * serve (or, offline, that was never downloaded) comes back with a null path, and its comparison
+ * is left out; nothing is fetched from anywhere else.
+ */
+export async function fetchAcfrReports(options: CacheOptions): Promise<AcfrReport[]> {
+  const reports: AcfrReport[] = [];
+  for (const [key, r] of Object.entries(CHI_ACFR)) {
+    const fy = Number(key);
+    const rel = acfrRawPath(fy);
+    const known = options.manifest.entries.some((e) => e.url === r.url);
+    if (options.offline && !known) {
+      reports.push({ fiscalYear: fy, path: null });
+      continue;
+    }
+    try {
+      await cacheFile(options, r.url, rel, `City of Chicago ACFR ${fy}`);
+      reports.push({ fiscalYear: fy, path: join(options.repoRoot, rel) });
+    } catch (error) {
+      if (options.offline) throw error;
+      options.log?.(`ACFR ${fy} not downloaded from ${r.url}: ${String(error)}`);
+      reports.push({ fiscalYear: fy, path: null });
+    }
   }
-  return paths;
+  return reports;
+}
+
+/** Throw unless the ACFR PDF at `path` prints the year's audited total expenditures. */
+export function checkAcfrTotal(fy: number, path: string): void {
+  const text = execFileSync("pdftotext", ["-layout", path, "-"], {
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  const total = CHI_ACFR[fy]!.totalExpendituresThousands.toLocaleString("en-US");
+  if (!text.includes(total))
+    throw new Error(`ACFR ${fy}: the City's PDF does not show total expenditures of ${total}`);
 }

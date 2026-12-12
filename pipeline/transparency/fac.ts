@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { STATES } from "../census/states.ts";
 import { sha256Hex } from "../lib/hash.ts";
+import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders, facApiKey } from "../lib/useragent.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { type Manifest, type RawFileEntry, readManifest, sortedManifest } from "../lib/manifest.ts";
@@ -168,7 +169,7 @@ async function cached(url: string, relPath: string, label: string): Promise<Row[
     return JSON.parse(body.toString("utf8")) as Row[];
   }
   if (offline) throw new Error(`Offline and no verified cached copy of ${url}`);
-  const response = await fetch(url, {
+  const response = await robotsFetch(url, {
     headers: requestHeaders({ "X-Api-Key": facApiKey() }),
     signal: AbortSignal.timeout(300_000),
   });

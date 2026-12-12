@@ -31,10 +31,12 @@ import { placeAudits } from "./places.ts";
 
 const OUT_DIR = join(ROOT, "data/findings");
 const SOURCES = join(ROOT, "data/sources/findings.json");
+// FAC's public pages, as links for readers only: app.fac.gov's robots.txt disallows crawling, so
+// nothing here fetches them (the data comes from api.fac.gov).
 const FAC = "https://app.fac.gov/dissemination";
 
 function sourcesFromManifest(): Source[] {
-  // The spot-check read and pages verify the dataset; they are not inputs to it.
+  // The spot-check reads verify the dataset; they are not inputs to it.
   const inputs = readFindingsManifest().entries.filter((e) => !e.path.includes("spotcheck"));
   return inputs.map((e) => ({
     id: `findings-fac-${e.path

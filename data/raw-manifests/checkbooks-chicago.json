@@ -2,38 +2,6 @@
   "worker": "checkbooks-chicago",
   "entries": [
     {
-      "url": "https://app.fac.gov/dissemination/report/pdf/2022-12-CENSUS-0000138815",
-      "label": "City of Chicago single audit 2022",
-      "path": "data/raw/checkbooks/1714000/acfr/2022-12-CENSUS-0000138815.pdf",
-      "retrieved": "2026-12-12",
-      "sha256": "2baf17c7dee910b30748ffdc23021c4259be7d93b369324ead8a127e42f8f84b",
-      "bytes": 3056149
-    },
-    {
-      "url": "https://app.fac.gov/dissemination/report/pdf/2023-12-GSAFAC-0000050009",
-      "label": "City of Chicago single audit 2023",
-      "path": "data/raw/checkbooks/1714000/acfr/2023-12-GSAFAC-0000050009.pdf",
-      "retrieved": "2026-12-12",
-      "sha256": "ce9e4123e7de1b5215eab418d812b3c74cdeb57ac762519b2241780a8d917fe4",
-      "bytes": 6051751
-    },
-    {
-      "url": "https://app.fac.gov/dissemination/report/pdf/2024-12-GSAFAC-0000374787",
-      "label": "City of Chicago single audit 2024",
-      "path": "data/raw/checkbooks/1714000/acfr/2024-12-GSAFAC-0000374787.pdf",
-      "retrieved": "2026-12-12",
-      "sha256": "d5b1226ae485fa68ba6d17d3e3ad4e20195b290c3a95245251af54a750594ca0",
-      "bytes": 6086310
-    },
-    {
-      "url": "https://app.fac.gov/dissemination/report/pdf/2025-12-GSAFAC-0000424030",
-      "label": "City of Chicago single audit 2025",
-      "path": "data/raw/checkbooks/1714000/acfr/2025-12-GSAFAC-0000424030.pdf",
-      "retrieved": "2026-12-12",
-      "sha256": "bf291d646f4509f825199d022baafdc95b3e59ca9e4019006a42970549abc04f",
-      "bytes": 2391098
-    },
-    {
       "url": "https://data.cityofchicago.org/resource/2cr6-8u6w.csv?$query=SELECT%20department_number%20AS%20dept_no%2C%20department_description%20AS%20dept_name%2C%20count(*)%20AS%20lines%20GROUP%20BY%20department_number%2C%20department_description%20ORDER%20BY%20department_number%2C%20department_description%20LIMIT%2050000%20OFFSET%200",
       "label": "departments-fy2022, page 1",
       "path": "data/raw/checkbooks/1714000/budget/departments-fy2022-p0.csv",

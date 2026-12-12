@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256Hex } from "../lib/hash.ts";
 import type { Manifest, RawFileEntry } from "../lib/manifest.ts";
+import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 import { RAW_REL_DIR } from "./config.ts";
 
@@ -22,7 +23,7 @@ async function send(url: string, body: string | null): Promise<string> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await robotsFetch(url, {
         method: body === null ? "GET" : "POST",
         headers: requestHeaders(body === null ? {} : { "content-type": "application/json" }),
         ...(body === null ? {} : { body }),

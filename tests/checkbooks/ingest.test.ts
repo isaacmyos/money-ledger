@@ -24,6 +24,7 @@ import {
 } from "../../pipeline/checkbooks/lib/socrata.ts";
 import { filesDigest } from "../../pipeline/checkbooks/lib/sources.ts";
 import { jsLiteralToJson, jsonObjectAt } from "../../pipeline/checkbooks/mn/fetch.ts";
+import { setRobotsBody } from "../../pipeline/lib/robots.ts";
 
 async function* chunks(text: string, size: number): AsyncGenerator<string> {
   for (let i = 0; i < text.length; i += size) yield text.slice(i, i + size);
@@ -90,6 +91,8 @@ describe("Socrata", () => {
       "vendor,amount\nC,3\nD,4\n",
       "vendor,amount\nE,5\n",
     ];
+    // The robots.txt guard reads no network in tests: this host has no robots.txt.
+    setRobotsBody("https://data.example.gov", null);
     let calls = 0;
     const fetchImpl = (async (url: string | URL) => {
       calls++;

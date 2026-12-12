@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ManifestEntry, recordEntry } from "./manifest.ts";
+import { robotsFetch } from "../lib/robots.ts";
 import { requestHeaders } from "../lib/useragent.ts";
 
 export interface FetchContext {
@@ -26,7 +27,7 @@ async function download(url: string): Promise<string> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await robotsFetch(url, {
         headers: requestHeaders(),
         signal: AbortSignal.timeout(60_000),
       });

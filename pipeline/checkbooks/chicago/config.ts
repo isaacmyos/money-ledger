@@ -66,35 +66,46 @@ export const CHI_BUDGET_DATASETS: Readonly<Record<number, string>> = {
  *  named from the 2023 ordinance, after checking that each acronym is the same department. */
 export const CHI_BUDGET_NAMES_FROM: Readonly<Record<number, number>> = { 2022: 2023 };
 
+/** The Comptroller's ACFR pages on chicago.gov, one per fiscal year, which link each year's PDF. */
+const ACFR_PAGE = (fy: number) =>
+  `https://www.chicago.gov/city/en/depts/fin/supp_info/comprehensive_annualfinancialstatements/${fy}-financial-statements.html`;
+const ACFR_PDF = "https://www.chicago.gov/content/dam/city/depts/fin/supp_info/CAFR";
+
 /**
  * The City's audited governmental-funds expenditures (ACFR Exhibit 4, "Statement of Revenues,
  * Expenditures and Changes in Fund Balances, Governmental Funds", Total Governmental Funds column),
- * read from the City's single audit reports on the Federal Audit Clearinghouse, which include the
- * audited basic financial statements. chicago.gov refused the ACFR PDFs to the workspace (HTTP 403)
- * on 2026-12-12; the FAC copies are the same audited statements. In thousands of dollars.
+ * in thousands of dollars, compared with the checkbook only when the City's own ACFR PDF on
+ * chicago.gov (linked from `page`) has been downloaded and shows the same total.
+ *
+ * The totals were first read from the City's single audit reports on the Federal Audit
+ * Clearinghouse's web app (app.fac.gov), which hold the same audited statements. That site's
+ * robots.txt disallows all crawling, so those copies were deleted and are not used. On 2026-12-12
+ * chicago.gov's CDN refused all four ACFR PDFs to the pipeline's User-Agent (HTTP 403; the HTML
+ * pages that link them load), so no year is compared until the City serves them: run.ts leaves the
+ * comparison out with a note, and checks a downloaded PDF against these totals before using one.
  */
 export const CHI_ACFR: Readonly<
-  Record<number, { reportId: string; totalExpendituresThousands: number; page: string }>
+  Record<number, { url: string; page: string; totalExpendituresThousands: number }>
 > = {
   2022: {
-    reportId: "2022-12-CENSUS-0000138815",
+    url: `${ACFR_PDF}/2022CAFR/ACFR_2022.pdf`,
+    page: ACFR_PAGE(2022),
     totalExpendituresThousands: 9_953_090,
-    page: "PDF page 29, Exhibit 4 (continued), Total Governmental Funds column",
   },
   2023: {
-    reportId: "2023-12-GSAFAC-0000050009",
+    url: `${ACFR_PDF}/2023CAFR/ACFR_2023.pdf`,
+    page: ACFR_PAGE(2023),
     totalExpendituresThousands: 12_532_385,
-    page: "PDF page 29, Exhibit 4 (continued), Total Governmental Funds column",
   },
   2024: {
-    reportId: "2024-12-GSAFAC-0000374787",
+    url: `${ACFR_PDF}/2024CAFR/ACFR_2024.pdf`,
+    page: ACFR_PAGE(2024),
     totalExpendituresThousands: 13_004_877,
-    page: "PDF page 27, Exhibit 4 (continued), Total Governmental Funds column",
   },
   2025: {
-    reportId: "2025-12-GSAFAC-0000424030",
+    url: `${ACFR_PDF}/2025CAFR/2025%20ANNUAL%20COMPREHENSIVE%20FINANCIAL%20REPORT__v2.pdf`,
+    page: ACFR_PAGE(2025),
     totalExpendituresThousands: 12_838_417,
-    page: "PDF page 27, Exhibit 4 (continued), Total Governmental Funds column",
   },
 };
 

@@ -9,6 +9,7 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import type { Manifest, RawFileEntry } from "../../lib/manifest.ts";
+import { assertRobotsAllowed } from "../../lib/robots.ts";
 import { requestHeaders } from "../../lib/useragent.ts";
 
 export interface CacheOptions {
@@ -89,6 +90,8 @@ export async function cacheFile(
   }
   if (options.offline) throw new Error(`Offline and no verified cached copy of ${url}`);
 
+  // robots.txt is read with a plain GET, whatever request fetchImpl makes for the file itself.
+  await assertRobotsAllowed(url);
   mkdirSync(dirname(absPath), { recursive: true });
   let lastError: unknown;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
