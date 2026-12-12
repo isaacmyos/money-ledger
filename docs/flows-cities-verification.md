@@ -12,6 +12,24 @@ Generated from `data/flows/<city id>.json` (FY2025, grants, contracts, loans and
 
 `tests/cities/flows.test.ts` checks that every counted recipient's name names the city and none starts with the state's name.
 
+## New York City is matched by county (review M5)
+
+Every other city is matched by the place-of-performance city name on awards. New York City's awards are also recorded under borough and neighborhood names, so a match on "New York" missed them. FY2025 grants by recorded city name (direct USAspending queries, 2026-12-12): Bronx $299.7 million, Brooklyn $234.8 million, Jamaica $180.3 million, Long Island City $162.7 million, Flushing $24.7 million, Staten Island $21.3 million, Manhattan $9.8 million. Since the city is exactly its five boroughs, the pipeline now matches its awards by place-of-performance county instead: Bronx (005), Kings (047), New York (061), Queens (081) and Richmond (085) counties (`CITY_COUNTIES` in `pipeline/flows/run.ts`). The page note says so. Awards recorded with only the state are still missed.
+
+| FY2025, New York City | By city name "New York" | By the five counties |
+| --- | ---: | ---: |
+| Grants | $5,464,722,456 | $10,628,838,923 |
+| Contracts | $1,581,734,510 | $2,052,987,816 |
+| Loans | $25,445,894 | $27,881,420 |
+| Other financial assistance | $63,972,253 | $75,966,246 |
+| Total | $7,135,875,113 | $12,785,674,405 |
+| City government (headline) | $227,279,309 | $462,120,706 |
+| Other local public bodies | $39,812,021 | $221,838,871 |
+| State government | $36,001,015 | $2,180,239,425 |
+| Everyone else | $6,832,782,768 | $9,921,475,403 |
+
+Most of the state-government increase is transit and highway money for projects in the boroughs: the Metropolitan Transportation Authority ($1.42 billion in grants) and the New York State Department of Transportation ($0.69 billion). The national file and the state files don't change, so the national reconciliation is unaffected. `tests/cities/flows.test.ts` checks that every New York City request filters on exactly these five counties and that the page carries the county note.
+
 ## Doubtful, for a person to check
 
 - **Anchorage, AK** ($0): city government total is zero or negative.
@@ -25,6 +43,7 @@ Generated from `data/flows/<city id>.json` (FY2025, grants, contracts, loans and
 - **Kansas City, MO** ($104,097,684): left out of the SAM family because the name does not name the city: MISSOURI DEPARTMENT OF NATURAL R (K6RXPK4W58H4).
 - **Raleigh, NC** ($187,028): city government total under $1 million; left out of the SAM family because the name does not name the city: NORTH CAROLINA DEPARTMENT OF PUBLIC SAFETY (UDLHCUUWF3J8).
 - **Manchester, NH** ($17,642,667): some recipients matched by name only.
+- **New York City, NY** ($462,120,706): some recipients matched by name only (CITY OF NEW YORK BOARD OF EDUCATION, $38,012,050).
 - **Oklahoma City, OK** ($16,905,181): some recipients matched by name only.
 - **Philadelphia, PA** ($368,805,725): some recipients matched by name only.
 - **Charleston, SC** ($12,747,078): left out of the SAM family because the name does not name the city: PENA, HERNAN (U6L6PS4M9LD7).
@@ -77,7 +96,7 @@ Generated from `data/flows/<city id>.json` (FY2025, grants, contracts, loans and
 | Newark, NJ | DWH3JE9WFYY5, JGDDJDL5BM13 | $36,604,383 | CITY OF NEWARK NEW JERSEY (S8WPZXYXGWV5, $18,579,978, uei); CITY OF NEWARK (JGDDJDL5BM13, $17,209,738, uei); CITY OF NEWARK NEW JERSEY (DWH3JE9WFYY5, $814,667, uei) |
 | Albuquerque, NM | FXHXYLX5LWD8, L26ADC8DFL62 | $4,939,837 | CITY OF ALBUQUERQUE (FW5NSYKMFEK4, $3,514,905, uei); CITY OF ALBUQUERQUE (FXHXYLX5LWD8, $2,955,535, uei); CITY OF ALBUQUERQUE (SBLVK6Y7H2B1, $378,048, uei); CITY OF ALBUQUERQUE (WGKPVB23ABE8, $0, uei); CITY OF ALBUQUERQUE (JQ47VRTJL228, $-1,932, uei); CITY OF ALBUQUERQUE YOUTH AND FAMILY SERVICES (RPELURBNTHG9, $-660,133, uei); CITY OF ALBUQUERQUE (L26ADC8DFL62, $-1,246,586, uei) |
 | Las Vegas, NV | HJS3TZHWWJX5 | $11,941,157 | CITY OF LAS VEGAS (HJS3TZHWWJX5, $11,941,157, uei) |
-| New York City, NY | FPJVFG5SNT71, KKLCUUCJ6US6 | $227,279,309 | CITY OF NEW YORK HOUSING PRESERVATION & DEVELOPMENT (CPEWG8QP68L9, $120,055,523, uei); NEW YORK CITY OFFICE OF MANAGEMENT & BUDGET (K8W4TFU9L6E4, $52,379,825, uei); NEW YORK CITY DEPARTMENT OF HOMELESS (HV2NJDKNLZE5, $24,100,184, uei); CITY OF NEW YORK - MAYORS OFFICE OF CRIMINAL JUSTICE (MAFYNVUAL479, $11,099,091, uei); NEW YORK CITY DEPARTMENT OF TRANSPORTATION (CJF4TNNR4LX7, $8,611,798, uei); NEW YORK CITY DEPT-PARKS-REC (FZB7G5H332A8, $8,144,055, uei); CITY OF NEW YORK (GCQMEEGXKXU6, $1,999,535, uei); CITY OF NEW YORK (D8B6W7S397X5, $1,752,870, uei); NYC DEPARTMENT OF SOCIAL SERVICES (MQLUTBNMTK26, $1,431,523, uei); CITY OF NEW YORK POLICE DEPARTMENT (KMLJC669V5F5, $551,219, uei); CITY OF NEW YORK (G325VDY7Q3K3, $0, uei); NEW YORK CITY OFF OF CHEIF MED EXAM (FA4JLBAEEQK5, $0, uei); THE CITY OF NEW YORK (CNU3HE7XJHV8, $0, uei); NEW YORK CITY OF HUMAN RIGHTS COMMISSION (GMWEJTL68N56, $-34,290, uei); CITY OF NEW YORK (XKJ3F8WKV2L3, $-2,812,025, uei) |
+| New York City, NY | FPJVFG5SNT71, KKLCUUCJ6US6 | $462,120,706 | CITY OF NEW YORK (XKJ3F8WKV2L3, $153,459,393, uei); CITY OF NEW YORK HOUSING PRESERVATION & DEVELOPMENT (CPEWG8QP68L9, $120,055,523, uei); NEW YORK CITY OFFICE OF MANAGEMENT & BUDGET (K8W4TFU9L6E4, $52,379,825, uei); CITY OF NEW YORK BOARD OF EDUCATION (DHJ6MWMNEH38, $38,012,050, name); CITY OF NEW YORK FIRE DEPARTMENT (J3FGHB9U5MC3, $29,304,828, uei); NEW YORK CITY DEPARTMENT OF HOMELESS (HV2NJDKNLZE5, $24,100,184, uei); CITY OF NEW YORK - MAYORS OFFICE OF CRIMINAL JUSTICE (MAFYNVUAL479, $16,794,435, uei); NEW YORK CITY DEPARTMENT OF TRANSPORTATION (CJF4TNNR4LX7, $8,611,798, uei); NEW YORK CITY DEPT-PARKS-REC (FZB7G5H332A8, $8,144,055, uei); CITY OF NEW YORK (MFGQCD5D29H3, $3,430,069, uei); CITY OF NEW YORK (GCQMEEGXKXU6, $1,999,535, uei); CITY OF NEW YORK (D8B6W7S397X5, $1,752,870, uei); NYC DEPARTMENT OF SOCIAL SERVICES (MQLUTBNMTK26, $1,431,523, uei); CITY OF NEW YORK (CNRPT9DDWJ69, $1,426,311, uei); NEW YORK, CITY OF (FR78KUVPGJM5, $583,281, uei); CITY OF NEW YORK POLICE DEPARTMENT (KMLJC669V5F5, $551,219, uei); NEW YORK CITY WATER BOARD (CGUKH9WZ6L53, $118,097, uei); CITY OF NEW YORK (G325VDY7Q3K3, $0, uei); NEW YORK CITY OFF OF CHEIF MED EXAM (FA4JLBAEEQK5, $0, uei); NEW YORK, CITY OF (LTM5BXHN9LS3, $0, uei); THE CITY OF NEW YORK (CNU3HE7XJHV8, $0, uei); NEW YORK CITY OF HUMAN RIGHTS COMMISSION (GMWEJTL68N56, $-34,290, uei) |
 | Columbus, OH | E212WH2HVV55 | $17,373,690 | CITY OF COLUMBUS (E212WH2HVV55, $8,290,309, uei); CITY OF COLUMBUS (FAMWPY11Z6K8, $7,763,381, uei); COLUMBUS, CITY OF (M5FBJBWMJ3G4, $1,320,000, uei) |
 | Oklahoma City, OK | D3MUME8J5T25, NPR1KDL2HNP1 | $16,905,181 | CITY OF OKLAHOMA CITY (D3MUME8J5T25, $16,860,508, uei); CITY OF OKLAHOMA CITY (NXL8QJ1QJ6V3, $38,126, name); CITY OF OKLAHOMA CITY (TYFNYGLGNGC5, $6,548, uei) |
 | Portland, OR | N5NMTXG2UE65 | $22,375,650 | CITY OF PORTLAND (N5NMTXG2UE65, $22,273,100, uei); CITY OF PORTLAND COMMUNICATION SERVICES (LKKZKMH6FYN7, $117,663, uei); CITY OF PORTLAND (TLSBKZ89KYK8, $-15,113, uei) |

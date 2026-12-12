@@ -99,11 +99,26 @@ async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
 }
 
 /**
- * USAspending's place-of-performance city where it differs from our city name. Awards in New
- * York City are recorded as "New York" (and some under borough or neighborhood names, which are
- * missed; see the city note).
+ * How awards and recipients name the city where it differs from our city name. New York City's
+ * recipients are "New York" or "NYC" (its awards are matched by county, below).
  */
 const AWARD_CITY_NAMES: Record<string, string> = { "3651000": "New York" };
+
+/**
+ * Cities matched by place-of-performance county (3-digit FIPS) instead of city name, because the
+ * city is exactly those counties. New York City's awards are recorded under the borough and
+ * neighborhood names as well as "New York" ("Brooklyn", "Bronx", "Staten Island", "Jamaica"...),
+ * so a name match missed some (review M5). Its five boroughs are Bronx, Kings, New York, Queens
+ * and Richmond counties.
+ */
+const CITY_COUNTIES: Record<string, string[]> = {
+  "3651000": ["005", "047", "061", "081", "085"],
+};
+
+const NAME_MATCH_NOTE =
+  "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.";
+const COUNTY_MATCH_NOTE = (city: PlaceRef): string =>
+  `${city.name} is exactly its five boroughs (Bronx, Kings, New York, Queens and Richmond counties), so its figures use the place-of-performance county recorded on awards, not the city name: awards recorded under a borough or neighborhood name ("Brooklyn", "Staten Island", "Jamaica") are counted. Awards recorded with only the state are missed.`;
 
 /** Other ways recipient names write a city ("NYC CONSUMER AFFAIRS DEPT"). */
 const CITY_ABBREVIATIONS: Record<string, string[]> = {
@@ -117,13 +132,18 @@ const CITY_ABBREVIATIONS: Record<string, string[]> = {
 const awardCity = (place: PlaceRef): string =>
   AWARD_CITY_NAMES[place.id] ?? place.name.replace(/ (city|town|village|CDP)$/, "");
 
-const location = (place: PlaceRef): NonNullable<Filters["place_of_performance_locations"]> => [
-  {
-    country: "USA",
-    state: place.stateCode,
-    ...(place.kind === "city" ? { city: awardCity(place) } : {}),
-  },
-];
+const location = (place: PlaceRef): NonNullable<Filters["place_of_performance_locations"]> => {
+  const counties = place.kind === "city" ? CITY_COUNTIES[place.id] : undefined;
+  if (counties)
+    return counties.map((county) => ({ country: "USA", state: place.stateCode, county }));
+  return [
+    {
+      country: "USA",
+      state: place.stateCode,
+      ...(place.kind === "city" ? { city: awardCity(place) } : {}),
+    },
+  ];
+};
 
 type TagCents = Record<keyof typeof GOVERNMENT_TAGS, number>;
 
@@ -357,7 +377,7 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
     );
     const notes = [
       ...NOTES,
-      "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.",
+      CITY_COUNTIES[city.id] ? COUNTY_MATCH_NOTE(city) : NAME_MATCH_NOTE,
       "The headline is federal money obligated to the city government itself: recipients in the SAM family of the UEI on the city's own single audit (Federal Audit Clearinghouse), or named as the city government or one of its departments. Each is listed with how it matched. Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
       ...(STATE_CAPITALS.has(city.id)
         ? [

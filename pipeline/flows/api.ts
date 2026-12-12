@@ -9,7 +9,13 @@ export interface Filters {
   recipient_type_names?: string[];
   recipient_search_text?: string[];
   place_of_performance_scope?: "foreign";
-  place_of_performance_locations?: { country: "USA"; state: string; city?: string }[];
+  /** A city name, or a county's 3-digit FIPS code, within the state. */
+  place_of_performance_locations?: {
+    country: "USA";
+    state: string;
+    city?: string;
+    county?: string;
+  }[];
 }
 
 export const filtersFor = (

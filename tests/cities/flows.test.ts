@@ -1,7 +1,7 @@
 // Federal flows for the 64 cities (data/flows/<city id>.json, built by pipeline/flows from the
 // city place files): one file per city, breakdowns that add up to totals, same-year per-person
 // figures, and city amounts that fit inside their state's.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,7 +11,9 @@ import {
   validateFlowsPlaceFile,
 } from "../../schema/flows.ts";
 import { validateSources } from "../../schema/validate.ts";
-import { sumOf } from "../../pipeline/flows/rounding.ts";
+import { centsToDollars, sumOf } from "../../pipeline/flows/rounding.ts";
+import { sha256Hex } from "../../pipeline/lib/hash.ts";
+import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { normalizeName, STATE_CAPITALS } from "../../pipeline/flows/recipients.ts";
@@ -124,6 +126,67 @@ describe("city flows", () => {
       for (const type of FLOW_TYPES) {
         expect(file.perPerson[type]).toBeCloseTo(file.byType[type] / file.population!.value, 2);
       }
+    }
+  });
+});
+
+describe("New York City flows (review M5)", () => {
+  // The city is exactly its five boroughs: Bronx, Kings, New York, Queens and Richmond counties.
+  const NYC = "3651000";
+  const COUNTIES = ["005", "047", "061", "081", "085"];
+  const REPO = join(DATA, "..");
+  const manifest = readManifest(join(DATA, "raw-manifests/flows.json"), "flows");
+  const nyc = flows.find((f) => f.city.id === NYC)!;
+  const countyRequests = (type: string) =>
+    manifest.entries.filter((e) => {
+      // The grants request is the same as the by-agency detail request, which relabels it.
+      const label = new RegExp(
+        `^${type} New York City FY${nyc.file.fiscalYear}(, by awarding agency)?; POST body `,
+      ).exec(e.label);
+      if (!label || !e.url.includes("/awarding_agency/")) return false;
+      const body = JSON.parse(e.label.slice(label[0].length)) as {
+        filters: { place_of_performance_locations?: { state: string; county?: string }[] };
+      };
+      const where = body.filters.place_of_performance_locations ?? [];
+      return (
+        where.every((l) => l.state === "NY" && !("city" in l)) &&
+        JSON.stringify(where.map((l) => l.county)) === JSON.stringify(COUNTIES)
+      );
+    });
+
+  it("says on the page that awards are matched by the five boroughs' counties", () => {
+    for (const { city, file } of flows) {
+      const county = file.notes.some((n) =>
+        n.includes("(Bronx, Kings, New York, Queens and Richmond counties)"),
+      );
+      const byName = file.notes.some((n) =>
+        n.startsWith("City figures use the place-of-performance city name"),
+      );
+      expect(county, city.name).toBe(city.id === NYC);
+      expect(byName, city.name).toBe(city.id !== NYC);
+    }
+  });
+
+  it("builds each award type from a request on those five counties, not a city name", () => {
+    for (const type of FLOW_TYPES) {
+      const entries = countyRequests(type);
+      expect(entries.length, type).toBeGreaterThan(0);
+      // When the raw responses are cached, they add up to the file's figure.
+      const texts = entries.map((e) => {
+        const path = join(REPO, e.path);
+        if (!existsSync(path)) return null;
+        const bytes = readFileSync(path);
+        return sha256Hex(bytes) === e.sha256 ? bytes.toString("utf8") : null;
+      });
+      if (texts.some((t) => t === null)) continue;
+      const cents = sumOf(
+        texts.flatMap((t) =>
+          (JSON.parse(t!) as { results: { amount: number }[] }).results.map((r) =>
+            Math.round(r.amount * 100),
+          ),
+        ),
+      );
+      expect(centsToDollars(cents), type).toBe(nyc.file.byType[type]);
     }
   });
 });
