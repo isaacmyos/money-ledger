@@ -83,7 +83,13 @@ test.describe("transparency numbers equal the data files", () => {
     const lede = await page.locator(".intro-lede").innerText();
     if (PUBLISH_TRANSPARENCY_SCORES) expect(lede).toContain(`scores ${String(wa?.score)} of 100`);
     else {
-      expect(lede).toContain(`evidence for ${String(wa?.known)} of the 16 criteria`);
+      // "Could answer", never "found evidence for": a No is an answer, not a gap (QA states-c 3).
+      expect(lede).toContain(
+        wa?.known === 16
+          ? "We could answer all 16 criteria"
+          : `We could answer ${String(wa?.known)} of the 16 criteria`,
+      );
+      expect(lede).not.toContain("evidence for");
       await expect(page.locator("main")).not.toContainText(/of 100|ranked/);
     }
     await expect(page.locator(".tr-item")).toHaveCount(16);

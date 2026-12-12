@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { FindingsSummary, PlaceFindings } from "../schema/findings.ts";
+import { byProgram, programNames } from "../site/pages/findings-words.ts";
 
 const PAGES = {
   "Montana's findings": "/mt/audit-findings/",
@@ -126,20 +127,18 @@ test.describe("findings without JavaScript", () => {
     await page.goto("/mt/audit-findings/#material-weakness");
     const latest = montana.audits[0];
     if (latest === undefined) throw new Error("no audit");
-    const programs = new Set(
-      latest.findings
-        .filter((f) => f.types.materialWeakness)
-        .map((f) => `${f.program}|${f.agency}`),
-    );
+    // The page's own grouping: one group per program or cluster (QA states-b pattern 7).
+    const all = byProgram(latest.findings, programNames(montana.audits));
+    const withMw = all.filter((g) => g.findings.some((f) => f.types.materialWeakness));
     const groups = page.locator(`#audit-${latest.auditYear} .af-group:visible`);
-    await expect(groups).toHaveCount(programs.size);
+    await expect(groups).toHaveCount(withMw.length);
     await groups.first().locator("summary").click();
     const shown = groups.first().locator(".af-item:visible");
     expect(await shown.count()).toBeGreaterThan(0);
     for (const item of await shown.all()) await expect(item).toHaveClass(/is-mw/);
     await page.getByRole("link", { name: "All", exact: true }).click();
     await expect(page.locator(`#audit-${latest.auditYear} .af-group:visible`)).toHaveCount(
-      new Set(latest.findings.map((f) => `${f.program}|${f.agency}`)).size,
+      all.length,
     );
   });
 
