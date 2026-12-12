@@ -1,0 +1,353 @@
+// Federal money flowing into each state (and, once city places exist, each city).
+// Usage: npx tsx pipeline/flows/run.ts [--offline]
+// Idempotent: unchanged upstream responses produce byte-identical files and manifest.
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import {
+  FLOW_TYPES,
+  type FlowType,
+  validateFlowsNationalFile,
+  validateFlowsPlaceFile,
+} from "../../schema/flows.ts";
+import type { Source } from "../../schema/types.ts";
+import { sha256Hex } from "../lib/hash.ts";
+import { writeJsonIfChanged } from "../lib/json.ts";
+import { type Manifest, readManifest, sortedManifest } from "../lib/manifest.ts";
+import { parseVintageStateTotals } from "../lib/population.ts";
+import {
+  ALL_GOVERNMENT_TAG,
+  AWARD_TYPE_CODES,
+  GOVERNMENT_TAGS,
+  PUBLIC_HIGHER_ED_TAG,
+} from "./awardTypes.ts";
+import { type Filters, category, filtersFor, geography } from "./api.ts";
+import { type PlaceInputs, buildNational, buildPlace } from "./build.ts";
+import {
+  CATEGORY_URL,
+  CENSUS_POPULATION_URL,
+  FISCAL_YEAR,
+  FLOWS_DIR,
+  GEOGRAPHY_URL,
+  MANIFEST_FILE,
+  PERIOD,
+  ROOT,
+  SOURCES_FILE,
+  TERMS,
+  TOP_PROGRAMS,
+} from "./config.ts";
+import { type FlowsContext, recordedRequest } from "./fetcher.ts";
+import { type PlaceRef, readPlaces } from "./places.ts";
+import { centsToDollars, sumOf } from "./rounding.ts";
+
+const SOURCE_IDS = {
+  geography: `usaspending-geography-fy${FISCAL_YEAR}`,
+  category: `usaspending-category-fy${FISCAL_YEAR}`,
+  census: "census-popest-2025-state",
+};
+const AGENCY_TOLERANCE_CENTS = 500; // rows are rounded to cents one by one
+
+const YEAR_CHOICE = `FY${FISCAL_YEAR} (${PERIOD.start} to ${PERIOD.end}) is the latest year used. It closed more than a year before this run and its award reporting is past the normal lag. FY${FISCAL_YEAR + 1} also closed on 2026-09-30, but agency submissions for September 2026 were certified only in November 2026, late corrections are still arriving, and the Census Bureau has not published a July 1, 2026 population estimate, so per-person figures would be null.`;
+
+const NOTES = [
+  "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+  "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+  "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+  "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+  "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+  "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+  "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+];
+
+const today = (): string => new Date().toISOString().slice(0, 10);
+
+async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array<R>(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(size, items.length) }, async () => {
+      while (next < items.length) {
+        const index = next++;
+        out[index] = await fn(items[index]!);
+      }
+    }),
+  );
+  return out;
+}
+
+const location = (place: PlaceRef): NonNullable<Filters["place_of_performance_locations"]> => [
+  {
+    country: "USA",
+    state: place.stateCode,
+    ...(place.kind === "city"
+      ? { city: place.name.replace(/ (city|town|village|CDP)$/i, "") }
+      : {}),
+  },
+];
+
+type TagCents = Record<keyof typeof GOVERNMENT_TAGS, number>;
+
+interface GrantsDetail {
+  agencies: Awaited<ReturnType<typeof category>>;
+  programs: Awaited<ReturnType<typeof category>>;
+}
+
+async function grantsDetail(
+  ctx: FlowsContext,
+  place: PlaceRef,
+  grantsCents: number,
+): Promise<GrantsDetail> {
+  const filters = filtersFor(AWARD_TYPE_CODES.grants, {
+    place_of_performance_locations: location(place),
+  });
+  const label = `grants ${place.name} FY${FISCAL_YEAR}`;
+  const agencies = await category(
+    ctx,
+    "awarding_agency",
+    filters,
+    { limit: 100, all: true },
+    `${label}, by awarding agency`,
+  );
+  const gap = Math.abs(sumOf(agencies.map((row) => row.cents)) - grantsCents);
+  if (gap > AGENCY_TOLERANCE_CENTS) {
+    throw new Error(`${place.name}: agency rows are ${gap} cents from the grants total`);
+  }
+  const programs = await category(
+    ctx,
+    "cfda",
+    filters,
+    { limit: TOP_PROGRAMS, all: false },
+    `${label}, largest assistance listings`,
+  );
+  return { agencies, programs };
+}
+
+async function main(): Promise<void> {
+  const ctx: FlowsContext = {
+    root: ROOT,
+    manifest: readManifest(MANIFEST_FILE, "flows"),
+    today: today(),
+    offline: process.argv.includes("--offline"),
+  };
+  const states = readPlaces("state");
+  if (states.length !== 51)
+    throw new Error(`Expected 50 states and DC in data/places, found ${states.length}`);
+
+  const populationText = await recordedRequest(
+    ctx,
+    CENSUS_POPULATION_URL,
+    null,
+    "Census population estimates, vintage 2025, states",
+  );
+  const populationByState = parseVintageStateTotals(populationText);
+
+  const nationalCents = {} as Record<FlowType, number>;
+  const geographyCents = {} as Record<FlowType, Map<string, number>>;
+  const foreignCents = {} as Record<FlowType, number>;
+  for (const type of FLOW_TYPES) {
+    const codes = AWARD_TYPE_CODES[type];
+    const agencies = await category(
+      ctx,
+      "awarding_agency",
+      filtersFor(codes),
+      { limit: 100, all: true },
+      `${type} nationwide FY${FISCAL_YEAR}, no place filter`,
+    );
+    nationalCents[type] = sumOf(agencies.map((row) => row.cents));
+    geographyCents[type] = await geography(
+      ctx,
+      filtersFor(codes),
+      "state",
+      `${type} by state FY${FISCAL_YEAR}`,
+    );
+    const foreign = await geography(
+      ctx,
+      filtersFor(codes, { place_of_performance_scope: "foreign" }),
+      "country",
+      `${type} by foreign country FY${FISCAL_YEAR}`,
+    );
+    foreignCents[type] = sumOf([...foreign.values()]);
+  }
+
+  const tagCents = new Map<string, Map<string, number>>();
+  for (const tag of [...Object.values(GOVERNMENT_TAGS), ALL_GOVERNMENT_TAG, PUBLIC_HIGHER_ED_TAG]) {
+    tagCents.set(
+      tag,
+      await geography(
+        ctx,
+        filtersFor(AWARD_TYPE_CODES.grants, { recipient_type_names: [tag] }),
+        "state",
+        `grants to recipients tagged ${tag} by state FY${FISCAL_YEAR}`,
+      ),
+    );
+  }
+
+  const national = validateFlowsNationalFile(
+    buildNational(
+      states.map((state) => ({ id: state.id, name: state.name, code: state.stateCode })),
+      { nationalCents, geographyCents, foreignCents },
+      { sourceIds: Object.values(SOURCE_IDS), yearChoice: YEAR_CHOICE, notes: NOTES },
+    ),
+    "flows national",
+  );
+
+  await pool(states, 4, async (state) => {
+    const typeDollars = {} as Record<FlowType, number>;
+    for (const type of FLOW_TYPES) {
+      typeDollars[type] = national.byType[type].find((row) => row.id === state.id)!.amount;
+    }
+    const grantsCents = geographyCents.grants.get(state.stateCode) ?? 0;
+    const detail = await grantsDetail(ctx, state, grantsCents);
+    const recipientCents = {} as TagCents;
+    for (const [group, tag] of Object.entries(GOVERNMENT_TAGS)) {
+      recipientCents[group as keyof TagCents] = tagCents.get(tag)!.get(state.stateCode) ?? 0;
+    }
+    const governmentCents = tagCents.get(ALL_GOVERNMENT_TAG)!.get(state.stateCode) ?? 0;
+    if (Math.abs(governmentCents - sumOf(Object.values(recipientCents))) > AGENCY_TOLERANCE_CENTS) {
+      throw new Error(`${state.name}: government recipient tags overlap or leave a gap`);
+    }
+    const year = populationByState.get(state.id)?.get(FISCAL_YEAR);
+    const input: PlaceInputs = {
+      id: state.id,
+      kind: "state",
+      name: state.name,
+      population: year === undefined ? null : { year: FISCAL_YEAR, value: year },
+      typeDollars,
+      grantsCents,
+      ...detail,
+      recipientCents,
+      publicHigherEducationCents: tagCents.get(PUBLIC_HIGHER_ED_TAG)!.get(state.stateCode) ?? 0,
+    };
+    const file = validateFlowsPlaceFile(
+      buildPlace(input, Object.values(SOURCE_IDS), NOTES),
+      state.name,
+    );
+    await writeJsonIfChanged(`${FLOWS_DIR}/${state.id}.json`, file);
+  });
+  await writeJsonIfChanged(`${FLOWS_DIR}/national.json`, national);
+
+  const cities = readPlaces("city");
+  if (cities.length === 0) {
+    console.log("No city places in data/places yet; skipping city flows (see docs/requests.md).");
+  } else {
+    await buildCities(ctx, cities);
+  }
+
+  await writeOutputs(ctx.manifest);
+}
+
+async function buildCities(ctx: FlowsContext, cities: PlaceRef[]): Promise<void> {
+  await pool(cities, 4, async (city) => {
+    const typeCents = {} as Record<FlowType, number>;
+    for (const type of FLOW_TYPES) {
+      const rows = await category(
+        ctx,
+        "awarding_agency",
+        filtersFor(AWARD_TYPE_CODES[type], { place_of_performance_locations: location(city) }),
+        { limit: 100, all: true },
+        `${type} ${city.name} FY${FISCAL_YEAR}`,
+      );
+      typeCents[type] = sumOf(rows.map((row) => row.cents));
+    }
+    const detail = await grantsDetail(ctx, city, typeCents.grants);
+    const recipientCents = {} as TagCents;
+    for (const [group, tag] of Object.entries(GOVERNMENT_TAGS)) {
+      const rows = await geography(
+        ctx,
+        filtersFor(AWARD_TYPE_CODES.grants, {
+          recipient_type_names: [tag],
+          place_of_performance_locations: location(city),
+        }),
+        "state",
+        `grants to ${tag} in ${city.name}`,
+      );
+      recipientCents[group as keyof TagCents] = sumOf([...rows.values()]);
+    }
+    const phe = await geography(
+      ctx,
+      filtersFor(AWARD_TYPE_CODES.grants, {
+        recipient_type_names: [PUBLIC_HIGHER_ED_TAG],
+        place_of_performance_locations: location(city),
+      }),
+      "state",
+      `grants to ${PUBLIC_HIGHER_ED_TAG} in ${city.name}`,
+    );
+    const pop = city.population[String(FISCAL_YEAR)];
+    const typeDollars = Object.fromEntries(
+      FLOW_TYPES.map((type) => [type, centsToDollars(typeCents[type])]),
+    ) as Record<FlowType, number>;
+    const input: PlaceInputs = {
+      id: city.id,
+      kind: "city",
+      name: city.name,
+      population: pop === undefined ? null : { year: FISCAL_YEAR, value: pop },
+      typeDollars,
+      grantsCents: typeCents.grants,
+      ...detail,
+      recipientCents,
+      publicHigherEducationCents: sumOf([...phe.values()]),
+    };
+    const notes = [
+      ...NOTES,
+      "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.",
+    ];
+    await writeJsonIfChanged(
+      `${FLOWS_DIR}/${city.id}.json`,
+      validateFlowsPlaceFile(buildPlace(input, Object.values(SOURCE_IDS), notes), city.name),
+    );
+  });
+}
+
+function familyHash(manifest: Manifest, prefix: string): string {
+  const lines = manifest.entries
+    .filter((entry) => entry.url.startsWith(prefix) && !entry.label.startsWith("spotcheck"))
+    .map((entry) => `${entry.url} ${entry.sha256}`)
+    .sort();
+  return sha256Hex(lines.join("\n"));
+}
+
+async function writeOutputs(manifest: Manifest): Promise<void> {
+  const census = manifest.entries.find((entry) => entry.url === CENSUS_POPULATION_URL)!;
+  const retrieved = (prefix: string): string =>
+    manifest.entries
+      .filter((e) => e.url.startsWith(prefix))
+      .map((e) => e.retrieved)
+      .sort()
+      .at(-1)!;
+  const sources: Source[] = [
+    {
+      id: SOURCE_IDS.category,
+      name: "USAspending.gov (US Department of the Treasury), Spending by Category",
+      dataset: `Prime award obligations by awarding agency and Assistance Listing (CFDA), place of performance, FY${FISCAL_YEAR}; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json`,
+      url: CATEGORY_URL,
+      coversYear: FISCAL_YEAR,
+      retrieved: retrieved(CATEGORY_URL),
+      sha256: familyHash(manifest, CATEGORY_URL),
+      terms: TERMS,
+    },
+    {
+      id: SOURCE_IDS.geography,
+      name: "USAspending.gov (US Department of the Treasury), Spending by Geography",
+      dataset: `Prime award obligations by state, by award type and recipient type, place of performance, FY${FISCAL_YEAR}; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json`,
+      url: GEOGRAPHY_URL,
+      coversYear: FISCAL_YEAR,
+      retrieved: retrieved(GEOGRAPHY_URL),
+      sha256: familyHash(manifest, GEOGRAPHY_URL),
+      terms: TERMS,
+    },
+    {
+      id: SOURCE_IDS.census,
+      name: "US Census Bureau, Population Estimates Program",
+      dataset: "State totals, vintage 2025 (NST-EST2025-ALLDATA), July 1, 2025 estimate",
+      url: CENSUS_POPULATION_URL,
+      coversYear: FISCAL_YEAR,
+      retrieved: census.retrieved,
+      sha256: census.sha256,
+      terms: TERMS,
+    },
+  ].sort((a, b) => a.id.localeCompare(b.id));
+  await writeJsonIfChanged(SOURCES_FILE, sources);
+  mkdirSync(dirname(MANIFEST_FILE), { recursive: true });
+  await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));
+}
+
+await main();
