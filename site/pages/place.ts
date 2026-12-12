@@ -407,6 +407,38 @@ function trend(c: Context): string {
   });
 }
 
+/**
+ * Census debt covers every fund, utilities and transit included, while the spending figures leave
+ * them out; Census doesn't split debt by purpose, so the note says so, and for a city names the
+ * utilities Census shows it running.
+ */
+function utilityDebtNote(c: Context): string {
+  const general =
+    "Census doesn't split debt by purpose, so this can't be set against the spending figures above, which leave utilities and transit out.";
+  if (c.file.place.kind !== "city")
+    return `Includes debt of the utilities and transit systems ${c.their === "its" ? "it runs" : "they run"}. ${general}`;
+  const services = c.file.responsibilities?.services;
+  const runs = (
+    [
+      ["water_utility", "water utility"],
+      ["electric_utility", "electric utility"],
+      ["transit", "transit system"],
+    ] as const
+  )
+    .filter(([s]) => services?.[s] === "direct")
+    .map(([, words]) => words);
+  const which =
+    runs.length === 0
+      ? "Census records no utility or transit spending by this city, so little or none of it is likely to be utility debt."
+      : `Census shows the city running its own ${listWords(runs)}, so part of this is utility debt.`;
+  return `Includes debt of any utilities and transit the city runs. ${which} ${general} Debt per resident isn't comparable between cities that run utilities and cities that don't.`;
+}
+
+function listWords(words: readonly string[]): string {
+  if (words.length < 2) return words.join("");
+  return `${words.slice(0, -1).join(", ")}${words.length > 2 ? "," : ""} and ${words.at(-1)}`;
+}
+
 /** Why a figure is not reported, in words, when the missing-value rule set it (lib/missing.ts). */
 function missingNoteHtml(record: FinanceRecord, path: string, lead: string): string | undefined {
   const note = record.receipts[path]?.note;
@@ -453,6 +485,7 @@ function debt(c: Context): string {
     id: "debt",
     title: "Debt",
     body: `<p class="section-intro">Everything ${esc(c.who)} owed on bonds and other borrowing, the Census measure of ${term("debt-outstanding")}. It doesn't include future pension promises.</p>
+<p class="block-note">${icon("info", "icon")}<span>${esc(utilityDebtNote(c))}</span></p>
 <div class="columns"><div class="column">${card}</div><div class="column">${chart}</div></div>`,
   });
 }

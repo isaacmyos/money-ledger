@@ -155,7 +155,7 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
   "debt-outstanding": {
     term: "debt outstanding",
     definition:
-      "Everything a government owed on its bonds and other borrowing at the end of the fiscal year. It doesn't include promises like future pensions.",
+      "Everything a government owed on its bonds and other borrowing at the end of the fiscal year, including debt of the utilities and transit systems it runs. It doesn't include promises like future pensions.",
   },
   "debt-held-by-the-public": {
     term: "debt held by the public",

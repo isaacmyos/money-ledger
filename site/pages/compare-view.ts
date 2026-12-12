@@ -206,7 +206,7 @@ export function renderComparison(
     kinds.size === 1
       ? comparisonBar({
           title: "Debt per resident",
-          description: `Total debt outstanding at the end of ${label}.`,
+          description: `Total debt outstanding at the end of ${label}, including debt of government-run utilities and transit, which Census doesn't split out.`,
           rows: rowsFor(
             (y) => y.debt,
             (y) => y.totalSource,

@@ -146,6 +146,19 @@ describe("missing is never zero", () => {
   });
 });
 
+describe("debt", () => {
+  it("says city debt includes utility debt, which spending leaves out (review I4)", () => {
+    for (const f of data.places.filter((p) => p.place.kind === "city")) {
+      expect(text(page(f.place.slug)), f.place.slug).toContain(
+        "Includes debt of any utilities and transit the city runs.",
+      );
+    }
+    // Austin Energy and LADWP: Census shows both cities running water and electric utilities.
+    for (const slug of ["tx/austin", "ca/los-angeles"])
+      expect(text(page(slug))).toContain("part of this is utility debt");
+  });
+});
+
 describe("receipts", () => {
   it("take items and note from the mapping table, and add the record's own note", () => {
     const table = data.mappings.get("census-general");
