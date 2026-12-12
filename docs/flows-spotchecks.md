@@ -39,3 +39,22 @@ Every recipient row and every Assistance Listing row for the state (all pages), 
 A difference of one dollar is rounding: each state's amounts are apportioned so the 51 states and the other rows add up exactly to the national total, which can move one row by a dollar.
 
 Recipient rows are organizations (state departments, universities, counties). Awards to individuals are redacted by USAspending and appear as aggregate recipients.
+
+## 3. Direct payments are national only (review B1)
+
+USAspending records Medicare Parts A, B and D (Assistance Listings 93.773, 93.774, 93.770) where the claims contractor or plan is, not where beneficiaries live: North Dakota's direct payments were $93.4 billion, about $117,000 per resident. Since 2026-12-12 every state and city file counts only grants, contracts, loans and other financial assistance (`FLOW_TYPES` in `schema/flows.ts`), and `perPerson.total` is per resident on that basis. Direct payments remain in `national.json` as `nationalTotals.direct_payments`, with no rows by place.
+
+On that basis the median state is $5,122 per resident. `tests/flows/data.test.ts` fails if any state exceeds 4 times the median; the highest are Virginia (defense contracts, 3.3x) and Alaska (3.3x). The District of Columbia (12.8x) is exempt and carries a note: national organizations based there, Amtrak's $6.74 billion grant first, receive awards for the whole country (review I6).
+
+## 4. Cities: who received the money
+
+Each city file has `byRecipient`, which splits the city's total four ways (city government, other local public bodies, state agencies, everyone else) so that the parts add up exactly to the total, and `headline`, which is the city government's part. How the city government is found, and the 17 cities worth a person's check, are in `docs/flows-cities-verification.md`. Two examples, FY2025:
+
+| City | Total | City government | Other local public | State agencies | Everyone else |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Austin (state capital) | $11,694,474,036 | $220,166,243 | $42,180,868 | $8,848,466,206 | $2,583,660,719 |
+| Minneapolis | $2,009,939,095 | $18,205,267 | $39,500,874 | $47,872,191 | $1,904,360,763 |
+
+## 5. Links
+
+USAspending's API endpoints answer only POST requests, so the sources now link Award Search (`https://www.usaspending.gov/search`) and recipient search (`https://www.usaspending.gov/recipient`), and the Federal Audit Clearinghouse search (`https://app.fac.gov/dissemination/search/`). Each source's description names the API endpoint, and every request body is in `data/raw-manifests/flows.json` (review I2).
