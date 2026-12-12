@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4819000",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 4505107151,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "Total budget in the Adopted Budget for FY 2022-23: the operating budget (the General Fund, the enterprise funds, debt service and additional resources such as grants, trusts and other restricted funds) plus the capital budget (general purpose and enterprise capital), as the Biennial Budget Overview table adds them. Transfers between funds are counted in both funds; internal service funds are not in this total (their costs are charged to the departments that use them). An appropriation for the year, not spending."
+      },
+      "census": {
+        "amount": 4953717000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.909,
+      "differences": [
+        "Plan versus spending: the adopted budget is set before the year; Census counts what was spent during it.",
+        "Water utility: Dallas Water Utilities' water operations are in the total budget; Census puts water supply with utilities, outside general expenditure (sewerage and storm drainage stay inside).",
+        "Debt service: the budget's debt service funds include repayment of principal, which Census does not count as expenditure (it counts interest).",
+        "Capital: the total budget includes the year's capital budget (general purpose and enterprise capital), while Census counts capital outlay as it is spent, including from bonds and grants budgeted in earlier years.",
+        "Transfers between funds: a transfer (such as the General Fund's to other funds) is counted in both funds in the budget; Census counts each dollar once.",
+        "Grants and trusts: additional resources are budgeted at the amounts the City expects to receive, a ceiling that multi-year and unspent grants make differ from the year's spending."
+      ]
+    }
+  ],
+  "unavailable": null
+}
