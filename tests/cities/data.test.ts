@@ -226,7 +226,7 @@ describe("figures Census is known to understate (site review I1)", () => {
   it("flag only the checked cases: Minneapolis, Huntsville, Louisville's debt, Salt Lake City", () => {
     const flagged = Object.fromEntries(
       [...files.values()]
-        .map((f) => [
+        .map((f): [string, string[]] => [
           f.place.id,
           f.records
             .filter((r) => r.understates !== undefined)
