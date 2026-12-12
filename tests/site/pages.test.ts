@@ -610,8 +610,15 @@ describe("federal awards wording (review I5, M5)", () => {
 });
 
 describe("review round 2, minor items", () => {
-  it("points the phone search icon at a field that exists (M1)", () => {
-    expect(page("mn")).toContain('href="/places/#places-search"');
+  // The phone search icon (M1) is retired by the redesign: the search field itself is now in the
+  // header's first row at every width, and submits to the places page without JavaScript.
+  it("puts a working search field in every page's header (M1, redesign §3.1)", () => {
+    for (const path of ["mn", "", "places"]) {
+      expect(page(path)).toContain(
+        '<form class="search" role="search" action="/places/" method="get">',
+      );
+      expect(page(path)).toContain('id="site-search" name="q"');
+    }
     expect(page("places")).toContain('id="places-search"');
   });
 
@@ -641,7 +648,7 @@ describe("review round 2, minor items", () => {
   });
 
   it("marks no main section as current on the national findings page (M12)", () => {
-    const nav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(page("audit-findings"))?.[0] ?? "";
+    const nav = /<nav class="site-nav"[\s\S]*?<\/nav>/.exec(page("audit-findings"))?.[0] ?? "";
     expect(nav).not.toContain('aria-current="page"');
   });
 

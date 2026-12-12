@@ -1,5 +1,8 @@
-// The page frame: skip link, header with the five sections and search, the main column, and the
-// footer. Styles and the one script are external files, as the Content-Security-Policy requires.
+// The page frame: skip link, header, the place's tab bar (when it has one), the main column and
+// the footer. Styles and the one script are external files, as the Content-Security-Policy
+// requires. The header is the Minnesota sites' (docs/redesign-2026-12.md §3.1): the brand tile,
+// the five sections inline, search with instant results, share and the theme buttons. Without
+// JavaScript, search submits to /places/?q= and share and theme stay hidden.
 import { REPORT_URL } from "../../repo.ts";
 import { cx, esc } from "../html.ts";
 import { fontPreloads } from "../fonts.ts";
@@ -9,6 +12,8 @@ import { icon } from "../icons.ts";
 export const SITE_NAME = "Every Tax Dollar";
 export const UI_CSS_PATH = "/ui.css";
 export const UI_JS_PATH = "/ui.js";
+/** The search index the header's results read on first focus (site/pages/search-data.ts). */
+export const SEARCH_JSON_PATH = "/data/search.json";
 
 export type NavKey = "places" | "compare" | "federal" | "transparency" | "about";
 
@@ -29,24 +34,51 @@ const FOOTER_LINKS = [
   { label: "Report a problem", href: REPORT_URL },
 ] as const;
 
-// Three ledger lines, longest first: the "of every $100" bar, folded into a mark.
-const LOGO = `<svg class="brand-mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="16" height="3" rx="1.5"/><rect x="2" y="8.5" width="11" height="3" rx="1.5"/><rect x="2" y="13.5" width="6" height="3" rx="1.5"/></svg>`;
+// Three ledger lines, longest first: the "of every $100" bar, folded into a mark, on MN's tile.
+const TILE = `<span class="brand-tile" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22" focusable="false"><rect x="4" y="5" width="12" height="2.4" rx="1.2"/><rect x="4" y="8.8" width="8" height="2.4" rx="1.2"/><rect x="4" y="12.6" width="4.5" height="2.4" rx="1.2"/></svg></span>`;
 
-export function siteHeader(current?: NavKey): string {
-  const items = NAV.map(
+const THEMES = [
+  { value: "light", label: "Light theme", icon: "sun" },
+  { value: "auto", label: "Match device", icon: "device" },
+  { value: "dark", label: "Dark theme", icon: "moon" },
+] as const;
+
+function navItems(current: NavKey | undefined): string {
+  return NAV.map(
     (n) =>
       `<li><a href="${n.href}"${n.key === current ? ' aria-current="page"' : ""}>${n.label}</a></li>`,
   ).join("");
-  return `<header class="site-head">
-<div class="wrap head-row">
-<a class="brand" href="/">${LOGO}<span>${SITE_NAME}</span></a>
-<nav class="nav" aria-label="Main"><ul>${items}</ul></nav>
+}
+
+export interface HeaderProps {
+  current?: NavKey | undefined;
+  /** True on pages with a tab bar: on narrow screens the sections move into a menu. */
+  hasTabs?: boolean | undefined;
+}
+
+export function siteHeader({ current, hasTabs = false }: HeaderProps = {}): string {
+  const items = navItems(current);
+  const menu = hasTabs
+    ? `<details class="menu"><summary aria-label="Sections">${icon("menu")}</summary><nav aria-label="Sections"><ul>${items}</ul></nav></details>`
+    : "";
+  const theme = THEMES.map(
+    (t) =>
+      `<button type="button" data-theme-set="${t.value}" aria-pressed="${t.value === "auto"}" aria-label="${t.label}">${icon(t.icon)}</button>`,
+  ).join("");
+  return `<header class="${cx("top", hasTabs && "top--tabs")}">
+<div class="wrap bar">
+<a class="brand" href="/">${TILE}<span class="brand-name">${SITE_NAME}</span></a>
+<nav class="site-nav" aria-label="Main"><ul>${items}</ul></nav>
+${menu}<div class="tools">
 <form class="search" role="search" action="/places/" method="get">
 <label class="sr" for="site-search">Search states and cities</label>
 ${icon("search", "icon search-icon")}
-<input id="site-search" name="q" type="search" placeholder="Search states and cities" autocomplete="off" enterkeyhint="search">
+<input id="site-search" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-results" data-index="${SEARCH_JSON_PATH}">
+<div class="results" id="site-results" role="listbox" aria-label="Places" hidden></div>
 </form>
-<a class="search-link" href="/places/#places-search">${icon("search")}<span class="sr">Search states and cities</span></a>
+<button class="ibtn share js-only" type="button" aria-label="Share this page">${icon("share")}</button>
+<div class="theme js-only" role="group" aria-label="Color theme">${theme}</div>
+</div>
 </div>
 </header>`;
 }
@@ -58,21 +90,14 @@ export interface FooterProps {
 
 export function siteFooter({ stamp }: FooterProps = {}): string {
   const links = FOOTER_LINKS.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("");
-  const options = (["auto", "light", "dark"] as const)
-    .map(
-      (value) =>
-        `<label><input type="radio" name="theme" value="${value}"${value === "auto" ? " checked" : ""}><span>${value === "auto" ? "Auto" : value === "light" ? "Light" : "Dark"}</span></label>`,
-    )
-    .join("");
   return `<footer class="site-foot">
 <div class="wrap foot-grid">
 <div class="foot-about">
-<p class="foot-brand">${LOGO}<span>${SITE_NAME}</span></p>
+<p class="foot-brand">${TILE}<span>${SITE_NAME}</span></p>
 <p class="foot-text">A nonpartisan record of how governments raise and spend public money. We show what governments reported, say where Census estimated a figure instead, and link every number to its source.</p>
 ${stamp ?? ""}
 </div>
 <nav class="foot-nav" aria-label="Footer"><ul>${links}</ul></nav>
-<fieldset class="theme-picker js-only"><legend>Appearance</legend><div class="segmented">${options}</div></fieldset>
 </div>
 </footer>`;
 }
@@ -89,10 +114,13 @@ export interface PageProps {
   mainClass?: string | undefined;
   cssHref?: string | undefined;
   jsHref?: string | undefined;
+  /** Trusted HTML: the place's tab bar (components/tabs.ts), between the header and the page. */
+  tabs?: string | undefined;
 }
 
 export function page(p: PageProps): string {
   const title = p.title === SITE_NAME ? SITE_NAME : `${p.title} · ${SITE_NAME}`;
+  const hasTabs = p.tabs !== undefined && p.tabs !== "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -110,11 +138,13 @@ ${fontPreloads()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader(p.current)}
+${siteHeader({ current: p.current, hasTabs })}
+${hasTabs ? p.tabs : ""}
 <main id="main" class="${cx("wrap", "main", p.mainClass)}" tabindex="-1">
 ${p.body}
 </main>
 ${siteFooter({ stamp: p.stamp })}
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
 `;

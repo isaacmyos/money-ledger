@@ -508,7 +508,33 @@ describe("page frame", () => {
     expect(html).toContain('href="/federal/" aria-current="page"');
     expect(html).toContain('role="search"');
     expect(html).toContain('href="#main"');
-    expect(html).toContain('name="theme"');
+  });
+
+  // The redesign's header (docs/redesign-2026-12.md §3.1): the footer's theme radios are retired
+  // for three buttons in the header, and search is a combobox over /data/search.json.
+  it("has the theme buttons, share and the search combobox in the header", () => {
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    for (const t of ["light", "auto", "dark"])
+      expect(header).toContain(`data-theme-set="${t}" aria-pressed="${t === "auto"}"`);
+    expect(header).toContain('class="theme js-only" role="group" aria-label="Color theme"');
+    expect(header).toContain('class="ibtn share js-only"');
+    expect(header).toContain('role="combobox"');
+    expect(header).toContain('aria-controls="site-results"');
+    expect(header).toContain('action="/places/" method="get"');
+    expect(html).not.toContain('name="theme"');
+    expect(html).toContain('<div class="toast" role="status" aria-live="polite"></div>');
+  });
+
+  it("moves the sections into a menu when the page has tabs", () => {
+    const withTabs = page({
+      title: "T",
+      description: "d",
+      body: "",
+      tabs: '<nav class="tabs"></nav>',
+    });
+    expect(withTabs).toContain('<header class="top top--tabs">');
+    expect(withTabs).toContain('<details class="menu">');
+    expect(html).not.toContain('<details class="menu">');
   });
 });
 

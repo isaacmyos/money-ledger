@@ -1,0 +1,639 @@
+/*
+ * The page frame: header, the place tab bar, search results, the toast and the footer.
+ * The Minnesota sites' header (docs/redesign-2026-12.md §3.1 and §7), restated without inline
+ * styles. Reads only tokens.
+ */
+
+/* Anchors and focused elements land below the sticky bars (WCAG 2.2 2.4.11). Phones: the header
+   scrolls away and only the tab bar sticks. */
+html {
+  scroll-padding-top: var(--space-16);
+}
+
+html:has(.tabs) {
+  scroll-padding-top: calc(var(--tabs-h) + var(--space-16));
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-12);
+  min-height: var(--head-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-17);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 7px;
+  background: var(--accent);
+}
+
+.brand-tile svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--bg);
+}
+
+/* Section nav: MN's pills. The current one is ink on the chip fill, plus a short accent rule, so
+   it never relies on color alone. */
+.site-nav ul,
+.menu ul,
+.tabs-list {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a,
+.menu a,
+.tabs-list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: var(--radius-full);
+  color: var(--ink-2);
+  font-size: var(--text-nav);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* The visible pill is 36px; the hit area is 44. */
+.site-nav a::before,
+.menu a::before,
+.tabs-list a::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.site-nav a:hover,
+.menu a:hover,
+.tabs-list a:hover {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"],
+.menu a[aria-current="page"],
+.tabs-list a[aria-current="page"] {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"]::after,
+.menu a[aria-current="page"]::after,
+.tabs-list a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* Narrow screens: the section nav is row 2, scrolling sideways. On pages with tabs it moves into
+   the menu instead, and the tabs are row 2. */
+.site-nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) var(--space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.top--tabs .site-nav {
+  display: none;
+}
+
+.menu {
+  position: relative;
+  grid-row: 1;
+  grid-column: 3;
+}
+
+.menu > summary {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu > summary:hover,
+.menu[open] > summary {
+  background: var(--chip);
+}
+
+.menu nav {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 13rem;
+  padding: 6px;
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.menu ul {
+  flex-direction: column;
+}
+
+.menu a {
+  display: flex;
+  min-height: var(--tap);
+  border-radius: 12px;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  min-width: 0;
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.top--tabs .tools {
+  grid-column: 2;
+}
+
+.top--tabs .bar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* Search: MN's pill. */
+.search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 200px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: var(--tap);
+  padding: 0 var(--space-12) 0 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink);
+  font-size: var(--text-15);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: var(--ink-2);
+}
+
+.search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Instant results (with JavaScript): MN's dropdown. */
+.results {
+  position: fixed;
+  top: 58px;
+  left: 12px;
+  right: 12px;
+  z-index: 40;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-12);
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.result:hover,
+.result.is-active {
+  background: var(--chip);
+}
+
+.result-name {
+  font-size: var(--text-15);
+  font-weight: var(--weight-medium);
+}
+
+.result-sub {
+  grid-column: 1;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.result-val {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.result--all .result-name {
+  color: var(--accent-text);
+}
+
+.results-empty {
+  padding: 10px 12px;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+/* Icon buttons: share. */
+.ibtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ibtn:hover {
+  background: var(--chip);
+}
+
+.ibtn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Theme: the three-icon segmented control. */
+.theme {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--chip);
+}
+
+.theme button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.theme button::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
+.theme button[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-thumb);
+}
+
+.theme .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Below 420px the brand keeps only its tile. */
+@media (max-width: 419px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1023px) {
+  .search {
+    max-width: none;
+  }
+}
+
+/* Wide screens: one row, brand · sections · tools, sticky under the top of the window. */
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(var(--head-h) + var(--space-16));
+  }
+
+  html:has(.tabs) {
+    scroll-padding-top: calc(var(--head-h) + var(--tabs-h) + var(--space-16));
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+  }
+
+  .bar,
+  .top--tabs .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-24);
+  }
+
+  .site-nav,
+  .top--tabs .site-nav {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .tools,
+  .top--tabs .tools {
+    grid-column: 3;
+  }
+
+  /* 44px tall at every width: the site's tap size, which MN's 40px pill misses. */
+  .search {
+    width: 200px;
+  }
+
+  .theme button {
+    width: 34px;
+    height: 32px;
+  }
+
+  .theme button::before {
+    inset: -6px 0;
+  }
+
+  .results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    width: min(26rem, 80vw);
+  }
+}
+
+/* ---------- Place tab bar (components/tabs.ts) ---------- */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.tabs-list {
+  min-height: var(--tabs-h);
+  align-items: center;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-list li {
+  scroll-snap-align: start;
+}
+
+/* Edge fades (Minneapolis): JavaScript sets them from the scroll position. Without it, a static
+   right fade shows on narrow screens, where the list overflows. */
+.tabs.fade-r .tabs-list {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+}
+
+.tabs.fade-l .tabs-list {
+  -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent);
+}
+
+.tabs.fade-l.fade-r .tabs-list {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+@media (max-width: 1023px) {
+  html:not(.js) .tabs .tabs-list {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tabs {
+    top: var(--head-h);
+  }
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.toast:empty {
+  visibility: hidden;
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Footer ---------- */
+
+/* The main column's own bottom padding is the space above the footer: no margin on top of it. */
+.site-foot {
+  padding-block: var(--space-48) var(--space-64);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.foot-grid {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-12);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-17);
+  font-weight: var(--weight-semibold);
+}
+
+.foot-text {
+  max-width: 30rem;
+  margin-bottom: var(--space-16);
+}
+
+.foot-nav ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.foot-nav a:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .foot-grid {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-64);
+  }
+
+  .foot-nav ul {
+    grid-template-columns: repeat(2, auto);
+    column-gap: var(--space-32);
+  }
+}

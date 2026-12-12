@@ -1,5 +1,6 @@
-// The site's only script: theme choice, popover placement, drawers, the chart/table toggle,
-// the chart readout and filtering a list of places as the reader types. Everything it enhances already works or reads correctly without it.
+// The site's only script: theme choice, share, instant search, the tab bar, popover placement,
+// drawers, the chart/table toggle, the chart readout and filtering a list of places as the reader
+// types. Everything it enhances already works or reads correctly without it.
 // Loaded in <head> without defer so the saved theme applies before first paint (no flash);
 // the rest waits for the DOM. No imports, so the build can ship it as one small file.
 
@@ -24,21 +25,202 @@ function applyTheme(theme: Theme): void {
 applyTheme(savedTheme());
 root.classList.add("js");
 
+function saveTheme(theme: Theme): void {
+  try {
+    if (theme === "auto") localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Private browsing can refuse storage; the choice still applies to this page.
+  }
+}
+
+// The header's three theme buttons: light, match the device, dark.
 function initTheme(): void {
-  const current = savedTheme();
-  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="theme"]')) {
-    input.checked = input.value === current;
-    input.addEventListener("change", () => {
-      const theme = input.value as Theme;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-set]")];
+  const mark = (theme: Theme) => {
+    for (const b of buttons)
+      b.setAttribute("aria-pressed", String(b.dataset["themeSet"] === theme));
+  };
+  mark(savedTheme());
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      const theme = (b.dataset["themeSet"] ?? "auto") as Theme;
       applyTheme(theme);
+      saveTheme(theme);
+      mark(theme);
+    });
+}
+
+let toastTimer = 0;
+function toast(text: string): void {
+  const el = document.querySelector<HTMLElement>(".toast");
+  if (el === null) return;
+  el.textContent = text;
+  el.classList.add("is-on");
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    el.classList.remove("is-on");
+    toastTimer = window.setTimeout(() => (el.textContent = ""), 300);
+  }, 1800);
+}
+
+// Share: the device's share sheet where there is one, else copy the address.
+function initShare(): void {
+  for (const b of document.querySelectorAll<HTMLButtonElement>(".share"))
+    b.addEventListener("click", async () => {
+      const url = location.href;
       try {
-        if (theme === "auto") localStorage.removeItem(THEME_KEY);
-        else localStorage.setItem(THEME_KEY, theme);
-      } catch {
-        // Private browsing can refuse storage; the choice still applies to this page.
+        if (typeof navigator.share === "function") {
+          await navigator.share({ title: document.title, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        toast("Link copied");
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        toast("Copy the address bar to share");
       }
     });
-  }
+}
+
+// The header search: a combobox over /data/search.json, fetched on first focus. Every word typed
+// must match; names that start with the query come first. Without JavaScript the form submits
+// to /places/?q=.
+type Entry = [name: string, sub: string, value: string, href: string];
+
+function initSearch(input: HTMLInputElement): void {
+  const box = document.getElementById(input.getAttribute("aria-controls") ?? "");
+  if (box === null) return;
+  let index: Entry[] | null = null;
+  let asked = false;
+  let rows: HTMLAnchorElement[] = [];
+  let active = -1;
+  const close = () => {
+    box.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    active = -1;
+  };
+  const span = (cls: string, text: string) => {
+    const el = document.createElement("span");
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  };
+  const option = (href: string, i: number, parts: HTMLElement[], cls = "result") => {
+    const a = document.createElement("a");
+    a.className = cls;
+    a.href = href;
+    a.id = `r-${i}`;
+    a.setAttribute("role", "option");
+    a.setAttribute("aria-selected", "false");
+    a.tabIndex = -1;
+    a.append(...parts);
+    return a;
+  };
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    if (q === "" || index === null) return close();
+    const words = q.split(/\s+/);
+    const starts = (e: Entry) => (e[0].toLowerCase().startsWith(q) ? 0 : 1);
+    const hits = index
+      .filter((e) => {
+        const hay = `${e[0]} ${e[1]}`.toLowerCase();
+        return words.every((w) => hay.includes(w));
+      })
+      .sort((a, b) => starts(a) - starts(b))
+      .slice(0, 10);
+    rows = hits.map((e, i) =>
+      option(e[3], i, [
+        span("result-name", e[0]),
+        span("result-sub", e[1]),
+        span("result-val", e[2]),
+      ]),
+    );
+    rows.push(
+      option(
+        `/places/?q=${encodeURIComponent(input.value.trim())}`,
+        rows.length,
+        [span("result-name", `Search all places for \u201c${input.value.trim()}\u201d`)],
+        "result result--all",
+      ),
+    );
+    box.replaceChildren(...rows);
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    setActive(-1);
+  };
+  const setActive = (i: number) => {
+    rows.forEach((r, n) => {
+      r.classList.toggle("is-active", n === i);
+      r.setAttribute("aria-selected", String(n === i));
+    });
+    active = i;
+    const row = rows[i];
+    if (row === undefined) input.removeAttribute("aria-activedescendant");
+    else {
+      input.setAttribute("aria-activedescendant", row.id);
+      row.scrollIntoView({ block: "nearest" });
+    }
+  };
+  input.addEventListener("focus", () => {
+    if (asked) return render();
+    asked = true;
+    fetch(input.dataset["index"] ?? "")
+      .then((r) => r.json() as Promise<Entry[]>)
+      .then((data) => {
+        index = data;
+        if (document.activeElement === input) render();
+      })
+      .catch(() => {
+        // Without the index the form still submits to /places/.
+      });
+  });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (event) => {
+    if (box.hidden && event.key !== "ArrowDown") {
+      if (event.key === "Escape" && input.value !== "") input.value = "";
+      return;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (box.hidden) return render();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      // Past either end the input itself is active again (-1), as in MN's dropdown.
+      const next = active + step;
+      setActive(next >= rows.length ? -1 : next < -1 ? rows.length - 1 : next);
+    } else if (event.key === "Enter" && active >= 0) {
+      event.preventDefault();
+      location.href = rows[active]?.href ?? "/places/";
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      input.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!(input.form ?? box).contains(event.target as Node)) close();
+  });
+  input.form?.addEventListener("focusout", (event) => {
+    if (!(input.form as HTMLFormElement).contains(event.relatedTarget as Node | null)) close();
+  });
+}
+
+// The place tab bar: the current tab is brought into view, and the edges fade while there is
+// more to scroll to.
+function initTabs(nav: HTMLElement): void {
+  const list = nav.querySelector<HTMLElement>(".tabs-list");
+  if (list === null) return;
+  const current = list.querySelector<HTMLElement>("[aria-current]");
+  if (current !== null)
+    list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+  const fades = () => {
+    nav.classList.toggle("fade-l", list.scrollLeft > 2);
+    nav.classList.toggle("fade-r", list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
+  };
+  fades();
+  list.addEventListener("scroll", fades, { passive: true });
+  addEventListener("resize", fades, { passive: true });
 }
 
 // Popovers open natively. On wide screens we place them beside the button that opened them;
@@ -254,6 +436,10 @@ function initFilter(input: HTMLInputElement): void {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initShare();
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[role=combobox]"))
+    initSearch(input);
+  for (const nav of document.querySelectorAll<HTMLElement>("nav.tabs")) initTabs(nav);
   for (const input of document.querySelectorAll<HTMLInputElement>("input[data-filter]"))
     initFilter(input);
   initPopovers();

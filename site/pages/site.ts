@@ -10,6 +10,7 @@ import { renderHome } from "./home.ts";
 import { renderInfoPages } from "./info.ts";
 import { renderPlace, type RenderedPage } from "./place.ts";
 import { renderPlaces } from "./places.ts";
+import { searchIndex } from "./search-data.ts";
 
 export type { RenderedPage };
 
@@ -26,7 +27,10 @@ export function renderSite(data: SiteData, index: readonly IndexEntry[]): Render
   ];
 }
 
-/** Files that aren't pages: the compare tool's data. */
+/** Files that aren't pages: the compare tool's data and the header search's index. */
 export function extraFiles(data: SiteData): { path: string; body: string }[] {
-  return [{ path: "compare/data.json", body: JSON.stringify(compareData(data)) }];
+  return [
+    { path: "compare/data.json", body: JSON.stringify(compareData(data)) },
+    { path: "data/search.json", body: JSON.stringify(searchIndex(data)) },
+  ];
 }

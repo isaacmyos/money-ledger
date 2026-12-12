@@ -23,6 +23,13 @@ const PATHS = {
   check: '<path d="m4.75 10.5 3.25 3.25 7.25-7.5"/>',
   theme:
     '<circle cx="10" cy="10" r="7.25"/><path d="M10 2.75v14.5A7.25 7.25 0 0 0 10 2.75Z" fill="currentColor" stroke="none"/>',
+  share:
+    '<path d="M10 12.5V3.25M6.75 6.25 10 3l3.25 3.25"/><path d="M6.5 9H5.25a.75.75 0 0 0-.75.75v6.5c0 .41.34.75.75.75h9.5c.41 0 .75-.34.75-.75v-6.5a.75.75 0 0 0-.75-.75H13.5"/>',
+  sun: '<circle cx="10" cy="10" r="3.25"/><path d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.24 1.24M14.06 14.06l1.24 1.24M4.7 15.3l1.24-1.24M14.06 5.94l1.24-1.24"/>',
+  moon: '<path d="M15.75 12.4A6.5 6.5 0 0 1 7.6 4.25a6.5 6.5 0 1 0 8.15 8.15Z"/>',
+  device:
+    '<rect x="2.75" y="4" width="14.5" height="9.5" rx="1.5"/><path d="M7.5 16.5h5M10 13.5v3"/>',
+  menu: '<path d="M3.75 6h12.5M3.75 10h12.5M3.75 14h12.5"/>',
 } as const;
 
 export type IconName = keyof typeof PATHS;
