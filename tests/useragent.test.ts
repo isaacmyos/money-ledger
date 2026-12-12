@@ -9,7 +9,7 @@ import {
 describe("useragent", () => {
   it("defaults to the honest bot name", () => {
     expect(userAgent({})).toBe(DEFAULT_USER_AGENT);
-    expect(DEFAULT_USER_AGENT).toContain("MoneyLedgerBot/1.0");
+    expect(DEFAULT_USER_AGENT).toContain("EveryTaxDollarBot/1.0");
     expect(DEFAULT_USER_AGENT).toContain("https://github.com/isaacmyos/money-ledger");
   });
   it("reads the env override and ignores blanks", () => {

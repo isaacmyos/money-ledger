@@ -32,7 +32,7 @@ One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minu
 
 ## Network etiquette
 
-Requests carry `MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)` (set in `pipeline/lib/useragent.ts`, overridable with `MONEY_LEDGER_USER_AGENT`). The FAC API uses the public `DEMO_KEY`, or the repository secret `FAC_API_KEY` when set (optional; never commit a key). `NODE_USE_ENV_PROXY` is only for the sandbox and is not needed in CI.
+Requests carry `EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)` (set in `pipeline/lib/useragent.ts`, overridable with `MONEY_LEDGER_USER_AGENT`). The FAC API uses the public `DEMO_KEY`, or the repository secret `FAC_API_KEY` when set (optional; never commit a key). `NODE_USE_ENV_PROXY` is only for the sandbox and is not needed in CI.
 
 ## Merging a data-refresh branch
 
@@ -55,7 +55,7 @@ The site is closed to search engines until launch. Two things say so: the `X-Rob
 
 To launch:
 
-1. Set the production address in `SITE_URL` (`site/seo/config.ts`, or the `SITE_URL` environment variable at build time). On Vercel it defaults to the project's production address (`VERCEL_PROJECT_PRODUCTION_URL`). Note that `money-ledger.vercel.app` belongs to someone else. Canonical links, link previews and `sitemap.xml` all use it.
+1. Set the production address in `SITE_URL` (`site/seo/config.ts`, or the `SITE_URL` environment variable at build time). It defaults to `https://everytaxdollar.vercel.app` (`money-ledger.vercel.app` belongs to someone else). Canonical links, link previews and `sitemap.xml` all use it.
 2. Set `LAUNCHED = true` in `site/seo/config.ts`. `robots.txt` then allows everything and names `sitemap.xml`, and the `noindex` meta tag goes away.
 3. Delete the `X-Robots-Tag` header entry from `vercel.json`.
 4. Build, then check `dist/robots.txt`, one page's `<head>` and the response headers of the deployed site (`curl -I`).

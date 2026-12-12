@@ -107,7 +107,7 @@ describe("cities are named with their state", () => {
   it("in the title, description, preview title and preview image text", async () => {
     const { cardsFor } = await import("../../site/seo/cards.ts");
     const page = html("ak/anchorage");
-    expect(page).toContain("<title>Anchorage, Alaska · Money Ledger</title>");
+    expect(page).toContain("<title>Anchorage, Alaska · Every Tax Dollar</title>");
     expect(meta(page, "name", "description")).toContain("Anchorage, Alaska");
     expect(meta(page, "property", "og:title")).toContain("Anchorage, Alaska");
     expect(cardsFor(data, ["ak/anchorage"]).get("ak/anchorage")?.card.title).toBe(

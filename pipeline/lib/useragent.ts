@@ -5,7 +5,7 @@
 // nothing, so reading it here pulls in no site code.
 import { REPO_URL } from "../../site/repo.ts";
 
-export const DEFAULT_USER_AGENT = `MoneyLedgerBot/1.0 (+${REPO_URL})`;
+export const DEFAULT_USER_AGENT = `EveryTaxDollarBot/1.0 (+${REPO_URL})`;
 
 export function userAgent(env: NodeJS.ProcessEnv = process.env): string {
   const value = env.MONEY_LEDGER_USER_AGENT?.trim();

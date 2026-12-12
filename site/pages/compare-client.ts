@@ -38,7 +38,7 @@ async function run(): Promise<void> {
   }
   if (pick.slugs.length >= 2) {
     const title = compareTitle(data, pick.slugs);
-    document.title = `${title} · Money Ledger`;
+    document.title = `${title} · Every Tax Dollar`;
     const h1 = document.querySelector("h1");
     if (h1 !== null) h1.textContent = title;
   }

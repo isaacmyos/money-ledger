@@ -5,7 +5,7 @@ import { cx, esc } from "../html.ts";
 import { icon } from "../icons.ts";
 
 /** Working name; the final name is still to be decided, so it lives in one place. */
-export const SITE_NAME = "Money Ledger";
+export const SITE_NAME = "Every Tax Dollar";
 export const UI_CSS_PATH = "/ui.css";
 export const UI_JS_PATH = "/ui.js";
 

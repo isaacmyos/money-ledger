@@ -1,6 +1,6 @@
-# Money Ledger
+# Every Tax Dollar
 
-Money Ledger is a nonpartisan record of how the federal government, every US state and the largest cities raise and spend public money. Every number links to the official source it came from, with the table, year and retrieval date.
+Every Tax Dollar is a nonpartisan record of how the federal government, every US state and the largest cities raise and spend public money. Every number links to the official source it came from, with the table, year and retrieval date.
 
 ![Minnesota's page: spending per resident, what it is made of, and the source for each figure](docs/screenshots/pages/minnesota-1280-top.png)
 

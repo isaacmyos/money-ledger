@@ -3,15 +3,13 @@
 
 /**
  * The canonical base for every URL we write into a page, the sitemap and link previews.
- * SITE_URL wins (set it once a domain is chosen). On Vercel, the project's production address
- * comes from VERCEL_PROJECT_PRODUCTION_URL, which Vercel sets on every build. Note that
- * money-ledger.vercel.app belongs to someone else, so it must never be the default.
+ * SITE_URL (env) wins, for when a custom domain is set. Otherwise it's the Vercel address
+ * everytaxdollar.vercel.app. (money-ledger.vercel.app belongs to someone else.)
  */
-const vercelProduction = process.env["VERCEL_PROJECT_PRODUCTION_URL"];
-export const SITE_URL = (
-  process.env["SITE_URL"] ??
-  (vercelProduction ? `https://${vercelProduction}` : "https://money-ledger-isaacmyos.vercel.app")
-).replace(/\/+$/, "");
+export const SITE_URL = (process.env["SITE_URL"] ?? "https://everytaxdollar.vercel.app").replace(
+  /\/+$/,
+  "",
+);
 
 /**
  * False until launch: robots.txt disallows everything and pages carry noindex, matching the
