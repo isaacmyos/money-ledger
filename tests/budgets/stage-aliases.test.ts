@@ -1,0 +1,97 @@
+// Approved stage-label aliases (pipeline/budgets/lib/stage-aliases.ts): a publisher's shorthand
+// names its stage, only that stage, and only as a whole column header.
+import { describe, expect, it } from "vitest";
+import type { BudgetCycleFile, BudgetSnapshot } from "../../schema/budgets.ts";
+import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
+import { aliasStage, STAGE_ALIASES } from "../../pipeline/budgets/lib/stage-aliases.ts";
+
+function cycleWith(
+  stage: BudgetSnapshot["stage"],
+  column: string,
+): Omit<BudgetCycleFile, "checks"> {
+  const receipt = {
+    doc: "cfs",
+    page: 1,
+    pageLabel: "printed page 1",
+    table: "T",
+    row: "Total",
+    column,
+  };
+  const value = { amount: 100, receipt };
+  return {
+    schemaVersion: 1,
+    placeId: "27",
+    placeName: "Minnesota",
+    cycle: "fy2026-2027",
+    cycleLabel: "Biennium FY 2026-27",
+    fiscalYearStartMonth: 7,
+    cadence: "biennial",
+    // A title that names no stage, so the column header is the only stage label.
+    documents: [
+      {
+        id: "cfs",
+        title: "Consolidated Fund Statement",
+        publisher: "Minnesota Management and Budget",
+        url: "https://example.gov/cfs.pdf",
+        format: "pdf",
+        sha256: "0".repeat(64),
+        bytes: 1,
+        retrieved: "2026-12-12",
+        pages: 1,
+        sourceId: "budgets-27-cfs",
+      },
+    ],
+    events: [],
+    snapshots: [
+      {
+        id: `fy2026-${stage}`,
+        fiscalYear: 2026,
+        stage,
+        stageLabel: stage,
+        role: "biennium_year",
+        columnLabel: column,
+        totals: [{ measure: "spending", scope: "all_funds", basisKey: "cfs", basis: "b", value }],
+        tables: [],
+        notes: [],
+      },
+    ],
+    notes: [],
+  };
+}
+
+const stageProblems = (stage: BudgetSnapshot["stage"], column: string) =>
+  failures(checkCycle(cycleWith(stage, column)));
+
+describe("stage-label aliases", () => {
+  it("each say who uses them and what they mean", () => {
+    for (const a of STAGE_ALIASES) {
+      expect(a.publisher.length).toBeGreaterThan(0);
+      expect(a.meaning.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("read Minnesota's headers as the stage the lead approved", () => {
+    expect(aliasStage("Governor's Rec 2026")).toBe("proposed");
+    expect(aliasStage("Gov Rec 2022")).toBe("proposed");
+    expect(aliasStage("EOS 25 Fcst 2026")).toBe("adopted");
+    expect(stageProblems("proposed", "Governor's Rec 2026")).toEqual([]);
+    expect(stageProblems("adopted", "EOS 25 Fcst 2026")).toEqual([]);
+  });
+
+  it("name only their own stage", () => {
+    expect(stageProblems("adopted", "Governor's Rec 2026").join("\n")).toMatch(
+      /is not a adopted column/,
+    );
+    expect(stageProblems("proposed", "EOS 23 Fcst 2024").join("\n")).toMatch(
+      /is not a proposed column/,
+    );
+  });
+
+  it("match whole headers only, so other forecasts stay refused", () => {
+    expect(aliasStage("Nov 24 Fcst 2026")).toBeNull();
+    expect(aliasStage("EOS 25 Fcst 2026 revised")).toBeNull();
+    expect(stageProblems("adopted", "February Forecast 2026").join("\n")).toMatch(
+      /not a proposed or adopted budget/,
+    );
+  });
+});

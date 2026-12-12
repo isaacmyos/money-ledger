@@ -9,9 +9,8 @@
 // edition is the enacted budget. Each edition prints both years of the biennium in its own column,
 // so each year is its own snapshot. Pages are PDF indexes; pageLabel gives the printed folio.
 //
-// Not yet in places/index.ts: MMB's column headers abbreviate the stage ("Governor's Rec 2026",
-// "EOS 25 Fcst 2026"), which the shared stage check does not recognise. Every other check passes.
-// The request is in docs/budgets-requests.md (Minnesota, 2026-12-12).
+// MMB's column headers abbreviate the stage ("Governor's Rec 2026", "EOS 25 Fcst 2026"); the
+// budgets lead approved them as stage labels (lib/stage-aliases.ts, docs/budgets-requests.md).
 //
 // Ported from the Minnesota Money Ledger (github: minnesota-money-ledger), whose budget figures are
 // (a) the end-of-2026-session General Fund balance analysis, printed as biennial totals after the
@@ -216,11 +215,14 @@ const BASIS = {
 
 const KEY = { all: "cfs-consolidated", general: "general-fund" } as const;
 
-const STAGE_NOTE: Record<BudgetSnapshot["stage"], string> = {
-  proposed:
+const STAGE_NOTES: Record<BudgetSnapshot["stage"], string[]> = {
+  proposed: [
     "The Governor's January recommendation. The Governor's revised recommendation (March, after the February forecast) is not recorded.",
-  adopted:
-    'MMB\'s end-of-session statement of the enacted budget. Minnesota appropriates many programs in open or forecast-driven amounts (school aids, Medical Assistance), so MMB labels these columns "EOS Fcst": its estimate of spending under the laws as enacted.',
+  ],
+  adopted: [
+    "Minnesota Management and Budget's end-of-session estimate of the enacted budget",
+    'MMB prints these columns as "EOS Fcst" (End of Session forecast): Minnesota appropriates many programs in open or forecast-driven amounts (school aids, Medical Assistance), so MMB states the enacted budget as its estimate of spending under the laws as enacted.',
+  ],
 };
 
 const COMMON_NOTES = [
@@ -372,7 +374,7 @@ function snapshot(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
       totalOf(first("revenue-general-fund-by-source"), BASIS.generalRevenue),
     ],
     tables,
-    notes: [STAGE_NOTE[s.stage], ...COMMON_NOTES],
+    notes: [...STAGE_NOTES[s.stage], ...COMMON_NOTES],
   };
 }
 

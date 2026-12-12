@@ -9,6 +9,7 @@ import {
   type BudgetStage,
   type BudgetTable,
 } from "../../../schema/budgets.ts";
+import { aliasStage } from "./stage-aliases.ts";
 
 export interface CheckOutcome {
   id: string;
@@ -37,7 +38,14 @@ function roundingSlack(precision: number, figures: number): number {
 }
 
 function namesStage(text: string, stage: BudgetStage): boolean {
+  const alias = aliasStage(text);
+  if (alias) return alias === stage;
   return STAGE_WORDS[stage].test(text) && !STAGE_WORDS[OTHER[stage]].test(text);
+}
+
+/** Whether a column is not a budget at either stage (an approved alias always is one). */
+function notABudget(column: string): boolean {
+  return aliasStage(column) === null && NOT_A_BUDGET.test(column);
 }
 
 function sumCheck(s: BudgetSnapshot, t: BudgetTable): CheckOutcome {
@@ -114,7 +122,7 @@ function generalWithinAll(s: BudgetSnapshot): CheckOutcome[] {
 function stageLabels(file: CycleInput, s: BudgetSnapshot): CheckOutcome {
   const problems: string[] = [];
   const titles = new Map(file.documents.map((d) => [d.id, d.title]));
-  if (!namesStage(s.columnLabel, s.stage) || NOT_A_BUDGET.test(s.columnLabel))
+  if (!namesStage(s.columnLabel, s.stage) || notABudget(s.columnLabel))
     problems.push(`${s.id}: column "${s.columnLabel}" does not name the ${s.stage} stage`);
   const check = (r: BudgetReceipt) => {
     if (r.derived) {
@@ -123,11 +131,15 @@ function stageLabels(file: CycleInput, s: BudgetSnapshot): CheckOutcome {
       return;
     }
     const column = r.column ?? "";
-    if (NOT_A_BUDGET.test(column)) {
+    if (notABudget(column)) {
       problems.push(`${s.id}: figure from column "${column}" is not a proposed or adopted budget`);
       return;
     }
-    if (STAGE_WORDS.proposed.test(column) || STAGE_WORDS.adopted.test(column)) {
+    if (
+      aliasStage(column) ||
+      STAGE_WORDS.proposed.test(column) ||
+      STAGE_WORDS.adopted.test(column)
+    ) {
       if (!namesStage(column, s.stage))
         problems.push(`${s.id}: figure from column "${column}" is not a ${s.stage} column`);
       return;

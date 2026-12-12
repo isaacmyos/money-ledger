@@ -3,5 +3,6 @@
 import type { PlaceBudgetSpec } from "../lib/place.ts";
 import { MINNEAPOLIS } from "./2743000.ts";
 import { EL_PASO } from "./4824000.ts";
+import { MINNESOTA } from "../mn/27.ts";
 
-export const PLACES: PlaceBudgetSpec[] = [MINNEAPOLIS, EL_PASO];
+export const PLACES: PlaceBudgetSpec[] = [MINNEAPOLIS, EL_PASO, MINNESOTA];
