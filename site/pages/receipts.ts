@@ -1,6 +1,6 @@
 // Receipts as HTML: a chip for a stat card, or rows under an exact figure. A figure whose receipt
 // can't be found gets no chip rather than a wrong one; the build's source check fails long before.
-import type { FinanceRecord, SourceRef } from "../../schema/types.ts";
+import type { FinanceRecord, Source, SourceRef } from "../../schema/types.ts";
 import { receiptBody, receiptChip } from "../ui/components/receipt.ts";
 import { receiptOf, resolveReceipt, shortSource, type SiteData } from "./data.ts";
 
@@ -24,8 +24,19 @@ export function chip(
 ): string {
   const r = receiptOf(data, record, field);
   if (r === null) return "";
-  const short = what === undefined ? shortSource(r.source) : `${shortSource(r.source)} · ${what}`;
+  const name = surveyName(r.source, record, field) ?? shortSource(r.source);
+  const short = what === undefined ? name : `${name} · ${what}`;
   return receiptChip({ source: r.source, ref: r.ref, field: label, short });
+}
+
+/**
+ * A Census finance survey year that isn't the record's fiscal year (a city whose year ends in
+ * December is in the next year's survey) is named as both: "Census survey 2024 (fiscal 2023)".
+ */
+function surveyName(source: Source, record: FinanceRecord, field: string): string | null {
+  if (field === "population" || !source.name.includes("Government Finances")) return null;
+  if (source.coversYear === record.fiscalYear) return null;
+  return `Census survey ${source.coversYear} (fiscal ${record.fiscalYear})`;
 }
 
 /** A chip for a source that isn't tied to one record field (federal files, flows). */

@@ -158,6 +158,12 @@ describe("fiscal years", () => {
     expect(plain("federal")).toContain("Fiscal 2026, October 2025 to September 2026");
   });
 
+  it("name a city's Census survey year beside its fiscal year on the chips (review M11)", () => {
+    expect(plain("mn/minneapolis")).toContain("Census survey 2024 (fiscal 2023) · spending");
+    expect(plain("mn/minneapolis")).not.toMatch(/Census 2024 · spending/);
+    expect(plain("mn")).toContain("Census 2024 · spending");
+  });
+
   it("say when the states compared end their years in different months", () => {
     expect(plain("compare/nj-ny")).toContain(
       "Fiscal 2024 covers different months in each state: New Jersey, July 2023 to June 2024; New York, April 2023 to March 2024.",
