@@ -89,7 +89,15 @@ const REPORT_FOOTER = /Governor['’]s Budget Report|Budget in Brief/;
  */
 export function readReportTable(
   text: PageText,
-  spec: { pages: number[]; header: RegExp; columns: number; column: number; total: RegExp },
+  spec: {
+    pages: number[];
+    header: RegExp;
+    columns: number;
+    column: number;
+    total: RegExp;
+    /** Headings without figures to pass over, besides the branch headings. */
+    skip?: RegExp;
+  },
 ): ReportTable {
   const rows: ReportRow[] = [];
   for (const page of spec.pages) {
@@ -119,7 +127,8 @@ export function readReportTable(
       if (figures.length === 0) {
         const prev = rows.at(-1);
         if (lastWasRow && prev && prev.page === page) prev.label = `${prev.label} ${label}`;
-        else if (!REPORT_SKIP.test(label)) pending = pending ? `${pending} ${label}` : label;
+        else if (!REPORT_SKIP.test(label) && !spec.skip?.test(label))
+          pending = pending ? `${pending} ${label}` : label;
         continue;
       }
       // The page's folio, which a one-page extraction may print on a line of its own.
@@ -319,4 +328,75 @@ export function partIRow(part: ActPartI, row: string): ActFigure {
 export function actFolio(pageText: string): string | null {
   const m = /\bPage (\d+)(?: of \d+)?\b/.exec(pageText.split("\n").slice(-6).join("\n"));
   return m ? (m[1] ?? null) : null;
+}
+
+// ---- The Governor's veto statement ----
+
+/** One line-item veto: the section it strikes from and the state general funds it removes. */
+export interface Veto {
+  section: number;
+  /** Where in the act: "page 150, line 4811". */
+  where: string;
+  figure: string;
+  amount: number;
+  /** The page of the statement printing the amount. */
+  page: number;
+  /**
+   * The amount the statement's own account of the vetoed item says the General Assembly
+   * appropriated or authorized ("authorizes the appropriation of $317,100 in debt service"), or
+   * null when the item names none. A veto strikes the whole item, so the two should agree.
+   */
+  itemFigure: string | null;
+}
+
+/**
+ * The line-item vetoes in the Governor's veto and disregard statement on `pages`. Each veto is a
+ * sentence "I veto this authorization (page 150, line 4811) in the provisions relative to Section
+ * 51: ... and the state general funds of $291,732." or "I veto this appropriation of only the state
+ * general funds of $250,000 (page 237, line 364.100) in the provisions relative to Section 47: ...".
+ * Every "I veto" must be read as one of these, or the statement is refused: a veto whose amount
+ * cannot be read would otherwise be left in the adopted figures. `noise` matches running heads and
+ * footers, which are dropped before sentences are joined across lines and pages.
+ */
+export function readVetoes(text: PageText, pages: number[], noise: RegExp): Veto[] {
+  let joined = "";
+  const starts: { page: number; at: number }[] = [];
+  for (const page of pages) {
+    starts.push({ page, at: joined.length });
+    for (const line of text(page).split("\n")) {
+      if (line.trim() === "" || noise.test(line)) continue;
+      joined += ` ${line.trim()}`;
+    }
+  }
+  const pageAt = (offset: number) => {
+    let found = starts[0]?.page ?? 0;
+    for (const s of starts) if (s.at <= offset) found = s.page;
+    return found;
+  };
+  const sentence =
+    /I veto (?:this|the) (?:authorization|appropriation)( of only the state general funds of (\$[\d,]+))? \((page \d+, line [\d.]+)\) in the provisions relative to Section (\d+):[^.$]*?(?:and the state general funds of (\$[\d,]+))?\./g;
+  const vetoes: Veto[] = [];
+  for (const m of joined.matchAll(sentence)) {
+    const figure = m[2] ?? m[5];
+    if (!figure) throw new Error(`a veto names no state general funds amount: "${m[0]}"`);
+    const at = (m.index ?? 0) + m[0].lastIndexOf(figure);
+    const before = joined.slice(0, m.index ?? 0);
+    const itemStart = before.lastIndexOf(`Section ${m[4]}, pertaining to`);
+    const item = itemStart >= 0 ? before.slice(itemStart) : "";
+    const stated = /appropriat(?:e|ion of) (\$[\d,]+)/.exec(item);
+    vetoes.push({
+      itemFigure: stated?.[1] ?? null,
+      section: Number(m[4]),
+      where: m[3] ?? "",
+      figure,
+      amount: money(figure),
+      page: pageAt(at),
+    });
+  }
+  const said = joined.match(/\bI veto\b/g)?.length ?? 0;
+  if (said !== vetoes.length)
+    throw new Error(
+      `the statement says "I veto" ${said} times but ${vetoes.length} vetoes were read`,
+    );
+  return vetoes;
 }

@@ -10,10 +10,13 @@
 // "Summary of Appropriations". The report's Amended-year columns are not read.
 //
 // Adopted: the General Appropriations Act for the year as OPB posts it (the act as passed by the
-// General Assembly, preceded by the Governor's veto and disregard statement): each section's total
-// funds and state general funds, and Part I's fund sources. ./books.ts reads both of OPB's
-// layouts. The figures are the act as passed: the Governor's line-item vetoes, printed in the
-// statement at the front, are not subtracted (each cycle says so).
+// General Assembly): each section's total funds and state general funds, and Part I's fund
+// sources. ./books.ts reads both of OPB's layouts. The Governor's line-item vetoes are subtracted:
+// they are read from his veto and disregard statement (at the front of OPB's copy of the act, or,
+// where that copy prints it as scanned pages, in OPB's Budget in Brief for the year), and every
+// figure they change is a derived figure citing the act and each veto. Disregard instructions are
+// not subtracted (the funds stay appropriated). FY 2022's statement is printed only as scanned
+// pages, so FY 2022 has no adopted snapshot.
 //
 // The Amended act for a year (for FY 2026, HB 973 of the 2026 session) is a later appropriation
 // that revises the year's General act; it is not recorded as the adopted budget, and each cycle's
@@ -21,10 +24,10 @@
 // counts lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust
 // funds, and appears as a fund source of the adopted budget.
 //
-// Not recorded: revenue (the Governor's Budget Report prints it as estimates of state funds only,
-// which fit neither the all-funds nor the general-fund scope, and its tables by tax head the budget
-// year "Estimated", which the stage check refuses; see docs/budgets-requests.md, Georgia) and
-// positions (neither document prints a statewide count). HB 916 (FY 2025) and HB 19 (FY 2024) as
+// Revenue: the proposed snapshot records the report's budgeted revenue estimate ("Estimated State
+// Revenues: State Funds Sources and Appropriations", the budget year's column), state funds only,
+// labeled as an estimate under the lead's ruling. The act adopts no revenue. Positions are not
+// recorded (neither document prints a statewide count). HB 916 (FY 2025) and HB 19 (FY 2024) as
 // posted begin with scanned pages; HB 916's Part I is among them, so its totals are the sums of its
 // section totals.
 //
@@ -52,6 +55,7 @@ import {
   readActPartI,
   readActSections,
   readReportTable,
+  readVetoes,
   type ActFigure,
   type ActLayout,
   type ActSection,
@@ -66,6 +70,21 @@ const ALL_FUNDS_BASIS =
   "Total funds: every appropriated fund source (state funds, federal funds, agency funds and intra-state government transfers). Intra-state government transfers (chiefly agencies' payments for employee health insurance) are counted again in the agency that receives them";
 const GENERAL_BASIS =
   "State general funds: the state general fund appropriations, without lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust funds (which Georgia counts as other state funds)";
+
+const REVENUE_LABEL = "Budgeted revenue estimate";
+const REVENUE_TABLE = "Estimated State Revenues: State Funds Sources and Appropriations";
+const REVENUE_BASIS =
+  "Budgeted revenue estimate of state treasury receipts: state general fund receipts (taxes, including motor fuel taxes, and the fees, interest and provider payments Georgia deposits in the state general fund) plus lottery proceeds and reserves, tobacco settlement funds and two small trust funds. These are Georgia's state funds; federal funds, agency funds and intra-state government transfers are not included. Recorded under the general fund scope, the closest the schema offers; it is wider than the state general funds appropriated";
+
+/** The page of "Estimated State Revenues" in each report, and its folio. */
+const REVENUE_PAGES: Record<number, [number, string]> = {
+  2027: [23, "15"],
+  2026: [23, "15"],
+  2025: [23, "15"],
+  2024: [23, "17"],
+  2023: [23, "17"],
+  2022: [19, "13"],
+};
 
 /** The act's sections, printed with the name first, as the Governor's Budget Report names them. */
 const ALIASES: Readonly<Record<string, string>> = {
@@ -508,6 +527,147 @@ const YEARS: Year[] = [
   },
 ];
 
+// ---- the Governor's veto and disregard statements ----
+
+const BIB = (fy: number, slug: string, file: string): DocumentSpec => ({
+  id: `bib-fy${fy}`,
+  title: `Budget in Brief: Amended Fiscal Year ${fy - 1} and Fiscal Year ${fy}`,
+  publisher: OPB,
+  url: `https://opb.georgia.gov/document/budget-briefs/${slug}/download`,
+  format: "pdf",
+  file,
+  coversYear: fy,
+  terms: TERMS,
+});
+
+/** Where the Governor's statement on the year's General act is printed as text. */
+interface Statement {
+  doc: DocumentSpec;
+  pages: number[];
+  /** How a reader finds a page of it. */
+  pageLabel: (page: number) => string;
+}
+
+function actDoc(fy: number): DocumentSpec {
+  const y = YEARS.find((x) => x.fy === fy);
+  if (!y) throw new Error(`no year ${fy}`);
+  return y.act.doc;
+}
+
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+const inBrief = (fy: number, slug: string, file: string, from: number, to: number): Statement => ({
+  doc: BIB(fy, slug, file),
+  pages: range(from, to),
+  pageLabel: (page) => `Budget in Brief printed page ${page - from + 1} (Vetoes by the Governor)`,
+});
+
+/**
+ * The statement for each year: printed at the front of OPB's copy of the act (FY 2027), or, where
+ * that copy prints it as scanned pages, in "Vetoes by the Governor" at the front of OPB's Budget in
+ * Brief for the year. FY 2022: the Budget in Brief prints it as scanned pages too, and no text copy
+ * was found, so the year's vetoes cannot be read and its adopted figures are not recorded.
+ */
+const STATEMENTS: Record<number, Statement | null> = {
+  2027: {
+    doc: actDoc(2027),
+    pages: range(3, 15),
+    pageLabel: (page) => `PDF page ${page} (the Governor's statement, before the act)`,
+  },
+  2026: inBrief(2026, "fy-2026-budget-brief", "bib-afy2025-fy2026.pdf", 9, 10),
+  2025: inBrief(2025, "fy-2025-afy-2024-bib", "bib-afy2024-fy2025.pdf", 9, 12),
+  2024: inBrief(2024, "fy-2024-afy-2023", "bib-afy2023-fy2024.pdf", 9, 35),
+  2023: inBrief(2023, "fy-2023-afy-2022", "bib-afy2022-fy2023.pdf", 11, 16),
+  2022: null,
+};
+
+/** Running heads, footers and folios of the statement pages. */
+const STATEMENT_NOISE = /^\s*Vetoes by the Governor\s*$|Budget in Brief Amended FY|^\s*\d{1,3}\s*$/;
+
+/**
+ * A veto whose sentence states an amount other than the vetoed item's: the judgment recorded here,
+ * with the act's own line as the receipt. FY 2027, page 150, line 4808: the statement's account of
+ * the item says "$317,100 in debt service" and the act's line 4808 appropriates "From State General
+ * Funds, $317,100", but the veto sentence repeats the previous item's "$119,917". A veto strikes the
+ * whole item, so $317,100 is subtracted; OPB's Budget in Brief for FY 2027 prints the debt sinking
+ * fund and the statewide totals with $317,100 removed.
+ */
+const VETO_RESOLUTIONS: Record<string, { amount: number; actPage: number; actText: string }> = {
+  "2027 page 150, line 4808": {
+    amount: 317100,
+    actPage: 165,
+    actText: "4808 [Bond # 59] From State General Funds, $317,100 is specifically appropriated",
+  },
+};
+
+/** One veto, resolved to the amount it removes, with its receipts. */
+interface VetoCut {
+  section: number;
+  amount: number;
+  cites: BudgetCite[];
+}
+
+function vetoCuts(ctx: PlaceContext, y: Year, st: Statement): VetoCut[] {
+  const vetoes = readVetoes((p) => ctx.pageText(st.doc.id, p), st.pages, STATEMENT_NOISE);
+  return vetoes.map((v) => {
+    const cite: BudgetCite = {
+      doc: st.doc.id,
+      page: v.page,
+      pageLabel: st.pageLabel(v.page),
+      table: "The Governor's veto and disregard statement: line-item vetoes",
+      row: `Section ${v.section}, ${v.where}`,
+      column: "state general funds",
+    };
+    if (v.itemFigure === null || money(v.itemFigure) === v.amount)
+      return { section: v.section, amount: v.amount, cites: [cite] };
+    const fix = VETO_RESOLUTIONS[`${y.fy} ${v.where}`];
+    if (!fix || money(v.itemFigure) !== fix.amount)
+      throw new Error(
+        `FY ${y.fy}: the veto of Section ${v.section}, ${v.where} states ${v.figure} but the vetoed item is ${v.itemFigure}; the amount vetoed cannot be determined, so the adopted figures are blocked`,
+      );
+    const actText = ctx.pageText(y.act.doc.id, fix.actPage).replace(/\s+/g, " ");
+    if (!actText.includes(fix.actText))
+      throw new Error(`FY ${y.fy}: "${fix.actText}" is not on the act's page ${fix.actPage}`);
+    const folio = actFolio(ctx.pageText(y.act.doc.id, fix.actPage));
+    return {
+      section: v.section,
+      amount: fix.amount,
+      cites: [
+        cite,
+        {
+          doc: y.act.doc.id,
+          page: fix.actPage,
+          pageLabel: folio ? `printed page ${folio}` : `PDF page ${fix.actPage}`,
+          table: `Section ${v.section}: the vetoed line`,
+          row: v.where.replace(/^page \d+, /, ""),
+          column: "state general funds",
+        },
+      ],
+    };
+  });
+}
+
+const dollars = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/** A figure less the vetoes that strike it, as a derived figure citing the figure and each veto. */
+function lessVetoes(value: BudgetValue, cuts: VetoCut[], what: string): BudgetValue {
+  if (cuts.length === 0) return value;
+  const cut = cuts.reduce((s, c) => s + c.amount, 0);
+  const { derived, ...printed } = value.receipt;
+  const base = derived ? derived.inputs : [printed];
+  const method = derived
+    ? `${derived.method}; less ${dollars(cut)} of line-item vetoes (${cuts.length}) in the Governor's veto statement`
+    : `adopted ${what} = the act's printed figure less ${dollars(cut)} of line-item vetoes (${cuts.length}) in the Governor's veto statement`;
+  return {
+    amount: value.amount - cut,
+    receipt: {
+      ...printed,
+      derived: { method, inputs: [...base, ...cuts.flatMap((c) => c.cites)] },
+    },
+  };
+}
+
 // ---- proposed: the Governor's Budget Report ----
 
 const REPORT_HEADER =
@@ -565,6 +725,50 @@ function proposedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     column: `FY ${y.fy}`,
     match: /TOTAL STATE GENERAL FUNDS APPROPRIATIONS/,
   });
+  const [revenuePage, revenueFolio] = REVENUE_PAGES[y.fy] ?? [];
+  if (revenuePage === undefined || revenueFolio === undefined)
+    throw new Error(`FY ${y.fy}: no revenue page`);
+  const revenueTitle = `${REVENUE_LABEL} (${REVENUE_TABLE})`;
+  const rev = readReportTable((p) => ctx.pageText(doc, p), {
+    pages: [revenuePage],
+    header: /State Funds Sources and Appropriations/,
+    columns: 3,
+    column: 2,
+    total: /^Total State Treasury Receipts$/,
+    skip: /^(State Treasury Receipts|Funds Available from Beginning Fund Balance|(FY \d{4} ?)+)$/,
+  });
+  const revenueCite = (row: string): BudgetCite => ({
+    doc,
+    page: revenuePage,
+    pageLabel: `printed page ${revenueFolio}`,
+    table: REVENUE_TABLE,
+    row,
+    column: `FY ${y.fy}`,
+  });
+  const revenueLines: BudgetLine[] = rev.rows.flatMap((row) => {
+    if (row.figure === null || money(row.figure) === 0) return [];
+    const { name, key } = normalizeLabel(row.label, ALIASES);
+    return [
+      {
+        key,
+        name,
+        original: row.label,
+        amount: money(row.figure),
+        receipt: revenueCite(row.label),
+      },
+    ];
+  });
+  const revenue: BudgetTable = {
+    id: "revenue-state-treasury-receipts",
+    measure: "revenue",
+    scope: "general_fund",
+    dimension: "source",
+    basisKey: "state-treasury-receipts",
+    precision: 1,
+    title: revenueTitle,
+    total: { amount: money(rev.total.figure), receipt: revenueCite(rev.total.label) },
+    lines: revenueLines,
+  };
   return {
     id: `fy${y.fy}-proposed`,
     fiscalYear: y.fy,
@@ -587,17 +791,25 @@ function proposedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
         basis: GENERAL_BASIS,
         value: general,
       },
+      {
+        measure: "revenue",
+        scope: "general_fund",
+        basisKey: "state-treasury-receipts",
+        basis: REVENUE_BASIS,
+        value: revenue.total,
+      },
     ],
-    tables: [table],
+    tables: [table, revenue],
     notes: [
-      `The budget year's column of the report (the Governor's recommendation for FY ${y.fy}). The report's Amended FY ${y.fy - 1} columns, and its revenue tables (printed as estimates), are not read.`,
+      `The budget year's column of the report (the Governor's recommendation for FY ${y.fy}). The report's Amended FY ${y.fy - 1} columns are not read.`,
+      `Revenue is the report's budgeted revenue estimate for FY ${y.fy}: the state treasury receipts the Governor estimates will fund the state funds appropriations (${REVENUE_TABLE}). It is an estimate, not collections, and covers state funds only: federal funds, agency funds and intra-state transfers are not in it. Its total equals the state funds the report recommends appropriating.`,
     ],
   };
 }
 
 // ---- adopted: the General Appropriations Act ----
 
-function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
+function adoptedSnapshot(ctx: PlaceContext, y: Year, st: Statement): BudgetSnapshot {
   const a = y.act;
   const doc = a.doc.id;
   const text = (p: number) => ctx.pageText(doc, p);
@@ -623,11 +835,23 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
       ? `Section ${s.number}: ${s.name}`
       : `Section ${s.number}: ${s.name} (Section Total - Final)`;
   const sections = readActSections(text, a.layout, a.sections);
+  const cuts = vetoCuts(ctx, y, st);
+  for (const c of cuts)
+    if (!sections.some((s) => s.number === c.section))
+      throw new Error(
+        `FY ${y.fy}: a veto strikes Section ${c.section}, which the act does not print`,
+      );
   const lineFrom = (s: ActSection, f: ActFigure): BudgetLine | null => {
-    const amount = money(f.figure);
+    const printed = { amount: money(f.figure), receipt: cite(f, sectionTable(s)) };
+    const what = f.row === "State General Funds" ? "section state general funds" : "section total";
+    const { amount, receipt } = lessVetoes(
+      printed,
+      cuts.filter((c) => c.section === s.number),
+      what,
+    );
     if (amount === 0) return null;
     const { name, key } = normalizeLabel(s.name, ALIASES);
-    return { key, name, original: s.name, amount, receipt: cite(f, sectionTable(s)) };
+    return { key, name, original: s.name, amount, receipt };
   };
   const deptLines = sections.flatMap((s) => lineFrom(s, s.totalFunds) ?? []);
   const generalLines = sections.flatMap((s) =>
@@ -661,8 +885,12 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
     };
   };
 
+  const vetoed = cuts.reduce((sum, c) => sum + c.amount, 0);
   const notes: string[] = [
-    `The figures are ${a.bill} as passed by the General Assembly. The Governor's line-item vetoes and disregard instructions, printed in his statement at the front of OPB's copy, are not subtracted.`,
+    cuts.length > 0
+      ? `Reflects ${dollars(vetoed)} of line-item vetoes: ${a.bill} as passed by the General Assembly, less the ${cuts.length} line items the Governor vetoed (${st.doc.title}, "Vetoes by the Governor"). All of them strike state general funds.`
+      : `Reflects no line-item vetoes: the Governor's statement on ${a.bill} (${st.doc.title}, "Vetoes by the Governor") vetoes no line item.`,
+    "The Governor's disregard instructions (intent language he considers non-binding, and funds he instructs agencies to withhold) are not subtracted: those funds remain appropriated.",
     y.amendedBy
       ? `The year's appropriations were later revised by an Amended act (${y.amendedBy}); that later appropriation is not recorded as the adopted budget.`
       : `No Amended FY ${y.fy} act had been enacted when this was read; if one is, it is a later appropriation and is not recorded as the adopted budget.`,
@@ -688,8 +916,12 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
   } else {
     const part = readActPartI(text, a.layout, a.partI);
     if (a.layout === "lc") {
-      allFunds = value(partIRow(part, "Total Funds"), partIName);
-      general = value(partIRow(part, "State General Funds"), partIName);
+      allFunds = lessVetoes(value(partIRow(part, "Total Funds"), partIName), cuts, "all funds");
+      general = lessVetoes(
+        value(partIRow(part, "State General Funds"), partIName),
+        cuts,
+        "state general funds",
+      );
       const groups = [
         "Federal Funds and Grants",
         "Federal Recovery Funds",
@@ -702,13 +934,12 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
         .filter((r, i, all) => all.findIndex((x) => x.row === r.row) === i)
         .map((r) => {
           const { name, key } = normalizeLabel(r.row, ALIASES);
-          return {
-            key,
-            name,
-            original: r.row,
-            amount: money(r.figure),
-            receipt: cite(r, partIName),
-          };
+          const v = lessVetoes(
+            { amount: money(r.figure), receipt: cite(r, partIName) },
+            r.row === "State Funds" ? cuts : [],
+            "state funds",
+          );
+          return { key, name, original: r.row, amount: v.amount, receipt: v.receipt };
         });
       tables.push({
         id: "fund-sources",
@@ -733,17 +964,16 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
       const fundLines: BudgetLine[] = groups.map((g) => {
         const r = partIRow(part, g);
         const { name, key } = normalizeLabel(r.row, ALIASES);
-        return {
-          key,
-          name,
-          original: r.row,
-          amount: money(r.figure),
-          receipt: cite(r, table, revenueColumn),
-        };
+        const v = lessVetoes(
+          { amount: money(r.figure), receipt: cite(r, table, revenueColumn) },
+          g === "TOTAL STATE FUNDS" ? cuts : [],
+          "state funds",
+        );
+        return { key, name, original: r.row, amount: v.amount, receipt: v.receipt };
       });
       const publicFunds = partIRow(part, "TOTAL PUBLIC FUNDS");
       const transfers = partIRow(part, "TOTAL INTRA-STATE GOVERNMENT TRANSFERS");
-      allFunds = {
+      const printedAll: BudgetValue = {
         amount: money(publicFunds.figure) + money(transfers.figure),
         receipt: {
           ...cite(publicFunds, table, revenueColumn),
@@ -759,7 +989,12 @@ function adoptedSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
           },
         },
       };
-      general = value(partIRow(part, "State General Funds"), table, revenueColumn);
+      allFunds = lessVetoes(printedAll, cuts, "all funds");
+      general = lessVetoes(
+        value(partIRow(part, "State General Funds"), table, revenueColumn),
+        cuts,
+        "state general funds",
+      );
       tables.push({
         id: "fund-sources",
         measure: "spending",
@@ -874,8 +1109,13 @@ function events(ctx: PlaceContext, y: Year): BudgetEvent[] {
 function cycle(ctx: PlaceContext, y: Year): CycleDraft {
   const notes = [
     "Georgia's budget is annual. The Governor's Budget Report proposes the year's General budget together with an Amended budget for the year then under way; only the General budget for this fiscal year is recorded at each stage.",
-    "Revenue is not recorded. The Governor's Budget Report prints revenue as estimates of state funds only (state general fund receipts, lottery and tobacco settlement funds), which are neither all funds nor the state general funds appropriated, and its tables by tax head the budget years' columns \"Estimated\"; the act appropriates by fund source (recorded as a fund table) rather than adopting revenue. Positions are not printed statewide in either document.",
+    "Revenue is recorded for the proposed budget only, as the Governor's budgeted revenue estimate of state funds. The act appropriates by fund source (recorded as a fund table) and adopts no revenue. Positions are not printed statewide in either document.",
   ];
+  const st = STATEMENTS[y.fy] ?? null;
+  if (!st)
+    notes.push(
+      `The adopted budget is not recorded for FY ${y.fy}: the Governor's veto and disregard statement on ${y.act.bill} is not in OPB's copy of the act, and OPB's Budget in Brief prints it only as scanned pages, so the line-item vetoes cannot be read; the act as passed would overstate what was enacted.`,
+    );
   if (y.releases.length === 0)
     notes.push(
       "No press release was found for the proposal or the signing of this year's budget, so those dates are not recorded.",
@@ -885,7 +1125,7 @@ function cycle(ctx: PlaceContext, y: Year): CycleDraft {
     cycleLabel: `Fiscal year ${y.fy} (July 1, ${y.fy - 1} to June 30, ${y.fy})`,
     cadence: "annual",
     events: events(ctx, y),
-    snapshots: [proposedSnapshot(ctx, y), adoptedSnapshot(ctx, y)],
+    snapshots: [proposedSnapshot(ctx, y), ...(st ? [adoptedSnapshot(ctx, y, st)] : [])],
     notes,
   };
 }
@@ -894,7 +1134,11 @@ export const GEORGIA: PlaceBudgetSpec = {
   placeId: "13",
   placeName: "Georgia",
   fiscalYearStartMonth: 7,
-  documents: YEARS.flatMap((y) => [y.report.doc, y.act.doc, ...y.releases.map((r) => r.doc)]),
+  documents: YEARS.flatMap((y) => {
+    const st = STATEMENTS[y.fy];
+    const brief = st && st.doc.id !== y.act.doc.id ? [st.doc] : [];
+    return [y.report.doc, y.act.doc, ...brief, ...y.releases.map((r) => r.doc)];
+  }),
   cycles: (ctx) => YEARS.map((y) => cycle(ctx, y)),
   census: {
     comparisons: [

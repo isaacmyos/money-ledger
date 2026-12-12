@@ -11,6 +11,7 @@ import {
   readActPartI,
   readActSections,
   readReportTable,
+  readVetoes,
   splitLine,
 } from "../../pipeline/budgets/ga/books.ts";
 
@@ -274,5 +275,111 @@ describe("figures", () => {
     expect(splitLine("Fiscal Year 2026").figures).toEqual([]);
     expect(money("($1,234)")).toBe(-1234);
     expect(() => money("12.5")).toThrow(/not a figure/);
+  });
+});
+
+describe("the Governor's veto statement", () => {
+  const NOISE = /^\s*Vetoes by the Governor\s*$|Budget in Brief Amended FY|^\s*\d{1,3}\s*$/;
+  const text = pages({
+    9: [
+      "                         Vetoes by the Governor",
+      "Section 8, pertaining to the Prosecuting Attorneys, page 11, line 327:",
+      "The General Assembly seeks to appropriate $237,228 in state general funds. Therefore, the agency is",
+      "instructed to disregard the language in Line 327.",
+      "Line-Item Vetoes by the Governor",
+      "Section 47, pertaining to the Department of Transportation, page 237, line 364.100:",
+      "The General Assembly seeks to appropriate $250,000 in state general funds for rural airports.",
+      "Therefore, I veto this appropriation of only the state general funds of $250,000 (page 237, line",
+      "364.100) in the provisions relative to Section 47: Department of Transportation.",
+      "Section 50, pertaining to the Georgia General Obligation Debt Sinking Fund, page 150, line 4808:",
+      "The General Assembly authorizes the appropriation of $317,100 in debt service for a conference",
+      "center. Therefore, I veto this authorization (page 150, line 4808) in the provisions relative to",
+      "                                                                      1",
+    ],
+    10: [
+      "Section 50: Georgia General Obligation Debt Sinking Fund and the state general funds of $119,917.",
+      "                            Budget in Brief Amended FY 2023 and FY 2024",
+    ],
+  });
+
+  it("reads each veto, joined across lines and pages, with the vetoed item's own amount", () => {
+    expect(readVetoes(text, [9, 10], NOISE)).toEqual([
+      {
+        section: 47,
+        where: "page 237, line 364.100",
+        figure: "$250,000",
+        amount: 250000,
+        page: 9,
+        itemFigure: "$250,000",
+      },
+      {
+        section: 50,
+        where: "page 150, line 4808",
+        figure: "$119,917",
+        amount: 119917,
+        page: 10,
+        itemFigure: "$317,100",
+      },
+    ]);
+  });
+
+  it("refuses a statement with a veto it cannot read", () => {
+    const odd = pages({ 9: ["Therefore, I veto this program in its entirety."] });
+    expect(() => readVetoes(odd, [9], NOISE)).toThrow(/says "I veto" 1 times/);
+  });
+
+  it("reads a statement with no line-item vetoes as none", () => {
+    expect(readVetoes(text, [9].slice(0, 0), NOISE)).toEqual([]);
+  });
+});
+
+describe("Estimated State Revenues", () => {
+  const row = (label: string, figures: (string | null)[]) =>
+    label.padEnd(60) + figures.map((f) => (f ?? "").padStart(18)).join("");
+  const text = pages({
+    23: [
+      "                                  Estimated State Revenues",
+      "                  State Funds Sources and Appropriations                         FY 2027",
+      "                                                                  FY 2026           FY 2026",
+      "",
+      "    Funds Available from Beginning Fund Balance",
+      row("       Mid-Year Adjustment for Education (K-12)", [null, "$372,197,321", null]),
+      "",
+      "    State Treasury Receipts",
+      row("       State General Fund Receipts", [
+        "$35,948,439,390",
+        "$36,770,132,749",
+        "$36,610,442,817",
+      ]),
+      row("       Lottery for Education Revenues", [
+        "1,499,153,364",
+        "1,503,306,000",
+        "1,518,339,060",
+      ]),
+      row("    Total State Treasury Receipts", [
+        "$37,447,592,754",
+        "$38,273,438,749",
+        "$38,128,781,877",
+      ]),
+      "",
+      "Governor's Budget Report Amended FY 2026 and FY 2027                    15",
+    ],
+  });
+
+  it("reads the budget year's receipts, passing over the headings and the fund balance", () => {
+    const t = readReportTable(text, {
+      pages: [23],
+      header: /State Funds Sources and Appropriations/,
+      columns: 3,
+      column: 2,
+      total: /^Total State Treasury Receipts$/,
+      skip: /^(State Treasury Receipts|Funds Available from Beginning Fund Balance|(FY \d{4} ?)+)$/,
+    });
+    expect(t.rows.map((r) => [r.label, r.figure])).toEqual([
+      ["Mid-Year Adjustment for Education (K-12)", null],
+      ["State General Fund Receipts", "$36,610,442,817"],
+      ["Lottery for Education Revenues", "1,518,339,060"],
+    ]);
+    expect(t.total.figure).toBe("$38,128,781,877");
   });
 });

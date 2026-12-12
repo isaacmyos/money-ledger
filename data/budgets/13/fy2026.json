@@ -145,6 +145,23 @@
               "column": "FY 2026"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "state-treasury-receipts",
+          "basis": "Budgeted revenue estimate of state treasury receipts: state general fund receipts (taxes, including motor fuel taxes, and the fees, interest and provider payments Georgia deposits in the state general fund) plus lottery proceeds and reserves, tobacco settlement funds and two small trust funds. These are Georgia's state funds; federal funds, agency funds and intra-state government transfers are not included. Recorded under the general fund scope, the closest the schema offers; it is wider than the state general funds appropriated",
+          "value": {
+            "amount": 37711205201,
+            "receipt": {
+              "doc": "gbr-fy2026",
+              "page": 23,
+              "pageLabel": "printed page 15",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
+              "column": "FY 2026"
+            }
+          }
         }
       ],
       "tables": [
@@ -883,10 +900,117 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-state-treasury-receipts",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "state-treasury-receipts",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)",
+          "total": {
+            "amount": 37711205201,
+            "receipt": {
+              "doc": "gbr-fy2026",
+              "page": 23,
+              "pageLabel": "printed page 15",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
+              "column": "FY 2026"
+            }
+          },
+          "lines": [
+            {
+              "key": "state-general-fund-receipts",
+              "name": "State General Fund Receipts",
+              "original": "State General Fund Receipts",
+              "amount": 35897957266,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "State General Fund Receipts",
+                "column": "FY 2026"
+              }
+            },
+            {
+              "key": "lottery-for-education-proceeds-and-interest",
+              "name": "Lottery for Education Proceeds and Interest",
+              "original": "Lottery for Education Proceeds and Interest",
+              "amount": 1499153364,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Lottery for Education Proceeds and Interest",
+                "column": "FY 2026"
+              }
+            },
+            {
+              "key": "lottery-for-education-unrestricted-reserves",
+              "name": "Lottery for Education Unrestricted Reserves",
+              "original": "Lottery for Education Unrestricted Reserves",
+              "amount": 163333591,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Lottery for Education Unrestricted Reserves",
+                "column": "FY 2026"
+              }
+            },
+            {
+              "key": "tobacco-settlement-funds-and-interest",
+              "name": "Tobacco Settlement Funds and Interest",
+              "original": "Tobacco Settlement Funds and Interest",
+              "amount": 148615900,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Tobacco Settlement Funds and Interest",
+                "column": "FY 2026"
+              }
+            },
+            {
+              "key": "brain-and-spinal-injury-trust-fund",
+              "name": "Brain and Spinal Injury Trust Fund",
+              "original": "Brain and Spinal Injury Trust Fund",
+              "amount": 2010871,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Brain and Spinal Injury Trust Fund",
+                "column": "FY 2026"
+              }
+            },
+            {
+              "key": "safe-harbor-for-children-trust-fund",
+              "name": "Safe Harbor for Children Trust Fund",
+              "original": "Safe Harbor for Children Trust Fund",
+              "amount": 134209,
+              "receipt": {
+                "doc": "gbr-fy2026",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Safe Harbor for Children Trust Fund",
+                "column": "FY 2026"
+              }
+            }
+          ]
         }
       ],
       "notes": [
-        "The budget year's column of the report (the Governor's recommendation for FY 2026). The report's Amended FY 2025 columns, and its revenue tables (printed as estimates), are not read."
+        "The budget year's column of the report (the Governor's recommendation for FY 2026). The report's Amended FY 2025 columns are not read.",
+        "Revenue is the report's budgeted revenue estimate for FY 2026: the state treasury receipts the Governor estimates will fund the state funds appropriations (Estimated State Revenues: State Funds Sources and Appropriations). It is an estimate, not collections, and covers state funds only: federal funds, agency funds and intra-state transfers are not in it. Its total equals the state funds the report recommends appropriating."
       ]
     },
     {
@@ -2534,7 +2658,8 @@
         }
       ],
       "notes": [
-        "The figures are HB 68 as passed by the General Assembly. The Governor's line-item vetoes and disregard instructions, printed in his statement at the front of OPB's copy, are not subtracted.",
+        "Reflects no line-item vetoes: the Governor's statement on HB 68 (Budget in Brief: Amended Fiscal Year 2025 and Fiscal Year 2026, \"Vetoes by the Governor\") vetoes no line item.",
+        "The Governor's disregard instructions (intent language he considers non-binding, and funds he instructs agencies to withhold) are not subtracted: those funds remain appropriated.",
         "The year's appropriations were later revised by an Amended act (HB 973, the Amended FY 2026 act of the 2026 session); that later appropriation is not recorded as the adopted budget.",
         "HB 68 is posted in the Senate Budget and Evaluation Office's layout, with the Governor's, House, Senate and conference committee (CC) versions side by side; only the CC column, which is the act, is read. Part I's TOTAL PUBLIC FUNDS leaves out intra-state government transfers, so the all-funds total adds them."
       ]
@@ -2549,6 +2674,16 @@
     {
       "id": "total-fy2026-proposed-departments-total-funds",
       "description": "fy2026-proposed: the total of \"Expenditures and Appropriations: Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-revenue-state-treasury-receipts",
+      "description": "fy2026-proposed: the 6 lines of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" add up to its stated total of 37,711,205,201 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-revenue-state-treasury-receipts",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -2629,6 +2764,6 @@
   ],
   "notes": [
     "Georgia's budget is annual. The Governor's Budget Report proposes the year's General budget together with an Amended budget for the year then under way; only the General budget for this fiscal year is recorded at each stage.",
-    "Revenue is not recorded. The Governor's Budget Report prints revenue as estimates of state funds only (state general fund receipts, lottery and tobacco settlement funds), which are neither all funds nor the state general funds appropriated, and its tables by tax head the budget years' columns \"Estimated\"; the act appropriates by fund source (recorded as a fund table) rather than adopting revenue. Positions are not printed statewide in either document."
+    "Revenue is recorded for the proposed budget only, as the Governor's budgeted revenue estimate of state funds. The act appropriates by fund source (recorded as a fund table) and adopts no revenue. Positions are not printed statewide in either document."
   ]
 }

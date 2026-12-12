@@ -145,6 +145,23 @@
               "column": "FY 2027"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "state-treasury-receipts",
+          "basis": "Budgeted revenue estimate of state treasury receipts: state general fund receipts (taxes, including motor fuel taxes, and the fees, interest and provider payments Georgia deposits in the state general fund) plus lottery proceeds and reserves, tobacco settlement funds and two small trust funds. These are Georgia's state funds; federal funds, agency funds and intra-state government transfers are not included. Recorded under the general fund scope, the closest the schema offers; it is wider than the state general funds appropriated",
+          "value": {
+            "amount": 38499917737,
+            "receipt": {
+              "doc": "gbr-fy2027",
+              "page": 23,
+              "pageLabel": "printed page 15",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
+              "column": "FY 2027"
+            }
+          }
         }
       ],
       "tables": [
@@ -869,10 +886,117 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-state-treasury-receipts",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "state-treasury-receipts",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)",
+          "total": {
+            "amount": 38499917737,
+            "receipt": {
+              "doc": "gbr-fy2027",
+              "page": 23,
+              "pageLabel": "printed page 15",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
+              "column": "FY 2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "state-general-fund-receipts",
+              "name": "State General Fund Receipts",
+              "original": "State General Fund Receipts",
+              "amount": 36610442817,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "State General Fund Receipts",
+                "column": "FY 2027"
+              }
+            },
+            {
+              "key": "lottery-for-education-revenues",
+              "name": "Lottery for Education Revenues",
+              "original": "Lottery for Education Revenues",
+              "amount": 1518339060,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Lottery for Education Revenues",
+                "column": "FY 2027"
+              }
+            },
+            {
+              "key": "lottery-for-education-reserves",
+              "name": "Lottery for Education Reserves",
+              "original": "Lottery for Education Reserves",
+              "amount": 220476098,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Lottery for Education Reserves",
+                "column": "FY 2027"
+              }
+            },
+            {
+              "key": "tobacco-settlement-funds-and-interest",
+              "name": "Tobacco Settlement Funds and Interest",
+              "original": "Tobacco Settlement Funds and Interest",
+              "amount": 148578162,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Tobacco Settlement Funds and Interest",
+                "column": "FY 2027"
+              }
+            },
+            {
+              "key": "brain-and-spinal-injury-trust-fund",
+              "name": "Brain and Spinal Injury Trust Fund",
+              "original": "Brain and Spinal Injury Trust Fund",
+              "amount": 1945286,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Brain and Spinal Injury Trust Fund",
+                "column": "FY 2027"
+              }
+            },
+            {
+              "key": "safe-harbor-for-children-trust-fund",
+              "name": "Safe Harbor for Children Trust Fund",
+              "original": "Safe Harbor for Children Trust Fund",
+              "amount": 136314,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 23,
+                "pageLabel": "printed page 15",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Safe Harbor for Children Trust Fund",
+                "column": "FY 2027"
+              }
+            }
+          ]
         }
       ],
       "notes": [
-        "The budget year's column of the report (the Governor's recommendation for FY 2027). The report's Amended FY 2026 columns, and its revenue tables (printed as estimates), are not read."
+        "The budget year's column of the report (the Governor's recommendation for FY 2027). The report's Amended FY 2026 columns are not read.",
+        "Revenue is the report's budgeted revenue estimate for FY 2027: the state treasury receipts the Governor estimates will fund the state funds appropriations (Estimated State Revenues: State Funds Sources and Appropriations). It is an estimate, not collections, and covers state funds only: federal funds, agency funds and intra-state transfers are not in it. Its total equals the state funds the report recommends appropriating."
       ]
     },
     {
@@ -889,14 +1013,123 @@
           "basisKey": "total-funds",
           "basis": "Total funds: every appropriated fund source (state funds, federal funds, agency funds and intra-state government transfers). Intra-state government transfers (chiefly agencies' payments for employee health insurance) are counted again in the agency that receives them",
           "value": {
-            "amount": 76575401050,
+            "amount": 76560588996,
             "receipt": {
               "doc": "act-fy2027",
               "page": 16,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2027"
+              "column": "FY2027",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2027",
+                    "page": 16,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2027"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 145, line 4756",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4786",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4787",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4788",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4789",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4790",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 149, line 4793",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 165,
+                    "pageLabel": "printed page 150",
+                    "table": "Section 51: the vetoed line",
+                    "row": "line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4809",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4810",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 15,
+                    "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4811",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           }
         },
@@ -906,14 +1139,123 @@
           "basisKey": "state-general-funds",
           "basis": "State general funds: the state general fund appropriations, without lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust funds (which Georgia counts as other state funds)",
           "value": {
-            "amount": 32947014704,
+            "amount": 32932202650,
             "receipt": {
               "doc": "act-fy2027",
               "page": 16,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "State General Funds",
-              "column": "FY2027"
+              "column": "FY2027",
+              "derived": {
+                "method": "adopted state general funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2027",
+                    "page": 16,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "State General Funds",
+                    "column": "FY2027"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 145, line 4756",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4786",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4787",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4788",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4789",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4790",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 149, line 4793",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 165,
+                    "pageLabel": "printed page 150",
+                    "table": "Section 51: the vetoed line",
+                    "row": "line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4809",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4810",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 15,
+                    "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4811",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           }
         }
@@ -928,14 +1270,123 @@
           "precision": 1,
           "title": "HB 974: Total Funds of each section",
           "total": {
-            "amount": 76575401050,
+            "amount": 76560588996,
             "receipt": {
               "doc": "act-fy2027",
               "page": 16,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2027"
+              "column": "FY2027",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2027",
+                    "page": 16,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2027"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 145, line 4756",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4786",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4787",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4788",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4789",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4790",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 149, line 4793",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 165,
+                    "pageLabel": "printed page 150",
+                    "table": "Section 51: the vetoed line",
+                    "row": "line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4809",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4810",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 15,
+                    "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4811",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -1629,14 +2080,123 @@
               "key": "georgia-general-obligation-debt-sinking-fund",
               "name": "Georgia General Obligation Debt Sinking Fund",
               "original": "Georgia General Obligation Debt Sinking Fund",
-              "amount": 1137351379,
+              "amount": 1122539325,
               "receipt": {
                 "doc": "act-fy2027",
                 "page": 158,
                 "pageLabel": "printed page 143",
                 "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
                 "row": "Total Funds",
-                "column": "FY2027"
+                "column": "FY2027",
+                "derived": {
+                  "method": "adopted section total = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2027",
+                      "page": 158,
+                      "pageLabel": "printed page 143",
+                      "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
+                      "row": "Total Funds",
+                      "column": "FY2027"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 145, line 4756",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4786",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4787",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4788",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4789",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4790",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 149, line 4793",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 165,
+                      "pageLabel": "printed page 150",
+                      "table": "Section 51: the vetoed line",
+                      "row": "line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4809",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4810",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 15,
+                      "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4811",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -1650,14 +2210,123 @@
           "precision": 1,
           "title": "HB 974: State General Funds of each section",
           "total": {
-            "amount": 32947014704,
+            "amount": 32932202650,
             "receipt": {
               "doc": "act-fy2027",
               "page": 16,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "State General Funds",
-              "column": "FY2027"
+              "column": "FY2027",
+              "derived": {
+                "method": "adopted state general funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2027",
+                    "page": 16,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "State General Funds",
+                    "column": "FY2027"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 145, line 4756",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4786",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4787",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4788",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4789",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4790",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 149, line 4793",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 165,
+                    "pageLabel": "printed page 150",
+                    "table": "Section 51: the vetoed line",
+                    "row": "line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4809",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4810",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 15,
+                    "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4811",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -2337,14 +3006,123 @@
               "key": "georgia-general-obligation-debt-sinking-fund",
               "name": "Georgia General Obligation Debt Sinking Fund",
               "original": "Georgia General Obligation Debt Sinking Fund",
-              "amount": 1029108178,
+              "amount": 1014296124,
               "receipt": {
                 "doc": "act-fy2027",
                 "page": 158,
                 "pageLabel": "printed page 143",
                 "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
                 "row": "State General Funds",
-                "column": "FY2027"
+                "column": "FY2027",
+                "derived": {
+                  "method": "adopted section state general funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2027",
+                      "page": 158,
+                      "pageLabel": "printed page 143",
+                      "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
+                      "row": "State General Funds",
+                      "column": "FY2027"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 145, line 4756",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4786",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4787",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4788",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4789",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4790",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 149, line 4793",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 165,
+                      "pageLabel": "printed page 150",
+                      "table": "Section 51: the vetoed line",
+                      "row": "line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4809",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4810",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 15,
+                      "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4811",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -2358,14 +3136,123 @@
           "precision": 1,
           "title": "Part I: fund sources of the appropriations",
           "total": {
-            "amount": 76575401050,
+            "amount": 76560588996,
             "receipt": {
               "doc": "act-fy2027",
               "page": 16,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2027"
+              "column": "FY2027",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2027",
+                    "page": 16,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2027"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 145, line 4756",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4786",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4787",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4788",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 13,
+                    "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4789",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 148, line 4790",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 149, line 4793",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 165,
+                    "pageLabel": "printed page 150",
+                    "table": "Section 51: the vetoed line",
+                    "row": "line 4808",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4809",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 14,
+                    "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4810",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "act-fy2027",
+                    "page": 15,
+                    "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 51, page 150, line 4811",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -2415,14 +3302,123 @@
               "key": "state-funds",
               "name": "State Funds",
               "original": "State Funds",
-              "amount": 38499917737,
+              "amount": 38485105683,
               "receipt": {
                 "doc": "act-fy2027",
                 "page": 16,
                 "pageLabel": "printed page 1",
                 "table": "Part I",
                 "row": "State Funds",
-                "column": "FY2027"
+                "column": "FY2027",
+                "derived": {
+                  "method": "adopted state funds = the act's printed figure less $14,812,054 of line-item vetoes (11) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2027",
+                      "page": 16,
+                      "pageLabel": "printed page 1",
+                      "table": "Part I",
+                      "row": "State Funds",
+                      "column": "FY2027"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 145, line 4756",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4786",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4787",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4788",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 13,
+                      "pageLabel": "PDF page 13 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4789",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 148, line 4790",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 149, line 4793",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 165,
+                      "pageLabel": "printed page 150",
+                      "table": "Section 51: the vetoed line",
+                      "row": "line 4808",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4809",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 14,
+                      "pageLabel": "PDF page 14 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4810",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "act-fy2027",
+                      "page": 15,
+                      "pageLabel": "PDF page 15 (the Governor's statement, before the act)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 51, page 150, line 4811",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -2443,7 +3439,8 @@
         }
       ],
       "notes": [
-        "The figures are HB 974 as passed by the General Assembly. The Governor's line-item vetoes and disregard instructions, printed in his statement at the front of OPB's copy, are not subtracted.",
+        "Reflects $14,812,054 of line-item vetoes: HB 974 as passed by the General Assembly, less the 11 line items the Governor vetoed (HB 974 FY 2027 Appropriations Bill (the General Appropriations Act as passed, with the Governor's veto and disregard statement), \"Vetoes by the Governor\"). All of them strike state general funds.",
+        "The Governor's disregard instructions (intent language he considers non-binding, and funds he instructs agencies to withhold) are not subtracted: those funds remain appropriated.",
         "No Amended FY 2027 act had been enacted when this was read; if one is, it is a later appropriation and is not recorded as the adopted budget."
       ]
     }
@@ -2457,6 +3454,16 @@
     {
       "id": "total-fy2027-proposed-departments-total-funds",
       "description": "fy2027-proposed: the total of \"Expenditures and Appropriations: Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-revenue-state-treasury-receipts",
+      "description": "fy2027-proposed: the 6 lines of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" add up to its stated total of 38,499,917,737 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-revenue-state-treasury-receipts",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -2476,7 +3483,7 @@
     },
     {
       "id": "sum-fy2027-adopted-departments-total-funds",
-      "description": "fy2027-adopted: the 50 lines of \"HB 974: Total Funds of each section\" add up to its stated total of 76,575,401,050 (within the book's rounding, 25.5)",
+      "description": "fy2027-adopted: the 50 lines of \"HB 974: Total Funds of each section\" add up to its stated total of 76,560,588,996 (within the book's rounding, 25.5)",
       "passed": true
     },
     {
@@ -2486,7 +3493,7 @@
     },
     {
       "id": "sum-fy2027-adopted-departments-state-general-funds",
-      "description": "fy2027-adopted: the 49 lines of \"HB 974: State General Funds of each section\" add up to its stated total of 32,947,014,704 (within the book's rounding, 25)",
+      "description": "fy2027-adopted: the 49 lines of \"HB 974: State General Funds of each section\" add up to its stated total of 32,932,202,650 (within the book's rounding, 25)",
       "passed": true
     },
     {
@@ -2496,7 +3503,7 @@
     },
     {
       "id": "sum-fy2027-adopted-fund-sources",
-      "description": "fy2027-adopted: the 5 lines of \"Part I: fund sources of the appropriations\" add up to its stated total of 76,575,401,050 (within the book's rounding, 3)",
+      "description": "fy2027-adopted: the 5 lines of \"Part I: fund sources of the appropriations\" add up to its stated total of 76,560,588,996 (within the book's rounding, 3)",
       "passed": true
     },
     {
@@ -2537,6 +3544,6 @@
   ],
   "notes": [
     "Georgia's budget is annual. The Governor's Budget Report proposes the year's General budget together with an Amended budget for the year then under way; only the General budget for this fiscal year is recorded at each stage.",
-    "Revenue is not recorded. The Governor's Budget Report prints revenue as estimates of state funds only (state general fund receipts, lottery and tobacco settlement funds), which are neither all funds nor the state general funds appropriated, and its tables by tax head the budget years' columns \"Estimated\"; the act appropriates by fund source (recorded as a fund table) rather than adopting revenue. Positions are not printed statewide in either document."
+    "Revenue is recorded for the proposed budget only, as the Governor's budgeted revenue estimate of state funds. The act appropriates by fund source (recorded as a fund table) and adopts no revenue. Positions are not printed statewide in either document."
   ]
 }

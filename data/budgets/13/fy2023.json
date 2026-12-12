@@ -32,6 +32,18 @@
       "sourceId": "budgets-13-act-fy2023"
     },
     {
+      "id": "bib-fy2023",
+      "title": "Budget in Brief: Amended Fiscal Year 2022 and Fiscal Year 2023",
+      "publisher": "Georgia Governor's Office of Planning and Budget",
+      "url": "https://opb.georgia.gov/document/budget-briefs/fy-2023-afy-2022/download",
+      "format": "pdf",
+      "sha256": "77172e7f94a305b1646c0e9ee19bccad85f6c82417e49e3c5e25483cc64cec61",
+      "bytes": 6738132,
+      "retrieved": "2026-12-12",
+      "pages": 436,
+      "sourceId": "budgets-13-bib-fy2023"
+    },
+    {
       "id": "release-2022-01-13",
       "title": "Governor Brian P. Kemp's 2022 State of the State Address",
       "publisher": "Office of the Governor of Georgia",
@@ -142,6 +154,23 @@
               "pageLabel": "printed page 22",
               "table": "Summary of Appropriations",
               "row": "TOTAL STATE GENERAL FUNDS APPROPRIATIONS",
+              "column": "FY 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "state-treasury-receipts",
+          "basis": "Budgeted revenue estimate of state treasury receipts: state general fund receipts (taxes, including motor fuel taxes, and the fees, interest and provider payments Georgia deposits in the state general fund) plus lottery proceeds and reserves, tobacco settlement funds and two small trust funds. These are Georgia's state funds; federal funds, agency funds and intra-state government transfers are not included. Recorded under the general fund scope, the closest the schema offers; it is wider than the state general funds appropriated",
+          "value": {
+            "amount": 30203913322,
+            "receipt": {
+              "doc": "gbr-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 17",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
               "column": "FY 2023"
             }
           }
@@ -869,10 +898,103 @@
               }
             }
           ]
+        },
+        {
+          "id": "revenue-state-treasury-receipts",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "state-treasury-receipts",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)",
+          "total": {
+            "amount": 30203913322,
+            "receipt": {
+              "doc": "gbr-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 17",
+              "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+              "row": "Total State Treasury Receipts",
+              "column": "FY 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "state-general-fund-receipts",
+              "name": "State General Fund Receipts",
+              "original": "State General Fund Receipts",
+              "amount": 28634938837,
+              "receipt": {
+                "doc": "gbr-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 17",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "State General Fund Receipts",
+                "column": "FY 2023"
+              }
+            },
+            {
+              "key": "lottery-for-education-proceeds-and-interest",
+              "name": "Lottery for Education Proceeds and Interest",
+              "original": "Lottery for Education Proceeds and Interest",
+              "amount": 1418726951,
+              "receipt": {
+                "doc": "gbr-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 17",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Lottery for Education Proceeds and Interest",
+                "column": "FY 2023"
+              }
+            },
+            {
+              "key": "tobacco-settlement-funds-and-interest",
+              "name": "Tobacco Settlement Funds and Interest",
+              "original": "Tobacco Settlement Funds and Interest",
+              "amount": 148525344,
+              "receipt": {
+                "doc": "gbr-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 17",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Tobacco Settlement Funds and Interest",
+                "column": "FY 2023"
+              }
+            },
+            {
+              "key": "brain-and-spinal-injury-trust-fund",
+              "name": "Brain and Spinal Injury Trust Fund",
+              "original": "Brain and Spinal Injury Trust Fund",
+              "amount": 1611604,
+              "receipt": {
+                "doc": "gbr-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 17",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Brain and Spinal Injury Trust Fund",
+                "column": "FY 2023"
+              }
+            },
+            {
+              "key": "safe-harbor-for-children-trust-fund",
+              "name": "Safe Harbor for Children Trust Fund",
+              "original": "Safe Harbor for Children Trust Fund",
+              "amount": 110586,
+              "receipt": {
+                "doc": "gbr-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 17",
+                "table": "Estimated State Revenues: State Funds Sources and Appropriations",
+                "row": "Safe Harbor for Children Trust Fund",
+                "column": "FY 2023"
+              }
+            }
+          ]
         }
       ],
       "notes": [
-        "The budget year's column of the report (the Governor's recommendation for FY 2023). The report's Amended FY 2022 columns, and its revenue tables (printed as estimates), are not read."
+        "The budget year's column of the report (the Governor's recommendation for FY 2023). The report's Amended FY 2022 columns are not read.",
+        "Revenue is the report's budgeted revenue estimate for FY 2023: the state treasury receipts the Governor estimates will fund the state funds appropriations (Estimated State Revenues: State Funds Sources and Appropriations). It is an estimate, not collections, and covers state funds only: federal funds, agency funds and intra-state transfers are not in it. Its total equals the state funds the report recommends appropriating."
       ]
     },
     {
@@ -889,14 +1011,59 @@
           "basisKey": "total-funds",
           "basis": "Total funds: every appropriated fund source (state funds, federal funds, agency funds and intra-state government transfers). Intra-state government transfers (chiefly agencies' payments for employee health insurance) are counted again in the agency that receives them",
           "value": {
-            "amount": 57944795757,
+            "amount": 57943363145,
             "receipt": {
               "doc": "act-fy2023",
               "page": 11,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2023"
+              "column": "FY2023",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2023",
+                    "page": 11,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2023"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 15,
+                    "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4780",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4782",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 163, line 4785",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 166, line 4813",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           }
         },
@@ -906,14 +1073,59 @@
           "basisKey": "state-general-funds",
           "basis": "State general funds: the state general fund appropriations, without lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust funds (which Georgia counts as other state funds)",
           "value": {
-            "amount": 25879561140,
+            "amount": 25878128528,
             "receipt": {
               "doc": "act-fy2023",
               "page": 11,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "State General Funds",
-              "column": "FY2023"
+              "column": "FY2023",
+              "derived": {
+                "method": "adopted state general funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2023",
+                    "page": 11,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "State General Funds",
+                    "column": "FY2023"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 15,
+                    "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4780",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4782",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 163, line 4785",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 166, line 4813",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           }
         }
@@ -928,14 +1140,59 @@
           "precision": 1,
           "title": "HB 911: Total Funds of each section",
           "total": {
-            "amount": 57944795757,
+            "amount": 57943363145,
             "receipt": {
               "doc": "act-fy2023",
               "page": 11,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2023"
+              "column": "FY2023",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2023",
+                    "page": 11,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2023"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 15,
+                    "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4780",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4782",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 163, line 4785",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 166, line 4813",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -1629,14 +1886,59 @@
               "key": "georgia-general-obligation-debt-sinking-fund",
               "name": "Georgia General Obligation Debt Sinking Fund",
               "original": "Georgia General Obligation Debt Sinking Fund",
-              "amount": 1251324233,
+              "amount": 1249891621,
               "receipt": {
                 "doc": "act-fy2023",
                 "page": 168,
                 "pageLabel": "printed page 158",
                 "table": "Section 50: Georgia General Obligation Debt Sinking Fund",
                 "row": "Total Funds",
-                "column": "FY2023"
+                "column": "FY2023",
+                "derived": {
+                  "method": "adopted section total = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2023",
+                      "page": 168,
+                      "pageLabel": "printed page 158",
+                      "table": "Section 50: Georgia General Obligation Debt Sinking Fund",
+                      "row": "Total Funds",
+                      "column": "FY2023"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 15,
+                      "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4780",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4782",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 163, line 4785",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 166, line 4813",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -1650,14 +1952,59 @@
           "precision": 1,
           "title": "HB 911: State General Funds of each section",
           "total": {
-            "amount": 25879561140,
+            "amount": 25878128528,
             "receipt": {
               "doc": "act-fy2023",
               "page": 11,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "State General Funds",
-              "column": "FY2023"
+              "column": "FY2023",
+              "derived": {
+                "method": "adopted state general funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2023",
+                    "page": 11,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "State General Funds",
+                    "column": "FY2023"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 15,
+                    "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4780",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4782",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 163, line 4785",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 166, line 4813",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -2337,14 +2684,59 @@
               "key": "georgia-general-obligation-debt-sinking-fund",
               "name": "Georgia General Obligation Debt Sinking Fund",
               "original": "Georgia General Obligation Debt Sinking Fund",
-              "amount": 1125716114,
+              "amount": 1124283502,
               "receipt": {
                 "doc": "act-fy2023",
                 "page": 168,
                 "pageLabel": "printed page 158",
                 "table": "Section 50: Georgia General Obligation Debt Sinking Fund",
                 "row": "State General Funds",
-                "column": "FY2023"
+                "column": "FY2023",
+                "derived": {
+                  "method": "adopted section state general funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2023",
+                      "page": 168,
+                      "pageLabel": "printed page 158",
+                      "table": "Section 50: Georgia General Obligation Debt Sinking Fund",
+                      "row": "State General Funds",
+                      "column": "FY2023"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 15,
+                      "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4780",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4782",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 163, line 4785",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 166, line 4813",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -2358,14 +2750,59 @@
           "precision": 1,
           "title": "Part I: fund sources of the appropriations",
           "total": {
-            "amount": 57944795757,
+            "amount": 57943363145,
             "receipt": {
               "doc": "act-fy2023",
               "page": 11,
               "pageLabel": "printed page 1",
               "table": "Part I",
               "row": "Total Funds",
-              "column": "FY2023"
+              "column": "FY2023",
+              "derived": {
+                "method": "adopted all funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                "inputs": [
+                  {
+                    "doc": "act-fy2023",
+                    "page": 11,
+                    "pageLabel": "printed page 1",
+                    "table": "Part I",
+                    "row": "Total Funds",
+                    "column": "FY2023"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 15,
+                    "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4780",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 162, line 4782",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 163, line 4785",
+                    "column": "state general funds"
+                  },
+                  {
+                    "doc": "bib-fy2023",
+                    "page": 16,
+                    "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                    "table": "The Governor's veto and disregard statement: line-item vetoes",
+                    "row": "Section 50, page 166, line 4813",
+                    "column": "state general funds"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -2415,14 +2852,59 @@
               "key": "state-funds",
               "name": "State Funds",
               "original": "State Funds",
-              "amount": 30203913322,
+              "amount": 30202480710,
               "receipt": {
                 "doc": "act-fy2023",
                 "page": 11,
                 "pageLabel": "printed page 1",
                 "table": "Part I",
                 "row": "State Funds",
-                "column": "FY2023"
+                "column": "FY2023",
+                "derived": {
+                  "method": "adopted state funds = the act's printed figure less $1,432,612 of line-item vetoes (4) in the Governor's veto statement",
+                  "inputs": [
+                    {
+                      "doc": "act-fy2023",
+                      "page": 11,
+                      "pageLabel": "printed page 1",
+                      "table": "Part I",
+                      "row": "State Funds",
+                      "column": "FY2023"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 15,
+                      "pageLabel": "Budget in Brief printed page 5 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4780",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 162, line 4782",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 163, line 4785",
+                      "column": "state general funds"
+                    },
+                    {
+                      "doc": "bib-fy2023",
+                      "page": 16,
+                      "pageLabel": "Budget in Brief printed page 6 (Vetoes by the Governor)",
+                      "table": "The Governor's veto and disregard statement: line-item vetoes",
+                      "row": "Section 50, page 166, line 4813",
+                      "column": "state general funds"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -2443,7 +2925,8 @@
         }
       ],
       "notes": [
-        "The figures are HB 911 as passed by the General Assembly. The Governor's line-item vetoes and disregard instructions, printed in his statement at the front of OPB's copy, are not subtracted.",
+        "Reflects $1,432,612 of line-item vetoes: HB 911 as passed by the General Assembly, less the 4 line items the Governor vetoed (Budget in Brief: Amended Fiscal Year 2022 and Fiscal Year 2023, \"Vetoes by the Governor\"). All of them strike state general funds.",
+        "The Governor's disregard instructions (intent language he considers non-binding, and funds he instructs agencies to withhold) are not subtracted: those funds remain appropriated.",
         "The year's appropriations were later revised by an Amended act (HB 18, the Amended FY 2023 act of the 2023 session); that later appropriation is not recorded as the adopted budget."
       ]
     }
@@ -2457,6 +2940,16 @@
     {
       "id": "total-fy2023-proposed-departments-total-funds",
       "description": "fy2023-proposed: the total of \"Expenditures and Appropriations: Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-state-treasury-receipts",
+      "description": "fy2023-proposed: the 5 lines of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" add up to its stated total of 30,203,913,322 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-state-treasury-receipts",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Estimated State Revenues: State Funds Sources and Appropriations)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
@@ -2476,7 +2969,7 @@
     },
     {
       "id": "sum-fy2023-adopted-departments-total-funds",
-      "description": "fy2023-adopted: the 50 lines of \"HB 911: Total Funds of each section\" add up to its stated total of 57,944,795,757 (within the book's rounding, 25.5)",
+      "description": "fy2023-adopted: the 50 lines of \"HB 911: Total Funds of each section\" add up to its stated total of 57,943,363,145 (within the book's rounding, 25.5)",
       "passed": true
     },
     {
@@ -2486,7 +2979,7 @@
     },
     {
       "id": "sum-fy2023-adopted-departments-state-general-funds",
-      "description": "fy2023-adopted: the 49 lines of \"HB 911: State General Funds of each section\" add up to its stated total of 25,879,561,140 (within the book's rounding, 25)",
+      "description": "fy2023-adopted: the 49 lines of \"HB 911: State General Funds of each section\" add up to its stated total of 25,878,128,528 (within the book's rounding, 25)",
       "passed": true
     },
     {
@@ -2496,7 +2989,7 @@
     },
     {
       "id": "sum-fy2023-adopted-fund-sources",
-      "description": "fy2023-adopted: the 5 lines of \"Part I: fund sources of the appropriations\" add up to its stated total of 57,944,795,757 (within the book's rounding, 3)",
+      "description": "fy2023-adopted: the 5 lines of \"Part I: fund sources of the appropriations\" add up to its stated total of 57,943,363,145 (within the book's rounding, 3)",
       "passed": true
     },
     {
@@ -2537,6 +3030,6 @@
   ],
   "notes": [
     "Georgia's budget is annual. The Governor's Budget Report proposes the year's General budget together with an Amended budget for the year then under way; only the General budget for this fiscal year is recorded at each stage.",
-    "Revenue is not recorded. The Governor's Budget Report prints revenue as estimates of state funds only (state general fund receipts, lottery and tobacco settlement funds), which are neither all funds nor the state general funds appropriated, and its tables by tax head the budget years' columns \"Estimated\"; the act appropriates by fund source (recorded as a fund table) rather than adopting revenue. Positions are not printed statewide in either document."
+    "Revenue is recorded for the proposed budget only, as the Governor's budgeted revenue estimate of state funds. The act appropriates by fund source (recorded as a fund table) and adopts no revenue. Positions are not printed statewide in either document."
   ]
 }
