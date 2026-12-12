@@ -110,13 +110,28 @@ function initToggles(): void {
     const button = (event.target as Element).closest<HTMLButtonElement>("[data-show]");
     const figure = button?.closest<HTMLElement>("[data-view]");
     if (button === null || button === undefined || figure === null || figure === undefined) return;
-    figure.dataset["view"] = button.dataset["show"] ?? "chart";
-    // Views can nest (a chart's chart/table toggle inside an inflation toggle): only this
-    // toggle's own buttons change.
-    for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-show]")) {
-      if (b.closest("[data-view]") === figure) b.setAttribute("aria-pressed", String(b === button));
-    }
+    const view = button.dataset["show"] ?? "chart";
+    // Adjusted or actual dollars is one choice for the whole page: every chart follows it, so
+    // no two charts on a page are in different dollars. The tapped toggle stays where it was on
+    // screen even when charts above it change height.
+    const before = button.getBoundingClientRect().top;
+    const targets = figure.classList.contains("dollars")
+      ? [...document.querySelectorAll<HTMLElement>(".dollars[data-view]")]
+      : [figure];
+    for (const target of targets) setView(target, view);
+    const shift = button.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 1) window.scrollBy(0, shift);
   });
+}
+
+function setView(figure: HTMLElement, view: string): void {
+  figure.dataset["view"] = view;
+  // Views can nest (a chart's chart/table toggle inside an inflation toggle): only this
+  // toggle's own buttons change.
+  for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-show]")) {
+    if (b.closest("[data-view]") === figure)
+      b.setAttribute("aria-pressed", String(b.dataset["show"] === view));
+  }
 }
 
 interface Reading {

@@ -113,6 +113,22 @@ test.describe("interaction", () => {
     await expect(page).toHaveURL(/\/mn\/$/);
   });
 
+  test("actual or adjusted dollars is one choice for every chart, and the page doesn't jump", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/mn/");
+    const button = page.locator('.dollars button[data-show="actual"]').nth(2);
+    await button.scrollIntoViewIfNeeded();
+    const before = (await button.boundingBox())?.y;
+    await button.click();
+    const views = await page
+      .locator(".dollars")
+      .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset["view"]));
+    expect(new Set(views)).toEqual(new Set(["actual"]));
+    expect(Math.abs(((await button.boundingBox())?.y ?? 0) - (before ?? 0))).toBeLessThanOrEqual(1);
+  });
+
   test("the compare picker renders any pick", async ({ page }) => {
     await page.goto("/compare/?s=ca&s=tx&s=ny&scope=state_government");
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
