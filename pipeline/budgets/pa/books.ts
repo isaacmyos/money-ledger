@@ -157,6 +157,9 @@ export interface TrackingRunSpec {
 interface Row {
   label: string;
   figures: string[];
+  starred: boolean;
+  /** The nearest heading printed above the row ("The Pennsylvania State University"). */
+  under: string | null;
   page: number;
   indent: number;
   /** The line as printed, and where each figure ends on it. */
@@ -174,7 +177,7 @@ const PAGE_FURNITURE =
  * 70") keeps it. A footnote star after a figure ("57,710 *", "65.25%*") is dropped, and "-%" (a
  * percent change of nothing) is a dash. Anything else after the first figure is refused.
  */
-export function splitRow(line: string): { label: string; figures: string[] } {
+export function splitRow(line: string): { label: string; figures: string[]; starred: boolean } {
   const chunks = withoutLeaders(line)
     .trim()
     .split(/\s{2,}/)
@@ -198,7 +201,10 @@ export function splitRow(line: string): { label: string; figures: string[] } {
     else if (isFigure(c)) figures.push(c);
     else throw new Error(`"${line.trim()}": "${c}" after the figures`);
   }
-  return { label: label.join(" ").replace(/^\*\s*/, ""), figures };
+  // A star after the figures marks the row with a footnote (the 2023-24 enacted run's
+  // "*Requires enactment of non-preferred legislation."); a star before the label is another note.
+  const starred = figures.length > 0 && /\d[\d,]*%?\s*\*/.test(line);
+  return { label: label.join(" ").replace(/^\*\s*/, ""), figures, starred };
 }
 
 export interface DepartmentFigure {
@@ -209,6 +215,8 @@ export interface DepartmentFigure {
   /** Thousands of dollars as printed; null for a dash. */
   value: number | null;
   page: number;
+  /** The department's appropriations the run marks with a star after their figures. */
+  starred: { row: string; under: string | null; value: number | null; page: number }[];
 }
 
 export interface TrackingRun {
@@ -281,6 +289,15 @@ const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.len
  */
 export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec): TrackingRun {
   const departments: DepartmentFigure[] = [];
+  const starredOf = (rows: Row[]) =>
+    rows
+      .filter((r) => r.starred)
+      .map((r) => ({
+        row: r.label,
+        under: r.under,
+        value: value(r.figures, spec.column),
+        page: r.page,
+      }));
   let heading: string | null = null;
   let block: Row[] = [];
   let grand: TrackingRun["total"] | null = null;
@@ -297,21 +314,26 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
       department: heading,
       value: value(only.figures, spec.column),
       page: only.page,
+      starred: starredOf([only]),
     });
     block = [];
   };
 
   for (let page = spec.pages.first; page <= spec.pages.last; page++) {
     const items: (Row | { heading: string; indent: number })[] = [];
+    let under: string | null = null;
     let sawHeader = false;
     for (const text of pageText(page).split("\n")) {
       if (text.trim() === "") continue;
       if (spec.header.test(text)) sawHeader = true;
       if (PAGE_FURNITURE.test(text)) continue;
-      const { label, figures } = splitRow(text);
+      const { label, figures, starred } = splitRow(text);
       const indent = text.length - text.trimStart().length;
       if (figures.length === 0) {
-        if (!text.trimStart().startsWith("*")) items.push({ heading: label, indent });
+        if (!text.trimStart().startsWith("*")) {
+          items.push({ heading: label, indent });
+          under = label;
+        }
         continue;
       }
       if (label === "" && figures.length === 1 && /^\d{1,3}$/.test(figures[0] as string)) continue;
@@ -320,7 +342,16 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
         throw new Error(
           `page ${page}: "${text.trim()}" has ${figures.length} figures, expected ${spec.columns}`,
         );
-      items.push({ label, figures, page, indent, text, ends: figureEnds(text, figures.length) });
+      items.push({
+        label,
+        figures,
+        starred,
+        under,
+        page,
+        indent,
+        text,
+        ends: figureEnds(text, figures.length),
+      });
     }
     const full = items.filter((r): r is Row => "figures" in r && r.figures.length === spec.columns);
     const edges =
@@ -366,7 +397,13 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
           throw new Error(
             `${row.label}: its ${block.length} appropriations add up to ${sum}, the total row prints ${v}`,
           );
-        departments.push({ row: row.label, department: totalOf[1] as string, value: v, page });
+        departments.push({
+          row: row.label,
+          department: totalOf[1] as string,
+          value: v,
+          page,
+          starred: starredOf(block),
+        });
         block = [];
         continue;
       }

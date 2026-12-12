@@ -91,6 +91,7 @@ describe("tracking-run rows", () => {
     ).toEqual({
       label: "Annual Fixed Charges-Project 70",
       figures: ["88", "-", "(88)", "-100.00%"],
+      starred: false,
     });
     expect(
       splitRow("  211 Communications.........................     750     1,000     250    33.33%")
@@ -209,6 +210,21 @@ describe("General Fund tracking runs", () => {
     );
     // The next heading is read as a sub-heading, so the next total row finds too many lines.
     expect(() => read([bad, PAGE_2])).toThrow(/add up to/);
+  });
+
+  it("lists the appropriations a department marks with a star after their figures", () => {
+    const marked = PAGE_1.replace(
+      line("Audit of the Auditor General", "-", "99", "99", "100.00%"),
+      `${line("Audit of the Auditor General", "-", "99", "99", "100.00%")} *`.replace(
+        " 100.00% *",
+        " 100.00%*",
+      ),
+    );
+    const run = read([marked, PAGE_2]);
+    expect(run.departments[1]?.starred).toEqual([
+      { row: "Audit of the Auditor General", under: "Executive Offices", value: 99, page: 1 },
+    ]);
+    expect(run.departments.filter((d) => d.starred.length > 0)).toHaveLength(1);
   });
 
   it("refuses rows before the column header", () => {

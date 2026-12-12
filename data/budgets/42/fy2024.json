@@ -42,6 +42,54 @@
       "retrieved": "2026-12-12",
       "pages": null,
       "sourceId": "budgets-42-gaa-2023-hb611"
+    },
+    {
+      "id": "hb1461-2023-text",
+      "title": "House Bill 1461 (2023-2024 session), Printer's No. 2288: State-related University Nonpreferred Appropriation Act of 2023 (Act 11A of 2023), as passed",
+      "publisher": "Pennsylvania General Assembly (palegis.us)",
+      "url": "https://www.palegis.us/legislation/bills/text/PDF/2023/0/HB1461/PN2288",
+      "format": "pdf",
+      "sha256": "7604aed9b91f10ff0a3e55d86cf662937646317865388b37495738dcb7f8c5fc",
+      "bytes": 82610,
+      "retrieved": "2026-12-12",
+      "pages": 7,
+      "sourceId": "budgets-42-hb1461-2023-text"
+    },
+    {
+      "id": "act-2023-hb1461",
+      "title": "House Bill 1461 (2023-2024 session): State-related University Nonpreferred Appropriation Act of 2023, bill information and actions",
+      "publisher": "Pennsylvania General Assembly (palegis.us)",
+      "url": "https://www.palegis.us/legislation/bills/2023/hb1461",
+      "format": "html",
+      "sha256": "1e32124de9a85934ea0bf2ce29b00ba2378f15cf1a04474619da72e94bd7f55d",
+      "bytes": 109847,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-42-act-2023-hb1461"
+    },
+    {
+      "id": "hb613-2024-text",
+      "title": "House Bill 613 (2023-2024 session), Printer's No. 3479: State-aided University Nonpreferred Appropriation Act of 2024 (Act 11A of 2024), as passed",
+      "publisher": "Pennsylvania General Assembly (palegis.us)",
+      "url": "https://www.palegis.us/legislation/bills/text/PDF/2023/0/HB0613/PN3479",
+      "format": "pdf",
+      "sha256": "f5b7b5ab3fff8ae25b778facd2ec79183fd6d57135f1193bc33ed40c3733b8e6",
+      "bytes": 84543,
+      "retrieved": "2026-12-12",
+      "pages": 9,
+      "sourceId": "budgets-42-hb613-2024-text"
+    },
+    {
+      "id": "act-2024-hb613",
+      "title": "House Bill 613 (2023-2024 session): State-aided University Nonpreferred Appropriation Act of 2024, bill information and actions",
+      "publisher": "Pennsylvania General Assembly (palegis.us)",
+      "url": "https://www.palegis.us/legislation/bills/2023/hb613",
+      "format": "html",
+      "sha256": "ba8ab5e546e639555b4bd818d1d8aefee657c3ce946f83f75c29f8fc6e6deb1d",
+      "bytes": 144678,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-42-act-2024-hb613"
     }
   ],
   "events": [
@@ -88,6 +136,36 @@
         "row": null,
         "column": null,
         "quote": "Approved by the Governor, Aug. 3, 2023 Act No. 1A of 2023, Aug. 3, 2023 (Line Item Veto)"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2023-11-16",
+      "label": "Later act: the Governor approves HB 1461, the State-related University Nonpreferred Appropriation Act of 2023 (Act 11A of 2023), with appropriations for 2023-24",
+      "status": "held",
+      "receipt": {
+        "doc": "act-2023-hb1461",
+        "page": null,
+        "pageLabel": "bill information and actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "Approved by the Governor, Nov. 16, 2023 Act No. 11A of 2023, Nov. 16, 2023"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2024-07-11",
+      "label": "Later act: the Governor approves HB 613, the State-aided University Nonpreferred Appropriation Act of 2024 (Act 11A of 2024), with appropriations for 2023-24",
+      "status": "held",
+      "receipt": {
+        "doc": "act-2024-hb613",
+        "page": null,
+        "pageLabel": "bill information and actions",
+        "table": "Actions",
+        "row": null,
+        "column": null,
+        "quote": "Approved by the Governor, July 11, 2024 Act No. 11A of 2024, July 11, 2024"
       }
     },
     {
@@ -1853,14 +1931,163 @@
           "basisKey": "general-fund-state",
           "basis": "General Fund state appropriations as the Office of the Budget totals them: the General Appropriation Act's General Fund appropriations, executive authorizations, and the separate non-preferred appropriations to the state-related universities; federal funds and augmentations are not included",
           "value": {
-            "amount": 44974425000,
+            "amount": 44889832000,
             "receipt": {
               "doc": "enacted-gf-run-fy2024",
               "page": 11,
               "pageLabel": "page 11 of the run",
               "table": "General Fund Tracking Run",
               "row": "TOTAL",
-              "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+              "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted",
+              "derived": {
+                "method": "adopted = the run's TOTAL less the appropriations it marks \"*Requires enactment of non-preferred legislation.\", which the General Appropriation Act did not enact, plus the appropriations for the year made by later acts",
+                "inputs": [
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 11,
+                    "pageLabel": "page 11 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "TOTAL",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Transfer to Agricultural College Land Scrip Fund",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "University of Pennsylvania-Veterinary Activities",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "University of Pennsylvania-Center for Infectious Disease",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Pennsylvania College of Technology",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Rural Education Outreach",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(1) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(2) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE PENNSYLVANIA COLLEGE OF TECHNOLOGY.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(3) TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(4) TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION OUTREACH.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(5) TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(6) TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb613-2024-text",
+                    "page": 8,
+                    "pageLabel": "page 8 of the act",
+                    "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                    "row": "(1) TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY ACTIVITIES.",
+                    "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+                  },
+                  {
+                    "doc": "hb613-2024-text",
+                    "page": 9,
+                    "pageLabel": "page 9 of the act",
+                    "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                    "row": "(2) TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER FOR INFECTIOUS DISEASES.",
+                    "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+                  }
+                ]
+              }
             }
           }
         }
@@ -1875,14 +2102,163 @@
           "precision": 1000,
           "title": "General Fund Tracking Run",
           "total": {
-            "amount": 44974425000,
+            "amount": 44889832000,
             "receipt": {
               "doc": "enacted-gf-run-fy2024",
               "page": 11,
               "pageLabel": "page 11 of the run",
               "table": "General Fund Tracking Run",
               "row": "TOTAL",
-              "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+              "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted",
+              "derived": {
+                "method": "adopted = the run's TOTAL less the appropriations it marks \"*Requires enactment of non-preferred legislation.\", which the General Appropriation Act did not enact, plus the appropriations for the year made by later acts",
+                "inputs": [
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 11,
+                    "pageLabel": "page 11 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "TOTAL",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Transfer to Agricultural College Land Scrip Fund",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "University of Pennsylvania-Veterinary Activities",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 2,
+                    "pageLabel": "page 2 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "University of Pennsylvania-Center for Infectious Disease",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Pennsylvania College of Technology",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "Rural Education Outreach",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "enacted-gf-run-fy2024",
+                    "page": 4,
+                    "pageLabel": "page 4 of the run",
+                    "table": "General Fund Tracking Run",
+                    "row": "General Support",
+                    "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(1) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(2) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE PENNSYLVANIA COLLEGE OF TECHNOLOGY.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(3) TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(4) TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION OUTREACH.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(5) TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb1461-2023-text",
+                    "page": 7,
+                    "pageLabel": "page 7 of the act",
+                    "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                    "row": "(6) TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT.",
+                    "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+                  },
+                  {
+                    "doc": "hb613-2024-text",
+                    "page": 8,
+                    "pageLabel": "page 8 of the act",
+                    "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                    "row": "(1) TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY ACTIVITIES.",
+                    "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+                  },
+                  {
+                    "doc": "hb613-2024-text",
+                    "page": 9,
+                    "pageLabel": "page 9 of the act",
+                    "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                    "row": "(2) TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER FOR INFECTIOUS DISEASES.",
+                    "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+                  }
+                ]
+              }
             }
           },
           "lines": [
@@ -1974,14 +2350,51 @@
               "key": "agriculture",
               "name": "Agriculture",
               "original": "Agriculture Total",
-              "amount": 240923000,
+              "amount": 149660000,
               "receipt": {
                 "doc": "enacted-gf-run-fy2024",
                 "page": 2,
                 "pageLabel": "page 2 of the run",
                 "table": "General Fund Tracking Run",
                 "row": "Agriculture Total",
-                "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted",
+                "derived": {
+                  "method": "adopted under the General Appropriation Act = the run's \"Agriculture Total\" less the appropriations it marks \"*Requires enactment of non-preferred legislation.\" (Agriculture: Transfer to Agricultural College Land Scrip Fund; Agriculture: University of Pennsylvania-Veterinary Activities; Agriculture: University of Pennsylvania-Center for Infectious Disease), which the act did not enact",
+                  "inputs": [
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 2,
+                      "pageLabel": "page 2 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "Agriculture Total",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 2,
+                      "pageLabel": "page 2 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "Transfer to Agricultural College Land Scrip Fund",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 2,
+                      "pageLabel": "page 2 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "University of Pennsylvania-Veterinary Activities",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 2,
+                      "pageLabel": "page 2 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "University of Pennsylvania-Center for Infectious Disease",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -2044,14 +2457,75 @@
               "key": "education",
               "name": "Education",
               "original": "Education Total",
-              "amount": 16776704000,
+              "amount": 16179647000,
               "receipt": {
                 "doc": "enacted-gf-run-fy2024",
                 "page": 4,
                 "pageLabel": "page 4 of the run",
                 "table": "General Fund Tracking Run",
                 "row": "Education Total",
-                "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted",
+                "derived": {
+                  "method": "adopted under the General Appropriation Act = the run's \"Education Total\" less the appropriations it marks \"*Requires enactment of non-preferred legislation.\" (The Pennsylvania State University: General Support; The Pennsylvania State University: Pennsylvania College of Technology; University of Pittsburgh: General Support; University of Pittsburgh: Rural Education Outreach; Temple University: General Support; Lincoln University: General Support), which the act did not enact",
+                  "inputs": [
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "Education Total",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "General Support",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "Pennsylvania College of Technology",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "General Support",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "Rural Education Outreach",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "General Support",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    },
+                    {
+                      "doc": "enacted-gf-run-fy2024",
+                      "page": 4,
+                      "pageLabel": "page 4 of the run",
+                      "table": "General Fund Tracking Run",
+                      "row": "General Support",
+                      "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
+                    }
+                  ]
+                }
               }
             },
             {
@@ -2347,6 +2821,118 @@
                 "row": "Government Support Agencies Total",
                 "column": "2023-24 Enacted Budget, General Fund Tracking Run: 2023-24 Enacted"
               }
+            },
+            {
+              "key": "the-pennsylvania-state-university-general-support-act-11a-of-2023-hb-1461",
+              "name": "The Pennsylvania State University: General Support (Act 11A of 2023, HB 1461)",
+              "original": "(1) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL SUPPORT.",
+              "amount": 242096000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(1) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL SUPPORT.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "the-pennsylvania-state-university-pennsylvania-college-of-technology-act-11a-of-2023-hb-1461",
+              "name": "The Pennsylvania State University: Pennsylvania College of Technology (Act 11A of 2023, HB 1461)",
+              "original": "(2) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE PENNSYLVANIA COLLEGE OF TECHNOLOGY.",
+              "amount": 29971000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(2) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE PENNSYLVANIA COLLEGE OF TECHNOLOGY.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "university-of-pittsburgh-general-support-act-11a-of-2023-hb-1461",
+              "name": "University of Pittsburgh: General Support (Act 11A of 2023, HB 1461)",
+              "original": "(3) TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL SUPPORT.",
+              "amount": 151507000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(3) TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL SUPPORT.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "university-of-pittsburgh-rural-education-outreach-act-11a-of-2023-hb-1461",
+              "name": "University of Pittsburgh: Rural Education Outreach (Act 11A of 2023, HB 1461)",
+              "original": "(4) TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION OUTREACH.",
+              "amount": 3346000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(4) TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION OUTREACH.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "temple-university-general-support-act-11a-of-2023-hb-1461",
+              "name": "Temple University: General Support (Act 11A of 2023, HB 1461)",
+              "original": "(5) TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT.",
+              "amount": 158206000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(5) TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "lincoln-university-general-support-act-11a-of-2023-hb-1461",
+              "name": "Lincoln University: General Support (Act 11A of 2023, HB 1461)",
+              "original": "(6) TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT.",
+              "amount": 18401000,
+              "receipt": {
+                "doc": "hb1461-2023-text",
+                "page": 7,
+                "pageLabel": "page 7 of the act",
+                "table": "State-related University Nonpreferred Appropriation Act of 2023, appropriations for 2023-24",
+                "row": "(6) TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT.",
+                "column": "State-related University Nonpreferred Appropriation Act of 2023 (HB 1461, Act 11A of 2023): State appropriation"
+              }
+            },
+            {
+              "key": "university-of-pennsylvania-veterinary-activities-act-11a-of-2024-hb-613",
+              "name": "University of Pennsylvania: Veterinary Activities (Act 11A of 2024, HB 613)",
+              "original": "(1) TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY ACTIVITIES.",
+              "amount": 100000,
+              "receipt": {
+                "doc": "hb613-2024-text",
+                "page": 8,
+                "pageLabel": "page 8 of the act",
+                "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                "row": "(1) TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY ACTIVITIES.",
+                "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+              }
+            },
+            {
+              "key": "university-of-pennsylvania-center-for-infectious-diseases-act-11a-of-2024-hb-613",
+              "name": "University of Pennsylvania: Center for Infectious Diseases (Act 11A of 2024, HB 613)",
+              "original": "(2) TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER FOR INFECTIOUS DISEASES.",
+              "amount": 100000,
+              "receipt": {
+                "doc": "hb613-2024-text",
+                "page": 9,
+                "pageLabel": "page 9 of the act",
+                "table": "State-aided University Nonpreferred Appropriation Act of 2024, appropriations for 2023-24",
+                "row": "(2) TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER FOR INFECTIOUS DISEASES.",
+                "column": "State-aided University Nonpreferred Appropriation Act of 2024 (HB 613, Act 11A of 2024): State appropriation"
+              }
             }
           ]
         }
@@ -2354,7 +2940,9 @@
       "notes": [
         "General Fund state appropriations only: the Office of the Budget's enacted General Fund tracking run is its only published statement of the enacted budget. No enacted all-funds total, revenue estimate or complement is published, and the General Appropriation Act prints no totals.",
         "The Governor approved HB 611 with line-item vetoes (the bill history reads \"Line Item Veto\"); the figures are the enacted run as the Office of the Budget published it.",
-        "The run marks the appropriations to the state-related universities and the University of Pennsylvania's veterinary and infectious-disease programs with \"*Requires enactment of non-preferred legislation.\": they are in its total, but needed separate acts not yet passed when the run was printed.",
+        "The run includes appropriations it marks \"*Requires enactment of non-preferred legislation.\": the General Appropriation Act did not enact them, so they are taken out of the department figures and the total, each of which is the run's printed figure less those appropriations (each such receipt lists its inputs).",
+        "Includes appropriations made in later acts (HB 1461, the State-related University Nonpreferred Appropriation Act of 2023, Act 11A of 2023, approved November 16, 2023; HB 613, the State-aided University Nonpreferred Appropriation Act of 2024, Act 11A of 2024, approved July 11, 2024), each as its own line at the amount the act appropriates for 2023-24.",
+        "The run's Transfer to Agricultural College Land Scrip Fund, also marked as needing non-preferred legislation, is left out and not added back: HB 1461 appropriates the money of the fund's restricted account without stating an amount. The University of Pennsylvania's veterinary and infectious-disease appropriations for 2023-24 were made only by HB 613 in July 2024, at $100,000 each.",
         "The Office of the Budget's site lists this file as \"2023-24 Proposed Budget General Fund Appropriation\"; the file itself is titled \"2023-24 Enacted General Fund Tracking Run\", heads its column \"2023-24 Enacted\", and its total ($44,974,425 thousand) is not the proposal's ($44,396,715 thousand in the Governor's Executive Budget). The stage is taken from the document."
       ]
     }
@@ -2442,7 +3030,7 @@
     },
     {
       "id": "sum-fy2024-adopted-general-fund-by-department",
-      "description": "fy2024-adopted: the 33 lines of \"General Fund Tracking Run\" add up to its stated total of 44,974,425,000 (within the book's rounding, 17,000)",
+      "description": "fy2024-adopted: the 41 lines of \"General Fund Tracking Run\" add up to its stated total of 44,889,832,000 (within the book's rounding, 21,000)",
       "passed": true
     },
     {

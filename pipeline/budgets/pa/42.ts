@@ -26,6 +26,7 @@
 // pageLabel gives the book's printed folio ("printed page B3").
 import type {
   BudgetEvent,
+  BudgetLine,
   BudgetSnapshot,
   BudgetTable,
   BudgetTotal,
@@ -39,6 +40,7 @@ import {
   trackingRunDepartments,
   trackingRunTable,
   type BookTableSpec,
+  type TrackingRun,
   type TrackingRunSpec,
 } from "./books.ts";
 
@@ -151,7 +153,29 @@ interface Year {
     passed: { date: string; quote: string; label: string };
     approved: { date: string; quote: string; veto: boolean };
   };
+  /**
+   * Where the enacted run marks appropriations with a star after their figures (2023-24: "*Requires
+   * enactment of non-preferred legislation."), the footnote as printed: those appropriations were
+   * not enacted by the General Appropriation Act and are taken out of the adopted figures. The run
+   * may not mark any row unless this is set.
+   */
+  notEnacted?: { footnote: string; footnotePage: number };
+  /** Later acts that appropriated money for the fiscal year: each item is added as its own line. */
+  later?: LaterAct[];
   notes: string[];
+}
+
+interface LaterAct {
+  /** The act's text as passed (bill PDF) and its bill page (for the approval date). */
+  text: Doc;
+  page: Doc;
+  bill: string;
+  act: string;
+  name: string;
+  approved: { date: string; quote: string };
+  /** The act's appropriations for the fiscal year: the item's heading, read after `after`. */
+  after: RegExp;
+  items: { name: string; row: string; heading: RegExp; page: number }[];
 }
 
 const FOUR_COLUMNS = { columns: 4, column: 1, change: { from: 0, to: 1, change: 2 } };
@@ -173,14 +197,20 @@ const run = (
   notes,
 });
 
-const billPage = (session: number, bill: string, year: number): Doc => {
+const billPage = (
+  session: number,
+  bill: string,
+  year: number,
+  name = `General Appropriation Act of ${year}`,
+): Doc => {
   const [kind, number] = bill.split(" ") as [string, string];
   const chamber = kind === "SB" ? "Senate Bill" : "House Bill";
+  const prefix = name.startsWith("General Appropriation Act") ? "gaa" : "act";
   return {
-    id: `gaa-${year}-${kind.toLowerCase()}${number}`,
-    title: `${chamber} ${number} (${session}-${session + 1} session): General Appropriation Act of ${year}, bill information and actions`,
+    id: `${prefix}-${year}-${kind.toLowerCase()}${number}`,
+    title: `${chamber} ${number} (${session}-${session + 1} session): ${name}, bill information and actions`,
     url: `${PALEGIS}/${session}/${kind.toLowerCase()}${number}`,
-    file: `gaa-${year}-${kind.toLowerCase()}${number}.html`,
+    file: `${prefix}-${year}-${kind.toLowerCase()}${number}.html`,
   };
 };
 
@@ -378,7 +408,7 @@ const YEARS: Year[] = [
       "2023-24 Enacted",
       /Supplementals\s+Enacted\s+\$ Change/,
       [
-        'The run marks the appropriations to the state-related universities and the University of Pennsylvania\'s veterinary and infectious-disease programs with "*Requires enactment of non-preferred legislation.": they are in its total, but needed separate acts not yet passed when the run was printed.',
+        "The run's Transfer to Agricultural College Land Scrip Fund, also marked as needing non-preferred legislation, is left out and not added back: HB 1461 appropriates the money of the fund's restricted account without stating an amount. The University of Pennsylvania's veterinary and infectious-disease appropriations for 2023-24 were made only by HB 613 in July 2024, at $100,000 each.",
         'The Office of the Budget\'s site lists this file as "2023-24 Proposed Budget General Fund Appropriation"; the file itself is titled "2023-24 Enacted General Fund Tracking Run", heads its column "2023-24 Enacted", and its total ($44,974,425 thousand) is not the proposal\'s ($44,396,715 thousand in the Governor\'s Executive Budget). The stage is taken from the document.',
       ],
     ),
@@ -398,6 +428,110 @@ const YEARS: Year[] = [
         veto: true,
       },
     },
+    notEnacted: {
+      footnote: "*Requires enactment of non-preferred legislation.",
+      footnotePage: 11,
+    },
+    later: [
+      {
+        text: {
+          id: "hb1461-2023-text",
+          title:
+            "House Bill 1461 (2023-2024 session), Printer's No. 2288: State-related University Nonpreferred Appropriation Act of 2023 (Act 11A of 2023), as passed",
+          url: `${PALEGIS}/text/PDF/2023/0/HB1461/PN2288`,
+          file: "hb1461-2023-pn2288.pdf",
+        },
+        page: billPage(
+          2023,
+          "HB 1461",
+          2023,
+          "State-related University Nonpreferred Appropriation Act of 2023",
+        ),
+        bill: "HB 1461",
+        act: "Act 11A of 2023",
+        name: "State-related University Nonpreferred Appropriation Act of 2023",
+        approved: {
+          date: "2023-11-16",
+          quote: "Approved by the Governor, Nov. 16, 2023 Act No. 11A of 2023, Nov. 16, 2023",
+        },
+        after: /SECTION 10\.\s+APPROPRIATIONS/,
+        items: [
+          {
+            name: "The Pennsylvania State University: General Support",
+            row: "(1) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL SUPPORT.",
+            heading: /\(1\)\s+TO THE PENNSYLVANIA STATE UNIVERSITY, FOR GENERAL/,
+            page: 7,
+          },
+          {
+            name: "The Pennsylvania State University: Pennsylvania College of Technology",
+            row: "(2) TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE PENNSYLVANIA COLLEGE OF TECHNOLOGY.",
+            heading: /\(2\)\s+TO THE PENNSYLVANIA STATE UNIVERSITY, FOR THE/,
+            page: 7,
+          },
+          {
+            name: "University of Pittsburgh: General Support",
+            row: "(3) TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL SUPPORT.",
+            heading: /\(3\)\s+TO THE UNIVERSITY OF PITTSBURGH, FOR GENERAL/,
+            page: 7,
+          },
+          {
+            name: "University of Pittsburgh: Rural Education Outreach",
+            row: "(4) TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION OUTREACH.",
+            heading: /\(4\)\s+TO THE UNIVERSITY OF PITTSBURGH, FOR RURAL EDUCATION/,
+            page: 7,
+          },
+          {
+            name: "Temple University: General Support",
+            row: "(5) TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT.",
+            heading: /\(5\)\s+TO TEMPLE UNIVERSITY, FOR GENERAL SUPPORT/,
+            page: 7,
+          },
+          {
+            name: "Lincoln University: General Support",
+            row: "(6) TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT.",
+            heading: /\(6\)\s+TO LINCOLN UNIVERSITY, FOR GENERAL SUPPORT/,
+            page: 7,
+          },
+        ],
+      },
+      {
+        text: {
+          id: "hb613-2024-text",
+          title:
+            "House Bill 613 (2023-2024 session), Printer's No. 3479: State-aided University Nonpreferred Appropriation Act of 2024 (Act 11A of 2024), as passed",
+          url: `${PALEGIS}/text/PDF/2023/0/HB0613/PN3479`,
+          file: "hb613-2024-pn3479.pdf",
+        },
+        page: billPage(
+          2023,
+          "HB 613",
+          2024,
+          "State-aided University Nonpreferred Appropriation Act of 2024",
+        ),
+        bill: "HB 613",
+        act: "Act 11A of 2024",
+        name: "State-aided University Nonpreferred Appropriation Act of 2024",
+        approved: {
+          date: "2024-07-11",
+          quote: "Approved by the Governor, July 11, 2024 Act No. 11A of 2024, July 11, 2024",
+        },
+        after: /\(B\)\s+PRIOR FISCAL YEAR/,
+        items: [
+          {
+            name: "University of Pennsylvania: Veterinary Activities",
+            row: "(1) TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY ACTIVITIES.",
+            heading: /\(1\)\s+TO THE UNIVERSITY OF PENNSYLVANIA, FOR VETERINARY/,
+            page: 8,
+          },
+          {
+            name: "University of Pennsylvania: Center for Infectious Diseases",
+            row: "(2) TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER FOR INFECTIOUS DISEASES.",
+            heading: /\(2\)\s+TO THE UNIVERSITY OF PENNSYLVANIA, FOR THE CENTER/,
+            page: 8,
+          },
+        ],
+      },
+    ],
     notes: [
       "No General Fund tracking run was published with the 2023-24 Governor's Executive Budget, so the proposed General Fund by department is the book's Department Funding Summary, General Fund column, which lists the Commission on Crime and Delinquency apart from the Executive Offices.",
     ],
@@ -704,25 +838,170 @@ function bookTables(ctx: PlaceContext, y: Year) {
   return { byProgram, revenue, gfRevenue, complement, e2General, byFund };
 }
 
-function readRun(ctx: PlaceContext, r: Run, columnLabel: string): BudgetTable {
+function parseRun(ctx: PlaceContext, r: Run): TrackingRun {
   const pages = ctx.doc(r.id).document.pages ?? 0;
-  const parsed = trackingRunDepartments((p) => ctx.pageText(r.id, p), {
+  return trackingRunDepartments((p) => ctx.pageText(r.id, p), {
     ...r.spec,
     pages: { first: 1, last: pages },
   });
+}
+
+const RUN_META = {
+  id: "general-fund-by-department",
+  measure: "spending",
+  scope: "general_fund",
+  dimension: "department",
+  basisKey: KEY.gf,
+  precision: 1000,
+  title: TITLE.run,
+} as const;
+
+function readRun(ctx: PlaceContext, r: Run, columnLabel: string): BudgetTable {
+  const parsed = parseRun(ctx, r);
+  if (parsed.departments.some((d) => d.starred.length > 0))
+    throw new Error(`${r.id}: the run marks appropriations with a star; say what the star means`);
   return trackingRunTable(parsed, {
-    id: "general-fund-by-department",
-    measure: "spending",
-    scope: "general_fund",
-    dimension: "department",
-    basisKey: KEY.gf,
-    precision: 1000,
-    doc: r.id,
-    title: TITLE.run,
+    ...RUN_META,
     aliases: DEPARTMENT_ALIASES,
+    doc: r.id,
     columnLabel,
     pageLabel: (p) => `page ${p} of the run`,
   });
+}
+
+/** An appropriation printed in an act's text: the "STATE APPROPRIATION....$n" line after its heading. */
+function actFigure(
+  ctx: PlaceContext,
+  doc: string,
+  page: number,
+  after: RegExp,
+  heading: RegExp,
+): { amount: number; page: number } {
+  const lines = ctx.pageText(doc, page).split("\n");
+  const from = Math.max(
+    0,
+    lines.findIndex((l) => after.test(l)),
+  );
+  const at = lines.findIndex((l, i) => i >= from && heading.test(l));
+  if (at < 0) throw new Error(`${doc} p${page}: no ${heading} after ${after}`);
+  const amountOn = (text: string[]) =>
+    text.map((l) => /STATE APPROPRIATION\.*\$([\d,]+)\s*$/.exec(l.trim())).find((m) => m);
+  let m = amountOn(lines.slice(at + 1));
+  let onPage = page;
+  if (!m) {
+    onPage = page + 1;
+    m = amountOn(ctx.pageText(doc, onPage).split("\n"));
+  }
+  if (!m) throw new Error(`${doc} p${page}: no state appropriation after ${heading}`);
+  return { amount: Number((m[1] as string).replace(/,/g, "")), page: onPage };
+}
+
+/**
+ * The adopted General Fund table of a run that marks appropriations as not enacted by the
+ * General Appropriation Act: each department that has such appropriations is its total row less
+ * them (a derived figure, citing every input), and each later act's appropriations for the year
+ * are added as their own lines, read from the act's text.
+ */
+function adoptedRunTable(ctx: PlaceContext, y: Year, columnLabel: string): BudgetTable {
+  const r = y.enactedRun;
+  const parsed = parseRun(ctx, r);
+  const marked = parsed.departments.flatMap((d) => d.starred);
+  if (marked.length === 0) return readRun(ctx, r, columnLabel);
+  const notEnacted = y.notEnacted;
+  if (!notEnacted) throw new Error(`${r.id}: the run marks appropriations with a star`);
+  if (!ctx.pageText(r.id, notEnacted.footnotePage).includes(notEnacted.footnote))
+    throw new Error(
+      `${r.id}: footnote "${notEnacted.footnote}" not on p${notEnacted.footnotePage}`,
+    );
+  const cite = (row: string, page: number) => ({
+    doc: r.id,
+    page,
+    pageLabel: `page ${page} of the run`,
+    table: TITLE.run,
+    row,
+    column: columnLabel,
+  });
+  const markedLabel = (m: { row: string; under: string | null }) =>
+    m.under && m.under !== m.row ? `${m.under}: ${m.row}` : m.row;
+  const why = `the appropriations it marks "${notEnacted.footnote}"`;
+
+  const lines: BudgetLine[] = [];
+  for (const d of parsed.departments) {
+    if (d.value === null || d.value === 0) continue;
+    const { name, key } = normalizeLabel(d.department, DEPARTMENT_ALIASES);
+    if (d.starred.length === 0) {
+      lines.push({
+        key,
+        name,
+        original: d.row,
+        amount: d.value * 1000,
+        receipt: cite(d.row, d.page),
+      });
+      continue;
+    }
+    const out = d.starred.reduce((acc, m) => acc + (m.value ?? 0), 0);
+    lines.push({
+      key,
+      name,
+      original: d.row,
+      amount: (d.value - out) * 1000,
+      receipt: {
+        ...cite(d.row, d.page),
+        derived: {
+          method: `adopted under the General Appropriation Act = the run's "${d.row}" less ${why} (${d.starred.map(markedLabel).join("; ")}), which the act did not enact`,
+          inputs: [cite(d.row, d.page), ...d.starred.map((m) => cite(m.row, m.page))],
+        },
+      },
+    });
+  }
+  const laterCites: BudgetLine["receipt"][] = [];
+  let laterSum = 0;
+  for (const act of y.later ?? []) {
+    const column = `${act.name} (${act.bill}, ${act.act}): State appropriation`;
+    for (const item of act.items) {
+      const f = actFigure(ctx, act.text.id, item.page, act.after, item.heading);
+      const name = `${item.name} (${act.act}, ${act.bill})`;
+      const receipt = {
+        doc: act.text.id,
+        page: f.page,
+        pageLabel: `page ${f.page} of the act`,
+        table: `${act.name}, appropriations for ${fyLabel(y.fy)}`,
+        row: item.row,
+        column,
+      };
+      lines.push({
+        key: normalizeLabel(name).key,
+        name,
+        original: item.row,
+        amount: f.amount,
+        receipt,
+      });
+      laterCites.push(receipt);
+      laterSum += f.amount;
+    }
+  }
+  const outSum = marked.reduce((acc, m) => acc + (m.value ?? 0), 0);
+  const totalCite = cite(parsed.total.row, parsed.total.page);
+  return {
+    ...RUN_META,
+    total: {
+      amount: (parsed.total.value - outSum) * 1000 + laterSum,
+      receipt: {
+        ...totalCite,
+        derived: {
+          method: `adopted = the run's ${parsed.total.row} less ${why}, which the General Appropriation Act did not enact${
+            laterCites.length > 0 ? ", plus the appropriations for the year made by later acts" : ""
+          }`,
+          inputs: [
+            totalCite,
+            ...parsed.departments.flatMap((d) => d.starred.map((m) => cite(m.row, m.page))),
+            ...laterCites,
+          ],
+        },
+      },
+    },
+    lines,
+  };
 }
 
 const total = (t: BudgetTable, basis: string): BudgetTotal => ({
@@ -774,7 +1053,7 @@ function proposed(ctx: PlaceContext, y: Year): BudgetSnapshot {
 
 function adopted(ctx: PlaceContext, y: Year): BudgetSnapshot {
   const label = enactedColumn(y.fy, y.enactedRun.header);
-  const general = readRun(ctx, y.enactedRun, label);
+  const general = adoptedRunTable(ctx, y, label);
   return {
     id: `fy${y.fy}-adopted`,
     fiscalYear: y.fy,
@@ -791,10 +1070,45 @@ function adopted(ctx: PlaceContext, y: Year): BudgetSnapshot {
             `The Governor approved ${y.act.bill} with line-item vetoes (the bill history reads "Line Item Veto"); the figures are the enacted run as the Office of the Budget published it.`,
           ]
         : []),
+      ...(y.notEnacted
+        ? [
+            `The run includes appropriations it marks "${y.notEnacted.footnote}": the General Appropriation Act did not enact them, so they are taken out of the department figures and the total, each of which is the run's printed figure less those appropriations (each such receipt lists its inputs).`,
+          ]
+        : []),
+      ...(y.later && y.later.length > 0
+        ? [
+            `Includes appropriations made in later acts (${y.later
+              .map(
+                (a) => `${a.bill}, the ${a.name}, ${a.act}, approved ${longDate(a.approved.date)}`,
+              )
+              .join(
+                "; ",
+              )}), each as its own line at the amount the act appropriates for ${fyLabel(y.fy)}.`,
+          ]
+        : []),
       ...y.enactedRun.notes,
     ],
   };
 }
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+const longDate = (iso: string) => {
+  const [yy, mm, dd] = iso.split("-").map(Number) as [number, number, number];
+  return `${MONTHS[mm - 1]} ${dd}, ${yy}`;
+};
 
 function events(ctx: PlaceContext, y: Year): BudgetEvent[] {
   const bill = (table: string, quote: string) => ({
@@ -836,6 +1150,23 @@ function events(ctx: PlaceContext, y: Year): BudgetEvent[] {
       status: "held",
       receipt: bill("Actions", y.act.approved.quote),
     }),
+    ...(y.later ?? []).map((a) =>
+      quotedEvent(ctx, {
+        kind: "adopted",
+        date: a.approved.date,
+        label: `Later act: the Governor approves ${a.bill}, the ${a.name} (${a.act}), with appropriations for ${fyLabel(y.fy)}`,
+        status: "held",
+        receipt: {
+          doc: a.page.id,
+          page: null,
+          pageLabel: "bill information and actions",
+          table: "Actions",
+          row: null,
+          column: null,
+          quote: a.approved.quote,
+        },
+      }),
+    ),
     quotedEvent(ctx, {
       kind: "fiscal_year_start",
       date: `${y.fy - 1}-07-01`,
@@ -881,6 +1212,10 @@ function documents(): DocumentSpec[] {
     if (y.proposedRun) add(y.proposedRun, OB, "pdf", y.fy);
     add(y.enactedRun, OB, "pdf", y.fy);
     add(y.act, LEGIS, "html", y.fy);
+    for (const a of y.later ?? []) {
+      add(a.text, LEGIS, "pdf", y.fy);
+      add(a.page, LEGIS, "html", y.fy);
+    }
   }
   return out;
 }
@@ -894,6 +1229,6 @@ export const PENNSYLVANIA: PlaceBudgetSpec = {
   census: {
     comparisons: [],
     unavailable:
-      "Census's latest year for Pennsylvania is fiscal 2024 (2023-24), and the comparison needs the adopted budget across all funds. Pennsylvania publishes the enacted budget only as General Fund state appropriations (the Office of the Budget's enacted tracking run, $44,974,425 thousand for 2023-24); the General Appropriation Act prints no totals and no enacted all-funds statement is published. The Governor's Executive Budget's all-funds operating budget is a proposal, so it is not compared.",
+      "Census's latest year for Pennsylvania is fiscal 2024 (2023-24), and the comparison needs the adopted budget across all funds. Pennsylvania publishes the enacted budget only as General Fund state appropriations (the Office of the Budget's enacted tracking runs); the General Appropriation Act prints no totals and no enacted all-funds statement is published. The Governor's Executive Budget's all-funds operating budget is a proposal, so it is not compared.",
   },
 };
