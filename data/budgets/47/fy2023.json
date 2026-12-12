@@ -1,0 +1,3079 @@
+{
+  "schemaVersion": 1,
+  "placeId": "47",
+  "placeName": "Tennessee",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "budget-fy2024",
+      "title": "The Budget, Fiscal Year 2023-2024: Recommended Budget (Budget Document, Volume 1)",
+      "publisher": "Tennessee Department of Finance and Administration",
+      "url": "https://www.tn.gov/content/dam/tn/finance/budget/documents/budget-archive/budget-documents/2024BudgetDocumentVol1.pdf",
+      "format": "pdf",
+      "sha256": "fa5d4cfaa7c194a63cd5eed9ec2fc34d22e7f4eb10b795f981aa34612c7cc552",
+      "bytes": 10503220,
+      "retrieved": "2026-12-12",
+      "pages": 571,
+      "sourceId": "budgets-47-budget-fy2024"
+    },
+    {
+      "id": "budget-fy2023",
+      "title": "The Budget, Fiscal Year 2022-2023: Recommended Budget (Budget Document, Volume 1)",
+      "publisher": "Tennessee Department of Finance and Administration",
+      "url": "https://www.tn.gov/content/dam/tn/finance/budget/documents/budget-archive/budget-documents/2023BudgetDocumentVol1.pdf",
+      "format": "pdf",
+      "sha256": "22eb3d6cfc5c180b5a40cba71ce58e528eb0dff9cc5de953f3f5260518d1f132",
+      "bytes": 10381168,
+      "retrieved": "2026-12-12",
+      "pages": 587,
+      "sourceId": "budgets-47-budget-fy2023"
+    },
+    {
+      "id": "release-2022-04-29",
+      "title": "Gov. Lee Passes Full ‘America At Its Best’ Agenda",
+      "publisher": "Office of the Governor of Tennessee",
+      "url": "https://www.tn.gov/governor/news/2022/4/29/gov--lee-passes-full--america-at-its-best--agenda.html",
+      "format": "html",
+      "sha256": "08c84383e20f83a12e48a17b2d6c4e7fd253333cacf0252bee901e588b79d050",
+      "bytes": 42642,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-47-release-2022-04-29"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2022-04",
+      "label": "The General Assembly passes the 2022-2023 budget (reported in the Governor's release of April 29, 2022 on the close of the session, without its day)",
+      "status": "held",
+      "receipt": {
+        "doc": "release-2022-04-29",
+        "page": null,
+        "pageLabel": "press release",
+        "table": "Gov. Lee Passes Full ‘America At Its Best’ Agenda",
+        "row": null,
+        "column": null,
+        "quote": "marked the close of the 2022 legislative session, which includes the passage of his $52.8 billion budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Governor's recommended budget (The Budget, Fiscal Year 2022-2023)",
+      "role": "budget_year",
+      "columnLabel": "Recommended 2022-2023",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "total-state-budget",
+          "basis": "Total State Budget: every program and funding source the Budget Document recommends (the General Fund and Education Fund programs, including lottery-funded education, Transportation, debt service, the capital outlay program, the Facilities Revolving Fund, and the state-shared taxes paid to cities and counties), from state appropriations, bonds, federal funds, and current services and other revenue (departmental revenue and higher education tuition and fees). Higher education's tuition and fees and agencies' own revenues are counted, and so are payments between state agencies that the paying agency budgets",
+          "value": {
+            "amount": 52523835700,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 52,
+              "pageLabel": "printed page A-22",
+              "table": "Comparison of Programs (by department)",
+              "row": "Total State Budget - All Programs",
+              "column": "Recommended 2022-2023"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-requirements",
+          "basis": "General Fund and Education Fund programs: appropriations from state revenues (state taxes, lottery proceeds and dedicated revenues), recurring and non-recurring, before the statement subtracts the expected overappropriation (reversions). Federal funds, departmental revenue and tuition are not in it, nor the capital outlay program, the Facilities Revolving Fund, debt service or the highway fund",
+          "value": {
+            "amount": 20741805300,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 41,
+              "pageLabel": "printed page A-11",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+              "row": "Total General Fund Requirements",
+              "column": "TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "departmental-state-appropriations",
+          "basis": "Appropriations from state revenues by department, recurring and non-recurring, as the Departmental Comparison totals them: the General Fund and Education Fund programs plus the capital outlay program's recurring appropriation and, in the books that list it, the Facilities Revolving Fund (the place file checks that the table's total equals Total General Fund Requirements plus those)",
+          "value": {
+            "amount": 20844298400,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 55,
+              "pageLabel": "printed page A-25",
+              "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+              "row": "Total",
+              "column": "2022-2023 Total Recommended: Total"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "state-revenue-estimate",
+          "basis": "Budgeted revenue estimate of state revenue: the taxes the Department of Revenue collects and the other state revenue (fees, assessments, interest) the budget year is estimated to bring in, in every fund it is distributed to (General Fund, Education Fund, Highway Fund, Debt Service Fund, and the cities' and counties' shares). Federal funds, departmental revenue and tuition are not in it. An estimate, not collections",
+          "value": {
+            "amount": 22182700000,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 95,
+              "pageLabel": "printed page A-65",
+              "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+              "row": "Total State Revenue",
+              "column": "Total Revenue"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "state-revenue-estimate-general-fund",
+          "basis": "Budgeted revenue estimate of the state revenue distributed to the General Fund (the Education Fund, which receives most of the sales tax, is separate). An estimate, not collections",
+          "value": {
+            "amount": 12024500000,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 95,
+              "pageLabel": "printed page A-65",
+              "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+              "row": "Total State Revenue",
+              "column": "General Fund"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "authorized-positions",
+          "basis": "Authorized positions (a count of full-time, part-time and seasonal positions the budget authorizes, not FTE): state agencies funded through the General Fund, the Department of Transportation, and higher education (the University of Tennessee and Board of Regents institutions, counted as full-time equivalents)",
+          "value": {
+            "amount": 74419,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 68,
+              "pageLabel": "printed page A-38",
+              "table": "Comparison of Authorized Positions, State Agencies and Higher Education",
+              "row": "Total Positions",
+              "column": "Recommended 2022-2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "total-state-budget",
+          "precision": 1,
+          "title": "Comparison of Programs (by department)",
+          "total": {
+            "amount": 52523835700,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 52,
+              "pageLabel": "printed page A-22",
+              "table": "Comparison of Programs (by department)",
+              "row": "Total State Budget - All Programs",
+              "column": "Recommended 2022-2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 58700900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Legislature",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "fiscal-review-committee",
+              "name": "Fiscal Review Committee",
+              "original": "Fiscal Review Committee",
+              "amount": 1834600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Fiscal Review Committee",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "court-system",
+              "name": "Court System",
+              "original": "Court System",
+              "amount": 176948200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Court System",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "attorney-general-and-reporter",
+              "name": "Attorney General and Reporter",
+              "original": "Attorney General and Reporter",
+              "amount": 58036800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Attorney General and Reporter",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "district-attorneys-general",
+              "name": "District Attorneys General",
+              "original": "District Attorneys General",
+              "amount": 158996300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "District Attorneys General",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 83194100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Secretary of State",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "district-public-defenders",
+              "name": "District Public Defenders",
+              "original": "District Public Defenders",
+              "amount": 72928300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "District Public Defenders",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "comptroller-of-the-treasury",
+              "name": "Comptroller of the Treasury",
+              "original": "Comptroller of the Treasury",
+              "amount": 123404600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Comptroller of the Treasury",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "post-conviction-defender",
+              "name": "Post-Conviction Defender",
+              "original": "Post-Conviction Defender",
+              "amount": 2928700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Post-Conviction Defender",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "treasury-department",
+              "name": "Treasury Department",
+              "original": "Treasury Department",
+              "amount": 60330500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Treasury Department",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "claims-and-compensation",
+              "name": "Claims and Compensation",
+              "original": "Claims and Compensation",
+              "amount": 107436700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 47,
+                "pageLabel": "printed page A-17",
+                "table": "Comparison of Programs (by department)",
+                "row": "Claims and Compensation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "executive-department",
+              "name": "Executive Department",
+              "original": "Executive Department",
+              "amount": 5920900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Executive Department",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "commissions",
+              "name": "Commissions",
+              "original": "Commissions",
+              "amount": 644837900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Commissions",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Finance and Administration (F&A)",
+              "amount": 695136200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Finance and Administration (F&A)",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "finance-and-administration-tenncare",
+              "name": "Finance and Administration, TennCare",
+              "original": "F&A, TennCare",
+              "amount": 13891504400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "F&A, TennCare",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 17658500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Human Resources",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 183240000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "General Services",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "veterans-services",
+              "name": "Veterans Services",
+              "original": "Veterans Services",
+              "amount": 19515000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Veterans Services",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "board-of-parole",
+              "name": "Board of Parole",
+              "original": "Board of Parole",
+              "amount": 9091700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 48,
+                "pageLabel": "printed page A-18",
+                "table": "Comparison of Programs (by department)",
+                "row": "Board of Parole",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 156634800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Agriculture",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "tourist-development",
+              "name": "Tourist Development",
+              "original": "Tourist Development",
+              "amount": 84677000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Tourist Development",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "environment-and-conservation",
+              "name": "Environment and Conservation",
+              "original": "Environment and Conservation",
+              "amount": 1903911900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Environment and Conservation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "wildlife-resources-agency",
+              "name": "Wildlife Resources Agency",
+              "original": "Wildlife Resources Agency",
+              "amount": 133586500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Wildlife Resources Agency",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "correction",
+              "name": "Correction",
+              "original": "Correction",
+              "amount": 1249747000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Correction",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "economic-and-community-development",
+              "name": "Economic and Community Development",
+              "original": "Economic and Community Development",
+              "amount": 437282500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Economic and Community Development",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "education-k-12",
+              "name": "Education (K-12)",
+              "original": "Education (K-12)",
+              "amount": 8429660600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 49,
+                "pageLabel": "printed page A-19",
+                "table": "Comparison of Programs (by department)",
+                "row": "Education (K-12)",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 5735537600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Higher Education",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 327728800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Commerce and Insurance",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 31305800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Financial Institutions",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "labor-and-workforce-development",
+              "name": "Labor and Workforce Development",
+              "original": "Labor and Workforce Development",
+              "amount": 247304700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Labor and Workforce Development",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "mental-health-and-substance-abuse-services",
+              "name": "Mental Health and Substance Abuse Services",
+              "original": "Mental Health and Substance Abuse Services",
+              "amount": 504846500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Mental Health and Substance Abuse Services",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "military",
+              "name": "Military",
+              "original": "Military",
+              "amount": 124606600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Military",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 941247400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Health",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "intellectual-and-developmental-disabilities",
+              "name": "Intellectual and Developmental Disabilities",
+              "original": "Intellectual and Developmental Disabilities",
+              "amount": 321788900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 50,
+                "pageLabel": "printed page A-20",
+                "table": "Comparison of Programs (by department)",
+                "row": "Intellectual and Developmental Disabilities",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 4445219000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Human Services",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 127606700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Revenue",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "tennessee-bureau-of-investigation",
+              "name": "Tennessee Bureau of Investigation",
+              "original": "Tennessee Bureau of Investigation",
+              "amount": 123148100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Tennessee Bureau of Investigation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "safety",
+              "name": "Safety",
+              "original": "Safety",
+              "amount": 483463400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Safety",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "finance-and-administration-strategic-health-care-programs",
+              "name": "Finance and Administration, Strategic Health-Care Programs",
+              "original": "F&A, Strategic Health-Care Programs",
+              "amount": 209529400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "F&A, Strategic Health-Care Programs",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "miscellaneous-appropriations",
+              "name": "Miscellaneous Appropriations",
+              "original": "Miscellaneous Appropriations",
+              "amount": 900066200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Miscellaneous Appropriations",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "other-post-employment-benefits-liability",
+              "name": "Other Post-Employment Benefits Liability",
+              "original": "Other Post-Employment Benefits Liability",
+              "amount": 72177800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Other Post-Employment Benefits Liability",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "emergency-and-contingency-fund",
+              "name": "Emergency and Contingency Fund",
+              "original": "Emergency and Contingency Fund",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "Emergency and Contingency Fund",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "state-building-commission",
+              "name": "State Building Commission",
+              "original": "State Building Commission",
+              "amount": 150000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 51,
+                "pageLabel": "printed page A-21",
+                "table": "Comparison of Programs (by department)",
+                "row": "State Building Commission",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "childrens-services",
+              "name": "Children's Services",
+              "original": "Children's Services",
+              "amount": 1119839500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Children's Services",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3188508200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Transportation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "debt-service-requirements",
+              "name": "Debt Service Requirements",
+              "original": "Debt Service Requirements",
+              "amount": 303428000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Debt Service Requirements",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "capital-outlay-program",
+              "name": "Capital Outlay Program",
+              "original": "Capital Outlay Program",
+              "amount": 3024579000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Capital Outlay Program",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "facilities-revolving-fund",
+              "name": "Facilities Revolving Fund",
+              "original": "Facilities Revolving Fund",
+              "amount": 162809500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Facilities Revolving Fund",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "cities-and-counties-state-shared-taxes",
+              "name": "Cities and Counties - State-Shared Taxes",
+              "original": "Cities & Counties - State Shared Taxes",
+              "amount": 1360800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 52,
+                "pageLabel": "printed page A-22",
+                "table": "Comparison of Programs (by department)",
+                "row": "Cities & Counties - State Shared Taxes",
+                "column": "Recommended 2022-2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-program",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "total-state-budget",
+          "precision": 1,
+          "title": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+          "total": {
+            "amount": 52523835700,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 38,
+              "pageLabel": "printed page A-8",
+              "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+              "row": "ALL PROGRAMS",
+              "column": "Recommended 2022-2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 44483711000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "General Fund",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 3188508200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "Department of Transportation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "debt-service-requirements",
+              "name": "Debt Service Requirements",
+              "original": "Debt Service Requirements",
+              "amount": 303428000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "Debt Service Requirements",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "capital-outlay-program",
+              "name": "Capital Outlay Program",
+              "original": "Capital Outlay Program",
+              "amount": 3024579000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "Capital Outlay Program",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "facilities-revolving-fund",
+              "name": "Facilities Revolving Fund",
+              "original": "Facilities Revolving Fund",
+              "amount": 162809500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "Facilities Revolving Fund",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "cities-and-counties-state-shared-taxes",
+              "name": "Cities and Counties - State-Shared Taxes",
+              "original": "Cities & Counties - State Shared Taxes",
+              "amount": 1360800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
+                "row": "Cities & Counties - State Shared Taxes",
+                "column": "Recommended 2022-2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-funding-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "total-state-budget",
+          "precision": 1,
+          "title": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+          "total": {
+            "amount": 52523835700,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 38,
+              "pageLabel": "printed page A-8",
+              "table": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+              "row": "TOTAL STATE BUDGET",
+              "column": "Recommended 2022-2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "appropriation",
+              "name": "Appropriation",
+              "original": "APPROPRIATION",
+              "amount": 26363305700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+                "row": "APPROPRIATION",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "bonds",
+              "name": "Bonds",
+              "original": "BONDS",
+              "amount": 83500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+                "row": "BONDS",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "FEDERAL",
+              "amount": 19769473900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+                "row": "FEDERAL",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "current-services-and-other",
+              "name": "Current Services and Other",
+              "original": "CURRENT SERVICES & OTHER",
+              "amount": 6307556100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 38,
+                "pageLabel": "printed page A-8",
+                "table": "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
+                "row": "CURRENT SERVICES & OTHER",
+                "column": "Recommended 2022-2023"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-recurrence",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-requirements",
+          "precision": 1,
+          "title": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+          "total": {
+            "amount": 20741805300,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 41,
+              "pageLabel": "printed page A-11",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+              "row": "Total General Fund Requirements",
+              "column": "TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "recurring",
+              "name": "Recurring",
+              "original": "RECURRING",
+              "amount": 17955769800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 41,
+                "pageLabel": "printed page A-11",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+                "row": "Total General Fund Requirements",
+                "column": "RECURRING"
+              }
+            },
+            {
+              "key": "non-recurring",
+              "name": "Non-recurring",
+              "original": "NON-RECURRING",
+              "amount": 2786035500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 41,
+                "pageLabel": "printed page A-11",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+                "row": "Total General Fund Requirements",
+                "column": "NON-RECURRING"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "departmental-state-appropriations",
+          "precision": 1,
+          "title": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+          "total": {
+            "amount": 20844298400,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 55,
+              "pageLabel": "printed page A-25",
+              "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+              "row": "Total",
+              "column": "2022-2023 Total Recommended: Total"
+            }
+          },
+          "lines": [
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 58563400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Legislature",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "fiscal-review-committee",
+              "name": "Fiscal Review Committee",
+              "original": "Fiscal Review Committee",
+              "amount": 1834600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Fiscal Review Committee",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "court-system",
+              "name": "Court System",
+              "original": "Court System",
+              "amount": 169714100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Court System",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "attorney-general-and-reporter",
+              "name": "Attorney General and Reporter",
+              "original": "Attorney General and Reporter",
+              "amount": 43706400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Attorney General and Reporter",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "district-attorneys-general",
+              "name": "District Attorneys General",
+              "original": "District Attorneys General",
+              "amount": 115681900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "District Attorneys General",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 40745600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Secretary of State",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "district-public-defenders",
+              "name": "District Public Defenders",
+              "original": "District Public Defenders",
+              "amount": 72352300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "District Public Defenders",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "comptroller-of-the-treasury",
+              "name": "Comptroller of the Treasury",
+              "original": "Comptroller of the Treasury",
+              "amount": 112724800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Comptroller of the Treasury",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "post-conviction-defender",
+              "name": "Post-Conviction Defender",
+              "original": "Post-Conviction Defender",
+              "amount": 2928700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Post-Conviction Defender",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "treasury-department",
+              "name": "Treasury Department",
+              "original": "Treasury Department",
+              "amount": 6340700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Treasury Department",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "claims-and-compensation",
+              "name": "Claims and Compensation",
+              "original": "Claims and Compensation",
+              "amount": 28397100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Claims and Compensation",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "executive-department",
+              "name": "Executive Department",
+              "original": "Executive Department",
+              "amount": 5920900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Executive Department",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "commissions",
+              "name": "Commissions",
+              "original": "Commissions",
+              "amount": 80962900,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Commissions",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "finance-and-administration",
+              "name": "Finance and Administration",
+              "original": "Finance and Administration (F&A)",
+              "amount": 201995200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Finance and Administration (F&A)",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "finance-and-administration-tenncare",
+              "name": "Finance and Administration, TennCare",
+              "original": "F&A - TennCare",
+              "amount": 4465158000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "F&A - TennCare",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 59185500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "General Services",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "veterans-services",
+              "name": "Veterans Services",
+              "original": "Veterans Services",
+              "amount": 18072100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Veterans Services",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "board-of-parole",
+              "name": "Board of Parole",
+              "original": "Board of Parole",
+              "amount": 9090700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Board of Parole",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 106311000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Agriculture",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "tourist-development",
+              "name": "Tourist Development",
+              "original": "Tourist Development",
+              "amount": 49384400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Tourist Development",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "environment-and-conservation",
+              "name": "Environment and Conservation",
+              "original": "Environment and Conservation",
+              "amount": 338569300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Environment and Conservation",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "wildlife-resources-agency",
+              "name": "Wildlife Resources Agency",
+              "original": "Wildlife Resources Agency",
+              "amount": 77156800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Wildlife Resources Agency",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "correction",
+              "name": "Correction",
+              "original": "Correction",
+              "amount": 1229060100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Correction",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "economic-and-community-development",
+              "name": "Economic and Community Development",
+              "original": "Economic and Community Development",
+              "amount": 178978200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 54,
+                "pageLabel": "printed page A-24",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Economic and Community Development",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "education-k-12",
+              "name": "Education (K-12)",
+              "original": "Education (K-12)",
+              "amount": 6435461400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Education (K-12)",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 2909088300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Higher Education",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 263154200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Commerce and Insurance",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "financial-institutions",
+              "name": "Financial Institutions",
+              "original": "Financial Institutions",
+              "amount": 31303400,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Financial Institutions",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "labor-and-workforce-development",
+              "name": "Labor and Workforce Development",
+              "original": "Labor and Workforce Development",
+              "amount": 60999300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Labor and Workforce Development",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "mental-health-and-substance-abuse-services",
+              "name": "Mental Health and Substance Abuse Services",
+              "original": "Mental Health and Substance Abuse Services",
+              "amount": 355843100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Mental Health and Substance Abuse Services",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "military",
+              "name": "Military",
+              "original": "Military",
+              "amount": 36977000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Military",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 253392100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Health",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "intellectual-and-developmental-disabilities",
+              "name": "Intellectual and Developmental Disabilities",
+              "original": "Intellectual and Developmental Disabilities",
+              "amount": 114301500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Intellectual and Developmental Disabilities",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Human Services",
+              "amount": 192588200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Human Services",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 92690600,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Revenue",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "tennessee-bureau-of-investigation",
+              "name": "Tennessee Bureau of Investigation",
+              "original": "Tennessee Bureau of Investigation",
+              "amount": 87872300,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Tennessee Bureau of Investigation",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "safety",
+              "name": "Safety",
+              "original": "Safety",
+              "amount": 404194700,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Safety",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "finance-and-administration-strategic-health-care-programs",
+              "name": "Finance and Administration, Strategic Health-Care Programs",
+              "original": "F&A - Strategic Health-Care Programs",
+              "amount": 54600100,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "F&A - Strategic Health-Care Programs",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "miscellaneous-appropriations",
+              "name": "Miscellaneous Appropriations",
+              "original": "Miscellaneous Appropriations",
+              "amount": 900066200,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Miscellaneous Appropriations",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "other-post-employment-benefits-liability",
+              "name": "Other Post-Employment Benefits Liability",
+              "original": "Other Post-Employment Benefits Liability",
+              "amount": 72177800,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Other Post-Employment Benefits Liability",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "emergency-and-contingency-fund",
+              "name": "Emergency and Contingency Fund",
+              "original": "Emergency and Contingency Fund",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Emergency and Contingency Fund",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "childrens-services",
+              "name": "Children's Services",
+              "original": "Children's Services",
+              "amount": 463951500,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Children's Services",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 629500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Transportation",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            },
+            {
+              "key": "facilities-revolving-fund",
+              "name": "Facilities Revolving Fund",
+              "original": "Facilities Revolving Fund",
+              "amount": 12302000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 55,
+                "pageLabel": "printed page A-25",
+                "table": "Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023",
+                "row": "Facilities Revolving Fund",
+                "column": "2022-2023 Total Recommended: Total"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "state-revenue-estimate",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+          "total": {
+            "amount": 22182700000,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 95,
+              "pageLabel": "printed page A-65",
+              "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+              "row": "Total State Revenue",
+              "column": "Total Revenue"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax *",
+              "amount": 12357700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Sales and Use Tax *",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "gasoline-tax",
+              "name": "Gasoline Tax",
+              "original": "Gasoline Tax",
+              "amount": 891100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gasoline Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "motor-fuel-tax",
+              "name": "Motor Fuel Tax",
+              "original": "Motor Fuel Tax",
+              "amount": 319300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Fuel Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "gasoline-inspection-tax",
+              "name": "Gasoline Inspection Tax",
+              "original": "Gasoline Inspection Tax",
+              "amount": 70400000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gasoline Inspection Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "motor-vehicle-registration-tax",
+              "name": "Motor Vehicle Registration Tax",
+              "original": "Motor Vehicle Registration Tax",
+              "amount": 363300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Vehicle Registration Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "privilege-tax",
+              "name": "Privilege Tax",
+              "original": "Privilege Tax",
+              "amount": 536600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Privilege Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "gross-receipts-tax-tva",
+              "name": "Gross Receipts Tax - TVA",
+              "original": "Gross Receipts Tax - TVA",
+              "amount": 344100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gross Receipts Tax - TVA",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "gross-receipts-tax-other",
+              "name": "Gross Receipts Tax - Other",
+              "original": "Gross Receipts Tax - Other",
+              "amount": 31300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gross Receipts Tax - Other",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 18100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Beer Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-tax",
+              "name": "Alcoholic Beverage Tax",
+              "original": "Alcoholic Beverage Tax",
+              "amount": 90200000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Alcoholic Beverage Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "franchise-tax",
+              "name": "Franchise Tax",
+              "original": "Franchise Tax",
+              "amount": 1390700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Franchise Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "excise-tax",
+              "name": "Excise Tax",
+              "original": "Excise Tax",
+              "amount": 2582600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Excise Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 231000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Tobacco Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "motor-vehicle-title-fees",
+              "name": "Motor Vehicle Title Fees",
+              "original": "Motor Vehicle Title Fees",
+              "amount": 24100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Vehicle Title Fees",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "mixed-drink-tax",
+              "name": "Mixed Drink Tax",
+              "original": "Mixed Drink Tax",
+              "amount": 146600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Mixed Drink Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "business-tax",
+              "name": "Business Tax",
+              "original": "Business Tax",
+              "amount": 257600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Business Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "severance-tax",
+              "name": "Severance Tax",
+              "original": "Severance Tax",
+              "amount": 500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Severance Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "coin-operated-amusement-tax",
+              "name": "Coin-operated Amusement Tax",
+              "original": "Coin-operated Amusement Tax",
+              "amount": 300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Coin-operated Amusement Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-commerce-and-insurance",
+              "name": "Dept. of Commerce and Insurance",
+              "original": "Dept. of Commerce and Insurance",
+              "amount": 1152100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Commerce and Insurance",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "e-911-emergency-communications",
+              "name": "E-911 Emergency Communications",
+              "original": "E-911 Emergency Communications",
+              "amount": 147100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "E-911 Emergency Communications",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-financial-institutions",
+              "name": "Dept. of Financial Institutions",
+              "original": "Dept. of Financial Institutions",
+              "amount": 31300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Financial Institutions",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "wildlife-resources-agency",
+              "name": "Wildlife Resources Agency",
+              "original": "Wildlife Resources Agency",
+              "amount": 76300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Wildlife Resources Agency",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-agriculture",
+              "name": "Dept. of Agriculture",
+              "original": "Dept. of Agriculture",
+              "amount": 15000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Agriculture",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "regulatory-board-fees",
+              "name": "Regulatory Board Fees",
+              "original": "Regulatory Board Fees",
+              "amount": 51700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Regulatory Board Fees",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "tennessee-public-utilities-commission",
+              "name": "Tennessee Public Utilities Commission",
+              "original": "Tennessee Public Utilities Commission",
+              "amount": 7300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Tennessee Public Utilities Commission",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 49500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Secretary of State",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-safety",
+              "name": "Dept. of Safety",
+              "original": "Dept. of Safety",
+              "amount": 49800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Safety",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-revenue",
+              "name": "Dept. of Revenue",
+              "original": "Dept. of Revenue",
+              "amount": 6900000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Revenue",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 3700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "State Treasurer",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-education",
+              "name": "Dept. of Education",
+              "original": "Dept. of Education",
+              "amount": 1700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Education",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-health",
+              "name": "Dept. of Health",
+              "original": "Dept. of Health",
+              "amount": 12500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Health",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "dept-of-environment-and-conservation",
+              "name": "Dept. of Environment and Conservation",
+              "original": "Dept. of Environment and Conservation",
+              "amount": 81600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Environment and Conservation",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Miscellaneous Revenue",
+              "amount": 74700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Miscellaneous Revenue",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "nursing-home-tax",
+              "name": "Nursing Home Tax",
+              "original": "Nursing Home Tax",
+              "amount": 146000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Nursing Home Tax",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "hospital-coverage-assessment",
+              "name": "Hospital Coverage Assessment",
+              "original": "Hospital Coverage Assessment",
+              "amount": 609300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Hospital Coverage Assessment",
+                "column": "Total Revenue"
+              }
+            },
+            {
+              "key": "ambulance-service-assessment",
+              "name": "Ambulance Service Assessment",
+              "original": "Ambulance Service Assessment",
+              "amount": 10700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Ambulance Service Assessment",
+                "column": "Total Revenue"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "state-revenue-estimate-general-fund",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+          "total": {
+            "amount": 12024500000,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 95,
+              "pageLabel": "printed page A-65",
+              "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+              "row": "Total State Revenue",
+              "column": "General Fund"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax *",
+              "amount": 4511900000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Sales and Use Tax *",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "gasoline-tax",
+              "name": "Gasoline Tax",
+              "original": "Gasoline Tax",
+              "amount": 12700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gasoline Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "motor-fuel-tax",
+              "name": "Motor Fuel Tax",
+              "original": "Motor Fuel Tax",
+              "amount": 2100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Fuel Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "gasoline-inspection-tax",
+              "name": "Gasoline Inspection Tax",
+              "original": "Gasoline Inspection Tax",
+              "amount": 20500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gasoline Inspection Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "motor-vehicle-registration-tax",
+              "name": "Motor Vehicle Registration Tax",
+              "original": "Motor Vehicle Registration Tax",
+              "amount": 60700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Vehicle Registration Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "privilege-tax",
+              "name": "Privilege Tax",
+              "original": "Privilege Tax",
+              "amount": 529100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Privilege Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "gross-receipts-tax-tva",
+              "name": "Gross Receipts Tax - TVA",
+              "original": "Gross Receipts Tax - TVA",
+              "amount": 189800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gross Receipts Tax - TVA",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "gross-receipts-tax-other",
+              "name": "Gross Receipts Tax - Other",
+              "original": "Gross Receipts Tax - Other",
+              "amount": 26100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Gross Receipts Tax - Other",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 12100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Beer Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "alcoholic-beverage-tax",
+              "name": "Alcoholic Beverage Tax",
+              "original": "Alcoholic Beverage Tax",
+              "amount": 74600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Alcoholic Beverage Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "franchise-tax",
+              "name": "Franchise Tax",
+              "original": "Franchise Tax",
+              "amount": 1372700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Franchise Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "excise-tax",
+              "name": "Excise Tax",
+              "original": "Excise Tax",
+              "amount": 2378400000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Excise Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 28800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Tobacco Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "motor-vehicle-title-fees",
+              "name": "Motor Vehicle Title Fees",
+              "original": "Motor Vehicle Title Fees",
+              "amount": 21400000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Motor Vehicle Title Fees",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "business-tax",
+              "name": "Business Tax",
+              "original": "Business Tax",
+              "amount": 257600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Business Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "severance-tax",
+              "name": "Severance Tax",
+              "original": "Severance Tax",
+              "amount": 200000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Severance Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "coin-operated-amusement-tax",
+              "name": "Coin-operated Amusement Tax",
+              "original": "Coin-operated Amusement Tax",
+              "amount": 300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Coin-operated Amusement Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-commerce-and-insurance",
+              "name": "Dept. of Commerce and Insurance",
+              "original": "Dept. of Commerce and Insurance",
+              "amount": 1152100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Commerce and Insurance",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "e-911-emergency-communications",
+              "name": "E-911 Emergency Communications",
+              "original": "E-911 Emergency Communications",
+              "amount": 147100000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "E-911 Emergency Communications",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-financial-institutions",
+              "name": "Dept. of Financial Institutions",
+              "original": "Dept. of Financial Institutions",
+              "amount": 31300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Financial Institutions",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "wildlife-resources-agency",
+              "name": "Wildlife Resources Agency",
+              "original": "Wildlife Resources Agency",
+              "amount": 76300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Wildlife Resources Agency",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-agriculture",
+              "name": "Dept. of Agriculture",
+              "original": "Dept. of Agriculture",
+              "amount": 15000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Agriculture",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "regulatory-board-fees",
+              "name": "Regulatory Board Fees",
+              "original": "Regulatory Board Fees",
+              "amount": 51700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Regulatory Board Fees",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "tennessee-public-utilities-commission",
+              "name": "Tennessee Public Utilities Commission",
+              "original": "Tennessee Public Utilities Commission",
+              "amount": 7300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Tennessee Public Utilities Commission",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 49500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Secretary of State",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-safety",
+              "name": "Dept. of Safety",
+              "original": "Dept. of Safety",
+              "amount": 49800000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Safety",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-revenue",
+              "name": "Dept. of Revenue",
+              "original": "Dept. of Revenue",
+              "amount": 6900000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Revenue",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 3700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "State Treasurer",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-health",
+              "name": "Dept. of Health",
+              "original": "Dept. of Health",
+              "amount": 12500000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Health",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "dept-of-environment-and-conservation",
+              "name": "Dept. of Environment and Conservation",
+              "original": "Dept. of Environment and Conservation",
+              "amount": 81600000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Dept. of Environment and Conservation",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous Revenue",
+              "original": "Miscellaneous Revenue",
+              "amount": 74700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Miscellaneous Revenue",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "nursing-home-tax",
+              "name": "Nursing Home Tax",
+              "original": "Nursing Home Tax",
+              "amount": 146000000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Nursing Home Tax",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "hospital-coverage-assessment",
+              "name": "Hospital Coverage Assessment",
+              "original": "Hospital Coverage Assessment",
+              "amount": 609300000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Hospital Coverage Assessment",
+                "column": "General Fund"
+              }
+            },
+            {
+              "key": "ambulance-service-assessment",
+              "name": "Ambulance Service Assessment",
+              "original": "Ambulance Service Assessment",
+              "amount": 10700000,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 95,
+                "pageLabel": "printed page A-65",
+                "table": "Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)",
+                "row": "Ambulance Service Assessment",
+                "column": "General Fund"
+              }
+            }
+          ]
+        },
+        {
+          "id": "authorized-positions-by-category",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "authorized-positions",
+          "precision": 1,
+          "title": "Comparison of Authorized Positions, State Agencies and Higher Education",
+          "total": {
+            "amount": 74419,
+            "receipt": {
+              "doc": "budget-fy2023",
+              "page": 68,
+              "pageLabel": "printed page A-38",
+              "table": "Comparison of Authorized Positions, State Agencies and Higher Education",
+              "row": "Total Positions",
+              "column": "Recommended 2022-2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 42742,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 68,
+                "pageLabel": "printed page A-38",
+                "table": "Comparison of Authorized Positions, State Agencies and Higher Education",
+                "row": "General Fund",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 4521,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 68,
+                "pageLabel": "printed page A-38",
+                "table": "Comparison of Authorized Positions, State Agencies and Higher Education",
+                "row": "Department of Transportation",
+                "column": "Recommended 2022-2023"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Total Positions",
+              "amount": 27156,
+              "receipt": {
+                "doc": "budget-fy2023",
+                "page": 68,
+                "pageLabel": "printed page A-38",
+                "table": "Comparison of Authorized Positions, State Agencies and Higher Education",
+                "row": "Total Positions",
+                "column": "Recommended 2022-2023"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The budget year's \"Recommended 2022-2023\" columns of the Budget Document (Volume 1), as the Governor presented it to the General Assembly. The book's Actual and Estimated columns are not read, nor the Administration Amendment the Governor later filed to revise the recommendation.",
+        "All funds is the Total State Budget ($52,523,835,700). Tennessee's own \"General Fund\" in that table also holds federal funds, departmental revenue and tuition; the general fund figures here are appropriations from state revenues instead: the General Fund and Education Fund programs' requirements ($20,741,805,300), and the Departmental Comparison by department ($20,844,298,400), which adds the capital outlay program's recurring appropriation and, where listed, the Facilities Revolving Fund.",
+        "Revenue is the budget's revenue estimate for 2022-2023 (Distribution of Estimated Revenue by Fund): state taxes and other state revenue, by source, in all funds and in the General Fund. It is an estimate, not collections, and leaves out federal funds and departmental revenue.",
+        "Positions are authorized positions, a ceiling the budget sets (full-time, part-time and seasonal positions of state agencies, and higher education's full-time equivalents), not a count of FTE."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Enacted budget as restated in the 2023-2024 Budget Document (2022 Appropriations Act - Work Program)",
+      "role": "prior_year_restated",
+      "columnLabel": "2022 Appropriations Act - Work Program",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-requirements",
+          "basis": "General Fund and Education Fund programs: appropriations from state revenues (state taxes, lottery proceeds and dedicated revenues), recurring and non-recurring, before the statement subtracts the expected overappropriation (reversions). Federal funds, departmental revenue and tuition are not in it, nor the capital outlay program, the Facilities Revolving Fund, debt service or the highway fund",
+          "value": {
+            "amount": 20676378431,
+            "receipt": {
+              "doc": "budget-fy2024",
+              "page": 40,
+              "pageLabel": "printed page A-10",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+              "row": "2022 Appropriations Act - Work Program",
+              "column": "2022 Appropriations Act - Work Program: TOTAL"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-recurrence",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-requirements",
+          "precision": 1,
+          "title": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+          "total": {
+            "amount": 20676378431,
+            "receipt": {
+              "doc": "budget-fy2024",
+              "page": 40,
+              "pageLabel": "printed page A-10",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+              "row": "2022 Appropriations Act - Work Program",
+              "column": "2022 Appropriations Act - Work Program: TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "recurring",
+              "name": "Recurring",
+              "original": "RECURRING",
+              "amount": 17948328031,
+              "receipt": {
+                "doc": "budget-fy2024",
+                "page": 40,
+                "pageLabel": "printed page A-10",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+                "row": "2022 Appropriations Act - Work Program",
+                "column": "2022 Appropriations Act - Work Program: RECURRING"
+              }
+            },
+            {
+              "key": "non-recurring",
+              "name": "Non-recurring",
+              "original": "NON-RECURRING",
+              "amount": 2728050400,
+              "receipt": {
+                "doc": "budget-fy2024",
+                "page": 40,
+                "pageLabel": "printed page A-10",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023",
+                "row": "2022 Appropriations Act - Work Program",
+                "column": "2022 Appropriations Act - Work Program: NON-RECURRING"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Enacted budget as restated in the 2023-2024 Budget Document: the General Appropriations Act for 2022-2023 as the Department of Finance and Administration's work program records it, in the next Budget Document's statement for the year under way (row \"2022 Appropriations Act - Work Program\"). The act itself is published by the General Assembly (capitol.tn.gov, whose robots.txt disallows all but a few named crawlers) and the Secretary of State (publications.tnsosfiles.com, HTTP 403 to this pipeline), so it is not read; F&A publishes no separate book of the enacted budget.",
+        "General Fund and Education Fund programs only, on the same basis as the proposal's Total General Fund Requirements. F&A's Division of Budget prepares the work program \"by adjusting the proposed Budget to reflect final legislative action on the appropriations act\" (Budget Document, Finance and Administration program statement). The statement's next rows, which bring the year to its Total General Fund Requirements, are left out (supplemental appropriations and adjustments of dedicated funds): \"2022 Appropriations Act - Dedicated Funds\" -$24,518,000 and \"2023 Supplemental Appropriations - Dedicated Funds\" $2,470,300 and \"2023 Supplemental Appropriations - General Fund\" $392,977,600.",
+        "Vetoes: \"Before signing the Appropriations Act, the Governor may veto or reduce any specific appropriation, subject to legislative override\" (Budget Document, \"The Budget Process\"). The work program reflects final action on the act, so a sustained veto is already out of this figure and nothing is subtracted.",
+        "No adopted all-funds, department, revenue or position figures are recorded: the next book's columns for the year under way (\"Estimated\", and the Departmental Comparison's \"Appropriation\") include the supplemental appropriations it recommends."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-spending-all-funds-by-department",
+      "description": "fy2023-proposed: the 49 lines of \"Comparison of Programs (by department)\" add up to its stated total of 52,523,835,700 (within the book's rounding, 25)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-all-funds-by-department",
+      "description": "fy2023-proposed: the total of \"Comparison of Programs (by department)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-spending-all-funds-by-program",
+      "description": "fy2023-proposed: the 6 lines of \"Total State Budget, Comparison of Programs and Revenue Sources: I. Programs\" add up to its stated total of 52,523,835,700 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-all-funds-by-program",
+      "description": "fy2023-proposed: the total of \"Total State Budget, Comparison of Programs and Revenue Sources: I. Programs\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-spending-all-funds-by-funding-source",
+      "description": "fy2023-proposed: the 4 lines of \"Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources\" add up to its stated total of 52,523,835,700 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-all-funds-by-funding-source",
+      "description": "fy2023-proposed: the total of \"Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-spending-general-fund-by-recurrence",
+      "description": "fy2023-proposed: the 2 lines of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023\" add up to its stated total of 20,741,805,300 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-general-fund-by-recurrence",
+      "description": "fy2023-proposed: the total of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the 44 lines of \"Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023\" add up to its stated total of 20,844,298,400 (within the book's rounding, 22.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-general-fund-by-department",
+      "description": "fy2023-proposed: the total of \"Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years 2021-2022 and 2022-2023\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-all-funds-by-source",
+      "description": "fy2023-proposed: the 36 lines of \"Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)\" add up to its stated total of 22,182,700,000 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-all-funds-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the 34 lines of \"Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)\" add up to its stated total of 12,024,500,000 (within the book's rounding, 17.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-revenue-general-fund-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Distribution of Estimated Revenue by Fund, Fiscal Year 2022-2023)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-authorized-positions-by-category",
+      "description": "fy2023-proposed: the 3 lines of \"Comparison of Authorized Positions, State Agencies and Higher Education\" add up to its stated total of 74,419 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-authorized-positions-by-category",
+      "description": "fy2023-proposed: the total of \"Comparison of Authorized Positions, State Agencies and Higher Education\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-revenue",
+      "description": "fy2023-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-general-fund-by-recurrence",
+      "description": "fy2023-adopted: the 2 lines of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023\" add up to its stated total of 20,676,378,431 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-general-fund-by-recurrence",
+      "description": "fy2023-adopted: the total of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2022-2023\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Tennessee budgets one year at a time. The Governor's recommendation is the Budget Document (Volume 1) published by the Department of Finance and Administration; the General Assembly enacts the General Appropriations Act at the end of its spring session."
+  ]
+}

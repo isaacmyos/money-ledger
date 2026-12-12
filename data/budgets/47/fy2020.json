@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "placeId": "47",
+  "placeName": "Tennessee",
+  "cycle": "fy2020",
+  "cycleLabel": "Fiscal year 2020 (July 1, 2019 to June 30, 2020)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "budget-fy2021",
+      "title": "The Budget, Fiscal Year 2020-2021: Recommended Budget (Budget Document, Volume 1)",
+      "publisher": "Tennessee Department of Finance and Administration",
+      "url": "https://www.tn.gov/content/dam/tn/finance/budget/documents/budget-archive/budget-documents/2021BudgetDocumentVol1.pdf",
+      "format": "pdf",
+      "sha256": "faf007f11d6a73370969a5a8856120cb5bfba363f48033931bdcb91101b503b5",
+      "bytes": 10909175,
+      "retrieved": "2026-12-12",
+      "pages": 561,
+      "sourceId": "budgets-47-budget-fy2021"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2020-adopted",
+      "fiscalYear": 2020,
+      "stage": "adopted",
+      "stageLabel": "Enacted budget as restated in the 2020-2021 Budget Document (2019 Appropriation Act - Work Program)",
+      "role": "prior_year_restated",
+      "columnLabel": "2019 Appropriation Act - Work Program",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-requirements",
+          "basis": "General Fund and Education Fund programs: appropriations from state revenues (state taxes, lottery proceeds and dedicated revenues), recurring and non-recurring, before the statement subtracts the expected overappropriation (reversions). Federal funds, departmental revenue and tuition are not in it, nor the capital outlay program, the Facilities Revolving Fund, debt service or the highway fund",
+          "value": {
+            "amount": 15790441550,
+            "receipt": {
+              "doc": "budget-fy2021",
+              "page": 42,
+              "pageLabel": "printed page A-10",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020",
+              "row": "2019 Appropriation Act - Work Program",
+              "column": "2019 Appropriation Act - Work Program: TOTAL"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-recurrence",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-requirements",
+          "precision": 1,
+          "title": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020",
+          "total": {
+            "amount": 15790441550,
+            "receipt": {
+              "doc": "budget-fy2021",
+              "page": 42,
+              "pageLabel": "printed page A-10",
+              "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020",
+              "row": "2019 Appropriation Act - Work Program",
+              "column": "2019 Appropriation Act - Work Program: TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "recurring",
+              "name": "Recurring",
+              "original": "RECURRING",
+              "amount": 14772386050,
+              "receipt": {
+                "doc": "budget-fy2021",
+                "page": 42,
+                "pageLabel": "printed page A-10",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020",
+                "row": "2019 Appropriation Act - Work Program",
+                "column": "2019 Appropriation Act - Work Program: RECURRING"
+              }
+            },
+            {
+              "key": "non-recurring",
+              "name": "Non-recurring",
+              "original": "NON-RECURRING",
+              "amount": 1018055500,
+              "receipt": {
+                "doc": "budget-fy2021",
+                "page": 42,
+                "pageLabel": "printed page A-10",
+                "table": "General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020",
+                "row": "2019 Appropriation Act - Work Program",
+                "column": "2019 Appropriation Act - Work Program: NON-RECURRING"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Enacted budget as restated in the 2020-2021 Budget Document: the General Appropriations Act for 2019-2020 as the Department of Finance and Administration's work program records it, in the next Budget Document's statement for the year under way (row \"2019 Appropriation Act - Work Program\"). The act itself is published by the General Assembly (capitol.tn.gov, whose robots.txt disallows all but a few named crawlers) and the Secretary of State (publications.tnsosfiles.com, HTTP 403 to this pipeline), so it is not read; F&A publishes no separate book of the enacted budget.",
+        "General Fund and Education Fund programs only, on the same basis as the proposal's Total General Fund Requirements. F&A's Division of Budget prepares the work program \"by adjusting the proposed Budget to reflect final legislative action on the appropriations act\" (Budget Document, Finance and Administration program statement). The statement's next rows, which bring the year to its Total General Fund Requirements, are left out (supplemental appropriations and adjustments of dedicated funds): \"2019 Appropriation Act - Dedicated Funds\" $17,494,900 and \"2020 Supplemental Appropriations - General Fund\" $74,183,300.",
+        "Vetoes: \"Before signing the Appropriations Act, the Governor may veto or reduce any specific appropriation, subject to legislative override\" (Budget Document, \"The Budget Process\"). The work program reflects final action on the act, so a sustained veto is already out of this figure and nothing is subtracted.",
+        "No adopted all-funds, department, revenue or position figures are recorded: the next book's columns for the year under way (\"Estimated\", and the Departmental Comparison's \"Appropriation\") include the supplemental appropriations it recommends."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2020-adopted-spending-general-fund-by-recurrence",
+      "description": "fy2020-adopted: the 2 lines of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020\" add up to its stated total of 15,790,441,550 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-general-fund-by-recurrence",
+      "description": "fy2020-adopted: the total of \"General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year 2019-2020\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2020-adopted",
+      "description": "fy2020-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2020-adopted",
+      "description": "fy2020-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Tennessee budgets one year at a time. The Governor's recommendation is the Budget Document (Volume 1) published by the Department of Finance and Administration; the General Assembly enacts the General Appropriations Act at the end of its spring session.",
+    "The 2019-2020 recommended budget is not read; only its adoption, as restated in the next book."
+  ]
+}

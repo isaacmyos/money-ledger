@@ -49,6 +49,7 @@ import { IDAHO } from "../id/16.ts";
 import { IOWA } from "../ia/19.ts";
 import { FRESNO } from "../fresno/0627000.ts";
 import { SOUTH_CAROLINA } from "../sc/45.ts";
+import { TENNESSEE } from "../tn/47.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -99,4 +100,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   IOWA,
   FRESNO,
   SOUTH_CAROLINA,
+  TENNESSEE,
 ];
