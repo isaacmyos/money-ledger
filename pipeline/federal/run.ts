@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Source } from "../../schema/types.ts";
+import { validateSources } from "../../schema/validate.ts";
 import {
   buildPlace,
   buildPlaceFile,
@@ -22,6 +23,7 @@ import {
   MTS_DATASET_PAGE,
   PLACE_FILE,
   RAW_CACHE_DIR,
+  SOURCES_FILE,
   TERMS,
 } from "./config.ts";
 import { type FetchContext, parseApiPage, recordedGet } from "./fetcher.ts";
@@ -243,8 +245,8 @@ async function main(): Promise<void> {
   writeIfChanged(join(FEDERAL_DIR, "summary.json"), json(summary));
   writeIfChanged(join(FEDERAL_DIR, "ytd.json"), json(ytd));
   writeIfChanged(
-    join(FEDERAL_DIR, "sources.json"),
-    json(sources.sort((a, b) => a.id.localeCompare(b.id))),
+    SOURCES_FILE,
+    json(validateSources(sources.sort((a, b) => a.id.localeCompare(b.id)))),
   );
   for (const file of functionFiles)
     writeIfChanged(join(FEDERAL_DIR, `functions-${file.fiscalYear}.json`), json(file));

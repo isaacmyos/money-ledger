@@ -1,5 +1,6 @@
 import {
   type Amount,
+  type FederalFunction,
   type FinanceRecord,
   type Place,
   type RevenueSource,
@@ -41,7 +42,7 @@ function assertReconciles(table: Table9): void {
 const NOTES = [
   "Outlays are net outlays, after offsetting receipts, which is the basis of the official budget totals. Gross outlays are larger.",
   "Receipts are net of refunds. Social insurance receipts include payroll taxes, unemployment insurance taxes and federal employee retirement contributions.",
-  "Federal spending is not split into the state and local function list. Net interest is shown as interest on debt (it is net of interest the government earns, so smaller than gross interest paid) and General Government as government administration; every other federal function is in 'other'. Treasury's full breakdown is in data/federal/functions-<year>.json.",
+  "Federal spending is not split into the state and local function list. Net interest is shown as interest on debt (it is net of interest the government earns, so smaller than gross interest paid) and General Government as government administration; every other federal function is in 'other'. Treasury's own 19 functions are in spending.byFederalFunction and data/federal/functions-<year>.json.",
   "Functions marked 'not reported' are not separate lines in the Monthly Treasury Statement; their amounts are inside 'other'.",
   "Debt outstanding is debt held by the public at September 30, not total public debt, which also counts what the government owes its own trust funds.",
   "Whole dollars. Where rounding would leave parts a dollar or two off their total, the difference is assigned to the parts rounded furthest the wrong way.",
@@ -102,6 +103,18 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
       note: `As of ${input.debt.recordDate}`,
     },
   };
+  const federalFunctions = Object.fromEntries(
+    OUTLAY_LINES.map((line, index): [FederalFunction, Amount] => [
+      line.federalFunction,
+      value(outlayDollars[index]!),
+    ]),
+  ) as Record<FederalFunction, Amount>;
+  for (const line of OUTLAY_LINES) {
+    receipts[`spending.byFederalFunction.${line.federalFunction}`] = {
+      sourceId: mts,
+      items: [line.code],
+    };
+  }
   for (const [source, codes] of Object.entries(revenueCodes)) {
     receipts[`revenue.bySource.${source}`] = { sourceId: mts, items: codes };
   }
@@ -115,8 +128,13 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
     fiscalYear,
     basis: "treasury_mts",
     revenue: { total: value(centsToDollars(table9.receiptsTotal.fytdCents)), bySource },
-    spending: { total: value(centsToDollars(table9.outlaysTotal.fytdCents)), byFunction },
+    spending: {
+      total: value(centsToDollars(table9.outlaysTotal.fytdCents)),
+      byFunction,
+      byFederalFunction: federalFunctions,
+    },
     debtOutstanding: value(input.debt.dollars),
+    debtKind: "held_by_public",
     receipts,
     notes: NOTES,
   };

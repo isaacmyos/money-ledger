@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { type Amount, type PlaceFile } from "../../schema/types.ts";
+import { FEDERAL_FUNCTIONS, type Amount, type PlaceFile } from "../../schema/types.ts";
+import {
+  validateFederalFunctions,
+  validateFederalSummary,
+  validateFederalYtd,
+} from "../../schema/federal.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
 import { OUTLAY_LINES, RECEIPT_LINES } from "../../pipeline/federal/mapping.ts";
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../pipeline/federal/types.ts";
@@ -148,5 +153,38 @@ describe("year to date", () => {
       expect(sum(year.receiptsBySource.map((line) => line.amount))).toBe(year.total.receipts);
       expect(sum(year.outlaysByFunction.map((line) => line.amount))).toBe(year.total.outlays);
     }
+  });
+});
+
+describe("federal breakdown and file schemas", () => {
+  it("marks every federal record as debt held by the public", () => {
+    for (const record of placeFile.records) expect(record.debtKind).toBe("held_by_public");
+  });
+
+  it("has every Treasury function in byFederalFunction, summing exactly to spending.total", () => {
+    for (const record of placeFile.records) {
+      const byFederal = record.spending.byFederalFunction;
+      expect(byFederal).toBeDefined();
+      expect(Object.keys(byFederal ?? {}).sort()).toEqual([...FEDERAL_FUNCTIONS].sort());
+      const total = record.spending.total;
+      expect(total.kind).toBe("value");
+      expect(sum(dollars(Object.values(byFederal ?? {})))).toBe(
+        total.kind === "value" ? total.amount : NaN,
+      );
+      expect(dollars(Object.values(byFederal ?? {}))).toHaveLength(FEDERAL_FUNCTIONS.length);
+    }
+  });
+
+  it("maps every Treasury outlay line to a distinct federal function", () => {
+    expect(OUTLAY_LINES.map((line) => line.federalFunction).sort()).toEqual(
+      [...FEDERAL_FUNCTIONS].sort(),
+    );
+  });
+
+  it("passes the strict file validators", () => {
+    expect(() => validateFederalSummary(summary)).not.toThrow();
+    expect(() => validateFederalYtd(ytd)).not.toThrow();
+    for (const file of functionFiles) expect(() => validateFederalFunctions(file)).not.toThrow();
+    expect(() => validateFederalSummary({ ...summary, extra: 1 })).toThrow(/invalid/);
   });
 });
