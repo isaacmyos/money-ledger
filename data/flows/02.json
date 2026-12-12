@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "placeId": "02",
+  "placeKind": "state",
+  "name": "Alaska",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 737270 },
+  "byType": {
+    "grants": 8323775186,
+    "direct_payments": 6084467869,
+    "loans": 118836715,
+    "contracts": 3853458639,
+    "other_financial_assistance": 68194885,
+    "total": 18448733294
+  },
+  "perPerson": {
+    "grants": 11290,
+    "direct_payments": 8252.7,
+    "loans": 161.18,
+    "contracts": 5226.66,
+    "other_financial_assistance": 92.5,
+    "total": 25023.04
+  },
+  "grants": {
+    "total": 8323775186,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 3082001685 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 1634659341 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 1161562226 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 504521429 },
+        { "code": "ED", "name": "Department of Education", "amount": 392939207 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 372357158 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 271651314 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 227837290
+        },
+        { "code": "DENALI", "name": "Denali Commission", "amount": 177858559 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 136849176 }
+      ],
+      "other": 361537801,
+      "total": 8323775186
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "93.778", "name": "Grants to States for Medicaid", "amount": 2486793360 },
+        { "code": "20.205", "name": "Highway Planning and Construction", "amount": 1029526698 },
+        {
+          "code": "11.035",
+          "name": "Broadband Equity, Access, and Deployment Program",
+          "amount": 1012139672
+        },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 354247647
+        },
+        { "code": "90.100", "name": "Denali Commission Program", "amount": 177858559 },
+        { "code": "14.867", "name": "Indian Housing Block Grants", "amount": 170984953 },
+        {
+          "code": "66.616",
+          "name": "Environmental and Climate Justice Community Change Grants Program",
+          "amount": 151107772
+        },
+        { "code": "81.255", "name": "Clean Energy Demonstrations", "amount": 131357507 },
+        { "code": "93.423", "name": "1332 State Innovation Waivers", "amount": 118431812 },
+        {
+          "code": "10.855",
+          "name": "Distance Learning and Telemedicine Grants",
+          "amount": 118277622
+        },
+        { "code": "84.041", "name": "Impact Aid", "amount": 108988628 },
+        { "code": "66.046", "name": "Climate Pollution Reduction Grants", "amount": 100119849 },
+        { "code": "81.041", "name": "State Energy Program", "amount": 83166184 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 77992669 },
+        { "code": "20.525", "name": "State of Good Repair Grants Program", "amount": 74790952 }
+      ],
+      "other": 2127991302,
+      "total": 8323775186
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 6177333663,
+        "local_government": 287352402,
+        "tribal_government": 765250328,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 1093838793
+      },
+      "total": 8323775186,
+      "stateGovernmentShare": 0.7421,
+      "localGovernmentShare": 0.0345,
+      "memoPublicHigherEducation": 137608119
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months."
+  ]
+}

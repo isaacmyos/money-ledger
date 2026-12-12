@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "placeId": "56",
+  "placeKind": "state",
+  "name": "Wyoming",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 588753 },
+  "byType": {
+    "grants": 2035887726,
+    "direct_payments": 4417636829,
+    "loans": 9134234,
+    "contracts": 496874361,
+    "other_financial_assistance": 32307353,
+    "total": 6991840503
+  },
+  "perPerson": {
+    "grants": 3457.97,
+    "direct_payments": 7503.38,
+    "loans": 15.51,
+    "contracts": 843.94,
+    "other_financial_assistance": 54.87,
+    "total": 11875.68
+  },
+  "grants": {
+    "total": 2035887726,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 665313163 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 566321328 },
+        { "code": "ED", "name": "Department of Education", "amount": 165867560 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 154160580 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 118274935 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 89999420 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 81469330 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 42283992 },
+        { "code": "DOL", "name": "Department of Labor", "amount": 30324125 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 25788767 }
+      ],
+      "other": 96084526,
+      "total": 2035887726
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "93.778", "name": "Grants to States for Medicaid", "amount": 481291732 },
+        { "code": "20.205", "name": "Highway Planning and Construction", "amount": 467849995 },
+        { "code": "81.041", "name": "State Energy Program", "amount": 75456704 },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 68916015
+        },
+        {
+          "code": "15.077",
+          "name": "Rehabilitation, Reconstruction, or Replacement of Carey Act Dams",
+          "amount": 65000000
+        },
+        { "code": "66.468", "name": "Drinking Water State Revolving Fund", "amount": 63936000 },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 46410843
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 39319361 },
+        { "code": "11.040", "name": "Distressed Area Recompete Pilot Program", "amount": 36145440 },
+        { "code": "10.555", "name": "National School Lunch Program", "amount": 32473062 },
+        { "code": "15.252", "name": "Abandoned Mine Land Reclamation (AMLR)", "amount": 30598111 },
+        { "code": "93.600", "name": "Head Start", "amount": 29624728 },
+        {
+          "code": "66.442",
+          "name": "Water Infrastructure Improvements for the Nation Small and Underserved Communities Emerging Contaminants Grant Program",
+          "amount": 28968000
+        },
+        {
+          "code": "12.401",
+          "name": "National Guard Military Operations and Maintenance (O&M) Projects",
+          "amount": 23994553
+        },
+        {
+          "code": "15.611",
+          "name": "Wildlife Restoration and Basic Hunter Education and Safety",
+          "amount": 21329953
+        }
+      ],
+      "other": 524573229,
+      "total": 2035887726
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 1649844179,
+        "local_government": 189622293,
+        "tribal_government": 24261143,
+        "territory_government": 0,
+        "regional_organization": 0,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 172160111
+      },
+      "total": 2035887726,
+      "stateGovernmentShare": 0.8104,
+      "localGovernmentShare": 0.0931,
+      "memoPublicHigherEducation": 52334995
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months."
+  ]
+}

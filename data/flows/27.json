@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "placeId": "27",
+  "placeKind": "state",
+  "name": "Minnesota",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 5830405 },
+  "byType": {
+    "grants": 21422922596,
+    "direct_payments": 217343882410,
+    "loans": -35363649,
+    "contracts": 2488685737,
+    "other_financial_assistance": 916652255,
+    "total": 242136779349
+  },
+  "perPerson": {
+    "grants": 3674.35,
+    "direct_payments": 37277.66,
+    "loans": -6.07,
+    "contracts": 426.85,
+    "other_financial_assistance": 157.22,
+    "total": 41530.01
+  },
+  "grants": {
+    "total": 21422922596,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 14648404078 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 2005312214 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 1705198513 },
+        { "code": "ED", "name": "Department of Education", "amount": 680756023 },
+        { "code": "DOC", "name": "Department of Commerce", "amount": 675271670 },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 532037658 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 274500686
+        },
+        { "code": "DOE", "name": "Department of Energy", "amount": 214217516 },
+        { "code": "DOD", "name": "Department of Defense", "amount": 131690719 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 100236007 }
+      ],
+      "other": 455297512,
+      "total": 21422922596
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "93.778", "name": "Grants to States for Medicaid", "amount": 12129194852 },
+        { "code": "20.205", "name": "Highway Planning and Construction", "amount": 1088938151 },
+        { "code": "10.758", "name": "Affordable Rural Cooperative", "amount": 976107137 },
+        {
+          "code": "11.035",
+          "name": "Broadband Equity, Access, and Deployment Program",
+          "amount": 646839368
+        },
+        { "code": "10.555", "name": "National School Lunch Program", "amount": 316705914 },
+        {
+          "code": "20.106",
+          "name": "Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs",
+          "amount": 271976173
+        },
+        {
+          "code": "93.558",
+          "name": "Temporary Assistance for Needy Families",
+          "amount": 262446625
+        },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 231776409 },
+        {
+          "code": "20.500",
+          "name": "Federal Transit Capital Investment Grants",
+          "amount": 219264565
+        },
+        { "code": "66.046", "name": "Climate Pollution Reduction Grants", "amount": 204994966 },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 187188224
+        },
+        { "code": "20.507", "name": "Federal Transit Formula Grants", "amount": 180166237 },
+        { "code": "93.423", "name": "1332 State Innovation Waivers", "amount": 179338912 },
+        { "code": "93.600", "name": "Head Start", "amount": 173623216 },
+        { "code": "93.563", "name": "Child Support Enforcement", "amount": 139975386 }
+      ],
+      "other": 4214386461,
+      "total": 21422922596
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 17710507332,
+        "local_government": 859067374,
+        "tribal_government": 166257208,
+        "territory_government": 0,
+        "regional_organization": 210000,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 2686880682
+      },
+      "total": 21422922596,
+      "stateGovernmentShare": 0.8267,
+      "localGovernmentShare": 0.0401,
+      "memoPublicHigherEducation": 558227687
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months."
+  ]
+}

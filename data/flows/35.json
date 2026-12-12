@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "placeId": "35",
+  "placeKind": "state",
+  "name": "New Mexico",
+  "fiscalYear": 2025,
+  "period": { "start": "2024-10-01", "end": "2025-09-30" },
+  "population": { "year": 2025, "value": 2125498 },
+  "byType": {
+    "grants": 12646653167,
+    "direct_payments": 15175612719,
+    "loans": 33991356,
+    "contracts": 13488226773,
+    "other_financial_assistance": 117837297,
+    "total": 41462321312
+  },
+  "perPerson": {
+    "grants": 5949.97,
+    "direct_payments": 7139.79,
+    "loans": 15.99,
+    "contracts": 6345.91,
+    "other_financial_assistance": 55.44,
+    "total": 19507.11
+  },
+  "grants": {
+    "total": 12646653167,
+    "byAgency": {
+      "rows": [
+        { "code": "HHS", "name": "Department of Health and Human Services", "amount": 9185851774 },
+        { "code": "DOT", "name": "Department of Transportation", "amount": 982552759 },
+        { "code": "USDA", "name": "Department of Agriculture", "amount": 631325592 },
+        { "code": "ED", "name": "Department of Education", "amount": 552424251 },
+        { "code": "DHS", "name": "Department of Homeland Security", "amount": 294384839 },
+        {
+          "code": "HUD",
+          "name": "Department of Housing and Urban Development",
+          "amount": 215894004
+        },
+        { "code": "EPA", "name": "Environmental Protection Agency", "amount": 187326312 },
+        { "code": "DOI", "name": "Department of the Interior", "amount": 179685300 },
+        { "code": "DOE", "name": "Department of Energy", "amount": 124061554 },
+        { "code": "DOL", "name": "Department of Labor", "amount": 88912557 }
+      ],
+      "other": 204234225,
+      "total": 12646653167
+    },
+    "byProgram": {
+      "rows": [
+        { "code": "93.778", "name": "Grants to States for Medicaid", "amount": 8222732988 },
+        { "code": "20.205", "name": "Highway Planning and Construction", "amount": 721335708 },
+        { "code": "10.555", "name": "National School Lunch Program", "amount": 282657477 },
+        {
+          "code": "97.036",
+          "name": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+          "amount": 265261453
+        },
+        {
+          "code": "84.010",
+          "name": "Title I Grants to Local Educational Agencies",
+          "amount": 148195361
+        },
+        {
+          "code": "14.228",
+          "name": "Community Development Block Grants/State's program and Non-Entitlement Grants in Hawaii",
+          "amount": 142759399
+        },
+        {
+          "code": "93.558",
+          "name": "Temporary Assistance for Needy Families",
+          "amount": 124636944
+        },
+        { "code": "93.767", "name": "Children's Health Insurance Program", "amount": 115668825 },
+        { "code": "84.027", "name": "Special Education Grants to States", "amount": 108938331 },
+        { "code": "84.041", "name": "Impact Aid", "amount": 106823952 },
+        { "code": "93.600", "name": "Head Start", "amount": 104938172 },
+        { "code": "93.224", "name": "Health Center Program", "amount": 77307729 },
+        {
+          "code": "15.514",
+          "name": "Reclamation States Emergency Drought Relief",
+          "amount": 77000000
+        },
+        { "code": "93.575", "name": "Child Care and Development Block Grant", "amount": 76918618 },
+        {
+          "code": "10.557",
+          "name": "WIC Special Supplemental Nutrition Program for Women, Infants, and Children ",
+          "amount": 60352791
+        }
+      ],
+      "other": 2011125419,
+      "total": 12646653167
+    },
+    "byRecipientType": {
+      "rows": {
+        "state_government": 11245334376,
+        "local_government": 292239239,
+        "tribal_government": 281453855,
+        "territory_government": 0,
+        "regional_organization": 932421,
+        "authorities_and_commissions": 0,
+        "all_other_recipients": 826693276
+      },
+      "total": 12646653167,
+      "stateGovernmentShare": 0.8892,
+      "localGovernmentShare": 0.0231,
+      "memoPublicHigherEducation": 264954956
+    }
+  },
+  "sourceIds": [
+    "usaspending-geography-fy2025",
+    "usaspending-category-fy2025",
+    "census-popest-2025-state"
+  ],
+  "notes": [
+    "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
+    "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
+    "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
+    "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
+    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
+    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months."
+  ]
+}
