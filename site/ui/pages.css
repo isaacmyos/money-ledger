@@ -582,10 +582,18 @@
   padding-bottom: var(--space-48);
 }
 
-/* Compact legends beside the answer: two columns of small rows. */
+/* Compact legends beside the answer: small rows, one column where two would wrap each label
+   onto three or four lines (phones, and the narrow aside on wide screens); two columns only when
+   the aside spans a tablet's full width. */
 .first-aside .legend {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-16);
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-24);
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .first-aside .legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .first-aside .legend-row {

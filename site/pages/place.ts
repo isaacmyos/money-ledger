@@ -421,7 +421,11 @@ function trend(c: Context): string {
     id: "trend",
     title: "How it has changed",
     intro: `Fiscal ${first} to ${c.latest.fiscalYear}. Charts and changes are adjusted for inflation; the cards' totals are each year's actual dollars, and the change in actual dollars is a tap away.`,
-    body: `<div class="cards">${totalsCard(c, "spending")}${totalsCard(c, "revenue")}</div>${columns(chart("spending"), chart("revenue"))}`,
+    // Each total sits over its own chart, so the two columns line up and read as two stories.
+    body: columns(
+      `${totalsCard(c, "spending")}${chart("spending")}`,
+      `${totalsCard(c, "revenue")}${chart("revenue")}`,
+    ),
   });
 }
 
