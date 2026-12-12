@@ -13,6 +13,7 @@ import { renderStyleguide } from "./ui/styleguide.ts";
 import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
 import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
 import { renderTransparency } from "./pages/transparency.ts";
+import { finishSite } from "./seo/index.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
@@ -127,8 +128,10 @@ async function build(): Promise<void> {
     if (seen.has(p.path)) throw new Error(`Two pages share the path "/${p.path}/"`);
     seen.add(p.path);
   }
-  const pages = await Promise.all(rendered.map(writePage));
-  for (const extra of extraFiles(data)) {
+  // Link previews, sitemap, robots.txt, manifest, icons and the 404 page.
+  const finished = await finishSite(rendered, data, STATIC);
+  const pages = await Promise.all(finished.pages.map(writePage));
+  for (const extra of [...extraFiles(data), ...finished.files]) {
     await mkdir(dirname(join(DIST, extra.path)), { recursive: true });
     await writeFile(join(DIST, extra.path), extra.body);
   }
@@ -139,7 +142,10 @@ async function build(): Promise<void> {
   );
 
   const ms = performance.now() - started;
-  console.log(`Built ${pages.length} pages in ${(ms / 1000).toFixed(2)} s`);
+  const { rendered: drawn, cached } = finished.images;
+  console.log(
+    `Built ${pages.length} pages in ${(ms / 1000).toFixed(2)} s (preview images: ${drawn} drawn, ${cached} cached)`,
+  );
   if (ms > BUILD_TARGET_MS) {
     console.warn(`Warning: build took longer than the ${BUILD_TARGET_MS / 1000} s target`);
   }

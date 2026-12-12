@@ -10,6 +10,10 @@ const types: Record<string, string> = {
   ".js": "text/javascript",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".txt": "text/plain",
+  ".xml": "application/xml",
+  ".webmanifest": "application/manifest+json",
 };
 
 createServer(async (req, res) => {
@@ -26,10 +30,12 @@ createServer(async (req, res) => {
     res.writeHead(200, {
       "content-type": types[extname(file)] ?? "application/octet-stream",
       "content-security-policy":
-        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'",
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'",
     });
     res.end(body);
   } catch {
-    res.writeHead(404).end("Not found");
+    // Like Vercel: an unknown address gets the site's own 404 page.
+    const body = await readFile(join(root, "404.html")).catch(() => Buffer.from("Not found"));
+    res.writeHead(404, { "content-type": types[".html"] as string }).end(body);
   }
 }).listen(4173);

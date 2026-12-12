@@ -1,0 +1,32 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+
+describe("README", () => {
+  it("lists a source for every publisher in data/sources and points to files that exist", () => {
+    const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+    const dir = join(ROOT, "data", "sources");
+    const publishers = new Set<string>();
+    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+      const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as { name: string }[];
+      for (const s of sources) publishers.add(s.name.split(",")[0] ?? s.name);
+    }
+    for (const name of publishers) {
+      const short = name
+        .replace(/\(.*\)/, "")
+        .replace("US ", "")
+        .trim();
+      expect(readme.includes(short), `README sources table lacks "${short}"`).toBe(true);
+    }
+    for (const rel of readme.matchAll(
+      /\]\(((?:docs|data|site|CONTRIBUTING|LICENSE|SECURITY)[^)#]*)\)/g,
+    )) {
+      const target = rel[1] ?? "";
+      expect(() => readFileSync(join(ROOT, target.replace(/\/$/, "")), "utf8"), target).not.toThrow(
+        /ENOENT/,
+      );
+    }
+  });
+});

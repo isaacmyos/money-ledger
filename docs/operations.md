@@ -43,3 +43,17 @@ Requests carry `MoneyLedgerBot/1.0 (+https://github.com/isaacmyos/money-ledger)`
 - Common causes: the source changed its format (fix the pipeline), a reconciliation total no longer matches the source's published total (do not loosen the test; find out why), a rate limit or outage (re-run later), or a prettier or lint failure on regenerated files.
 - Fix on a normal branch through a pull request to `main`, then re-run the workflow. `data-refresh-failed` can be deleted once it is no longer needed.
 - Retrieved raw files are not committed (`data/raw/` is ignored); their sha256 values live in `data/raw-manifests/`.
+
+## Launching: letting search engines in
+
+The site is closed to search engines until launch. Two things say so: the `X-Robots-Tag: noindex, nofollow` header in `vercel.json`, and `LAUNCHED = false` in `site/seo/config.ts`, which makes `robots.txt` disallow everything and adds a `noindex` meta tag to every page.
+
+To launch:
+
+1. Set the production address in `SITE_URL` (`site/seo/config.ts`, or the `SITE_URL` environment variable at build time). It defaults to `https://money-ledger.vercel.app`; canonical links, link previews and `sitemap.xml` all use it.
+2. Set `LAUNCHED = true` in `site/seo/config.ts`. `robots.txt` then allows everything and names `sitemap.xml`, and the `noindex` meta tag goes away.
+3. Delete the `X-Robots-Tag` header entry from `vercel.json`.
+4. Build, then check `dist/robots.txt`, one page's `<head>` and the response headers of the deployed site (`curl -I`).
+5. Submit `/sitemap.xml` in the search engines' webmaster tools.
+
+`tests/site/seo.test.ts` follows the constant, so it needs no change.

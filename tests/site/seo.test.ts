@@ -1,0 +1,133 @@
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { loadSiteData } from "../../site/load.ts";
+import type { SiteData } from "../../site/pages/data.ts";
+import { deriveIndex } from "../../site/pages/index-data.ts";
+import { renderSite } from "../../site/pages/site.ts";
+import { LAUNCHED, SITE_URL } from "../../site/seo/config.ts";
+import { finishSite, type Finished } from "../../site/seo/index.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const MAX_IMAGE_BYTES = 150 * 1024;
+let data: SiteData;
+let rendered: ReturnType<typeof renderSite>;
+let done: Finished;
+
+beforeAll(async () => {
+  data = await loadSiteData(join(ROOT, "data"));
+  rendered = renderSite(data, deriveIndex(data.places));
+  done = await finishSite(rendered, data, join(ROOT, "site", "static"));
+}, 60_000);
+
+const html = (path: string): string => {
+  const found = done.pages.find((p) => p.path === path);
+  if (found === undefined) throw new Error(`No page at /${path}/`);
+  return found.html;
+};
+const meta = (page: string, attr: "name" | "property", key: string): string | undefined =>
+  new RegExp(`<meta ${attr}="${key}" content="([^"]*)">`).exec(page)?.[1];
+
+describe("link-preview tags", () => {
+  for (const path of ["", "mn", "mn/minneapolis", "federal", "methods", "compare/ia-mn"]) {
+    it(`/${path}/ has a title, description, canonical URL, Open Graph and Twitter tags`, () => {
+      const page = html(path);
+      const url = `${SITE_URL}/${path === "" ? "" : `${path}/`}`;
+      expect(page).toContain(`<link rel="canonical" href="${url}">`);
+      expect(page.split("</head>")[0]?.match(/<title>/g)).toHaveLength(1);
+      expect(meta(page, "name", "description")).toBeTruthy();
+      expect(meta(page, "property", "og:url")).toBe(url);
+      expect(meta(page, "property", "og:title")).toBeTruthy();
+      expect(meta(page, "property", "og:description")).toBe(meta(page, "name", "description"));
+      expect(meta(page, "property", "og:image")).toMatch(
+        new RegExp(`^${SITE_URL}/og/[a-z0-9-]+\\.png$`),
+      );
+      expect(meta(page, "property", "og:image:width")).toBe("1200");
+      expect(meta(page, "property", "og:image:height")).toBe("630");
+      expect(meta(page, "name", "twitter:card")).toBe("summary_large_image");
+      expect(meta(page, "name", "twitter:image")).toBe(meta(page, "property", "og:image"));
+    });
+  }
+
+  it("keeps pages noindex until launch, like the header in vercel.json", () => {
+    expect(html("mn").includes('<meta name="robots" content="noindex, nofollow">')).toBe(!LAUNCHED);
+  });
+
+  it("gives every page exactly one icon link to the SVG, and the manifest", () => {
+    for (const p of done.pages) {
+      expect(p.html.match(/<link rel="icon" href="\/favicon\.svg"/g), p.path).toHaveLength(1);
+      expect(p.html, p.path).toContain('<link rel="manifest" href="/manifest.webmanifest">');
+    }
+  });
+});
+
+describe("preview images", () => {
+  const files = (): Map<string, Buffer | string> =>
+    new Map(done.files.map((f) => [f.path, f.body]));
+
+  it("exist for every page's og:image, as PNGs under 150 KB", () => {
+    const byPath = files();
+    for (const p of done.pages) {
+      const src = /property="og:image" content="[^"]*?\/(og\/[^"]+)"/.exec(p.html)?.[1];
+      const body = src === undefined ? undefined : byPath.get(src);
+      expect(Buffer.isBuffer(body), `/${p.path}/ -> ${src}`).toBe(true);
+      const png = body as Buffer;
+      expect(png.subarray(1, 4).toString(), src).toBe("PNG");
+      expect(png.readUInt32BE(16), src).toBe(1200);
+      expect(png.readUInt32BE(20), src).toBe(630);
+      expect(png.length, src).toBeLessThan(MAX_IMAGE_BYTES);
+    }
+  });
+
+  it("has a card for the home, federal, transparency, every state and every city", () => {
+    const keys = new Set(done.files.map((f) => f.path));
+    for (const key of ["home", "federal"]) expect(keys.has(`og/${key}.png`), key).toBe(true);
+    for (const f of data.places)
+      expect(keys.has(`og/${f.place.slug.replace(/\//g, "-")}.png`), f.place.slug).toBe(true);
+  });
+});
+
+describe("sitemap.xml and robots.txt", () => {
+  const body = (name: string): string =>
+    String(done.files.find((f) => f.path === name)?.body ?? "");
+
+  it("is well-formed and lists every page once, with the data date as lastmod", () => {
+    const xml = body("sitemap.xml");
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns=')).toBe(true);
+    expect(xml.trimEnd().endsWith("</urlset>")).toBe(true);
+    const entries = [
+      ...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g),
+    ];
+    expect(entries.length).toBe((xml.match(/<url>/g) ?? []).length);
+    const locs = entries.map((e) => e[1]);
+    expect(new Set(locs).size).toBe(locs.length);
+    const expected = rendered.map((p) => `${SITE_URL}/${p.path === "" ? "" : `${p.path}/`}`);
+    expect([...locs].sort()).toEqual([...expected].sort());
+    for (const e of entries) expect(e[2]).toBe(data.updated);
+    expect(data.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("disallows everything while LAUNCHED is false", () => {
+    const robots = body("robots.txt");
+    if (LAUNCHED) expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+    else expect(robots).toBe("User-agent: *\nDisallow: /\n");
+  });
+});
+
+describe("404 page and manifest", () => {
+  it("is written as 404.html with a search form and popular places", () => {
+    const page = String(done.files.find((f) => f.path === "404.html")?.body);
+    expect(page).toContain('action="/places/"');
+    expect(page).toContain('href="/federal/"');
+    expect(page).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(page).not.toContain('rel="canonical"');
+  });
+
+  it("has a manifest whose icons are all built", () => {
+    const manifest = JSON.parse(
+      String(done.files.find((f) => f.path === "manifest.webmanifest")?.body),
+    ) as { icons: { src: string }[] };
+    const paths = new Set(done.files.map((f) => `/${f.path}`));
+    for (const i of manifest.icons)
+      expect(paths.has(i.src) || i.src === "/favicon.svg", i.src).toBe(true);
+  });
+});

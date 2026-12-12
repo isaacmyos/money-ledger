@@ -1,28 +1,63 @@
 # Money Ledger
 
-A nonpartisan site showing how the federal government, every US state and the big cities raise and spend public money, with a source receipt for every number. See [docs/PROJECT.md](docs/PROJECT.md) for what we are building and why, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organized.
+Money Ledger is a nonpartisan record of how the federal government, every US state and the largest cities raise and spend public money. Every number links to the official source it came from, with the table, year and retrieval date.
 
-## Quick start
+![Minnesota's page: spending per resident, what it is made of, and the source for each figure](docs/screenshots/pages/minnesota-1280-top.png)
+
+## Sources
+
+All data comes from official sources. Each source's record (URL, year, retrieval date, SHA-256 of the file we read, and reuse terms) is in [`data/sources/`](data/sources/).
+
+| Source                                                                                                                                    | What we use it for                                       | Terms                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Census Bureau, Annual Survey of State and Local Government Finances](https://www.census.gov/programs-surveys/gov-finances.html)          | State, local and city revenue, spending and debt         | Public domain                                                                       |
+| [Census Bureau, Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html)                           | State-government totals and fiscal-year dates            | Public domain                                                                       |
+| [Census Bureau, Census of Governments](https://www.census.gov/programs-surveys/cog.html)                                                  | Which governments exist in each city                     | Public domain                                                                       |
+| [Census Bureau, Population Estimates](https://www.census.gov/programs-surveys/popest.html)                                                | Residents, for per-person figures                        | Public domain                                                                       |
+| [Census Bureau, Cartographic Boundary Files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html) | State outlines for maps                                  | Public domain                                                                       |
+| [Treasury, Monthly Treasury Statement](https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/)                              | Federal revenue and spending                             | Public domain                                                                       |
+| [Treasury, Monthly Statement of the Public Debt](https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/)                 | Federal debt                                             | Public domain                                                                       |
+| [USAspending.gov](https://www.usaspending.gov/)                                                                                           | Federal awards by place of performance                   | Public domain                                                                       |
+| [Federal Audit Clearinghouse](https://app.fac.gov/dissemination/search/)                                                                  | Single audits, for the transparency checks               | Public domain                                                                       |
+| [Bureau of Labor Statistics, CPI](https://www.bls.gov/cpi/)                                                                               | Inflation adjustment                                     | Public domain                                                                       |
+| [Council of the District of Columbia, D.C. Code](https://code.dccouncil.gov/)                                                             | How the District's finances are classified               | Public domain (government edict, as recorded in the source)                         |
+| [The Volcker Alliance, Truth and Integrity in State Budgeting](https://www.volckeralliance.org/)                                          | Budget-practice indicators, in the transparency findings | Not a US government work: cited with attribution, results restated in our own words |
+
+## How the numbers are checked
+
+- **Reconciliation tests.** Pipeline totals must equal the totals the source publishes, to the dollar after unit conversion, or the build fails. See `tests/*/reconciliation.test.ts`.
+- **Independent review.** A reviewer who did not build the pipeline recomputed figures from the raw files with their own scripts. Findings, evidence and what was fixed are in [`docs/review/`](docs/review/2026-12-review.md); spot checks for each dataset are in `docs/*-spotchecks.md`.
+- **Missing is never zero.** A figure a government didn't report is shown as not reported. Mistakes are logged on the site's corrections page.
+
+## Run it
 
 Requires Node 22.
 
 ```sh
 npm ci            # install
 npm run build     # build the static site into dist/
-npm test          # unit tests
-npm run check     # types, lint, format check
-npm run e2e       # Playwright smoke and accessibility tests (uses /usr/bin/google-chrome locally)
+npm test          # unit and reconciliation tests
+npm run check     # types, lint, format
+npm run e2e       # Playwright: accessibility, keyboard, CSP (uses /usr/bin/google-chrome locally)
 ```
 
-## Refreshing data
+Serve `dist/` with any static file server. To refresh data, run `npm run pipeline:census`, `pipeline:federal`, `pipeline:flows`, `pipeline:prices` or `pipeline:geo`; a scheduled workflow does this too ([`docs/operations.md`](docs/operations.md)). Link-preview images are drawn at build time and cached in `node_modules/.cache/`. Set `SITE_URL` to build for another domain.
 
-```sh
-npm run pipeline:census
-npm run pipeline:federal
-```
+## Layout
 
-Pipelines write validated JSON to `data/`. The build reads only data that passes `schema/validate.ts`.
+| Folder           | Holds                                                                |
+| ---------------- | -------------------------------------------------------------------- |
+| `pipeline/`      | Downloaders and converters, one folder per source                    |
+| `data/`          | Validated JSON the site reads, and raw-file manifests with checksums |
+| `schema/`        | Types and validation: the contract between pipeline and site         |
+| `site/`          | The static build, page templates and the design system (`site/ui/`)  |
+| `tests/`, `e2e/` | Unit, reconciliation, page and browser tests                         |
+| `docs/`          | Project goals, architecture, methods, spot checks and reviews        |
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first. Found a wrong number? Open an issue with the page and the source you compared it with. Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE). Data: works of the US government are in the public domain, and the sources above record their terms. The exceptions are the Volcker Alliance report (copyrighted by its publisher; we cite it and restate results in our own words) and the D.C. Code (recorded as public domain as a government edict; check the Council's terms before reusing it). The Inter typeface in `site/static/fonts/` is under the SIL Open Font License 1.1 (see `OFL.txt` there).
