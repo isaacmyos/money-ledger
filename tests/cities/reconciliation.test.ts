@@ -90,9 +90,11 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
     c,
     file: validatePlaceFile(readJson(`data/places/${c.id}.json`)) as PlaceFile,
   }));
-  const directories = new Map(SERIES_YEARS.map((y) => [y, directoryOf(y)]));
+  // Vitest collects skipped suites too, so read the raw files only when they're cached.
+  const years = rawCached ? SERIES_YEARS : [];
+  const directories = new Map(years.map((y) => [y, directoryOf(y)]));
   const items = new Map<number, UnitItems>();
-  for (const y of SERIES_YEARS) {
+  for (const y of years) {
     const wanted = new Set(
       files.flatMap(({ file }) =>
         file.records.map(provenance).flatMap((p) => (p.survey === y ? [p.id] : [])),
