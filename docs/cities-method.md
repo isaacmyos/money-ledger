@@ -1,6 +1,6 @@
 # Cities: list, sources, basis and judgment calls
 
-How `pipeline/cities/` builds `data/places/<id>.json` for 64 cities, `data/cities.json` (the list, with the reason for each city) and `data/sources/cities.json`. Run it with `npx tsx pipeline/cities/run.ts` (add `--offline` to use only cached raw files).
+How `pipeline/cities/` builds `data/places/<id>.json` for 64 cities, with one record for each Census survey year 2012-2024, `data/cities.json` (the list, with the reason for each city) and `data/sources/cities.json`. Run it with `npx tsx pipeline/cities/run.ts` (add `--offline` to use only cached raw files).
 
 ## The list
 
@@ -11,8 +11,8 @@ How `pipeline/cities/` builds `data/places/<id>.json` for 64 cities, `data/citie
 
 ## Finances
 
-- **Source:** Census Annual Survey of State and Local Government Finances, Individual Unit File: `Fin_PID_<year>.txt` (directory) and `<year>FinEstDAT_*.txt` (items, thousands of dollars). Each city uses the newest survey year that includes its government, trying 2024, then 2023, then 2022. All 64 are in 2024.
-- **Matching a city to its government:** the city-type (type 2) government in the city's state whose FIPS place code is the city's (or, for a balance, the balance's). Exactly one must match.
+- **Source:** Census Annual Survey of State and Local Government Finances, Individual Unit File for every survey year 2012-2024: the directory (`Fin_GID_<year>.txt` for 2012-2016, `Fin_PID_<year>.txt` from 2017) and `<year>FinEstDAT_*.txt` (items, thousands of dollars). Each city has one record per survey year (below, "Every survey year"). The list (`data/cities.json`) names the newest survey year that includes the city's government, trying 2024, then 2023, then 2022; all 64 are in 2024, and "who runs what" comes from that year.
+- **Matching a city to its government:** each survey year, the city-type (type 2) government whose FIPS state is the city's and whose FIPS place code is the city's (or, for a balance, the balance's). Exactly one must match, and it must then pass the identity checks below.
 - **Fiscal year:** Census's survey year 2024 covers fiscal years ending July 1, 2023 through June 30, 2024. Each record's `fiscalYear` is the year the city's fiscal year actually ends: 2024 for June-year cities, 2023 for the 25 cities whose fiscal year ends between July and December (Minneapolis, Chicago, Dallas and others). The directory doesn't give the year a fiscal year ends: per Census's 2024 technical documentation (record layout items 11 and 12), positions 141-144 are the fiscal year's ending month and day and positions 145-146 are the survey year, so Minneapolis's "123124" is "1231" (December 31) followed by "24" (survey 2024), not December 31, 2024. Minneapolis's 2024 Census sales and franchise taxes equal its 2023 ACFR to the thousand, which confirms the rule. The rule is now checked for every fiscal-year-end month among the cities (below). Each record's first note states the exact end date.
 
 ## Fiscal year: verified for every end month (December 2026, review finding I3)
@@ -58,7 +58,21 @@ Notes:
 - **Totals** are computed with Census's letter rules (general revenue: T, B, C, D, U and current charges; general expenditure: direct general spending plus payments to other governments), independently of the field lists, so a code left out of every field, or put in two, breaks the sum. Parts add up to totals exactly; no remainder is needed because every figure is a sum of the same items.
 - **Missing, zero, not applicable, outside basis:** Census lists only non-zero items, so a field with none is usually a real zero (Minneapolis's income tax). The exception is a field the city plainly didn't report, which is `not_reported` by the rule below. A spending function for a service the city doesn't provide itself, with no items and nothing the year before, is `not_applicable`. Utility, transit and insurance trust fields are `outside_basis`.
 - **Debt** is Census's total debt outstanding (44T + 49U + 64V), which includes debt of utilities and transit systems the city runs, while revenue and spending leave them out. Census's debt items aren't split by purpose (T is private-purpose, U all other long-term, V short-term), and interest on utility debt (I91-I94) gives no principal, so utility debt can't be separated honestly. Instead every city page says the debt includes utility debt and, from the city's own Census record, which utilities it runs (Austin: water and electric; Los Angeles: water, electric and transit), and that debt per resident isn't comparable between cities that run utilities and cities that don't. The site doesn't rank or compare cities by debt.
-- **Population:** same year as the record, from the same vintage 2025 file.
+- **Population:** same year as the record: Census's 2010-2020 intercensal city and town estimates (`sub-est2020int.csv`) for 2011-2019, and the vintage 2025 file for 2020 on. For consolidated city-counties, the county's population from the same files, as before.
+
+## Every survey year, 2012-2024 (December 2026)
+
+Each city file holds 13 records, one per Census survey year, oldest first. Coverage: all 64 cities are in all 13 years (832 of 832 city-years), including the sample years (2013-2016, 2018-2021, 2023-2024): the 64 are large enough that Census surveys them every year. No record is missing.
+
+- **A year without the city** would be a record whose every figure is `not_reported`, with a note saying Census's file for that year has no record for the government (`buildMissingRecord` in `record.ts`), never zero. It isn't used today. In a Census of Governments year (2012, 2017, 2022) a missing city fails the run, because those years cover every government.
+- **Census changed its ID scheme in 2017.** 2012-2016 IDs are 14 characters and number the states 01-51 alphabetically (Minnesota is 24, Hawaii 12), with Census's own county-area codes; from 2017 they are 12 characters and start with the FIPS state. Huntsville is `01204500100000` through 2016 and `012089207520` from 2017. So a city is never followed by its ID: it is found each year by its FIPS state and place code, which the 2012-2016 directory carries in separate fields. Within each scheme every city keeps one ID (tested). The pitfall is real: before 2017 an ID starting with 27 is Montana, not Minnesota, and an ID starting with 17 is Kansas, not Illinois; `17207200400000` is "MINNEAPOLIS CITY" in Ottawa County, Kansas.
+- **Identity, every year** (`identity.ts`, run and `tests/cities/reconciliation.test.ts`): the government's name must equal its 2024 name, its county must equal its 2024 county (or a recorded earlier name: "Anchorage City and Borough" before 2017; "Fairfield" for Bridgeport before 2017, before Connecticut's planning regions), and the population Census's directory gives must be within 15% of the Census estimate for the year it names, for the place, the balance or the counties a city-county serves (the directory uses one or another). The largest gap in any year is 9.7% (Charleston, WV). A test shows Minneapolis, Kansas fails all three.
+- **One broken directory line.** Census's 2018 and 2019 directories print a Kansas school district (WSU Campus of Applied Sciences and Technology, `205173224962` in 2017) with an 11-digit ID. It has no items; the parser skips exactly that line and refuses any other malformed one.
+- **Payments to other governments by function.** Before 2022 Census split a city's payments to the state (L codes) by function, and the files hold a few payments to other local governments (M24 fire, M92 electric utility) that the shared mapping doesn't list. `CITY_EXTRA_ITEMS` (`mapping.ts`) puts each in its function's field, as the shared mapping does for M codes, and payments toward utilities (L91, L93, L94, M92) in "other", as it does for M91 and M94. Census's letter rules count all of them in general expenditure, so totals are unchanged. A record holding one lists the field's items in full on its receipt, with a note, because the shared table doesn't have them. The largest: New York City's payments to the state for public welfare (L67, $6.0 billion in survey 2012).
+- **Memphis City Schools** was part of the City of Memphis in Census's files until it merged into Shelby County Schools in July 2013: survey years 2012 and 2013 hold about $1.1 billion a year of K-12 spending (E12), and later years none. Those two records carry a note (`FORMER_CITY_SCHOOL_SYSTEMS` in `schools.ts`); "who runs what" describes the city now (schools run by a separate body). The check that flags a city spending over 20% on K-12 without a school system of its own now counts only the city's own spending (E, F, G 12): Huntsville's payment to its school district (M12, $124 million in survey 2015) is not a school system.
+- **Records Census estimated.** 50 of the 832 city-years have half or more of their items imputed by Census (flag `I`), 29 of them entirely, such as Austin in survey years 2017-2021, Tucson 2018-2021, Wilmington 2021-2024 and Charleston, WV in most years. They are Census's published estimates for governments that didn't respond, shown as values with the existing note ("Census estimated N of the M items..."), as the 2024 records already were.
+- **Fiscal year.** The same rule labels every year. It is checked against audited figures in earlier years too: Minneapolis's franchise taxes (T15) equal its ACFR's for the calendar year before the survey year in survey 2016 (30,118, calendar 2015; 2016 was 29,515) and 2020 (32,370, calendar 2019; 2020 was 31,181), from the City's 2020 ACFR on the FAC (report 2020-12-CENSUS-0000186308, Schedule 2). Both cases are in `tests/cities/fiscal-year.test.ts`.
+- **Census's own totals.** Besides the 2022 check (Honolulu equals Hawaii's published municipal totals), Census's 2012 and 2017 state-by-level files (`12statetypepu.txt`, `17statetypepu.txt`, level 6, municipal governments) must equal Honolulu's items for those years exactly, item by item (90 and 102 items). They do. The 2017 file comes from the same October 2024 release as the 2017 unit file; the later GS00LOCALFIN bulk table, which revised 2017-2021, is not used for those years. Sample years publish no municipal level, so there is no published check for them beyond the item-by-item test against the unit files.
 
 ## Missing is never zero: fields a government didn't report
 
@@ -77,7 +91,39 @@ Every case the rule changes (December 2026 data):
 | Mesa, AZ (survey 2024, fiscal year ending June 30, 2024) | federal aid | $0 | not reported | No B items, after $45,157 thousand (B89) in survey 2023, 4.9% of that year's general revenue. |
 | Minneapolis, MN (survey 2024, fiscal year ending December 31, 2023) | housing and community development | not applicable ("the city does not provide this service itself") | not reported | No E50, F50 or G50 items, after $48,767 thousand (F50, construction) in survey 2023, 4.2% of that year's general expenditure. Saying the city doesn't provide the service went further than the data. |
 
-The state records have no cases: no state or state-and-local record has a field that vanished after holding 1% or more of its total, and every state reports debt. Below the 1% line the zeros stay, for example Omaha's federal aid ($116 thousand in survey 2023, 0.01% of revenue), Denver's hospitals ($27,229 thousand, 0.57% of spending) and Ohio's 2014 corporate income tax ($262 million in 2013, 0.44%: Ohio replaced its corporate franchise tax with the commercial activity tax). `tests/cities/missing.test.ts` checks the rule and pins this list.
+The earlier survey years (2012-2023, added December 2026) add 27 cases, all by the year-before rule. Apart from Columbus 2024, the only city-year with no debt items is Charleston, SC in survey 2018, which the size rule would also catch. In survey 2012 there is no year before in the series, so only the size rule can apply.
+
+| City | Survey year (fiscal year) | Field | The year before ($ thousands) | Share of that year's total |
+| --- | --- | --- | ---: | ---: |
+| Atlanta, GA | 2013 (2013) | k12 education | 20,196 | 1.3% of general expenditure |
+| Atlanta, GA | 2016 (2016) | housing community development | 17,914 | 1.1% of general expenditure |
+| Charleston, SC | 2018 (2017) | debt outstanding | 26,301 | 10.0% of general revenue |
+| Charleston, SC | 2019 (2018) | natural resources | 15,581 | 8.5% of general expenditure |
+| Cheyenne, WY | 2013 (2013) | federal aid | 4,775 | 5.0% of general revenue |
+| Detroit, MI | 2017 (2017) | local aid | 42,793 | 2.2% of general revenue |
+| Huntsville, AL | 2017 (2016) | k12 education | 20,974 | 5.0% of general expenditure |
+| Las Vegas, NV | 2021 (2021) | natural resources | 36,190 | 3.3% of general expenditure |
+| Mesa, AZ | 2022 (2022) | local aid | 24,677 | 2.9% of general revenue |
+| Minneapolis, MN | 2017 (2016) | local aid | 94,010 | 7.9% of general revenue |
+| Minneapolis, MN | 2019 (2018) | local aid | 35,614 | 2.8% of general revenue |
+| New Orleans, LA | 2017 (2016) | health | 28,197 | 1.8% of general expenditure |
+| New Orleans, LA | 2018 (2017) | corrections | 76,688 | 5.3% of general expenditure |
+| New Orleans, LA | 2021 (2020) | corrections | 85,773 | 4.7% of general expenditure |
+| Oklahoma City, OK | 2013 (2013) | k12 education | 21,107 | 2.5% of general expenditure |
+| Philadelphia, PA | 2022 (2022) | k12 education | 294,195 | 3.5% of general expenditure |
+| Salt Lake City, UT | 2014 (2014) | federal aid | 8,499 | 1.5% of general revenue |
+| Salt Lake City, UT | 2014 (2014) | state aid | 10,189 | 1.8% of general revenue |
+| Salt Lake City, UT | 2014 (2014) | highways | 38,186 | 7.1% of general expenditure |
+| Salt Lake City, UT | 2014 (2014) | parks recreation | 21,048 | 3.9% of general expenditure |
+| San Francisco, CA | 2018 (2018) | higher education | 195,364 | 1.9% of general expenditure |
+| Sioux Falls, SD | 2015 (2014) | natural resources | 5,218 | 1.7% of general expenditure |
+| Tucson, AZ | 2017 (2017) | local aid | 61,782 | 7.0% of general revenue |
+| Wichita, KS | 2019 (2018) | local aid | 58,660 | 9.0% of general revenue |
+| Wichita, KS | 2022 (2021) | federal aid | 19,390 | 3.9% of general revenue |
+| Wilmington, DE | 2017 (2017) | individual income tax | 57,554 | 28.0% of general revenue |
+| Wilmington, DE | 2022 (2022) | federal aid | 3,901 | 1.6% of general revenue |
+
+The state records have no cases: no state or state-and-local record has a field that vanished after holding 1% or more of its total, and every state reports debt. Below the 1% line the zeros stay, for example Omaha's federal aid ($116 thousand in survey 2023, 0.01% of revenue), Denver's hospitals ($27,229 thousand, 0.57% of spending) and Ohio's 2014 corporate income tax ($262 million in 2013, 0.44%: Ohio replaced its corporate franchise tax with the commercial activity tax). `tests/cities/missing.test.ts` checks the rule and pins both lists.
 
 ## Judgment calls for review
 
@@ -92,3 +138,6 @@ The state records have no cases: no state or state-and-local record has a field 
 4. **Small amounts count.** A city with any spending on a service is `direct` for it, however small (for example Austin's public welfare). The amounts are in the record.
 5. **J19 (scholarships and other subsidies)** goes to higher education, as in the state mapping. It appears for Columbus (10,195) and New York City (142,159).
 6. **Aid from other local governments** (D89) goes to `local_aid`, which the schema describes as revenue "for state governments". For a city it means payments from a county, school district or other local government.
+7. **One "who runs what" for all years.** It describes the city in its newest survey year (2024) and applies to the file, so an earlier year's spending on a service the city no longer provides stays a value, and a field the city has no items for in an earlier year is `not_applicable` only where the 2024 status isn't `direct` (otherwise it is a real zero, or not reported by the missing-value rule). Memphis's schools (2012-2013) are the one large case, and their records say so.
+8. **Imputed years are shown.** City-years that Census estimated entirely (29) or mostly (21 more) are Census's published figures for non-respondents, so they are shown as values with a note, not as not reported. A reviewer may prefer to hide them from trend charts.
+9. **Payments to other governments by function before 2022** (L and M codes the shared mapping lacks) go to the field of their function (`CITY_EXTRA_ITEMS`). The alternative, putting them all in "other" as Census's 2022-on L89 is, would make those years' function figures comparable with 2022-2024 but hide, for example, New York City's $6 billion of welfare payments to the state.

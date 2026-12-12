@@ -7,6 +7,15 @@
     "stateId": "32",
     "slug": "nv/las-vegas",
     "population": {
+      "2011": 584326,
+      "2012": 589159,
+      "2013": 593607,
+      "2014": 600198,
+      "2015": 607917,
+      "2016": 615157,
+      "2017": 622066,
+      "2018": 628490,
+      "2019": 636512,
       "2020": 647676,
       "2021": 651865,
       "2022": 657003,
@@ -17,6 +26,3636 @@
     "fiscalYear": { "startMonth": 7, "endMonth": 6 }
   },
   "records": [
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2012,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 881336000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 111021000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 89614000 },
+          "federal_aid": { "kind": "value", "amount": 40802000 },
+          "state_aid": { "kind": "value", "amount": 258330000 },
+          "local_aid": { "kind": "value", "amount": 108493000 },
+          "charges_fees": { "kind": "value", "amount": 212506000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 60570000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 891371000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 907000 },
+          "health": { "kind": "value", "amount": 3247000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 60624000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 127957000 },
+          "fire": { "kind": "value", "amount": 123031000 },
+          "corrections": { "kind": "value", "amount": 44663000 },
+          "natural_resources": { "kind": "value", "amount": 51573000 },
+          "parks_recreation": { "kind": "value", "amount": 96314000 },
+          "housing_community_development": { "kind": "value", "amount": 23918000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 117161000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 30764000 },
+          "government_administration": { "kind": "value", "amount": 145939000 },
+          "other": { "kind": "value", "amount": 65273000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 637497000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [
+            "A50",
+            "A59",
+            "A60",
+            "A61",
+            "A80",
+            "A81",
+            "A89",
+            "B50",
+            "B59",
+            "B89",
+            "C30",
+            "C46",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": [
+            "E03",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F61",
+            "F81",
+            "F89",
+            "G23",
+            "G24",
+            "G29",
+            "G31",
+            "G44",
+            "G50",
+            "G61",
+            "G89",
+            "I89",
+            "L89",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2012",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2012"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2012."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2012: Census survey year 2012, which covers fiscal years ending July 1, 2011 through June 30, 2012.",
+        "Census reports these figures for Las Vegas City (Census government ID 29200200200000)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2013,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 739227000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 103924000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 100077000 },
+          "federal_aid": { "kind": "value", "amount": 38729000 },
+          "state_aid": { "kind": "value", "amount": 254940000 },
+          "local_aid": { "kind": "value", "amount": 50923000 },
+          "charges_fees": { "kind": "value", "amount": 136346000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 54288000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 786959000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 319000 },
+          "health": { "kind": "value", "amount": 3322000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 46094000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 130182000 },
+          "fire": { "kind": "value", "amount": 123478000 },
+          "corrections": { "kind": "value", "amount": 47318000 },
+          "natural_resources": { "kind": "value", "amount": 24080000 },
+          "parks_recreation": { "kind": "value", "amount": 63498000 },
+          "housing_community_development": { "kind": "value", "amount": 25058000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 113490000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 29400000 },
+          "government_administration": { "kind": "value", "amount": 112488000 },
+          "other": { "kind": "value", "amount": 68232000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 614596000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B59",
+            "B89",
+            "C30",
+            "C46",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": [
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F60",
+            "F61",
+            "F80",
+            "G04",
+            "G23",
+            "G24",
+            "G25",
+            "G29",
+            "G31",
+            "G44",
+            "G59",
+            "G61",
+            "I89",
+            "L89",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2013",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2013"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2013."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2013: Census survey year 2013, which covers fiscal years ending July 1, 2012 through June 30, 2013.",
+        "Census reports these figures for Las Vegas City (Census government ID 29200200200000)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2014,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 741818000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 103225000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 100467000 },
+          "federal_aid": { "kind": "value", "amount": 34406000 },
+          "state_aid": { "kind": "value", "amount": 263802000 },
+          "local_aid": { "kind": "value", "amount": 69165000 },
+          "charges_fees": { "kind": "value", "amount": 113506000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 57247000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 830425000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 501000 },
+          "health": { "kind": "value", "amount": 3431000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 63616000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 130322000 },
+          "fire": { "kind": "value", "amount": 133872000 },
+          "corrections": { "kind": "value", "amount": 51138000 },
+          "natural_resources": { "kind": "value", "amount": 27463000 },
+          "parks_recreation": { "kind": "value", "amount": 69532000 },
+          "housing_community_development": { "kind": "value", "amount": 17054000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 151780000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 28539000 },
+          "government_administration": { "kind": "value", "amount": 94595000 },
+          "other": { "kind": "value", "amount": 58582000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 584641000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": ["E24", "F24", "G24", "M24"],
+          "mapping": "census-general",
+          "note": "Includes the city's payments to other governments for this function (M24), which Census listed by function before 2022."
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [
+            "A50",
+            "A59",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B59",
+            "B89",
+            "C30",
+            "C46",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": [
+            "E03",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F23",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F60",
+            "F61",
+            "F80",
+            "G04",
+            "G24",
+            "G25",
+            "G29",
+            "G31",
+            "G44",
+            "G61",
+            "G66",
+            "I89",
+            "L89",
+            "M24",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2014",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2014"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2014."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2014: Census survey year 2014, which covers fiscal years ending July 1, 2013 through June 30, 2014.",
+        "Census reports these figures for Las Vegas City (Census government ID 29200200200000)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2015,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 812479000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 106579000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 112725000 },
+          "federal_aid": { "kind": "value", "amount": 18602000 },
+          "state_aid": { "kind": "value", "amount": 279863000 },
+          "local_aid": { "kind": "value", "amount": 95292000 },
+          "charges_fees": { "kind": "value", "amount": 154561000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 44857000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 897457000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 286000 },
+          "health": { "kind": "value", "amount": 4025000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 80108000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 137314000 },
+          "fire": { "kind": "value", "amount": 152434000 },
+          "corrections": { "kind": "value", "amount": 56087000 },
+          "natural_resources": { "kind": "value", "amount": 45021000 },
+          "parks_recreation": { "kind": "value", "amount": 71315000 },
+          "housing_community_development": { "kind": "value", "amount": 24928000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 117476000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 29184000 },
+          "government_administration": { "kind": "value", "amount": 102831000 },
+          "other": { "kind": "value", "amount": 76448000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 622976000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": ["E24", "F24", "G24", "M24"],
+          "mapping": "census-general",
+          "note": "Includes the city's payments to other governments for this function (M24), which Census listed by function before 2022."
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [
+            "A50",
+            "A59",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B59",
+            "B89",
+            "C30",
+            "C46",
+            "C79",
+            "C89",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": [
+            "E03",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F50",
+            "F59",
+            "F60",
+            "F61",
+            "F80",
+            "F89",
+            "G04",
+            "G24",
+            "G29",
+            "G44",
+            "G50",
+            "G61",
+            "G66",
+            "I89",
+            "L89",
+            "M24",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2015",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2015"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2015."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2015: Census survey year 2015, which covers fiscal years ending July 1, 2014 through June 30, 2015.",
+        "Census reports these figures for Las Vegas City (Census government ID 29200200200000)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2016,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 880425000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 112302000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 114918000 },
+          "federal_aid": { "kind": "value", "amount": 15305000 },
+          "state_aid": { "kind": "value", "amount": 280683000 },
+          "local_aid": { "kind": "value", "amount": 81549000 },
+          "charges_fees": { "kind": "value", "amount": 142315000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 133353000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 813542000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 305000 },
+          "health": { "kind": "value", "amount": 4094000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 88858000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 146541000 },
+          "fire": { "kind": "value", "amount": 148039000 },
+          "corrections": { "kind": "value", "amount": 58191000 },
+          "natural_resources": { "kind": "value", "amount": 24989000 },
+          "parks_recreation": { "kind": "value", "amount": 70349000 },
+          "housing_community_development": { "kind": "value", "amount": 22001000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 63210000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 31218000 },
+          "government_administration": { "kind": "value", "amount": 97541000 },
+          "other": { "kind": "value", "amount": 58206000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 804561000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [
+            "A03",
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B89",
+            "C30",
+            "C46",
+            "C79",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": [
+            "E03",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F50",
+            "F59",
+            "F61",
+            "F62",
+            "F89",
+            "G04",
+            "G24",
+            "G29",
+            "G31",
+            "G44",
+            "G61",
+            "G89",
+            "I89",
+            "L89",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2016",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2016"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2016."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2016: Census survey year 2016, which covers fiscal years ending July 1, 2015 through June 30, 2016.",
+        "Census reports these figures for Las Vegas City (Census government ID 29200200200000)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2017,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 851578000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 114519000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 107073000 },
+          "federal_aid": { "kind": "value", "amount": 24297000 },
+          "state_aid": { "kind": "value", "amount": 296381000 },
+          "local_aid": { "kind": "value", "amount": 82187000 },
+          "charges_fees": { "kind": "value", "amount": 156472000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 70649000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 796547000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 8000 },
+          "health": { "kind": "value", "amount": 4251000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 96005000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 149492000 },
+          "fire": { "kind": "value", "amount": 138896000 },
+          "corrections": { "kind": "value", "amount": 62596000 },
+          "natural_resources": { "kind": "value", "amount": 10936000 },
+          "parks_recreation": { "kind": "value", "amount": 62932000 },
+          "housing_community_development": { "kind": "value", "amount": 17144000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 61400000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 34146000 },
+          "government_administration": { "kind": "value", "amount": 98883000 },
+          "other": { "kind": "value", "amount": 59858000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 797520000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [
+            "A50",
+            "A59",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B89",
+            "C30",
+            "C46",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": [
+            "E03",
+            "E04",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F50",
+            "F59",
+            "F60",
+            "F61",
+            "F89",
+            "G04",
+            "G23",
+            "G24",
+            "G29",
+            "G31",
+            "G44",
+            "G50",
+            "G60",
+            "G61",
+            "I89",
+            "L89",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2017",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2017"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2017."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2017: Census survey year 2017, which covers fiscal years ending July 1, 2016 through June 30, 2017.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2018,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 961779000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 120937000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 115084000 },
+          "federal_aid": { "kind": "value", "amount": 25685000 },
+          "state_aid": { "kind": "value", "amount": 307950000 },
+          "local_aid": { "kind": "value", "amount": 129113000 },
+          "charges_fees": { "kind": "value", "amount": 151831000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 111179000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 856714000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 2645000 },
+          "health": { "kind": "value", "amount": 4950000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 92410000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 154777000 },
+          "fire": { "kind": "value", "amount": 146228000 },
+          "corrections": { "kind": "value", "amount": 64361000 },
+          "natural_resources": { "kind": "value", "amount": 37856000 },
+          "parks_recreation": { "kind": "value", "amount": 63641000 },
+          "housing_community_development": { "kind": "value", "amount": 19175000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 64837000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 33297000 },
+          "government_administration": { "kind": "value", "amount": 95064000 },
+          "other": { "kind": "value", "amount": 77473000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 804737000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B89",
+            "C30",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E79",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F61",
+            "F89",
+            "G04",
+            "G24",
+            "G29",
+            "G31",
+            "G44",
+            "G50",
+            "G61",
+            "G62",
+            "G66",
+            "G89",
+            "I89",
+            "L89",
+            "M61",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2018",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2018"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2018."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2018: Census survey year 2018, which covers fiscal years ending July 1, 2017 through June 30, 2018.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2019,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 1020169000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 129823000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 125957000 },
+          "federal_aid": { "kind": "value", "amount": 36977000 },
+          "state_aid": { "kind": "value", "amount": 332075000 },
+          "local_aid": { "kind": "value", "amount": 141595000 },
+          "charges_fees": { "kind": "value", "amount": 165432000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 88310000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 925853000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 0 },
+          "health": { "kind": "value", "amount": 4953000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 104788000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 164453000 },
+          "fire": { "kind": "value", "amount": 152368000 },
+          "corrections": { "kind": "value", "amount": 64970000 },
+          "natural_resources": { "kind": "value", "amount": 19535000 },
+          "parks_recreation": { "kind": "value", "amount": 51294000 },
+          "housing_community_development": { "kind": "value", "amount": 20280000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 68504000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 34059000 },
+          "government_administration": { "kind": "value", "amount": 108503000 },
+          "other": { "kind": "value", "amount": 132146000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 810287000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B89",
+            "C30",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F89",
+            "G04",
+            "G24",
+            "G25",
+            "G31",
+            "G50",
+            "I89",
+            "L89",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2019",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2020int",
+          "items": ["POPESTIMATE2019"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2019."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2019: Census survey year 2019, which covers fiscal years ending July 1, 2018 through June 30, 2019.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2020,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 1016878000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 137139000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 132122000 },
+          "federal_aid": { "kind": "value", "amount": 70777000 },
+          "state_aid": { "kind": "value", "amount": 321439000 },
+          "local_aid": { "kind": "value", "amount": 137748000 },
+          "charges_fees": { "kind": "value", "amount": 157580000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 60073000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 1090099000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 0 },
+          "health": { "kind": "value", "amount": 5184000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 172526000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 165125000 },
+          "fire": { "kind": "value", "amount": 163653000 },
+          "corrections": { "kind": "value", "amount": 68365000 },
+          "natural_resources": { "kind": "value", "amount": 36190000 },
+          "parks_recreation": { "kind": "value", "amount": 53684000 },
+          "housing_community_development": { "kind": "value", "amount": 21230000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 71695000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 31114000 },
+          "government_administration": { "kind": "value", "amount": 118535000 },
+          "other": { "kind": "value", "amount": 182798000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 753381000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B50",
+            "B89",
+            "C30",
+            "C89",
+            "D30",
+            "D89",
+            "D94",
+            "T01",
+            "T13",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E59",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F59",
+            "F89",
+            "G04",
+            "G24",
+            "G25",
+            "G31",
+            "G50",
+            "I89",
+            "L89",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2020",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2025",
+          "items": ["POPESTIMATE2020"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2020."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2020: Census survey year 2020, which covers fiscal years ending July 1, 2019 through June 30, 2020.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988).",
+        "Census estimated 67 of the 67 items in this record because the city did not report them."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2021,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 1216590000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 152027000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 120274000 },
+          "federal_aid": { "kind": "value", "amount": 51911000 },
+          "state_aid": { "kind": "value", "amount": 545089000 },
+          "local_aid": { "kind": "value", "amount": 38976000 },
+          "charges_fees": { "kind": "value", "amount": 160279000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 148034000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 1066773000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 0 },
+          "health": { "kind": "value", "amount": 14990000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 184235000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 163754000 },
+          "fire": { "kind": "value", "amount": 149356000 },
+          "corrections": { "kind": "value", "amount": 61607000 },
+          "natural_resources": { "kind": "not_reported" },
+          "parks_recreation": { "kind": "value", "amount": 70682000 },
+          "housing_community_development": { "kind": "value", "amount": 45302000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 113706000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 29090000 },
+          "government_administration": { "kind": "value", "amount": 114312000 },
+          "other": { "kind": "value", "amount": 119739000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 567712000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Not reported: this year's Census record has none of the items for natural resources spending, but the same government reported $36,190,000 in Census survey 2020 (fiscal year ending June 30, 2020). A figure that size doesn't usually drop to nothing in a year, so we show it as not reported rather than zero."
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [
+            "A44",
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B42",
+            "B50",
+            "B89",
+            "C30",
+            "C42",
+            "C46",
+            "C50",
+            "C80",
+            "C89",
+            "D30",
+            "D42",
+            "D46",
+            "D89",
+            "T01",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F31",
+            "F44",
+            "F61",
+            "F80",
+            "F89",
+            "G04",
+            "G24",
+            "G25",
+            "G29",
+            "G44",
+            "G50",
+            "G60",
+            "G61",
+            "G62",
+            "G80",
+            "G89",
+            "I89",
+            "M62",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2021",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2025",
+          "items": ["POPESTIMATE2021"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2021."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2021: Census survey year 2021, which covers fiscal years ending July 1, 2020 through June 30, 2021.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2022,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 1242152000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 163373000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 127947000 },
+          "federal_aid": { "kind": "value", "amount": 40730000 },
+          "state_aid": { "kind": "value", "amount": 494163000 },
+          "local_aid": { "kind": "value", "amount": 91980000 },
+          "charges_fees": { "kind": "value", "amount": 181589000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 142370000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 1042300000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 0 },
+          "health": { "kind": "value", "amount": 17084000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 164038000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 18037000 },
+          "fire": { "kind": "value", "amount": 161629000 },
+          "corrections": { "kind": "value", "amount": 60076000 },
+          "natural_resources": { "kind": "value", "amount": 0 },
+          "parks_recreation": { "kind": "value", "amount": 77813000 },
+          "housing_community_development": { "kind": "value", "amount": 42592000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 124586000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 28171000 },
+          "government_administration": { "kind": "value", "amount": 88572000 },
+          "other": { "kind": "value", "amount": 259702000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 532070000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [
+            "A44",
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B89",
+            "C89",
+            "D89",
+            "T01",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F25",
+            "F31",
+            "F44",
+            "F50",
+            "F60",
+            "F61",
+            "F62",
+            "F80",
+            "F89",
+            "I89",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2022",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2025",
+          "items": ["POPESTIMATE2022"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2022."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2022: Census survey year 2022, which covers fiscal years ending July 1, 2021 through June 30, 2022.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
+    {
+      "placeId": "3240000",
+      "scope": "city_government",
+      "fiscalYear": 2023,
+      "basis": "census_general",
+      "revenue": {
+        "total": { "kind": "value", "amount": 1373411000 },
+        "bySource": {
+          "property_tax": { "kind": "value", "amount": 174624000 },
+          "sales_tax": { "kind": "value", "amount": 0 },
+          "individual_income_tax": { "kind": "value", "amount": 0 },
+          "corporate_income_tax": { "kind": "value", "amount": 0 },
+          "other_taxes": { "kind": "value", "amount": 140388000 },
+          "federal_aid": { "kind": "value", "amount": 88311000 },
+          "state_aid": { "kind": "value", "amount": 586059000 },
+          "local_aid": { "kind": "value", "amount": 91288000 },
+          "charges_fees": { "kind": "value", "amount": 204893000 },
+          "utility_revenue": { "kind": "outside_basis" },
+          "insurance_trust_revenue": { "kind": "outside_basis" },
+          "other_revenue": { "kind": "value", "amount": 87848000 }
+        }
+      },
+      "spending": {
+        "total": { "kind": "value", "amount": 1118831000 },
+        "byFunction": {
+          "k12_education": { "kind": "not_applicable" },
+          "higher_education": { "kind": "not_applicable" },
+          "public_welfare": { "kind": "value", "amount": 0 },
+          "health": { "kind": "value", "amount": 10069000 },
+          "hospitals": { "kind": "not_applicable" },
+          "highways": { "kind": "value", "amount": 173069000 },
+          "transit": { "kind": "outside_basis" },
+          "police": { "kind": "value", "amount": 16347000 },
+          "fire": { "kind": "value", "amount": 173486000 },
+          "corrections": { "kind": "value", "amount": 64502000 },
+          "natural_resources": { "kind": "value", "amount": 0 },
+          "parks_recreation": { "kind": "value", "amount": 96479000 },
+          "housing_community_development": { "kind": "value", "amount": 23917000 },
+          "sewerage_solid_waste": { "kind": "value", "amount": 136671000 },
+          "utilities": { "kind": "outside_basis" },
+          "interest_on_debt": { "kind": "value", "amount": 26153000 },
+          "government_administration": { "kind": "value", "amount": 121910000 },
+          "other": { "kind": "value", "amount": 276228000 }
+        }
+      },
+      "debtOutstanding": { "kind": "value", "amount": 572729000 },
+      "debtKind": "gross_outstanding",
+      "receipts": {
+        "revenue.bySource.property_tax": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.sales_tax": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.individual_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.corporate_income_tax": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "revenue.bySource.other_taxes": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.federal_aid": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid paid directly by the federal government to the city."
+        },
+        "revenue.bySource.state_aid": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Aid from the state government (Census does not split it by purpose for cities)."
+        },
+        "revenue.bySource.local_aid": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Payments from other local governments, such as a county or a school district (Census does not split them by purpose for cities)."
+        },
+        "revenue.bySource.charges_fees": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.utility_revenue": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.insurance_trust_revenue": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.bySource.other_revenue": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.k12_education": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Spending by school systems that Census counts as part of the city government, and any other K-12 education spending by the city. Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.higher_education": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19). Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.public_welfare": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.health": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.hospitals": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "Census records no spending by the city government in this category, so the city does not provide this service itself (see who runs what)."
+        },
+        "spending.byFunction.highways": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.transit": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.police": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.fire": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.corrections": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.natural_resources": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general",
+          "note": "None of this field's items appear in the city's Census record, which Census counts as zero."
+        },
+        "spending.byFunction.parks_recreation": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.housing_community_development": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.sewerage_solid_waste": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.utilities": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.interest_on_debt": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.government_administration": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "spending.byFunction.other": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [],
+          "mapping": "census-general"
+        },
+        "revenue.total": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [
+            "A44",
+            "A50",
+            "A60",
+            "A61",
+            "A80",
+            "A89",
+            "B89",
+            "C89",
+            "D89",
+            "T01",
+            "T15",
+            "T19",
+            "T20",
+            "T21",
+            "T28",
+            "T29",
+            "U01",
+            "U11",
+            "U20",
+            "U30",
+            "U40",
+            "U50",
+            "U99"
+          ],
+          "note": "General revenue: taxes, aid from other governments, current charges and miscellaneous general revenue."
+        },
+        "spending.total": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": [
+            "E04",
+            "E05",
+            "E23",
+            "E24",
+            "E25",
+            "E29",
+            "E31",
+            "E32",
+            "E44",
+            "E50",
+            "E60",
+            "E61",
+            "E62",
+            "E66",
+            "E80",
+            "E81",
+            "E89",
+            "F04",
+            "F24",
+            "F25",
+            "F31",
+            "F44",
+            "F50",
+            "F60",
+            "F61",
+            "F62",
+            "F66",
+            "F80",
+            "F89",
+            "I89",
+            "M89"
+          ],
+          "note": "General expenditure: direct general spending (operations, capital outlay, interest on general debt, assistance and subsidies) plus payments to other governments."
+        },
+        "debtOutstanding": {
+          "sourceId": "cities-census-aslgf-units-2023",
+          "items": ["49U"],
+          "note": "Long-term and short-term debt outstanding at the end of the fiscal year."
+        },
+        "population": {
+          "sourceId": "cities-census-popest-sub-est2025",
+          "items": ["POPESTIMATE2023"],
+          "note": "Resident population of Las Vegas (Las Vegas city) on July 1, 2023."
+        }
+      },
+      "notes": [
+        "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.",
+        "Fiscal year ending June 30, 2023: Census survey year 2023, which covers fiscal years ending July 1, 2022 through June 30, 2023.",
+        "Census reports these figures for Las Vegas City (Census government ID 322003169988)."
+      ]
+    },
     {
       "placeId": "3240000",
       "scope": "city_government",

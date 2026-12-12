@@ -95,10 +95,16 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
   const present = (codes: Iterable<string>) => [...codes].filter((c) => items.has(c)).sort();
   const receipts: Record<string, SourceRef> = {};
   const fieldRef = (field: CityField, extra?: string, lead?: string): SourceRef => {
-    const note = [lead, field.note, extra].filter(Boolean).join(" ");
+    // The shared table doesn't list the city-only codes, so a record holding one lists them all.
+    const extras = field.extraItems.filter((c) => items.has(c));
+    const ownList = extras.length > 0;
+    const listed = ownList
+      ? `Includes the city's payments to other governments for this function (${extras.join(", ")}), which Census listed by function before 2022.`
+      : undefined;
+    const note = [lead, field.note, extra, listed].filter(Boolean).join(" ");
     return {
       sourceId: input.unitsSourceId,
-      items: [],
+      items: ownList ? [...field.items] : [],
       mapping: input.mappingId,
       ...(note ? { note } : {}),
     };
@@ -213,6 +219,73 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
     revenue: { total: value(sum(items, revenueItems)), bySource },
     spending: { total: value(sum(items, spendingItems)), byFunction },
     debtOutstanding: debtMissing === null ? value(sum(items, debtItems)) : { kind: "not_reported" },
+    debtKind: "gross_outstanding",
+    receipts,
+    notes: [BASIS_NOTE, ...input.notes],
+  };
+}
+
+export interface MissingRecordInputs {
+  placeId: string;
+  surveyYear: number;
+  fiscalYear: number;
+  unitsSourceId: string;
+  mappingId: string;
+  population: RecordInputs["population"];
+  notes: string[];
+}
+
+/**
+ * A survey year whose Individual Unit File has no record for the city's government. Outside the
+ * Census of Governments years Census surveys a sample of local governments, so a city can be
+ * absent: every figure is then not reported, never zero.
+ */
+export function buildMissingRecord(input: MissingRecordInputs): FinanceRecord {
+  const why = `Not reported: Census's survey ${input.surveyYear} Individual Unit File has no record for this city government. Outside the Census of Governments years (2012, 2017, 2022) Census surveys a sample of local governments, so a year can be missing; it is shown as not reported rather than zero.`;
+  const receipts: Record<string, SourceRef> = {};
+  const fill = <K extends RevenueSource | SpendingFunction>(
+    keys: readonly K[],
+    fields: Record<K, CityField>,
+    prefix: string,
+  ): Record<K, Amount> => {
+    const out = {} as Record<K, Amount>;
+    for (const key of keys) {
+      const field = fields[key];
+      out[key] = field.outsideBasis ? { kind: "outside_basis" } : { kind: "not_reported" };
+      const note = field.outsideBasis ? field.note : why;
+      receipts[`${prefix}.${key}`] = {
+        sourceId: input.unitsSourceId,
+        items: [],
+        mapping: input.mappingId,
+        ...(note ? { note } : {}),
+      };
+    }
+    return out;
+  };
+  const bySource = fill(REVENUE_SOURCES, REVENUE_FIELDS, "revenue.bySource");
+  const byFunction = fill(SPENDING_FUNCTIONS, SPENDING_FIELDS, "spending.byFunction");
+  // The items that would have been summed, none of which Census has for the city this year.
+  const looked: [string, readonly string[]][] = [
+    ["revenue.total", [...KNOWN_ITEMS].filter(isGeneralRevenueItem).sort()],
+    ["spending.total", [...KNOWN_ITEMS].filter(isGeneralExpenditureItem).sort()],
+    ["debtOutstanding", DEBT_ITEMS],
+  ];
+  for (const [path, codes] of looked) {
+    receipts[path] = { sourceId: input.unitsSourceId, items: [...codes], note: why };
+  }
+  receipts.population = {
+    sourceId: input.population.sourceId,
+    items: [input.population.column],
+    note: `Resident population of ${input.population.area} on July 1, ${input.fiscalYear}.`,
+  };
+  return {
+    placeId: input.placeId,
+    scope: "city_government",
+    fiscalYear: input.fiscalYear,
+    basis: "census_general",
+    revenue: { total: { kind: "not_reported" }, bySource },
+    spending: { total: { kind: "not_reported" }, byFunction },
+    debtOutstanding: { kind: "not_reported" },
     debtKind: "gross_outstanding",
     receipts,
     notes: [BASIS_NOTE, ...input.notes],

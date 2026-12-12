@@ -3,14 +3,16 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SERVICES, type PlaceFile, type Source } from "../../schema/types.ts";
+import { SERVICES, type FinanceRecord, type PlaceFile, type Source } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { MAPPING_ID } from "../../pipeline/census/mapping.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { checkCityFile } from "../../pipeline/cities/invariants.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
+import { POPEST_2010S, SERIES_YEARS, SOURCE_IDS } from "../../pipeline/cities/config.ts";
 import { REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
+import { fiscalYearEnding } from "../../pipeline/cities/units.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -21,7 +23,11 @@ const files = new Map<string, PlaceFile>(
 );
 const sources = validateSources(readJson("data/sources/cities.json") as Source[]);
 const file = (id: string) => files.get(id)!;
-const record = (id: string) => file(id).records[0]!;
+/** The newest record: the survey year the list names. */
+const record = (id: string) => file(id).records.at(-1)!;
+/** The survey year a record comes from, by the unit file its totals cite. */
+const surveyYearOf = (r: FinanceRecord) =>
+  Number(/^cities-census-aslgf-units-(\d{4})$/.exec(r.receipts["revenue.total"]!.sourceId)![1]);
 
 describe("the city list", () => {
   it("has 64 cities: every place of 500,000+ and the largest in each state but DC", () => {
@@ -139,8 +145,10 @@ describe("city records", () => {
   it("cite only sources that exist", () => {
     const ids = new Set(sources.map((s) => s.id));
     for (const f of files.values()) {
-      for (const [path, ref] of Object.entries(f.records[0]!.receipts)) {
-        expect(ids.has(ref.sourceId), `${f.place.name} ${path}`).toBe(true);
+      for (const r of f.records) {
+        for (const [path, ref] of Object.entries(r.receipts)) {
+          expect(ids.has(ref.sourceId), `${f.place.name} ${r.fiscalYear} ${path}`).toBe(true);
+        }
       }
       for (const ref of Object.values(f.responsibilities!.receipts)) {
         if (ref) expect(ids.has(ref.sourceId)).toBe(true);
@@ -159,13 +167,91 @@ describe("city records", () => {
       ...Object.entries(SPENDING_FIELDS).map(([k, f]) => [`spending.byFunction.${k}`, f] as const),
     ];
     for (const [path, field] of fields) {
-      expect(table[path]?.items, path).toEqual([...field.items]);
+      // The shared table lists every item but the city-only codes (CITY_EXTRA_ITEMS)...
+      expect([...(table[path]?.items ?? []), ...field.extraItems], path).toEqual([...field.items]);
       for (const f of files.values()) {
-        const ref = f.records[0]!.receipts[path]!;
-        expect(ref.mapping).toBe(MAPPING_ID);
-        expect(ref.items).toEqual([]);
+        for (const r of f.records) {
+          const ref = r.receipts[path]!;
+          expect(ref.mapping).toBe(MAPPING_ID);
+          // ...so a record holding one of them lists the field's items in full.
+          const listsAll = field.extraItems.length > 0 && ref.items.length > 0;
+          expect(ref.items, `${f.place.name} ${r.fiscalYear} ${path}`).toEqual(
+            listsAll ? [...field.items] : [],
+          );
+        }
       }
     }
+  });
+});
+
+describe("the series", () => {
+  it("has one record for every survey year 2012-2024 for all 64 cities, none missing", () => {
+    expect(SERIES_YEARS).toEqual([
+      2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024,
+    ]);
+    for (const f of files.values()) {
+      expect(f.records.map(surveyYearOf), f.place.name).toEqual([...SERIES_YEARS]);
+      // Every year is in Census's files for every city, so no record is the not-reported kind.
+      for (const r of f.records) expect(r.revenue.total.kind, f.place.name).toBe("value");
+    }
+  });
+
+  it("labels each year by when the city's fiscal year ends, with that year's population", () => {
+    for (const f of files.values()) {
+      for (const r of f.records) {
+        const survey = surveyYearOf(r);
+        expect(r.fiscalYear).toBe(fiscalYearEnding(survey, f.place.fiscalYear.endMonth));
+        expect(r.notes.some((n) => n.includes(`Census survey year ${survey},`))).toBe(true);
+        const pop = r.receipts.population!;
+        expect(pop.items).toEqual([`POPESTIMATE${r.fiscalYear}`]);
+        expect(pop.sourceId).toBe(
+          r.fiscalYear <= POPEST_2010S.lastYear ? SOURCE_IDS.popest2010s : SOURCE_IDS.popest,
+        );
+        expect(f.place.population[String(r.fiscalYear)], f.place.name).toBeGreaterThan(40_000);
+      }
+    }
+    // Minneapolis's fiscal year is the calendar year: survey 2012 holds calendar 2011.
+    expect(file("2743000").records.map((r) => r.fiscalYear)).toEqual([
+      2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+    ]);
+    expect(file("2743000").place.population["2011"]).toBe(387_804);
+  });
+
+  it("are plausible per person in every year", () => {
+    for (const f of files.values()) {
+      for (const r of f.records) {
+        const people = f.place.population[String(r.fiscalYear)]!;
+        for (const total of [r.revenue.total, r.spending.total]) {
+          const perPerson = total.kind === "value" ? total.amount / people : NaN;
+          expect(perPerson, `${f.place.name} ${r.fiscalYear}`).toBeGreaterThan(500);
+          expect(perPerson, `${f.place.name} ${r.fiscalYear}`).toBeLessThan(25_000);
+        }
+      }
+    }
+  });
+
+  it("include Memphis City Schools only until it left the city in 2013", () => {
+    const memphis = file("4748000").records;
+    const said = memphis.filter((r) => r.notes.some((n) => n.startsWith("Includes Memphis City")));
+    expect(said.map((r) => r.fiscalYear)).toEqual([2012, 2013]);
+    for (const r of memphis) {
+      const k12 = r.spending.byFunction.k12_education;
+      const big = k12.kind === "value" && k12.amount > 500_000_000;
+      expect(big, String(r.fiscalYear)).toBe(r.fiscalYear <= 2013);
+    }
+  });
+
+  it("match hand-checked figures from the 2015 and 2019 raw files", () => {
+    const mpls = file("2743000").records;
+    const fy = (y: number) => mpls.find((r) => r.fiscalYear === y)!;
+    // Survey 2015 (Fin_GID_2015), MINNEAPOLIS CITY 24202702000000, calendar 2014: T01 = 292,458.
+    // (24202700100000 is Minneapolis, Kansas: Census's alphabetical state code 24 is Minnesota.)
+    expect(fy(2014).revenue.bySource.property_tax).toEqual({ kind: "value", amount: 292_458_000 });
+    expect(fy(2014).notes).toContain(
+      "Census reports these figures for Minneapolis City (Census government ID 24202702000000).",
+    );
+    // Survey 2019 (Fin_PID_2019), 272053193551, calendar 2018: T01 = 347,823; T15 = 34,772.
+    expect(fy(2018).revenue.bySource.property_tax).toEqual({ kind: "value", amount: 347_823_000 });
   });
 });
 

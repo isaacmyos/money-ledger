@@ -34,7 +34,7 @@ function mappingTable(data: SiteData): string {
       return `<tr><th scope="row">${esc(label)}</th><td>${esc(items)}${entry.note === undefined ? "" : `<br><span class="muted">${esc(entry.note)}</span>`}</td></tr>`;
     })
     .join("");
-  return `<div class="chart-table"><table><caption class="sr">How Census items map to our categories</caption><thead><tr><th scope="col">Category</th><th scope="col">Census items</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="chart-table chart-table--text"><table><caption class="sr">How Census items map to our categories</caption><thead><tr><th scope="col">Category</th><th scope="col">Census items</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function methods(data: SiteData): string {

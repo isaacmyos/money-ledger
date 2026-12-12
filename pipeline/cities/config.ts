@@ -21,8 +21,24 @@ export const POPEST = {
   firstYear: 2020,
 } as const;
 
-/** Census finance survey years, newest first: each city uses the newest year that includes it. */
+/**
+ * Census city and town intercensal estimates, 2010-2020 (SUB-EST2020INT), for fiscal years ending
+ * 2011-2019: survey year 2012 holds fiscal years ending as early as July 2011.
+ */
+export const POPEST_2010S = {
+  url: "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv",
+  firstYear: 2011,
+  lastYear: 2019,
+} as const;
+
+/** Census finance survey years, newest first: the city list names the newest that includes each
+ *  city's government, and "who runs what" comes from that year. */
 export const FINANCE_YEARS: readonly number[] = [2024, 2023, 2022];
+
+/** Every survey year in each city's series, oldest first: one record per year. */
+export const SERIES_YEARS: readonly number[] = CENSUS_YEARS.map((y) => y.year).sort(
+  (a, b) => a - b,
+);
 
 export function unitZipUrl(year: number): string {
   const y = CENSUS_YEARS.find((c) => c.year === year);
@@ -52,8 +68,16 @@ export const PUBLISHED_CHECK = {
   unitId: "152003183701",
 } as const;
 
+/**
+ * Census of Governments years also publish estimates for all municipal governments by state, item
+ * by item, in the state-by-level file (<yy>statetypepu.txt, level 6). Hawaii's line is Honolulu's,
+ * so Honolulu's items must equal it exactly. Other years' files carry no municipal level.
+ */
+export const MUNICIPAL_LEVEL_CHECK = { years: [2012, 2017], state: "15", level: "6" } as const;
+
 export const SOURCE_IDS = {
   popest: "cities-census-popest-sub-est2025",
+  popest2010s: "cities-census-popest-sub-est2020int",
   units: (year: number) => `cities-census-aslgf-units-${year}`,
   govUnits: "cities-census-gov-units-2024",
   gs00: "cities-census-gs00localfin-2022",

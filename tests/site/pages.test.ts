@@ -429,4 +429,8 @@ describe("design review, December 2026", () => {
         id,
       ).toBe(true);
   });
+
+  it("left-aligns the methods page's table of words", () => {
+    expect(page("methods")).toContain('class="chart-table chart-table--text"');
+  });
 });

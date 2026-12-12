@@ -16,7 +16,12 @@ import { validatePlaceFile } from "../../schema/validate.ts";
 import { applyMissingRule } from "../../pipeline/census/missing.ts";
 import { checkCityFile } from "../../pipeline/cities/invariants.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
-import { buildCityRecord, type RecordInputs } from "../../pipeline/cities/record.ts";
+import { REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
+import {
+  buildCityRecord,
+  buildMissingRecord,
+  type RecordInputs,
+} from "../../pipeline/cities/record.ts";
 import type { UnitItem } from "../../pipeline/cities/units.ts";
 import { isMissingNote, missingNote } from "../../pipeline/lib/missing.ts";
 
@@ -114,6 +119,59 @@ describe("a city record", () => {
   });
 });
 
+describe("a survey year without the city", () => {
+  const missing = () =>
+    buildMissingRecord({
+      placeId: "3918000",
+      surveyYear: 2015,
+      fiscalYear: 2014,
+      unitsSourceId: "units-2015",
+      mappingId: "census-general",
+      population: { sourceId: "pop", column: "POPESTIMATE2014", area: "Columbus", count: 835_957 },
+      notes: [],
+    });
+
+  it("shows every figure as not reported, never zero, and says why", () => {
+    const r = missing();
+    expect(r.revenue.total).toEqual({ kind: "not_reported" });
+    expect(r.spending.total).toEqual({ kind: "not_reported" });
+    expect(r.debtOutstanding).toEqual({ kind: "not_reported" });
+    for (const k of REVENUE_SOURCES)
+      expect(r.revenue.bySource[k].kind).toBe(
+        REVENUE_FIELDS[k].outsideBasis ? "outside_basis" : "not_reported",
+      );
+    for (const k of SPENDING_FUNCTIONS)
+      expect(r.spending.byFunction[k].kind).toBe(
+        SPENDING_FIELDS[k].outsideBasis ? "outside_basis" : "not_reported",
+      );
+    expect(r.receipts["revenue.total"]?.note).toMatch(/^Not reported: Census's survey 2015/);
+  });
+
+  it("passes the file rules beside a reported year, and fails them if a part is zero", () => {
+    const file: PlaceFile = {
+      schemaVersion: 1,
+      place: {
+        id: "3918000",
+        kind: "city",
+        name: "Columbus",
+        stateId: "39",
+        slug: "oh/columbus",
+        population: { "2014": 835_957, "2023": 913_175 },
+        fiscalYear: { startMonth: 1, endMonth: 12 },
+      },
+      records: [missing(), buildCityRecord(inputs({}))],
+      responsibilities,
+    };
+    expect(checkCityFile(validatePlaceFile(file))).toEqual([]);
+    file.records[0]!.revenue.bySource.property_tax = { kind: "value", amount: 0 };
+    expect(checkCityFile(file)).toEqual([
+      "3918000 Columbus: fiscal 2014: revenue.property_tax is value",
+    ]);
+    file.records.reverse();
+    expect(checkCityFile(file).some((p) => p.includes("not in fiscal-year order"))).toBe(true);
+  });
+});
+
 describe("a state series", () => {
   const amount = (n: number): Amount => ({ kind: "value", amount: n });
   const rec = (year: number, sales: number): FinanceRecord => ({
@@ -170,7 +228,7 @@ describe("the committed files", () => {
   const byName = (name: string): PlaceFile => files.find((f) => f.place.name === name)!;
 
   it("show Columbus's 2024 debt as not reported, not $0", () => {
-    const r = byName("Columbus").records[0]!;
+    const r = byName("Columbus").records.find((x) => x.fiscalYear === 2023)!;
     expect(r.debtOutstanding).toEqual({ kind: "not_reported" });
     expect(r.receipts.debtOutstanding?.note).toMatch(/\$5,332,245,000 in Census survey 2023/);
     expect(checkCityFile(byName("Columbus"))).toEqual([]);
@@ -178,26 +236,56 @@ describe("the committed files", () => {
 
   it("give every city of 100,000 people or more some debt, or say it isn't reported", () => {
     for (const f of files) {
-      const r = f.records[0]!;
-      if ((f.place.population[String(r.fiscalYear)] ?? 0) < 100_000) continue;
-      const debt = r.debtOutstanding;
-      expect(
-        debt.kind === "not_reported" || (debt.kind === "value" && debt.amount > 0),
-        f.place.name,
-      ).toBe(true);
+      for (const r of f.records) {
+        if ((f.place.population[String(r.fiscalYear)] ?? 0) < 100_000) continue;
+        const debt = r.debtOutstanding;
+        expect(
+          debt.kind === "not_reported" || (debt.kind === "value" && debt.amount > 0),
+          `${f.place.name} ${r.fiscalYear}`,
+        ).toBe(true);
+      }
     }
   });
 
   it("mark exactly the cases listed in docs/cities-method.md, each with its reason", () => {
     const marked = files.flatMap((f) =>
-      Object.entries(f.records[0]!.receipts)
-        .filter(([, ref]) => isMissingNote(ref.note))
-        .map(([path]) => `${f.place.name} ${path}`),
+      f.records.flatMap((r) =>
+        Object.entries(r.receipts)
+          .filter(([, ref]) => isMissingNote(ref.note))
+          .map(([path]) => `${f.place.slug} ${r.fiscalYear} ${path}`),
+      ),
     );
     expect(marked.sort()).toEqual([
-      "Columbus debtOutstanding",
-      "Mesa revenue.bySource.federal_aid",
-      "Minneapolis spending.byFunction.housing_community_development",
+      "al/huntsville 2016 spending.byFunction.k12_education",
+      "az/mesa 2022 revenue.bySource.local_aid",
+      "az/mesa 2024 revenue.bySource.federal_aid",
+      "az/tucson 2017 revenue.bySource.local_aid",
+      "ca/san-francisco 2018 spending.byFunction.higher_education",
+      "de/wilmington 2017 revenue.bySource.individual_income_tax",
+      "de/wilmington 2022 revenue.bySource.federal_aid",
+      "ga/atlanta 2013 spending.byFunction.k12_education",
+      "ga/atlanta 2016 spending.byFunction.housing_community_development",
+      "ks/wichita 2018 revenue.bySource.local_aid",
+      "ks/wichita 2021 revenue.bySource.federal_aid",
+      "la/new-orleans 2016 spending.byFunction.health",
+      "la/new-orleans 2017 spending.byFunction.corrections",
+      "la/new-orleans 2020 spending.byFunction.corrections",
+      "mi/detroit 2017 revenue.bySource.local_aid",
+      "mn/minneapolis 2016 revenue.bySource.local_aid",
+      "mn/minneapolis 2018 revenue.bySource.local_aid",
+      "mn/minneapolis 2023 spending.byFunction.housing_community_development",
+      "nv/las-vegas 2021 spending.byFunction.natural_resources",
+      "oh/columbus 2023 debtOutstanding",
+      "ok/oklahoma-city 2013 spending.byFunction.k12_education",
+      "pa/philadelphia 2022 spending.byFunction.k12_education",
+      "sc/charleston 2017 debtOutstanding",
+      "sc/charleston 2018 spending.byFunction.natural_resources",
+      "sd/sioux-falls 2014 spending.byFunction.natural_resources",
+      "ut/salt-lake-city 2014 revenue.bySource.federal_aid",
+      "ut/salt-lake-city 2014 revenue.bySource.state_aid",
+      "ut/salt-lake-city 2014 spending.byFunction.highways",
+      "ut/salt-lake-city 2014 spending.byFunction.parks_recreation",
+      "wy/cheyenne 2013 revenue.bySource.federal_aid",
     ]);
   });
 

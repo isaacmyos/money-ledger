@@ -1,6 +1,8 @@
 // Re-read the raw Census files (when cached under data/raw/cities after a pipeline run, with
-// their sha256 checked against the manifest) and confirm every committed city record against them,
-// item by item, using Census's own letter rules for the totals rather than the field lists.
+// their sha256 checked against the manifest) and confirm every committed city record, every survey
+// year, against them: the government is the city's (by FIPS state and place, name, county and
+// population), and its items give every field and total, using Census's own letter rules for the
+// totals rather than the field lists.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -14,7 +16,18 @@ import { validatePlaceFile } from "../../schema/validate.ts";
 import { sha256Hex } from "../../pipeline/lib/hash.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { findEntry, readZip } from "../../pipeline/lib/zip.ts";
-import { PUBLISHED_CHECK, unitZipUrl } from "../../pipeline/cities/config.ts";
+import { parseStateType } from "../../pipeline/census/statetype.ts";
+import { CENSUS_YEARS } from "../../pipeline/census/years.ts";
+import {
+  MUNICIPAL_LEVEL_CHECK,
+  POPEST,
+  POPEST_2010S,
+  PUBLISHED_CHECK,
+  SERIES_YEARS,
+  unitZipUrl,
+} from "../../pipeline/cities/config.ts";
+import { COUNTY_LEVEL_GOVERNMENTS } from "../../pipeline/cities/governments.ts";
+import { identityProblems } from "../../pipeline/cities/identity.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import {
   DEBT_ITEMS,
@@ -25,7 +38,14 @@ import {
   type CityField,
 } from "../../pipeline/cities/mapping.ts";
 import { parseMunicipalLines, publishedTotals } from "../../pipeline/cities/published.ts";
-import { parseUnitItems } from "../../pipeline/cities/units.ts";
+import { parseSubEst, type PopRow } from "../../pipeline/cities/popest.ts";
+import {
+  directoryFileFor,
+  isCity,
+  parseDirectory,
+  parseUnitItems,
+  type UnitItems,
+} from "../../pipeline/cities/units.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -37,54 +57,155 @@ const verified = (url: string): Buffer | null => {
   return sha256Hex(bytes) === entry.sha256 ? bytes : null;
 };
 const list = cityList.parse(readJson("data/cities.json"));
-const surveyYears = [...new Set(list.cities.map((c) => c.financeUnit.surveyYear))];
-const rawCached = [...surveyYears, PUBLISHED_CHECK.year].every(
-  (y) => verified(unitZipUrl(y)) !== null,
-);
+const rawCached =
+  [...SERIES_YEARS, PUBLISHED_CHECK.year].every((y) => verified(unitZipUrl(y)) !== null) &&
+  verified(POPEST.url) !== null &&
+  verified(POPEST_2010S.url) !== null;
 
 const dollars = (thousands: number): Amount => ({ kind: "value", amount: thousands * 1000 });
 
+const zipEntries = (year: number) => readZip(verified(unitZipUrl(year))!);
 function itemFile(year: number): string {
-  const bytes = verified(unitZipUrl(year))!;
-  return findEntry(readZip(bytes), new RegExp(`^${year}FinEstDAT.*\\.txt$`))
+  return findEntry(zipEntries(year), new RegExp(`^${year}FinEstDAT.*\\.txt$`))
     .read()
     .toString("latin1");
 }
+const directoryOf = (year: number) =>
+  parseDirectory(
+    findEntry(zipEntries(year), directoryFileFor(year)).read().toString("latin1"),
+    year,
+  );
+
+/** The survey year and Census government ID a record says it comes from. */
+function provenance(r: PlaceFile["records"][number]) {
+  const survey = Number(/(\d{4})$/.exec(r.receipts["revenue.total"]!.sourceId)![1]);
+  const id = r.notes
+    .map((n) => /\(Census government ID (\d{12,14})\)\.$/.exec(n)?.[1])
+    .find((x) => x !== undefined)!;
+  return { survey, id };
+}
 
 describe.runIf(rawCached)("city records against the raw Census files", () => {
-  it("equal the raw items, field by field and total by total", { timeout: 60_000 }, () => {
-    for (const year of surveyYears) {
-      const cities = list.cities.filter((c) => c.financeUnit.surveyYear === year);
-      const items = parseUnitItems(
-        itemFile(year),
-        year,
-        new Set(cities.map((c) => c.financeUnit.censusId)),
-      );
-      for (const c of cities) {
-        const own = items.get(c.financeUnit.censusId)!;
+  const files = list.cities.map((c) => ({
+    c,
+    file: validatePlaceFile(readJson(`data/places/${c.id}.json`)) as PlaceFile,
+  }));
+  const directories = new Map(SERIES_YEARS.map((y) => [y, directoryOf(y)]));
+  const items = new Map<number, UnitItems>();
+  for (const y of SERIES_YEARS) {
+    const wanted = new Set(
+      files.flatMap(({ file }) =>
+        file.records.map(provenance).flatMap((p) => (p.survey === y ? [p.id] : [])),
+      ),
+    );
+    items.set(y, parseUnitItems(itemFile(y), y, wanted));
+  }
+
+  it("come from the city's own government every year: place, name, county and population", () => {
+    const pop2020s = parseSubEst(verified(POPEST.url)!);
+    const pop2010s = parseSubEst(verified(POPEST_2010S.url)!);
+    const estimate = (rows: PopRow[], year: number, keep: (r: PopRow) => boolean) =>
+      rows.filter(keep).reduce((s, r) => s + (r.population.get(year) ?? 0), 0);
+    for (const { c, file } of files) {
+      const latest = directories.get(c.financeUnit.surveyYear)!.get(c.financeUnit.censusId)!;
+      const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
+      for (const r of file.records) {
+        const { survey, id } = provenance(r);
+        const unit = directories.get(survey)!.get(id);
+        const label = `${c.name} ${survey}`;
+        expect(unit, label).toBeDefined();
+        expect(isCity(unit!), label).toBe(true);
+        expect(unit!.fipsState, label).toBe(c.id.slice(0, 2));
+        expect([c.id.slice(2), c.qualifying.placeId.slice(2)], label).toContain(unit!.fipsPlace);
+        const year = Math.min(Math.max(unit!.population!.year, 2011), POPEST.vintage);
+        const rows = year <= POPEST_2010S.lastYear ? pop2010s : pop2020s;
+        const place = (pid: string) => (row: PopRow) =>
+          (row.sumlev === "162" || row.sumlev === "170") && row.state + row.place === pid;
+        const estimates = [
+          estimate(rows, year, place(c.id)),
+          estimate(rows, year, place(c.qualifying.placeId)),
+          gov ? estimate(rows, year, (row) => gov.counties.includes(row.state + row.county)) : 0,
+        ];
+        expect(
+          identityProblems({
+            city: c.name,
+            placeId: c.id,
+            surveyYear: survey,
+            unit: unit!,
+            expected: latest,
+            estimates,
+          }),
+        ).toEqual([]);
+      }
+      // Census's ID scheme changed in 2017; within each scheme a city keeps its ID.
+      const ids = file.records.map(provenance);
+      expect(new Set(ids.filter((p) => p.survey <= 2016).map((p) => p.id)).size).toBe(1);
+      expect(new Set(ids.filter((p) => p.survey >= 2017).map((p) => p.id)).size).toBe(1);
+    }
+  });
+
+  it("would catch a wrong match: Minneapolis, Kansas is not Minneapolis", () => {
+    const kansas = directories.get(2015)!.get("17207200400000")!;
+    expect(kansas.name).toBe("MINNEAPOLIS CITY");
+    const mpls = list.cities.find((c) => c.id === "2743000")!;
+    const latest = directories.get(2024)!.get(mpls.financeUnit.censusId)!;
+    const problems = identityProblems({
+      city: "Minneapolis",
+      placeId: "2743000",
+      surveyYear: 2015,
+      unit: kansas,
+      expected: latest,
+      estimates: [407_207],
+    });
+    expect(problems.join(" ")).toMatch(/county Ottawa/);
+    expect(problems.join(" ")).toMatch(/more than 15%/);
+  });
+
+  it("equal the raw items, field by field and total by total, every year", () => {
+    for (const { c, file } of files) {
+      for (const r of file.records) {
+        const { survey, id } = provenance(r);
+        const own = items.get(survey)!.get(id)!;
+        const label = `${c.name} ${survey}`;
         const sum = (keep: (code: string) => boolean) =>
           [...own].reduce((s, [code, i]) => s + (keep(code) ? i.amount : 0), 0);
-        const file: PlaceFile = validatePlaceFile(readJson(`data/places/${c.id}.json`));
-        const r = file.records[0]!;
-        expect(r.revenue.total, c.name).toEqual(dollars(sum(isGeneralRevenueItem)));
-        expect(r.spending.total, c.name).toEqual(dollars(sum(isGeneralExpenditureItem)));
+        expect(r.revenue.total, label).toEqual(dollars(sum(isGeneralRevenueItem)));
+        expect(r.spending.total, label).toEqual(dollars(sum(isGeneralExpenditureItem)));
         const debt = sum((x) => DEBT_ITEMS.includes(x));
         // Not reported (the missing-value rule) only where Census has no debt items at all.
-        if (r.debtOutstanding.kind === "not_reported") expect(debt, c.name).toBe(0);
-        else expect(r.debtOutstanding, c.name).toEqual(dollars(debt));
+        if (r.debtOutstanding.kind === "not_reported") expect(debt, label).toBe(0);
+        else expect(r.debtOutstanding, label).toEqual(dollars(debt));
         const fields: (readonly [Amount, CityField])[] = [
           ...REVENUE_SOURCES.map((k) => [r.revenue.bySource[k], REVENUE_FIELDS[k]] as const),
           ...SPENDING_FUNCTIONS.map((k) => [r.spending.byFunction[k], SPENDING_FIELDS[k]] as const),
         ];
         for (const [amount, field] of fields) {
           const raw = sum((x) => field.items.includes(x));
-          if (amount.kind === "value") expect(amount.amount).toBe(raw * 1000);
+          if (amount.kind === "value") expect(amount.amount, label).toBe(raw * 1000);
           // Anything not shown as a value must have nothing to show.
           else if (amount.kind === "not_applicable" || amount.kind === "not_reported")
-            expect(raw).toBe(0);
+            expect(raw, label).toBe(0);
           else expect(field.outsideBasis).toBe(true);
         }
       }
+    }
+  });
+
+  it("reproduce Hawaii's 2012 and 2017 municipal estimates, item by item, from Honolulu", () => {
+    const honolulu = files.find(({ c }) => c.id === "1517000")!.file;
+    for (const year of MUNICIPAL_LEVEL_CHECK.years) {
+      const cy = CENSUS_YEARS.find((y) => y.year === year)!;
+      const levels = parseStateType(
+        findEntry(zipEntries(year), cy.stateTypeFile).read().toString("latin1"),
+        year,
+        cy.stateCodes,
+      );
+      const r = honolulu.records.find((x) => provenance(x).survey === year)!;
+      const own = items.get(year)!.get(provenance(r).id)!;
+      const published = levels.get(
+        `${MUNICIPAL_LEVEL_CHECK.state}|${MUNICIPAL_LEVEL_CHECK.level}`,
+      )!;
+      expect(new Map([...own].map(([code, i]) => [code, i.amount]))).toEqual(published);
     }
   });
 

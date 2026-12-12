@@ -290,6 +290,29 @@ const CASES: Case[] = [
     source:
       "City ACFR 2023, franchise fees 40,122 governmental + 356 business-type (docs/cities-spotchecks.md)",
   },
+  // Earlier survey years, and the 2012-2016 file layout (a 14-character ID).
+  {
+    city: "Minneapolis",
+    censusId: "272053193551",
+    endMonth: 12,
+    surveyYear: 2020,
+    item: "T15",
+    census: 32_370,
+    matched: { fiscalYear: 2019, amount: 32_370 },
+    other: { fiscalYear: 2020, amount: 31_181 },
+    source: "2020-12-CENSUS-0000186308 p.160 (ACFR 2020, Schedule 2), franchise taxes",
+  },
+  {
+    city: "Minneapolis",
+    censusId: "24202702000000",
+    endMonth: 12,
+    surveyYear: 2016,
+    item: "T15",
+    census: 30_118,
+    matched: { fiscalYear: 2015, amount: 30_118 },
+    other: { fiscalYear: 2016, amount: 29_515 },
+    source: "2020-12-CENSUS-0000186308 p.160 (ACFR 2020, Schedule 2), franchise taxes",
+  },
 ];
 
 const REPO = join(import.meta.dirname, "../..");
@@ -319,8 +342,12 @@ describe("the fiscal-year rule, against the cities' audited statements", () => {
     // June is Census's own reference month (fiscal years ending July 1 to June 30).
     for (const m of months) if (m !== 6) expect(verified.has(m), `month ${m}`).toBe(true);
     for (const c of CASES) {
-      const city = list.cities.find((x) => x.financeUnit.censusId === c.censusId)!;
-      expect(city.name).toBe(c.city);
+      const city = list.cities.find((x) => x.name === c.city)!;
+      // Cases from the newest year use the list's government ID; earlier ones are checked in
+      // tests/cities/reconciliation.test.ts, which follows each city's ID through the years.
+      if (c.surveyYear === city.financeUnit.surveyYear) {
+        expect(city.financeUnit.censusId).toBe(c.censusId);
+      }
       expect(Number(city.financeUnit.fiscalYearEnds.slice(5, 7))).toBe(c.endMonth);
       expect(city.financeUnit.fiscalYear).toBe(
         fiscalYearEnding(city.financeUnit.surveyYear, c.endMonth),
@@ -350,10 +377,15 @@ describe.runIf(surveyYears.every((y) => unitFiles.has(y)))("the cases' Census si
         .read()
         .toString("latin1");
       const amounts = new Map<string, number>();
+      // The ID is 12 characters from 2017 and 14 before (pipeline/cities/units.ts).
+      const w = year <= 2016 ? 14 : 12;
       for (const line of text.split(/\r?\n/)) {
-        const key = line.slice(0, 15);
+        const key = line.slice(0, w + 3);
         if (CASES.some((c) => c.surveyYear === year && c.censusId + c.item === key)) {
-          amounts.set(key, (amounts.get(key) ?? 0) + Number.parseInt(line.slice(15, 27), 10));
+          amounts.set(
+            key,
+            (amounts.get(key) ?? 0) + Number.parseInt(line.slice(w + 3, w + 15), 10),
+          );
         }
       }
       for (const c of CASES.filter((x) => x.surveyYear === year)) {

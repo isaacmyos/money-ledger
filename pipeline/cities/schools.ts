@@ -102,3 +102,20 @@ export function checkSchoolTable(
   }
   return problems;
 }
+
+/**
+ * School systems that were part of one of our cities in earlier survey years and are gone from
+ * Census's 2024 list. Their spending is in the city's record for those years only; "who runs
+ * what" describes the city today.
+ */
+export const FORMER_CITY_SCHOOL_SYSTEMS: Record<
+  string,
+  { surveyYears: readonly number[]; note: string }
+> = {
+  // Census's 2012 and 2013 directories list no separate Memphis school system, and the city's
+  // records hold about $1.1 billion a year of K-12 spending (E12); from 2014 they hold none.
+  "4748000": {
+    surveyYears: [2012, 2013],
+    note: "Includes Memphis City Schools, which Census counted as part of the city government until it merged into Shelby County Schools in July 2013.",
+  },
+};

@@ -1594,6 +1594,18 @@ html:not(.js) .js-only {
   text-align: right;
 }
 
+/* A table of words rather than numbers (the methods page's category map): left-aligned, so long
+   notes don't read ragged on the left, with each row's name at the top of its row. */
+.chart-table--text td,
+.chart-table--text thead th:last-child {
+  text-align: left;
+}
+
+.chart-table--text tbody th {
+  padding-right: var(--space-16);
+  vertical-align: top;
+}
+
 .chart-table thead th {
   border-top: 0;
   color: var(--ink-2);

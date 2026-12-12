@@ -6,6 +6,11 @@
 // - Aid from the state (C codes) and from other local governments (D codes) are both real
 //   revenue for a city, so neither is outside the basis.
 // - Fire protection is a city function, so it is never structurally absent.
+// - Before 2022, Census split a city's payments to the state (L) by function, and recorded a few
+//   payments to other local governments (M) for functions the shared list has no M code for.
+//   CITY_EXTRA_ITEMS puts each in the field of its function, as the shared list does for the M
+//   codes, and in "other" for payments toward utilities (as M91 and M94 are). From 2022 Census
+//   reports only L89. Receipts for a record that holds one of these list the field's items in full.
 import {
   REVENUE_SOURCES,
   SPENDING_FUNCTIONS,
@@ -25,6 +30,8 @@ import {
 export interface CityField {
   /** Census item codes summed into the field. */
   items: readonly string[];
+  /** The codes in `items` that the shared mapping table doesn't list (CITY_EXTRA_ITEMS). */
+  extraItems: readonly string[];
   /** Outside Census general revenue or expenditure: the field is `outside_basis`. */
   outsideBasis: boolean;
   /** A note for the receipt that only applies to a city government. */
@@ -46,13 +53,39 @@ const CITY_NOTES: Partial<Record<RevenueSource | SpendingFunction, string>> = {
     "Colleges that Census counts as part of the city government, and scholarships and other education subsidies paid by the city (J19).",
 };
 
+/**
+ * Payments to the state government (L) and to other local governments (M) that appear in city
+ * records before 2022 and are not in the shared list. Function codes as in Census's classification
+ * manual: 01 air transportation, 05 corrections, 18 higher education, 24 fire, 25 judicial and
+ * legal, 32 health, 36 hospitals, 44 highways, 50 housing, 59 natural resources, 61 parks, 62
+ * police, 67 and 79 public welfare, 80 sewerage, 87 water transport, 91 to 94 utilities.
+ */
+export const CITY_EXTRA_ITEMS: Partial<Record<SpendingFunction, readonly string[]>> = {
+  higher_education: ["L18"],
+  public_welfare: ["L67", "L79"],
+  health: ["L32"],
+  hospitals: ["L36"],
+  highways: ["L44"],
+  police: ["L62"],
+  fire: ["M24"],
+  corrections: ["L05"],
+  natural_resources: ["L59"],
+  parks_recreation: ["L61"],
+  housing_community_development: ["L50"],
+  sewerage_solid_waste: ["L80"],
+  government_administration: ["L25"],
+  other: ["L01", "L87", "L91", "L93", "L94", "M92"],
+};
+
 function cityField(
   key: RevenueSource | SpendingFunction,
   base: { items: readonly string[]; outsideBasis?: true },
 ): CityField {
   const note = CITY_NOTES[key];
+  const extraItems = CITY_EXTRA_ITEMS[key as SpendingFunction] ?? [];
   return {
-    items: base.items,
+    items: [...base.items, ...extraItems],
+    extraItems,
     outsideBasis: base.outsideBasis === true,
     ...(note ? { note } : {}),
   };

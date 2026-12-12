@@ -1,5 +1,6 @@
-// Cities pipeline: pick the cities, find each one's government in Census's finance files, build
-// its record and "who runs what", check the totals against Census's own, and write data/.
+// Cities pipeline: pick the cities, find each one's government in Census's finance files for every
+// survey year 2012-2024 (checking it is the same government each year), build one record per year
+// and "who runs what", check the totals against Census's own, and write data/.
 //
 //   npx tsx pipeline/cities/run.ts             fetch what is missing or changed, then build
 //   npx tsx pipeline/cities/run.ts --offline   build from cached raw files only
@@ -12,6 +13,7 @@ import { SCHEMA_VERSION, type PlaceFile, type Source } from "../../schema/types.
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { MAPPING_ID } from "../census/mapping.ts";
 import { STATES } from "../census/states.ts";
+import { parseStateType } from "../census/statetype.ts";
 import { CENSUS_YEARS } from "../census/years.ts";
 import { fetchRaw, type FetchOptions, type RawFile } from "../lib/download.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
@@ -22,10 +24,13 @@ import {
   FINANCE_YEARS,
   GOV_UNITS,
   MANIFEST_PATH,
+  MUNICIPAL_LEVEL_CHECK,
   PLACES_DIR,
   POPEST,
+  POPEST_2010S,
   PUBLISHED_CHECK,
   RAW_DIR,
+  SERIES_YEARS,
   SOURCE_IDS,
   SOURCES_PATH,
   TERMS,
@@ -33,17 +38,29 @@ import {
   WORKER,
 } from "./config.ts";
 import { COUNTY_LEVEL_GOVERNMENTS } from "./governments.ts";
+import { identityProblems } from "./identity.ts";
 import { checkCityFile } from "./invariants.ts";
 import { cityList, type CityEntry, type CityList } from "./list.ts";
-import { isGeneralExpenditureItem, isGeneralRevenueItem, DEBT_ITEMS } from "./mapping.ts";
+import {
+  isGeneralExpenditureItem,
+  isGeneralRevenueItem,
+  DEBT_ITEMS,
+  SERVICE_ITEMS,
+} from "./mapping.ts";
 import { parseSubEst, populationIn, type PopRow } from "./popest.ts";
 import { parseMunicipalLines, publishedTotals, type PublishedTotals } from "./published.ts";
 import { listOf, titleCase } from "./names.ts";
-import { buildCityRecord, type AdjacentItems } from "./record.ts";
+import { buildCityRecord, buildMissingRecord, type AdjacentItems } from "./record.ts";
 import { buildResponsibilities } from "./responsibilities.ts";
-import { CITY_SCHOOL_SYSTEMS, checkSchoolTable, parseDependentSystems } from "./schools.ts";
+import {
+  CITY_SCHOOL_SYSTEMS,
+  FORMER_CITY_SCHOOL_SYSTEMS,
+  checkSchoolTable,
+  parseDependentSystems,
+} from "./schools.ts";
 import { selectCities, type CityChoice } from "./select.ts";
 import {
+  directoryFileFor,
   fiscalYearEnding,
   isCity,
   isCounty,
@@ -73,6 +90,8 @@ const MONTHS = [
 
 interface YearFiles {
   zip: RawFile;
+  entries: ReturnType<typeof readZip>;
+  directoryName: string;
   directory: Map<string, Government>;
   dataText: string;
 }
@@ -86,23 +105,25 @@ async function loadYear(options: FetchOptions, year: number): Promise<YearFiles>
     `${year} Individual Unit File`,
   );
   const entries = readZip(zip.bytes);
-  const directory = parseDirectory(
-    findEntry(entries, new RegExp(`^Fin_PID_${year}\\.txt$`))
-      .read()
-      .toString("latin1"),
-    year,
-  );
+  const directoryEntry = findEntry(entries, directoryFileFor(year));
+  const directory = parseDirectory(directoryEntry.read().toString("latin1"), year);
   const dataText = findEntry(entries, new RegExp(`^${year}FinEstDAT.*\\.txt$`))
     .read()
     .toString("latin1");
-  return { zip, directory, dataText };
+  return {
+    zip,
+    entries,
+    directoryName: directoryEntry.name.split("/").pop()!,
+    directory,
+    dataText,
+  };
 }
 
-/** The city government Census reports finances for: matched by state and FIPS place code. */
+/** The city government Census reports finances for: matched by FIPS state and place code. */
 function findUnit(city: CityChoice, directory: Map<string, Government>): Government | undefined {
   const codes = new Set([city.id.slice(2), city.qualifying.placeId.slice(2)]);
   const matches = [...directory.values()].filter(
-    (g) => isCity(g) && g.id.startsWith(city.stateId) && codes.has(g.fipsPlace),
+    (g) => isCity(g) && g.fipsState === city.stateId && codes.has(g.fipsPlace),
   );
   if (matches.length > 1) throw new Error(`${city.name}: several Census governments match`);
   return matches[0];
@@ -173,18 +194,40 @@ async function main() {
   const { cities, excluded } = selectCities(pop);
   log(`selected ${cities.length} cities`);
 
-  // 2. Each city's government in the newest finance year that includes it.
+  // The 2010s estimates, for fiscal years ending 2011-2019.
+  const pop2010sFile = await fetchRaw(
+    options,
+    POPEST_2010S.url,
+    `${RAW_DIR}/${basename(new URL(POPEST_2010S.url).pathname)}`,
+    "City and town intercensal population estimates, 2010-2020",
+  );
+  addSource(
+    SOURCE_IDS.popest2010s,
+    `City and town intercensal population estimates, 2010-2020 (SUB-EST2020INT), July 1 estimates for ${POPEST_2010S.firstYear}-${POPEST_2010S.lastYear}`,
+    pop2010sFile,
+    POPEST_2010S.lastYear,
+    "US Census Bureau, Population Estimates Program",
+  );
+  const pop2010s = parseSubEst(pop2010sFile.bytes);
+  const popRowsFor = (year: number) => (year <= POPEST_2010S.lastYear ? pop2010s : pop);
+
+  // 2. Each city's government in every survey year, found by FIPS state and place code.
   const years = new Map<number, YearFiles>();
-  const unitOf = new Map<string, { year: number; unit: Government }>();
-  for (const year of FINANCE_YEARS) {
-    const remaining = cities.filter((c) => !unitOf.has(c.id));
-    if (remaining.length === 0) break;
-    const files = await loadYear(options, year);
-    years.set(year, files);
-    for (const c of remaining) {
+  for (const year of SERIES_YEARS) years.set(year, await loadYear(options, year));
+  const unitsOf = new Map<string, Map<number, Government>>();
+  for (const c of cities) {
+    const byYear = new Map<number, Government>();
+    for (const [year, files] of years) {
       const unit = findUnit(c, files.directory);
-      if (unit) unitOf.set(c.id, { year, unit });
+      if (unit) byYear.set(year, unit);
     }
+    unitsOf.set(c.id, byYear);
+  }
+  // The list names the newest year that includes the city; "who runs what" comes from it.
+  const unitOf = new Map<string, { year: number; unit: Government }>();
+  for (const c of cities) {
+    const year = FINANCE_YEARS.find((y) => unitsOf.get(c.id)!.has(y));
+    if (year !== undefined) unitOf.set(c.id, { year, unit: unitsOf.get(c.id)!.get(year)! });
   }
   const missing = cities.filter((c) => !unitOf.has(c.id));
   if (missing.length > 0) {
@@ -192,49 +235,82 @@ async function main() {
   }
   const items = new Map<number, UnitItems>();
   for (const [year, files] of years) {
-    const wanted = new Set(
-      [...unitOf.values()].filter((u) => u.year === year).map((u) => u.unit.id),
-    );
-    if (wanted.size === 0) continue;
+    const wanted = new Set(cities.flatMap((c) => unitsOf.get(c.id)!.get(year)?.id ?? []));
     items.set(year, parseUnitItems(files.dataText, year, wanted));
     addSource(
       SOURCE_IDS.units(year),
-      `${year} Individual Unit File: Fin_PID_${year}.txt (directory) and the item file for each government, in thousands of dollars`,
+      `${year} Individual Unit File: ${files.directoryName} (directory) and the item file for each government, in thousands of dollars${(MUNICIPAL_LEVEL_CHECK.years as readonly number[]).includes(year) ? `; ${String(year).slice(2)}statetypepu.txt (municipal governments by state) to check Honolulu's items` : ""}`,
       files.zip,
       year,
     );
   }
+  /** A city's items in a survey year, or undefined where Census has no record with items. */
+  const itemsOf = (c: CityChoice, year: number) => {
+    const unit = unitsOf.get(c.id)!.get(year);
+    const own = unit && items.get(year)!.get(unit.id);
+    return unit && own && own.size > 0 ? { unit, items: own } : undefined;
+  };
 
-  // 2b. The survey year before each city's, for the missing-value rule (lib/missing.ts): the same
-  // government, found by its Census ID or, failing that, by its place code.
-  const before = new Map<string, { year: number; unit: Government }>();
-  const wantedIn = new Map<number, Set<string>>();
+  /** The population area's rows in one estimates file: the place, or a city-county's counties. */
+  const areaRows = (c: CityChoice, rows: PopRow[]): PopRow[] => {
+    const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
+    if (gov?.population === "counties") {
+      return gov.counties.map((fips) => {
+        const row = rows.find((r) => r.sumlev === "050" && r.state + r.county === fips);
+        if (!row) throw new Error(`County ${fips} is missing from the estimates`);
+        return row;
+      });
+    }
+    const row = rows.find(
+      (r) => (r.sumlev === "162" || r.sumlev === "170") && r.state + r.place === c.id,
+    );
+    if (!row) throw new Error(`${c.name}: place ${c.id} is missing from the estimates`);
+    return [row];
+  };
+
+  const problems: string[] = [];
+
+  // 2b. The same government every year: by name, county and population (identity.ts).
   for (const c of cities) {
-    const { year, unit } = unitOf.get(c.id)!;
-    const y = year - 1;
-    if (!CENSUS_YEARS.some((cy) => cy.year === y)) continue;
-    if (!years.has(y)) years.set(y, await loadYear(options, y));
-    const directory = years.get(y)!.directory;
-    const same = directory.get(unit.id) ?? findUnit(c, directory);
-    if (same === undefined) continue;
-    before.set(c.id, { year: y, unit: same });
-    wantedIn.set(y, (wantedIn.get(y) ?? new Set()).add(same.id));
-  }
-  const adjacentItems = new Map<number, UnitItems>();
-  for (const [y, wanted] of wantedIn) {
-    adjacentItems.set(y, parseUnitItems(years.get(y)!.dataText, y, wanted));
-    if (!sources.some((s) => s.id === SOURCE_IDS.units(y))) {
-      addSource(
-        SOURCE_IDS.units(y),
-        `${y} Individual Unit File: Fin_PID_${y}.txt (directory) and the item file for each government, in thousands of dollars (used to tell a field the city didn't report from a real zero)`,
-        years.get(y)!.zip,
-        y,
+    const expected = unitOf.get(c.id)!.unit;
+    const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
+    for (const [year, unit] of unitsOf.get(c.id)!) {
+      const popYear = Math.min(
+        Math.max(unit.population?.year ?? year, POPEST_2010S.firstYear),
+        POPEST.vintage,
       );
+      const rows = popRowsFor(popYear);
+      const at = (row: PopRow | undefined) => row?.population.get(popYear) ?? 0;
+      const place = (id: string) =>
+        rows.find((r) => (r.sumlev === "162" || r.sumlev === "170") && r.state + r.place === id);
+      const estimates = [at(place(c.id)), at(place(c.qualifying.placeId))];
+      if (gov) {
+        estimates.push(
+          gov.counties.reduce(
+            (sum, fips) =>
+              sum + at(rows.find((r) => r.sumlev === "050" && r.state + r.county === fips)),
+            0,
+          ),
+        );
+      }
+      problems.push(
+        ...identityProblems({
+          city: c.name,
+          placeId: c.id,
+          surveyYear: year,
+          unit,
+          expected,
+          estimates,
+        }),
+      );
+    }
+    // Census of Governments years cover every government: a city can only be missing in a sample.
+    for (const y of CENSUS_YEARS.filter((cy) => cy.censusOfGovernments)) {
+      if (!itemsOf(c, y.year)) problems.push(`${c.name}: no ${y.year} record in a census year`);
     }
   }
 
   // 3. Cities that are also their county's government need an explicit population decision.
-  const problems: string[] = [];
   for (const c of cities) {
     const { year, unit } = unitOf.get(c.id)!;
     const directory = years.get(year)!.directory;
@@ -284,7 +360,7 @@ async function main() {
   problems.push(...checkSchoolTable(dependent, cities));
   const dependentById = new Map(dependent.map((s) => [s.censusId, s]));
 
-  // 5. Records.
+  // 5. Records: one per survey year, oldest first.
   const places: PlaceFile[] = [];
   const entries: CityEntry[] = [];
   for (const c of cities) {
@@ -297,28 +373,24 @@ async function main() {
     const fyEnds = isoDate(fiscalYear, end.month, end.day);
     const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
 
-    // Population: the place (or consolidated city), or the counties the government serves.
-    let popRows: PopRow[];
-    let area: string;
-    if (gov?.population === "counties") {
-      popRows = gov.counties.map((fips) => {
-        const row = pop.find((r) => r.sumlev === "050" && r.state + r.county === fips);
-        if (!row) throw new Error(`County ${fips} is missing from the estimates`);
-        return row;
-      });
-      area = popRows.map((r) => r.name).join(", ");
-    } else {
-      const row = pop.find(
-        (r) => (r.sumlev === "162" || r.sumlev === "170") && r.state + r.place === c.id,
-      );
-      if (!row) throw new Error(`${c.name}: place ${c.id} is missing from the estimates`);
-      popRows = [row];
-      area = `${c.name} (${row.name})`;
-    }
+    // Population: the place (or consolidated city), or the counties the government serves; the
+    // 2010s intercensal estimates through 2019, then vintage 2025.
+    const popRows = areaRows(c, pop);
+    const area =
+      gov?.population === "counties"
+        ? popRows.map((r) => r.name).join(", ")
+        : `${c.name} (${popRows[0]!.name})`;
     const population: Record<string, number> = {};
-    for (let y = POPEST.firstYear; y <= POPEST.vintage; y++) {
-      population[String(y)] = popRows.reduce((s, r) => s + populationIn(r, y), 0);
+    for (let y = POPEST_2010S.firstYear; y <= POPEST.vintage; y++) {
+      const rows = y <= POPEST_2010S.lastYear ? areaRows(c, pop2010s) : popRows;
+      population[String(y)] = rows.reduce((s, r) => s + populationIn(r, y), 0);
     }
+    const populationRef = (fy: number) => ({
+      sourceId: fy <= POPEST_2010S.lastYear ? SOURCE_IDS.popest2010s : SOURCE_IDS.popest,
+      column: `POPESTIMATE${fy}`,
+      area,
+      count: population[String(fy)] ?? null,
+    });
 
     const responsibilities = buildResponsibilities({
       placeId: c.id,
@@ -330,72 +402,104 @@ async function main() {
       sheetName: GOV_UNITS.dependentSchoolsSheet,
     });
 
-    const notes: string[] = [
-      `Fiscal year ending ${MONTHS[end.month - 1]} ${end.day}, ${fiscalYear}: Census survey year ${year}, which covers fiscal years ending July 1, ${year - 1} through June 30, ${year}.`,
-      `Census reports these figures for ${titleCase(unit.name)} (Census government ID ${unit.id}).`,
-    ];
-    if (gov) notes.push(gov.note);
+    const cityNotes: string[] = [];
+    if (gov) cityNotes.push(gov.note);
     if (gov?.population === "counties") {
-      notes.push(
+      cityNotes.push(
         `This government serves all of ${listOf(popRows.map((r) => r.name))}, so per-person figures use the county's population.`,
       );
     }
     const schools = CITY_SCHOOL_SYSTEMS[c.id];
-    if (schools) {
-      const names = schools.systems.map((id) => titleCase(dependentById.get(id)!.name));
-      notes.push(`Includes ${listOf(names)}, which Census counts as part of the city government.`);
-    }
-    const imputed = [...cityItems.values()].filter((i) => i.flag === "I").length;
-    if (imputed > 0) {
-      notes.push(
-        `Census estimated ${imputed} of the ${cityItems.size} items in this record because the city did not report them.`,
-      );
-    }
-    const prior = before.get(c.id);
-    const adjacent: AdjacentItems[] = (prior === undefined ? [] : [prior]).flatMap((a) => {
-      const its = adjacentItems.get(a.year)?.get(a.unit.id);
-      const aEnd = a.unit.fiscalYearEnd ?? end;
-      return its === undefined
-        ? []
-        : [
-            {
-              label: `Census survey ${a.year} (fiscal year ending ${MONTHS[aEnd.month - 1]} ${aEnd.day}, ${fiscalYearEnding(a.year, aEnd.month)})`,
-              items: its,
-            },
-          ];
-    });
-    const record = buildCityRecord({
-      placeId: c.id,
-      surveyYear: year,
-      fiscalYear,
-      items: cityItems,
-      responsibilities,
-      unitsSourceId: SOURCE_IDS.units(year),
-      mappingId: MAPPING_ID,
-      population: {
-        sourceId: SOURCE_IDS.popest,
-        column: `POPESTIMATE${fiscalYear}`,
-        area,
-        count: population[String(fiscalYear)] ?? null,
-      },
-      adjacent,
-      notes,
+    const schoolNames = (schools?.systems ?? []).map((id) =>
+      titleCase(dependentById.get(id)!.name),
+    );
+
+    const records = SERIES_YEARS.map((y) => {
+      const found = itemsOf(c, y);
+      if (!found) {
+        const fy = fiscalYearEnding(y, end.month);
+        return buildMissingRecord({
+          placeId: c.id,
+          surveyYear: y,
+          fiscalYear: fy,
+          unitsSourceId: SOURCE_IDS.units(y),
+          mappingId: MAPPING_ID,
+          population: populationRef(fy),
+          notes: [
+            `Fiscal year ending ${MONTHS[end.month - 1]} ${end.day}, ${fy}: Census survey year ${y}, which covers fiscal years ending July 1, ${y - 1} through June 30, ${y}.`,
+            ...cityNotes,
+          ],
+        });
+      }
+      const yEnd = found.unit.fiscalYearEnd;
+      if (!yEnd)
+        throw new Error(`${c.name}: Census lists no ${y} fiscal year end for ${found.unit.id}`);
+      const fy = fiscalYearEnding(y, yEnd.month);
+      const notes: string[] = [
+        `Fiscal year ending ${MONTHS[yEnd.month - 1]} ${yEnd.day}, ${fy}: Census survey year ${y}, which covers fiscal years ending July 1, ${y - 1} through June 30, ${y}.`,
+        `Census reports these figures for ${titleCase(found.unit.name)} (Census government ID ${found.unit.id}).`,
+        ...cityNotes,
+      ];
+      if (schoolNames.length > 0) {
+        notes.push(
+          y === year
+            ? `Includes ${listOf(schoolNames)}, which Census counts as part of the city government.`
+            : `Includes ${listOf(schoolNames)}, which Census's ${GOV_UNITS.year} government units list counts as part of the city government.`,
+        );
+      }
+      const former = FORMER_CITY_SCHOOL_SYSTEMS[c.id];
+      if (former?.surveyYears.includes(y)) notes.push(former.note);
+      const imputed = [...found.items.values()].filter((i) => i.flag === "I").length;
+      if (imputed > 0) {
+        notes.push(
+          `Census estimated ${imputed} of the ${found.items.size} items in this record because the city did not report them.`,
+        );
+      }
+      // The survey year before, for the missing-value rule (lib/missing.ts).
+      const prior = itemsOf(c, y - 1);
+      const adjacent: AdjacentItems[] = [];
+      if (prior) {
+        const pEnd = prior.unit.fiscalYearEnd ?? yEnd;
+        adjacent.push({
+          label: `Census survey ${y - 1} (fiscal year ending ${MONTHS[pEnd.month - 1]} ${pEnd.day}, ${fiscalYearEnding(y - 1, pEnd.month)})`,
+          items: prior.items,
+        });
+      }
+      return buildCityRecord({
+        placeId: c.id,
+        surveyYear: y,
+        fiscalYear: fy,
+        items: found.items,
+        responsibilities,
+        unitsSourceId: SOURCE_IDS.units(y),
+        mappingId: MAPPING_ID,
+        population: populationRef(fy),
+        adjacent,
+        notes,
+      });
     });
 
-    // A city that spends heavily on schools without a school system Census counts as its own
-    // means the school table is incomplete.
-    const k12 = record.spending.byFunction.k12_education;
-    const total = record.spending.total;
-    if (
-      responsibilities.services.k12_schools !== "direct" &&
-      k12.kind === "value" &&
-      total.kind === "value" &&
-      k12.amount > total.amount * 0.2
-    ) {
-      problems.push(
-        `${c.name}: K-12 is over 20% of spending but no dependent school system is listed`,
+    // A city whose own K-12 spending is a large share of its spending, without a school system
+    // Census counts as its own, means the school table is incomplete. Payments to a school
+    // district (M12) don't count: they show the district is another government.
+    SERIES_YEARS.forEach((y, i) => {
+      const found = itemsOf(c, y);
+      const total = records[i]!.spending.total;
+      if (!found || total.kind !== "value") return;
+      const own = SERVICE_ITEMS.k12_schools.reduce(
+        (sum, code) => sum + (found.items.get(code)?.amount ?? 0),
+        0,
       );
-    }
+      if (
+        responsibilities.services.k12_schools !== "direct" &&
+        !FORMER_CITY_SCHOOL_SYSTEMS[c.id]?.surveyYears.includes(y) &&
+        own * 1000 > total.amount * 0.2
+      ) {
+        problems.push(
+          `${c.name} ${y}: K-12 is over 20% of spending but no dependent school system is listed`,
+        );
+      }
+    });
 
     const file: PlaceFile = {
       schemaVersion: SCHEMA_VERSION,
@@ -408,7 +512,7 @@ async function main() {
         population,
         fiscalYear: { startMonth: (end.month % 12) + 1, endMonth: end.month },
       },
-      records: [record],
+      records,
       responsibilities,
     };
     problems.push(...checkCityFile(file));
@@ -517,6 +621,29 @@ async function main() {
       `Honolulu ${checkYear}: ours ${JSON.stringify(honolulu.ours)} vs published ${JSON.stringify(honolulu.published)}`,
     );
   }
+  // Census of Governments years before 2022: Hawaii's municipal estimates, item by item, from the
+  // same release as the unit file, must be Honolulu's own items.
+  const honoluluId = "1517000";
+  for (const y of MUNICIPAL_LEVEL_CHECK.years) {
+    const cy = CENSUS_YEARS.find((x) => x.year === y)!;
+    const levels = parseStateType(
+      findEntry(years.get(y)!.entries, cy.stateTypeFile).read().toString("latin1"),
+      y,
+      cy.stateCodes,
+    );
+    const published = levels.get(`${MUNICIPAL_LEVEL_CHECK.state}|${MUNICIPAL_LEVEL_CHECK.level}`);
+    const own = itemsOf(
+      cities.find((c) => c.id === honoluluId)!,
+      y,
+    )?.items;
+    const ours = new Map([...(own ?? [])].map(([code, i]) => [code, i.amount]));
+    const same =
+      published !== undefined &&
+      published.size === ours.size &&
+      [...published].every(([code, amount]) => ours.get(code) === amount);
+    if (!same) problems.push(`Honolulu ${y}: items differ from Hawaii's municipal estimates`);
+    else log(`${y}: Honolulu's ${ours.size} items equal Hawaii's municipal estimates exactly`);
+  }
   log(
     `${checkYear} municipal totals: ${exact} of ${published.size} states match Census's published totals exactly; largest gap ${(largestGap * 100).toFixed(2)}%`,
   );
@@ -557,7 +684,13 @@ async function main() {
   await writeJsonIfChanged(join(REPO, SOURCES_PATH), sources);
   await writeJsonIfChanged(join(REPO, MANIFEST_PATH), sortedManifest(manifest));
   const usedYears = [...new Set(entries.map((e) => e.financeUnit.surveyYear))].join(", ");
-  log(`wrote ${places.length} city files (Census survey year ${usedYears})`);
+  const reported = places.reduce(
+    (n, f) => n + f.records.filter((r) => r.revenue.total.kind === "value").length,
+    0,
+  );
+  log(
+    `wrote ${places.length} city files: survey years ${SERIES_YEARS[0]}-${SERIES_YEARS.at(-1)}, ${reported} of ${places.length * SERIES_YEARS.length} city-years in Census's files; the list names survey year ${usedYears}`,
+  );
 }
 
 await main();

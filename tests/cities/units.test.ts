@@ -4,6 +4,7 @@ import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
 import { REVENUE_MAPPING, SPENDING_MAPPING } from "../../pipeline/census/mapping.ts";
 import { COUNTY_LEVEL_GOVERNMENTS } from "../../pipeline/cities/governments.ts";
 import {
+  CITY_EXTRA_ITEMS,
   isGeneralExpenditureItem,
   isGeneralRevenueItem,
   KNOWN_ITEMS,
@@ -29,10 +30,64 @@ describe("Census directory and item files", () => {
     expect(dir.get("272053193551")).toEqual({
       id: "272053193551",
       name: "MINNEAPOLIS CITY",
+      fipsState: "27",
       countyArea: "27053",
+      countyName: "County",
       fipsPlace: "43000",
+      population: { count: 425096, year: 2024 },
       fiscalYearEnd: { month: 12, day: 31 },
     });
+  });
+
+  // 2012-2016: Fin_GID, a 14-character ID with Census's alphabetical state code (Minnesota is
+  // 24, not FIPS 27), and the FIPS codes in their own fields.
+  const gid = (id: string, name: string, county: string, fips: string, pop: string, tail: string) =>
+    `${id}${name.padEnd(64)}${county.padEnd(35)}${fips}${pop.padStart(9)}${tail}`;
+  const minneapolis2015 = gid(
+    "24202702000000",
+    "MINNEAPOLIS CITY",
+    "Hennepin",
+    "2705343000",
+    "410939",
+    `15${" ".repeat(13)}123115`,
+  );
+
+  it("reads a 2012-2016 directory line, whose ID numbers the states alphabetically", () => {
+    expect(parseDirectory(minneapolis2015, 2015).get("24202702000000")).toEqual({
+      id: "24202702000000",
+      name: "MINNEAPOLIS CITY",
+      fipsState: "27",
+      countyArea: "24027",
+      countyName: "Hennepin",
+      fipsPlace: "43000",
+      population: { count: 410939, year: 2015 },
+      fiscalYearEnd: { month: 12, day: 31 },
+    });
+    // The 2017-on layout is refused for 2015, and the reverse.
+    expect(() =>
+      parseDirectory(pid("272053193551", "MINNEAPOLIS CITY", "43000", "1231", "15"), 2015),
+    ).toThrow(/malformed/);
+    expect(() => parseDirectory(minneapolis2015, 2017)).toThrow(/malformed/);
+  });
+
+  it("skips the one directory line Census published with a broken ID", () => {
+    const broken = `20173224962W${"WSU CAMPUS".padEnd(64)}${"Sedgwick".padEnd(35)}${" ".repeat(29)}18`;
+    expect(parseDirectory(broken, 2018).size).toBe(0);
+    expect(() => parseDirectory(broken, 2024)).toThrow(/malformed/);
+  });
+
+  it("reads 2012-2016 item lines, with their 14-character IDs", () => {
+    const items = parseUnitItems(
+      [
+        `24202702000000T01${"292458".padStart(12)}2015R`,
+        `24202702000000E62${"165993".padStart(12)}2015R`,
+      ].join("\r\n"),
+      2015,
+      new Set(["24202702000000"]),
+    );
+    expect(items.get("24202702000000")!.get("T01")).toEqual({ amount: 292458, flag: "R" });
+    expect(items.get("24202702000000")!.get("E62")).toEqual({ amount: 165993, flag: "R" });
+    expect(() => parseUnitItems("272053193551T01      4006852015R", 2015, new Set())).toThrow();
   });
 
   it("refuses a line from another survey year, and skips an ID with nothing else", () => {
@@ -73,10 +128,23 @@ describe("Census directory and item files", () => {
 
 describe("the city mapping", () => {
   it("uses the state mapping's items, which include the local-only L89", () => {
-    for (const k of REVENUE_SOURCES)
+    for (const k of REVENUE_SOURCES) {
       expect(REVENUE_FIELDS[k].items).toEqual(REVENUE_MAPPING[k].items);
+      expect(REVENUE_FIELDS[k].extraItems).toEqual([]);
+    }
     for (const k of SPENDING_FUNCTIONS) {
-      expect(SPENDING_FIELDS[k].items).toEqual(SPENDING_MAPPING[k].items);
+      const extra = CITY_EXTRA_ITEMS[k] ?? [];
+      expect(SPENDING_FIELDS[k].items).toEqual([...SPENDING_MAPPING[k].items, ...extra]);
+      expect(SPENDING_FIELDS[k].extraItems).toEqual(extra);
+      // Only payments to other governments (L, M), which the shared list doesn't have.
+      for (const code of extra) {
+        expect(code, k).toMatch(/^[LM]\d\d$/);
+        expect(isGeneralExpenditureItem(code), code).toBe(true);
+        expect(
+          Object.values(SPENDING_MAPPING).some((m) => m.items.includes(code)),
+          code,
+        ).toBe(false);
+      }
     }
     expect(SPENDING_FIELDS.other.items).toContain("L89");
   });
