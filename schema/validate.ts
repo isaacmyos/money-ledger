@@ -94,7 +94,10 @@ const source = z.strictObject({
   url: z.string().url().startsWith("https://"),
   coversYear: z.number().int(),
   retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
+  sha256: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .nullable(),
   terms: z.string().min(1),
 });
 const sourcesFile = z.array(source);
