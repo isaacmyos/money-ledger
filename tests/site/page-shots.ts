@@ -24,6 +24,9 @@ export const SHOT_PAGES: Record<string, string> = {
   compare: "/compare/ia-mn/",
   "compare-picker": "/compare/?s=ca&s=tx&s=ny&s=fl",
   minneapolis: "/mn/minneapolis/",
+  // Records Census mostly estimated: the notice sits right under the headline (review B2, I1).
+  "salt-lake-city": "/ut/salt-lake-city/",
+  austin: "/tx/austin/",
   methods: "/methods/",
   "findings-national": "/audit-findings/",
   "findings-national-sorted": "/audit-findings/",
