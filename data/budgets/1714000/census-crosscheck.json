@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1714000",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 17974994000,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "Appropriations in the Annual Appropriation Ordinance as passed by the City Council, all funds, as the Appropriations dataset's rows add up: the local funds (the Corporate Fund and the special revenue, enterprise, pension and debt service funds the City balances with its own revenue) plus the grant funds (federal, state and private grants the City expects to receive, including Community Development Block Grant funds). Local funds are counted gross: transfers between funds and spending from proceeds of debt are included, which the book's net total deducts. An appropriation is a legal ceiling on spending in the year, not an estimate of spending."
+      },
+      "census": {
+        "amount": 14880117000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.208,
+      "differences": [
+        "Appropriations versus spending: an appropriation is the most a department may spend, not a forecast; Census counts what was spent.",
+        "Grant funds: the all-funds total includes the grant appropriations the City expects to receive in the year, a ceiling that unspent grant authority and multi-year grants make larger than the year's grant spending.",
+        "Transfers between funds: local funds are counted gross, so a transfer (such as the Corporate Fund's payments into other funds) is counted in the fund that transfers and again in the fund that spends; Census counts each dollar once.",
+        "Pension funds: the four pension funds' appropriations are in the budget total; Census reports retirement systems' benefit payments as insurance-trust expenditure, outside general expenditure.",
+        "Water utility: the Water Fund's appropriations are in the budget and outside Census general expenditure (utility expenditure).",
+        "Capital: the capital improvement program and bond-funded capital projects are largely outside the annual appropriation ordinance, while Census general expenditure includes capital outlay."
+      ]
+    }
+  ],
+  "unavailable": null
+}
