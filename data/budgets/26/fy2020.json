@@ -1,0 +1,2797 @@
+{
+  "schemaVersion": 1,
+  "placeId": "26",
+  "placeName": "Michigan",
+  "cycle": "fy2020",
+  "cycleLabel": "Fiscal year 2019-20 (October 1, 2019 to September 30, 2020)",
+  "fiscalYearStartMonth": 10,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "hfa-exec-review-fy2020",
+      "title": "Review and Analysis of the FY 2019-20 Executive Budget Recommendation",
+      "publisher": "Michigan House Fiscal Agency",
+      "url": "https://www.house.mi.gov/hfa/PDF/Alpha/Review_Analysis_ExecRec_Budget_FY19-20.pdf",
+      "format": "pdf",
+      "sha256": "1823da94ccbd93f117ae07bb79c39cf4538990d7df8cdc54c7ee414cbce2bbde",
+      "bytes": 2155671,
+      "retrieved": "2026-12-12",
+      "pages": 130,
+      "sourceId": "budgets-26-hfa-exec-review-fy2020"
+    },
+    {
+      "id": "sfa-initial-appropriations-fy2020",
+      "title": "FY 2019-20 Appropriations Report, Part II - Initial Appropriations",
+      "publisher": "Michigan Senate Fiscal Agency",
+      "url": "https://sfa.senate.michigan.gov/api/Archive/DownloadRecord?id=2830",
+      "format": "pdf",
+      "sha256": "706816e4acc6feb3287538c383ae4c9adc7c35e44efaf0f72381fd517830542a",
+      "bytes": 2455317,
+      "retrieved": "2026-12-12",
+      "pages": 258,
+      "sourceId": "budgets-26-sfa-initial-appropriations-fy2020"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2019-03-05",
+      "label": "Governor Whitmer presents the FY 2019-20 executive budget recommendation",
+      "status": "held",
+      "receipt": {
+        "doc": "sfa-initial-appropriations-fy2020",
+        "page": 9,
+        "pageLabel": "Overview, printed page 1",
+        "table": "Overview",
+        "row": null,
+        "column": null,
+        "quote": "On March 5, 2019, Governor Gretchen Whitmer presented her fiscal year (FY) 2019-20"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2019-09-12",
+      "label": "The Legislature passes the FY 2019-20 School Aid budget bill",
+      "status": "held",
+      "receipt": {
+        "doc": "sfa-initial-appropriations-fy2020",
+        "page": 9,
+        "pageLabel": "Overview, printed page 1",
+        "table": "Overview",
+        "row": null,
+        "column": null,
+        "quote": "On September 12, 2019, the Legislature passed the FY 2019-20 School Aid Fund (SAF) budget bill"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2019-09-19",
+      "label": "The Legislature passes the remaining FY 2019-20 budget bills",
+      "status": "held",
+      "receipt": {
+        "doc": "sfa-initial-appropriations-fy2020",
+        "page": 9,
+        "pageLabel": "Overview, printed page 1",
+        "table": "Overview",
+        "row": null,
+        "column": null,
+        "quote": "on September 19, 2019, the Legislature passed the remaining FY 2019-20 budget bills"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2019-09-30",
+      "label": "Governor Whitmer signs the budget bills (Public Acts 52 to 67 of 2019), with line-item vetoes",
+      "status": "held",
+      "receipt": {
+        "doc": "sfa-initial-appropriations-fy2020",
+        "page": 9,
+        "pageLabel": "Overview, printed page 1",
+        "table": "Overview",
+        "row": null,
+        "column": null,
+        "quote": "The budget bills presented to the Governor were signed on September 30, 2019, with veto messages returned to the Legislature"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2020-proposed",
+      "fiscalYear": 2020,
+      "stage": "proposed",
+      "stageLabel": "Governor's executive budget recommendation",
+      "role": "budget_year",
+      "columnLabel": "FY 2019-20 Executive Budget Recommendation: Gross",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "mi-gross-part1",
+          "basis": "Gross Part 1 (line-item) appropriations from every fund source (federal, local, private, state restricted and General Fund/General Purpose) plus interdepartmental grants and transfers (IDG/IDT), as the fiscal agency totals them by department; money one department pays another is counted in both. Appropriations made in boilerplate sections outside Part 1 (contingent receive-and-expend authorizations) and capital outlay appropriated in other acts are not included.",
+          "value": {
+            "amount": 60203856400,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "mi-gross-part1",
+          "basis": "General Fund/General Purpose (GF/GP) Part 1 appropriations: the State's unrestricted general revenue. State restricted revenue, part of which is also held in the General Fund, is not included.",
+          "value": {
+            "amount": 10664727800,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "mi-adjusted-gross-part1",
+          "basis": "Adjusted Gross Part 1 appropriations: Gross less interdepartmental grants and transfers (IDG/IDT), so money one department pays another is counted once.",
+          "value": {
+            "amount": 59081548300,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: Adjusted Gross"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "mi-fte-hfa",
+          "basis": "Authorized full-time equated (FTE) positions by department, as the House Fiscal Agency's table counts them (classified, unclassified and nonlegislative exempt positions).",
+          "value": {
+            "amount": 53981.7,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 27,
+              "pageLabel": "Overview, printed page 21",
+              "table": "Full-Time Equated (FTE) Positions",
+              "row": "TOTAL FTE APPROPRIATIONS",
+              "column": "Executive Recommendation FY 2019-20"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "mi-gfgp-revenue-crec",
+          "basis": "General Fund/General Purpose revenue as estimated at the Consensus Revenue Estimating Conference, net of refunds and earmarks to other funds, in millions of dollars; not actual collections.",
+          "value": {
+            "amount": 10717800000,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 12,
+              "pageLabel": "Overview, printed page 6",
+              "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+              "row": "Net Total GF/GP Revenue",
+              "column": "FY 2019-20"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+          "total": {
+            "amount": 60203856400,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture and Rural Development",
+              "amount": 109830500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Agriculture and Rural Development",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 106517800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Attorney General",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 16388300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Civil Rights",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 421164000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Community Colleges",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 2049998200,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Corrections",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 436344500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Education",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 478273300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Environmental Quality",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive Office",
+              "amount": 7114300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Executive Office",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 26178757500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Health and Human Services",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 1711321800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Higher Education",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance and Financial Services",
+              "amount": 68889800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Insurance and Financial Services",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 309341000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Judiciary",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "legislative-auditor-general",
+              "name": "Legislative Auditor General",
+              "original": "Legislative Auditor General",
+              "amount": 24938000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Legislative Auditor General",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 167762500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Legislature",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing and Regulatory Affairs",
+              "amount": 572612500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Licensing and Regulatory Affairs",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military and Veterans Affairs",
+              "amount": 201102500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Military and Veterans Affairs",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 474444700,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Natural Resources",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "school-aid",
+              "name": "School Aid",
+              "original": "School Aid",
+              "amount": 15371238900,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "School Aid",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 255209600,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "State",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 718629000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "State Police",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "talent-and-economic-development",
+              "name": "Talent and Economic Development",
+              "original": "Talent and Economic Devel. (MSF)",
+              "amount": 1088257000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Talent and Economic Devel. (MSF)",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "technology-management-and-budget-operations",
+              "name": "Technology, Management, and Budget: Operations",
+              "original": "Tech., Mgmt. & Budget: Operations",
+              "amount": 1333698300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Tech., Mgmt. & Budget: Operations",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "technology-management-and-budget-state-building-authority-rent",
+              "name": "Technology, Management, and Budget: State Building Authority Rent",
+              "original": "Tech., Mgmt. & Budget: SBA Rent",
+              "amount": 246570600,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Tech., Mgmt. & Budget: SBA Rent",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 5778292000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Transportation",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury: Operations",
+              "amount": 590416900,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Treasury: Operations",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "treasury-debt-service",
+              "name": "Treasury: Debt Service",
+              "original": "Treasury: Debt Service",
+              "amount": 104335000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Treasury: Debt Service",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            },
+            {
+              "key": "treasury-revenue-sharing",
+              "name": "Treasury: Revenue Sharing",
+              "original": "Treasury: Revenue Sharing",
+              "amount": 1382407900,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Treasury: Revenue Sharing",
+                "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+          "total": {
+            "amount": 10664727800,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture and Rural Development",
+              "amount": 57920200,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Agriculture and Rural Development",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 41736300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Attorney General",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 13195700,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Civil Rights",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 12948500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Community Colleges",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 1991874800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Corrections",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 87212000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Education",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 53793000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Environmental Quality",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive Office",
+              "amount": 7114300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Executive Office",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 4779342000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Health and Human Services",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 1587795400,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Higher Education",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance and Financial Services",
+              "amount": 150000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Insurance and Financial Services",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 201142200,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Judiciary",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "legislative-auditor-general",
+              "name": "Legislative Auditor General",
+              "original": "Legislative Auditor General",
+              "amount": 17105800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Legislative Auditor General",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 162968200,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Legislature",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing and Regulatory Affairs",
+              "amount": 124268100,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Licensing and Regulatory Affairs",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military and Veterans Affairs",
+              "amount": 70284900,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Military and Veterans Affairs",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 51224000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Natural Resources",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "school-aid",
+              "name": "School Aid",
+              "original": "School Aid",
+              "amount": 45000000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "School Aid",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 22967500,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "State",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 468507200,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "State Police",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "talent-and-economic-development",
+              "name": "Talent and Economic Development",
+              "original": "Talent and Economic Devel. (MSF)",
+              "amount": 144908300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Talent and Economic Devel. (MSF)",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "technology-management-and-budget-operations",
+              "name": "Technology, Management, and Budget: Operations",
+              "original": "Tech., Mgmt. & Budget: Operations",
+              "amount": 257872000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Tech., Mgmt. & Budget: Operations",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "technology-management-and-budget-state-building-authority-rent",
+              "name": "Technology, Management, and Budget: State Building Authority Rent",
+              "original": "Tech., Mgmt. & Budget: SBA Rent",
+              "amount": 246570600,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Tech., Mgmt. & Budget: SBA Rent",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury: Operations",
+              "amount": 114491800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Treasury: Operations",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            },
+            {
+              "key": "treasury-debt-service",
+              "name": "Treasury: Debt Service",
+              "original": "Treasury: Debt Service",
+              "amount": 104335000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "Treasury: Debt Service",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "FY 2019-20 Executive Budget Recommendation by Source of Funds (total row, by source of funds)",
+          "total": {
+            "amount": 60203856400,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 23,
+              "pageLabel": "Overview, printed page 17",
+              "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+              "row": "TOTAL APPROPRIATIONS",
+              "column": "FY 2019-20 Executive Budget Recommendation: Gross"
+            }
+          },
+          "lines": [
+            {
+              "key": "interdepartmental-grants-and-transfers",
+              "name": "Interdepartmental Grants and Transfers",
+              "original": "IDG/IDT",
+              "amount": 1122308100,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: IDG/IDT"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 23125396800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: Federal"
+              }
+            },
+            {
+              "key": "local",
+              "name": "Local",
+              "original": "Local",
+              "amount": 251901400,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: Local"
+              }
+            },
+            {
+              "key": "private",
+              "name": "Private",
+              "original": "Private",
+              "amount": 163233300,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: Private"
+              }
+            },
+            {
+              "key": "state-restricted",
+              "name": "State Restricted",
+              "original": "State Restricted",
+              "amount": 24876289000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: State Restricted"
+              }
+            },
+            {
+              "key": "general-fund-general-purpose",
+              "name": "General Fund/General Purpose",
+              "original": "GF/GP",
+              "amount": 10664727800,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 23,
+                "pageLabel": "Overview, printed page 17",
+                "table": "FY 2019-20 Executive Budget Recommendation by Source of Funds",
+                "row": "TOTAL APPROPRIATIONS",
+                "column": "FY 2019-20 Executive Budget Recommendation: GF/GP"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "mi-fte-hfa",
+          "precision": 0.1,
+          "title": "Full-Time Equated (FTE) Positions",
+          "total": {
+            "amount": 53981.7,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 27,
+              "pageLabel": "Overview, printed page 21",
+              "table": "Full-Time Equated (FTE) Positions",
+              "row": "TOTAL FTE APPROPRIATIONS",
+              "column": "Executive Recommendation FY 2019-20"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture and Rural Development",
+              "amount": 509.5,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Agriculture and Rural Development",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 545,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Attorney General",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 116,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Civil Rights",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 13809.8,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Corrections",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 620.5,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Education",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "environmental-quality",
+              "name": "Environmental Quality",
+              "original": "Environmental Quality",
+              "amount": 1287,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Environmental Quality",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive Office",
+              "amount": 89.2,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Executive Office",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health and Human Services",
+              "amount": 16007,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Health and Human Services",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance and Financial Services",
+              "amount": 352.5,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Insurance and Financial Services",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 503,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Judiciary",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing and Regulatory Affairs",
+              "amount": 2404.8,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Licensing and Regulatory Affairs",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military and Veterans Affairs",
+              "amount": 933.5,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Military and Veterans Affairs",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 2366.1,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Natural Resources",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 1592,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "State",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 3544,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "State Police",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "talent-and-economic-development",
+              "name": "Talent and Economic Development",
+              "original": "Talent and Economic Devel. (MSF)",
+              "amount": 1456,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Talent and Economic Devel. (MSF)",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "technology-management-and-budget-operations",
+              "name": "Technology, Management, and Budget: Operations",
+              "original": "Tech., Mgmt. and Budget: Operations",
+              "amount": 3141,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Tech., Mgmt. and Budget: Operations",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 2824.3,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Transportation",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury: Operations",
+              "amount": 1880.5,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 27,
+                "pageLabel": "Overview, printed page 21",
+                "table": "Full-Time Equated (FTE) Positions",
+                "row": "Treasury: Operations",
+                "column": "Executive Recommendation FY 2019-20"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "mi-gfgp-revenue-crec",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+          "total": {
+            "amount": 10717800000,
+            "receipt": {
+              "doc": "hfa-exec-review-fy2020",
+              "page": 12,
+              "pageLabel": "Overview, printed page 6",
+              "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+              "row": "Net Total GF/GP Revenue",
+              "column": "FY 2019-20"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Personal Income Tax",
+              "amount": 7042100000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Personal Income Tax",
+                "column": "FY 2019-20"
+              }
+            },
+            {
+              "key": "sales-tax",
+              "name": "Sales Tax",
+              "original": "Sales Tax",
+              "amount": 1398700000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Sales Tax",
+                "column": "FY 2019-20"
+              }
+            },
+            {
+              "key": "use-tax",
+              "name": "Use Tax",
+              "original": "Use Tax",
+              "amount": 683100000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Use Tax",
+                "column": "FY 2019-20"
+              }
+            },
+            {
+              "key": "business-taxes",
+              "name": "Business Taxes",
+              "original": "Business Taxes",
+              "amount": 811500000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Business Taxes",
+                "column": "FY 2019-20"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 447500000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Other Taxes",
+                "column": "FY 2019-20"
+              }
+            },
+            {
+              "key": "non-tax-revenue",
+              "name": "Non-Tax Revenue",
+              "original": "Non-Tax Revenue",
+              "amount": 334900000,
+              "receipt": {
+                "doc": "hfa-exec-review-fy2020",
+                "page": 12,
+                "pageLabel": "Overview, printed page 6",
+                "table": "Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)",
+                "row": "Non-Tax Revenue",
+                "column": "FY 2019-20"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the House Fiscal Agency's review of the Governor's executive budget recommendation: Table 1 (by department and source of funds), its table of FTE positions and its GF/GP revenue estimates. The State Budget Office's own budget book on michigan.gov could not be read from the workspace (HTTP 403).",
+        "Revenue is the budgeted revenue estimate the recommendation was built on: the consensus estimates of the January Consensus Revenue Estimating Conference, as the review prints them; revenue changes the Governor proposed are described in the review and are not added to them. It is an estimate, not actual collections.",
+        "Governor Whitmer presented this recommendation on March 5, 2019. Department names are those of the time: the Department of Environmental Quality (later Environment, Great Lakes, and Energy) and Talent and Economic Development (later Labor and Economic Opportunity)."
+      ]
+    },
+    {
+      "id": "fy2020-adopted",
+      "fiscalYear": 2020,
+      "stage": "adopted",
+      "stageLabel": "Initial appropriations (as enacted)",
+      "role": "budget_year",
+      "columnLabel": "FY 2019-20 Initial Appropriations: Gross",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "mi-gross-part1",
+          "basis": "Gross Part 1 (line-item) appropriations from every fund source (federal, local, private, state restricted and General Fund/General Purpose) plus interdepartmental grants and transfers (IDG/IDT), as the fiscal agency totals them by department; money one department pays another is counted in both. Appropriations made in boilerplate sections outside Part 1 (contingent receive-and-expend authorizations) and capital outlay appropriated in other acts are not included.",
+          "value": {
+            "amount": 58978904200,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: Gross"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "mi-gross-part1",
+          "basis": "General Fund/General Purpose (GF/GP) Part 1 appropriations: the State's unrestricted general revenue. State restricted revenue, part of which is also held in the General Fund, is not included.",
+          "value": {
+            "amount": 10115088400,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "mi-adjusted-gross-part1",
+          "basis": "Adjusted Gross Part 1 appropriations: Gross less interdepartmental grants and transfers (IDG/IDT), so money one department pays another is counted once.",
+          "value": {
+            "amount": 57855923800,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: Adjusted Gross"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "mi-fte-sfa-classified",
+          "basis": "Full-time equated classified positions by department, as the Senate Fiscal Agency's table counts them (exempt positions in the Judiciary included).",
+          "value": {
+            "amount": 53923.6,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 46,
+              "pageLabel": "Overview, printed page 38",
+              "table": "Full-Time Equated Positions",
+              "row": "TOTAL POSITIONS",
+              "column": "FY 2019-20 Initial Positions"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+          "total": {
+            "amount": 58978904200,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: Gross"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture & Rural Development",
+              "amount": 107937600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Agriculture & Rural Development",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 105982800,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Attorney General",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 16388300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Civil Rights",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 414719000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Community Colleges",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 2011308800,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Corrections",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 419783700,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Education",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "environment-great-lakes-and-energy",
+              "name": "Environment, Great Lakes, and Energy",
+              "original": "Environment, Great Lakes, & Energy",
+              "amount": 599665800,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Environment, Great Lakes, & Energy",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive",
+              "amount": 7114300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Executive",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health & Human Services",
+              "amount": 26218407600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Health & Human Services",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 1647373500,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Higher Education",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance & Financial Services",
+              "amount": 68814800,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Insurance & Financial Services",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 310713500,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Judiciary",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "labor-and-economic-opportunity",
+              "name": "Labor and Economic Opportunity",
+              "original": "Labor & Economic Opportunity",
+              "amount": 1012233100,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Labor & Economic Opportunity",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 201425900,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Legislature",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing & Regulatory Affairs",
+              "amount": 566294000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Licensing & Regulatory Affairs",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military & Veterans Affairs",
+              "amount": 200065100,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Military & Veterans Affairs",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 438685400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Natural Resources",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "school-aid",
+              "name": "School Aid",
+              "original": "School Aid",
+              "amount": 15106763600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "School Aid",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 250393000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "State",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 714594700,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "State Police",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "technology-management-and-budget",
+              "name": "Technology, Management, and Budget",
+              "original": "Tech., Management, & Budget",
+              "amount": 1526306800,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Tech., Management, & Budget",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 5011408000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Transportation",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "treasury-debt-service",
+              "name": "Treasury: Debt Service",
+              "original": "Treasury (Debt Service)",
+              "amount": 104335000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Treasury (Debt Service)",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury (Operations)",
+              "amount": 562715300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Treasury (Operations)",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            },
+            {
+              "key": "treasury-revenue-sharing",
+              "name": "Treasury: Revenue Sharing",
+              "original": "Treasury (Revenue Sharing)",
+              "amount": 1355474600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Treasury (Revenue Sharing)",
+                "column": "FY 2019-20 Initial Appropriations: Gross"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+          "total": {
+            "amount": 10115088400,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture & Rural Development",
+              "amount": 52500000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Agriculture & Rural Development",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 41736300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Attorney General",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 13195700,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Civil Rights",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 1935085400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Corrections",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 87212000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Education",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "environment-great-lakes-and-energy",
+              "name": "Environment, Great Lakes, and Energy",
+              "original": "Environment, Great Lakes, & Energy",
+              "amount": 153577400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Environment, Great Lakes, & Energy",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive",
+              "amount": 7114300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Executive",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health & Human Services",
+              "amount": 4679637600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Health & Human Services",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Higher Education",
+              "amount": 1204023400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Higher Education",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance & Financial Services",
+              "amount": 150000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Insurance & Financial Services",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 201043600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Judiciary",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "labor-and-economic-opportunity",
+              "name": "Labor and Economic Opportunity",
+              "original": "Labor & Economic Opportunity",
+              "amount": 97794200,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Labor & Economic Opportunity",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "legislature",
+              "name": "Legislature",
+              "original": "Legislature",
+              "amount": 188366300,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Legislature",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing & Regulatory Affairs",
+              "amount": 124030700,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Licensing & Regulatory Affairs",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military & Veterans Affairs",
+              "amount": 69247500,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Military & Veterans Affairs",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 46985000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Natural Resources",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "school-aid",
+              "name": "School Aid",
+              "original": "School Aid",
+              "amount": 62270000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "School Aid",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 13451200,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "State",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 473701700,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "State Police",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "technology-management-and-budget",
+              "name": "Technology, Management, and Budget",
+              "original": "Tech., Management, & Budget",
+              "amount": 450480500,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Tech., Management, & Budget",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 25000000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Transportation",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "treasury-debt-service",
+              "name": "Treasury: Debt Service",
+              "original": "Treasury (Debt Service)",
+              "amount": 104335000,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Treasury (Debt Service)",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury (Operations)",
+              "amount": 84150600,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "Treasury (Operations)",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "mi-gross-part1",
+          "precision": 1,
+          "title": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations (total row, by source of funds)",
+          "total": {
+            "amount": 58978904200,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 16,
+              "pageLabel": "Overview, printed page 8",
+              "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+              "row": "TOTAL BUDGET AREA APPROPS",
+              "column": "FY 2019-20 Initial Appropriations: Gross"
+            }
+          },
+          "lines": [
+            {
+              "key": "interdepartmental-grants-and-transfers",
+              "name": "Interdepartmental Grants and Transfers",
+              "original": "IDGs",
+              "amount": 1122980400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "TOTAL BUDGET AREA APPROPS",
+                "column": "FY 2019-20 Initial Appropriations: IDGs"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 23129123200,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "TOTAL BUDGET AREA APPROPS",
+                "column": "FY 2019-20 Initial Appropriations: Federal"
+              }
+            },
+            {
+              "key": "local-and-private",
+              "name": "Local and Private",
+              "original": "Local & Private",
+              "amount": 410847100,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "TOTAL BUDGET AREA APPROPS",
+                "column": "FY 2019-20 Initial Appropriations: Local & Private"
+              }
+            },
+            {
+              "key": "state-restricted",
+              "name": "State Restricted",
+              "original": "State Restricted",
+              "amount": 24200865100,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "TOTAL BUDGET AREA APPROPS",
+                "column": "FY 2019-20 Initial Appropriations: State Restricted"
+              }
+            },
+            {
+              "key": "general-fund-general-purpose",
+              "name": "General Fund/General Purpose",
+              "original": "General Fund/General Purpose",
+              "amount": 10115088400,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 16,
+                "pageLabel": "Overview, printed page 8",
+                "table": "Appropriations by Source of Funds FY 2019-20 Initial Appropriations",
+                "row": "TOTAL BUDGET AREA APPROPS",
+                "column": "FY 2019-20 Initial Appropriations: General Fund/General Purpose"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "mi-fte-sfa-classified",
+          "precision": 0.1,
+          "title": "Full-Time Equated Positions",
+          "total": {
+            "amount": 53923.6,
+            "receipt": {
+              "doc": "sfa-initial-appropriations-fy2020",
+              "page": 46,
+              "pageLabel": "Overview, printed page 38",
+              "table": "Full-Time Equated Positions",
+              "row": "TOTAL POSITIONS",
+              "column": "FY 2019-20 Initial Positions"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture-and-rural-development",
+              "name": "Agriculture and Rural Development",
+              "original": "Agriculture & Rural Development",
+              "amount": 508,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Agriculture & Rural Development",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 536.4,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Attorney General",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "civil-rights",
+              "name": "Civil Rights",
+              "original": "Civil Rights",
+              "amount": 110,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Civil Rights",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 13778.3,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Corrections",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 614.5,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Education",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "environment-great-lakes-and-energy",
+              "name": "Environment, Great Lakes, and Energy",
+              "original": "Environment, Great Lakes, & Energy",
+              "amount": 1416,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Environment, Great Lakes, & Energy",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "executive-office",
+              "name": "Executive Office",
+              "original": "Executive",
+              "amount": 79.2,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Executive",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "health-and-human-services",
+              "name": "Health and Human Services",
+              "original": "Health & Human Services",
+              "amount": 16005,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Health & Human Services",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "insurance-and-financial-services",
+              "name": "Insurance and Financial Services",
+              "original": "Insurance & Financial Services",
+              "amount": 346.5,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Insurance & Financial Services",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 509,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Judiciary",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "labor-and-economic-opportunity",
+              "name": "Labor and Economic Opportunity",
+              "original": "Labor & Economic Opportunity",
+              "amount": 1450,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Labor & Economic Opportunity",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "licensing-and-regulatory-affairs",
+              "name": "Licensing and Regulatory Affairs",
+              "original": "Licensing & Regulatory Affairs",
+              "amount": 2328.3,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Licensing & Regulatory Affairs",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Military & Veterans Affairs",
+              "amount": 924.5,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Military & Veterans Affairs",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 2334.1,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Natural Resources",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 1586,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "State",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "state-police",
+              "name": "State Police",
+              "original": "State Police",
+              "amount": 3579,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "State Police",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "technology-management-and-budget",
+              "name": "Technology, Management, and Budget",
+              "original": "Technology, Management, & Budget",
+              "amount": 3126,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Technology, Management, & Budget",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 2818.3,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Transportation",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            },
+            {
+              "key": "treasury-operations",
+              "name": "Treasury: Operations",
+              "original": "Treasury (Operations)",
+              "amount": 1874.5,
+              "receipt": {
+                "doc": "sfa-initial-appropriations-fy2020",
+                "page": 46,
+                "pageLabel": "Overview, printed page 38",
+                "table": "Full-Time Equated Positions",
+                "row": "Treasury (Operations)",
+                "column": "FY 2019-20 Initial Positions"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the Senate Fiscal Agency's FY 2019-20 Part II report (initial appropriations): Table 5 (by department and source of funds) and Table 19 (classified FTE positions). The House Fiscal Agency's FY 2019-20 summary prints year-to-date appropriations, with supplementals, so it is not used for this year.",
+        "SFA's initial appropriations for FY 2019-20 reflect the budget bills as signed on September 30, 2019 (after line-item vetoes of $947.1 million Gross) and the State Administrative Board transfers of October 1, 2019, which moved funds between line items within departments and did not change any department's Gross (SFA Part II report, page 1). Supplementals enacted later are not included.",
+        "SFA's department list differs from HFA's: it does not split the Auditor General from the Legislature or the State Building Authority rent from Technology, Management, and Budget, and it combines local and private funds. Its positions are classified positions only.",
+        "Revenue is not recorded for this snapshot: the House Fiscal Agency's FY 2019-20 summary is year-to-date, and SFA's report prints revenue estimates revised after enactment."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2020-proposed-spending-all-funds-by-department",
+      "description": "fy2020-proposed: the 27 lines of \"FY 2019-20 Executive Budget Recommendation by Source of Funds\" add up to its stated total of 60,203,856,400 (within the book's rounding, 14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-proposed-spending-all-funds-by-department",
+      "description": "fy2020-proposed: the total of \"FY 2019-20 Executive Budget Recommendation by Source of Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-proposed-spending-general-fund-by-department",
+      "description": "fy2020-proposed: the 25 lines of \"FY 2019-20 Executive Budget Recommendation by Source of Funds\" add up to its stated total of 10,664,727,800 (within the book's rounding, 13)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-proposed-spending-general-fund-by-department",
+      "description": "fy2020-proposed: the total of \"FY 2019-20 Executive Budget Recommendation by Source of Funds\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-proposed-spending-all-funds-by-fund-source",
+      "description": "fy2020-proposed: the 6 lines of \"FY 2019-20 Executive Budget Recommendation by Source of Funds (total row, by source of funds)\" add up to its stated total of 60,203,856,400 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-proposed-spending-all-funds-by-fund-source",
+      "description": "fy2020-proposed: the total of \"FY 2019-20 Executive Budget Recommendation by Source of Funds (total row, by source of funds)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-proposed-positions-by-department",
+      "description": "fy2020-proposed: the 19 lines of \"Full-Time Equated (FTE) Positions\" add up to its stated total of 53,981.7 (within the book's rounding, 1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-proposed-positions-by-department",
+      "description": "fy2020-proposed: the total of \"Full-Time Equated (FTE) Positions\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-proposed-revenue-general-fund-by-source",
+      "description": "fy2020-proposed: the 6 lines of \"Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)\" add up to its stated total of 10,717,800,000 (within the book's rounding, 350,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-proposed-revenue-general-fund-by-source",
+      "description": "fy2020-proposed: the total of \"Budgeted revenue estimate (GF/GP Revenue Estimates, January 2019 Consensus Revenue Estimating Conference, millions of dollars)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2020-proposed-spending",
+      "description": "fy2020-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2020-proposed",
+      "description": "fy2020-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2020-proposed",
+      "description": "fy2020-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-spending-all-funds-by-department",
+      "description": "fy2020-adopted: the 25 lines of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations\" add up to its stated total of 58,978,904,200 (within the book's rounding, 13)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-all-funds-by-department",
+      "description": "fy2020-adopted: the total of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-spending-general-fund-by-department",
+      "description": "fy2020-adopted: the 23 lines of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations\" add up to its stated total of 10,115,088,400 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-general-fund-by-department",
+      "description": "fy2020-adopted: the total of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-spending-all-funds-by-fund-source",
+      "description": "fy2020-adopted: the 5 lines of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations (total row, by source of funds)\" add up to its stated total of 58,978,904,200 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-spending-all-funds-by-fund-source",
+      "description": "fy2020-adopted: the total of \"Appropriations by Source of Funds FY 2019-20 Initial Appropriations (total row, by source of funds)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2020-adopted-positions-by-department",
+      "description": "fy2020-adopted: the 19 lines of \"Full-Time Equated Positions\" add up to its stated total of 53,923.6 (within the book's rounding, 1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2020-adopted-positions-by-department",
+      "description": "fy2020-adopted: the total of \"Full-Time Equated Positions\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2020-adopted-spending",
+      "description": "fy2020-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2020-adopted",
+      "description": "fy2020-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2020-adopted",
+      "description": "fy2020-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Michigan's fiscal agencies print appropriations in whole dollars, rounded to the hundred. Gross counts money one department pays another (interdepartmental grants and transfers) in both departments; Adjusted Gross, recorded as a separate total, counts it once.",
+    "The Governor's recommendation also projects the following fiscal year as an expression of intent; that projection is not recorded.",
+    "The proposed figures are HFA's and the adopted figures SFA's (see the adopted snapshot's notes): both total Gross Part 1 appropriations by department, but their department lists and position counts differ."
+  ]
+}
