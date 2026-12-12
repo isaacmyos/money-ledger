@@ -44,6 +44,8 @@ Expected differences in basis: Census reports cash-like flows by function for th
 
 Open item: the property tax gap (17.1 million) is not explained by the deep site's data. The likely cause is which levies Census counts within the city (for example levies for bodies the ACFR reports separately) or accrual timing, but that is not verified, so it is recorded here rather than adjusted.
 
+December 2026 review (finding M10, `docs/review/2026-12-review.md`, "Flagged items"): not a site error. The year is right (franchise taxes match ACFR calendar Y-1 in every survey year 2017-2024). The gap is near zero in survey years 2018, 2020, 2022 and 2023 and 4-13% in 2017, 2019, 2021 and 2024, and Census's coding of Minneapolis taxes varies by year. The likeliest explanation for 2024 is basis: Census's figure tracks the levy (up 6.5%), not the ACFR's accrual revenue net of delinquencies and refunds (up 3.6%); Census's unit also includes the Park and Recreation Board. So Census T01 is never reconciled to the ACFR line: no test does, and none should. The site shows only Census's figure, with Census's receipt. If a deeper page ever shows the ACFR figure beside it, it must say the two are measured differently. Census (Govs.Finstaff@census.gov) or the Minnesota Office of the State Auditor could confirm the source of T01.
+
 ## 4. Who runs what
 
 - The 10 cities marked as running K-12 schools are exactly those with a school system that Census's 2024 government units list counts as part of the city (Anchorage, Baltimore, Boston, Bridgeport, Manchester, Nashville, New York City, Portland ME, Virginia Beach), plus Providence (below). Each has K-12 spending in its Census record.
