@@ -1,0 +1,365 @@
+{
+  "worker": "checkbooks-mesa",
+  "entries": [
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY15-16'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2016/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "ca338d04ffcf6b2bac67550b86b37999b1d01855c6dd2de515893b42f717d79a",
+      "bytes": 1064
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY16-17'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2017/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "27a4dcbc529835c81717b15d2ec8d64a737171be347ad7cb635c58fa739de136",
+      "bytes": 1064
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY17-18'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2018/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "ab156a70ae9bad1b43448d1fc652e0d807359a4f7b494e6787ff6d54507c93d2",
+      "bytes": 1064
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY18-19'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2019/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "bf014040f167a6c5bf4418d6e1534e44343900bed04d90c3b4e363b56802c20f",
+      "bytes": 1063
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY19-20'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "389b7225ba384de1ea271210cd4439ffc7bad17ba189f2c646b177de93877ab0",
+      "bytes": 1065
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY20-21'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f0fffd3a5e8d0861ba5a1c87328c51b8afff651fdcc9bfb621f5537d054ff411",
+      "bytes": 1065
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY21-22'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "a5096a659f5cdcb71cf8d31d9164769b866ea330ade95396baadb0cd66a43512",
+      "bytes": 1064
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY22-23'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8a844ea7788779d650c74be669f5ae262b78f9d7fa467d100e2a2dfa8e799063",
+      "bytes": 1065
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY23-24'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "a44a8038a2950c6838b645790373faf7d481899399a7c1c5bcbc991747028d11",
+      "bytes": 1065
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY24-25'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9053e65c8f7d23e0db70b24302665be4ffbad076d5d2faa9fe1b2dfef6b4ee04",
+      "bytes": 1066
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20accounting_period%20AS%20period%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(payment_date)%20AS%20first_paid%2C%20max(payment_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%20'FY25-26'%20GROUP%20BY%20accounting_period%20ORDER%20BY%20accounting_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "bfd2496a224e4e1d8a393f5e21f6edfba6316b54e89957afb5a19ba649e1193c",
+      "bytes": 1067
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY15-16'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2016/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "308b5188057fe0fe78d55ada1d1aeca7ecd35e7b20c1db6f3b6bf6698f85189d",
+      "bytes": 2065843
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY16-17'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2017/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9cddfe57bfd5f98ef5e9a88e4d4fb734bf674ea8edfa8adefaf5759f040b213f",
+      "bytes": 2003349
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY17-18'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2018/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4cce1aef2005a7c98edea57e41066514d2f36209d9b7ec3e08999af52989cac6",
+      "bytes": 2266338
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY18-19'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2019/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "873fdd25108a742472d5ca24206e5c60cfacf04f63ec79fff9319d01c0920c37",
+      "bytes": 2806257
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY19-20'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1a705cc1d1c3a327106fe3827b10c89d3000a147164be01746ac33121eb2d784",
+      "bytes": 2686748
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY20-21'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "25c298302eda09ad817d17060a7fde00571a002e87b0635116e318682757ab5a",
+      "bytes": 2468794
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY21-22'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "83429eea55e471dcf2932ccfa8be51f43f816bf33884898ad2c7a888a21b7600",
+      "bytes": 2759062
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY22-23'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "44f5102924e2930f6c854296a8c26af2eeb25fd87863916730c47806a92b9d0e",
+      "bytes": 3017123
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY23-24'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2ed3814400095a930b14dc18596c3c802d745935d0fcdbda233c658b0cfc7391",
+      "bytes": 3056482
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY24-25'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9b39961da3946dd2aef2222bd6ef4a831d9be63ee7c850eb9810539c0c447da8",
+      "bytes": 3261839
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20department_code%20AS%20dept_no%2C%20department_name%20AS%20dept%2C%20expense_code%20AS%20code_no%2C%20expense_name%20AS%20code_label%2C%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY25-26'%20GROUP%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20ORDER%20BY%20department_code%2C%20department_name%2C%20expense_code%2C%20expense_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3b0a15a758da8c58a5c4b4c179e9e69ef889f413c702efcc768a506be081b21a",
+      "bytes": 3318940
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY15-16'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2016/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fa0d9bdab873dff59c3d009209b037bb3727b7e49c702e3744f5bb364467da91",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY16-17'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2017/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "cf63ca83febe7681183fefc9b385be4b93bb45014d0980a2ea9742909b75e271",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY17-18'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2018/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "85153523610556053783f340884597344b552a7aef45c88cb691f446fd90d007",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY18-19'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2019/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "5657c07ff429c8a809dd6454318284ceee473573142e15b5b7d990d663698878",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY19-20'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2020/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "06253f6a80bbdf5732d9e0d17e645ebe8328848cebd490f2d34329a8b052c841",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY20-21'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2021/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "0660dac1626cf42814a6285cdc308e08f07980252044ea4c4937f2bc18ab06bb",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY21-22'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2022/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "532e17c54e68379306183e6075f1ce477739185744491ba3a6f05860607d61ad",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY22-23'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2023/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "59f5eb1e10976ddb68c2a3cd6ec655953c563b8807f737915dde1a85c4d91659",
+      "bytes": 94
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY23-24'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2024/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9b51c0e98489cbd945f8c098acc9501ce69d653433bdcb287baa546f3a54da76",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY24-25'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2025/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6aebd58d177641470ee7ce95b3362f5e44d26460c2290ef02d4fc81d0a5c661d",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20fiscal_year%20AS%20fy_label%2C%20accounting_fiscal_year%20AS%20accounting_year%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY25-26'%20GROUP%20BY%20fiscal_year%2C%20accounting_fiscal_year%20ORDER%20BY%20fiscal_year%2C%20accounting_fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2026/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d833f7e0f46c147cbaaebb12e77dcbf892a53ebc15f51d0b8fc4badb59b0178b",
+      "bytes": 95
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY15-16'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2016/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e1d9fea3cc6fb0c40c658d25b99d6174641d44ff3fc9fe8356d2146445ad5528",
+      "bytes": 446465
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY16-17'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2017/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "35e4ecce63466902d91645f451ed66f809f59463d0733a7a107c04ed73c016c0",
+      "bytes": 431237
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY17-18'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2018/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "dd82d4919538f42c925c7105f589107f4b07bddaa00875af2c4d59597fee7d0c",
+      "bytes": 520054
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY18-19'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2019/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b38ce6c4a3c7ad3054503590ccd131537bb032ed11cf324aee5462a4bac1db6f",
+      "bytes": 673149
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY19-20'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "29de94e55a55e78720f94a54eb3b7ccc6b24ab8dddae5c20bc042090e63752bd",
+      "bytes": 649270
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY20-21'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f3ee52a6805fb5ece10c79f412faa87ce997550ffacf95ee95e72a9fea53fcc2",
+      "bytes": 605607
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY21-22'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "cf28b0c9f3e606f6c0c5a8216675455cbfde668a2bebe6e06c1f7ea2b95a7362",
+      "bytes": 697095
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY22-23'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "574c597ab998def0cd10f5c95adba00fecf7d74568f0a437d1a65ef5536fcad8",
+      "bytes": 776818
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY23-24'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "07be59fb6e9dd9b602729fd3be7330462b0ee24bd671099cacff4870044bf58e",
+      "bytes": 773176
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY24-25'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "79e20481ac85d36a6ceaff21be8f19ac179af52740163e207f18c0c9df053067",
+      "bytes": 838914
+    },
+    {
+      "url": "https://data.mesaaz.gov/resource/j7s9-qiuq.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%20'FY25-26'%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0446000/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e8b80a70f2da28125285f76df7415427dbf958bd9e9706b1306bba82499a173b",
+      "bytes": 859503
+    },
+    {
+      "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/accounting/fy2025-city-of-mesa-acfr-final.pdf",
+      "label": "City of Mesa FY2025 ACFR",
+      "path": "data/raw/checkbooks/0446000/acfr/fy2025-city-of-mesa-acfr-final.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "2ba7f604429c03bdf0267c6c08f0f5ee804a5ce462a2f20fe4ec431822c2398a",
+      "bytes": 16600515
+    }
+  ]
+}
