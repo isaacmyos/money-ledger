@@ -302,6 +302,86 @@ export function readEbr(pages: { page: number; text: string }[]): {
   return { rows, total };
 }
 
+// ---- JLBC's State General Fund Revenue Estimate (millions, FY 2022 to 2024 memoranda) ----
+
+export interface RevenueEstimate {
+  /** The budget year's column header as printed over two lines ("FY24 Nov. Estimate"). */
+  header: string;
+  /** Sources in the budget year's column, as printed (millions to one decimal); a dash is "-". */
+  rows: { label: string; figure: string }[];
+  total: { label: string; figure: string };
+}
+
+const MILLIONS = String.raw`(?:\$\s*)?([\d,]+\.\d|-)`;
+const REVENUE_ROW = new RegExp(
+  String.raw`^(.*?)\s+${MILLIONS}\s+(-?[\d.]+%)\s+${MILLIONS}\s+(-?[\d.]+%)\s+${MILLIONS}\s+(-?[\d.]+%)\s*$`,
+);
+
+/** A figure in millions to one decimal, as whole dollars (a dash is 0). */
+export function millionsOf(figure: string): number {
+  if (figure === "-") return 0;
+  if (!/^[\d,]+\.\d$/.test(figure)) throw new Error(`not a figure in millions: ${figure}`);
+  return Math.round(Number(figure.replace(/,/g, "")) * 10) * 100_000;
+}
+
+/**
+ * The Committee's table of the General Fund revenue estimate by source: the sources' budget-year
+ * figures (the third of three columns), without the two subtotals, down to "Total General Fund".
+ * A label printed over two lines is joined. The sources must add up to each subtotal and the two
+ * subtotals to the total, within the table's rounding (0.05 million a figure).
+ */
+export function readRevenueEstimate(fy: number, text: string): RevenueEstimate {
+  const lines = clean(text).split("\n");
+  const start = lines.findIndex((l) => /^\s*State General Fund Revenue Estimate\s*$/.test(l));
+  if (start < 0) throw new Error("no State General Fund Revenue Estimate table");
+  const yy = String(fy).slice(2);
+  const headerLine = lines.findIndex(
+    (l, i) => i > start && new RegExp(`\\bFY${yy}\\s+(/\\s+)?% over/under\\s*$`).test(l),
+  );
+  const est = lines[headerLine + 1]?.match(/Nov\. Est(?:imate|\.)/)?.[0];
+  if (headerLine < 0 || !est) throw new Error(`no "FY${yy} ... Nov. Est" column header`);
+  const rows: RevenueEstimate["rows"] = [];
+  const subtotals: number[] = [];
+  let group: number[] = [];
+  let total: RevenueEstimate["total"] | null = null;
+  let pending = "";
+  for (const line of lines.slice(headerLine + 2)) {
+    const t = line.trim();
+    if (t === "") continue;
+    const m = REVENUE_ROW.exec(line);
+    if (!m) {
+      if (t === "Other Than Department of Revenue") continue;
+      pending = pending ? `${pending} ${t}` : t;
+      continue;
+    }
+    const label = `${pending} ${(m[1] as string).trim()}`.trim();
+    pending = "";
+    const figure = m[6] as string;
+    if (label === "Total General Fund") {
+      total = { label, figure };
+      break;
+    }
+    if (/^Total (Dept\. of Revenue|Other Than DOR)$/.test(label)) {
+      const printed = millionsOf(figure);
+      const sum = group.reduce((a, b) => a + b, 0);
+      if (Math.abs(sum - printed) > 50_000 * (group.length + 1))
+        throw new Error(`${label}: sources add up to ${sum}, the subtotal is ${printed}`);
+      subtotals.push(printed);
+      group = [];
+      continue;
+    }
+    rows.push({ label, figure });
+    group.push(millionsOf(figure));
+  }
+  if (!total || subtotals.length !== 2) throw new Error("revenue estimate: no subtotals or total");
+  if (
+    Math.abs((subtotals[0] as number) + (subtotals[1] as number) - millionsOf(total.figure)) >
+    150_000
+  )
+    throw new Error("revenue estimate: the subtotals do not add to Total General Fund");
+  return { header: `FY${yy} ${est}`, rows, total };
+}
+
 // ---- one-column statements ----
 
 /** The one line of a page matching `row`, and its last figure. */

@@ -46,8 +46,10 @@ import {
   amountOf,
   clean,
   folioOf,
+  millionsOf,
   readEbr,
   readLbr,
+  readRevenueEstimate,
   readScheduleIV,
   SCHEDULE_IV_COLUMNS,
   statementFigure,
@@ -98,6 +100,8 @@ interface Memo {
   /** How the first page words the submission, as printed ("hereby submits"; the FY 2024 memorandum prints the section number with U+2010 hyphens). */
   submits?: string;
   section?: string;
+  /** The page of the "State General Fund Revenue Estimate" table by source (FY 2022 to 2024). */
+  revenueTable?: number;
 }
 const MEMOS: Memo[] = [
   { fy: 2028, file: "fy28_jlbc_rec.pdf", date: "December 9, 2026", iso: "2026-12-09" },
@@ -110,6 +114,7 @@ const MEMOS: Memo[] = [
     iso: "2022-12-06",
     section: "27\u2010103\u2010113",
     statement: { page: 4, row: /^\s*14\s+Estimated FY 2024 General Fund Revenue\s/ },
+    revenueTable: 5,
   },
   {
     fy: 2023,
@@ -118,6 +123,7 @@ const MEMOS: Memo[] = [
     iso: "2021-12-07",
     submits: "hereby submits",
     statement: { page: 6, row: /^\s*14\.\s+Estimated FY 2023 General Fund Revenue\s/ },
+    revenueTable: 7,
   },
   {
     fy: 2022,
@@ -126,6 +132,7 @@ const MEMOS: Memo[] = [
     iso: "2020-12-07",
     submits: "hereby submits",
     statement: { page: 5, row: /^\s*14\.\s+Estimated FY 2022 General Fund Revenue\s/ },
+    revenueTable: 6,
   },
 ];
 
@@ -137,6 +144,11 @@ interface Ebr {
   header: string;
   /** The date printed on the table pages, when it is the release date. */
   date?: { page: number; text: string; iso: string };
+  /**
+   * The funding-sources page's General Fund Revenue Estimate, where its column is headed as the
+   * approved alias reads it ("FY <yyyy> Projected Funds Available").
+   */
+  revenue?: { page: number; header: string };
 }
 const EBRS: Ebr[] = [
   {
@@ -151,6 +163,7 @@ const EBRS: Ebr[] = [
     file: "ms-ebr-fy2026.pdf",
     header: "FY 2026 EBR Total State Support",
     date: { page: 12, text: "November 15, 2024", iso: "2024-11-15" },
+    revenue: { page: 16, header: "FY 2026 Projected Funds Available" },
   },
   {
     fy: 2025,
@@ -904,6 +917,7 @@ function proposedJlbc(ctx: PlaceContext, m: Memo): BudgetSnapshot {
     totalOf(gf, LBR_GF_BASIS),
     totalOf(ss, STATE_SUPPORT_BASIS),
   ];
+  const extraTables: BudgetTable[] = [];
   const notes = [
     `The Joint Legislative Budget Committee's Budget Recommendation for FY ${m.fy} (the memorandum of ${m.date}, "as required by the provisions of Section 27-103-113, Mississippi Code of 1972"), column "${report.column}" of its report of every agency by fund. The Committee is the Legislature's own (the Lieutenant Governor, the Speaker and the money committees' chairs); its recommendation is the base the appropriation bills are written from. The report's Actual, Estimated and Requested columns are not read.`,
     "State support (General Funds plus State Support Special Funds) is recorded under the general-fund scope on its own basis, for comparison with the Governor's recommendation, which covers state support only.",
@@ -930,8 +944,46 @@ function proposedJlbc(ctx: PlaceContext, m: Memo): BudgetSnapshot {
         ),
       },
     });
+    const tables: BudgetTable[] = [];
+    let revenueHeader = "";
+    if (m.revenueTable) {
+      const rp = m.revenueTable;
+      expectOnPage(ctx, doc, rp, [
+        "State General Fund Revenue Estimate",
+        `FY ${m.fy - 1} Sine Die and FY ${m.fy}`,
+        "(Dollar Figures in Millions)",
+      ]);
+      const est = readRevenueEstimate(m.fy, ctx.pageText(doc, rp));
+      const rvTitle = `Budgeted revenue estimate (State General Fund Revenue Estimate, FY ${m.fy - 1} Sine Die and FY ${m.fy})`;
+      // Recorded as "<edition>: <table>: <header>", which the approved alias (ms/aliases.ts) reads as proposed.
+      const rvColumn = `Joint Legislative Budget Committee, Fiscal Year ${m.fy} Budget Recommendation: State General Fund Revenue Estimate: ${est.header}`;
+      const byLabel = tableOf(
+        {
+          id: "revenue-general-fund-by-source",
+          measure: "revenue",
+          scope: "general_fund",
+          dimension: "source",
+          basisKey: "general-fund-revenue-estimate",
+          title: rvTitle,
+        },
+        est.rows.map((r) => ({
+          original: r.label,
+          display: r.label.replace(/\*+$/, ""),
+          section: "",
+          amount: millionsOf(r.figure),
+          receipt: cite(doc, rp, `PDF page ${rp}`, rvTitle, r.label, rvColumn),
+        })),
+        {
+          amount: millionsOf(est.total.figure),
+          receipt: cite(doc, rp, `PDF page ${rp}`, rvTitle, est.total.label, rvColumn),
+        },
+      );
+      tables.push({ ...byLabel, precision: 100_000 });
+      revenueHeader = est.header;
+    }
+    extraTables.push(...tables);
     notes.push(
-      `Revenue is the General Fund revenue estimate the Committee adopted and built the recommendation on (Statement I, "${f.label.replace(/^\d+\.?\s*/, "")}", a single column with no header). It is labeled a budgeted revenue estimate (the lead's ruling). The memorandum's table of the estimate by source heads its column "Nov. Estimate"; it is not recorded without a stage alias (requested).`,
+      `Revenue is the General Fund revenue estimate the Committee adopted and built the recommendation on (Statement I, "${f.label.replace(/^\d+\.?\s*/, "")}", a single column with no header), labeled a budgeted revenue estimate (the lead's ruling). By source, it is the memorandum's "State General Fund Revenue Estimate" table (millions, to one decimal; precision $100,000), column "${revenueHeader}", read as proposed under the lead's approved alias; the Department of Revenue and other-than-DOR subtotals are left out.`,
     );
   } else
     notes.push(
@@ -945,7 +997,7 @@ function proposedJlbc(ctx: PlaceContext, m: Memo): BudgetSnapshot {
     role: "budget_year",
     columnLabel: column,
     totals,
-    tables: [all, fund, gf, ss],
+    tables: [all, fund, gf, ss, ...extraTables],
     notes,
   };
 }
@@ -985,8 +1037,39 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
   const notes = [
     `The Governor's Executive Budget Recommendation for FY ${e.fy}, which covers state support funds only (General Funds and State Support Special Funds), by agency: column "${e.header}". Federal funds and agencies' other special funds are not in it, so there is no all-funds figure. The total is the table's "Total State Support Agencies"; the book's funding-sources page adds amounts it leaves unallocated.`,
     "Recorded under the general-fund scope on the state-support basis, for want of a state-funds scope; it is wider than the State General Fund.",
-    `The book's General Fund revenue estimate sits in a column headed "FY ${e.fy} Projected Funds Available"; it is not recorded without a stage alias (requested).`,
   ];
+  const totals: BudgetTotal[] = [totalOf(table, STATE_SUPPORT_BASIS)];
+  if (e.revenue) {
+    const rp = e.revenue.page;
+    // The header is printed over three lines ("FY 2026" / "Projected Funds" / "Available").
+    expectOnPage(ctx, doc, rp, ["Funding Sources", `FY ${e.fy}`, "Projected Funds", "Available"]);
+    const f = statementFigure(ctx.pageText(doc, rp), /^\s*General Fund Revenue Estimate\s/);
+    const rvTitle = `Budgeted revenue estimate (${ebrTitle(e.fy)}, Funding Sources)`;
+    totals.push({
+      measure: "revenue",
+      scope: "general_fund",
+      basisKey: "general-fund-revenue-estimate",
+      basis: REVENUE_BASIS,
+      value: {
+        amount: amountOf(f.figure),
+        // "<edition>: <header>", which the approved alias (ms/aliases.ts) reads as proposed.
+        receipt: cite(
+          doc,
+          rp,
+          ebrLabel(ctx, doc, rp),
+          rvTitle,
+          f.label,
+          `${ebrTitle(e.fy)}: ${e.revenue.header}`,
+        ),
+      },
+    });
+    notes.push(
+      `Revenue is the General Fund revenue estimate the recommendation is built on (the funding-sources page, column "${e.revenue.header}"), labeled a budgeted revenue estimate (the lead's ruling) and read as proposed under the lead's approved alias.`,
+    );
+  } else if (e.fy === 2028)
+    notes.push(
+      'The book\'s General Fund Revenue Estimate sits in a column headed only "FY 2028 Projected", which the approved alias ("FY <yyyy> Projected Funds Available") does not cover, so it is not recorded.',
+    );
   if (e.fy === 2028)
     notes.push(
       'The table pages print the date "November 15, 2025", a year before this book (its letter mentions a law signed on July 17, 2026); the release date is taken from the Governor\'s news release.',
@@ -998,7 +1081,7 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
     stageLabel: "Governor's Executive Budget Recommendation",
     role: "budget_year",
     columnLabel: column,
-    totals: [totalOf(table, STATE_SUPPORT_BASIS)],
+    totals,
     tables: [table],
     notes,
   };

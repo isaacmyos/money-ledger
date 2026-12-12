@@ -13,10 +13,93 @@ import {
   folioOf,
   readEbr,
   readLbr,
+  millionsOf,
+  readRevenueEstimate,
   readScheduleIV,
+  SCHEDULE_IV_COLUMNS,
   statementFigure,
 } from "../../pipeline/budgets/ms/readers.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { ROOT } from "./raw-cache.ts";
+
+// The FY 2024 memorandum's table, as printed (trimmed to three sources of each group; the
+// subtotals and total below are the trimmed rows' own, said where they are).
+const REVENUE_PAGE = [
+  "                                                       State General Fund Revenue Estimate",
+  "                                                           FY 2023 Sine Die and FY 2024",
+  "                                                 Adopted by the Joint Legislative Budget Committee - November 9, 2022",
+  "                                                                        (Dollar Figures in Millions)",
+  "                                                                     FY 2022                       FY 2023                       FY 2024",
+  "Department of Revenue                                         FY22        % over/under     FY23         % over/under     FY24         % over/under",
+  "Collections                                                   Actuals     FY 22 Sine Die   Sine Die      FY 22 Actual    Nov. Estimate FY23 Sine Die",
+  "Sales Tax                                                 $      2,553.7          13.8% $     2,554.8            0.0% $     2,722.8            6.6%",
+  "Individual Income Tax                                            2,499.6          32.7%       2,250.0          -10.0%       2,431.4            8.1%",
+  "Medical Cannabis Excise Tax and Dispensary License",
+  "Fees                                                                 0.0           0.0%          15.7          100.0%          20.0           27.4%",
+  // The trimmed DOR rows' own subtotal.
+  "Total Dept. of Revenue                                           5,053.3          24.6%       4,820.5           -5.5%       5,174.2            7.7%",
+  "Other Than Department of Revenue",
+  "Interest on Investments                                         $   15.9          26.9% $      17.5           10.3% $      30.0           71.4%",
+  "Settlements/Other Collections                                        0.0           0.0%           0.0         -100.0%           -            0.0%",
+  "Total Other Than DOR                                                15.9          24.9%          17.5           -2.7%          30.0            6.5%",
+  // The trimmed rows' own total.
+  "Total General Fund                                        $      5,069.2          24.6% $     4,838.0           -5.4% $     5,204.2            7.7%",
+].join("\n");
+
+describe("Mississippi JLBC revenue estimate", () => {
+  it("reads the budget year's column by source, joining wrapped labels and leaving out subtotals", () => {
+    const r = readRevenueEstimate(2024, REVENUE_PAGE);
+    expect(r.header).toBe("FY24 Nov. Estimate");
+    expect(r.rows).toEqual([
+      { label: "Sales Tax", figure: "2,722.8" },
+      { label: "Individual Income Tax", figure: "2,431.4" },
+      { label: "Medical Cannabis Excise Tax and Dispensary License Fees", figure: "20.0" },
+      { label: "Interest on Investments", figure: "30.0" },
+      { label: "Settlements/Other Collections", figure: "-" },
+    ]);
+    expect(millionsOf(r.total.figure)).toBe(5_204_200_000);
+    expect(millionsOf("2,722.8")).toBe(2_722_800_000);
+  });
+
+  it("refuses sources that do not add up to their subtotal", () => {
+    const bad = REVENUE_PAGE.replace("2,431.4            8.1%", "2,439.4            8.1%");
+    expect(() => readRevenueEstimate(2024, bad)).toThrow(/subtotal/);
+  });
+});
+
+describe("Mississippi stage aliases (approved 2026-12-12)", () => {
+  it("reads the two budgeted revenue estimate columns as proposed", () => {
+    for (const column of [
+      "Joint Legislative Budget Committee, Fiscal Year 2024 Budget Recommendation: State General Fund Revenue Estimate: FY24 Nov. Estimate",
+      "Joint Legislative Budget Committee, Fiscal Year 2022 Budget Recommendation: State General Fund Revenue Estimate: FY22 Nov. Est.",
+      "FY 2026 Executive Budget Recommendation: FY 2026 Projected Funds Available",
+    ])
+      expect(aliasStage(column)).toBe("proposed");
+  });
+
+  it("matches no spending column and no Schedule IV (enacted) column", () => {
+    const spending = [
+      "Fiscal Year 2027 Legislative Budget Committee Recommendations: 2027 LBR",
+      "FY 2026 Executive Budget Recommendation: FY 2026 EBR Total State Support",
+      "FY 2028 Executive Budget Recommendation: FY 2028 EBR Total State Support Funds",
+    ];
+    const enacted = [2022, 2027].flatMap((fy) =>
+      SCHEDULE_IV_COLUMNS.map(
+        (c) => `Schedule IV, Fiscal Year ${fy} Total State Appropriations: ${c}`,
+      ),
+    );
+    const others = [
+      "Joint Legislative Budget Committee, Fiscal Year 2024 Budget Recommendation: State General Fund Revenue Estimate: FY23 Sine Die",
+      "Joint Legislative Budget Committee, Fiscal Year 2024 Budget Recommendation: State General Fund Revenue Estimate: FY22 Actuals",
+      "FY 2028 Executive Budget Recommendation: FY 2028 Projected",
+      "FY 2026 Executive Budget Recommendation: FY 2025 Projected Funds Available",
+      "FY 2026 Projected Funds Available",
+      "FY24 Nov. Estimate",
+    ];
+    for (const column of [...spending, ...enacted, ...others])
+      expect(aliasStage(column)).toBeNull();
+  });
+});
 
 const SCHEDULE_HEAD = [
   "                                                                   Schedule IV",
