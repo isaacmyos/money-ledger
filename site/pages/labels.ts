@@ -263,6 +263,21 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
     definition:
       "The auditor's opinion on whether a federal program followed the rules was qualified or adverse, rather than clean, because of this finding.",
   },
+  "census-estimate": {
+    term: "Census estimate",
+    definition:
+      "When a government doesn't answer part of the Census Bureau's annual finance survey, Census fills in those items with its own estimates, from the government's earlier reports or from similar governments, so its national totals are complete. An estimate isn't what the government reported, and it can miss large one-time spending such as construction.",
+  },
+  acfr: {
+    term: "annual comprehensive financial report",
+    definition:
+      "A government's audited yearly financial statements (ACFR for short, formerly the CAFR), with an independent auditor's opinion. It covers every fund, so its totals differ from Census's general spending and revenue.",
+  },
+  uei: {
+    term: "Unique Entity ID",
+    definition:
+      "The 12-character ID (UEI) the federal government gives every organization that receives federal awards, registered in SAM.gov, the System for Award Management. It is how USAspending and the Federal Audit Clearinghouse tell recipients apart.",
+  },
   "fiscal-year": {
     term: "fiscal year",
     definition:

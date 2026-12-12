@@ -12,6 +12,11 @@ export interface AnswerHeaderProps {
   sentence: string;
   /** One more plain sentence under the headline, for what the headline leaves out. */
   lede?: string | undefined;
+  /**
+   * Trusted HTML for what a reader must know before trusting the figure (for example, that it
+   * is mostly Census's estimate), shown right under the headline.
+   */
+  caveat?: string | undefined;
   display: Display;
   /** Names the big number for the exact-figure popover: "Spending per resident, fiscal 2024". */
   label: string;
@@ -32,6 +37,7 @@ export function answerHeader(p: AnswerHeaderProps): string {
   return `<header class="answer">
 <p class="answer-context">${esc(p.context)}</p>
 ${heading(p.level ?? 1, p.sentence, "answer-sentence")}
+${p.caveat === undefined ? "" : `<div class="answer-caveat">${p.caveat}</div>`}
 ${p.lede === undefined ? "" : `<p class="answer-lede">${esc(p.lede)}</p>`}
 <div class="answer-figure">${figure({ display: p.display, label: p.label, size: "hero", whyHref: p.whyHref })}${unit}</div>
 ${comparison(p.comparison)}

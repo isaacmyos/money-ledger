@@ -69,8 +69,12 @@ ${mappingTable(data)}
 <li><strong>${NOT_COUNTED}:</strong> the activity may exist, but this measure leaves it out by definition, like utilities under general spending.</li>
 </ul>
 
+<h2 id="estimates">Figures Census estimated</h2>
+<p>When a government doesn't answer part of Census's annual finance survey, Census fills in those items with its own estimates, so its national totals are complete. An estimate starts from what the government reported before or from similar governments. It isn't what the government reported, and it can miss things: Salt Lake City's 2024 estimate leaves out about $800 million of airport and sewer construction the City's audited report shows.</p>
+<p>Census marks each estimated item, and we count them. Every city record says how many of its items Census estimated. When half or more of a record's items or dollars are estimates, the page says so next to its headline, doesn't lead with the change from the year before, and doesn't name what it spent the most on. State figures are Census's own compilation and carry no such marks.</p>
+
 <h2 id="per-resident">Per resident and inflation</h2>
-<p>Per-resident figures divide by the population on July 1 of the same year. When Census hasn't published that year's estimate yet, we don't borrow another year's; the figure waits. For city-counties such as Jacksonville or Nashville, the county's population is used, because the government serves the whole county. Figures are in each year's dollars and are not yet adjusted for inflation.</p>
+<p>Per-resident figures divide by the population on July 1 of the same year. When Census hasn't published that year's estimate yet, we don't borrow another year's; the figure waits. For city-counties such as Jacksonville or Nashville, the county's population is used, because the government serves the whole county. Charts and changes are adjusted for inflation with the Consumer Price Index (CPI-U), averaged over each fiscal year's months; totals are each year's actual dollars, and every chart can switch to them.</p>
 
 <h2 id="years">Fiscal years</h2>
 <p>A fiscal year is named for the year it ends. Most states' fiscal 2024 ran July 2023 to June 2024; the federal fiscal year runs October to September. Each figure keeps its own year label. Figures from different years are shown side by side, never added together or divided into each other.</p>

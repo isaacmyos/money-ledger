@@ -65,7 +65,7 @@ export function siteFooter({ stamp }: FooterProps = {}): string {
 <div class="wrap foot-grid">
 <div class="foot-about">
 <p class="foot-brand">${LOGO}<span>${SITE_NAME}</span></p>
-<p class="foot-text">A nonpartisan record of how governments raise and spend public money. We show what governments reported, and every number links to its source.</p>
+<p class="foot-text">A nonpartisan record of how governments raise and spend public money. We show what governments reported, say where Census estimated a figure instead, and link every number to its source.</p>
 ${stamp ?? ""}
 </div>
 <nav class="foot-nav" aria-label="Footer"><ul>${links}</ul></nav>

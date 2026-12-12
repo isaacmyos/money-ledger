@@ -469,3 +469,89 @@ describe("design review, December 2026", () => {
     }
   });
 });
+
+describe("records Census mostly estimated (review B2, I1)", () => {
+  const estimated = () =>
+    data.places.flatMap((f) =>
+      f.records.filter((r) => r.imputedShare?.mostlyEstimated === true).map((r) => ({ f, r })),
+    );
+  const latestOf = (f: PlaceFile, scope: FinanceRecord["scope"]) =>
+    f.records
+      .filter((r) => r.scope === scope && r.spending.total.kind === "value")
+      .sort((a, b) => b.fiscalYear - a.fiscalYear)[0];
+  /** The answer header: the first screen's sentence, figure and change. */
+  const header = (path: string): string => {
+    const html = page(path);
+    return html.slice(
+      html.indexOf('<header class="answer">'),
+      html.indexOf("</header>", html.indexOf('<header class="answer">')),
+    );
+  };
+
+  it("exist in the data, as the data fixer's flag", () => {
+    expect(estimated().length).toBeGreaterThan(0);
+  });
+
+  it("say so next to the headline, with a glossary link, on every page that leads with one", () => {
+    let pagesChecked = 0;
+    for (const f of data.places) {
+      const scope = f.place.kind === "city" ? "city_government" : null;
+      if (scope === null) continue;
+      const latest = latestOf(f, scope);
+      if (latest?.imputedShare?.mostlyEstimated !== true) continue;
+      pagesChecked += 1;
+      const head = header(f.place.slug);
+      expect(text(head), f.place.slug).toMatch(
+        /Census estimated most of these figures, because it had no survey response from the city/,
+      );
+      expect(head, f.place.slug).toContain('href="/glossary/#census-estimate"');
+      // The headline names the estimate, and nothing leads with "spent the most on".
+      expect(text(head), f.place.slug).toMatch(/Census estimates [^.]* spent/);
+      expect(text(head), f.place.slug).not.toMatch(/the most on|mostly on/);
+    }
+    expect(pagesChecked).toBeGreaterThan(0);
+  });
+
+  it("never lead with a change from or to an estimated year", () => {
+    for (const f of data.places) {
+      if (f.place.kind !== "city") continue;
+      const latest = latestOf(f, "city_government");
+      if (latest === undefined) continue;
+      const before = f.records.find(
+        (r) => r.scope === "city_government" && r.fiscalYear === latest.fiscalYear - 1,
+      );
+      const involved =
+        latest.imputedShare?.mostlyEstimated === true ||
+        before?.imputedShare?.mostlyEstimated === true;
+      if (!involved) continue;
+      expect(header(f.place.slug), f.place.slug).not.toContain('class="compare"');
+      expect(text(header(f.place.slug)), f.place.slug).not.toMatch(/(more|less) than fiscal/);
+    }
+  });
+
+  it("Salt Lake City's first screen: no 53% cut, the estimate said up front", () => {
+    const head = text(header("ut/salt-lake-city"));
+    expect(head).not.toMatch(/53\.0% less/);
+    expect(head).toMatch(/Census estimated most of these figures/);
+  });
+
+  it("are explained on the methods page and in the glossary", () => {
+    expect(page("methods")).toContain('id="estimates"');
+    expect(page("glossary")).toContain('id="census-estimate"');
+  });
+});
+
+describe("federal awards wording (review I5, M5)", () => {
+  it("never shows a bare $0 for a city government with no award found or a net negative", () => {
+    const html = page("ak/anchorage");
+    const detail = html.slice(html.indexOf('id="flows-detail"'));
+    expect(text(detail)).not.toMatch(/The city government\s+\$0\b/);
+    expect(text(html)).not.toContain("The exact net amount is under");
+    // Loans' negative subsidy cost is a net figure and says so.
+    expect(text(detail)).toMatch(/−\$2,468,102 \(net\)/);
+  });
+
+  it("calls Census's federal aid what it is: paid directly", () => {
+    expect(text(page("al/huntsville"))).toMatch(/\$0 of\s+federal aid paid directly/);
+  });
+});

@@ -35,6 +35,7 @@ import {
 } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
+import { noteHtml } from "../ui/words.ts";
 import {
   cities,
   hasFigures,
@@ -66,8 +67,23 @@ const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
 /** The by-recipient split in city flows files (schema/flows.ts), read structurally. */
 interface CityFlows {
-  byRecipient?: { rows: Record<string, number>; total: number };
+  byRecipient?: {
+    rows: Record<string, number>;
+    total: number;
+    cityGovernmentRecipients?: readonly unknown[];
+  };
   headline?: number;
+}
+
+/**
+ * An amount in the awards detail. A negative total is a net figure (cancellations and returns
+ * larger than new awards), and says so; the city government's row with no award matched says
+ * that instead of "$0", which would read as a counted zero (review I5).
+ */
+function awardAmount(amount: number, noneFound: boolean): string {
+  if (amount < 0) return `${money(amount, { style: "exact" })} (net)`;
+  if (amount === 0 && noneFound) return "No awards found";
+  return money(amount, { style: "exact" });
 }
 
 export interface RenderedPage {
@@ -175,11 +191,32 @@ function largest(share: number, words: string[], preposition: string): string {
   return `, ${share >= 0.5 ? "mostly" : "the most"} ${preposition} ${a}${join}${b}`;
 }
 
+/** Half or more of the record's items or dollars are Census's estimate (schema ImputedShare). */
+const estimated = (r: FinanceRecord | undefined): boolean =>
+  r?.imputedShare?.mostlyEstimated === true;
+
 /** The headline: "Minnesota's state government spent $60.7 billion in fiscal 2024." */
 function sentence(c: Context): string {
   const spent = c.latest.spending.total;
   if (spent.kind !== "value") return `${c.who} hasn't reported its ${c.fy} spending.`;
+  // A figure Census estimated is said to be its estimate in the headline itself (review B2).
+  if (estimated(c.latest))
+    return `Census estimates ${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
   return `${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
+}
+
+/**
+ * Next to the headline when the record is mostly Census's estimate: a parent who reads only the
+ * first screen must not take an estimate, or a change made by one, for what the city reported.
+ */
+function estimateNotice(c: Context): string | undefined {
+  const share = c.latest.imputedShare;
+  if (share === undefined || !share.mostlyEstimated) return undefined;
+  const items =
+    share.imputedItems === share.totalItems
+      ? `all ${share.totalItems} items`
+      : `${share.imputedItems} of the ${share.totalItems} items`;
+  return `${icon("info", "icon")}<p>Census estimated most of these figures, because it had no survey response from the city: ${esc(items)} in this record. An estimate isn't the city's own report and can miss large spending. <a href="/glossary/#census-estimate">What a Census estimate is</a> · <a href="#about">Notes on ${esc(c.fy)}</a></p>`;
 }
 
 /**
@@ -190,6 +227,8 @@ function sentence(c: Context): string {
 function lede(c: Context): string | undefined {
   const raised = c.latest.revenue.total;
   if (c.latest.spending.total.kind !== "value") return undefined;
+  // What an estimate "spent the most on" is the estimate's shape, not the city's.
+  if (estimated(c.latest)) return undefined;
   const out = topTwo(SPENDING_FUNCTIONS, c.latest.spending.byFunction);
   const where = largest(
     out.share,
@@ -234,6 +273,9 @@ function changeFrom(
   label: string,
 ): Comparison | null {
   if (current === null || previous === null || c.previous === undefined) return null;
+  // A change to or from a year Census mostly estimated is the estimate's doing as much as the
+  // city's, so no page leads with one (review B2).
+  if (estimated(c.latest) || estimated(c.previous)) return null;
   return realChange(
     c.data,
     c.file.place.fiscalYear,
@@ -285,12 +327,21 @@ function hundreds(c: Context): string {
   const inn = positive(revenueParts(c, c.latest));
   const out = positive(spendingParts(c, c.latest));
   const subject = c.their === "its" ? "it" : "they";
+  const asEstimated = estimated(c.latest) ? ", as Census estimated it" : "";
   return [
     has(inn)
-      ? perHundredBar({ title: `Of every $100 ${subject} took in`, parts: inn, level: 2 })
+      ? perHundredBar({
+          title: `Of every $100 ${subject} took in${asEstimated}`,
+          parts: inn,
+          level: 2,
+        })
       : "",
     has(out)
-      ? perHundredBar({ title: `Of every $100 ${subject} spent`, parts: out, level: 2 })
+      ? perHundredBar({
+          title: `Of every $100 ${subject} spent${asEstimated}`,
+          parts: out,
+          level: 2,
+        })
       : "",
   ].join("");
 }
@@ -307,6 +358,7 @@ function firstScreen(c: Context): string {
   const header = answerHeader({
     context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short} · ${capital(fyOf(c, c.latest.fiscalYear, "long"))}`,
     sentence: sentence(c),
+    caveat: estimateNotice(c),
     lede: lede(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
@@ -598,7 +650,11 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         ? statCard({
             title: "To the city government",
             figures: [],
-            note: `<p class="block-note">${icon("info", "icon")}<span>In ${esc(period)}, more federal money to the city government was cancelled or returned than newly awarded, so it has no positive total to show. The exact net amount is under "All award types and notes". ${esc(onlyCity)}</span></p>`,
+            note: `<p class="block-note">${icon("info", "icon")}<span>${
+              headline < 0
+                ? `In ${esc(period)}, more federal money to the city government was cancelled or returned than newly awarded: ${esc(money(headline, { style: "exact" }))} net, so it has no positive total to show.`
+                : `USAspending shows no federal awards to the city government itself in ${esc(period)}, counting cancellations and returns, so there is no total to show.`
+            } ${esc(onlyCity)}</span></p>`,
             receipt: sourceChip(
               c.data,
               geo,
@@ -715,16 +771,16 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         )
           .map(
             ([key, amount]) =>
-              `<li class="detail-row"><span>${esc(recipientNames[key] ?? key)}</span><span class="detail-figures"><span>${esc(money(amount, { style: "exact" }))}</span></span></li>`,
+              `<li class="detail-row"><span>${esc(recipientNames[key] ?? key)}</span><span class="detail-figures"><span>${esc(awardAmount(amount, key === "city_government" && (split.cityGovernmentRecipients?.length ?? 1) === 0))}</span></span></li>`,
           )
           .join("")}</ol>`;
   const typeRows = types
     .map(
       ([label, amount]) =>
-        `<li class="detail-row"><span>${esc(label)}</span><span class="detail-figures"><span>${esc(money(amount, { style: "exact" }))}</span></span></li>`,
+        `<li class="detail-row"><span>${esc(label)}</span><span class="detail-figures"><span>${esc(awardAmount(amount, false))}</span></span></li>`,
     )
     .join("");
-  const notesList = flows.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  const notesList = flows.notes.map((n) => `<li>${noteHtml(n)}</li>`).join("");
   const detail = drawer({
     id: "flows-detail",
     title: "Federal awards in detail",
@@ -734,7 +790,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   const censusAid = c.latest.revenue.bySource.federal_aid;
   const sideBySide =
     censusAid.kind === "value"
-      ? `<p class="block-note">${icon("info", "icon")}<span>For comparison, Census counts ${esc(money(censusAid.amount, { words: true }))} of federal aid in the revenue of ${esc(c.who)} for ${esc(c.fy)}. That is a different year and a different measure, so the two are shown side by side and never added or divided.</span></p>`
+      ? `<p class="block-note">${icon("info", "icon")}<span>For comparison, Census counts ${esc(money(censusAid.amount, { words: true }))} of ${term("federal-aid-paid-directly")} in the revenue of ${esc(c.who)} for ${esc(c.fy)}. That is a different year and a different measure, so the two are shown side by side and never added or divided.</span></p>`
       : "";
   const caveats = `<ul class="notes">
 <li>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out.</li>
@@ -781,7 +837,7 @@ function responsibilities(c: Context): string {
 
 function about(c: Context): string {
   const notes = readerNotes(c.latest.notes)
-    .map((n) => `<li>${esc(n)}</li>`)
+    .map((n) => `<li>${noteHtml(n)}</li>`)
     .join("");
   const near = neighbors(c.file.place.slug);
   const names = new Map(states(c.data).map((s) => [s.place.slug, s.place.name]));

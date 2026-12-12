@@ -672,6 +672,28 @@ html:not(.js) .js-only {
   letter-spacing: var(--tracking-title);
 }
 
+/* What a reader must know before trusting the figure, right under the headline: an icon, one
+   or two plain sentences and a link, on the attention wash so it isn't missed. */
+.answer-caveat {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-12);
+  max-width: var(--measure);
+  margin-top: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--attention-wash);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+}
+
+.answer-caveat .icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--attention);
+}
+
 .answer-figure {
   display: flex;
   flex-wrap: wrap;
