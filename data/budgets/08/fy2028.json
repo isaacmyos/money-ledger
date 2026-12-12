@@ -1,0 +1,1349 @@
+{
+  "schemaVersion": 1,
+  "placeId": "08",
+  "placeName": "Colorado",
+  "cycle": "fy2028",
+  "cycleLabel": "Fiscal year 2027-28 (July 1, 2027 to June 30, 2028)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "ospb-budget-request-letter-fy2028",
+      "title": "FY 2027-28 Budget Request: the Governor's transmittal letter to the Joint Budget Committee and the General Assembly",
+      "publisher": "Colorado Governor's Office of State Planning and Budgeting",
+      "url": "https://drive.google.com/uc?export=download&id=1gUpBVO3zug3CGbHr9AmZPAbfDb3HWgau",
+      "format": "pdf",
+      "sha256": "b2450af427196b3a98e9cf75c03bdcddf21baea261e6be84ee5fa553277c5323",
+      "bytes": 21107909,
+      "retrieved": "2026-12-12",
+      "pages": 106,
+      "sourceId": "budgets-08-ospb-budget-request-letter-fy2028"
+    },
+    {
+      "id": "ospb-budget-request-tables-fy2028",
+      "title": "FY 2027-28 Budget Request: Budget Tables (November 1 Governor's Request, by department)",
+      "publisher": "Colorado Governor's Office of State Planning and Budgeting",
+      "url": "https://docs.google.com/spreadsheets/d/1AxNIuCWwuR3jl5tFFU6fGVHRV1iFr0KaJ9KsTQP5jRg/export?format=xlsx",
+      "format": "xlsx",
+      "sha256": "694e47deb8dae5f0beaa67b6084ca44b3a25cb4fe292bd114b900eaf3ca3aef3",
+      "bytes": 296890,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-08-ospb-budget-request-tables-fy2028"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-11-01",
+      "label": "The Governor submits the FY 2027-28 budget request to the Joint Budget Committee",
+      "status": "held",
+      "receipt": {
+        "doc": "ospb-budget-request-letter-fy2028",
+        "page": 1,
+        "pageLabel": "cover",
+        "table": "Budget request letter, cover",
+        "row": null,
+        "column": null,
+        "quote": "FY 2027-28 BUDGET REQUEST November 1, 2026"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2028-proposed",
+      "fiscalYear": 2028,
+      "stage": "proposed",
+      "stageLabel": "Governor's November 1 budget request",
+      "role": "budget_year",
+      "columnLabel": "FY 2027-28 November 1 Governor's Request",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Department operating requests from all fund sources (General Fund, cash funds, reappropriated funds and federal funds), the subtotal OSPB prints above its General Fund placeholders and obligations; reappropriated funds are counted a second time; capital construction requests are not included",
+          "value": {
+            "amount": 50753131864,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 27",
+              "sheet": "FY 2027-28 Total Funds",
+              "range": "F27",
+              "table": "FY 2027-28 Total Funds",
+              "row": "Subtotal Department Operating Requests",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Total General Fund (subject to and exempt from the statutory appropriations limit) requested for department operating budgets, OSPB's subtotal above its placeholders and obligations",
+          "value": {
+            "amount": 18419776687,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 27",
+              "sheet": "FY 2027-28 Total General Fund",
+              "range": "F27",
+              "table": "FY 2027-28 Total General Fund",
+              "row": "Subtotal Department Operating Requests",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "operating-fte",
+          "basis": "Full-time equivalent positions requested for department operating budgets, all fund sources",
+          "value": {
+            "amount": 68884.2,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 27",
+              "sheet": "FY 2027-28 FTE by Department",
+              "range": "F27",
+              "table": "FY 2027-28 FTE by Department",
+              "row": "Total",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "operating-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "FY 2027-28 Total Funds",
+          "total": {
+            "amount": 50753131864,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 27",
+              "sheet": "FY 2027-28 Total Funds",
+              "range": "F27",
+              "table": "FY 2027-28 Total Funds",
+              "row": "Subtotal Department Operating Requests",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 80422682,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 4",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F4",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Agriculture",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Department of Corrections",
+              "amount": 1382383939,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 5",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F5",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Corrections",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Department of Education",
+              "amount": 8055617153,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 6",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F6",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "governor",
+              "name": "Governor",
+              "original": "Governor - Lt. Governor - State Planning and Budgeting",
+              "amount": 564079310,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 7",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F7",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Governor - Lt. Governor - State Planning and Budgeting",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "health-care-policy-and-financing",
+              "name": "Health Care Policy and Financing",
+              "original": "Department of Health Care Policy and Financing",
+              "amount": 20870212311,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 8",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F8",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Health Care Policy and Financing",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Department of Higher Education",
+              "amount": 6666663763,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 9",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F9",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Higher Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Department of Human Services",
+              "amount": 2867079059,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 10",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F10",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Human Services",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial Department",
+              "amount": 1216760004,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 11",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F11",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Judicial Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "labor-and-employment",
+              "name": "Labor and Employment",
+              "original": "Department of Labor and Employment",
+              "amount": 518619213,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 12",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F12",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Labor and Employment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Department of Law",
+              "amount": 170508942,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 13",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F13",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Law",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "legislative-department",
+              "name": "Legislative Department",
+              "original": "Legislative Department",
+              "amount": 85670672,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 14",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F14",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Legislative Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "local-affairs",
+              "name": "Local Affairs",
+              "original": "Department of Local Affairs",
+              "amount": 571654444,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 15",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F15",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Local Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Department of Military and Veterans Affairs",
+              "amount": 163426114,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 16",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F16",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Military and Veterans Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Department of Natural Resources",
+              "amount": 515761020,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 17",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F17",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Natural Resources",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "personnel",
+              "name": "Personnel",
+              "original": "Department of Personnel",
+              "amount": 329968636,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 18",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F18",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Personnel",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-health-and-environment",
+              "name": "Public Health and Environment",
+              "original": "Department of Public Health and Environment",
+              "amount": 878230318,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 19",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F19",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Public Health and Environment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 836871727,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 20",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F20",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Public Safety",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "regulatory-agencies",
+              "name": "Regulatory Agencies",
+              "original": "Department of Regulatory Agencies",
+              "amount": 146788093,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 21",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F21",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Regulatory Agencies",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Department of Revenue",
+              "amount": 575212978,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 22",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F22",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Revenue",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "Department of State",
+              "amount": 62717143,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 23",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F23",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of State",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Department of Transportation",
+              "amount": 2319929277,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 24",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F24",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Transportation",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "treasury",
+              "name": "Treasury",
+              "original": "Department of the Treasury",
+              "amount": 1066333004,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 25",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F25",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of the Treasury",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "early-childhood",
+              "name": "Early Childhood",
+              "original": "Department of Early Childhood",
+              "amount": 808222062,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total Funds\", row 26",
+                "sheet": "FY 2027-28 Total Funds",
+                "range": "F26",
+                "table": "FY 2027-28 Total Funds",
+                "row": "Department of Early Childhood",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "FY 2027-28 Total General Fund",
+          "total": {
+            "amount": 18419776687,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 27",
+              "sheet": "FY 2027-28 Total General Fund",
+              "range": "F27",
+              "table": "FY 2027-28 Total General Fund",
+              "row": "Subtotal Department Operating Requests",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 19749905,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 4",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F4",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Agriculture",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Department of Corrections",
+              "amount": 1301291062,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 5",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F5",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Corrections",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Department of Education",
+              "amount": 4711648193,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 6",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F6",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "governor",
+              "name": "Governor",
+              "original": "Governor - Lt. Governor - State Planning and Budgeting",
+              "amount": 57314459,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 7",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F7",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Governor - Lt. Governor - State Planning and Budgeting",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "health-care-policy-and-financing",
+              "name": "Health Care Policy and Financing",
+              "original": "Department of Health Care Policy and Financing",
+              "amount": 6598369886,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 8",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F8",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Health Care Policy and Financing",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Department of Higher Education",
+              "amount": 1674655257,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 9",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F9",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Higher Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Department of Human Services",
+              "amount": 1414211604,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 10",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F10",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Human Services",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial Department",
+              "amount": 936032714,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 11",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F11",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Judicial Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "labor-and-employment",
+              "name": "Labor and Employment",
+              "original": "Department of Labor and Employment",
+              "amount": 31636142,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 12",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F12",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Labor and Employment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Department of Law",
+              "amount": 32386406,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 13",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F13",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Law",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "legislative-department",
+              "name": "Legislative Department",
+              "original": "Legislative Department",
+              "amount": 83883992,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 14",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F14",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Legislative Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "local-affairs",
+              "name": "Local Affairs",
+              "original": "Department of Local Affairs",
+              "amount": 61376688,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 15",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F15",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Local Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Department of Military and Veterans Affairs",
+              "amount": 19350150,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 16",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F16",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Military and Veterans Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Department of Natural Resources",
+              "amount": 60812530,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 17",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F17",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Natural Resources",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "personnel",
+              "name": "Personnel",
+              "original": "Department of Personnel",
+              "amount": 35173385,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 18",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F18",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Personnel",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-health-and-environment",
+              "name": "Public Health and Environment",
+              "original": "Department of Public Health and Environment",
+              "amount": 131562929,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 19",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F19",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Public Health and Environment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 283306202,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 20",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F20",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Public Safety",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "regulatory-agencies",
+              "name": "Regulatory Agencies",
+              "original": "Department of Regulatory Agencies",
+              "amount": 3411407,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 21",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F21",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Regulatory Agencies",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Department of Revenue",
+              "amount": 154923329,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 22",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F22",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Revenue",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "Department of State",
+              "amount": 12147000,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 23",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F23",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of State",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "treasury",
+              "name": "Treasury",
+              "original": "Department of the Treasury",
+              "amount": 482304850,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 25",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F25",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of the Treasury",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "early-childhood",
+              "name": "Early Childhood",
+              "original": "Department of Early Childhood",
+              "amount": 314228597,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 Total General Fund\", row 26",
+                "sheet": "FY 2027-28 Total General Fund",
+                "range": "F26",
+                "table": "FY 2027-28 Total General Fund",
+                "row": "Department of Early Childhood",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fte-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating-fte",
+          "precision": 0.01,
+          "title": "FY 2027-28 FTE by Department",
+          "total": {
+            "amount": 68884.2,
+            "receipt": {
+              "doc": "ospb-budget-request-tables-fy2028",
+              "page": null,
+              "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 27",
+              "sheet": "FY 2027-28 FTE by Department",
+              "range": "F27",
+              "table": "FY 2027-28 FTE by Department",
+              "row": "Total",
+              "column": "FY 2027-28 November 1 Governor's Request"
+            }
+          },
+          "lines": [
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 335.7,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 4",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F4",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Agriculture",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Department of Corrections",
+              "amount": 6795.6,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 5",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F5",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Corrections",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Department of Education",
+              "amount": 750.3,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 6",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F6",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "governor",
+              "name": "Governor",
+              "original": "Governor - Lt. Governor - State Planning and Budgeting",
+              "amount": 1270.8,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 7",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F7",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Governor - Lt. Governor - State Planning and Budgeting",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "health-care-policy-and-financing",
+              "name": "Health Care Policy and Financing",
+              "original": "Department of Health Care Policy and Financing",
+              "amount": 895,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 8",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F8",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Health Care Policy and Financing",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "higher-education",
+              "name": "Higher Education",
+              "original": "Department of Higher Education",
+              "amount": 28571.1,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 9",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F9",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Higher Education",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "human-services",
+              "name": "Human Services",
+              "original": "Department of Human Services",
+              "amount": 5754,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 10",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F10",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Human Services",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial Department",
+              "amount": 5833,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 11",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F11",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Judicial Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "labor-and-employment",
+              "name": "Labor and Employment",
+              "original": "Department of Labor and Employment",
+              "amount": 1759.9,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 12",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F12",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Labor and Employment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Department of Law",
+              "amount": 669.3,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 13",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F13",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Law",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "legislative-department",
+              "name": "Legislative Department",
+              "original": "Legislative Department",
+              "amount": 448,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 14",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F14",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Legislative Department",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "local-affairs",
+              "name": "Local Affairs",
+              "original": "Department of Local Affairs",
+              "amount": 260.4,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 15",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F15",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Local Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "military-and-veterans-affairs",
+              "name": "Military and Veterans Affairs",
+              "original": "Department of Military and Veterans Affairs",
+              "amount": 2415.9,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 16",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F16",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Military and Veterans Affairs",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Department of Natural Resources",
+              "amount": 1859.1,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 17",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F17",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Natural Resources",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "personnel",
+              "name": "Personnel",
+              "original": "Department of Personnel",
+              "amount": 519.7,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 18",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F18",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Personnel",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-health-and-environment",
+              "name": "Public Health and Environment",
+              "original": "Department of Public Health and Environment",
+              "amount": 1884.3,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 19",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F19",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Public Health and Environment",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 2427.5,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 20",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F20",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Public Safety",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "regulatory-agencies",
+              "name": "Regulatory Agencies",
+              "original": "Department of Regulatory Agencies",
+              "amount": 737.5,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 21",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F21",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Regulatory Agencies",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Department of Revenue",
+              "amount": 1847.8,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 22",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F22",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Revenue",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "Department of State",
+              "amount": 178.2,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 23",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F23",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of State",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Department of Transportation",
+              "amount": 3346.9,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 24",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F24",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Transportation",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "treasury",
+              "name": "Treasury",
+              "original": "Department of the Treasury",
+              "amount": 68,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 25",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F25",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of the Treasury",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            },
+            {
+              "key": "early-childhood",
+              "name": "Early Childhood",
+              "original": "Department of Early Childhood",
+              "amount": 256.3,
+              "receipt": {
+                "doc": "ospb-budget-request-tables-fy2028",
+                "page": null,
+                "pageLabel": "sheet \"FY 2027-28 FTE by Department\", row 26",
+                "sheet": "FY 2027-28 FTE by Department",
+                "range": "F26",
+                "table": "FY 2027-28 FTE by Department",
+                "row": "Department of Early Childhood",
+                "column": "FY 2027-28 November 1 Governor's Request"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "From the online budget tables (a Google Sheet, read as its .xlsx export) that the Governor's FY 2027-28 budget request letter of 2026-11-01 links to as an attachment; figures are the values the sheet stores.",
+        "Dollar figures the sheet stores with cents are rounded to whole dollars, as the sheet displays them.",
+        "OSPB carries the Legislative Department, the Judicial Department and the other independently elected offices at their own requests or current appropriation, as the Governor does not propose their budgets."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2028-proposed-operating-by-department",
+      "description": "fy2028-proposed: the 23 lines of \"FY 2027-28 Total Funds\" add up to its stated total of 50,753,131,864 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-operating-by-department",
+      "description": "fy2028-proposed: the total of \"FY 2027-28 Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-general-fund-by-department",
+      "description": "fy2028-proposed: the 22 lines of \"FY 2027-28 Total General Fund\" add up to its stated total of 18,419,776,687 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-general-fund-by-department",
+      "description": "fy2028-proposed: the total of \"FY 2027-28 Total General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2028-proposed-fte-by-department",
+      "description": "fy2028-proposed: the 23 lines of \"FY 2027-28 FTE by Department\" add up to its stated total of 68,884.2 (within the book's rounding, 0.12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2028-proposed-fte-by-department",
+      "description": "fy2028-proposed: the total of \"FY 2027-28 FTE by Department\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2028-proposed-spending",
+      "description": "fy2028-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2028-proposed",
+      "description": "fy2028-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2028-proposed",
+      "description": "fy2028-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Proposed: the Governor's November 1 budget request (OSPB). Adopted: the session's appropriations as JBC staff's Appropriations Report summarizes them. Both count department operating budgets from all fund sources; department names are matched to the Appropriations Report's short names, and the printed labels are kept.",
+    "Not yet adopted: the General Assembly acts on the FY 2027-28 budget in its 2027 session."
+  ]
+}

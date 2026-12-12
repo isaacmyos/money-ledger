@@ -21,6 +21,7 @@ import { MASSACHUSETTS } from "../ma/25.ts";
 import { VIRGINIA } from "../va/51.ts";
 import { ARIZONA } from "../az/04.ts";
 import { MARYLAND } from "../md/24.ts";
+import { COLORADO } from "../co/08.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -43,4 +44,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   NEW_JERSEY,
   ARIZONA,
   MARYLAND,
+  COLORADO,
 ];
