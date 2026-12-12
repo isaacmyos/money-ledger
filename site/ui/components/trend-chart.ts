@@ -179,10 +179,15 @@ export function trendChart(p: TrendChartProps): string {
     )
     .join("");
   const end = [...plotted].reverse().find((pt) => pt.value !== null);
+  // The end label goes above the last point, unless the line comes down into it from above: then
+  // the line would run through the label, so it goes below (when there is room above the axis).
+  const before = end === undefined ? undefined : plotted[plotted.indexOf(end) - 1];
+  const fromAbove =
+    end?.y != null && before?.y != null && before.y < end.y - 4 && end.y + 26 < TOP + PLOT_HEIGHT;
   const endMark =
     end === undefined || end.value === null || end.y === null
       ? ""
-      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="4"/><text class="end-label" x="${pct(end.x)}" y="${num(end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
+      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="4"/><text class="end-label" x="${pct(end.x)}" y="${num(fromAbove ? end.y + 24 : end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
   const height = TOP + PLOT_HEIGHT + AXIS;
 
   const firstValue = plotted.find((pt) => pt.value !== null);

@@ -225,6 +225,28 @@ describe("go deeper card", () => {
   });
 });
 
+describe("trend chart end label", () => {
+  const endY = (html: string) =>
+    Number(/<circle class="dot dot--end"[^>]*cy="([\d.]+)"/.exec(html)?.[1]);
+  const labelY = (html: string) =>
+    Number(/<text class="end-label"[^>]*y="([\d.]+)"/.exec(html)?.[1]);
+  const chart = (values: number[]) =>
+    trendChart({
+      id: "t",
+      title: "T",
+      valueLabel: "T",
+      points: values.map((n, i) => ({ year: 2020 + i, amount: v(n) })),
+    });
+  it("sits above a line that rises into the last point", () => {
+    const html = chart([100, 200, 300]);
+    expect(labelY(html)).toBeLessThan(endY(html));
+  });
+  it("moves below a line that comes down into the last point, so the line never crosses it", () => {
+    const html = chart([380, 400, 250]);
+    expect(labelY(html)).toBeGreaterThan(endY(html));
+  });
+});
+
 describe("tap targets", () => {
   const css = uiCss();
   it("grow a short tappable figure's hit area to the tap size (min, not max)", () => {
