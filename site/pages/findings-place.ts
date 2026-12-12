@@ -202,7 +202,22 @@ function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
   const name = possessiveName(place.place.name)
     .replace(/ /g, NBSP)
     .replace(/^the\u00a0/, "the ");
-  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(name)} federal programs</h1><p class="intro-lede">${lede}</p>${latest === undefined ? "" : `${overdueNote(data, place)}${noteBlock(file)}`}</header>`;
+  // The answer on the first screen, before the filters and the long list (reviews states-c 30,
+  // cities-a P17, cities-b): "26 findings in fiscal 2025, 9 of them material weaknesses; …".
+  const counts = file.audits
+    .map((a) => {
+      const c = a.counts;
+      const mw =
+        c.findings === 0 || c.materialWeaknesses === 0
+          ? ""
+          : c.materialWeaknesses === c.findings
+            ? `, all ${c.findings === 1 ? "a material weakness" : "material weaknesses"}`
+            : `, ${c.materialWeaknesses.toLocaleString("en-US")} of them ${c.materialWeaknesses === 1 ? "a material weakness" : "material weaknesses"}`;
+      return `${c.findings === 0 ? "no findings" : plural(c.findings, "finding", "findings")} in ${auditPeriod(a).short}${mw}`;
+    })
+    .join("; ");
+  const answer = counts === "" ? "" : `<p class="af-answer">${esc(capital(counts))}.</p>`;
+  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(name)} federal programs</h1>${answer}<p class="intro-lede">${lede}</p>${latest === undefined ? "" : `${overdueNote(data, place)}${noteBlock(file)}`}</header>`;
 }
 
 function about(data: SiteData, file: PlaceFindings): string {
