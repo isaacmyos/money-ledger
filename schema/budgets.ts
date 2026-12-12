@@ -107,9 +107,9 @@ export interface BudgetCite {
   /** How to find the page: "printed page 151", or "ClearGov page 1133398". */
   pageLabel: string;
   /** A spreadsheet document (xlsx, xls) only: the sheet's name as in the workbook's tab. */
-  sheet?: string;
+  sheet?: string | undefined;
   /** A spreadsheet document only: the cell or cell range, A1 style ("F455" or "B455:F455"). */
-  range?: string;
+  range?: string | undefined;
   /** The table's title as printed. */
   table: string;
   /** Row label as printed (null for a single figure). */
@@ -120,7 +120,7 @@ export interface BudgetCite {
 
 /** A cite, plus how a figure was computed when the book does not print it directly. */
 export interface BudgetReceipt extends BudgetCite {
-  derived?: { method: string; inputs: BudgetCite[] };
+  derived?: { method: string; inputs: BudgetCite[] } | undefined;
 }
 
 /** Whole dollars (or FTE for positions), with where the figure is. */

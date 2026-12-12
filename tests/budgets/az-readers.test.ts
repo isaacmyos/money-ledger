@@ -123,7 +123,11 @@ describe("the Appropriations Report's tables", () => {
       row("  Senate", ["18,086,200", "0", "18,086,200"]),
       row("Liquor Licenses and Control, Department of", ["0", "7,062,600", "7,062,600"]),
     ].join("\n");
-    const { rows } = readColumnTable(next, { ...spec, end: undefined }, "Legislature");
+    const noEnd = Object.fromEntries(Object.entries(spec).filter(([k]) => k !== "end")) as Omit<
+      typeof spec,
+      "end"
+    >;
+    const { rows } = readColumnTable(next, noEnd, "Legislature");
     expect(rows.map((r) => r.name)).toEqual([
       "Legislature: Senate",
       "Liquor Licenses and Control, Department of",

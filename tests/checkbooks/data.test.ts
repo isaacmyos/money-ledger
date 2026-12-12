@@ -52,7 +52,9 @@ function testFileFor(f: CheckbookFile): string {
 // Every complete year of the file that Census covers (data/places/<id>.json) is compared, and at
 // least one is required. Census city data ends earlier than states', and a source may start late.
 function censusYears(f: CheckbookFile): Set<number> {
-  const place = JSON.parse(readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8")) as {
+  const place = JSON.parse(
+    readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8"),
+  ) as {
     records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
   };
   const scope = isCity(f) ? "city_government" : "state_government";
@@ -149,23 +151,28 @@ describe("checkbook files", () => {
         const { min, max, exceptions = [] } = file.coverage.censusRatioBand;
         expect(exceptions.length, "exceptions").toBeLessThanOrEqual(2);
         const overlap = file.years.map((y) => y.fiscalYear).filter((y) => censusYears(file).has(y));
-        expect(overlap.length, "Census years overlapping the file's complete years").toBeGreaterThan(0);
+        expect(
+          overlap.length,
+          "Census years overlapping the file's complete years",
+        ).toBeGreaterThan(0);
         expect(census.map((c) => c.fiscalYear).sort()).toEqual(overlap.sort());
         for (const c of census) {
           expect(c.status).toBe("explained");
-          const outside = c.ratio < min || c.ratio > max;
+          expect(c.ratio, `FY${c.fiscalYear} ratio`).not.toBeNull();
+          const ratio = c.ratio ?? Number.NaN;
+          const outside = ratio < min || ratio > max;
           const exception = exceptions.find((e) => e.fiscalYear === c.fiscalYear);
           if (!outside) continue;
           expect(
             exception,
-            `FY${c.fiscalYear} ratio ${c.ratio} is outside the band: list it`,
+            `FY${c.fiscalYear} ratio ${ratio} is outside the band: list it`,
           ).toBeDefined();
           expect(
             exception!.reason.trim().length,
             `FY${c.fiscalYear} reason`,
           ).toBeGreaterThanOrEqual(40);
           expect(
-            Math.abs(exception!.ratio - c.ratio),
+            Math.abs(exception!.ratio - ratio),
             `FY${c.fiscalYear} listed ratio`,
           ).toBeLessThanOrEqual(0.01);
         }
@@ -177,10 +184,10 @@ describe("checkbook files", () => {
         if (!none) return; // other files keep whatever source_total checks they have
         expect(totals.length, "source_total checks").toBe(0);
         // The place's test file holds yearly totals summed by hand (at least five, or all years).
-        const text = readFileSync(join(ROOT, "tests", "checkbooks", testFileFor(file)), "utf8").replace(
-          /[_,]/g,
-          "",
-        );
+        const text = readFileSync(
+          join(ROOT, "tests", "checkbooks", testFileFor(file)),
+          "utf8",
+        ).replace(/[_,]/g, "");
         const found = file.years.filter((y) => text.includes(String(y.total)));
         expect(found.length, "yearly totals found in the place's test file").toBeGreaterThanOrEqual(
           Math.min(5, file.years.length),
