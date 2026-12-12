@@ -10,7 +10,12 @@
 //   budget.lis.virginia.gov) prints it: § 3 (the general fund resources and nongeneral fund
 //   revenues the appropriations are based on) and the "TOTAL FOR ..." lines of Part 1 (Operating
 //   Expenses) for each department and secretarial area and for Part 1 as a whole, each with its
-//   positions and fund sources (./act.ts). The Department of Planning and Budget (DPB,
+//   positions and fund sources (./act.ts). Each agency (each "§ 1-<n>." section of Part 1) at its
+//   "Total for ..." line, or its "Grand Total for ..." where it groups several units, with its
+//   positions and fund sources; the agencies of each area add up to the area's total. The 2018 act
+//   prints no total line for two agencies, which are the sum of their items' fund sources.
+//   The books are large (about 600 pages each are cited), so the place keeps a fingerprint of the
+//   second reading (secondReadingFingerprint, docs/budgets-method.md). The Department of Planning and Budget (DPB,
 //   dpb.virginia.gov) gives the date the Governor presented it.
 // - Adopted: the Appropriation Act as enacted (Acts of Assembly chapter), the same sections, from
 //   LIS's copy of the chapter. Dates come from the act (its approval and § 6, the biennium's first
@@ -33,9 +38,6 @@
 //   first enacted (the lead's rulings on later appropriations, docs/budgets-requests.md).
 // - Part 2 (Capital Project Expenses): capital is appropriated by project, partly from bonds, and
 //   the method keeps it out of the operating all-funds total; it is named in the notes.
-// - Agencies within each secretarial area: each "Total for <agency>" line is in the act, but the
-//   second reading of every page they are on (about 200 pages a book) would exceed the time the
-//   raw re-extraction test allows a place; the secretarial areas are the act's own top level.
 // - LIS's budget web service (BudgetPortalWebService): it answers in XML only, which is not a
 //   document format the schema takes, its item listings carry no fund sources or positions, and it
 //   has no data for the 2018 and 2024 special-session chapters. The PDFs it serves through the
@@ -44,6 +46,7 @@ import type {
   BudgetCite,
   BudgetEvent,
   BudgetLine,
+  BudgetReceipt,
   BudgetSnapshot,
   BudgetStage,
   BudgetTable,
@@ -55,11 +58,13 @@ import { nameKey, tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import {
   editionStage,
+  partOneAgencies,
   partOneAreas,
   resources,
   totalBlocks,
   wholeDocumentPages,
   type Pair,
+  type AgencyBlock,
   type Resources,
   type TotalBlock,
 } from "./act.ts";
@@ -83,7 +88,7 @@ export const NAME_ALIASES: Readonly<Record<string, string>> = {
 /** The display name and key of a printed "TOTAL FOR ..." label or fund-source label. */
 export function areaName(original: string): { name: string; key: string } {
   const tidy = tidyName(original)
-    .replace(/^Total for /i, "")
+    .replace(/^(Grand )?Total for /i, "")
     .replace(/^Fund Sources: /, "");
   const name = NAME_ALIASES[tidy] ?? tidy;
   return { name, key: nameKey(name) };
@@ -412,6 +417,8 @@ interface Reading {
   stage: BudgetStage;
   edition: string;
   areas: TotalBlock[];
+  /** Each agency of Part 1 (each § 1-<n> section), as its total line prints it. */
+  agencies: AgencyBlock[];
   part: TotalBlock;
   resources: Resources;
   /** Printed page numbers by PDF page index. */
@@ -454,12 +461,20 @@ function read(ctx: PlaceContext, id: string, part1Page: number, edition: string)
     .map((page) => ({ page, text: ctx.pageText(id, page) }));
   const { areas, part } = partOneAreas(totalBlocks(pages, lineNumbers));
   if (part.page !== part1Page) throw new Error(`${id}: the Part 1 total read on page ${part.page}`);
+  // Every page of Part 1, from the same pdftotext run: a section the act closes with no total line
+  // is read from all its pages.
+  const agencies = partOneAgencies(
+    all.slice(0, part1Page + 1).map((text, k) => ({ page: k + 1, text })),
+    lineNumbers,
+    areas,
+  );
   const front = [1, 2, 3].map((page) => ({ page, text: ctx.pageText(id, page) }));
   const folio = (page: number) => folioOf(ctx, id, page);
   return {
     stage: editionStage(ctx.pageText(id, 1)),
     edition,
     areas,
+    agencies,
     part,
     resources: resources(front, lineNumbers),
     folio,
@@ -489,6 +504,9 @@ const AREAS_GENERAL_TABLE =
 const AREAS_POSITIONS_TABLE =
   "Part 1: Operating Expenses, Position Level of each department and secretarial area";
 const FUNDS_TABLE = "Part 1: Operating Expenses, TOTAL FOR PART 1: Fund Sources";
+const AGENCIES_TABLE = "Part 1: Operating Expenses, Total for each agency";
+const AGENCIES_GENERAL_TABLE = "Part 1: Operating Expenses, Fund Sources: General of each agency";
+const AGENCIES_POSITIONS_TABLE = "Part 1: Operating Expenses, Position Level of each agency";
 const GENERAL_RESOURCES_TABLE = "§ 3: the general fund resources the appropriations are based on";
 const NONGENERAL_RESOURCES_TABLE =
   "§ 3: the nongeneral fund revenues the appropriations are based on";
@@ -527,7 +545,7 @@ function value(amount: number, receipt: BudgetCite): BudgetValue {
   return { amount, receipt };
 }
 
-function line(original: string, amount: number, receipt: BudgetCite): BudgetLine {
+function line(original: string, amount: number, receipt: BudgetReceipt): BudgetLine {
   const { name, key } = areaName(original);
   return { key, name, original, amount, receipt };
 }
@@ -569,6 +587,197 @@ function partTotal(r: Reading, doc: string, k: 0 | 1, col: Columns, title: strin
       },
     },
   };
+}
+
+/** Part 1's general fund for one year (its Fund Sources: General line), cited in `table`. */
+function generalTotalOf(
+  r: Reading,
+  doc: string,
+  k: 0 | 1,
+  col: Columns,
+  table = AREAS_GENERAL_TABLE,
+): BudgetValue {
+  const general = fundPair(r.part, "General");
+  if (!general) throw new Error(`${doc}: Part 1 prints no general fund`);
+  return value(
+    general.values[k],
+    cite(r, doc, general.page, table, `${r.part.label}, ${general.label}`, col.details),
+  );
+}
+
+/** "Fund Sources: General" -> "General". */
+const fundName = (label: string) => label.replace(/^Fund Sources: /, "");
+
+/**
+ * The tables by agency: each § 1 section of Part 1, at its "Total for ..." line (or its "Grand
+ * Total for ..." over several units), all funds; its "Fund Sources: General" line; and its
+ * "Position Level". A section the act closes with no total line counts its items' fund-source lines
+ * (derived). Positions by agency are left out, with a note, where the agencies' position levels do
+ * not add up to Part 1's (an agency with no total line prints no positions).
+ */
+function agencyTables(
+  r: Reading,
+  doc: string,
+  k: 0 | 1,
+  col: Columns,
+  allTotal: BudgetValue,
+  generalTotal: BudgetValue,
+  notes: string[],
+): BudgetTable[] {
+  // Names must be unique within a table: a name printed twice keeps its section number.
+  const keys = new Map<string, number>();
+  for (const a of r.agencies) {
+    const key = areaName(a.label).key;
+    keys.set(key, (keys.get(key) ?? 0) + 1);
+  }
+  const agencyLine = (a: AgencyBlock, amount: number, receipt: BudgetReceipt): BudgetLine => {
+    const made = line(a.label, amount, receipt);
+    if ((keys.get(made.key) ?? 0) < 2) return made;
+    const name = `${made.name} (${/^§ 1-\d+/.exec(a.section)?.[0]})`;
+    return { ...made, name, key: nameKey(name) };
+  };
+  const derivedFrom = (
+    a: AgencyBlock,
+    rows: Pair[],
+    table: string,
+    what: string,
+  ): BudgetReceipt => {
+    const inputs = rows.map((f) =>
+      cite(r, doc, f.page, table, `${a.section}, ${f.label}`, col.details),
+    );
+    if (inputs.length === 1) return inputs[0] as BudgetCite;
+    return {
+      ...(inputs[0] as BudgetCite),
+      row: a.section,
+      derived: {
+        method: `${r.stage} ${what} of ${areaName(a.label).name} = the sum of the ${rows.length} fund-source lines its items print; the ${r.stage === "proposed" ? "bill" : "act"} prints no "Total for" line for this agency`,
+        inputs,
+      },
+    };
+  };
+  const out: BudgetTable[] = [];
+
+  const allLines = r.agencies
+    .filter((a) => a.values[k] !== 0)
+    .map((a) => {
+      if (a.itemFunds)
+        return agencyLine(a, a.values[k], derivedFrom(a, a.itemFunds, AGENCIES_TABLE, "all funds"));
+      const receipt = cite(r, doc, a.page, AGENCIES_TABLE, a.label, col.appropriations);
+      if (!a.wrapped) return agencyLine(a, a.values[k], receipt);
+      return agencyLine(a, a.values[k], {
+        ...receipt,
+        derived: {
+          method: `${r.stage} all funds of ${areaName(a.label).name} = the sum of the ${a.funds.length} fund sources the ${r.stage === "proposed" ? "bill" : "act"} prints for it; it prints this total as "${a.wrapped[k]}" with its last digits wrapped to the next line`,
+          inputs: a.funds.map((f) =>
+            cite(r, doc, f.page, AGENCIES_TABLE, `${a.label}, ${f.label}`, col.details),
+          ),
+        },
+      });
+    });
+  out.push(
+    table(
+      {
+        id: "spending-all-funds-by-agency",
+        measure: "spending",
+        scope: "all_funds",
+        dimension: "department",
+        basisKey: SPENDING_BASIS_KEY,
+        precision: 1,
+        title: AGENCIES_TABLE,
+      },
+      { ...allTotal, receipt: { ...allTotal.receipt, table: AGENCIES_TABLE } },
+      allLines,
+    ),
+  );
+
+  const generalLines = r.agencies.flatMap((a) => {
+    if (a.itemFunds) {
+      const rows = a.itemFunds.filter((f) => fundName(f.label) === "General");
+      const amount = rows.reduce((acc, f) => acc + f.values[k], 0);
+      if (amount === 0) return [];
+      return [agencyLine(a, amount, derivedFrom(a, rows, AGENCIES_GENERAL_TABLE, "general fund"))];
+    }
+    const g = fundPair(a, "General");
+    if (!g || g.values[k] === 0) return [];
+    return [
+      agencyLine(
+        a,
+        g.values[k],
+        cite(r, doc, g.page, AGENCIES_GENERAL_TABLE, `${a.label}, ${g.label}`, col.details),
+      ),
+    ];
+  });
+  out.push(
+    table(
+      {
+        id: "spending-general-fund-by-agency",
+        measure: "spending",
+        scope: "general_fund",
+        dimension: "department",
+        basisKey: SPENDING_BASIS_KEY,
+        precision: 1,
+        title: AGENCIES_GENERAL_TABLE,
+      },
+      { ...generalTotal, receipt: { ...generalTotal.receipt, table: AGENCIES_GENERAL_TABLE } },
+      generalLines,
+    ),
+  );
+
+  const level = positionPair(r.part, "Position Level");
+  if (!level) throw new Error(`${doc}: Part 1 prints no position level`);
+  const positionLines = r.agencies.flatMap((a) => {
+    const p = positionPair(a, "Position Level");
+    if (!p || p.values[k] === 0) return [];
+    return [
+      agencyLine(
+        a,
+        p.values[k],
+        cite(r, doc, p.page, AGENCIES_POSITIONS_TABLE, `${a.label}, Position Level`, col.details),
+      ),
+    ];
+  });
+  const counted = positionLines.reduce((acc, l) => acc + l.amount, 0);
+  if (Math.abs(counted - level.values[k]) <= 0.005)
+    out.push(
+      table(
+        {
+          id: "positions-by-agency",
+          measure: "positions",
+          scope: "all_funds",
+          dimension: "department",
+          basisKey: SPENDING_BASIS_KEY,
+          precision: 0.01,
+          title: AGENCIES_POSITIONS_TABLE,
+        },
+        value(
+          level.values[k],
+          cite(
+            r,
+            doc,
+            level.page,
+            AGENCIES_POSITIONS_TABLE,
+            `${r.part.label}, Position Level`,
+            col.details,
+          ),
+        ),
+        positionLines,
+      ),
+    );
+  else
+    notes.push(
+      `Positions by agency are not recorded for this year: the agencies' position levels add up to ${counted.toFixed(2)}, not Part 1's ${level.values[k].toFixed(2)}, because ${r.agencies
+        .filter((a) => a.itemFunds)
+        .map((a) => areaName(a.label).name)
+        .join(
+          " and ",
+        )} ${r.agencies.filter((a) => a.itemFunds).length > 1 ? "have" : "has"} no "Total for" line and so no printed position level.`,
+    );
+  const itemized = r.agencies.filter((a) => a.itemFunds && a.values[k] !== 0);
+  if (itemized.length > 0)
+    notes.push(
+      `The ${r.stage === "proposed" ? "bill" : "act"} prints no "Total for" line for ${itemized.map((a) => areaName(a.label).name).join(" or ")}; ${itemized.length > 1 ? "their" : "its"} figures by agency come from the fund-source lines of ${itemized.length > 1 ? "their" : "its"} items (added together where there are several), and the agencies of each secretarial area add up to its printed total.`,
+    );
+  return out;
 }
 
 function snapshot(
@@ -614,6 +823,9 @@ function snapshot(
     value: allTotal,
   });
 
+  // Spending by agency, all funds and general fund, and positions by agency.
+  tables.push(...agencyTables(r, doc, k, col, allTotal, generalTotalOf(r, doc, k, col), notes));
+
   // Spending by fund source, all funds.
   const fundsTotal = partTotal(r, doc, k, col, FUNDS_TABLE);
   tables.push(
@@ -639,17 +851,7 @@ function snapshot(
   // General fund by department and secretarial area.
   const general = fundPair(r.part, "General");
   if (!general) throw new Error(`${doc}: Part 1 prints no general fund`);
-  const generalTotal = value(
-    general.values[k],
-    cite(
-      r,
-      doc,
-      general.page,
-      AREAS_GENERAL_TABLE,
-      `${r.part.label}, ${general.label}`,
-      col.details,
-    ),
-  );
+  const generalTotal = generalTotalOf(r, doc, k, col);
   tables.push(
     table(
       {
@@ -826,7 +1028,7 @@ function snapshot(
     );
   const book = r.stage === "proposed" ? "the budget bill" : "the act";
   notes.push(
-    `Spending is Part 1 (Operating Expenses) of ${book}, by department and secretarial area, as its TOTAL FOR lines print it; the Executive Department subtotal is not a line. The fund sources and position counts are printed in ${book}'s Item Details columns.`,
+    `Spending is Part 1 (Operating Expenses) of ${book}, by department and secretarial area, as its TOTAL FOR lines print it (the Executive Department subtotal is not a line), and by agency, as each section's "Total for" (or "Grand Total for") line prints it. The fund sources and position counts are printed in ${book}'s Item Details columns.`,
   );
 
   return {
@@ -990,6 +1192,8 @@ export const VIRGINIA: PlaceBudgetSpec = {
   placeId: "51",
   placeName: "Virginia",
   fiscalYearStartMonth: 7,
+  // About 600 pages a book are cited; tests recheck the fingerprint of the confirmed figures.
+  secondReadingFingerprint: true,
   documents: documents(),
   cycles: (ctx) => BIENNIA.map((b) => cycle(ctx, b)),
   census: {

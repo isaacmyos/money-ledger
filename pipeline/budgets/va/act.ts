@@ -121,9 +121,7 @@ const POSITION_LABELS = ["General Fund Positions", "Nongeneral Fund Positions", 
  * block's fund sources may continue), in order.
  */
 export function totalBlocks(pages: PageText[], lineNumbers: boolean): TotalBlock[] {
-  const lines: Line[] = pages.flatMap((p) =>
-    cleanLines(p.text, lineNumbers).map((text) => ({ page: p.page, text })),
-  );
+  const lines = pageLines(pages, lineNumbers);
   const blocks: TotalBlock[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -132,98 +130,140 @@ export function totalBlocks(pages: PageText[], lineNumbers: boolean): TotalBlock
       i++;
       continue;
     }
-    // The label, over up to four lines, ends on the line that prints the two figures.
-    const labelParts: string[] = [];
-    let found: { label: string; figures: [string, string] } | null = null;
-    let at = i;
-    for (; at < lines.length && at < i + 5; at++) {
-      const text = (lines[at] as Line).text;
-      found = twoFigures(text, true);
-      if (found) {
-        if (found.label) labelParts.push(found.label);
-        break;
-      }
-      if (text === "" || (at > i && !/^[A-Z][A-Z0-9 ,:&'.-]*$/.test(text)))
-        throw new Error(`p${start.page}: "${start.text}" has no figures`);
-      labelParts.push(text);
-    }
-    if (!found) throw new Error(`p${start.page}: "${start.text}" has no figures`);
-    const figureLine = lines[at] as Line;
-    const label = labelParts.join(" ");
-    // Figures too long for the column wrap their last digits onto the next line.
-    let wrapped: [string, string] | null = null;
-    let figures = found.figures;
-    at++;
-    if (!figures.every((f) => MONEY.test(f))) {
-      const next = (lines[at] as Line | undefined)?.text ?? "";
-      const tails = next.split(/\s+/);
-      const joined = figures.map((f) => (MONEY.test(f) ? f : f + (tails.shift() ?? "")));
-      if (!/^\d+(\s+\d+)?$/.test(next) || tails.length > 0 || !joined.every((f) => MONEY.test(f)))
-        throw new Error(`p${figureLine.page}: "${label}" prints ${figures.join(" ")}`);
-      wrapped = figures;
-      figures = joined as [string, string];
-      at++;
-    }
-    const block: TotalBlock = {
-      label,
-      page: figureLine.page,
-      values: [money(figures[0]), money(figures[1])],
-      wrapped,
-      positions: [],
-      funds: [],
-    };
-    // Positions and fund sources follow, possibly across a page break.
-    for (; at < lines.length; at++) {
-      const line = lines[at] as Line;
-      const text = line.text;
-      // A block continues at most onto the next page; the pages given need not be consecutive.
-      if (line.page > figureLine.page + 1) break;
-      if (isPageFurniture(text)) continue;
-      const pos =
-        /^(General Fund Positions|Nongeneral Fund Positions|Position Level)\s+(\S+)\s+(\S+)$/.exec(
-          text,
-        );
-      if (pos && block.funds.length === 0) {
-        const [a, b] = [pos[2] as string, pos[3] as string];
-        if (!FTE.test(a) || !FTE.test(b))
-          throw new Error(`p${line.page}: "${label}" positions "${text}"`);
-        block.positions.push({
-          page: line.page,
-          label: pos[1] as string,
-          values: [Number(a.replace(/,/g, "")), Number(b.replace(/,/g, ""))],
-        });
-        continue;
-      }
-      const row = twoFigures(text);
-      if (row && /^Fund Sources:\s+\S/.test(row.label) && block.funds.length === 0) {
-        block.funds.push({
-          page: line.page,
-          label: row.label.replace(/\s+/g, " "),
-          values: [money(row.figures[0]), money(row.figures[1])],
-        });
-        continue;
-      }
-      if (
-        row &&
-        block.funds.length > 0 &&
-        /^[A-Z][A-Za-z ]+$/.test(row.label) &&
-        !/^(TOTAL|Total|Grand Total)\b/.test(row.label)
-      ) {
-        block.funds.push({
-          page: line.page,
-          label: row.label,
-          values: [money(row.figures[0]), money(row.figures[1])],
-        });
-        continue;
-      }
-      break;
-    }
-    checkBlock(block);
+    const { block, next } = readBlock(lines, i, AREA_LABEL);
     blocks.push(block);
-    i = at;
-    if (/^TOTAL FOR PART 1\b/.test(label)) return blocks;
+    i = next;
+    if (/^TOTAL FOR PART 1\b/.test(block.label)) return blocks;
   }
   throw new Error("no TOTAL FOR PART 1 line");
+}
+
+function pageLines(pages: PageText[], lineNumbers: boolean): Line[] {
+  return pages.flatMap((p) =>
+    cleanLines(p.text, lineNumbers).map((text) => ({ page: p.page, text })),
+  );
+}
+
+/** A wrapped line of an area's label ("HUMAN RESOURCES"): capitals only. */
+const AREA_LABEL = /^[A-Z][A-Z0-9 ,:&'.-]*$/;
+/** A wrapped line of an agency's label ("Commission", "Economic Discrimination Against African"). */
+const AGENCY_LABEL = /^[A-Za-z0-9][A-Za-z0-9 ,:;&'.()-]*$/;
+
+/**
+ * The block whose "TOTAL FOR"/"Total for" line is lines[i]: its label (over up to five lines), its
+ * figures, and the positions and fund sources that follow (possibly on the next page). Checked:
+ * fund sources add up to the total, positions to the position level.
+ */
+function readBlock(
+  lines: Line[],
+  i: number,
+  labelLine: RegExp,
+): { block: TotalBlock; next: number } {
+  const start = lines[i] as Line;
+  // The label, over up to five lines, ends on the line that prints the two figures.
+  const labelParts: string[] = [];
+  let found: { label: string; figures: [string, string] } | null = null;
+  let at = i;
+  for (; at < lines.length && at < i + 5; at++) {
+    const text = (lines[at] as Line).text;
+    found = twoFigures(text, true);
+    if (found) {
+      if (found.label) labelParts.push(found.label);
+      break;
+    }
+    if (text === "" || (at > i && !labelLine.test(text)))
+      throw new Error(`p${start.page}: "${start.text}" has no figures`);
+    labelParts.push(text);
+  }
+  if (!found) throw new Error(`p${start.page}: "${start.text}" has no figures`);
+  const figureLine = lines[at] as Line;
+  // A label wrapped at a hyphen ("Hard-Of-" over "Hearing") is joined without a space.
+  let label = labelParts
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .replace(/(\w)- (?=\w)/g, "$1-");
+  // Figures too long for the column wrap their last digits onto the next line.
+  let wrapped: [string, string] | null = null;
+  let figures = found.figures;
+  at++;
+  if (!figures.every((f) => MONEY.test(f))) {
+    const next = (lines[at] as Line | undefined)?.text ?? "";
+    const tails = next.split(/\s+/);
+    const joined = figures.map((f) => (MONEY.test(f) ? f : f + (tails.shift() ?? "")));
+    if (!/^\d+(\s+\d+)?$/.test(next) || tails.length > 0 || !joined.every((f) => MONEY.test(f)))
+      throw new Error(`p${figureLine.page}: "${label}" prints ${figures.join(" ")}`);
+    wrapped = figures;
+    figures = joined as [string, string];
+    at++;
+  }
+  // An agency's label may also end below its figures ("Total for Virginia Criminal Sentencing
+  // $1,953,582 $1,953,582" over "Commission").
+  const after = (lines[at] as Line | undefined)?.text ?? "";
+  if (
+    labelLine === AGENCY_LABEL &&
+    labelLine.test(after) &&
+    !/^(Grand Total for|Total for|TOTAL FOR|Fund Sources:)/.test(after) &&
+    !POSITION_LABELS.some((p) => after.startsWith(p))
+  ) {
+    label = `${label} ${after}`.replace(/\s+/g, " ");
+    at++;
+  }
+  const block: TotalBlock = {
+    label,
+    page: figureLine.page,
+    values: [money(figures[0]), money(figures[1])],
+    wrapped,
+    positions: [],
+    funds: [],
+  };
+  // Positions and fund sources follow, possibly across a page break.
+  for (; at < lines.length; at++) {
+    const line = lines[at] as Line;
+    const text = line.text;
+    // A block continues at most onto the next page; the pages given need not be consecutive.
+    if (line.page > figureLine.page + 1) break;
+    if (isPageFurniture(text)) continue;
+    const pos =
+      /^(General Fund Positions|Nongeneral Fund Positions|Position Level)\s+(\S+)\s+(\S+)$/.exec(
+        text,
+      );
+    if (pos && block.funds.length === 0) {
+      const [a, b] = [pos[2] as string, pos[3] as string];
+      if (!FTE.test(a) || !FTE.test(b))
+        throw new Error(`p${line.page}: "${label}" positions "${text}"`);
+      block.positions.push({
+        page: line.page,
+        label: pos[1] as string,
+        values: [Number(a.replace(/,/g, "")), Number(b.replace(/,/g, ""))],
+      });
+      continue;
+    }
+    const row = twoFigures(text);
+    if (row && /^Fund Sources:\s+\S/.test(row.label) && block.funds.length === 0) {
+      block.funds.push({
+        page: line.page,
+        label: row.label.replace(/\s+/g, " "),
+        values: [money(row.figures[0]), money(row.figures[1])],
+      });
+      continue;
+    }
+    if (
+      row &&
+      block.funds.length > 0 &&
+      /^[A-Z][A-Za-z ]+$/.test(row.label) &&
+      !/^(TOTAL|Total|Grand Total)\b/.test(row.label)
+    ) {
+      block.funds.push({
+        page: line.page,
+        label: row.label,
+        values: [money(row.figures[0]), money(row.figures[1])],
+      });
+      continue;
+    }
+    break;
+  }
+  checkBlock(block);
+  return { block, next: at };
 }
 
 /** A block's fund sources add up to its total, and its positions to its position level. */
@@ -278,6 +318,188 @@ export function partOneAreas(blocks: TotalBlock[]): { areas: TotalBlock[]; part:
       throw new Error(`the areas add up to ${all}, the Part 1 total is ${part.values[k]}`);
   }
   return { areas, part };
+}
+
+/** One agency of Part 1: the block that totals its "§ 1-<n>." section. */
+export interface AgencyBlock extends TotalBlock {
+  /** The section's heading as printed, wrapped lines joined: "§ 1-7. CHESAPEAKE BAY COMMISSION (842)". */
+  section: string;
+  /** Whether the total is a "Grand Total for ..." over the section's units. */
+  grand: boolean;
+  /**
+   * For a section the act closes with no total line (2018's Virginia Information Technologies
+   * Agency): every fund-source line its items print, which `values` and `funds` add up; null where
+   * the total is printed.
+   */
+  itemFunds: Pair[] | null;
+}
+
+const SECTION_HEADING = /^§ 1-\d+\. /;
+
+/** "§ 1-31. VIRGINIA INFORMATION TECHNOLOGIES AGENCY (136)" -> "VIRGINIA INFORMATION TECHNOLOGIES AGENCY". */
+export function sectionAgency(heading: string): string {
+  return heading.replace(SECTION_HEADING, "").replace(/\s*\(\d+\)$/, "");
+}
+
+/** Every fund-source line of the items in `lines` (a section with no total line). */
+function itemFundSources(lines: Line[]): Pair[] {
+  const out: Pair[] = [];
+  let open = false;
+  for (const { page, text } of lines) {
+    if (isPageFurniture(text)) continue;
+    const row = twoFigures(text);
+    if (row && /^Fund Sources:\s+\S/.test(row.label)) {
+      out.push({
+        page,
+        label: row.label.replace(/\s+/g, " "),
+        values: [money(row.figures[0]), money(row.figures[1])],
+      });
+      open = true;
+      continue;
+    }
+    if (
+      open &&
+      row &&
+      /^[A-Z][A-Za-z ]+$/.test(row.label) &&
+      !/^(TOTAL|Total|Grand Total)\b/.test(row.label)
+    ) {
+      out.push({ page, label: row.label, values: [money(row.figures[0]), money(row.figures[1])] });
+      continue;
+    }
+    open = false;
+  }
+  return out;
+}
+
+/**
+ * Every agency of Part 1, in order: each "§ 1-<n>." section, totaled by its one "Total for ..."
+ * block or, where the section holds several units each with its own "Total for ...", by its
+ * "Grand Total for ..." block (checked: the units add up to it). A section the act closes with no
+ * total line is the sum of its items' fund-source lines. Checked: the agencies between two area
+ * totals add up to the later area's "TOTAL FOR ..." (the Executive Department subtotal and the
+ * Part 1 total close no agencies), and those area totals are `areas`, as totalBlocks read them.
+ * `pages` must hold every page of Part 1, in order.
+ */
+export function partOneAgencies(
+  pages: PageText[],
+  lineNumbers: boolean,
+  areas: TotalBlock[],
+): AgencyBlock[] {
+  const lines = pageLines(pages, lineNumbers);
+  const agencies: AgencyBlock[] = [];
+  const closedAreas: TotalBlock[] = [];
+  let section: {
+    heading: string;
+    start: number;
+    blocks: { block: TotalBlock; grand: boolean }[];
+  } | null = null;
+  let group: AgencyBlock[] = [];
+  const closeSection = (end: number) => {
+    if (!section) return;
+    const s = section;
+    section = null;
+    let agency: AgencyBlock;
+    if (s.blocks.length === 0) {
+      const itemFunds = itemFundSources(lines.slice(s.start, end));
+      if (itemFunds.length === 0) return;
+      const sum = (k: 0 | 1) => itemFunds.reduce((acc, f) => acc + f.values[k], 0);
+      const byFund = new Map<string, Pair>();
+      for (const f of itemFunds) {
+        const fund = f.label.replace(/^Fund Sources: /, "");
+        const had = byFund.get(fund);
+        byFund.set(fund, {
+          page: had?.page ?? f.page,
+          label: fund,
+          values: [(had?.values[0] ?? 0) + f.values[0], (had?.values[1] ?? 0) + f.values[1]],
+        });
+      }
+      agency = {
+        label: sectionAgency(s.heading),
+        page: (itemFunds[0] as Pair).page,
+        values: [sum(0), sum(1)],
+        wrapped: null,
+        positions: [],
+        funds: [...byFund.values()],
+        section: s.heading,
+        grand: false,
+        itemFunds,
+      };
+    } else {
+      const last = s.blocks.at(-1) as { block: TotalBlock; grand: boolean };
+      const units = s.blocks.slice(0, -1);
+      if (units.length > 0) {
+        if (!last.grand || units.some((u) => u.grand))
+          throw new Error(`${s.heading}: several totals but no single Grand Total closing them`);
+        for (const k of [0, 1] as const) {
+          const sum = units.reduce((acc, u) => acc + u.block.values[k], 0);
+          if (sum !== last.block.values[k])
+            throw new Error(
+              `${s.heading}: its units add up to ${sum}, its Grand Total is ${last.block.values[k]}`,
+            );
+        }
+      } else if (last.grand) throw new Error(`${s.heading}: a Grand Total over no units`);
+      agency = { ...last.block, section: s.heading, grand: last.grand, itemFunds: null };
+    }
+    agencies.push(agency);
+    group.push(agency);
+  };
+  let i = 0;
+  while (i < lines.length) {
+    const text = (lines[i] as Line).text;
+    if (SECTION_HEADING.test(text)) {
+      closeSection(i);
+      // A heading may wrap, even onto the next page.
+      let heading = text;
+      let at = i + 1;
+      for (let more = 0; !/\(\d+\)$/.test(heading) && more < 3 && at < lines.length; at++) {
+        const next = (lines[at] as Line).text;
+        if (isPageFurniture(next)) continue;
+        heading += ` ${next}`;
+        more++;
+      }
+      if (!/\(\d+\)$/.test(heading)) throw new Error(`p${lines[i]?.page}: heading "${heading}"`);
+      section = { heading: heading.replace(/\s+/g, " "), start: at, blocks: [] };
+      i = at;
+      continue;
+    }
+    if (/^(Grand )?Total for /.test(text)) {
+      if (!section) throw new Error(`p${lines[i]?.page}: "${text}" is in no section`);
+      const { block, next } = readBlock(lines, i, AGENCY_LABEL);
+      section.blocks.push({ block, grand: /^Grand /.test(text) });
+      i = next;
+      continue;
+    }
+    if (/^TOTAL FOR /.test(text)) {
+      closeSection(i);
+      const { block, next } = readBlock(lines, i, AREA_LABEL);
+      i = next;
+      const part = /^TOTAL FOR PART 1\b/.test(block.label);
+      if (part || block.label === "TOTAL FOR EXECUTIVE DEPARTMENT") {
+        if (group.length > 0) throw new Error(`agencies before ${block.label} are in no area`);
+        if (part) break;
+        continue;
+      }
+      for (const k of [0, 1] as const) {
+        const sum = group.reduce((acc, a) => acc + a.values[k], 0);
+        if (sum !== block.values[k])
+          throw new Error(
+            `the agencies of ${block.label} add up to ${sum}, its total is ${block.values[k]}`,
+          );
+      }
+      closedAreas.push(block);
+      group = [];
+      continue;
+    }
+    i++;
+  }
+  const same = (a: TotalBlock, b: TotalBlock) =>
+    a.label === b.label && a.values[0] === b.values[0] && a.values[1] === b.values[1];
+  if (
+    closedAreas.length !== areas.length ||
+    closedAreas.some((a, k) => !same(a, areas[k] as TotalBlock))
+  )
+    throw new Error("the area totals closing the agencies are not the areas of Part 1");
+  return agencies;
 }
 
 /** One of § 3's two tables: its rows and its printed total, first and second year. */

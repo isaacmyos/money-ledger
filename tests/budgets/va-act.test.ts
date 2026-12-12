@@ -8,6 +8,7 @@ import {
   cleanLines,
   editionStage,
   money,
+  partOneAgencies,
   partOneAreas,
   resources,
   totalBlocks,
@@ -161,6 +162,133 @@ describe("totalBlocks and partOneAreas (Part 1 of the act)", () => {
       k === 0 ? { ...b, values: [101, 110] as [number, number] } : b,
     );
     expect(() => partOneAreas(changed)).toThrow(/Part 1 total is 1155/);
+  });
+});
+
+describe("partOneAgencies (each § 1 section of Part 1)", () => {
+  const heading = (text: string) => `${" ".repeat(40)}${text}`;
+  const area = (label: string, a: string, b: string, funds: [string, string, string][]) => [
+    row(label, a, b),
+    ...funds.map(([f, x, y], k) =>
+      detail(k === 0 ? `Fund Sources: ${f}` : `              ${f}`, x, y),
+    ),
+  ];
+  const agencies = [
+    heading("§ 1-1. GENERAL ASSEMBLY OF VIRGINIA (101)"),
+    row("Total for General Assembly of Virginia", "$60", "$70"),
+    detail("General Fund Positions", "5.00", "5.00"),
+    detail("Position Level", "5.00", "5.00"),
+    detail("Fund Sources: General", "$60", "$70"),
+    // A section of several units, closed by its Grand Total; a label that wraps at a hyphen.
+    heading("§ 1-2. DIVISION OF LEGISLATIVE SERVICES (107)"),
+    row("Total for Division of Legislative Services", "$30", "$30"),
+    detail("Fund Sources: General", "$30", "$30"),
+    "                Total for Commission on the Deaf and Hard-Of-",
+    row("Hearing", "$10", "$10"),
+    detail("Fund Sources: Special", "$10", "$10"),
+    row("Grand Total for Division of Legislative Services", "$40", "$40"),
+    detail("Fund Sources: General", "$30", "$30"),
+    detail("              Special", "$10", "$10"),
+    ...area("TOTAL FOR LEGISLATIVE DEPARTMENT", "$100", "$110", [
+      ["General", "$90", "$100"],
+      ["Special", "$10", "$10"],
+    ]),
+  ];
+  // A heading that wraps onto the next page, a label printed below its figures, and a section
+  // with no total line (its items' fund sources).
+  const executive = [
+    heading("§ 1-3. SOUTHEASTERN UNIVERSITIES RESEARCH ASSOCIATION DOING BUSINESS FOR"),
+  ];
+  const executiveContinued = [
+    heading("JEFFERSON SCIENCE ASSOCIATES, LLC (936)"),
+    row("Total for Virginia Criminal Sentencing", "$20", "$20"),
+    "                Commission",
+    detail("Fund Sources: General", "$20", "$20"),
+    heading("§ 1-4. VIRGINIA INFORMATION TECHNOLOGIES AGENCY (136)"),
+    row("83.   Geographic Information Access Services (71100)", "$7", "$7"),
+    detail("Fund Sources: Dedicated Special Revenue", "$7", "$7"),
+    "                A. Out of this appropriation, $1 is provided for maps.",
+    row("84.   Administrative and Support Services (89900)", "$8", "$9"),
+    detail("Fund Sources: General", "$3", "$4"),
+    detail("              Internal Service", "$5", "$5"),
+    ...area("TOTAL FOR OFFICE OF ADMINISTRATION", "$35", "$36", [
+      ["General", "$23", "$24"],
+      ["Dedicated Special Revenue", "$7", "$7"],
+      ["Internal Service", "$5", "$5"],
+    ]),
+    ...area("TOTAL FOR EXECUTIVE DEPARTMENT", "$35", "$36", [["General", "$35", "$36"]]),
+    ...area("TOTAL FOR PART 1: OPERATING EXPENSES", "$135", "$146", [["General", "$135", "$146"]]),
+  ];
+  const pages = [
+    page(20, [...HEADER, ...agencies, ...executive]),
+    page(21, [...HEADER, ...executiveContinued]),
+  ];
+  const areas = (ps: typeof pages) =>
+    totalBlocks(ps, false).filter((b) => !/EXECUTIVE DEPARTMENT|PART 1/.test(b.label));
+
+  it("reads each agency's total, a Grand Total over its units, and a section with no total line", () => {
+    const read = partOneAgencies(pages, false, areas(pages));
+    expect(read.map((a) => [a.label, a.values, a.grand])).toEqual([
+      ["Total for General Assembly of Virginia", [60, 70], false],
+      ["Grand Total for Division of Legislative Services", [40, 40], true],
+      ["Total for Virginia Criminal Sentencing Commission", [20, 20], false],
+      ["VIRGINIA INFORMATION TECHNOLOGIES AGENCY", [15, 16], false],
+    ]);
+    expect(read[2]?.section).toBe(
+      "§ 1-3. SOUTHEASTERN UNIVERSITIES RESEARCH ASSOCIATION DOING BUSINESS FOR JEFFERSON SCIENCE ASSOCIATES, LLC (936)",
+    );
+    expect(read[0]?.positions.map((p) => p.label)).toEqual([
+      "General Fund Positions",
+      "Position Level",
+    ]);
+    expect(read[3]?.itemFunds?.map((f) => [f.label, f.values])).toEqual([
+      ["Fund Sources: Dedicated Special Revenue", [7, 7]],
+      ["Fund Sources: General", [3, 4]],
+      ["Internal Service", [5, 5]],
+    ]);
+    expect(read[3]?.funds.find((f) => f.label === "General")?.values).toEqual([3, 4]);
+    expect(read[0]?.itemFunds).toBeNull();
+  });
+
+  it("joins a unit's label wrapped at a hyphen", () => {
+    const lines = cleanLines(pages[0]?.text ?? "", false);
+    expect(lines).toContain("Total for Commission on the Deaf and Hard-Of-");
+    expect(areaName("Total for Commission on the Deaf and Hard-Of-Hearing").name).toBe(
+      "Commission on the Deaf and Hard-Of-Hearing",
+    );
+    expect(areaName("Grand Total for Division of Legislative Services").name).toBe(
+      "Division of Legislative Services",
+    );
+  });
+
+  /** The pages with one line replaced: `at` is a line of `agencies`. */
+  const swap = (lines: [number, string][]) => {
+    const changed = [...agencies];
+    for (const [at, text] of lines) changed[at] = text;
+    return [
+      page(20, [...HEADER, ...changed, ...executive]),
+      page(21, [...HEADER, ...executiveContinued]),
+    ];
+  };
+
+  it("refuses agencies that do not add up to their area's total", () => {
+    const changed = swap([
+      [1, row("Total for General Assembly of Virginia", "$61", "$70")],
+      [4, detail("Fund Sources: General", "$61", "$70")],
+    ]);
+    expect(() => partOneAgencies(changed, false, areas(pages))).toThrow(
+      /the agencies of TOTAL FOR LEGISLATIVE DEPARTMENT add up to 101, its total is 100/,
+    );
+  });
+
+  it("refuses units that do not add up to their Grand Total", () => {
+    const changed = swap([
+      [11, row("Grand Total for Division of Legislative Services", "$41", "$40")],
+      [12, detail("Fund Sources: General", "$31", "$30")],
+    ]);
+    expect(() => partOneAgencies(changed, false, areas(pages))).toThrow(
+      /its units add up to 40, its Grand Total is 41/,
+    );
   });
 });
 
