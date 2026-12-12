@@ -443,4 +443,14 @@ describe("design review, December 2026", () => {
   it("left-aligns the methods page's table of words", () => {
     expect(page("methods")).toContain('class="chart-table chart-table--text"');
   });
+
+  it("says when contracts are most of a place's federal awards", async () => {
+    const { contractsNote } = await import("../../site/pages/place.ts");
+    expect(contractsNote({ contracts: 12_681_537_973, total: 12_831_164_593 })).toContain(
+      "Contracts, for work federal agencies pay for here, are 99% of this",
+    );
+    expect(contractsNote({ contracts: 997, total: 1000 })).toContain("over 99%");
+    expect(contractsNote({ contracts: 400, total: 1000 })).toBe("");
+    expect(text(page("al/huntsville"))).toContain("is not money residents receive");
+  });
 });

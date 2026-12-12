@@ -519,6 +519,17 @@ function debt(c: Context): string {
   });
 }
 
+/**
+ * Where contracts are most of the awards (a city with a large federal site), the per-resident
+ * figure needs one more sentence: it is work paid for here, not money residents receive.
+ */
+export function contractsNote(byType: { contracts: number; total: number }): string {
+  if (byType.total <= 0 || byType.contracts / byType.total < 0.5) return "";
+  const share = byType.contracts / byType.total;
+  const percent = share >= 0.995 && share < 1 ? "over 99%" : `${Math.round(share * 100)}%`;
+  return ` Contracts, for work federal agencies pay for here, are ${percent} of this, so the amount per resident is not money residents receive.`;
+}
+
 function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   const period = `federal fiscal ${flows.fiscalYear}, ${fiscalYear(flows.fiscalYear, FEDERAL_FY, "long").replace(/^fiscal\s\d{4}, /, "")}`;
   const geo = flows.sourceIds.find((id) => id.includes("geography")) ?? flows.sourceIds[0] ?? "";
@@ -537,7 +548,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   // Medicare where claims are processed, not where beneficiaries live (review B1).
   const all = statCard({
     title: "Federal awards",
-    note: `<p class="block-note">${icon("info", "icon")}<span>Grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because they are recorded where they are processed, not where people live.</span></p>`,
+    note: `<p class="block-note">${icon("info", "icon")}<span>Grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because they are recorded where they are processed, not where people live.${esc(contractsNote(flows.byType))}</span></p>`,
     figures: [
       {
         label: "Total obligated",
