@@ -22,6 +22,7 @@ import { comparisonBar } from "./components/comparison-bar.ts";
 import { drawer, drawerLink } from "./components/drawer.ts";
 import { page } from "./components/frame.ts";
 import { glossaryTerm } from "./components/glossary.ts";
+import { goDeeper } from "./components/go-deeper.ts";
 import { US_MAP_PLACES, usMap, type MapValue } from "./components/map.ts";
 import {
   emptyState,
@@ -442,6 +443,7 @@ ${example("Receipt chip", `<p class="sg-row">${receipt}</p>`)}
 ${example("Data-through stamp", stamp)}
 ${example("Glossary term", `<div class="sg-prose"><p>The Census Bureau counts ${glossaryTerm({ term: "general spending", definition: "Spending on public services, leaving out utilities, liquor stores and pension funds that some governments run as businesses.", href: "/glossary/#general-spending" })}, so states can be compared fairly.</p></div>`)}
 ${example("Drawer", drawerDemo)}
+${example("Go deeper", goDeeper({ name: "Example State Money Ledger", href: "#detail", line: "The state budget in detail, from an in-depth sister site.", level: 4 }))}
 </div>`,
 )}`;
 
