@@ -118,3 +118,14 @@ describe("receipts on figures", () => {
     expect(html).toContain('<a href="/ia/">Iowa</a>');
   });
 });
+
+describe("dollars toggle", () => {
+  it("shows the adjusted view first and keeps both views in the page", async () => {
+    const { dollarsToggle } = await import("../../site/ui/components/dollars-toggle.ts");
+    const html = dollarsToggle({ adjusted: "<p>A</p>", actual: "<p>B</p>" });
+    expect(html).toContain('data-view="adjusted"');
+    expect(html).toContain('data-show="adjusted" aria-pressed="true"');
+    expect(html).toContain("<p>A</p>");
+    expect(html).toContain("<p>B</p>");
+  });
+});

@@ -111,8 +111,10 @@ function initToggles(): void {
     const figure = button?.closest<HTMLElement>("[data-view]");
     if (button === null || button === undefined || figure === null || figure === undefined) return;
     figure.dataset["view"] = button.dataset["show"] ?? "chart";
+    // Views can nest (a chart's chart/table toggle inside an inflation toggle): only this
+    // toggle's own buttons change.
     for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-show]")) {
-      b.setAttribute("aria-pressed", String(b === button));
+      if (b.closest("[data-view]") === figure) b.setAttribute("aria-pressed", String(b === button));
     }
   });
 }

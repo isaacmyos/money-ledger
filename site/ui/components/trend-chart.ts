@@ -120,8 +120,12 @@ export function trendChart(p: TrendChartProps): string {
   const grid = scale.ticks
     .map((t) => {
       const y = num(yOf(t));
-      return `<line class="${cx("grid", t === 0 && "grid--zero")}" x1="0" x2="100%" y1="${y}" y2="${y}"/><text class="tick" x="0" y="${num(yOf(t) - 6)}">${esc(money(t))}</text>`;
+      return `<line class="${cx("grid", t === 0 && "grid--zero")}" x1="0" x2="100%" y1="${y}" y2="${y}"/>`;
     })
+    .join("");
+  // Value labels are drawn after the line, so their halo keeps them readable where it crosses.
+  const tickLabels = scale.ticks
+    .map((t) => `<text class="tick" x="0" y="${num(yOf(t) - 6)}">${esc(money(t))}</text>`)
     .join("");
   const years = labelledYears(first, last)
     .map((y) => {
@@ -191,7 +195,7 @@ export function trendChart(p: TrendChartProps): string {
 <svg class="chart-svg" width="100%" height="${height}" role="img" aria-label="${esc(summary)}">
 ${grid}${years}
 <svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible">${paths}</svg>
-${lone}${endMark}
+${tickLabels}${lone}${endMark}
 <line class="cross" x1="0" x2="0" y1="${TOP}" y2="${TOP + PLOT_HEIGHT}"/><circle class="cross-dot" cx="0" cy="0" r="4"/>
 </svg>
 <div class="readout" aria-live="polite"></div>

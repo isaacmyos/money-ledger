@@ -29,7 +29,7 @@ describe("usMap", () => {
     expect(US_MAP_PLACES).toHaveLength(51);
     expect(svg.match(/<path class="map-shape/g)).toHaveLength(51);
     for (const p of US_MAP_PLACES) expect(svg).toContain(`data-fips="${p.fips}"`);
-    expect(svg).toContain('aria-label="District of Columbia:');
+    expect(svg).toContain("<title>DC, District of Columbia:");
   });
 
   it("wraps every path in a link with an accessible name", () => {
@@ -38,14 +38,19 @@ describe("usMap", () => {
     expect(links).toHaveLength(51);
     for (const link of links) {
       expect(link).toMatch(/href="\/s\/[A-Z]{2}\/"/);
-      expect(link).toMatch(/aria-label="[A-Za-z ]+: [^"]+"/);
+      // Label in name: the accessible name starts with the visible abbreviation.
+      const abbr = /aria-hidden="true">([A-Z]{2})<\/text>/.exec(link)?.[1] ?? "";
+      expect(link).toMatch(new RegExp(`<title>${abbr}, [A-Za-z ]+: [^<]+</title>`));
+      expect(link).not.toContain("aria-label");
       expect(link).toContain("<path ");
     }
-    expect(svg).toContain('aria-label="Alabama: $');
+    expect(svg).toContain("<title>AL, Alabama: $");
   });
 
   it("keeps keyboard order alphabetical by state name", () => {
-    const names = [...svgOf(render()).matchAll(/aria-label="([^":]+):/g)].map((m) => m[1] ?? "");
+    const names = [...svgOf(render()).matchAll(/<title>[A-Z]{2}, ([^:<]+):/g)].map(
+      (m) => m[1] ?? "",
+    );
     expect(names).toHaveLength(51);
     expect(names).toEqual([...names].sort());
     expect(names[0]).toBe("Alabama");

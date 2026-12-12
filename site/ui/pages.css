@@ -484,3 +484,90 @@
   margin-top: calc(-1 * var(--space-24));
   padding-bottom: var(--space-32);
 }
+
+/* On wide screens the answer and switch share the left column; the $100 bars sit to the right. */
+.first-main .answer {
+  padding-bottom: var(--space-48);
+}
+
+/* ---------- Adjusted for inflation, or actual dollars ---------- */
+
+.dollars {
+  display: grid;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.dollars-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.dollars-view {
+  display: grid;
+  gap: var(--space-48);
+  min-width: 0;
+}
+
+.js .dollars[data-view="adjusted"] .dollars-actual,
+.js .dollars[data-view="actual"] .dollars-adjusted {
+  display: none;
+}
+
+/* ---------- The first screen: the answer, and where the money comes from and goes ---------- */
+
+.answer-lede {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--text-20);
+  line-height: var(--leading-20);
+}
+
+.first {
+  display: grid;
+  gap: 0 var(--space-64);
+}
+
+.first-aside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-32);
+  padding-bottom: var(--space-48);
+}
+
+/* Compact legends beside the answer: two columns of small rows. */
+.first-aside .legend {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-16);
+}
+
+.first-aside .legend-row {
+  align-items: center;
+  padding-block: var(--space-4);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+/* What's left out is said in the full lists below; beside the answer it would only crowd. */
+.first-aside .block-note,
+.first-aside .legend-note {
+  display: none;
+}
+
+.first-aside .block-title {
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+}
+
+@media (min-width: 1024px) {
+  .first {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .first-aside {
+    padding-top: var(--space-48);
+  }
+}

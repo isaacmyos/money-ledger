@@ -33,6 +33,8 @@ export interface MapValue {
   /** The value in words, as shown in the list and read aloud: "$4,120 per resident". */
   label: string;
   href: string;
+  /** The exact value, so "Highest first" orders states within a group, not just by group. */
+  sortValue?: number | undefined;
 }
 
 export interface MapLegend {
@@ -54,6 +56,8 @@ export interface UsMapProps {
   legend: MapLegend;
   /** Column heading for the list: "Spending per resident". */
   valueLabel: string;
+  /** A second measure shown only in the list, by FIPS code, e.g. all federal awards per resident. */
+  secondary?: { label: string; values: Readonly<Record<string, string>> } | undefined;
   level?: HeadingLevel;
 }
 
@@ -109,10 +113,13 @@ function callout(s: GeoState, bucket: number | null, hatch: string): string {
 }
 
 function stateLink(s: GeoState, v: MapValue, hatch: string): string {
-  const name = `${s.name}: ${v.label}`;
+  // The link is named by its <title> (also the hover tooltip), which starts with the visible
+  // label, the abbreviation, so speech input can say "click MN" (WCAG 2.5.3, label in name). An
+  // aria-label beside the title would make the title count as visible text and fail that check.
+  const name = `${s.abbr}, ${s.name}: ${v.label}`;
   const fill = v.bucket === null ? ` fill="${hatch}"` : "";
   const label = `<text class="map-label ${inkClass(v.bucket)}" x="${num(s.labelX)}" y="${num(s.labelY)}" text-anchor="middle" aria-hidden="true">${esc(s.abbr)}</text>`;
-  return `<a class="map-state" href="${esc(v.href)}" aria-label="${esc(name)}" data-fips="${esc(s.fips)}"><title>${esc(name)}</title><path class="map-shape ${fillClass(v.bucket)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch)}${label}</a>`;
+  return `<a class="map-state" href="${esc(v.href)}" data-fips="${esc(s.fips)}"><title>${esc(name)}</title><path class="map-shape ${fillClass(v.bucket)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch)}${label}</a>`;
 }
 
 function legendHtml(p: UsMapProps, hatch: string, hasNoData: boolean): string {
@@ -135,11 +142,14 @@ function listHtml(p: UsMapProps): string {
   const row = (s: GeoState): string => {
     const v = p.values[s.fips] as MapValue;
     const cell = v.bucket === null ? `<span class="muted">${esc(v.label)}</span>` : esc(v.label);
-    return `<tr><th scope="row"><a href="${esc(v.href)}">${esc(s.name)}</a></th><td>${cell}</td><td class="muted">${esc(group(v))}</td></tr>`;
+    const extra =
+      p.secondary === undefined ? "" : `<td>${esc(p.secondary.values[s.fips] ?? "")}</td>`;
+    return `<tr><th scope="row"><a href="${esc(v.href)}">${esc(s.name)}</a></th><td>${cell}</td>${extra}<td class="muted">${esc(group(v))}</td></tr>`;
   };
-  // Highest group first, no data last; names break ties.
+  // Highest group first, no data last; exact values, then names, break ties.
   const rank = (s: GeoState): number => (p.values[s.fips] as MapValue).bucket ?? -1;
-  const byGroup = [...ALPHABETICAL].sort((a, b) => rank(b) - rank(a));
+  const exact = (s: GeoState): number => (p.values[s.fips] as MapValue).sortValue ?? 0;
+  const byGroup = [...ALPHABETICAL].sort((a, b) => rank(b) - rank(a) || exact(b) - exact(a));
   const sortId = `${p.id}-sort`;
   return `<details class="map-list">
 <summary class="map-list-summary"><span>All 51 as a list</span><span class="map-list-hint">States and DC, with their values</span></summary>
@@ -147,7 +157,7 @@ function listHtml(p: UsMapProps): string {
 <fieldset class="segmented map-sort"><legend class="sr">Sort the list by</legend><label><input type="radio" name="${esc(sortId)}" value="name" checked><span>Name</span></label><label><input type="radio" name="${esc(sortId)}" value="group"><span>Highest first</span></label></fieldset>
 <div class="map-table-wrap"><table class="map-table">
 <caption class="sr">${esc(p.title)}</caption>
-<thead><tr><th scope="col">State</th><th scope="col">${esc(p.valueLabel)}</th><th scope="col">Group</th></tr></thead>
+<thead><tr><th scope="col">State</th><th scope="col">${esc(p.valueLabel)}</th>${p.secondary === undefined ? "" : `<th scope="col">${esc(p.secondary.label)}</th>`}<th scope="col">Group</th></tr></thead>
 <tbody class="map-by-name">${ALPHABETICAL.map(row).join("")}</tbody>
 <tbody class="map-by-group">${byGroup.map(row).join("")}</tbody>
 </table></div>

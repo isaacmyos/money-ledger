@@ -10,6 +10,8 @@ export interface AnswerHeaderProps {
   context: string;
   /** The answer, as a sentence: "Example State's government spent $62.4 billion in fiscal 2024." */
   sentence: string;
+  /** One more plain sentence under the headline, for what the headline leaves out. */
+  lede?: string | undefined;
   display: Display;
   /** Names the big number for the exact-figure popover: "Spending per resident, fiscal 2024". */
   label: string;
@@ -30,6 +32,7 @@ export function answerHeader(p: AnswerHeaderProps): string {
   return `<header class="answer">
 <p class="answer-context">${esc(p.context)}</p>
 ${heading(p.level ?? 1, p.sentence, "answer-sentence")}
+${p.lede === undefined ? "" : `<p class="answer-lede">${esc(p.lede)}</p>`}
 <div class="answer-figure">${figure({ display: p.display, label: p.label, size: "hero", whyHref: p.whyHref })}${unit}</div>
 ${comparison(p.comparison)}
 ${p.stamp ?? ""}
