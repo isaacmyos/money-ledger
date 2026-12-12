@@ -32,6 +32,7 @@ import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.t
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
+import { readChecked, saveChecked } from "./validated-cache.ts";
 
 export const exists = (path: string): Promise<boolean> =>
   stat(path).then(
@@ -47,7 +48,7 @@ async function loadPlaces(DATA: string): Promise<PlaceFile[]> {
   const dir = join(DATA, "places");
   return Promise.all(
     (await jsonNames(dir)).map(async (name) =>
-      validatePlaceFile(await readJson(join(dir, name)), `data/places/${name}`),
+      readChecked(join(dir, name), `data/places/${name}`, validatePlaceFile),
     ),
   );
 }
@@ -273,7 +274,7 @@ async function loadExtras(
         async (name) =>
           [
             name.replace(/\.json$/, ""),
-            validate(await readJson(join(DATA, dir, name)), `data/${dir}/${name}`),
+            await readChecked(join(DATA, dir, name), `data/${dir}/${name}`, validate),
           ] as const,
       ),
     );
@@ -298,7 +299,7 @@ async function loadExtras(
           files
             .filter((n) => /^fy\d{4}(-\d{4})?\.json$/.test(n))
             .map(async (n) =>
-              validateBudgetCycle(await readJson(join(dir, n)), `data/budgets/${id}/${n}`),
+              readChecked(join(dir, n), `data/budgets/${id}/${n}`, validateBudgetCycle),
             ),
         );
         const crosscheck = files.includes("census-crosscheck.json")
@@ -349,6 +350,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
       loadAvailability(DATA),
       loadExtras(DATA),
     ]);
+  saveChecked();
   checkSourceRefs(places, sources, mappings, [
     ...[...flows.byPlace.values()].map((f) => ({
       label: `data/flows/${f.placeId}.json`,

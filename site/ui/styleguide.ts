@@ -16,11 +16,11 @@ import {
 } from "./format.ts";
 import { esc } from "./html.ts";
 import { icon } from "./icons.ts";
-import { answerHeader } from "./components/answer-header.ts";
+import { hero } from "./components/hero.ts";
 import { categoryList } from "./components/category-list.ts";
 import { comparisonBar } from "./components/comparison-bar.ts";
 import { drawer, drawerLink } from "./components/drawer.ts";
-import { page } from "./components/frame.ts";
+import { page, STYLEGUIDE_CSS_PATH } from "./components/frame.ts";
 import { glossaryTerm } from "./components/glossary.ts";
 import { goDeeper } from "./components/go-deeper.ts";
 import {
@@ -45,13 +45,7 @@ import {
 } from "./components/kit.ts";
 import { figure } from "./figure.ts";
 import { US_MAP_PLACES, usMap, type MapValue } from "./components/map.ts";
-import {
-  emptyState,
-  errorState,
-  loading,
-  missingData,
-  notApplicable,
-} from "./components/notices.ts";
+import { emptyState, errorState, missingData, notApplicable } from "./components/notices.ts";
 import { perHundredBar } from "./components/per-hundred.ts";
 import { receiptChip } from "./components/receipt.ts";
 import { sortTable } from "./components/sort-table.ts";
@@ -214,7 +208,7 @@ function colors(tokens: Map<string, string>): string {
 }
 
 function typeScale(tokens: Map<string, string>): string {
-  const sizes = [56, 40, 28, 20, 16, 14, 12];
+  const sizes = [40, 28, 20, 16, 14, 12];
   const rows = sizes
     .map((size) => {
       const sample =
@@ -253,7 +247,6 @@ function otherTokens(tokens: Map<string, string>): string {
     "duration",
     "duration-slow",
     "ease-out",
-    "ease-in-out",
   ];
   const rows = names
     .map(
@@ -406,7 +399,7 @@ ${example("Segmented control, links (current: State government)", links)}
 ${example("KPI row: value with change, plain, missing, doesn't apply", tiles, true)}
 ${example("Card with a head control, bar rows and a footer", kcard({ id: "sg-card", title: "Where it goes", cap: "Fiscal 2024 spending by category, divided by everyone who lives here.", control: seg, body: rows, foot: `${rec}<a href="#kit">Every category →</a>` }), true)}
 ${example("Link cards", grid(3, linkCard({ href: "#kit", eyebrow: "Federal money", big: "$24.8B", text: "obligated for work here in federal fiscal 2025" }), linkCard({ href: "#kit", eyebrow: "What auditors found", big: "25 findings", text: "in the fiscal 2025 single audit, 13 of them repeats" }), linkCard({ href: "#kit", eyebrow: "Go deeper", big: "Example Money Ledger", text: "Payments, payees and more on a sister site", external: true })), true)}
-${example("Area cards (hover and focus invert)", areaGrid([areaCard({ href: "#kit", name: "Example City", sub: "$2,529 per resident · fiscal 2023", bar: 0.8, badge: "12" }), areaCard({ href: "#kit", name: "Long Name Township of the Example Valley", sub: "$1,104 per resident · fiscal 2023 (Census estimate)", bar: 0.35 }), areaCard({ href: "#kit", name: "No figure yet", sub: "Not reported", bar: null })]), true)}
+${example("Area cards (hover and focus invert)", areaGrid([areaCard({ href: "#kit", name: "Example City", sub: "$2,529 per resident · fiscal 2023", bar: 0.8 }), areaCard({ href: "#kit", name: "Long Name Township of the Example Valley", sub: "$1,104 per resident · fiscal 2023 (Census estimate)", bar: 0.35 }), areaCard({ href: "#kit", name: "No figure yet", sub: "Not reported", bar: null })]), true)}
 ${example("Note", note("<ul><li>Who was paid: Census counts spending, not payments.</li><li>Whether spending was proper: that's the auditors' job.</li></ul>", "What these numbers can't show"))}
 ${example(
   "Coverage list: every badge",
@@ -482,8 +475,7 @@ export function renderStyleguide(): string {
   const perResident = showPerPerson(v(TOTAL), POPULATION);
   const sentence = `${STATE}'s government spent ${money(TOTAL, { words: true })} in ${fiscalYear(2024, JULY)}.`;
   const firstScreen = `<div class="sg-frame">
-${answerHeader({ context: `${STATE} · State government`, sentence, display: perResident, label: "Spending per resident, fiscal 2024", unit: "per resident", comparison: compare(TOTAL / POPULATION, LAST_YEAR / 5_690_000, "fiscal 2023"), stamp, level: 2 })}
-${trendChart({ id: "sg-first-trend", title: "Spending over time", description: "Total spending each fiscal year, after inflation, in 2024 dollars.", points: series(TOTAL, 0.03), valueLabel: "Spending" })}
+${hero({ eyebrow: `${STATE} · State government spending · fiscal 2024`, display: show(v(TOTAL)), label: "Spending, fiscal 2024", title: sentence, detail: `That's ${surfaceText(perResident)} per resident.`, views: { "per-person": { chart: trendChart({ id: "sg-first-trend", title: "Spending over time", description: "Total spending each fiscal year, after inflation, in 2024 dollars.", points: series(TOTAL, 0.03), valueLabel: "Spending" }), caption: "Illustrative values." } }, foot: stamp })}
 </div>`;
 
   const receipt = receiptChip({
@@ -530,7 +522,7 @@ ${drawer({ id: "sg-drawer", title: "How we count spending", description: "Illust
 
 ${section("kit", "Redesign kit", "The Minnesota sites' components, restated for this site's rules: cards with a head control, the sliding segmented control, KPI tiles, bar rows, link and area cards, notes, the coverage list, jump chips and small marks. Each shows its missing, not-applicable and outside-the-measure states.", kitSection(receipt))}
 
-${section("first-screen", "First screen", "One sentence, one big number, one chart. Everything else waits below the fold or in a drawer.", example("Illustrative · answer header and trend chart", firstScreen, true))}
+${section("first-screen", "First screen", "One sentence, one big number, one chart. Everything else waits below the fold or in a drawer.", example("Illustrative · hero card", firstScreen, true))}
 
 ${section("color", "Color", "Zinc neutrals and one money-green accent, shared with the Minnesota and Minneapolis sites. Green, because red and blue read as party colors; a darker green carries accent text under 24px. Orange is kept for errors and unmet criteria, and always comes with an icon and words. Each swatch shows the current theme; switch themes with the buttons in the header.", colors(tokens))}
 
@@ -648,19 +640,12 @@ ${section("tables", "Sort table", "A table the reader sorts by name or by any fi
 ${section(
   "states",
   "States",
-  "Every block has a designed state for missing data, services a government doesn't run, empty results, errors and loading.",
+  "Every block has a designed state for missing data, services a government doesn't run, empty results and errors.",
   `<div class="sg-stack">
 ${example("Missing data", missingData({ body: "Example City didn't report police spending for fiscal 2024 to the Census Bureau. We leave a gap instead of showing zero.", source: { href: "#", label: "See what the city published" }, learnMore: { href: "/methods/#missing", label: "How we handle missing data" } }))}
 ${example("Doesn't apply", notApplicable({ title: "This city doesn't run its own schools", body: "Schools here are run by Example City Public Schools, a separate government with its own budget.", link: { href: "#", label: "About who runs what" } }))}
 ${example("Empty", emptyState({ title: "No places match “Springfeld”", body: "Try a state, or a city with more than 500,000 people. Checking the spelling can help too.", action: { href: "/places/", label: "Browse all places" } }))}
 ${example("Error", errorState({ title: "This chart didn't load", body: "Something went wrong on our side. Reload the page, or read the same numbers in the table.", action: { href: "/about/#contact", label: "Report a problem" } }))}
-${example("Long place name", answerHeader({ context: `${LONG_NAME} · City government`, sentence: `${LONG_NAME} spent ${money(1_284_000_000, { words: true })} in fiscal 2024.`, display: show(v(1_284_000_000)), label: "Spending, fiscal 2024", comparison: compare(1_284, 1_301, "fiscal 2023"), level: 3 }), true)}
-${example("Not reported, as the big number", answerHeader({ context: "Example City · City government", sentence: "Example City hasn't reported its fiscal 2024 spending yet.", display: show(NR), label: "Spending, fiscal 2024", whyHref: "/methods/#missing", level: 3 }), true)}
-<div class="sg-loading">
-${example("Loading · card", loading("Loading spending", "card"))}
-${example("Loading · chart", loading("Loading chart", "chart"))}
-${example("Loading · list", loading("Loading categories", "list"))}
-</div>
 </div>`,
 )}
 
@@ -683,5 +668,6 @@ ${example("Go deeper", goDeeper({ name: "Example State Money Ledger", href: "#de
     body,
     stamp,
     mainClass: "sg",
+    cssHref: STYLEGUIDE_CSS_PATH,
   });
 }

@@ -1,5 +1,5 @@
 // Reads data/, validates it, renders pages and writes dist/. Fails on any error.
-import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as bundle, transform } from "esbuild";
@@ -8,7 +8,8 @@ import { exists, loadSiteData } from "./load.ts";
 import { buildInfo, inputsVerdict, provenance } from "./provenance.ts";
 import { deriveIndex } from "./pages/index-data.ts";
 import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
-import { uiCss, uiJs } from "./ui/assets.ts";
+import { cssPart, styleguideCss, UI_CSS_BUDGET, uiCss, uiJs } from "./ui/assets.ts";
+import { PART_SHEETS, STYLEGUIDE_CSS_PATH } from "./ui/components/frame.ts";
 import { renderStyleguide } from "./ui/styleguide.ts";
 import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
 import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
@@ -39,33 +40,52 @@ async function writePage({ path, html }: RenderedPage): Promise<string> {
   return file;
 }
 
-/** Bytes of JavaScript a page ships: inline scripts plus local script files it references. */
-async function pageJsBytes(htmlPath: string): Promise<number> {
-  const html = await readFile(htmlPath, "utf8");
+/**
+ * Bytes of JavaScript a page ships: inline scripts plus local script files it references. Read
+ * from the page as written, without reading it back from disk; each script file's size once.
+ */
+async function pageJsBytes(
+  file: string,
+  html: string,
+  sizes: Map<string, Promise<number>>,
+): Promise<number> {
   let bytes = 0;
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    const attrs = match[1] ?? "";
-    const src = /\bsrc=["']([^"']+)["']/i.exec(attrs)?.[1];
+  // Each <script> tag, found by indexOf: a regex over a megabyte page costs more than the rest.
+  const tags: { attrs: string; body: string }[] = [];
+  for (let at = html.indexOf("<script"); at >= 0; at = html.indexOf("<script", at + 7)) {
+    const open = html.indexOf(">", at);
+    const close = html.indexOf("</script>", open);
+    if (open < 0 || close < 0) break;
+    tags.push({ attrs: html.slice(at + 7, open), body: html.slice(open + 1, close) });
+  }
+  for (const tag of tags) {
+    const src = /\bsrc=["']([^"']+)["']/i.exec(tag.attrs)?.[1];
     if (src === undefined) {
-      bytes += Buffer.byteLength(match[2] ?? "");
+      bytes += Buffer.byteLength(tag.body);
     } else if (!/^[a-z]+:\/\//i.test(src)) {
-      const target = src.startsWith("/") ? join(DIST, src) : join(dirname(htmlPath), src);
-      bytes += (await stat(target)).size;
+      const target = src.startsWith("/") ? join(DIST, src) : join(dirname(file), src);
+      let size = sizes.get(target);
+      if (size === undefined) {
+        size = stat(target).then((s) => s.size);
+        sizes.set(target, size);
+      }
+      bytes += await size;
     } else {
       throw new Error(
-        `${htmlPath} loads an external script (${src}); external scripts are not allowed`,
+        `${file} loads an external script (${src}); external scripts are not allowed`,
       );
     }
   }
   return bytes;
 }
 
-async function checkPageWeight(pages: string[]): Promise<void> {
+async function checkPageWeight(pages: readonly { file: string; html: string }[]): Promise<void> {
   const over: string[] = [];
-  for (const page of pages) {
-    const bytes = await pageJsBytes(page);
+  const sizes = new Map<string, Promise<number>>();
+  for (const { file, html } of pages) {
+    const bytes = await pageJsBytes(file, html, sizes);
     if (bytes > MAX_JS_BYTES_PER_PAGE) {
-      over.push(`${page.slice(DIST.length + 1)}: ${(bytes / 1024).toFixed(1)} KB of JS`);
+      over.push(`${file.slice(DIST.length + 1)}: ${(bytes / 1024).toFixed(1)} KB of JS`);
     }
   }
   if (over.length > 0) {
@@ -75,17 +95,27 @@ async function checkPageWeight(pages: string[]): Promise<void> {
   }
 }
 
-async function writeCss(path: string, css: string): Promise<void> {
+async function writeCss(path: string, css: string): Promise<number> {
   const min = await transform(css, { loader: "css", minify: true, target: "chrome120" });
   await writeFile(join(DIST, path.replace(/^\//, "")), min.code);
+  return Buffer.byteLength(min.code);
 }
 
 /** The design system's stylesheet, minified, and its one script. */
 async function writeAssets(): Promise<void> {
-  await writeCss("ui.css", uiCss());
-  // The transparency and findings pages' stylesheets: the design system's plus their own rules.
-  await writeCss(TRANSPARENCY_CSS_PATH, `${uiCss()}\n${transparencyStyles()}`);
-  await writeCss(FINDINGS_CSS_PATH, `${uiCss()}\n${findingsStyles()}`);
+  const ui = uiCss();
+  const bytes = await writeCss("ui.css", ui);
+  if (bytes > UI_CSS_BUDGET)
+    throw new Error(
+      `ui.css is ${(bytes / 1000).toFixed(1)} KB minified, over its ${UI_CSS_BUDGET / 1000} KB budget (site/ui/assets.ts)`,
+    );
+  // Pages with rules of their own: the design system's stylesheet plus theirs.
+  await Promise.all([
+    writeCss(TRANSPARENCY_CSS_PATH, `${ui}\n${cssPart("go-deeper")}\n${transparencyStyles()}`),
+    writeCss(FINDINGS_CSS_PATH, `${ui}\n${cssPart("go-deeper")}\n${findingsStyles()}`),
+    ...PART_SHEETS.map((s) => writeCss(s.href, cssPart(s.part))),
+    writeCss(STYLEGUIDE_CSS_PATH, styleguideCss()),
+  ]);
   await writeFile(join(DIST, "ui.js"), uiJs());
   // The compare page's own script: the same renderer the build uses, bundled for the browser.
   await bundle({
@@ -105,13 +135,19 @@ async function build(): Promise<void> {
   const verdict = inputsVerdict(origin, process.env);
   if (verdict.error !== undefined) throw new Error(verdict.error);
   if (verdict.warning !== undefined) console.warn(verdict.warning);
-  const transparency = await loadTransparency(DATA);
-  const data: WithTransparency = { ...(await loadSiteData(DATA)), transparency };
-
-  await rm(DIST, { recursive: true, force: true });
-  await mkdir(DIST, { recursive: true });
-  if (await exists(STATIC)) await cp(STATIC, DIST, { recursive: true });
-  await writeAssets();
+  // Clearing dist/ and writing the stylesheets and scripts is disk and esbuild work: it runs
+  // while the data is read and checked, rather than after.
+  const prepared = (async () => {
+    await rm(DIST, { recursive: true, force: true });
+    await mkdir(DIST, { recursive: true });
+    if (await exists(STATIC)) await cp(STATIC, DIST, { recursive: true });
+    await writeAssets();
+  })();
+  // If loading fails first, that error is the one reported; this one is still awaited below.
+  prepared.catch(() => undefined);
+  const [transparency, loaded] = await Promise.all([loadTransparency(DATA), loadSiteData(DATA)]);
+  const data: WithTransparency = { ...loaded, transparency };
+  await prepared;
 
   // The national index is derived here from the place files; no pipeline writes it.
   const index = validateIndex(deriveIndex(data.places), "derived index");
@@ -135,7 +171,7 @@ async function build(): Promise<void> {
     await mkdir(dirname(join(DIST, extra.path)), { recursive: true });
     await writeFile(join(DIST, extra.path), extra.body);
   }
-  await checkPageWeight(pages);
+  await checkPageWeight(pages.map((file, i) => ({ file, html: finished.pages[i]?.html ?? "" })));
   await writeFile(
     join(DIST, "build-info.json"),
     `${JSON.stringify(buildInfo(origin, verdict.allowedUncommitted), null, 2)}\n`,

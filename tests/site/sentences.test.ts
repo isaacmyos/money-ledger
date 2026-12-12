@@ -419,3 +419,19 @@ describe("federal money on city pages (QA cities-a I7, I8; cities-b rows 1–3)"
     );
   });
 });
+
+describe("dates (polish pass, December 2026)", () => {
+  it("are written out in words on every page, never as ISO dates, though the data keeps ISO", () => {
+    const found: string[] = [];
+    for (const p of pages) {
+      // Most pages have no such digits at all: only those are read word by word.
+      if (!/\d{4}-\d{2}-\d{2}/.test(p.html)) continue;
+      const body = p.html.slice(p.html.indexOf("<body"));
+      // Visible words only: no tags, attributes, scripts or the fingerprints' digits.
+      const text = words(body.replace(/<script[\s\S]*?<\/script>/g, ""));
+      const at = text.search(/\b\d{4}-\d{2}-\d{2}\b/);
+      if (at >= 0) found.push(`/${p.path}/: ${text.slice(Math.max(0, at - 40), at + 20)}`);
+    }
+    expect(found).toEqual([]);
+  }, 60_000);
+});

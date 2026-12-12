@@ -4,7 +4,16 @@
 import { FEDERAL_FUNCTIONS, type FinanceRecord, type PlaceFile } from "../../schema/types.ts";
 import type { Part } from "../ui/categories.ts";
 import { hero } from "../ui/components/hero.ts";
-import { card, changeInline, grid, linkCard, pageHead, stack } from "../ui/components/kit.ts";
+import {
+  card,
+  changeInline,
+  foldedNote,
+  grid,
+  kpis,
+  linkCard,
+  pageHead,
+  stack,
+} from "../ui/components/kit.ts";
 import { tabBar } from "../ui/components/tabs.ts";
 import { figure } from "../ui/figure.ts";
 import { categoryList } from "../ui/components/category-list.ts";
@@ -214,64 +223,49 @@ function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | 
   const asOf = summary === undefined ? `the end of ${label}` : date(summary.debtHeldByPublic.asOf);
   const short = label.replace(/^f/, "F");
   const gapTitle = balance === null || balance < 0 ? "Deficit" : "Surplus";
-  const year = statCard({
-    title: short,
-    figures: [
-      {
-        label: "Receipts",
-        display: show(latest.revenue.total),
-        comparison: change(inn, innBefore),
-        exactLabel: `Receipts, ${label}`,
-      },
-      {
-        label: "Net outlays",
-        display: show(latest.spending.total),
-        comparison: change(out, outBefore),
-        exactLabel: `Net outlays, ${label}`,
-      },
-      ...(balance === null
-        ? []
-        : [
-            {
-              label: gapTitle,
-              display: valueDisplay(Math.abs(balance)),
-              comparison:
-                balanceBefore === null || Math.sign(balanceBefore) !== Math.sign(balance)
-                  ? null
-                  : change(Math.abs(balance), Math.abs(balanceBefore)),
-              exactLabel: `${gapTitle}, ${label}: receipts minus net outlays`,
-            },
-          ]),
-    ],
-    receipt: chips(
-      chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"),
-      chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"),
-      balance === null
-        ? ""
-        : sourceChip(
-            data,
-            latest.receipts["spending.total"]?.sourceId ?? "",
-            `${gapTitle}, ${label}`,
-            ["1.8", "2.20"],
-            `Derived: receipts (${money(inn ?? 0, { style: "exact" })}) minus net outlays (${money(out ?? 0, { style: "exact" })}).`,
-            gapTitle.toLowerCase(),
-          ),
-    ),
-  });
-  const debtCard = statCard({
-    title: "Debt held by the public",
-    figures: [
-      {
-        label: `On ${asOf}`,
-        display: show(latest.debtOutstanding),
-        comparison: change(debt, debtBefore, "a year earlier"),
-        exactLabel: `Debt held by the public, ${asOf}`,
-      },
-    ],
-    note: `<p class="block-note">${icon("info", "icon")}<span>What the government owes investors, at home and abroad. It leaves out what it owes its own trust funds, such as Social Security's.</span></p>`,
-    receipt: chip(data, latest, "debtOutstanding", `Debt held by the public, ${asOf}`),
-  });
-  return `<div class="cards">${year}${debtCard}</div>`;
+  // The year's four figures as the KPI row every place page opens with, each with its receipt.
+  return kpis(`${short} at a glance`, [
+    {
+      display: show(latest.revenue.total),
+      label: "Receipts",
+      exactLabel: `Receipts, ${label}`,
+      receipt: receiptRows(data, latest, "revenue.total"),
+      change: change(inn, innBefore),
+    },
+    {
+      display: show(latest.spending.total),
+      label: "Net outlays",
+      exactLabel: `Net outlays, ${label}`,
+      receipt: receiptRows(data, latest, "spending.total"),
+      change: change(out, outBefore),
+      accent: true,
+    },
+    {
+      display: balance === null ? { kind: "not_reported" } : valueDisplay(Math.abs(balance)),
+      label: gapTitle,
+      exactLabel: `${gapTitle}, ${label}: receipts minus net outlays`,
+      receipt: sourceRows(
+        data,
+        latest.receipts["spending.total"]?.sourceId ?? "",
+        ["1.8", "2.20"],
+        `Derived: receipts (${money(inn ?? 0, { style: "exact" })}) minus net outlays (${money(out ?? 0, { style: "exact" })}).`,
+      ),
+      change:
+        balance === null ||
+        balanceBefore === null ||
+        Math.sign(balanceBefore) !== Math.sign(balance)
+          ? null
+          : change(Math.abs(balance), Math.abs(balanceBefore)),
+    },
+    {
+      display: show(latest.debtOutstanding),
+      label: "Debt held by the public",
+      exactLabel: `Debt held by the public, ${asOf}`,
+      receipt: receiptRows(data, latest, "debtOutstanding"),
+      change: change(debt, debtBefore, "a year earlier"),
+      sub: `On ${esc(asOf)}. What it owes investors, not its own trust funds.`,
+    },
+  ]);
 }
 
 function categories(data: SiteData, latest: FinanceRecord): { out: string; inn: string } {
@@ -454,7 +448,8 @@ function toStates(data: SiteData): string {
   const map = usMap({
     id: "grants-map",
     title: "Federal grants per resident",
-    description: `Grants obligated for work in each state, ${period}. Most go to state and local governments: Medicaid, highways, schools and more. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.`,
+    description: "Most go to state and local governments: Medicaid, highways, schools and more.",
+    more: { href: "/methods/#scope", text: "How the colors are set" },
     values,
     legend: { title: `Grants per resident, ${period}`, buckets: groups.labels },
     valueLabel: "Grants per resident",
@@ -465,20 +460,25 @@ function toStates(data: SiteData): string {
     level: 3,
   });
   const geo = flows[0]?.flows.sourceIds.find((id) => id.includes("geography")) ?? "";
-  return section({
-    id: "states",
-    title: "Federal money in the states",
-    intro: `Federal grants obligated for work in each state, ${period}. A different year from the state pages' Census figures, so the two are never added together.`,
-    body: `${map}
-<ul class="notes">
-<li>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out.</li>
-<li>Place is where the work is done or the program runs, not where residents live.</li>
+  return stack(
+    card({
+      id: "states",
+      title: "Federal money in the states",
+      cap: `Federal grants obligated for work in each state, ${esc(period)}. A different year from the state pages' Census figures, so the two are never added together.`,
+      body: map,
+      foot: chips(sourceChip(data, geo, `Federal awards by state, ${period}`)),
+    }),
+    foldedNote({
+      title: "Reading these figures",
+      summary: `<p>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out, placed where the work is done or the program runs, not where residents live.</p>`,
+      more: "What else to know",
+      details: `<ul>
 <li>Money a state passes on to cities, schools and people appears as going to the state; that pass-through isn't visible here.</li>
 <li>The District of Columbia is a city and a state at once, so federal grants that elsewhere go to a state and to a city both go to it.</li>
 <li>The list also shows federal awards per resident: grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because USAspending records Medicare where claims are processed, not where beneficiaries live; they appear only in the national total.</li>
-</ul>
-<div class="row">${sourceChip(data, geo, `Federal awards by state, ${period}`)}</div>`,
-  });
+</ul>`,
+    }),
+  );
 }
 
 type FederalTab = "overview" | "revenue" | "spending" | "debt" | "this-year" | "states" | "sources";
@@ -487,16 +487,16 @@ const FEDERAL_TABS: readonly { key: FederalTab; label: string; path: string }[] 
   { key: "overview", label: "Overview", path: "federal" },
   { key: "revenue", label: "Where it comes from", path: "federal/revenue" },
   { key: "spending", label: "Where it goes", path: "federal/spending" },
-  { key: "debt", label: "Deficit & debt", path: "federal/debt" },
   { key: "this-year", label: "This year so far", path: "federal/this-year" },
+  { key: "debt", label: "Deficit & debt", path: "federal/debt" },
   { key: "states", label: "Money to states", path: "federal/states" },
   { key: "sources", label: "Sources", path: "federal/sources" },
 ];
 
 /**
- * The federal government's pages, in the place tab frame (redesign §4.1, step 8): Overview,
- * Where it comes from, Where it goes, Deficit & debt, This year so far, Money to states and
- * Sources. A tab with no data (no year-to-date file, no flows) is left out.
+ * The federal government's pages, in the place tab frame (redesign §4.1, step 8), in the order a
+ * state's tabs come (site/pages/tabs.ts): Overview, Where it comes from, Where it goes, This year
+ * so far (where a state has Budget), Deficit & debt, Money to states and Sources. A tab with no data (no year-to-date file, no flows) is left out.
  */
 export function renderFederalPages(data: SiteData): { path: string; html: string }[] {
   const file = federalFile(data);
@@ -512,11 +512,7 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
   const label = fy(latest.fiscalYear);
   const bodies: Record<FederalTab, string> = {
     overview: `${firstScreen(data, file, latest, previous)}${stack(
-      card({
-        id: "summary",
-        title: `${label.replace(/^f/, "F")} at a glance`,
-        body: cards(data, latest, previous),
-      }),
+      cards(data, latest, previous),
       grid(
         3,
         ytd === ""

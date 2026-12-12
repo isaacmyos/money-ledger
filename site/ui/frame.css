@@ -532,9 +532,24 @@ html:has(.tabs) {
   }
 }
 
+/* Wide screens: a state's twelve tabs fit on one line at 1280px, with tighter pills. Narrower
+   windows scroll, as phones do. */
 @media (min-width: 1024px) {
   .tabs {
     top: var(--head-h);
+  }
+
+  .tabs-list {
+    gap: 0;
+  }
+
+  .tabs-list a {
+    padding-inline: 8px;
+  }
+
+  .tabs-list a[aria-current="page"]::after {
+    left: 8px;
+    right: 8px;
   }
 }
 

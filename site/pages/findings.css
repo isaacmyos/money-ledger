@@ -2,6 +2,61 @@
    JavaScript, and the national tables. Built on the design system's tokens; findings are neutral
    records, so nothing here uses the attention color. */
 
+/* ---------- The compact summary: kicker, sentence, three counts (moved from ui.css) ---------- */
+
+.af-card {
+  gap: var(--space-16);
+}
+
+.af-kicker {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-medium);
+}
+
+.af-sentence {
+  max-width: var(--measure);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-medium);
+}
+
+.af-detail {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+/* Three small counts side by side, even on a phone. */
+.af-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+/* A label that wraps to two lines keeps its number level with the others. */
+.af-stats .stat {
+  align-content: space-between;
+}
+
+.af-stats .stat-label {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+@media (min-width: 768px) {
+  .af-sentence {
+    font-size: var(--text-20);
+    line-height: var(--leading-20);
+  }
+}
+
+/* A receipt that is a plain link to the audit report, in the chip's shape. */
+a.chip {
+  text-decoration: none;
+}
+
 /* ---------- What this covers ---------- */
 
 .af-about {

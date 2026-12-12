@@ -1,0 +1,336 @@
+/*
+ * The style guide page only (/styleguide/): its own frame, swatches and samples. Built into
+ * styleguide.css with ui.css and the compare and go-deeper parts the page shows.
+ */
+
+/* ---------- Style guide page only ---------- */
+
+.sg-hero {
+  display: grid;
+  gap: var(--space-12);
+  padding-block: var(--space-32) var(--space-48);
+}
+
+.sg-h1 {
+  font-size: var(--text-40);
+  line-height: var(--leading-40);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+}
+
+.sg-lede {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--text-20);
+  line-height: var(--leading-20);
+}
+
+.sg-sample {
+  display: flex;
+  gap: var(--space-8);
+  max-width: var(--measure);
+  margin-top: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--accent-wash);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.sg-sample .icon {
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.sg-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-16);
+  list-style: none;
+  padding: 0;
+}
+
+.sg-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.sg-section {
+  display: grid;
+  gap: var(--space-24);
+  padding-block: var(--space-48);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.sg-section-head {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--measure);
+}
+
+.sg-h2 {
+  font-size: var(--text-28);
+  line-height: var(--leading-28);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+.sg-intro {
+  color: var(--ink-2);
+}
+
+.sg-h3 {
+  margin-top: var(--space-8);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-semibold);
+}
+
+.sg-example {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.sg-label {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-medium);
+}
+
+.sg-frame {
+  display: grid;
+  gap: var(--space-16);
+  padding: 0 var(--space-16) var(--space-24);
+  border-radius: var(--radius-20);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.sg-stack {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.sg-loading {
+  display: grid;
+  gap: var(--space-24);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.sg-colors,
+.sg-types,
+.sg-spaces {
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+
+.sg-colors {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-16) var(--space-24);
+}
+
+.sg-color {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-12);
+  align-items: center;
+}
+
+.sg-chip {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-12);
+  box-shadow: inset 0 0 0 1px var(--ring-color);
+}
+
+.sg-token {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.sg-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.sg-c-bg {
+  background: var(--bg);
+}
+.sg-c-surface {
+  background: var(--surface);
+}
+.sg-c-surface-raised {
+  background: var(--surface-raised);
+}
+.sg-c-ink {
+  background: var(--ink);
+}
+.sg-c-ink-2 {
+  background: var(--ink-2);
+}
+.sg-c-line {
+  background: var(--line);
+}
+.sg-c-line-strong {
+  background: var(--line-strong);
+}
+.sg-c-grid {
+  background: var(--grid);
+}
+.sg-c-accent {
+  background: var(--accent);
+}
+.sg-c-accent-wash {
+  background: var(--accent-wash);
+}
+.sg-c-accent-ink {
+  background: var(--accent-ink);
+}
+.sg-c-attention {
+  background: var(--attention);
+}
+.sg-c-attention-wash {
+  background: var(--attention-wash);
+}
+.sg-c-bar-neutral {
+  background: var(--bar-neutral);
+}
+.sg-c-seg-1 {
+  background: var(--seg-1);
+}
+.sg-c-seg-2 {
+  background: var(--seg-2);
+}
+.sg-c-seg-3 {
+  background: var(--seg-3);
+}
+.sg-c-seg-4 {
+  background: var(--seg-4);
+}
+.sg-c-seg-5 {
+  background: var(--seg-5);
+}
+.sg-c-seg-6 {
+  background: var(--seg-6);
+}
+.sg-c-seg-rest {
+  background: var(--seg-rest);
+}
+
+.sg-type {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--line);
+}
+
+.sg-type-sample {
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.sg-t-40 {
+  font-size: var(--text-40);
+  line-height: var(--leading-40);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-semibold);
+}
+.sg-t-28 {
+  font-size: var(--text-28);
+  line-height: var(--leading-28);
+  letter-spacing: var(--tracking-title);
+}
+.sg-t-20 {
+  font-size: var(--text-20);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-title);
+}
+.sg-t-16 {
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-regular);
+}
+.sg-t-14 {
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-regular);
+}
+.sg-t-12 {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-regular);
+}
+
+.sg-space {
+  display: grid;
+  grid-template-columns: 7rem 96px 1fr;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: 32px;
+}
+
+.sg-space-bar {
+  fill: var(--accent);
+}
+
+.sg-table {
+  max-width: 48rem;
+}
+
+.sg-table td,
+.sg-table thead th:last-child {
+  text-align: left;
+}
+
+.sg-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+.sg-prose {
+  display: grid;
+  gap: var(--space-12);
+  max-width: var(--measure);
+}
+
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.sg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-4);
+  min-height: var(--tap);
+  padding: 0 var(--space-12) 0 var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  font-weight: var(--weight-medium);
+}
+
+/* A service the government runs itself: the same card as "not run", in the plain surface. */
+.notice--included {
+  background: var(--surface);
+}

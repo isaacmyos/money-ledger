@@ -545,7 +545,7 @@ function cantShow(c: Context): string {
   const items = [
     x.checkbook === null
       ? "<li>Who was paid: Census counts spending by category, not payments to anyone.</li>"
-      : `<li>Who was paid is on <a href="${tabHref(c, "agencies")}">Agencies &amp; payees</a>, from the state's own payment records: a different measure from these figures.</li>`,
+      : `<li>Who was paid is on the <a href="${tabHref(c, "agencies")}">Payees</a> tab, from the government's own payment records: a different measure from these figures.</li>`,
     `<li>Whether spending was proper. That's the auditors' job: see <a href="/${esc(findingsPath(c.file.place.slug))}/">Audits</a>.</li>`,
     x.budgets.length === 0
       ? "<li>This year: Census publishes about two years after a fiscal year ends.</li>"
@@ -1042,12 +1042,12 @@ function coverageOf(c: Context): GapItem[] {
       ? {
           status: "included",
           title: "Checkbook (payments)",
-          body: `<p>${esc(x.checkbook.basis)} <a href="${tabHref(c, "agencies")}">Agencies &amp; payees</a></p>`,
+          body: `<p>${noteHtml(x.checkbook.basis)} <a href="${tabHref(c, "agencies")}">Payees</a></p>`,
         }
       : avail?.files.checkbooks.has(id) === true || checkbookPipe
         ? coming(
             "Checkbook (payments)",
-            "Payment records are being read and checked; the Agencies &amp; payees tab appears when they are.",
+            "Payment records are being read and checked; the Payees tab appears when they are.",
           )
         : {
             status: "not_available",

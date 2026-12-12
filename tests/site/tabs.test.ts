@@ -52,6 +52,7 @@ describe("tabs", () => {
       "overview",
       "revenue",
       "spending",
+      "budget",
       "agencies",
       "workforce",
       "debt",
@@ -59,7 +60,6 @@ describe("tabs", () => {
       "audits",
       "transparency",
       "cities",
-      "budget",
       "sources",
     ];
     expect(keys).toEqual(order.filter((k) => keys.includes(k as never)));

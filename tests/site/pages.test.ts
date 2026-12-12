@@ -13,6 +13,7 @@ import { renderPlace, renderScope, scopesOf } from "../../site/pages/place.ts";
 import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
 import { money } from "../../site/ui/format.ts";
 import { esc } from "../../site/ui/html.ts";
+import { withPopovers } from "./popovers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -399,7 +400,10 @@ describe("inflation", () => {
     // The hero's sentence says it is per resident and after inflation once, around both changes
     // (redesign §5.1); the actual-dollar change is on tap.
     const answer = text(
-      place("mn").split('<div class="hero-body">')[1]?.split('<div class="hero-chart">')[0] ?? "",
+      withPopovers(
+        place("mn").split('<div class="hero-body">')[1]?.split('<div class="hero-chart">')[0] ?? "",
+        place("mn"),
+      ),
     )
       .replace(/\u00a0/g, " ")
       .replace(/\s+/g, " ");
@@ -728,7 +732,9 @@ describe("review round 2, minor items", () => {
       html.indexOf("</figcaption>", html.indexOf('id="home-map"')),
     );
     expect(map.match(/class="chip"/g)?.length).toBe(2);
-    expect(text(map)).toMatch(/about a fifth of the states/);
+    // One sentence and a link; the groups are explained on the method page (polish pass).
+    expect(map).toContain('href="/methods/#scope"');
+    expect(text(page("methods"))).toMatch(/about a fifth of the states/);
   });
 
   it("links the data page to the repository and finding tags to the glossary (M7)", () => {

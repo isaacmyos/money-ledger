@@ -23,6 +23,7 @@ import { GLOSSARY } from "../../site/pages/labels.ts";
 import { renderPlace } from "../../site/pages/place.ts";
 import { NBSP } from "../../site/ui/format.ts";
 import { esc } from "../../site/ui/html.ts";
+import { withPopovers } from "./popovers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -180,7 +181,7 @@ describe("each place's findings page", () => {
       expect(items.length).toBe(findings.length);
       for (const chunk of items) {
         // One finding, up to the end of its source line.
-        const item = chunk.slice(0, chunk.indexOf("</p>\n</li>"));
+        const item = withPopovers(chunk.slice(0, chunk.indexOf("</p>\n</li>")), html);
         expect(item).toContain("Read the auditor's text");
         // The auditor's full text, in the PDF, and the FAC report.
         expect(item).toContain('href="https://app.fac.gov/dissemination/report/pdf/');

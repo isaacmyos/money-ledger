@@ -64,6 +64,24 @@ function latestWithFigures(file: PlaceFile, scope: Scope) {
  * whether they have data; the others are the same in both scopes.
  */
 export function tabsFor(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
+  // Every page of a place asks for its tab bar: worked out once per place and scope.
+  let byScope = tabCache.get(data)?.get(file);
+  if (byScope === undefined) {
+    const forData = tabCache.get(data) ?? new WeakMap<PlaceFile, Map<Scope, Tab[]>>();
+    tabCache.set(data, forData);
+    byScope = new Map();
+    forData.set(file, byScope);
+  }
+  const hit = byScope.get(scope);
+  if (hit !== undefined) return hit;
+  const tabs = computeTabs(data, file, scope);
+  byScope.set(scope, tabs);
+  return tabs;
+}
+
+const tabCache = new WeakMap<SiteData, WeakMap<PlaceFile, Map<Scope, Tab[]>>>();
+
+function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
   const slug = file.place.slug;
   const base = scopeBase(file, scope);
   const latest = latestWithFigures(file, scope);
@@ -77,6 +95,10 @@ export function tabsFor(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
       path ?? (key === "overview" ? (scoped ? base : slug) : `${scoped ? base : slug}/${key}`);
     tabs.push({ key, label, path: at, scoped });
   };
+  // One order for every government, federal included (polish pass, December 2026): what came in
+  // and went out by Census's count, then this year's plan (the federal "This year so far" sits
+  // here too), who was paid, who does the work, what is owed, federal money, the auditors, then
+  // the state's own pages and Sources. Short labels, so a state's twelve tabs fit at 1280px.
   add("overview", "Overview", true);
   add(
     "revenue",
@@ -89,7 +111,8 @@ export function tabsFor(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
     latest !== undefined &&
       Object.values(latest.spending.byFunction).some((a) => a.kind === "value"),
   );
-  add("agencies", "Agencies & payees", x.checkbook !== null, `${slug}/agencies`);
+  add("budget", "Budget", x.budgets.length > 0, `${slug}/budget`);
+  add("agencies", "Payees", x.checkbook !== null, `${slug}/agencies`);
   add("workforce", "Workforce", x.workforceFor(scope) !== null);
   add(
     "debt",
@@ -115,7 +138,6 @@ export function tabsFor(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
     file.place.kind === "state" && cities(data).some((c) => c.place.stateId === file.place.id),
     `${slug}/cities`,
   );
-  add("budget", "Budget", x.budgets.length > 0, `${slug}/budget`);
   add("sources", "Sources", true, `${slug}/sources`);
   return tabs;
 }

@@ -80,13 +80,11 @@ export const FONT_FILES: readonly FontFile[] = [
   },
 ];
 
-/** The latin subset Fontsource ships, as the faces declare it. */
-const LATIN =
-  "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD";
-
 /**
  * @font-face rules for every file, plus metric-matched fallback faces over Arial (or its metric
- * twin Liberation Sans), so swapping to the web font doesn't move the layout.
+ * twin Liberation Sans), so swapping to the web font doesn't move the layout. No unicode-range:
+ * each face is one latin file every page needs, and a character the file lacks falls back glyph
+ * by glyph to the next family in the stack anyway (it saved ui.css 1 KB, polish pass).
  */
 export function fontFaces(): string {
   const faces = FONT_FILES.map(
@@ -96,7 +94,6 @@ export function fontFaces(): string {
   font-weight: ${f.weight};
   font-display: swap;
   src: url("/fonts/${f.file}") format("woff2");
-  unicode-range: ${LATIN};
 }`,
   );
   const fallback = (name: string, size: string, ascent: string, descent: string) => `@font-face {

@@ -51,6 +51,8 @@ export interface UsMapProps {
   id: string;
   title: string;
   description?: string | undefined;
+  /** A link after the description, to where the method is explained. */
+  more?: { href: string; text: string } | undefined;
   /** One entry for every state and DC, keyed by two-digit FIPS code ("27" is Minnesota). */
   values: Readonly<Record<string, MapValue>>;
   legend: MapLegend;
@@ -189,7 +191,9 @@ export function usMap(p: UsMapProps): string {
     stateLink(s, p.values[s.fips] as MapValue, hatch, groups),
   ).join("\n");
   const titleId = `${p.id}-title`;
-  const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
+  const more = p.more === undefined ? "" : ` <a href="${esc(p.more.href)}">${esc(p.more.text)}</a>`;
+  const sub =
+    p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}${more}</p>`;
   const summary = `${p.title}. A map of the 50 states and DC; each state is a link. The list below has the same values.`;
   return `<figure class="block map-figure" id="${esc(p.id)}">
 <figcaption class="block-head map-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}${p.receipt ?? ""}</figcaption>

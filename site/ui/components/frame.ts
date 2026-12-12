@@ -7,10 +7,32 @@ import { REPORT_URL } from "../../repo.ts";
 import { cx, esc } from "../html.ts";
 import { fontPreloads } from "../fonts.ts";
 import { icon } from "../icons.ts";
+import { liftPopovers } from "../popover.ts";
 
 /** Working name; the final name is still to be decided, so it lives in one place. */
 export const SITE_NAME = "Every Tax Dollar";
 export const UI_CSS_PATH = "/ui.css";
+/** The style guide's stylesheet: ui.css with every part (site/ui/assets.ts). */
+export const STYLEGUIDE_CSS_PATH = "/styleguide.css";
+/**
+ * Rules only some pages need, each a small second stylesheet the frame links when the page has
+ * what it styles, so ui.css stays the one file every page shares (site/ui/assets.ts).
+ */
+export const PART_SHEETS = [
+  {
+    href: "/extra.css",
+    part: "extra",
+    markers: ['class="block map-figure"', 'class="find"', 'class="kids"', 'class="tl"'],
+  },
+  { href: "/compare.css", part: "compare", markers: ['class="picker"', 'class="cmp"'] },
+] as const;
+
+const MARKERS = new RegExp(
+  PART_SHEETS.flatMap((s) => s.markers)
+    .map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|"),
+  "g",
+);
 export const UI_JS_PATH = "/ui.js";
 /** The search index the header's results read on first focus (site/pages/search-data.ts). */
 export const SEARCH_JSON_PATH = "/data/search.json";
@@ -122,6 +144,18 @@ export interface PageProps {
 export function page(p: PageProps): string {
   const title = p.title === SITE_NAME ? SITE_NAME : `${p.title} · ${SITE_NAME}`;
   const hasTabs = p.tabs !== undefined && p.tabs !== "";
+  const { html: body, popovers } = liftPopovers(p.body);
+  // The style guide's own stylesheet has every part.
+  const parts =
+    p.cssHref === STYLEGUIDE_CSS_PATH
+      ? ""
+      : (() => {
+          // One pass over the page for every marker, rather than one per marker.
+          const found = new Set([...body.matchAll(MARKERS)].map((m) => m[0]));
+          return PART_SHEETS.filter((s) => s.markers.some((m) => found.has(m)))
+            .map((s) => `\n<link rel="stylesheet" href="${s.href}">`)
+            .join("");
+        })();
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -134,7 +168,7 @@ export function page(p: PageProps): string {
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${fontPreloads()}
-<link rel="stylesheet" href="${esc(p.cssHref ?? UI_CSS_PATH)}">
+<link rel="stylesheet" href="${esc(p.cssHref ?? UI_CSS_PATH)}">${parts}
 <script src="${esc(p.jsHref ?? UI_JS_PATH)}"></script>
 </head>
 <body>
@@ -142,9 +176,9 @@ ${fontPreloads()}
 ${siteHeader({ current: p.current, hasTabs })}
 ${hasTabs ? p.tabs : ""}
 <main id="main" class="${cx("wrap", "main", p.mainClass)}" tabindex="-1">
-${p.body}
+${body}
 </main>
-${siteFooter({ stamp: p.stamp })}
+${siteFooter({ stamp: p.stamp })}${popovers === "" ? "" : `\n<div class="pops">${popovers}</div>`}
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

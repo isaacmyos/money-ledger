@@ -84,7 +84,10 @@ describe("Agencies & payees", () => {
       );
       // Rows past the first 25 are folded under "Show all" (class st-x), still in the page.
       const shown = [...table.matchAll(/<tr(?: class="st-x")?><th scope="row">([^<]*)/g)].map((m) =>
-        text(m[1] ?? "").trim(),
+        // A name the source cut off is shown with an ellipsis (site/pages/shortened.ts).
+        text(m[1] ?? "")
+          .trim()
+          .replace(/…$/, ""),
       );
       const allowed = new Set(y.payees.rows.map((r) => text(r.name).replace(/ {2,}/g, " ").trim()));
       for (const name of shown) expect(allowed.has(name), `${id}: ${name}`).toBe(true);

@@ -88,7 +88,51 @@ The rest of the time is spent in three places:
 
 ## Not changed, and why
 
-- **The tab bar on a 1280 px state page has 12 tabs and scrolls**, with a fade at each end. The
-  current tab is always scrolled into view. Wrapping it to two lines would break the sticky bar.
-- **ISO dates inside sources' own descriptions** ("exported on 2026-12-02") are data text. They
-  should be fixed in the source files, not rewritten by the site.
+Both items this section listed (the tab bar scrolling at 1280, and ISO dates inside sources' own
+descriptions) are fixed in polish pass two, below.
+
+## Polish pass two (December 12, 2026)
+
+"Rich, never overwhelming": each item below was found in a 390/1280, light/dark read of every tab
+of Minnesota, Minneapolis, New York, California, Texas, Chicago, DC and the federal government.
+Before and after pictures are in [`screenshots/polish/`](../screenshots/polish/); the scripts are
+in [`scripts-polish/`](scripts-polish/).
+
+- **"What this measures"** on Payees, and "Budgets and the Census figures" on Budget, lead with
+  one or two sentences. The included and not-included lists and the source line fold under "What's
+  included" (a `<details>`, so it opens without JavaScript). Money to states does the same.
+- **The tab bar fits at 1280** (a state's twelve tabs, with tighter pills and "Payees" for
+  "Agencies & payees"); narrower windows and phones scroll, with the current tab centred and the
+  edges fading. One order everywhere: Overview · Where it comes from · Where it goes · Budget (the
+  federal "This year so far") · Payees · Workforce · Debt · Federal money (the federal "Money to
+  states") · Audits · Transparency · Cities · Sources.
+- **Dates** in sources' own words ("exported on 2026-12-02") are written out where they are shown;
+  the data keeps ISO. A test reads every page for a visible ISO date.
+- **Names a source cut off** at its field's width (Minnesota's 30-character agency names,
+  Missouri's and New Jersey's payees) end in "…" with "Name shortened by the source"
+  (`site/pages/shortened.ts` says how one is recognized).
+- **The home map** says one sentence and links to the method, which now explains the color groups.
+- **Long lists fold**: a budget's agencies and revenue show twelve rows, then "Show all"; more than
+  seven budget books fold after five; years missing for one reason are said once; a checkbook's own
+  codes show two short ones and a count.
+- **The federal Overview** opens with the KPI row every place has, and its two "Of every $100"
+  bars sit side by side (the left half of the page was empty).
+- **Fixed on the way**: a figure's popover inside a sort order or hero view that wasn't showing
+  couldn't open, and a figure shown twice had two elements with one id. Every popover is now kept
+  once at the end of the page. Tables' scroll covers were white on the grey cards. A
+  three-way sort control broke onto two lines on a phone, and long chips spilled out of their pill.
+
+| Budget | Before | Now |
+| --- | --- | --- |
+| `ui.css`, minified | 79.4 KB | 59.1 KB (the build fails past 60 KB) |
+| HTML written | 189 MB | 145 MB (largest page 2.8 MB → 1.3 MB) |
+| Build | 6.7 s reported, about 9 s of CPU | 4.9 to 5.4 s reported on the quietest runs; 5.8 to 7 s of CPU (still over the 5 s target) |
+
+`ui.css` lost the old answer header, the loading skeletons, the style guide's own rules and 61
+declarations a later rule always overrode. Rules only some pages need are second stylesheets the
+frame links where a page has them: `extra.css` (the US map, the place finder, area cards, the budget
+timeline) and `compare.css`. Icons draw their strokes from one CSS rule instead of five attributes
+on each of the site's hundred thousand icons. The build checks a data file's schema only when the
+file or a schema changed since it last passed (`site/validated-cache.ts`; `ML_CHECK_ALL_DATA=1`
+checks all), reads page weights from memory instead of from disk, and clears `dist/` while the data
+loads. Timings on this shared machine vary by a factor of two with the other agents' pipelines.

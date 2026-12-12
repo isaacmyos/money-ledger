@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { uiCss } from "../../site/ui/assets.ts";
+import { cssPart, uiCss } from "../../site/ui/assets.ts";
 import { US_MAP_PLACES, usMap, type MapValue } from "../../site/ui/components/map.ts";
 
 const LEGEND = {
@@ -117,7 +117,7 @@ describe("usMap", () => {
   });
 
   it("ships a CSS class for every ramp step", () => {
-    const css = uiCss();
+    const css = `${uiCss()}${cssPart("extra")}`;
     for (let i = 1; i <= 5; i++) {
       expect(css).toContain(`.map-b${i} {`);
       expect(css).toContain(`--map-${i}:`);

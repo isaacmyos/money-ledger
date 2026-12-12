@@ -126,6 +126,11 @@ const ARROW = { up: "▲", down: "▼", same: "●" } as const;
 export function changePill(c: Comparison | null | undefined): string {
   if (c === null || c === undefined) return "";
   const m = /^([\d.,]+%) (more|less)(.*)$/.exec(c.text);
+  // "About the same as fiscal 2025, after inflation": the pill says the first words, the rest is
+  // read aloud, so a long comparison never runs out of its tile.
+  const same = /^(About the same)(.*)$/.exec(c.text);
+  if (same !== null)
+    return `<span class="chg"><span aria-hidden="true">${ARROW[c.direction]} </span>${esc(same[1] ?? "")}<span class="sr">${esc(same[2] ?? "")}</span></span>`;
   if (m === null) return `<span class="chg">${esc(c.text)}</span>`;
   const [, size = "", , rest = ""] = m;
   return `<span class="chg"><span aria-hidden="true">${ARROW[c.direction]} </span>${esc(size)}<span class="sr"> ${esc(`${m[2]}${rest}`)}</span></span>`;
@@ -189,15 +194,29 @@ function track(fraction: number, quiet: boolean, mark?: number): string {
 }
 
 /** MN's bar rows: name and a small line, a track, the value. A missing value has no bar. */
-export function barRows(rows: readonly BarRow[], className?: string): string {
+export function barRows(
+  rows: readonly BarRow[],
+  className?: string,
+  /**
+   * Show only the first rows until the reader asks for all, as the sort tables do: a checkbox
+   * after the list, so it works without JavaScript. `noun` names the rows: "Show all 104 agencies".
+   */
+  limit?: { rows: number; noun: string },
+): string {
+  const cut = limit !== undefined && rows.length > limit.rows + 4 ? limit.rows : null;
   const items = rows
-    .map((r) => {
+    .map((r, i) => {
       const none = r.bar === null || r.display.kind !== "value";
       const small = r.small === undefined ? "" : `<small>${r.small}</small>`;
       const name = `<span class="row-name">${r.name}${small}</span>`;
       const value = `<span class="row-val"${r.perPerson === undefined ? "" : ` data-per-person="${num(r.perPerson)}"`}>${figure({ display: r.display, label: r.exactLabel, size: r.size ?? "small", receipt: r.receipt })}</span>`;
       const bar = none ? "" : track(r.bar ?? 0, r.quiet === true, r.mark);
-      const cls = cx("row", none && "row--none", r.quiet === true && "row--quiet");
+      const cls = cx(
+        "row",
+        none && "row--none",
+        r.quiet === true && "row--quiet",
+        cut !== null && i >= cut && "st-x",
+      );
       // A whole-row link can't hold the figure's button, so the link is the name.
       const linked =
         r.href === undefined
@@ -206,7 +225,9 @@ export function barRows(rows: readonly BarRow[], className?: string): string {
       return `<li class="${cls}">${r.href === undefined ? linked : `<span class="row-name">${linked}</span>`}${bar}${value}</li>`;
     })
     .join("");
-  return `<ul class="${cx("rows", className)}">${items}</ul>`;
+  const list = `<ul class="${cx("rows", className)}">${items}</ul>`;
+  if (cut === null || limit === undefined) return list;
+  return `<div class="fold">${list}<label class="st-more"><input class="st-more-in" type="checkbox"><span class="st-more-off">Show all ${rows.length} ${esc(limit.noun)}</span><span class="st-more-on">Show the first ${cut}</span></label></div>`;
 }
 
 // ---------- Link cards, area cards ----------
@@ -234,18 +255,16 @@ export interface AreaCardProps {
   sub?: string | undefined;
   /** The bar along the bottom, 0-1; null draws none. */
   bar?: number | null;
-  badge?: string | undefined;
 }
 
-/** MN's area cards: name, a line, a count badge and a bar; inverts on hover and focus. */
+/** MN's area cards: name, a line and a bar; inverts on hover and focus. */
 export function areaCard(p: AreaCardProps): string {
   const sub = p.sub === undefined ? "" : `<span class="kid-sub">${esc(p.sub)}</span>`;
-  const badge = p.badge === undefined ? "" : `<span class="kid-badge">${esc(p.badge)}</span>`;
   const bar =
     p.bar === null || p.bar === undefined
       ? ""
       : `<svg class="kid-bar" width="100%" height="4" aria-hidden="true"><rect class="kid-fill" width="${pct(Math.max(0.01, Math.min(1, p.bar)))}" height="4"/></svg>`;
-  return `<a class="kid" href="${esc(p.href)}"><span class="kid-name">${esc(p.name)}</span>${sub}${badge}${bar}</a>`;
+  return `<a class="kid" href="${esc(p.href)}"><span class="kid-name">${esc(p.name)}</span>${sub}${bar}</a>`;
 }
 
 export function areaGrid(cards: readonly string[], label?: string): string {
@@ -259,6 +278,28 @@ export function areaGrid(cards: readonly string[], label?: string): string {
 export function note(body: string, title?: string, level: HeadingLevel = 3): string {
   const t = title === undefined ? "" : heading(level, title, "note-title");
   return `<div class="note">${t}${body}</div>`;
+}
+
+/**
+ * A note that leads with a sentence or two and folds the rest: the full lists of what a dataset
+ * includes and leaves out, and its source line. A native <details>, so it opens without
+ * JavaScript; folded text is still in the page for search and for screen readers that ask.
+ */
+export function foldedNote(p: {
+  title: string;
+  /** Trusted HTML: one or two sentences, in a <p>. */
+  summary: string;
+  /** Words on the disclosure, e.g. "What's included". */
+  more: string;
+  /** Trusted HTML, shown when opened. Empty: no disclosure. */
+  details: string;
+  level?: HeadingLevel;
+}): string {
+  const more =
+    p.details === ""
+      ? ""
+      : `<details class="note-more"><summary>${esc(p.more)}</summary><div class="note-more-body">${p.details}</div></details>`;
+  return note(`${p.summary}${more}`, p.title, p.level);
 }
 
 export type GapStatus = "included" | "coming" | "not_available" | "found" | "not_found";

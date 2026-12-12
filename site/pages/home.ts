@@ -130,7 +130,8 @@ function map(data: SiteData): string {
     id: "home-map",
     title: `State and local spending per resident, fiscal ${year}`,
     description:
-      "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.",
+      "Each state's government and its local governments together, per resident: the fair way to compare states.",
+    more: { href: "/methods/#scope", text: "How we count" },
     receipt,
     values,
     legend: {

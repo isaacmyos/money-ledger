@@ -174,6 +174,9 @@ function missingNote(points: readonly TrendPoint[], yearLabel: (y: number) => st
   return notes.join("\n");
 }
 
+// One formatter for counts, made once: toLocaleString builds a new one on every call.
+const COUNT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
 export function trendChart(p: TrendChartProps): string {
   const yearLabel = p.yearLabel ?? ((y: number) => String(y));
   const sorted = everyYear(p.points);
@@ -203,9 +206,7 @@ export function trendChart(p: TrendChartProps): string {
   // Value labels sit in the gutter on the right, as on MN, centered on their grid line.
   const isNumber = p.format === "number";
   const fmt = (n: number, words = false): string =>
-    isNumber
-      ? n.toLocaleString("en-US", { maximumFractionDigits: 1 })
-      : money(n, words ? { words: true } : {});
+    isNumber ? COUNT.format(n) : money(n, words ? { words: true } : {});
   const tickTexts = scale.ticks.map((t) => fmt(t));
   const tickLabels = scale.ticks
     .map(

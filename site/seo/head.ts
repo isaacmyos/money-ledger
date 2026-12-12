@@ -35,7 +35,13 @@ const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">`;
 
-export function withHead({ path, html, image, imageAlt }: HeadInput): string {
+export function withHead({ path, html: page, image, imageAlt }: HeadInput): string {
+  // Only the head is read and changed: the body (up to 1 MB on a checkbook page) is joined back
+  // untouched, rather than searched and copied twice per page.
+  const end = page.indexOf("</head>");
+  if (end < 0) throw new Error(`/${path}/ has no </head>`);
+  const html = page.slice(0, end + "</head>".length);
+  const rest = page.slice(end + "</head>".length);
   const [title, description] = readTitleAndDescription(html, path);
   const url = pageUrl(path);
   const img = `${SITE_URL}${image}`;
@@ -63,5 +69,5 @@ export function withHead({ path, html, image, imageAlt }: HeadInput): string {
     `<meta name="twitter:image:alt" content="${esc(imageAlt)}">`,
   ];
   const withoutOwnIcon = html.replace(/<link rel="icon" href="\/favicon\.svg"[^>]*>\n?/, "");
-  return withoutOwnIcon.replace("</head>", `${tags.join("\n")}\n</head>`);
+  return `${withoutOwnIcon.replace("</head>", `${tags.join("\n")}\n</head>`)}${rest}`;
 }

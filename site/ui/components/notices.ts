@@ -106,18 +106,3 @@ export function errorState(p: ErrorStateProps): string {
     p.live === true ? ' role="alert"' : "",
   );
 }
-
-export type LoadingShape = "card" | "chart" | "list";
-
-/**
- * A placeholder the exact size of what it stands for, so nothing moves when content arrives.
- * The shimmer stops for readers who prefer reduced motion.
- */
-export function loading(label: string, shape: LoadingShape = "card"): string {
-  const lines: Record<LoadingShape, string> = {
-    card: '<span class="sk sk-line sk-short"></span><span class="sk sk-figure"></span><span class="sk sk-line"></span>',
-    chart: '<span class="sk sk-line sk-short"></span><span class="sk sk-chart"></span>',
-    list: '<span class="sk sk-row"></span><span class="sk sk-row"></span><span class="sk sk-row"></span><span class="sk sk-row"></span>',
-  };
-  return `<div class="${cx("skeleton", `skeleton--${shape}`)}" role="status"><span class="sr">${esc(label)}</span>${lines[shape]}</div>`;
-}

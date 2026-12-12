@@ -32,6 +32,7 @@ import {
 import {
   barRows,
   card,
+  foldedNote,
   gapList,
   grid,
   histogram,
@@ -59,6 +60,7 @@ import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
+import { shortenedNames, shownName } from "./shortened.ts";
 
 /**
  * Escapes text for HTML. The sources' own names keep the spacing their systems padded them with
@@ -148,6 +150,12 @@ export function agenciesTab(c: Context): string {
   const inProgress = file.years.filter((x) => !x.complete && x.fiscalYear > y.fiscalYear);
   const prev = [...file.years].reverse().find((x) => x.complete && x.fiscalYear < y.fiscalYear);
   const who = c.file.place.kind === "city" ? `the ${c.govNoun}` : `${c.name}'s state government`;
+  const isCity = c.file.place.kind === "city";
+  // The shared labels speak of a state ("Transfers between state accounts"): a city's say city.
+  const catLabel = (k: keyof typeof CHECKBOOK_CATEGORY_LABELS): string =>
+    isCity
+      ? CHECKBOOK_CATEGORY_LABELS[k].replace(/\bstate\b/g, "city")
+      : CHECKBOOK_CATEGORY_LABELS[k];
   const label = shortYear(y);
   const exactPrecision =
     y.precision === 1
@@ -188,18 +196,23 @@ export function agenciesTab(c: Context): string {
   ]);
 
   const scope = (file.coverage as { scope?: { includes?: string[]; excludes?: string[] } }).scope;
-  const what = note(
-    `<p>These are payments recorded in ${esc(who)}'s own accounting system for ${esc(y.label)}. They're a different measure from the Census figures on the other tabs and won't match them: payroll is paid outside the checkbook, and some money is counted again when it moves between accounts.${esc(exactPrecision)}</p><p>${noteHtml(file.basis)}</p>${
-      scope?.includes === undefined
-        ? ""
-        : `<p><strong>Included:</strong></p><ul>${scope.includes.map((s) => `<li>${noteHtml(s)}</li>`).join("")}</ul>`
-    }${
-      scope?.excludes === undefined
-        ? ""
-        : `<p><strong>Not included:</strong></p><ul>${scope.excludes.map((s) => `<li>${noteHtml(s)}</li>`).join("")}</ul>`
-    }`,
-    "What this measures",
+  const list = (items: readonly string[]) =>
+    `<ul>${items.map((s) => `<li>${noteHtml(s)}</li>`).join("")}</ul>`;
+  // The first "included" line often restates the source line word for word: shown once.
+  const basis = file.basis.trim();
+  const includes = (scope?.includes ?? []).filter(
+    (s) => !basis.startsWith(s.trim().replace(/\.$/, "")),
   );
+  const what = foldedNote({
+    title: "What this measures",
+    summary: `<p>Payments recorded in ${esc(who)}'s own accounting system in ${esc(label)}. A different measure from the Census figures on the other tabs, so they won't match: payroll is paid outside the checkbook, and some money is counted again as it moves between accounts.</p>`,
+    more: "What's included",
+    details: `${includes.length === 0 ? "" : `<p><strong>Included</strong></p>${list(includes)}`}${
+      scope?.excludes === undefined || scope.excludes.length === 0
+        ? ""
+        : `<p><strong>Not included</strong></p>${list(scope.excludes)}`
+    }<p><strong>Source:</strong> ${noteHtml(basis)}${esc(exactPrecision)}</p>`,
+  });
 
   // What they bought.
   const bought = Array.isArray(y.byCategory)
@@ -208,31 +221,35 @@ export function agenciesTab(c: Context): string {
           .filter((x) => x.amount !== 0)
           .sort((a, b) => b.amount - a.amount);
         const max = Math.max(0, ...cats.map((x) => x.amount));
-        const rows: BarRow[] = cats.map((x) => ({
-          name: esc(CHECKBOOK_CATEGORY_LABELS[x.category]),
-          small: `${esc(percent(x.amount / y.total))} of payments${
-            x.stateCategories.length === 0
+        const rows: BarRow[] = cats.map((x) => {
+          // The government's own names, unless one only restates ours ("Debt payments & loans"
+          // under "Debt payments and loans"), as the Workforce rows do. Two short ones at most:
+          // a system's long codes ("Contract type PRO SERV-AVIATION") become a count.
+          const own = x.stateCategories
+            .map((s) => s.name.trim().replace(/ {2,}/g, " "))
+            .filter((n) => !restates(n, catLabel(x.category)));
+          const short = own.filter((n) => n.length <= 32).slice(0, 2);
+          const named = short.length === 0 ? own.slice(0, 1) : short;
+          const others = own.length - named.length;
+          const codes =
+            named.length === 0
               ? ""
-              : ` · ${esc(
-                  x.stateCategories
-                    .slice(0, 3)
-                    .map((s) => s.name.trim())
-                    .join(", "),
-                )}${x.stateCategories.length > 3 ? ` and ${x.stateCategories.length - 3} more` : ""}`
-          }`,
-          display: show(v(x.amount)),
-          exactLabel: `${CHECKBOOK_CATEGORY_LABELS[x.category]}, ${y.label}`,
-          receipt: checkbookRows(data, y.receipts.byCategory),
-          bar: max > 0 && x.amount > 0 ? x.amount / max : null,
-          quiet: x.category === "transfers_within_government",
-        }));
-        const zero = y.byCategory
-          .filter((x) => x.amount === 0)
-          .map((x) => CHECKBOOK_CATEGORY_LABELS[x.category]);
+              : ` · ${named.join(", ")}${others > 0 ? ` and ${count(others)} more` : ""}`;
+          return {
+            name: esc(catLabel(x.category)),
+            small: `${esc(percent(x.amount / y.total))} of payments${esc(codes)}`,
+            display: show(v(x.amount)),
+            exactLabel: `${catLabel(x.category)}, ${y.label}`,
+            receipt: checkbookRows(data, y.receipts.byCategory),
+            bar: max > 0 && x.amount > 0 ? x.amount / max : null,
+            quiet: x.category === "transfers_within_government",
+          };
+        });
+        const zero = y.byCategory.filter((x) => x.amount === 0).map((x) => catLabel(x.category));
         return card({
           id: "bought",
           title: "What they bought",
-          cap: `Payments in ${esc(label)} by what was bought, sorted into shared categories from ${esc(who)}'s own codes. Transfers between state accounts are money moved, not a final purchase.`,
+          cap: `Payments in ${esc(label)} by what was bought, sorted into shared categories from ${esc(who)}'s own codes. Transfers between ${isCity ? "city" : "state"} accounts are money moved, not a final purchase.`,
           body: `${barRows(rows)}${zero.length === 0 ? "" : `<p class="cap">None recorded: ${esc(zero.join(", "))}.</p>`}`,
           foot: chips(
             checkbookChip(
@@ -249,6 +266,26 @@ export function agenciesTab(c: Context): string {
         title: "What they bought",
         body: `<p class="cap">${esc(y.byCategory.note)}</p>`,
       });
+
+  // A name the source cut off at its field's width ends in "…", with a word on why (shortened.ts).
+  const cut = shortenedNames(data, file);
+  const nameCell = (name: string, originals: readonly string[]): string => {
+    // Spellings that differ from the name only in case or spacing say nothing new.
+    const key = (n: string) => n.toLowerCase().replace(/\s+/g, " ").trim();
+    const seen = new Set([key(name)]);
+    const other = originals.filter((n) => !seen.has(key(n)) && seen.add(key(n)) !== undefined);
+    const recorded =
+      other.length > 0
+        ? `<span class="st-sub st-sub--rec">recorded as ${esc(
+            other
+              .slice(0, 3)
+              .map((n) => shownName(n, cut))
+              .join("; "),
+          )}</span>`
+        : "";
+    const why = cut.has(name) ? `<span class="st-sub">Name shortened by the source</span>` : "";
+    return `${esc(shownName(name, cut))}${recorded}${why}`;
+  };
 
   // Every agency, with change from the year before when both years are complete.
   const d = deflator(data, fyShape(file.fiscalYearStartMonth), y.fiscalYear);
@@ -273,10 +310,10 @@ export function agenciesTab(c: Context): string {
     return {
       name: a.name,
       cells: [
-        `${esc(a.name)}${a.originalNames.length > 1 || a.originalNames[0] !== a.name ? `<span class="st-sub">recorded as ${esc(a.originalNames.slice(0, 3).join("; "))}</span>` : ""}`,
+        nameCell(a.name, a.originalNames),
         tappable(
           show(v(a.amount)),
-          `${a.name}, ${y.label}`,
+          `${shownName(a.name, cut)}, ${y.label}`,
           checkbookRows(data, y.receipts.byAgency),
         ),
         before === undefined ? `<span class="muted">—</span>` : esc(money(before.amount)),
@@ -342,11 +379,11 @@ export function agenciesTab(c: Context): string {
             return {
               name: p.name,
               cells: [
-                `${esc(p.name)}${p.originalNames.length > 1 || p.originalNames[0] !== p.name ? `<span class="st-sub">recorded as ${esc(p.originalNames.slice(0, 3).join("; "))}</span>` : ""}`,
+                nameCell(p.name, p.originalNames),
                 esc(p.kind === "government" ? "Government" : "Organization"),
                 tappable(
                   show(v(p.amount)),
-                  `${p.name}, ${y.label}`,
+                  `${shownName(p.name, cut)}, ${y.label}`,
                   checkbookRows(data, y.receipts.payees),
                 ),
                 change === null
@@ -369,14 +406,19 @@ export function agenciesTab(c: Context): string {
               receipt: checkbookRows(data, y.receipts.payees),
               bar: null,
             },
-            {
-              name: "Paid in bulk, not itemized",
-              small: esc(payees.notItemized.labels.slice(0, 4).join(", ")),
-              display: show(v(payees.notItemized.amount)),
-              exactLabel: `Payments not itemized by payee, ${y.label}`,
-              receipt: checkbookRows(data, y.receipts.payees),
-              bar: null,
-            },
+            // A checkbook that itemizes everything has no bulk row, rather than a "$0" one.
+            ...(payees.notItemized.amount === 0 && payees.notItemized.labels.length === 0
+              ? []
+              : [
+                  {
+                    name: "Paid in bulk, not itemized",
+                    small: esc(payees.notItemized.labels.slice(0, 4).join(", ")),
+                    display: show(v(payees.notItemized.amount)),
+                    exactLabel: `Payments not itemized by payee, ${y.label}`,
+                    receipt: checkbookRows(data, y.receipts.payees),
+                    bar: null,
+                  },
+                ]),
             {
               name: "Every other payee",
               small:
@@ -390,7 +432,7 @@ export function agenciesTab(c: Context): string {
           return card({
             id: "payees",
             title: "Who was paid",
-            cap: `The ${esc(count(payees.rows.length))} largest organizations paid in ${esc(label)}. People are never named: every payment to a person, and every payee the state withheld, is one total.`,
+            cap: `The ${esc(count(payees.rows.length))} largest organizations paid in ${esc(label)}. People are never named: every payment to a person, and every payee the ${isCity ? "city" : "state"} withheld, is one total.`,
             body: `${sortTable({
               id: "payee-table",
               limit: { rows: 25, noun: "payees" },
@@ -440,8 +482,8 @@ export function agenciesTab(c: Context): string {
   // What was withheld, and why.
   const log = file.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear);
   const REASON: Record<(typeof REDACTION_REASONS)[number], string> = {
-    state_flag_individual: "The state's own data marks the payee as a person",
-    state_redacted: "The state withheld the name",
+    state_flag_individual: `The ${isCity ? "city" : "state"}'s own data marks the payee as a person`,
+    state_redacted: `The ${isCity ? "city" : "state"} withheld the name`,
     person_like_name: "The name reads as a person's",
     unverified_name_held: "Ranked among the largest but not confirmed to be an organization",
   };
@@ -460,16 +502,26 @@ export function agenciesTab(c: Context): string {
           `<p>${inProgress.map((x) => `${esc(x.label)} so far: ${esc(money(x.total))}.`).join(" ")} A year in progress is never compared with a complete one.</p>`,
           "This year so far",
         );
+  // Years with the same reason are said once: "Fiscal 2015 to fiscal 2021: ...".
+  const missingGroups: { from: number; to: number; reason: string }[] = [];
+  for (const m of [...file.coverage.missingYears].sort((a, b) => a.fiscalYear - b.fiscalYear)) {
+    const last = missingGroups.at(-1);
+    if (last !== undefined && last.reason === m.reason && last.to === m.fiscalYear - 1)
+      last.to = m.fiscalYear;
+    else missingGroups.push({ from: m.fiscalYear, to: m.fiscalYear, reason: m.reason });
+  }
+  const yearsWords = (g: { from: number; to: number }) =>
+    g.from === g.to ? `Fiscal ${g.from}` : `Fiscal ${g.from} to fiscal ${g.to}`;
   const missing =
-    file.coverage.missingYears.length === 0
+    missingGroups.length === 0
       ? ""
       : note(
-          `<ul>${file.coverage.missingYears.map((m) => `<li>Fiscal ${m.fiscalYear}: ${noteHtml(m.reason)}</li>`).join("")}</ul>`,
+          `<ul>${missingGroups.map((g) => `<li>${esc(yearsWords(g))}: ${noteHtml(g.reason)}</li>`).join("")}</ul>`,
           "Years not available",
         );
 
   const body = `${pageHead({
-    above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Payments through ${esc(y.label)}</span></p>`,
+    above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>Payments, ${esc(y.label.replace(/^State\b/, "state"))}</span></p>`,
     title: c.file.place.kind === "city" ? "Departments and payees" : "Agencies and payees",
     sub: `Who ${esc(who)} paid, which ${c.file.place.kind === "city" ? "departments" : "agencies"} paid them and what for, from its checkbook.`,
   })}${stack(tiles, what, bought, agencies, payeesCard, months, withheld, later, missing, checkbookTerms(data, file))}`;
@@ -477,6 +529,22 @@ export function agenciesTab(c: Context): string {
 }
 
 const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Words only, "&" as "and": "Roads, bridges & buildings" reads as "roads bridges and buildings". */
+const plainName = (s: string): string =>
+  s
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** A state's category name that says what our label says, or our label and an aside. */
+const restates = (name: string, label: string): boolean => {
+  const n = plainName(name);
+  const l = plainName(label);
+  return n === l || n.startsWith(`${l} `);
+};
 
 // ---------- Budget ----------
 
@@ -674,7 +742,10 @@ export function budgetTab(c: Context): string {
       id,
       title,
       cap: `${esc(t.title)}, ${esc(lead.stageLabel)}, fiscal ${fy}: ${esc(money(t.total.amount))} (${esc(SCOPE_WORDS[t.scope])}).`,
-      body: barRows(rows),
+      body: barRows(rows, undefined, {
+        rows: 12,
+        noun: dimension === "source" ? "sources" : title.toLowerCase(),
+      }),
     });
   };
 
@@ -709,8 +780,12 @@ export function budgetTab(c: Context): string {
         })();
 
   const cross = extras(c.data, c.file).crosscheck;
-  const plan = note(
-    `<p>A budget is a plan, set before the year; Census counts what was spent. The two are never added or divided on this site, and their totals differ by design.</p>${
+  const plan = foldedNote({
+    title: "Budgets and the Census figures",
+    summary:
+      "<p>A budget is a plan, set before the year; Census counts what was spent. The two are never added or divided on this site, and their totals differ by design.</p>",
+    more: "How they differ",
+    details: `${
       cross === null
         ? ""
         : cross.comparisons.length === 0
@@ -722,10 +797,8 @@ export function budgetTab(c: Context): string {
               )
               .join("")
     }${cycle.notes.length === 0 ? "" : `<ul>${cycle.notes.map((n) => `<li>${noteHtml(n)}</li>`).join("")}</ul>`}`,
-    "Budgets and the Census figures",
-  );
+  });
 
-  const sourcesUsed = [...new Set(cycle.documents.map((d) => d.sourceId))];
   return `${pageHead({
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>${esc(cycle.cycleLabel)}</span></p>`,
     title: "Budget",
@@ -743,17 +816,31 @@ export function budgetTab(c: Context): string {
     breakdown("revenue", "source", "budget-revenue", "Revenue"),
     history,
     plan,
-    card({
-      id: "books",
-      title: "The books",
-      body: `<ul class="notes">${cycle.documents.map((d) => `<li><a href="${esc(d.url)}">${esc(d.title)}</a> (${esc(d.publisher)}, retrieved ${esc(date(d.retrieved))})</li>`).join("")}</ul>`,
-      foot: chips(
-        ...sourcesUsed
-          .slice(0, 3)
-          .map((id) => sourceChip(data, id, "Budget book", [], undefined, "book")),
-      ),
-    }),
+    books(cycle),
   )}`;
+}
+
+/**
+ * The books a budget was read from. Each is its own source: the list names it, and every figure's
+ * receipt holds its fingerprint. One retrieval date is said once; past five books the rest fold.
+ */
+function books(cycle: BudgetCycleFile): string {
+  const days = [...new Set(cycle.documents.map((d) => d.retrieved))];
+  const one = days.length === 1;
+  const item = (d: BudgetCycleFile["documents"][number]) =>
+    `<li><a href="${esc(d.url)}">${esc(d.title)}</a> (${esc(d.publisher)}${one ? "" : `, retrieved ${esc(date(d.retrieved))}`})</li>`;
+  const shown = cycle.documents.length > 7 ? cycle.documents.slice(0, 5) : cycle.documents;
+  const rest = cycle.documents.slice(shown.length);
+  return card({
+    id: "books",
+    title: "The books",
+    cap: one && days[0] !== undefined ? `Each retrieved ${esc(date(days[0]))}.` : undefined,
+    body: `<ul class="notes">${shown.map(item).join("")}</ul>${
+      rest.length === 0
+        ? ""
+        : `<details class="note-more"><summary>${esc(`${rest.length} more books`)}</summary><div class="note-more-body"><ul class="notes">${rest.map(item).join("")}</ul></div></details>`
+    }`,
+  });
 }
 
 // ---------- Workforce ----------
@@ -1223,7 +1310,7 @@ export function extraLinkCards(
         href: href("budget"),
         eyebrow: "Budget",
         big: t === undefined ? `Fiscal ${fy}` : money(t.value.amount),
-        text: `${adopted !== undefined ? "adopted" : "proposed"} for fiscal ${fy}, all funds${adopted !== undefined && proposed !== undefined ? ", proposed versus adopted and the timeline" : next === undefined ? "" : `; next: ${esc(next.label.toLowerCase())}, ${esc(next.date)}`}`,
+        text: `${adopted !== undefined ? "adopted" : "proposed"} for fiscal ${fy}, all funds${adopted !== undefined && proposed !== undefined ? ", proposed versus adopted and the timeline" : next === undefined ? "" : `; next: ${esc(next.label.toLowerCase())}, ${esc(date(next.date))}`}`,
       }),
     );
   }

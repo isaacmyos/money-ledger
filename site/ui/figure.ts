@@ -12,7 +12,7 @@ import { icon } from "./icons.ts";
 import { popover } from "./popover.ts";
 
 /** "hero-num" and "kpi" are the redesign's hero number and KPI tile value (§2.5). */
-export type FigureSize = "hero-num" | "hero" | "kpi" | "large" | "medium" | "small";
+export type FigureSize = "hero-num" | "kpi" | "large" | "medium" | "small";
 
 export interface FigureProps {
   display: Display;

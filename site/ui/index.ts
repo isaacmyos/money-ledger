@@ -12,7 +12,6 @@ export {
   type Split,
 } from "./categories.ts";
 export { linearScale, type Scale } from "./scale.ts";
-export * from "./components/answer-header.ts";
 export * from "./components/category-list.ts";
 export * from "./components/comparison.ts";
 export * from "./components/comparison-bar.ts";

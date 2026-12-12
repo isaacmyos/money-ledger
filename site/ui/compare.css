@@ -1,0 +1,213 @@
+/*
+ * The compare page only (/compare/): the state picker and the comparison bars. Built into
+ * compare.css with ui.css, so other pages don't carry them.
+ */
+
+/* ---------- Forms on the compare page ---------- */
+
+.picker {
+  display: grid;
+  gap: var(--space-16);
+  max-width: 40rem;
+}
+
+.picker-states {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+.picker label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-medium);
+}
+
+.picker select {
+  width: 100%;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-16);
+}
+
+.picker fieldset {
+  display: grid;
+  gap: var(--space-8);
+  padding: 0;
+  border: 0;
+}
+
+.picker legend {
+  margin-bottom: var(--space-8);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+}
+
+.picker-actions {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-24);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .picker-states {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Comparison grids: several small bar groups side by side on wide screens. */
+.grid-2 {
+  display: grid;
+  gap: var(--space-32) var(--space-48);
+}
+
+@media (min-width: 900px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.picker .segmented {
+  justify-self: start;
+}
+
+.picker-fold {
+  max-width: 40rem;
+  margin-bottom: var(--space-16);
+}
+
+.picker-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--accent-text);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.picker-fold[open] > summary {
+  margin-bottom: var(--space-16);
+}
+
+.compare-result {
+  display: grid;
+  gap: var(--space-32);
+  padding-bottom: var(--space-48);
+}
+
+.compare-result:empty {
+  display: none;
+}
+
+.compare-body {
+  display: grid;
+  gap: var(--space-48);
+}
+
+/* The scope note and the "which months" note introduce the totals: keep them with it, so the
+   first screen isn't a column of white space. */
+.compare-result > .switch {
+  padding-bottom: 0;
+}
+
+.compare-body > .block-note:first-child + .block {
+  margin-top: calc(-1 * var(--space-24));
+}
+
+/* ---------- Comparison bar ---------- */
+
+/* Rows share one set of columns (subgrid), so every bar track is exactly the same width and the
+   scale holds across rows whatever the labels and values are. */
+.cmp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: var(--space-16);
+  list-style: none;
+  padding: 0;
+}
+
+.cmp-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: var(--space-4);
+  padding-block: var(--space-8);
+}
+
+.cmp-label {
+  grid-column: 1 / -1;
+  min-width: 0;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  overflow-wrap: anywhere;
+}
+
+.cmp-row--subject .cmp-label {
+  font-weight: var(--weight-semibold);
+}
+
+.cmp-track {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.cmp-svg {
+  display: block;
+}
+
+.cmp-bar {
+  fill: var(--bar-neutral);
+}
+
+.cmp-row--subject .cmp-bar {
+  fill: var(--accent);
+}
+
+.cmp-value {
+  justify-self: end;
+}
+
+@media (min-width: 640px) {
+  .cmp {
+    grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr) max-content;
+  }
+
+  .cmp-row {
+    min-height: var(--tap);
+    padding-block: var(--space-4);
+  }
+
+  .cmp-label {
+    grid-column: auto;
+  }
+}
+
+.cmp-label a {
+  color: inherit;
+}

@@ -14,75 +14,16 @@
   border-top: 1px solid var(--line);
 }
 
-.cmp-label a {
-  color: inherit;
-}
+/* ---------- Page intro (pages that aren't a money answer) ---------- */
 
-/* A receipt that is a plain link to the source, in the chip's shape. */
-a.chip {
-  text-decoration: none;
-}
-
-/* ---------- What auditors found: the compact summary on place pages ---------- */
-
-.af-card {
-  gap: var(--space-16);
-}
-
-.af-kicker {
-  color: var(--ink-2);
-  font-size: var(--text-12);
-  line-height: var(--leading-12);
-  font-weight: var(--weight-medium);
-}
-
-.af-covers-title {
-  font-size: var(--text-16);
-  line-height: var(--leading-16);
-}
-
-.af-covers-title + .notes {
-  margin-top: calc(var(--space-8) * -1);
-}
-
-.af-sentence {
-  max-width: var(--measure);
-  font-size: var(--text-16);
-  line-height: var(--leading-16);
-  font-weight: var(--weight-medium);
-}
-
-.af-detail {
-  max-width: var(--measure);
+/* The small line above a page's title: "What auditors found", "Design system". */
+.answer-context {
   color: var(--ink-2);
   font-size: var(--text-14);
   line-height: var(--leading-14);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
 }
-
-/* Three small counts side by side, even on a phone. */
-.af-stats {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-16);
-}
-
-/* A label that wraps to two lines keeps its number level with the others. */
-.af-stats .stat {
-  align-content: space-between;
-}
-
-.af-stats .stat-label {
-  font-size: var(--text-12);
-  line-height: var(--leading-12);
-}
-
-@media (min-width: 768px) {
-  .af-sentence {
-    font-size: var(--text-20);
-    line-height: var(--leading-20);
-  }
-}
-
-/* ---------- Page intro (pages that aren't a money answer) ---------- */
 
 .intro {
   display: grid;
@@ -298,67 +239,6 @@ a.chip {
   }
 }
 
-/* ---------- Search field ---------- */
-
-.find {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  max-width: 34rem;
-}
-
-.find-label {
-  font-weight: var(--weight-semibold);
-}
-
-.find-row {
-  position: relative;
-  display: flex;
-  gap: var(--space-8);
-}
-
-.find-icon {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  color: var(--ink-2);
-  pointer-events: none;
-}
-
-.find-input {
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  padding: 0 var(--space-16) 0 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-12);
-  background: var(--bg);
-  font-size: var(--text-16);
-}
-
-.find-input::placeholder {
-  color: var(--ink-2);
-}
-
-.find-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 0;
-  border-color: transparent;
-}
-
-.find-go {
-  flex: none;
-  height: 48px;
-  padding: 0 var(--space-24);
-  border: 0;
-  border-radius: var(--radius-12);
-  background: var(--ink);
-  color: var(--bg);
-  font-size: var(--text-16);
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
-}
-
 /* ---------- Prose ---------- */
 
 .prose {
@@ -390,153 +270,10 @@ a.chip {
   overflow-x: auto;
 }
 
-/* ---------- Forms on the compare page ---------- */
-
-.picker {
-  display: grid;
-  gap: var(--space-16);
-  max-width: 40rem;
-}
-
-.picker-states {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-12);
-}
-
-.picker label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  font-size: var(--text-14);
-  line-height: var(--leading-14);
-  font-weight: var(--weight-medium);
-}
-
-.picker select {
-  width: 100%;
-  min-width: 0;
-  height: var(--tap);
-  padding: 0 var(--space-12);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-12);
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--text-16);
-}
-
-.picker fieldset {
-  display: grid;
-  gap: var(--space-8);
-  padding: 0;
-  border: 0;
-}
-
-.picker legend {
-  margin-bottom: var(--space-8);
-  font-size: var(--text-14);
-  font-weight: var(--weight-medium);
-}
-
-.picker-actions {
-  display: flex;
-  gap: var(--space-12);
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap);
-  padding: 0 var(--space-24);
-  border: 0;
-  border-radius: var(--radius-12);
-  background: var(--ink);
-  color: var(--bg);
-  font: inherit;
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .picker-states {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Comparison grids: several small bar groups side by side on wide screens. */
-.grid-2 {
-  display: grid;
-  gap: var(--space-32) var(--space-48);
-}
-
-@media (min-width: 900px) {
-  .grid-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.picker .segmented {
-  justify-self: start;
-}
-
-.picker-fold {
-  max-width: 40rem;
-  margin-bottom: var(--space-16);
-}
-
-.picker-fold > summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  color: var(--accent-text);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-}
-
-.picker-fold[open] > summary {
-  margin-bottom: var(--space-16);
-}
-
-.compare-result {
-  display: grid;
-  gap: var(--space-32);
-  padding-bottom: var(--space-48);
-}
-
-.compare-result:empty {
-  display: none;
-}
-
-.compare-body {
-  display: grid;
-  gap: var(--space-48);
-}
-
-/* The scope note and the "which months" note introduce the totals: keep them with it, so the
-   first screen isn't a column of white space. */
-.compare-result > .switch {
-  padding-bottom: 0;
-}
-
-.compare-body > .block-note:first-child + .block {
-  margin-top: calc(-1 * var(--space-24));
-}
-
 /* A sentence that answers a question reads as prose: no hyphenation mid-word ("lo-cal"). Long
    place names still wrap anywhere rather than overflow. */
-.answer-sentence,
 .intro-title {
   hyphens: manual;
-}
-
-/* The switch right under the answer belongs to it: pull it up so the chart stays on the first
-   screen. */
-.answer + .switch {
-  margin-top: calc(-1 * var(--space-24));
-  padding-bottom: var(--space-32);
 }
 
 /* ---------- Adjusted for inflation, or actual dollars ---------- */
@@ -573,19 +310,7 @@ html:not(.js) .dollars-actual,
   display: none;
 }
 
-/* ---------- The first screen: the answer, and where the money comes from and goes ---------- */
-
-.answer-lede {
-  max-width: var(--measure);
-  color: var(--ink-2);
-  font-size: var(--text-20);
-  line-height: var(--leading-20);
-}
-
-.first {
-  display: grid;
-  gap: 0 var(--space-64);
-}
+/* ---------- The federal first screen: where the money comes from and goes, beside it ---------- */
 
 .first-aside {
   display: grid;
@@ -627,11 +352,6 @@ html:not(.js) .dollars-actual,
 }
 
 @media (min-width: 1024px) {
-  .first {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-  }
-
   .first-aside {
     padding-top: var(--space-48);
   }

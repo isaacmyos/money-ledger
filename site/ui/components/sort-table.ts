@@ -57,14 +57,19 @@ export function sortTable(p: SortTableProps): string {
     throw new RangeError(`A sort table offers 1 to ${MAX_SORTS} orders, got ${p.sorts.length}`);
   const num = (i: number) => p.columns[i]?.numeric === true;
   const cut = p.limit !== undefined && p.rows.length > p.limit.rows + 4 ? p.limit.rows : null;
-  const row = (r: SortRow, i: number): string => {
+  // Each row's cells are built once and reused in every order. The page frame keeps one copy of
+  // each popover (popover.ts, liftPopovers), outside the orders that are hidden.
+  const built = new Map<SortRow, string>();
+  for (const r of p.rows) {
     const [head = "", ...rest] = r.cells;
     const cells =
       r.note === undefined
         ? rest.map((c, i) => `<td class="${cx(num(i + 1) && "st-num")}">${c}</td>`).join("")
         : `<td class="st-note" colspan="${p.columns.length - 1}">${r.note}</td>`;
-    return `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}><th scope="row">${head}</th>${cells}</tr>`;
-  };
+    built.set(r, `<th scope="row">${head}</th>${cells}</tr>`);
+  }
+  const row = (r: SortRow, i: number): string =>
+    `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}>${built.get(r) ?? ""}`;
   const name = `${p.id}-sort`;
   const choices = p.sorts
     .map(

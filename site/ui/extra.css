@@ -1,0 +1,544 @@
+/*
+ * Components only some pages show, kept out of ui.css so the rest don't carry them: the US map
+ * (the home page, Money to states, the transparency index), the place finder (home, Places), area
+ * cards (Places, a state's Cities tab) and the budget timeline (Budget tabs). The page frame links
+ * this sheet after the page's own when the page has one of them (components/frame.ts).
+ */
+
+/* ---------- US map ---------- */
+
+/* On a phone the list comes first: the small Northeast states are too small to tap on the map. */
+.map-figure {
+  --map-line: var(--line-strong);
+}
+
+.map-head {
+  order: 0;
+}
+
+/* "How we count" stays in one piece at the end of the line. */
+.map-head .block-sub a {
+  white-space: nowrap;
+}
+
+.map-list {
+  order: 1;
+}
+
+.map-frame {
+  order: 2;
+}
+
+.map-legend {
+  order: 3;
+}
+
+@media (min-width: 640px) {
+  .map-frame {
+    order: 1;
+  }
+
+  .map-legend {
+    order: 2;
+  }
+
+  .map-list {
+    order: 3;
+  }
+}
+
+.map-frame {
+  max-width: 62rem;
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.map-shape,
+.map-chip {
+  stroke: var(--bg);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.map-chip {
+  stroke: var(--map-line);
+  stroke-width: 0.6;
+}
+
+.map-b1 {
+  fill: var(--map-1);
+  background: var(--map-1);
+}
+
+.map-b2 {
+  fill: var(--map-2);
+  background: var(--map-2);
+}
+
+.map-b3 {
+  fill: var(--map-3);
+  background: var(--map-3);
+}
+
+.map-b4 {
+  fill: var(--map-4);
+  background: var(--map-4);
+}
+
+.map-b5 {
+  fill: var(--map-5);
+  background: var(--map-5);
+}
+
+/* No data: diagonal hatch on a flat neutral. The pattern is defined in the SVG itself. */
+.map-hatch-bg {
+  fill: var(--surface);
+}
+
+.map-hatch-line {
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+
+.map-none {
+  stroke: var(--map-line);
+  stroke-width: 0.6;
+}
+
+.map-label {
+  font-size: 9.5px;
+  font-weight: var(--weight-semibold);
+  pointer-events: none;
+}
+
+.map-ink-1 {
+  fill: var(--map-ink-1);
+}
+
+.map-ink-2 {
+  fill: var(--map-ink-2);
+}
+
+.map-ink-3 {
+  fill: var(--map-ink-3);
+}
+
+.map-ink-4 {
+  fill: var(--map-ink-4);
+}
+
+.map-ink-5 {
+  fill: var(--map-ink-5);
+}
+
+.map-ink-none {
+  fill: var(--ink);
+}
+
+.map-leader {
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+  fill: none;
+}
+
+.map-anchor {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.map-state {
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+
+.map-state:hover .map-shape,
+.map-state:hover .map-chip {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+/* A neighbor drawn later can cover half of a stroke, so the focus ring is thick. */
+.map-state:focus-visible .map-shape,
+.map-state:focus-visible .map-chip {
+  stroke: var(--ink);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.map-legend {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.map-legend-title {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-medium);
+}
+
+.map-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.map-swatch {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-4);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.map-swatch--none {
+  box-shadow: none;
+  border: 1px solid var(--line-strong);
+  box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+  /* Labels are a few pixels tall at phone width; the names are still read aloud and listed. */
+  .map-label {
+    display: none;
+  }
+}
+
+.map-list {
+  border-radius: var(--radius-12);
+  background: var(--surface);
+}
+
+.map-list-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-16);
+  min-height: var(--tap);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.map-list-summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-list-summary > :first-child::after {
+  content: " \203A";
+  font-weight: var(--weight-regular);
+}
+
+.map-list[open] .map-list-summary > :first-child::after {
+  content: " \2304";
+}
+
+.map-list-hint {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  font-weight: var(--weight-regular);
+}
+
+.map-list-body {
+  display: grid;
+  gap: var(--space-12);
+  padding: 0 var(--space-16) var(--space-16);
+}
+
+.map-sort {
+  justify-self: start;
+  border: 0;
+  margin: 0;
+  background: var(--surface-raised);
+}
+
+.map-table-wrap {
+  max-height: 28rem;
+  overflow: auto;
+}
+
+.map-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.map-table th,
+.map-table td {
+  padding: 10px var(--space-8) 10px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: var(--weight-regular);
+}
+
+.map-table thead th {
+  position: sticky;
+  top: 0;
+  border-top: 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+
+/* Each state's name is the row's link: a full-size target in a 40px row. */
+.map-table a {
+  position: relative;
+}
+
+.map-table a::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
+.map-table td:nth-child(2),
+.map-table thead th:nth-child(2) {
+  text-align: right;
+}
+
+.map-table td:last-child {
+  padding-right: 0;
+}
+
+.map-table td:last-child,
+.map-table thead th:last-child {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .map-table td:last-child,
+  .map-table thead th:last-child {
+    display: table-cell;
+    padding-left: var(--space-16);
+  }
+}
+
+.map-list-body:has(input[value="group"]:checked) .map-by-name,
+.map-list-body:has(input[value="name"]:checked) .map-by-group {
+  display: none;
+}
+
+/* ---------- Search field ---------- */
+
+.find {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  max-width: 34rem;
+}
+
+.find-label {
+  font-weight: var(--weight-semibold);
+}
+
+.find-row {
+  position: relative;
+  display: flex;
+  gap: var(--space-8);
+}
+
+.find-icon {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.find-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 var(--space-16) 0 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  font-size: var(--text-16);
+}
+
+.find-input::placeholder {
+  color: var(--ink-2);
+}
+
+.find-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.find-go {
+  flex: none;
+  height: 48px;
+  padding: 0 var(--space-24);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+/* ---------- Area cards ---------- */
+
+.kids {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 104px;
+  height: 100%;
+  padding: 14px 16px 40px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.kid-name {
+  font-family: var(--font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+.kid-sub {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  line-height: 1.4;
+}
+
+.kid-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.kid-fill {
+  fill: var(--accent);
+}
+
+.kid:hover,
+.kid:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.kid:hover .kid-sub,
+.kid:focus-visible .kid-sub {
+  color: var(--bg);
+}
+
+@media (max-width: 600px) {
+  .kids {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kid {
+    min-height: 92px;
+  }
+}
+
+/* ---------- Budget timeline (Minneapolis's .tl) ---------- */
+
+.tl {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px var(--space-16);
+  padding: 10px 0 10px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.tl-step:first-child {
+  border-top: 0;
+}
+
+/* A dot on a rail: filled for a step held, hollow for one scheduled. */
+.tl-step::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+
+.tl-step--scheduled::before {
+  background: var(--surface);
+}
+
+.tl-date {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-label {
+  font-weight: var(--weight-medium);
+}
+
+.tl-step .fig {
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 600px) {
+  .tl-step {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tl-date,
+  .tl-label {
+    grid-column: 1 / -1;
+  }
+}

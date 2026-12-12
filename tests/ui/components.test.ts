@@ -5,10 +5,10 @@ import { splitNotes } from "../../site/ui/components/split-notes.ts";
 import { show, showPerPerson } from "../../site/ui/format.ts";
 import { figure } from "../../site/ui/figure.ts";
 import { linearScale } from "../../site/ui/scale.ts";
-import { uiCss, uiJs } from "../../site/ui/assets.ts";
+import { transformSync } from "esbuild";
+import { UI_CSS_BUDGET, uiCss, uiJs } from "../../site/ui/assets.ts";
 import { renderStyleguide } from "../../site/ui/styleguide.ts";
 import {
-  answerHeader,
   categoryList,
   comparisonBar,
   dataStamp,
@@ -18,7 +18,6 @@ import {
   errorState,
   glossaryTerm,
   goDeeper,
-  loading,
   missingData,
   NAV,
   notApplicable,
@@ -73,7 +72,7 @@ describe("missing data never renders as zero", () => {
     expect(text(html).replace("fiscal 2024", "")).not.toMatch(/\d/);
   });
   it("figures", () => {
-    for (const size of ["hero", "large", "medium", "small"] as const) {
+    for (const size of ["hero-num", "large", "medium", "small"] as const) {
       const missing = figure({ display: show(NR), label: "Police", size });
       const na = figure({ display: show(NA), label: "Schools", size });
       expect(missing).toContain("Not reported");
@@ -82,7 +81,7 @@ describe("missing data never renders as zero", () => {
     }
   });
   it("outside-basis figures say so and explain why", () => {
-    for (const size of ["hero", "large", "medium", "small"] as const) {
+    for (const size of ["hero-num", "large", "medium", "small"] as const) {
       const html = figure({
         display: show(OB),
         label: "Utilities",
@@ -118,17 +117,6 @@ describe("missing data never renders as zero", () => {
     });
     expect(html).not.toMatch(DOLLAR_ZERO);
     expect(html).not.toContain("should not show");
-  });
-  it("answer header", () => {
-    const html = answerHeader({
-      context: "Example City",
-      sentence: "Not yet reported.",
-      display: show(NR),
-      label: "Spending",
-      unit: "per resident",
-    });
-    expect(html).not.toMatch(DOLLAR_ZERO);
-    expect(html).not.toContain("per resident");
   });
   it("comparison bars draw no bar for a missing value", () => {
     const html = comparisonBar({
@@ -385,7 +373,6 @@ describe("components", () => {
   it("escape every piece of data text", () => {
     const evil = '<img src=x onerror="alert(1)">';
     const html = [
-      answerHeader({ context: evil, sentence: evil, display: show(v(1)), label: evil }),
       categoryList({ title: evil, parts: [{ label: evil, amount: v(1) }], drawerId: "d" }),
       comparisonBar({ title: evil, rows: [{ label: evil, amount: v(1) }] }),
       receiptChip({
@@ -481,7 +468,6 @@ describe("components", () => {
     );
     expect(emptyState({ title: "No places match", body: "b" })).toContain("notice--empty");
     expect(errorState({ title: "e", body: "b", live: true })).toContain('role="alert"');
-    expect(loading("Loading chart", "chart")).toContain('role="status"');
     expect(dataStamp({ through: "fiscal 2024", updated: "2026-12-11" })).toContain(
       "December\u00A011,\u00A02026",
     );
@@ -552,5 +538,9 @@ describe("Content-Security-Policy and budgets", () => {
     expect(Buffer.byteLength(uiJs())).toBeLessThan(10 * 1024);
     expect(uiCss()).toContain("--accent:");
     expect(uiCss()).toContain(".card {");
+  });
+  it("keep ui.css, minified, within its budget (polish pass: 79 KB down to under 60)", () => {
+    const min = transformSync(uiCss(), { loader: "css", minify: true, target: "chrome120" }).code;
+    expect(Buffer.byteLength(min)).toBeLessThanOrEqual(UI_CSS_BUDGET);
   });
 });

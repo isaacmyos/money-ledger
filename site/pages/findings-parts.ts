@@ -1,5 +1,5 @@
-// The findings pages' stylesheet: the design system's plus their own rules in findings.css. Place
-// pages use only the design system's, so the compact section's few rules live in ui/pages.css.
+// The findings pages' stylesheet: the design system's, the go-deeper link's and their own rules in
+// findings.css (site/build.ts).
 import { readFileSync } from "node:fs";
 
 export const FINDINGS_CSS_PATH = "/findings.css";

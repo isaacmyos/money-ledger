@@ -1,5 +1,6 @@
 // A handful of 20px line icons, drawn on a 20 grid with 1.5px strokes in currentColor.
 // Icons never carry meaning alone: each sits beside words, so they are hidden from screen readers.
+// Every icon's class includes "icon", which draws the strokes (components.css).
 
 const PATHS = {
   source:
@@ -35,5 +36,7 @@ const PATHS = {
 export type IconName = keyof typeof PATHS;
 
 export function icon(name: IconName, className = "icon"): string {
-  return `<svg class="${className}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name]}</svg>`;
+  // The stroke (none fill, currentColor, 1.5px, round ends) is set once in the stylesheet's .icon
+  // rule rather than on each of the hundred thousand icons the site prints.
+  return `<svg class="${className}" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">${PATHS[name]}</svg>`;
 }

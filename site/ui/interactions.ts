@@ -212,8 +212,12 @@ function initTabs(nav: HTMLElement): void {
   const list = nav.querySelector<HTMLElement>(".tabs-list");
   if (list === null) return;
   const current = list.querySelector<HTMLElement>("[aria-current]");
-  if (current !== null)
-    list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+  // Centered, measured on screen: offsetLeft counts from the sticky bar, not from the list.
+  if (current !== null && list.scrollWidth > list.clientWidth) {
+    const a = current.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    list.scrollLeft += a.left + a.width / 2 - (l.left + l.width / 2);
+  }
   const fades = () => {
     nav.classList.toggle("fade-l", list.scrollLeft > 2);
     nav.classList.toggle("fade-r", list.scrollLeft + list.clientWidth < list.scrollWidth - 2);

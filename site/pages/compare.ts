@@ -107,7 +107,13 @@ ${picked.length === 0 ? pairList(data) : relatedPairs(data, picked)}`;
     picked.length > 0 && scope === "state_government"
       ? `${title}, ${SCOPE_LABELS[scope].short.toLowerCase()}`
       : title;
-  return page({ title: tabTitle, description, body, current: "compare", jsHref: COMPARE_JS_PATH });
+  return page({
+    title: tabTitle,
+    description,
+    body,
+    current: "compare",
+    jsHref: COMPARE_JS_PATH,
+  });
 }
 
 export function renderCompare(site: SiteData): RenderedPage[] {

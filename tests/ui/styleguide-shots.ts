@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
-import { uiCss, uiJs } from "../../site/ui/assets.ts";
+import { styleguideCss, uiJs } from "../../site/ui/assets.ts";
 import { renderStyleguide } from "../../site/ui/styleguide.ts";
 import { PRODUCTION_HEADERS } from "../../e2e/headers.ts";
 
@@ -25,7 +25,7 @@ const TYPES: Record<string, string> = {
 async function writeSite(): Promise<void> {
   await mkdir(join(SITE, "styleguide"), { recursive: true });
   await writeFile(join(SITE, "styleguide", "index.html"), renderStyleguide());
-  await writeFile(join(SITE, "ui.css"), uiCss());
+  await writeFile(join(SITE, "styleguide.css"), styleguideCss());
   await writeFile(join(SITE, "ui.js"), uiJs());
   await writeFile(
     join(SITE, "favicon.svg"),
