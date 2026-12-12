@@ -964,3 +964,12 @@ The side-by-side screenshots are in `docs/screenshots/redesign/`. ETD = Every Ta
 | `13-home-dark.jpg` | MN Overview vs ETD home, dark |
 | `14-tools.jpg` | MN search, share toast, Ask drawer (not ported); ETD receipt popover and drawer |
 | `15-mpls-components.jpg` | Mpls option cards, as-of pill, notes and tables (budget tier) |
+
+## Decisions (lead, 2026-12-12, from Isaac's direction "same UI/UX as the MN and Minneapolis sites")
+
+- D1: yes. Use MN's green as the accent, darkened where needed to pass WCAG AA (4.5:1) for small text; MN's exact hue is kept for large type and fills.
+- D2: yes. Self-host Inter and Inter Tight (OFL), with `font-src 'self'`.
+- D3: yes. The hero number is total spending, as on MN; per resident goes in the first stat card.
+- D4: yes. Move transparency to `/<st>/transparency/`, with redirects.
+- D5: not now. Ask AI is a separate feature; leave room for the button.
+- Also fix MN's own contrast misses, and the phone tab bar must scroll the current tab into view.
