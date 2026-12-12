@@ -19,6 +19,8 @@ export interface Part {
   receipt?: string | undefined;
   /** A definition for the label, opened on tap like a glossary term. */
   definition?: Definition | undefined;
+  /** A short line under the row's name in the list: what the figure includes. */
+  note?: string | undefined;
 }
 
 export interface Definition {
@@ -35,6 +37,7 @@ export interface Slice {
   whole: number;
   receipt?: string | undefined;
   definition?: Definition | undefined;
+  note?: string | undefined;
 }
 
 /** What the rows are called in "Everything else": "3 smaller categories", "9 more programs". */
@@ -104,6 +107,7 @@ export function splitTop(
       catchAll: part.catchAll === true,
       receipt: part.receipt,
       definition: part.definition,
+      note: part.note,
     });
   }
   const total = reported.reduce((sum, s) => sum + s.amount, 0);
@@ -132,13 +136,17 @@ export function splitTop(
     rest = order([...rest, ...moved].sort((a, b) => b.amount - a.amount));
     wholes = roundRows(top, rest);
   }
-  const strip = ({ label, amount, share, receipt, definition }: Ranked, whole: number): Slice => ({
+  const strip = (
+    { label, amount, share, receipt, definition, note }: Ranked,
+    whole: number,
+  ): Slice => ({
     label,
     amount,
     share,
     whole,
     ...(receipt === undefined ? {} : { receipt }),
     ...(definition === undefined ? {} : { definition }),
+    ...(note === undefined ? {} : { note }),
   });
   const restAmount = rest.length === 0 ? null : rest.reduce((sum, s) => sum + s.amount, 0);
   return {

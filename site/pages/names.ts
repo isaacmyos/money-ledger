@@ -11,11 +11,12 @@ export function inSentence(name: string): string {
 }
 
 /**
- * The possessive in one style site-wide (AP): "Minnesota's", "Massachusetts'", "Texas'". A name
- * that already starts with "the" keeps it: "the District of Columbia's".
+ * The possessive in one style site-wide, the same as the data's own notes: "Minnesota's",
+ * "Massachusetts's", "Texas's". A name that starts with "the" keeps it: "the District of
+ * Columbia's".
  */
 export function possessive(text: string): string {
-  return /s$/.test(text) ? `${text}'` : `${text}'s`;
+  return `${text}'s`;
 }
 
 /** First letter upper case, for a phrase that starts a sentence or a link. */
@@ -43,7 +44,7 @@ const GOVERNMENTS: Readonly<Record<string, Government>> = {
   "1517000": { who: "the City and County of Honolulu", noun: "city and county government" },
   // Jacksonville and Duval County; Indianapolis and Marion County.
   "1235000": { who: "Jacksonville's consolidated government", noun: "city-county government" },
-  "1836000": { who: "Indianapolis' consolidated government", noun: "city-county government" },
+  "1836000": { who: "Indianapolis's consolidated government", noun: "city-county government" },
   "2148003": { who: "Louisville Metro Government", noun: "metro government" },
   "4752004": { who: "Nashville's metro government", noun: "metro government" },
   "3651000": { who: "New York City's government", noun: "city government" },

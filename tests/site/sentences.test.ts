@@ -284,3 +284,45 @@ describe("notes on the years a chart shows (QA states-c P1, cities-a I9 and I10)
     expect(words(figure("oh/state-and-local", "trend-spending")).match(/revised/g)).toHaveLength(1);
   });
 });
+
+describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)", () => {
+  const page = (path: string): string => {
+    const html = pages.find((p) => p.path === path)?.html;
+    if (html === undefined) throw new Error(`no page at /${path}/`);
+    return html;
+  };
+  const answer = (path: string): string =>
+    page(path).split('<header class="answer">')[1]?.split("</header>")[0] ?? "";
+  const debtCard = (path: string): string => {
+    const html = page(path);
+    const at = html.indexOf('id="debt"');
+    return html.slice(at, html.indexOf("</section>", at));
+  };
+
+  it("mutes only the debt change when the debt is Census's estimate or known to be short", () => {
+    // Memphis 2024: the debt is Census's estimate; Louisville: debt understated in 2022–2023.
+    expect(words(debtCard("tn/memphis"))).not.toMatch(/(more|less) than the end of fiscal/);
+    for (const path of ["ky/louisville"]) {
+      const records = data.places.find((f) => f.place.slug === path)?.records ?? [];
+      const debtOnly = records.some((r) =>
+        r.understates?.some((u) => u.field === "debtOutstanding"),
+      );
+      if (!debtOnly) continue;
+      expect(answer(path), path).toContain('class="compare"');
+    }
+  });
+
+  it("points to a latest-year note on a large one-year change, and to the pass-through tax", () => {
+    expect(words(answer("ct/bridgeport"))).toContain("explains a large one-year change");
+    expect(words(answer("mn/minneapolis"))).not.toContain("explains a large one-year change");
+    expect(words(page("mn"))).toMatch(
+      /Corporate income taxesLikely includes the state's pass-through entity tax, from fiscal 2022/,
+    );
+    expect(words(page("tx"))).not.toContain("pass-through entity tax, from");
+  });
+
+  it("says a state's Census debt is more than its general obligation debt", () => {
+    expect(words(debtCard("mn"))).toContain("larger than the state's general obligation debt");
+    expect(words(debtCard("mn/state-and-local"))).not.toContain("general obligation debt");
+  });
+});

@@ -50,9 +50,12 @@ function exactFigure(s: Slice, label: string): string {
 
 /** A row's name, with its definition a tap away when it has one. */
 function name(s: Slice): string {
-  return s.definition === undefined
-    ? esc(s.label)
-    : glossaryTerm({ term: s.label, definition: s.definition.text, href: s.definition.href });
+  const label =
+    s.definition === undefined
+      ? esc(s.label)
+      : glossaryTerm({ term: s.label, definition: s.definition.text, href: s.definition.href });
+  // A note under the name says what the figure includes (a pass-through entity tax).
+  return s.note === undefined ? label : `${label}<span class="cat-note">${esc(s.note)}</span>`;
 }
 
 export function categoryList(p: CategoryListProps): string {

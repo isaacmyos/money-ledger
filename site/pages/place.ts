@@ -166,6 +166,18 @@ function relevant(scope: Scope, source: RevenueSource, amount: Amount): boolean 
   return true;
 }
 
+/** The record's note on an elective pass-through entity tax counted as corporate income tax. */
+const PASS_THROUGH =
+  /^Corporate income tax from fiscal (\d{4}) likely includes .*pass-through entity tax/;
+
+/** A short line for the corporate income tax row, pointing to the full note (QA states-b 1). */
+function passThroughLine(record: FinanceRecord): string | undefined {
+  const year = record.notes.map((n) => PASS_THROUGH.exec(n)?.[1]).find((y) => y !== undefined);
+  return year === undefined
+    ? undefined
+    : `Likely includes the state's pass-through entity tax, from fiscal ${year}; see the notes below.`;
+}
+
 function revenueEntries(c: Context, record: FinanceRecord): { key: RevenueSource; part: Part }[] {
   return REVENUE_SOURCES.filter((s) => relevant(c.scope, s, record.revenue.bySource[s])).map(
     (s) => ({
@@ -174,6 +186,7 @@ function revenueEntries(c: Context, record: FinanceRecord): { key: RevenueSource
         label: revenueLabel(s, c.file.place.kind).list,
         amount: record.revenue.bySource[s],
         ...(s === "federal_aid" ? { definition: FEDERAL_AID_DEFINITION } : {}),
+        ...(s === "corporate_income_tax" ? { note: passThroughLine(record) } : {}),
         receipt: receiptRows(c.data, record, `revenue.bySource.${s}`),
       },
     }),
@@ -271,6 +284,28 @@ function estimateNotice(c: Context): string | undefined {
  * Next to the headline when Census is known to leave out part of the record (review I1): the same
  * place and weight as the estimate notice, with what Census counts and what the audit shows.
  */
+/** A note on a large one-year change in one of Census's figures ("falls from $101.4 million"). */
+const JUMP =
+  /\b(?:rises|falls|rose|fell|drops|jumps)\b[^.]*?\bfrom \$[\d.,]+ (?:million|billion)\b/;
+
+/**
+ * Next to the headline when a note on the latest year explains a large one-year change in
+ * spending or revenue (Bridgeport's police, Nashville's property tax): the change lines and the
+ * lede rest on those figures, so the first screen points to the note (QA cities-a I5, cities-b).
+ */
+function jumpNotice(c: Context): string | undefined {
+  const year = `fiscal ${c.latest.fiscalYear}`;
+  const found = readerNotes(c.latest.notes).some(
+    (n) =>
+      JUMP.test(n) &&
+      !PASS_THROUGH.test(n) &&
+      n.includes(year) &&
+      seriesOf(n).some((s) => s !== "debt"),
+  );
+  if (!found) return undefined;
+  return `${icon("info", "icon")}<p>A note on ${esc(c.fy)} explains a large one-year change in one of Census's figures for this year. <a href="#about">Notes on ${esc(c.fy)}</a></p>`;
+}
+
 function understatementNotice(c: Context): string | undefined {
   const found = c.latest.understates;
   if (found === undefined || found.length === 0) return undefined;
@@ -491,7 +526,7 @@ function firstScreen(c: Context): string {
     sentence: sentence(c),
     // A record can be both mostly estimated and known to fall short (Salt Lake City): both say so.
     caveat:
-      [estimateNotice(c), understatementNotice(c)]
+      [estimateNotice(c), understatementNotice(c), jumpNotice(c)]
         .filter((n): n is string => n !== undefined)
         .join("") || undefined,
     lede: lede(c),
@@ -612,6 +647,10 @@ type Series = "spending" | "revenue" | "debt";
  */
 const ROUTINE = [
   /^Census general revenue and general expenditure\b/,
+  /^For the state, this is its fiscal year ending\b/,
+  /^Census lists this government as\b/,
+  /^Includes the city's public schools\b/,
+  /^This government serves all of\b/,
   /^State and local governments combined\b/,
   /\bwas a Census of Governments year\b/,
   /^Local government figures for \d{4} are Census estimates from a sample\b/,
@@ -632,7 +671,11 @@ function seriesOf(note: string): Series[] {
     )
   )
     found.push("revenue");
-  if (/\bspending\b|\bexpenditures?\b|\bspent\b|\binterest paid\b|\badministration\b/i.test(note))
+  if (
+    /\bspending\b|\bexpenditures?\b|\bspent\b|\binterest paid\b|\binterest on debt\b|\badministration\b/i.test(
+      note,
+    )
+  )
     found.push("spending");
   return found.length === 0 ? ["spending"] : found;
 }
@@ -790,8 +833,13 @@ function trend(c: Context): string {
 function utilityDebtNote(c: Context): string {
   const general =
     "Census doesn't split debt by purpose, so this can't be set against the spending figures above, which leave utilities and transit out.";
+  // A state's own report of its debt is usually general obligation debt only (QA states-b, MN).
+  const borrowing =
+    c.scope === "state_government"
+      ? " Census counts all borrowing by state agencies and the state's universities, including revenue bonds such as housing finance bonds, so this is larger than the state's general obligation debt."
+      : "";
   if (c.file.place.kind !== "city")
-    return `Includes debt of any utilities or transit systems ${c.their === "its" ? "it runs" : "they run"}. ${general}`;
+    return `Includes debt of any utilities or transit systems ${c.their === "its" ? "it runs" : "they run"}.${borrowing} ${general}`;
 
   const services = c.file.responsibilities?.services;
   const runs = (

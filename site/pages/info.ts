@@ -59,6 +59,7 @@ ${prose(`
 
 <h2 id="mapping">Categories</h2>
 <p>Census reports hundreds of item codes. We add them up into about 30 categories, following Census's own groupings. Some choices to know: Medicaid is in public welfare, as Census classes it. "Sales taxes" means general sales taxes; fuel, tobacco and alcohol taxes are in other taxes. General aid to local governments, such as Minnesota's Local Government Aid, is in other, because it pays for whatever the local government does.</p>
+<p id="pass-through">Many states now let partnerships and S corporations choose to pay state income tax for their owners, a way around the federal cap on deducting state and local taxes. Census's survey has one item for corporate income tax and one for individual income tax, and it appears to count these pass-through entity taxes as corporate. So from the year a state's tax began, corporate income tax here is higher, and individual income tax lower, than in the state's own books; each of those records says so, and the corporate income tax row points to the note.</p>
 ${mappingTable(data)}
 
 <h2 id="missing">Missing, zero and doesn't apply</h2>
