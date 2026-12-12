@@ -139,9 +139,21 @@ export function readBill(pages: string[]): BillReading {
     let entries: BillEntry[] = [];
     let label: string[] = [];
     let program: string | null = null;
+    /** Whether the last line read was a program heading in capitals, which may wrap. */
+    let afterSubhead = false;
     for (; i < body.length; i++) {
       const line = body[i] as BillLine;
       const m = AMOUNT.exec(line.text);
+      const continues =
+        afterSubhead && !m && !/[a-z]/.test(line.text) && !SUBHEAD.test(line.text);
+      afterSubhead = false;
+      if (continues) {
+        // A program heading wrapped onto the next line ("(2) PUBLIC EMPLOYEES' BENEFITS BOARD AND
+        // EMPLOYEE BENEFITS" / "PROGRAMS").
+        program = collapse(`${program as string} ${line.text}`);
+        afterSubhead = true;
+        continue;
+      }
       if (!m) {
         const intro = INTRO.test(line.text) ? [...label, line.text] : null;
         if (SUBHEAD.test(line.text) || (intro && /^\(\w{1,4}\) /.test(intro[0] as string))) {
@@ -150,6 +162,7 @@ export function readBill(pages: string[]): BillReading {
           if (entries.length > 0) blocks.push({ program, entries, total: null });
           entries = [];
           program = intro ? collapse(intro.join(" ")) : line.text;
+          afterSubhead = !intro;
           label = [];
         } else if (intro) label = [];
         else label = PROSE.test(line.text) ? [line.text] : [...label, line.text];

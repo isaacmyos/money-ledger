@@ -121,6 +121,34 @@ describe("Washington operating budget bills", () => {
     );
   });
 
+  it("joins a program heading that wraps onto the next line", () => {
+    const wrapped = page(
+      [
+        "    NEW SECTION. Sec. 213. FOR THE STATE HEALTH CARE AUTHORITY",
+        "    (1) MEDICAL ASSISTANCE",
+        "General Fund—State Appropriation (FY 2018). . . . . . . .  $1,000",
+        "        TOTAL APPROPRIATION. . . . . . . . . . . . . . . .  $1,000",
+        "    (2) PUBLIC EMPLOYEES' BENEFITS BOARD AND EMPLOYEE BENEFITS",
+        "PROGRAMS",
+        "State Health Care Authority Administration Account—",
+        "    State Appropriation. . . . . . . . . . . . . . . . .     $42,061,000",
+        "    (3) HEALTH BENEFIT EXCHANGE",
+        "(4) SCHOOL EMPLOYEES",
+        "General Fund—Federal Appropriation. . . . . . . . . . .  $7,000",
+      ],
+      3,
+    );
+    const hca = readBill([wrapped]).sections[0];
+    expect(hca?.blocks.map((b) => b.program)).toEqual([
+      "(1) MEDICAL ASSISTANCE",
+      "(2) PUBLIC EMPLOYEES' BENEFITS BOARD AND EMPLOYEE BENEFITS PROGRAMS",
+      "(4) SCHOOL EMPLOYEES",
+    ]);
+    expect(hca?.blocks[1]?.entries[0]?.label).toBe(
+      "State Health Care Authority Administration Account— State Appropriation",
+    );
+  });
+
   it("marks the Governor's vetoes, whole and partial", () => {
     expect(bySection(201)?.veto).toBe("partial");
     expect(bySection(701)?.veto).toBe("full");

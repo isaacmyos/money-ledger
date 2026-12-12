@@ -26,13 +26,22 @@
 // snapshot's total is the sum of the lines the act prints, recorded as a derived figure citing
 // every line (as Connecticut's all-funds totals are).
 //
+// Two-year figures. The enacted act's all-accounts appropriations are recorded in the cycle's
+// `biennium` (label "2025-27"), as two-year figures that are never split into fiscal years
+// (docs/budgets-method.md, "Two-year totals"): one line per appropriation block, at its printed
+// TOTAL APPROPRIATION (a block that prints none counts its account lines), Part VIII's revenue
+// distributions included, transfers between accounts (Sec. 805) and sections vetoed in full left
+// out. The total is the sum of the lines (the act prints none). Only the enacted act is recorded.
+//
 // The reader checks itself against each bill: every appropriation block's account lines add to its
 // printed TOTAL APPROPRIATION, except the blocks listed in `mismatches` below, where the bill's own
 // printed figures do not add (typographical errors in the bills, each confirmed by pdfplumber); and
 // every General Fund—State line for the biennium's two years printed anywhere in the bill is read.
 //
 // Not recorded, and why:
-// - All funds, by agency or in total, for a fiscal year: not appropriated by fiscal year (above).
+// - All funds, by agency or in total, for a fiscal year: not appropriated by fiscal year (above);
+//   only as the enacted act's two-year figures. The Governor's bills' two-year totals, and the
+//   accounts as a table by fund, are not recorded.
 //   The Legislature's LEAP summaries on fiscal.wa.gov (Statewide Summary, Agency Detail, 3-Way
 //   Comparison) print "Funds Subject to Outlook" and "Total Budgeted" for the biennium only.
 // - Revenue and positions: the operating act appropriates; it does not adopt revenue or print FTEs.
@@ -48,6 +57,7 @@
 //   agency requests and instructions, no Governor's proposal, so 2025-27 is the current cycle.
 import { execFileSync } from "node:child_process";
 import type {
+  BudgetBienniumSnapshot,
   BudgetEvent,
   BudgetLine,
   BudgetSnapshot,
@@ -641,6 +651,187 @@ function snapshot(ctx: PlaceContext, b: Biennium, stage: Stage, fy: number): Bud
   };
 }
 
+const BIENNIUM_BASIS_KEY = "all-funds-biennium";
+const bienniumBasis = (label: string) =>
+  `Every account the enacted act appropriates for the ${label} biennium as a whole (the General Fund—State for both fiscal years, General Fund—Federal and Private/Local, and every other account), every appropriation block's TOTAL APPROPRIATION added (the act prints no total across sections), Part VIII's revenue distributions included. A two-year figure: it is not split into fiscal years. Appropriations for deposit into another account are appropriated again from that account, so that money is counted twice, as in the act. Transfers between accounts (Sec. 805) are not appropriations and are left out, as are sections the Governor vetoed in full.`;
+
+/** One appropriation block's two-year all-accounts figure. */
+interface BienniumRow {
+  original: string;
+  name: string;
+  amount: number;
+  receipt: BudgetLine["receipt"];
+}
+
+/**
+ * Every appropriation block of the enacted act, at its printed TOTAL APPROPRIATION (all accounts,
+ * the biennium as a whole). A block that prints no total is its one account line as printed, or,
+ * with several lines, their sum (derived, citing each line).
+ */
+function bienniumRows(
+  sections: BillSection[],
+  reading: BillReading,
+  ed: Edition,
+  table: string,
+): BienniumRow[] {
+  const out: BienniumRow[] = [];
+  const cite = (e: BillSection["blocks"][number]["entries"][number], row: string) => ({
+    doc: ed.doc.id,
+    page: e.page,
+    pageLabel: pageLabel(reading, e.page),
+    table,
+    row,
+    // The account as printed; a label wrapped after its dash ("Account—" / "State Appropriation") is rejoined.
+    column: `${ed.edition}: ${e.label.replace(/— /g, "—")}`,
+  });
+  for (const s of sections) {
+    const blocks = s.blocks.filter((b) => b.entries.length > 0 || b.total);
+    for (const b of blocks) {
+      const withProgram = blocks.length > 1 && b.program !== null;
+      const name = `${sectionName(s.heading)}${withProgram ? `: ${programName(b.program as string)}` : ""}`;
+      const original = `Sec. ${s.number}. ${s.heading}${withProgram ? ` ${b.program}` : ""}`;
+      let amount: number;
+      let receipt: BudgetLine["receipt"];
+      if (b.total) {
+        amount = b.total.amount;
+        receipt = cite(b.total, original);
+      } else if (b.entries.length === 1) {
+        const e = b.entries[0] as BillSection["blocks"][number]["entries"][number];
+        amount = e.amount;
+        receipt = cite(e, original);
+      } else {
+        const first = b.entries[0] as BillSection["blocks"][number]["entries"][number];
+        amount = b.entries.reduce((sum, e) => sum + e.amount, 0);
+        receipt = {
+          ...cite(first, original),
+          column: `${ed.edition}: the section's appropriation lines added (no TOTAL APPROPRIATION printed)`,
+          derived: {
+            method: `adopted two-year appropriation of Sec. ${s.number} = the sum of the ${b.entries.length} account lines the act prints there; the section prints no TOTAL APPROPRIATION`,
+            inputs: b.entries.map((e) => cite(e, `${original}: ${e.label}`)),
+          },
+        };
+      }
+      out.push({ original, name: NAME_ALIASES[name] ?? name, amount, receipt });
+    }
+  }
+  const count = new Map<string, number>();
+  for (const r of out) count.set(nameKey(r.name), (count.get(nameKey(r.name)) ?? 0) + 1);
+  return out
+    .filter((r) => r.amount !== 0)
+    .map((r) => {
+      if ((count.get(nameKey(r.name)) ?? 0) < 2) return r;
+      const sec = /^Sec\. (\d+)\./.exec(r.original)?.[1];
+      return { ...r, name: `${r.name} (Sec. ${sec})` };
+    });
+}
+
+/**
+ * The enacted act's two-year figures: each appropriation block's TOTAL APPROPRIATION, all accounts
+ * for the biennium as a whole. Never split into fiscal years (docs/budgets-method.md, "Two-year
+ * totals").
+ */
+function bienniumSnapshot(ctx: PlaceContext, b: Biennium): BudgetBienniumSnapshot {
+  const ed = b.adopted;
+  const { reading } = bill(ctx, ed.doc.id);
+  const [fy1, fy2] = b.years;
+  const label = `${fy1 - 1}-${String(fy2).slice(2)}`;
+  const transfers = reading.sections.filter((s) => /—TRANSFERS$/.test(s.heading));
+  if (transfers.length !== 1)
+    throw new Error(`${ed.doc.id}: ${transfers.length} transfer sections, expected 1`);
+  const appropriations = reading.sections.filter(
+    (s) => !transfers.includes(s) && s.blocks.some((x) => x.entries.length > 0 || x.total),
+  );
+  for (const s of appropriations)
+    for (const x of s.blocks)
+      for (const e of x.entries)
+        if (/For transfer/i.test(e.label))
+          throw new Error(`${ed.doc.id}: Sec. ${s.number} has a transfer line outside Sec. 805`);
+  const vetoed = appropriations.filter((s) => s.veto === "full");
+  const kept = appropriations.filter((s) => s.veto !== "full");
+  const column = `${ed.edition}: TOTAL APPROPRIATION`;
+  const title = `${ed.edition}: appropriations of all accounts for the ${label} biennium, by appropriation section (TOTAL APPROPRIATION)`;
+  const lines: BudgetLine[] = bienniumRows(kept, reading, ed, title).map((r) => ({
+    key: nameKey(r.name),
+    name: r.name,
+    original: r.original,
+    amount: r.amount,
+    receipt: r.receipt,
+  }));
+  const first = lines[0];
+  const last = lines.at(-1);
+  if (!first || !last) throw new Error(`${ed.doc.id}: no appropriation blocks`);
+  const total: BudgetValue = {
+    amount: lines.reduce((sum, l) => sum + l.amount, 0),
+    receipt: {
+      doc: ed.doc.id,
+      page: first.receipt.page,
+      pageLabel: `sum of the totals printed from ${first.receipt.pageLabel} to ${last.receipt.pageLabel}`,
+      table: title,
+      row: null,
+      column,
+      derived: {
+        method: `adopted two-year all-funds total for the ${label} biennium = the sum of the ${lines.length} appropriation blocks' TOTAL APPROPRIATION lines the act prints (a block with no printed total counts its account lines); the act prints no total across sections`,
+        inputs: lines.map((l) => ({
+          doc: l.receipt.doc,
+          page: l.receipt.page,
+          pageLabel: l.receipt.pageLabel,
+          table: l.receipt.table,
+          row: l.receipt.row,
+          column: l.receipt.column,
+        })),
+      },
+    },
+  };
+  const notes = [
+    `Two-year figures for the ${label} biennium as a whole, as the act appropriates them: each line is one appropriation block's TOTAL APPROPRIATION, all accounts together. They are not fiscal-year figures and are never split between fiscal years ${fy1} and ${fy2}.`,
+    "Some appropriations are for deposit into another account, from which the act appropriates the money again, so the total counts that money twice, as adding the act's own totals does. Transfers between accounts (Sec. 805) are left out.",
+  ];
+  if (vetoed.length > 0)
+    notes.push(
+      `Left out because the Governor vetoed the whole section: ${vetoed
+        .map(
+          (s) =>
+            `Sec. ${s.number} (${sectionName(s.heading)}, ${s.blocks
+              .map((x) => dollars(x.total?.amount ?? x.entries.reduce((n, e) => n + e.amount, 0)))
+              .join(", ")})`,
+        )
+        .join("; ")}.`,
+    );
+  if (ed.mismatches.length > 0)
+    notes.push(
+      `The act's own arithmetic: in ${ed.mismatches.map((m) => `Sec. ${m.section}`).join(", ")} the printed account lines do not add to the printed TOTAL APPROPRIATION (a typographical error in an account line); the printed total is recorded.`,
+    );
+  return {
+    id: `biennium-${label}-adopted`,
+    stage: "adopted",
+    stageLabel: ed.stageLabel,
+    columnLabel: column,
+    totals: [
+      {
+        measure: "spending",
+        scope: "all_funds",
+        basisKey: BIENNIUM_BASIS_KEY,
+        basis: bienniumBasis(label),
+        value: total,
+      },
+    ],
+    tables: [
+      {
+        id: "all-funds-by-section",
+        measure: "spending",
+        scope: "all_funds",
+        dimension: "department",
+        basisKey: BIENNIUM_BASIS_KEY,
+        precision: 1,
+        title,
+        total,
+        lines,
+      },
+    ],
+    notes,
+  };
+}
+
 /** The page of a document whose text holds `quote` (whitespace collapsed). */
 function pageOf(ctx: PlaceContext, docId: string, quote: string): number {
   const { pages } = bill(ctx, docId);
@@ -722,6 +913,7 @@ function events(ctx: PlaceContext, b: Biennium): BudgetEvent[] {
 
 function cycle(ctx: PlaceContext, b: Biennium): CycleDraft {
   const [fy1, fy2] = b.years;
+  const biennium = bienniumSnapshot(ctx, b);
   return {
     cycle: b.cycle,
     cycleLabel: `Fiscal years ${fy1} and ${fy2}, the ${fy1 - 1}-${fy2} biennium (July 1, ${fy1 - 1} to June 30, ${fy2})`,
@@ -733,9 +925,10 @@ function cycle(ctx: PlaceContext, b: Biennium): CycleDraft {
       snapshot(ctx, b, "adopted", fy1),
       snapshot(ctx, b, "adopted", fy2),
     ],
+    biennium: { label: `${fy1 - 1}-${String(fy2).slice(2)}`, snapshots: [biennium] },
     notes: [
       `Proposed: the Governor's budget bill as introduced (${b.bill}). Adopted: the enacted session law (${b.adopted.edition}). Both are read from the Legislature's own copies at lawfilesext.leg.wa.gov.`,
-      "Only the General Fund—State is appropriated by fiscal year. The bill's other accounts, and each section's TOTAL APPROPRIATION, are two-year figures and are not recorded as a fiscal year's budget.",
+      "Only the General Fund—State is appropriated by fiscal year. The bill's other accounts, and each section's TOTAL APPROPRIATION, are two-year figures and are not recorded as a fiscal year's budget; the enacted act's TOTAL APPROPRIATION lines are recorded as the cycle's two-year figures (biennium), all accounts together.",
       ...b.notes,
     ],
   };
