@@ -38,9 +38,6 @@
 //   appropriations by budget code; total requirements are printed only per budget code in the
 //   section books, with no statewide table.
 // - Proposed positions: the Governor's tables print the change in positions, not the total.
-// - Proposed spending by agency for 2023-25, 2025-27 and 2026-27: those books print Table 3 and
-//   Table 5 sideways, and the second reading (pdfplumber) cannot read them; see AGENCY_TABLES_READ
-//   and docs/budgets-requests.md. Their General Fund figures are recorded by function (Table 2/4).
 // - The even-year adjustments (the Governor's 2022 and 2024 recommended adjustments, S.L. 2022-74,
 //   the 2024 adjustment acts) and later supplemental acts: they amend the adopted budget, which is
 //   recorded as the biennial act enacted it.
@@ -700,14 +697,19 @@ const JCCRS = {
 } satisfies Record<string, JccrSpec>;
 
 /**
- * The Governor's books whose Table 3 and Table 5 the second reading (pdfplumber,
- * lib/pdf_numbers.py) can confirm. In the 2023-25, 2025-27 and 2026-27 books those tables are
- * printed sideways on a portrait page, and pdfplumber returns each printed line as a column of
- * characters in reverse ("549,165,049,21" for 12,940,561,945), so no figure on them can be
- * confirmed and the tables are left out (docs/budgets-requests.md, North Carolina). The function
- * tables (Table 2 and Table 4) carry those years' General Fund figures.
+ * The Governor's books whose Table 3 and Table 5 (General Fund by budget code) are read. In the
+ * 2023-25, 2025-27 and 2026-27 books those tables are printed sideways on a portrait page;
+ * pdfplumber returns each printed line with its characters reversed ("549,165,049,21" for
+ * 12,940,561,945), and lib/pdf_numbers.py reads such lines a second time, reversed, so the second
+ * reading confirms their figures (docs/budgets-requests.md, North Carolina, resolved). Every book
+ * is read.
  */
-const AGENCY_TABLES_READ: ReadonlySet<string> = new Set([REC_2021.id]);
+const AGENCY_TABLES_READ: ReadonlySet<string> = new Set([
+  REC_2021.id,
+  REC_2023.id,
+  REC_2025.id,
+  REC_2026.id,
+]);
 
 // ---- stage from the edition ----
 
