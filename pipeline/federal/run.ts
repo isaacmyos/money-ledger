@@ -1,0 +1,260 @@
+// Refresh the federal overview data from Treasury Fiscal Data (MTS, MSPD) and Census.
+// Usage: npx tsx pipeline/federal/run.ts [--offline]
+// Idempotent: unchanged upstream responses produce byte-identical files and manifest.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import type { Source } from "../../schema/types.ts";
+import {
+  buildPlace,
+  buildPlaceFile,
+  buildYear,
+  buildYtdYear,
+  mspdSourceId,
+  mtsSourceId,
+} from "./build.ts";
+import {
+  CENSUS_2019_URL,
+  CENSUS_2025_URL,
+  FEDERAL_DIR,
+  FIRST_FISCAL_YEAR,
+  MANIFEST_FILE,
+  MSPD_DATASET_PAGE,
+  MTS_DATASET_PAGE,
+  PLACE_FILE,
+  RAW_CACHE_DIR,
+  TERMS,
+} from "./config.ts";
+import { type FetchContext, parseApiPage, recordedGet } from "./fetcher.ts";
+import { loadManifest, saveManifest } from "./manifest.ts";
+import { parseCensusNational, parseDebtHeldByPublic, parseTable1, parseTable9 } from "./parse.ts";
+import {
+  MSPD_T1,
+  MTS_T9,
+  fiscalMonthsThrough,
+  fiscalYearEnd,
+  fiscalYearOf,
+  latestRecordDateUrl,
+  monthLabel,
+  mspdUrl,
+  sameMonthLastYear,
+  table1Url,
+  table9Url,
+} from "./requests.ts";
+import type { FunctionsFile, SummaryFile, SummaryYear, YtdFile } from "./types.ts";
+
+function writeIfChanged(path: string, content: string): void {
+  if (existsSync(path) && readFileSync(path, "utf8") === content) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+}
+
+const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+
+async function main(): Promise<void> {
+  const ctx: FetchContext = {
+    manifest: loadManifest(MANIFEST_FILE),
+    cacheDir: RAW_CACHE_DIR,
+    today: new Date().toISOString().slice(0, 10),
+    offline: process.argv.includes("--offline"),
+  };
+  const rows = async (url: string, label: string, partial = false) =>
+    parseApiPage((await recordedGet(ctx, url, label)).body, url, partial).data;
+  const sources: Source[] = [];
+  const addSource = (
+    id: string,
+    name: string,
+    dataset: string,
+    url: string,
+    coversYear: number,
+  ): void => {
+    const entry = ctx.manifest.get(url);
+    if (!entry) throw new Error(`No manifest entry for ${url}`);
+    sources.push({
+      id,
+      name,
+      dataset,
+      url,
+      coversYear,
+      retrieved: entry.retrieved,
+      sha256: entry.sha256,
+      terms: TERMS,
+    });
+  };
+
+  const latestMts = (await rows(latestRecordDateUrl(MTS_T9), "MTS latest record date", true))[0]
+    ?.record_date;
+  const latestMspd = (await rows(latestRecordDateUrl(MSPD_T1), "MSPD latest record date", true))[0]
+    ?.record_date;
+  if (!latestMts || !latestMspd) throw new Error("Could not find the latest record dates");
+  const currentFiscalYear = fiscalYearOf(latestMts);
+  const lastCompleteYear = fiscalYearOf(latestMts) - (latestMts.slice(5, 7) === "09" ? 0 : 1);
+
+  const records = [];
+  const functionFiles: FunctionsFile[] = [];
+  const summaryYears: SummaryYear[] = [];
+  const population = new Map<number, number>(
+    [
+      ...parseCensusNational(
+        (
+          await recordedGet(
+            ctx,
+            CENSUS_2019_URL,
+            "Census population estimates, vintage 2019, national",
+          )
+        ).body,
+      ),
+    ].filter(([year]) => year < 2020),
+  );
+  for (const [year, count] of parseCensusNational(
+    (await recordedGet(ctx, CENSUS_2025_URL, "Census population estimates, vintage 2025, national"))
+      .body,
+  )) {
+    if (year >= 2020) population.set(year, count);
+  }
+  addSource(
+    "census-popest-2019",
+    "US Census Bureau, Population Estimates Program",
+    "National totals, vintage 2019 (NST-EST2019-ALLDATA), July 1 estimates for 2015-2019",
+    CENSUS_2019_URL,
+    2019,
+  );
+  addSource(
+    "census-popest-2025",
+    "US Census Bureau, Population Estimates Program",
+    "National totals, vintage 2025 (NST-EST2025-ALLDATA), July 1 estimates for 2020-2025",
+    CENSUS_2025_URL,
+    2025,
+  );
+
+  for (let fiscalYear = FIRST_FISCAL_YEAR; fiscalYear <= lastCompleteYear; fiscalYear++) {
+    const end = fiscalYearEnd(fiscalYear);
+    const t9Url = table9Url(end);
+    const table9 = parseTable9(
+      await rows(
+        t9Url,
+        `MTS Table 9, September ${fiscalYear} report (full fiscal year ${fiscalYear})`,
+      ),
+    );
+    const table1 = parseTable1(
+      await rows(table1Url(end), `MTS Table 1, September ${fiscalYear} report`),
+    );
+    const yearTotals = table1.get(fiscalYear);
+    if (
+      !yearTotals ||
+      yearTotals.yearToDate.receiptsCents !== table9.receiptsTotal.fytdCents ||
+      yearTotals.yearToDate.outlaysCents !== table9.outlaysTotal.fytdCents
+    ) {
+      throw new Error(`FY${fiscalYear}: MTS Table 1 and Table 9 disagree on totals`);
+    }
+    const debtUrl = mspdUrl(end);
+    const debt = parseDebtHeldByPublic(
+      await rows(debtUrl, `MSPD Table 1, September ${fiscalYear}`),
+    );
+
+    const { record, functions } = buildYear({ fiscalYear, table9, debt });
+    records.push(record);
+    functionFiles.push(functions);
+    summaryYears.push({
+      fiscalYear,
+      receipts: functions.totalReceipts.amount,
+      outlays: functions.totalOutlays.amount,
+      balance: functions.totalReceipts.amount - functions.totalOutlays.amount,
+      debtHeldByPublic: { asOf: debt.recordDate, amount: debt.dollars },
+      population: population.get(fiscalYear) ?? null,
+    });
+    addSource(
+      mtsSourceId(fiscalYear),
+      "US Treasury, Bureau of the Fiscal Service, Monthly Treasury Statement",
+      `Table 9. Summary of Receipts by Source, and Outlays by Function of the U.S. Government (September ${fiscalYear} report; dataset page ${MTS_DATASET_PAGE})`,
+      t9Url,
+      fiscalYear,
+    );
+    addSource(
+      mspdSourceId(fiscalYear),
+      "US Treasury, Bureau of the Fiscal Service, Monthly Statement of the Public Debt",
+      `Table 1. Summary of Treasury Securities Outstanding, September ${fiscalYear} (dataset page ${MSPD_DATASET_PAGE})`,
+      debtUrl,
+      fiscalYear,
+    );
+  }
+
+  const populationByYear = Object.fromEntries(
+    summaryYears
+      .filter((year) => year.population !== null)
+      .map((year) => [String(year.fiscalYear), year.population as number]),
+  );
+
+  const latestDebt = parseDebtHeldByPublic(
+    await rows(mspdUrl(latestMspd), `MSPD Table 1, latest (${latestMspd})`),
+  );
+  const summary: SummaryFile = {
+    basis: "treasury_mts",
+    outlaysBasis: "net",
+    years: summaryYears,
+    latestDebtHeldByPublic: { asOf: latestDebt.recordDate, amount: latestDebt.dollars },
+    notes: [
+      "Outlays are net outlays, matching the official budget totals. Balance is receipts minus outlays, so a negative number is a deficit.",
+      "Debt is held by the public at the stated date (Monthly Statement of the Public Debt); it excludes what the government owes its own trust funds.",
+      "Population is the Census Bureau's July 1 estimate within the fiscal year (July 1 falls inside October-September). The series switches from vintage 2019 to vintage 2025 at 2020, so the step between 2019 and 2020 includes a revision to the Census base. A year with no estimate yet is null.",
+    ],
+  };
+
+  const latestT1 = parseTable1(
+    await rows(table1Url(latestMts), `MTS Table 1, latest (${latestMts})`),
+  );
+  const latestT9 = parseTable9(
+    await rows(table9Url(latestMts), `MTS Table 9, latest (${latestMts})`),
+  );
+  const yearAgoDate = sameMonthLastYear(latestMts);
+  const yearAgoT9 = parseTable9(
+    await rows(table9Url(yearAgoDate), `MTS Table 9, same month a year earlier (${yearAgoDate})`),
+  );
+  const calendarMonth = Number(latestMts.slice(5, 7));
+  const months = fiscalMonthsThrough(calendarMonth);
+  const currentT1 = latestT1.get(currentFiscalYear);
+  const priorT1 = latestT1.get(currentFiscalYear - 1);
+  const twoBackT1 = parseTable1(
+    await rows(table1Url(yearAgoDate), `MTS Table 1, same month a year earlier (${yearAgoDate})`),
+  ).get(currentFiscalYear - 2);
+  if (!currentT1 || !priorT1 || !twoBackT1)
+    throw new Error("MTS Table 1 does not cover the three fiscal years needed for year-over-year");
+
+  const ytd: YtdFile = {
+    basis: "treasury_mts",
+    outlaysBasis: "net",
+    currentFiscalYear,
+    dataThrough: latestMts,
+    dataThroughLabel: monthLabel(latestMts),
+    monthsReported: months.length,
+    years: [
+      buildYtdYear(currentT1, months, latestT9, "current"),
+      buildYtdYear(priorT1, months, latestT9, "prior"),
+      buildYtdYear(twoBackT1, months, yearAgoT9, "prior"),
+    ],
+    notes: [
+      `Data through ${monthLabel(latestMts)}: the first ${months.length} month(s) of fiscal year ${currentFiscalYear} (October start), with the same months of the two prior fiscal years for comparison.`,
+      "Outlays are net outlays. Monthly figures are what Treasury reported in the latest Monthly Treasury Statement and can be revised in later reports; the pipeline refreshes them each run.",
+      "Month-to-month swings are partly calendar effects: when the 1st of a month falls on a weekend, payments move into the previous month.",
+      "Balance is receipts minus outlays; negative is a deficit.",
+    ],
+  };
+  const place = buildPlace(populationByYear);
+  writeIfChanged(PLACE_FILE, json(buildPlaceFile(place, records)));
+  writeIfChanged(join(FEDERAL_DIR, "summary.json"), json(summary));
+  writeIfChanged(join(FEDERAL_DIR, "ytd.json"), json(ytd));
+  writeIfChanged(
+    join(FEDERAL_DIR, "sources.json"),
+    json(sources.sort((a, b) => a.id.localeCompare(b.id))),
+  );
+  for (const file of functionFiles)
+    writeIfChanged(join(FEDERAL_DIR, `functions-${file.fiscalYear}.json`), json(file));
+  saveManifest(MANIFEST_FILE, ctx.manifest);
+  console.log(
+    `Federal data written: FY${FIRST_FISCAL_YEAR}-FY${lastCompleteYear}, year to date through ${ytd.dataThroughLabel}.`,
+  );
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
