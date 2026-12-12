@@ -20,6 +20,30 @@
       "sourceId": "budgets-16-lfr-2025"
     },
     {
+      "id": "eb-2026-a",
+      "title": "FY 2026 Executive Budget, Section A: Budget Summary (Governor's Recommendation)",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2026/summary/section-a/Section-A.pdf",
+      "format": "pdf",
+      "sha256": "491263ec774796abee5ccf370647c4076f8aa7c14118c50e44c2b63439d23c86",
+      "bytes": 1152531,
+      "retrieved": "2026-12-12",
+      "pages": 48,
+      "sourceId": "budgets-16-eb-2026-a"
+    },
+    {
+      "id": "eb-2026-c",
+      "title": "FY 2026 Executive Budget, Section C: Statewide Summary Reports",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2026/summary/section-c/Agency-Summary-By-Fund.pdf",
+      "format": "pdf",
+      "sha256": "ca7331a76f5e89a0d6b5c5ec960e02182537cb7c80cd4bcd3ba4e2cd9d454658",
+      "bytes": 352443,
+      "retrieved": "2026-12-12",
+      "pages": 11,
+      "sourceId": "budgets-16-eb-2026-c"
+    },
+    {
       "id": "eb-2026-letter",
       "title": "Governor's Transmittal Letter, FY 2026 Executive Budget",
       "publisher": "Idaho Division of Financial Management (Office of the Governor)",
@@ -93,6 +117,2099 @@
   ],
   "snapshots": [
     {
+      "id": "fy2026-proposed",
+      "fiscalYear": 2026,
+      "stage": "proposed",
+      "stageLabel": "Governor's recommendation (Executive Budget)",
+      "role": "budget_year",
+      "columnLabel": "Agency Summary by Fund: FY 2026 Gov Rec",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended appropriation for the year of all funds (General, dedicated and federal; in FY 2022 also \"Other\"), by agency, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 14394820500,
+            "receipt": {
+              "doc": "eb-2026-c",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended General Fund appropriation for the year, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 5655324100,
+            "receipt": {
+              "doc": "eb-2026-c",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: General",
+              "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "dfm-gf-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Division of Financial Management's General Fund revenue forecast for the year, on which the Governor's recommendation is built, before the revenue changes he proposed. An estimate, not actual collections; the beginning balance and transfers are not included.",
+          "value": {
+            "amount": 5931717000,
+            "receipt": {
+              "doc": "eb-2026-a",
+              "page": 17,
+              "pageLabel": "printed page A-17",
+              "table": "FY 2026 General Fund Budget Summary, Governor's Recommendation",
+              "row": "FY26 Budgeted Revenue (5.6% growth)",
+              "column": "Governor's Recommendation: Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 14394820500,
+            "receipt": {
+              "doc": "eb-2026-c",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "senate",
+              "name": "Senate",
+              "original": "Senate",
+              "amount": 3149100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "100 - Senate: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "house-of-representatives",
+              "name": "House of Representatives",
+              "original": "House of Representatives",
+              "amount": 5361900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "101 - House of Representatives: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-services-office",
+              "name": "Legislative Services Office",
+              "original": "Legislative Services Office",
+              "amount": 11968300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "102 - Legislative Services Office: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-performance-evaluations",
+              "name": "Office of Performance Evaluations",
+              "original": "Office of Performance Evaluations",
+              "amount": 1144300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "104 - Office of Performance Evaluations: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 101461000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "110 - Judicial Branch: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 344500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "120 - Lieutenant Governor: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 6099100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "130 - Secretary of State: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-uniform-state-laws",
+              "name": "Commission on Uniform State Laws",
+              "original": "Commission on Uniform State Laws",
+              "amount": 62900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "131 - Commission on Uniform State Laws: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 40408900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "140 - State Controller: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 20466400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "150 - State Treasurer: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 35462300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "160 - Attorney General: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 48197000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "170 - Department of Education: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 50696000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "177 - Information Technology Services, Office of: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "workforce-development-council",
+              "name": "Workforce Development Council",
+              "original": "Workforce Development Council",
+              "amount": 84536800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "178 - Workforce Development Council: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "stem-action-center",
+              "name": "STEM Action Center",
+              "original": "STEM Action Center",
+              "amount": 6283400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "179 - STEM Action Center: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-financial-management",
+              "name": "Division of Financial Management",
+              "original": "Division of Financial Management",
+              "amount": 45160000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "180 - Division of Financial Management: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "executive-office-of-the-governor",
+              "name": "Executive Office of the Governor",
+              "original": "Executive Office of the Governor",
+              "amount": 5071900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "181 - Executive Office of the Governor: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "public-employee-retirement-system",
+              "name": "Public Employee Retirement System",
+              "original": "Public Employee Retirement System",
+              "amount": 14679100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "183 - Public Employee Retirement System: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-liquor-division",
+              "name": "State Liquor Division",
+              "original": "State Liquor Division",
+              "amount": 32584500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "185 - State Liquor Division: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-aging",
+              "name": "Commission on Aging",
+              "original": "Commission on Aging",
+              "amount": 17497300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "187 - Commission on Aging: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-for-the-blind-and-visually-impaired",
+              "name": "Commission for the Blind and Visually Impaired",
+              "original": "Commission for the Blind and Visually Impaired",
+              "amount": 6298100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "189 - Commission for the Blind and Visually Impaired: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "military-division",
+              "name": "Military Division",
+              "original": "Military Division",
+              "amount": 116090400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "190 - Military Division: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-human-resources",
+              "name": "Division of Human Resources",
+              "original": "Division of Human Resources",
+              "amount": 19313700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "194 - Division of Human Resources: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-species-conservation",
+              "name": "Office of Species Conservation",
+              "original": "Office of Species Conservation",
+              "amount": 20031200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "195 - Office of Species Conservation: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-the-arts",
+              "name": "Commission on the Arts",
+              "original": "Commission on the Arts",
+              "amount": 2334600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "196 - Commission on the Arts: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-wolf-depredation-control-board",
+              "name": "Idaho Wolf Depredation Control Board",
+              "original": "Idaho Wolf Depredation Control Board",
+              "amount": 392000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "197 - Idaho Wolf Depredation Control Board: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-drug-policy",
+              "name": "Office of Drug Policy",
+              "original": "Office of Drug Policy",
+              "amount": 4956400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "198 - Office of Drug Policy: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-energy-and-mineral-resources",
+              "name": "Office of Energy and Mineral Resources",
+              "original": "Office of Energy and Mineral Resources",
+              "amount": 37825200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "199 - Office of Energy and Mineral Resources: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 33563600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "200 - Department of Administration: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 55992800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "210 - Department of Agriculture: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "soil-and-water-conservation-commission",
+              "name": "Soil and Water Conservation Commission",
+              "original": "Soil and Water Conservation Commission",
+              "amount": 4183400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "215 - Soil and Water Conservation Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Department of Commerce",
+              "amount": 204150100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "220 - Department of Commerce: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-correction",
+              "name": "Department of Correction",
+              "original": "Department of Correction",
+              "amount": 400621700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "230 - Department of Correction: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-of-pardons-and-parole",
+              "name": "Commission of Pardons and Parole",
+              "original": "Commission of Pardons & Parole",
+              "amount": 4461300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "232 - Commission of Pardons & Parole: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Department of Labor",
+              "amount": 111739500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "240 - Department of Labor: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Department of Environmental Quality",
+              "amount": 246611400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "245 - Department of Environmental Quality: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-finance",
+              "name": "Department of Finance",
+              "original": "Department of Finance",
+              "amount": 11939700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "250 - Department of Finance: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-fish-and-game",
+              "name": "Department of Fish and Game",
+              "original": "Department of Fish and Game",
+              "amount": 162751500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "260 - Department of Fish and Game: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-health-and-welfare",
+              "name": "Department of Health and Welfare",
+              "original": "Department of Health and Welfare",
+              "amount": 6041142200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "270 - Department of Health and Welfare: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-insurance",
+              "name": "Department of Insurance",
+              "original": "Department of Insurance",
+              "amount": 12107800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "280 - Department of Insurance: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-juvenile-corrections",
+              "name": "Department of Juvenile Corrections",
+              "original": "Department of Juvenile Corrections",
+              "amount": 61237100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "285 - Department of Juvenile Corrections: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-transportation-department",
+              "name": "Idaho Transportation Department",
+              "original": "Idaho Transportation Department",
+              "amount": 1032709900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "290 - Idaho Transportation Department: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 22080400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "300 - Industrial Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-lands",
+              "name": "Department of Lands",
+              "original": "Department of Lands",
+              "amount": 82283300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "320 - Department of Lands: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "endowment-fund-investment-board",
+              "name": "Endowment Fund Investment Board",
+              "original": "Endowment Fund Investment Board",
+              "amount": 946000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "322 - Endowment Fund Investment Board: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-police",
+              "name": "Idaho State Police",
+              "original": "Idaho State Police",
+              "amount": 112763500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "330 - Idaho State Police: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "brand-inspection",
+              "name": "Brand Inspection",
+              "original": "Brand Inspection",
+              "amount": 4287600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "331 - Brand Inspection: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "racing-commission",
+              "name": "Racing Commission",
+              "original": "Racing Commission",
+              "amount": 494300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "332 - Racing Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-parks-and-recreation",
+              "name": "Department of Parks and Recreation",
+              "original": "Department of Parks and Recreation",
+              "amount": 57373800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "340 - Department of Parks and Recreation: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "board-of-tax-appeals",
+              "name": "Board of Tax Appeals",
+              "original": "Board of Tax Appeals",
+              "amount": 713300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "351 - Board of Tax Appeals: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-tax-commission",
+              "name": "State Tax Commission",
+              "original": "State Tax Commission",
+              "amount": 55541700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "352 - State Tax Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-water-resources",
+              "name": "Department of Water Resources",
+              "original": "Department of Water Resources",
+              "amount": 113548600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "360 - Department of Water Resources: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-occupational-and-professional-licenses",
+              "name": "Division of Occupational and Professional Licenses",
+              "original": "Division of Occupational and Professional Licenses",
+              "amount": 37164300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "427 - Division of Occupational and Professional Licenses: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-public-defender",
+              "name": "Office of the State Public Defender",
+              "original": "Office of the State Public Defender",
+              "amount": 88564900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "438 - Office of the State Public Defender: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-lottery",
+              "name": "State Lottery",
+              "original": "State Lottery",
+              "amount": 8709600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "440 - State Lottery: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-hispanic-affairs",
+              "name": "Commission on Hispanic Affairs",
+              "original": "Commission on Hispanic Affairs",
+              "amount": 546500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "441 - Commission on Hispanic Affairs: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-appellate-public-defender",
+              "name": "Office of the State Appellate Public Defender",
+              "original": "Office of the State Appellate Public Defender",
+              "amount": 4403500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "443 - Office of the State Appellate Public Defender: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-veterans-services",
+              "name": "Division of Veterans Services",
+              "original": "Division of Veterans Services",
+              "amount": 65360600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "444 - Division of Veterans Services: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-administrative-hearings",
+              "name": "Office of Administrative Hearings",
+              "original": "Office of Administrative Hearings",
+              "amount": 1646700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "460 - Office of Administrative Hearings: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-health-and-social-services-ombudsman",
+              "name": "Office of Health and Social Services Ombudsman",
+              "original": "Office of Health and Social Services Ombudsman",
+              "amount": 518200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "470 - Office of Health and Social Services Ombudsman: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 3326567700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "500 - Public School Support: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-board-of-education",
+              "name": "Office of the State Board of Education",
+              "original": "Office of the State Board of Education",
+              "amount": 72438800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "501 - Office of the State Board of Education: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-career-technical-education",
+              "name": "Division of Career Technical Education",
+              "original": "Division of Career Technical Education",
+              "amount": 111113400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "503 - Division of Career Technical Education: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 68343400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "505 - Community Colleges: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 747305900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "510 - College and Universities: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "ag-research-university-of-idaho",
+              "name": "Ag Research: University of Idaho",
+              "original": "Ag Research: University of Idaho",
+              "amount": 40265100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "514 - Ag Research: University of Idaho: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 29820900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "515 - Health Education Programs: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 36651300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "516 - Special Programs: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 4439100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "520 - Idaho Public Television: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-commission-for-libraries",
+              "name": "Idaho Commission for Libraries",
+              "original": "Idaho Commission for Libraries",
+              "amount": 9511200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "521 - Idaho Commission for Libraries: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-historical-society",
+              "name": "Idaho State Historical Society",
+              "original": "Idaho State Historical Society",
+              "amount": 11400500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "522 - Idaho State Historical Society: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 26951500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "523 - Vocational Rehabilitation: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 747200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "525 - Charter School Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 7670900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "900 - Public Utilities Commission: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 696600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "905 - State Independent Living Council: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "permanent-building-fund",
+              "name": "Permanent Building Fund",
+              "original": "Permanent Building Fund",
+              "amount": 122861900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "990 - Permanent Building Fund: Total",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 5655324100,
+            "receipt": {
+              "doc": "eb-2026-c",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: General",
+              "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "senate",
+              "name": "Senate",
+              "original": "Senate",
+              "amount": 3149100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "100 - Senate: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "house-of-representatives",
+              "name": "House of Representatives",
+              "original": "House of Representatives",
+              "amount": 5361900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "101 - House of Representatives: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-services-office",
+              "name": "Legislative Services Office",
+              "original": "Legislative Services Office",
+              "amount": 9283500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "102 - Legislative Services Office: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-performance-evaluations",
+              "name": "Office of Performance Evaluations",
+              "original": "Office of Performance Evaluations",
+              "amount": 1144300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "104 - Office of Performance Evaluations: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 75687300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "110 - Judicial Branch: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 344500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "120 - Lieutenant Governor: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 6099100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "130 - Secretary of State: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-uniform-state-laws",
+              "name": "Commission on Uniform State Laws",
+              "original": "Commission on Uniform State Laws",
+              "amount": 62900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Agency Summary by Fund",
+                "row": "131 - Commission on Uniform State Laws: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 24366200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "140 - State Controller: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 1714000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "150 - State Treasurer: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 32708500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "160 - Attorney General: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 11946200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "170 - Department of Education: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 15296700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "177 - Information Technology Services, Office of: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "stem-action-center",
+              "name": "STEM Action Center",
+              "original": "STEM Action Center",
+              "amount": 3353500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Agency Summary by Fund",
+                "row": "179 - STEM Action Center: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-financial-management",
+              "name": "Division of Financial Management",
+              "original": "Division of Financial Management",
+              "amount": 2370800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "180 - Division of Financial Management: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "executive-office-of-the-governor",
+              "name": "Executive Office of the Governor",
+              "original": "Executive Office of the Governor",
+              "amount": 3071900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "181 - Executive Office of the Governor: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-aging",
+              "name": "Commission on Aging",
+              "original": "Commission on Aging",
+              "amount": 6501100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "187 - Commission on Aging: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-for-the-blind-and-visually-impaired",
+              "name": "Commission for the Blind and Visually Impaired",
+              "original": "Commission for the Blind and Visually Impaired",
+              "amount": 1831200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "189 - Commission for the Blind and Visually Impaired: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "military-division",
+              "name": "Military Division",
+              "original": "Military Division",
+              "amount": 9375400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Agency Summary by Fund",
+                "row": "190 - Military Division: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-species-conservation",
+              "name": "Office of Species Conservation",
+              "original": "Office of Species Conservation",
+              "amount": 1833200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "195 - Office of Species Conservation: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-the-arts",
+              "name": "Commission on the Arts",
+              "original": "Commission on the Arts",
+              "amount": 990500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "196 - Commission on the Arts: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-wolf-depredation-control-board",
+              "name": "Idaho Wolf Depredation Control Board",
+              "original": "Idaho Wolf Depredation Control Board",
+              "amount": 392000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "197 - Idaho Wolf Depredation Control Board: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-drug-policy",
+              "name": "Office of Drug Policy",
+              "original": "Office of Drug Policy",
+              "amount": 399700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "198 - Office of Drug Policy: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-energy-and-mineral-resources",
+              "name": "Office of Energy and Mineral Resources",
+              "original": "Office of Energy and Mineral Resources",
+              "amount": 481100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "199 - Office of Energy and Mineral Resources: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 2991000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "200 - Department of Administration: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 15635900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Agency Summary by Fund",
+                "row": "210 - Department of Agriculture: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "soil-and-water-conservation-commission",
+              "name": "Soil and Water Conservation Commission",
+              "original": "Soil and Water Conservation Commission",
+              "amount": 3739400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "215 - Soil and Water Conservation Commission: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Department of Commerce",
+              "amount": 6088400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "220 - Department of Commerce: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-correction",
+              "name": "Department of Correction",
+              "original": "Department of Correction",
+              "amount": 352510200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "230 - Department of Correction: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-of-pardons-and-parole",
+              "name": "Commission of Pardons and Parole",
+              "original": "Commission of Pardons & Parole",
+              "amount": 4390600,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "232 - Commission of Pardons & Parole: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Department of Labor",
+              "amount": 634200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "240 - Department of Labor: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Department of Environmental Quality",
+              "amount": 29646000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Agency Summary by Fund",
+                "row": "245 - Department of Environmental Quality: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-health-and-welfare",
+              "name": "Department of Health and Welfare",
+              "original": "Department of Health and Welfare",
+              "amount": 1232951800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "270 - Department of Health and Welfare: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-juvenile-corrections",
+              "name": "Department of Juvenile Corrections",
+              "original": "Department of Juvenile Corrections",
+              "amount": 51681300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "285 - Department of Juvenile Corrections: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 294000,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "300 - Industrial Commission: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-lands",
+              "name": "Department of Lands",
+              "original": "Department of Lands",
+              "amount": 13247100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 6,
+                "pageLabel": "printed page 6",
+                "table": "Agency Summary by Fund",
+                "row": "320 - Department of Lands: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-police",
+              "name": "Idaho State Police",
+              "original": "Idaho State Police",
+              "amount": 71868800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "330 - Idaho State Police: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-parks-and-recreation",
+              "name": "Department of Parks and Recreation",
+              "original": "Department of Parks and Recreation",
+              "amount": 4243200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "340 - Department of Parks and Recreation: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "board-of-tax-appeals",
+              "name": "Board of Tax Appeals",
+              "original": "Board of Tax Appeals",
+              "amount": 713300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "351 - Board of Tax Appeals: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-tax-commission",
+              "name": "State Tax Commission",
+              "original": "State Tax Commission",
+              "amount": 45675300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 7,
+                "pageLabel": "printed page 7",
+                "table": "Agency Summary by Fund",
+                "row": "352 - State Tax Commission: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-water-resources",
+              "name": "Department of Water Resources",
+              "original": "Department of Water Resources",
+              "amount": 55693200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "360 - Department of Water Resources: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-public-defender",
+              "name": "Office of the State Public Defender",
+              "original": "Office of the State Public Defender",
+              "amount": 13733900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "438 - Office of the State Public Defender: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-hispanic-affairs",
+              "name": "Commission on Hispanic Affairs",
+              "original": "Commission on Hispanic Affairs",
+              "amount": 288800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "441 - Commission on Hispanic Affairs: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-appellate-public-defender",
+              "name": "Office of the State Appellate Public Defender",
+              "original": "Office of the State Appellate Public Defender",
+              "amount": 4403500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "443 - Office of the State Appellate Public Defender: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-veterans-services",
+              "name": "Division of Veterans Services",
+              "original": "Division of Veterans Services",
+              "amount": 1815400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 8,
+                "pageLabel": "printed page 8",
+                "table": "Agency Summary by Fund",
+                "row": "444 - Division of Veterans Services: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-administrative-hearings",
+              "name": "Office of Administrative Hearings",
+              "original": "Office of Administrative Hearings",
+              "amount": 1646700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "460 - Office of Administrative Hearings: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-health-and-social-services-ombudsman",
+              "name": "Office of Health and Social Services Ombudsman",
+              "original": "Office of Health and Social Services Ombudsman",
+              "amount": 518200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "470 - Office of Health and Social Services Ombudsman: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 2788847800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "500 - Public School Support: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-board-of-education",
+              "name": "Office of the State Board of Education",
+              "original": "Office of the State Board of Education",
+              "amount": 62892300,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "501 - Office of the State Board of Education: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-career-technical-education",
+              "name": "Division of Career Technical Education",
+              "original": "Division of Career Technical Education",
+              "amount": 93324700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "503 - Division of Career Technical Education: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 67543400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "505 - Community Colleges: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 389254900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "510 - College and Universities: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "ag-research-university-of-idaho",
+              "name": "Ag Research: University of Idaho",
+              "original": "Ag Research: University of Idaho",
+              "amount": 40265100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Agency Summary by Fund",
+                "row": "514 - Ag Research: University of Idaho: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 29431200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "515 - Health Education Programs: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 31902400,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "516 - Special Programs: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 3437800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "520 - Idaho Public Television: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-commission-for-libraries",
+              "name": "Idaho Commission for Libraries",
+              "original": "Idaho Commission for Libraries",
+              "amount": 4979200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "521 - Idaho Commission for Libraries: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-historical-society",
+              "name": "Idaho State Historical Society",
+              "original": "Idaho State Historical Society",
+              "amount": 5335200,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "522 - Idaho State Historical Society: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 5439800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "523 - Vocational Rehabilitation: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 200800,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 10,
+                "pageLabel": "printed page 10",
+                "table": "Agency Summary by Fund",
+                "row": "525 - Charter School Commission: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 294700,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "905 - State Independent Living Council: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 14394820500,
+            "receipt": {
+              "doc": "eb-2026-c",
+              "page": 11,
+              "pageLabel": "printed page 11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 5655324100,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: General",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "dedicated",
+              "name": "Dedicated",
+              "original": "Dedicated",
+              "amount": 3141467500,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: Dedicated",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 5598028900,
+              "receipt": {
+                "doc": "eb-2026-c",
+                "page": 11,
+                "pageLabel": "printed page 11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: Federal",
+                "column": "Agency Summary by Fund: FY 2026 Gov Rec"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Spending: the Executive Budget's Section C, \"Agency Summary by Fund\", column \"FY 2026 Gov Rec\" (the Governor's recommendation), 77 agencies.",
+        "Budgeted revenue estimate (FY 2026 General Fund Budget Summary): the row \"FY26 Budgeted Revenue (5.6% growth)\" of the Governor's General Fund budget summary (Executive Budget, Section A, PDF page 17)."
+      ]
+    },
+    {
       "id": "fy2026-adopted",
       "fiscalYear": 2026,
       "stage": "adopted",
@@ -148,6 +2265,23 @@
               "table": "FY 2026 Appropriation by Fund Source by Agency",
               "row": "Statewide Total",
               "column": "FY 2026 Appropriation by Fund Source by Agency: FTP"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "basis": "Budgeted revenue estimate: General Fund revenue for the year as the Joint Finance-Appropriations Committee set the budget, the January executive forecast the Economic Outlook and Revenue Assessment Committee recommended, adjusted for the session's legislation affecting General Fund revenue (\"With Law Changes\"). An estimate, not actual collections; beginning balances and transfers are not included.",
+          "value": {
+            "amount": 5929118200,
+            "receipt": {
+              "doc": "lfr-2025",
+              "page": 29,
+              "pageLabel": "printed page 23 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2026 With Law Changes"
             }
           }
         }
@@ -1968,11 +4102,57 @@
         "The Legislative Services Office's record of the budget as enacted: the 2025 Legislative Fiscal Report's \"FY 2026 Appropriation by Fund Source by Agency\" (PDF page 39). Idaho enacts its budget as about a hundred appropriation bills, one or more per agency; this table adds each agency's bills for the year.",
         "Vetoes: LSO's 2025 Sine Die Report lists S 1023a (vetoed) and a line-item veto in H 482, which struck a fiscal year 2025 transfer to the Governor's Emergency Fund; neither changed an FY 2026 appropriation, so nothing is subtracted.",
         "Authorized FTP are the position caps the appropriation bills set (\"Authorized positions (cap)\"), not filled positions.",
-        "Budgeted revenue is printed in the report's \"General Fund Revenue Collections and Estimates\" (PDF page 29, column \"FY 2026 With Law Changes\") and is recorded once the column's stage alias is approved (docs/budgets-requests.md)."
+        "Budgeted revenue estimate (General Fund Revenue Collections and Estimates): the column \"FY 2026 With Law Changes\" under \"Revenue Estimates\"; the report notes that its \"Revenue forecast numbers have been adjusted for rounding\".",
+        "The revenue sources the report prints for FY 2026 add up to $5,929,118,399, not its printed total of $5,929,118,200, so only the printed total is recorded, not the table by source."
       ]
     }
   ],
   "checks": [
+    {
+      "id": "sum-fy2026-proposed-all-funds-by-agency",
+      "description": "fy2026-proposed: the 76 lines of \"Agency Summary by Fund\" add up to its stated total of 14,394,820,500 (within the book's rounding, 38.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-all-funds-by-agency",
+      "description": "fy2026-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-general-fund-by-agency",
+      "description": "fy2026-proposed: the 61 lines of \"Agency Summary by Fund\" add up to its stated total of 5,655,324,100 (within the book's rounding, 31)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-general-fund-by-agency",
+      "description": "fy2026-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-all-funds-by-fund-type",
+      "description": "fy2026-proposed: the 3 lines of \"Agency Summary by Fund\" add up to its stated total of 14,394,820,500 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-all-funds-by-fund-type",
+      "description": "fy2026-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-proposed-spending",
+      "description": "fy2026-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-proposed",
+      "description": "fy2026-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-proposed",
+      "description": "fy2026-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
     {
       "id": "sum-fy2026-adopted-all-funds-by-agency",
       "description": "fy2026-adopted: the 43 lines of \"FY 2026 Appropriation by Fund Source by Agency\" add up to its stated total of 14,101,577,200 (within the book's rounding, 22)",
@@ -2045,7 +4225,6 @@
     }
   ],
   "notes": [
-    "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation).",
-    "No proposed snapshot yet: the Governor's recommended spending is printed in the Executive Budget's Section C, \"Agency Summary by Fund\" (column \"FY 2026 Gov Rec\"), and is recorded, with the General Fund revenue estimate in Section A's FY 2026 General Fund Budget Summary ($5,931,717,000), once the column's stage alias is approved (docs/budgets-requests.md, Idaho)."
+    "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation)."
   ]
 }

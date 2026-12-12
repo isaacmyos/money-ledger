@@ -15,6 +15,7 @@ import {
   splitRow,
 } from "../../pipeline/budgets/id/readers.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 
 function ctxOf(pages: Record<string, string[]>): PlaceContext {
   return {
@@ -193,7 +194,23 @@ describe("folios and column labels", () => {
     expect(ebFolio(fy2025, "a", 5)).toBe("printed page 5");
   });
 
-  it("records the requested alias columns with their table titles", () => {
+  it("reads the approved aliases' columns as their stage, and no other column", () => {
+    expect(aliasStage(govRecColumn(2027))).toBe("proposed");
+    expect(aliasStage(lfrRevenueColumn(2027))).toBe("adopted");
+    for (const other of ["Approp", "Actual", "Estimate", "Request"]) {
+      expect(aliasStage(`Agency Summary by Fund: FY 2027 ${other}`)).toBeNull();
+      expect(
+        aliasStage(`General Fund Revenue Collections and Estimates: FY 2027 ${other}`),
+      ).toBeNull();
+    }
+    expect(
+      aliasStage("General Fund Revenue Collections and Estimates: FY 2027 January Forecast"),
+    ).toBeNull();
+    expect(aliasStage("FY 2027 Gov Rec")).toBeNull();
+    expect(aliasStage("FY 2027 With Law Changes")).toBeNull();
+  });
+
+  it("records the alias columns with their table titles", () => {
     expect(govRecColumn(2027)).toBe("Agency Summary by Fund: FY 2027 Gov Rec");
     expect(lfrRevenueColumn(2027)).toBe(
       "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes",

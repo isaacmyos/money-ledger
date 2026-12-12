@@ -12,8 +12,8 @@
 // statewide total). Columns are recorded as "<table title>: <header>"; the title says the figures
 // are the year's appropriation. Revenue: the LFR's "General Fund Revenue Collections and
 // Estimates", the forecast "With Law Changes" JFAC set the budget on, recorded as "Budgeted
-// revenue estimate (...)" under the lead's ruling, once its column alias is approved (requested in
-// docs/budgets-requests.md; until then it is not built, see LFR_REVENUE_READY).
+// revenue estimate (...)" under the lead's ruling, through the column alias the lead approved on
+// 2026-12-12 (./aliases.ts; LFR_REVENUE_READY).
 //
 // Vetoes (the lead's clarification from Nebraska): the LFR records each budget as it became law.
 // An appropriation bill the Governor vetoed is not in it (2022: S 1400, the Office of Information
@@ -23,12 +23,12 @@
 // LSO's Sine Die Report, and `vetoChecks` confirms the two cases above on the printed pages.
 //
 // Proposed: the Division of Financial Management's (DFM) Executive Budget for the year (the
-// Governor's recommendation). Recorded now: the General Fund revenue the Governor's budget is
-// built on, from Section A's "FY <year> General Fund Budget Summary" (headed "Governor's
-// Recommendation"). Section C's "Agency Summary by Fund" (each agency's "FY <year> Gov Rec" by
-// fund type, and the statewide totals) is read only once an alias for its "Gov Rec" column is
-// approved (requested in docs/budgets-requests.md, see GOV_REC_READY): "Gov Rec" is DFM's
-// shorthand for the Governor's recommendation, and the general stage words do not read it.
+// Governor's recommendation): Section C's "Agency Summary by Fund" (each agency's "FY <year> Gov
+// Rec" by fund type, and the statewide totals), read through the alias the lead approved on
+// 2026-12-12 (./aliases.ts; GOV_REC_READY): "Gov Rec" is DFM's shorthand for the Governor's
+// recommendation, which the general stage words do not read. With it, the General Fund revenue
+// the Governor's budget is built on, from Section A's "FY <year> General Fund Budget Summary"
+// (headed "Governor's Recommendation").
 //
 // Not used: LSO's Legislative Budget Book (JFAC's pre-session reference; it restates the
 // Governor's recommendation but is not his document) and Idaho Fiscal Facts (a pocket summary of
@@ -69,8 +69,8 @@ const DFM_FILES =
   "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget";
 
 // ---------------------------------------------------------------------------------------------
-// Stage aliases requested from the lead (docs/budgets-requests.md, Idaho). Nothing below is built
-// until the alias is approved and declared in pipeline/budgets/id/aliases.ts.
+// Stage aliases the lead approved (docs/budgets-requests.md, Idaho), declared in ./aliases.ts.
+// What they cover is built only while the alias reads the column as its stage.
 
 /** Section C's Governor's recommendation column, recorded with its table's title. */
 export const govRecColumn = (fy: number) => `Agency Summary by Fund: FY ${fy} Gov Rec`;

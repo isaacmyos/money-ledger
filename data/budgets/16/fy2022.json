@@ -18,10 +18,1483 @@
       "retrieved": "2026-12-12",
       "pages": 458,
       "sourceId": "budgets-16-lfr-2021"
+    },
+    {
+      "id": "eb-2022-a",
+      "title": "FY 2022 Executive Budget, Section A: Budget Summary (Governor's Recommendation)",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2022/summary/section-a/FY-2022-Governors-Recommendation.pdf",
+      "format": "pdf",
+      "sha256": "866b31b942ffb1f0d092e4e86afe2bfbaed3a4fbb56dfbe6c6153fb91b0cf0e4",
+      "bytes": 303270,
+      "retrieved": "2026-12-12",
+      "pages": 8,
+      "sourceId": "budgets-16-eb-2022-a"
+    },
+    {
+      "id": "eb-2022-c",
+      "title": "FY 2022 Executive Budget, Section C: Statewide Summary Reports",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2022/summary/section-c/Agency-Summaries-by-Fund.pdf",
+      "format": "pdf",
+      "sha256": "99763048cc869dae3728a353a0ccd85aef28eb7f5a86ef93833224e8340730cd",
+      "bytes": 132069,
+      "retrieved": "2026-12-12",
+      "pages": 7,
+      "sourceId": "budgets-16-eb-2022-c"
     }
   ],
   "events": [],
   "snapshots": [
+    {
+      "id": "fy2022-proposed",
+      "fiscalYear": 2022,
+      "stage": "proposed",
+      "stageLabel": "Governor's recommendation (Executive Budget)",
+      "role": "budget_year",
+      "columnLabel": "Agency Summary by Fund: FY 2022 Gov Rec",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended appropriation for the year of all funds (General, dedicated and federal; in FY 2022 also \"Other\"), by agency, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 10468298800,
+            "receipt": {
+              "doc": "eb-2022-c",
+              "page": 7,
+              "pageLabel": "printed page C-7",
+              "table": "Agency Summary by Fund",
+              "row": "STATEWIDE TOTALS: Total",
+              "column": "Agency Summary by Fund: FY 2022 Gov Rec",
+              "derived": {
+                "method": "Governor's proposed all-funds total = the sum of the 4 statewide fund-type lines the report prints (General, Dedicated, Federal, Other); the statewide Total line is cut off in the PDF",
+                "inputs": [
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: General",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Dedicated",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Federal",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Other",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended General Fund appropriation for the year, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 4215129100,
+            "receipt": {
+              "doc": "eb-2022-c",
+              "page": 7,
+              "pageLabel": "printed page C-7",
+              "table": "Agency Summary by Fund",
+              "row": "STATEWIDE TOTALS: General",
+              "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "dfm-gf-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Division of Financial Management's General Fund revenue forecast for the year, on which the Governor's recommendation is built, before the revenue changes he proposed. An estimate, not actual collections; the beginning balance and transfers are not included.",
+          "value": {
+            "amount": 4401589600,
+            "receipt": {
+              "doc": "eb-2022-a",
+              "page": 1,
+              "pageLabel": "printed page A-18",
+              "table": "FY 2022 General Fund Budget Summary, Governor's Recommendation",
+              "row": "FY 2022 General Fund Revenue (3.5% Weighted Avg.)",
+              "column": "Governor's Recommendation: Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 10468298800,
+            "receipt": {
+              "doc": "eb-2022-c",
+              "page": 7,
+              "pageLabel": "printed page C-7",
+              "table": "Agency Summary by Fund",
+              "row": "STATEWIDE TOTALS: Total",
+              "column": "Agency Summary by Fund: FY 2022 Gov Rec",
+              "derived": {
+                "method": "Governor's proposed all-funds total = the sum of the 4 statewide fund-type lines the report prints (General, Dedicated, Federal, Other); the statewide Total line is cut off in the PDF",
+                "inputs": [
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: General",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Dedicated",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Federal",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Other",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "public-schools",
+              "name": "Public Schools",
+              "original": "Public Schools",
+              "amount": 2846092900,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Public Schools: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "agr-research-extension",
+              "name": "Agr. Research/Extension",
+              "original": "Agr. Research/Extension",
+              "amount": 38644600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Agr. Research/Extension: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "career-technical-educ-division-of",
+              "name": "Career Technical Educ., Division of",
+              "original": "Career Technical Educ., Division of",
+              "amount": 81141000,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Career Technical Educ., Division of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College & Universities",
+              "amount": 623090500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "College & Universities: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 152326600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Community Colleges: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "educ-office-of-state-board",
+              "name": "Educ., Office of State Board",
+              "original": "Educ., Office of State Board",
+              "amount": 32471300,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Educ., Office of State Board: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "health-educ-programs",
+              "name": "Health Educ. Programs",
+              "original": "Health Educ. Programs",
+              "amount": 23517200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Health Educ. Programs: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "public-broadcasting",
+              "name": "Public Broadcasting",
+              "original": "Public Broadcasting",
+              "amount": 9492400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Public Broadcasting: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 33622500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Special Programs: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "super-of-public-instruction",
+              "name": "Super. of Public Instruction",
+              "original": "Super. of Public Instruction",
+              "amount": 39532300,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Super. of Public Instruction: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehab",
+              "name": "Vocational Rehab.",
+              "original": "Vocational Rehab.",
+              "amount": 28416400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Vocational Rehab.: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "catastrophic-health-care",
+              "name": "Catastrophic Health Care",
+              "original": "Catastrophic Health Care",
+              "amount": 11000600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Catastrophic Health Care: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "health-and-welfare-dept-of",
+              "name": "Health and Welfare, Dept. of",
+              "original": "Health & Welfare, Dept. of",
+              "amount": 4184578300,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Health & Welfare, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "public-health-districts",
+              "name": "Public Health Districts",
+              "original": "Public Health Districts",
+              "amount": 63780600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Public Health Districts: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 721400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "State Independent Living Council: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "correction-dept-of",
+              "name": "Correction, Dept. of",
+              "original": "Correction, Dept. of",
+              "amount": 324506300,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Correction, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 76139900,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Judicial Branch: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "juvenile-corrections-dept-of",
+              "name": "Juvenile Corrections, Dept. of",
+              "original": "Juvenile Corrections, Dept. of",
+              "amount": 53708800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Juvenile Corrections, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "police-idaho-state",
+              "name": "Police, Idaho State",
+              "original": "Police, Idaho State",
+              "amount": 89471400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Police, Idaho State: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "environmental-quality-dept-of",
+              "name": "Environmental Quality, Dept. of",
+              "original": "Environmental Quality, Dept. of",
+              "amount": 69755800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Environmental Quality, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "fish-and-game-dept-of",
+              "name": "Fish and Game, Dept. of",
+              "original": "Fish & Game, Dept. of",
+              "amount": 128178600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Fish & Game, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "lands-dept-of",
+              "name": "Lands, Dept. of",
+              "original": "Lands, Dept. of",
+              "amount": 67282700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Lands, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "parks-and-rec-dept-of",
+              "name": "Parks and Rec., Dept. of",
+              "original": "Parks & Rec., Dept. of",
+              "amount": 49295000,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Parks & Rec., Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "water-resources-dept-of",
+              "name": "Water Resources, Dept. of",
+              "original": "Water Resources, Dept. of",
+              "amount": 26656900,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Water Resources, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "agriculture-dept-of",
+              "name": "Agriculture, Dept. of",
+              "original": "Agriculture, Dept. of",
+              "amount": 49845700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Agriculture, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "commerce-dept-of",
+              "name": "Commerce, Dept. of",
+              "original": "Commerce, Dept. of",
+              "amount": 37597400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Commerce, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "finance-dept-of",
+              "name": "Finance, Dept. of",
+              "original": "Finance, Dept. of",
+              "amount": 9093500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Finance, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 22392100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Industrial Commission: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "insurance-dept-of",
+              "name": "Insurance, Dept. of",
+              "original": "Insurance, Dept. of",
+              "amount": 10067700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Insurance, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "labor-dept-of",
+              "name": "Labor, Dept. of",
+              "original": "Labor, Dept. of",
+              "amount": 100414500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Labor, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "public-util-comm",
+              "name": "Public Util. Comm.",
+              "original": "Public Util. Comm.",
+              "amount": 6741400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Public Util. Comm.: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "self-governing-agencies",
+              "name": "Self-Governing Agencies",
+              "original": "Self-Governing Agencies",
+              "amount": 117475700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Self-Governing Agencies: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "transportation-dept",
+              "name": "Transportation Dept.",
+              "original": "Transportation Dept.",
+              "amount": 667454800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Transportation Dept.: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "administration-dept-of",
+              "name": "Administration, Dept. of",
+              "original": "Administration, Dept. of",
+              "amount": 46218400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Administration, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "capital-budget",
+              "name": "Capital Budget",
+              "original": "Capital Budget",
+              "amount": 28035800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Capital Budget: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 27587800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Attorney General: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "controller-state",
+              "name": "Controller, State",
+              "original": "Controller, State",
+              "amount": 21880800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Controller, State: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "governor-office-of-the",
+              "name": "Governor, Office of the",
+              "original": "Governor, Office of the",
+              "amount": 4305500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Governor, Office of the: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "governor-executive-office",
+              "name": "Governor, Executive Office",
+              "original": "Governor, Executive Office",
+              "amount": 194076100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Governor, Executive Office: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 16351400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Legislative Branch: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 183100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Lieutenant Governor: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "rev-and-tax-dept-of",
+              "name": "Rev and Tax, Dept. of",
+              "original": "Rev & Tax, Dept. of",
+              "amount": 47179700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Rev & Tax, Dept. of: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 3615700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "Secretary of State: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "treasurer-state",
+              "name": "Treasurer, State",
+              "original": "Treasurer, State",
+              "amount": 4357700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "Treasurer, State: Total",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 4215129100,
+            "receipt": {
+              "doc": "eb-2022-c",
+              "page": 7,
+              "pageLabel": "printed page C-7",
+              "table": "Agency Summary by Fund",
+              "row": "STATEWIDE TOTALS: General",
+              "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-schools",
+              "name": "Public Schools",
+              "original": "Public Schools",
+              "amount": 2059066000,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Public Schools: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "agr-research-extension",
+              "name": "Agr. Research/Extension",
+              "original": "Agr. Research/Extension",
+              "amount": 32695100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Agr. Research/Extension: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "career-technical-educ-division-of",
+              "name": "Career Technical Educ., Division of",
+              "original": "Career Technical Educ., Division of",
+              "amount": 68384900,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Career Technical Educ., Division of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College & Universities",
+              "amount": 315209200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "College & Universities: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 50799600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Community Colleges: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "educ-office-of-state-board",
+              "name": "Educ., Office of State Board",
+              "original": "Educ., Office of State Board",
+              "amount": 8680700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Educ., Office of State Board: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "health-educ-programs",
+              "name": "Health Educ. Programs",
+              "original": "Health Educ. Programs",
+              "amount": 23166800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "Health Educ. Programs: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "public-broadcasting",
+              "name": "Public Broadcasting",
+              "original": "Public Broadcasting",
+              "amount": 2719200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Public Broadcasting: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 26516700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Special Programs: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "super-of-public-instruction",
+              "name": "Super. of Public Instruction",
+              "original": "Super. of Public Instruction",
+              "amount": 12768100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Super. of Public Instruction: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehab",
+              "name": "Vocational Rehab.",
+              "original": "Vocational Rehab.",
+              "amount": 8202200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Vocational Rehab.: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "catastrophic-health-care",
+              "name": "Catastrophic Health Care",
+              "original": "Catastrophic Health Care",
+              "amount": 8500600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Catastrophic Health Care: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "health-and-welfare-dept-of",
+              "name": "Health and Welfare, Dept. of",
+              "original": "Health & Welfare, Dept. of",
+              "amount": 946957500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Health & Welfare, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "public-health-districts",
+              "name": "Public Health Districts",
+              "original": "Public Health Districts",
+              "amount": 9881600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "Public Health Districts: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 228200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "State Independent Living Council: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "correction-dept-of",
+              "name": "Correction, Dept. of",
+              "original": "Correction, Dept. of",
+              "amount": 283102800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Correction, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 52282700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Judicial Branch: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "juvenile-corrections-dept-of",
+              "name": "Juvenile Corrections, Dept. of",
+              "original": "Juvenile Corrections, Dept. of",
+              "amount": 43396700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Juvenile Corrections, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "police-idaho-state",
+              "name": "Police, Idaho State",
+              "original": "Police, Idaho State",
+              "amount": 34325300,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Police, Idaho State: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "environmental-quality-dept-of",
+              "name": "Environmental Quality, Dept. of",
+              "original": "Environmental Quality, Dept. of",
+              "amount": 22388500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "Environmental Quality, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "lands-dept-of",
+              "name": "Lands, Dept. of",
+              "original": "Lands, Dept. of",
+              "amount": 7485000,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Lands, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "parks-and-rec-dept-of",
+              "name": "Parks and Rec., Dept. of",
+              "original": "Parks & Rec., Dept. of",
+              "amount": 3488600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Parks & Rec., Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "water-resources-dept-of",
+              "name": "Water Resources, Dept. of",
+              "original": "Water Resources, Dept. of",
+              "amount": 19564800,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Water Resources, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "agriculture-dept-of",
+              "name": "Agriculture, Dept. of",
+              "original": "Agriculture, Dept. of",
+              "amount": 14702400,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Agriculture, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "commerce-dept-of",
+              "name": "Commerce, Dept. of",
+              "original": "Commerce, Dept. of",
+              "amount": 6036200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Commerce, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 294000,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "Industrial Commission: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "labor-dept-of",
+              "name": "Labor, Dept. of",
+              "original": "Labor, Dept. of",
+              "amount": 538100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Labor, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "self-governing-agencies",
+              "name": "Self-Governing Agencies",
+              "original": "Self-Governing Agencies",
+              "amount": 24421700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Self-Governing Agencies: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "administration-dept-of",
+              "name": "Administration, Dept. of",
+              "original": "Administration, Dept. of",
+              "amount": 6364200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "Administration, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 25526600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Attorney General: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "controller-state",
+              "name": "Controller, State",
+              "original": "Controller, State",
+              "amount": 13696600,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Controller, State: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "governor-office-of-the",
+              "name": "Governor, Office of the",
+              "original": "Governor, Office of the",
+              "amount": 2305500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Governor, Office of the: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "governor-executive-office",
+              "name": "Governor, Executive Office",
+              "original": "Governor, Executive Office",
+              "amount": 23415100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Governor, Executive Office: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-branch",
+              "name": "Legislative Branch",
+              "original": "Legislative Branch",
+              "amount": 14064700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Legislative Branch: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 183100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Lieutenant Governor: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "rev-and-tax-dept-of",
+              "name": "Rev and Tax, Dept. of",
+              "original": "Rev & Tax, Dept. of",
+              "amount": 38699200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "Rev & Tax, Dept. of: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 3615700,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "Secretary of State: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "treasurer-state",
+              "name": "Treasurer, State",
+              "original": "Treasurer, State",
+              "amount": 1455200,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "Treasurer, State: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 10468298800,
+            "receipt": {
+              "doc": "eb-2022-c",
+              "page": 7,
+              "pageLabel": "printed page C-7",
+              "table": "Agency Summary by Fund",
+              "row": "STATEWIDE TOTALS: Total",
+              "column": "Agency Summary by Fund: FY 2022 Gov Rec",
+              "derived": {
+                "method": "Governor's proposed all-funds total = the sum of the 4 statewide fund-type lines the report prints (General, Dedicated, Federal, Other); the statewide Total line is cut off in the PDF",
+                "inputs": [
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: General",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Dedicated",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Federal",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  },
+                  {
+                    "doc": "eb-2022-c",
+                    "page": 7,
+                    "pageLabel": "printed page C-7",
+                    "table": "Agency Summary by Fund",
+                    "row": "STATEWIDE TOTALS: Other",
+                    "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+                  }
+                ]
+              }
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 4215129100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "STATEWIDE TOTALS: General",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "dedicated",
+              "name": "Dedicated",
+              "original": "Dedicated",
+              "amount": 1104820100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "STATEWIDE TOTALS: Dedicated",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 3770544500,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "STATEWIDE TOTALS: Federal",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            },
+            {
+              "key": "other",
+              "name": "Other",
+              "original": "Other",
+              "amount": 1377805100,
+              "receipt": {
+                "doc": "eb-2022-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "STATEWIDE TOTALS: Other",
+                "column": "Agency Summary by Fund: FY 2022 Gov Rec"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The report's statewide Total line is cut off where the PDF's column ends, so the all-funds total is the sum of the statewide fund-type lines it prints.",
+        "Spending: the Executive Budget's Section C, \"Agency Summary by Fund\", column \"FY 2022 Gov Rec\" (the Governor's recommendation), 44 agencies.",
+        "Budgeted revenue estimate (FY 2022 General Fund Budget Summary): the row \"FY 2022 General Fund Revenue (3.5% Weighted Avg.)\" of the Governor's General Fund budget summary (Executive Budget, Section A, PDF page 1)."
+      ]
+    },
     {
       "id": "fy2022-adopted",
       "fiscalYear": 2022,
@@ -78,6 +1551,23 @@
               "table": "FY 2022 Appropriation by Fund Source by Agency",
               "row": "Statewide Total",
               "column": "FY 2022 Appropriation by Fund Source by Agency: FTP"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "basis": "Budgeted revenue estimate: General Fund revenue for the year as the Joint Finance-Appropriations Committee set the budget, the January executive forecast the Economic Outlook and Revenue Assessment Committee recommended, adjusted for the session's legislation affecting General Fund revenue (\"With Law Changes\"). An estimate, not actual collections; beginning balances and transfers are not included.",
+          "value": {
+            "amount": 4254420400,
+            "receipt": {
+              "doc": "lfr-2021",
+              "page": 36,
+              "pageLabel": "printed page 29 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
             }
           }
         }
@@ -1906,17 +3396,308 @@
               }
             }
           ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Collections and Estimates)",
+          "total": {
+            "amount": 4254420400,
+            "receipt": {
+              "doc": "lfr-2021",
+              "page": 36,
+              "pageLabel": "printed page 29 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 1916261400,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Individual Income Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "corporate-income-tax",
+              "name": "Corporate Income Tax",
+              "original": "Corporate Income Tax",
+              "amount": 244889300,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Corporate Income Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "sales-tax",
+              "name": "Sales Tax",
+              "original": "Sales Tax",
+              "amount": 1905997600,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Sales Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "cigarette-tax",
+              "name": "Cigarette Tax",
+              "original": "Cigarette Tax",
+              "amount": 9524200,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Cigarette Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 13782400,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Tobacco Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 2009700,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Beer Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "wine-tax",
+              "name": "Wine Tax",
+              "original": "Wine Tax",
+              "amount": 5355600,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Wine Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "liquor-transfer",
+              "name": "Liquor Transfer",
+              "original": "Liquor Transfer",
+              "amount": 42188800,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Liquor Transfer",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "kilowatt-hour-tax",
+              "name": "Kilowatt Hour Tax",
+              "original": "Kilowatt Hour Tax",
+              "amount": 2100000,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Kilowatt Hour Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "mine-license-tax",
+              "name": "Mine License Tax",
+              "original": "Mine License Tax",
+              "amount": 100000,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Mine License Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 1412000,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "State Treasurer",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 7411600,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Judicial Branch",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "insurance-premium-tax",
+              "name": "Insurance Premium Tax",
+              "original": "Insurance Premium Tax",
+              "amount": 69486200,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Insurance Premium Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 5200000,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Secretary of State",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "unclaimed-property",
+              "name": "Unclaimed Property",
+              "original": "Unclaimed Property",
+              "amount": 13500000,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Unclaimed Property",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            },
+            {
+              "key": "other-dept-transfers",
+              "name": "Other/Dept. Transfers",
+              "original": "Other/Dept. Transfers",
+              "amount": 15201600,
+              "receipt": {
+                "doc": "lfr-2021",
+                "page": 36,
+                "pageLabel": "printed page 29 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Other/Dept. Transfers",
+                "column": "General Fund Revenue Collections and Estimates: FY 2022 With Law Changes"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Legislative Services Office's record of the budget as enacted: the 2021 Legislative Fiscal Report's \"FY 2022 Appropriation by Fund Source by Agency\" (PDF page 42). Idaho enacts its budget as about a hundred appropriation bills, one or more per agency; this table adds each agency's bills for the year.",
         "Vetoes: LSO's 2021 Sine Die Report lists four vetoed bills (H 135aaS, H 214, S 1136aa,aaH, S 1150aaH), none an appropriation bill; nothing is subtracted.",
         "Authorized FTP are the position caps the appropriation bills set (\"Authorized positions (cap)\"), not filled positions.",
-        "Budgeted revenue is printed in the report's \"General Fund Revenue Collections and Estimates\" (PDF page 36, column \"FY 2022 With Law Changes\") and is recorded once the column's stage alias is approved (docs/budgets-requests.md)."
+        "Budgeted revenue estimate (General Fund Revenue Collections and Estimates): the column \"FY 2022 With Law Changes\" under \"Revenue Estimates\"; the report notes that its \"Revenue forecast numbers have been adjusted for rounding\"."
       ]
     }
   ],
   "checks": [
+    {
+      "id": "sum-fy2022-proposed-all-funds-by-agency",
+      "description": "fy2022-proposed: the 44 lines of \"Agency Summary by Fund\" add up to its stated total of 10,468,298,800 (within the book's rounding, 22.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-all-funds-by-agency",
+      "description": "fy2022-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-fund-by-agency",
+      "description": "fy2022-proposed: the 38 lines of \"Agency Summary by Fund\" add up to its stated total of 4,215,129,100 (within the book's rounding, 19.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-fund-by-agency",
+      "description": "fy2022-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-all-funds-by-fund-type",
+      "description": "fy2022-proposed: the 4 lines of \"Agency Summary by Fund\" add up to its stated total of 10,468,298,800 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-all-funds-by-fund-type",
+      "description": "fy2022-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-proposed-spending",
+      "description": "fy2022-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-proposed",
+      "description": "fy2022-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-proposed",
+      "description": "fy2022-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
     {
       "id": "sum-fy2022-adopted-all-funds-by-agency",
       "description": "fy2022-adopted: the 44 lines of \"FY 2022 Appropriation by Fund Source by Agency\" add up to its stated total of 11,271,460,100 (within the book's rounding, 22.5)",
@@ -1958,6 +3739,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2022-adopted-general-fund-revenue-by-source",
+      "description": "fy2022-adopted: the 16 lines of \"Budgeted revenue estimate (General Fund Revenue Collections and Estimates)\" add up to its stated total of 4,254,420,400 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-fund-revenue-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (General Fund Revenue Collections and Estimates)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2022-adopted-spending",
       "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -1991,7 +3782,6 @@
   "notes": [
     "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation).",
     "The Division of Financial Management posts no transmittal letter for the FY 2022 Executive Budget, so the date the Governor presented it is not recorded.",
-    "The 2021 session paused on May 12, 2021 and adjourned sine die on November 17, 2021 (LSO's 2021 Sine Die Report), long after the FY 2022 appropriation bills became law, so no adoption date is recorded.",
-    "No proposed snapshot yet: the Governor's recommended spending is printed in the Executive Budget's Section C, \"Agency Summary by Fund\" (column \"FY 2022 Gov Rec\"), and is recorded, with the General Fund revenue estimate in Section A's FY 2022 General Fund Budget Summary ($4,401,589,600), once the column's stage alias is approved (docs/budgets-requests.md, Idaho)."
+    "The 2021 session paused on May 12, 2021 and adjourned sine die on November 17, 2021 (LSO's 2021 Sine Die Report), long after the FY 2022 appropriation bills became law, so no adoption date is recorded."
   ]
 }

@@ -150,6 +150,23 @@
               "column": "FY 2025 Appropriation by Fund Source by Agency: FTP"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "basis": "Budgeted revenue estimate: General Fund revenue for the year as the Joint Finance-Appropriations Committee set the budget, the January executive forecast the Economic Outlook and Revenue Assessment Committee recommended, adjusted for the session's legislation affecting General Fund revenue (\"With Law Changes\"). An estimate, not actual collections; beginning balances and transfers are not included.",
+          "value": {
+            "amount": 5814542100,
+            "receipt": {
+              "doc": "lfr-2024",
+              "page": 24,
+              "pageLabel": "printed page 19 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2025 With Law Changes"
+            }
+          }
         }
       ],
       "tables": [
@@ -1968,7 +1985,8 @@
         "The Legislative Services Office's record of the budget as enacted: the 2024 Legislative Fiscal Report's \"FY 2025 Appropriation by Fund Source by Agency\" (PDF page 38). Idaho enacts its budget as about a hundred appropriation bills, one or more per agency; this table adds each agency's bills for the year.",
         "Vetoes: LSO's 2024 Sine Die Report lists two vetoed bills (S 1314a, S 1323), neither an appropriation bill; nothing is subtracted.",
         "Authorized FTP are the position caps the appropriation bills set (\"Authorized positions (cap)\"), not filled positions.",
-        "Budgeted revenue is printed in the report's \"General Fund Revenue Collections and Estimates\" (PDF page 24, column \"FY 2025 With Law Changes\") and is recorded once the column's stage alias is approved (docs/budgets-requests.md)."
+        "Budgeted revenue estimate (General Fund Revenue Collections and Estimates): the column \"FY 2025 With Law Changes\" under \"Revenue Estimates\"; the report notes that its \"Revenue forecast numbers have been adjusted for rounding\".",
+        "The revenue sources the report prints for FY 2025 add up to $5,814,542,300, not its printed total of $5,814,542,100, so only the printed total is recorded, not the table by source."
       ]
     }
   ],
@@ -2046,6 +2064,6 @@
   ],
   "notes": [
     "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation).",
-    "No proposed snapshot yet: the Governor's recommended spending is printed in the Executive Budget's Section C, \"Agency Summary by Fund\" (column \"FY 2025 Gov Rec\"), and is recorded, with the General Fund revenue estimate in Section A's FY 2025 General Fund Budget Summary ($5,698,242,000), once the column's stage alias is approved (docs/budgets-requests.md, Idaho)."
+    "No proposed snapshot: The Executive Budget's Section C, \"Agency Summary by Fund\", is not read for FY 2025: its fund lines do not add up to the agency's Total line for 3 agencies (Department of Agriculture (fund lines 19,891,000, Total 67,447,400); Division of Veterans Services (fund lines 74,853,500, Total 105,298,500); College and Universities (fund lines 336,337,300, Total 699,476,700))."
   ]
 }

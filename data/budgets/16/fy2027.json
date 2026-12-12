@@ -20,6 +20,30 @@
       "sourceId": "budgets-16-lfr-2026"
     },
     {
+      "id": "eb-2027-a",
+      "title": "FY 2027 Executive Budget, Section A: Budget Summary (Governor's Recommendation)",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2027/summary/section-a/Section-a.pdf",
+      "format": "pdf",
+      "sha256": "30ac18cd23fc8c10a67f9af7d688a4dee70c3cbbe7e5b9511ed07ad83604b1ff",
+      "bytes": 1048113,
+      "retrieved": "2026-12-12",
+      "pages": 45,
+      "sourceId": "budgets-16-eb-2027-a"
+    },
+    {
+      "id": "eb-2027-c",
+      "title": "FY 2027 Executive Budget, Section C: Statewide Summary Reports",
+      "publisher": "Idaho Division of Financial Management (Office of the Governor)",
+      "url": "https://files.dfm.idaho.gov/dfm-main-website/wp-content/uploads/publications/exec/budget/fy2027/summary/section-c/section-c.pdf",
+      "format": "pdf",
+      "sha256": "83740b4a362b6a3a5c52f7923c481400d3b1c40b127199ac8d1d60fc86fb2f38",
+      "bytes": 570356,
+      "retrieved": "2026-12-12",
+      "pages": 18,
+      "sourceId": "budgets-16-eb-2027-c"
+    },
+    {
       "id": "eb-2027-letter",
       "title": "Governor's Transmittal Letter, FY 2027 Executive Budget",
       "publisher": "Idaho Division of Financial Management (Office of the Governor)",
@@ -93,6 +117,2071 @@
   ],
   "snapshots": [
     {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Governor's recommendation (Executive Budget)",
+      "role": "budget_year",
+      "columnLabel": "Agency Summary by Fund: FY 2027 Gov Rec",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended appropriation for the year of all funds (General, dedicated and federal; in FY 2022 also \"Other\"), by agency, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 14437733800,
+            "receipt": {
+              "doc": "eb-2027-c",
+              "page": 11,
+              "pageLabel": "printed page C-11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dfm-gov-rec",
+          "basis": "The Governor's recommended General Fund appropriation for the year, as the Executive Budget's Agency Summary by Fund prints it (\"Gov Rec\").",
+          "value": {
+            "amount": 5631918100,
+            "receipt": {
+              "doc": "eb-2027-c",
+              "page": 11,
+              "pageLabel": "printed page C-11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: General",
+              "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "dfm-gf-revenue-forecast",
+          "basis": "Budgeted revenue estimate: the Division of Financial Management's General Fund revenue forecast for the year, on which the Governor's recommendation is built, before the revenue changes he proposed. An estimate, not actual collections; the beginning balance and transfers are not included.",
+          "value": {
+            "amount": 5679246700,
+            "receipt": {
+              "doc": "eb-2027-a",
+              "page": 14,
+              "pageLabel": "printed page A-14",
+              "table": "FY 2027 General Fund Budget Summary, Governor's Recommendation",
+              "row": "FY 2027 General Fund Revenue",
+              "column": "Governor's Recommendation: Total"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 14437733800,
+            "receipt": {
+              "doc": "eb-2027-c",
+              "page": 11,
+              "pageLabel": "printed page C-11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "senate",
+              "name": "Senate",
+              "original": "Senate",
+              "amount": 3149100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "100 - Senate: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "house-of-representatives",
+              "name": "House of Representatives",
+              "original": "House of Representatives",
+              "amount": 5361900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "101 - House of Representatives: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-services-office",
+              "name": "Legislative Services Office",
+              "original": "Legislative Services Office",
+              "amount": 11784600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "102 - Legislative Services Office: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-performance-evaluations",
+              "name": "Office of Performance Evaluations",
+              "original": "Office of Performance Evaluations",
+              "amount": 1146200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "104 - Office of Performance Evaluations: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 104423500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "110 - Judicial Branch: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 309400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "120 - Lieutenant Governor: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 5944700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "130 - Secretary of State: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-uniform-state-laws",
+              "name": "Commission on Uniform State Laws",
+              "original": "Commission on Uniform State Laws",
+              "amount": 60500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "131 - Commission on Uniform State Laws: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 40052600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "140 - State Controller: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 5543300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "150 - State Treasurer: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 35487700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "160 - Attorney General: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 48428500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "170 - Department of Education: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 51805800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "177 - Information Technology Services, Office of: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "workforce-development-council",
+              "name": "Workforce Development Council",
+              "original": "Workforce Development Council",
+              "amount": 87593400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "178 - Workforce Development Council: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-financial-management",
+              "name": "Division of Financial Management",
+              "original": "Division of Financial Management",
+              "amount": 44891100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "180 - Division of Financial Management: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "executive-office-of-the-governor",
+              "name": "Executive Office of the Governor",
+              "original": "Executive Office of the Governor",
+              "amount": 4728200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "181 - Executive Office of the Governor: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "public-employee-retirement-system",
+              "name": "Public Employee Retirement System",
+              "original": "Public Employee Retirement System",
+              "amount": 13675700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "183 - Public Employee Retirement System: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-liquor-division",
+              "name": "State Liquor Division",
+              "original": "State Liquor Division",
+              "amount": 33290400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "185 - State Liquor Division: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-aging",
+              "name": "Commission on Aging",
+              "original": "Commission on Aging",
+              "amount": 16844400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "187 - Commission on Aging: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-for-the-blind-and-visually-impaired",
+              "name": "Commission for the Blind and Visually Impaired",
+              "original": "Commission for the Blind and Visually Impaired",
+              "amount": 6437100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "189 - Commission for the Blind and Visually Impaired: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "military-division",
+              "name": "Military Division",
+              "original": "Military Division",
+              "amount": 117013200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "190 - Military Division: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-human-resources",
+              "name": "Division of Human Resources",
+              "original": "Division of Human Resources",
+              "amount": 19620900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "194 - Division of Human Resources: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-species-conservation",
+              "name": "Office of Species Conservation",
+              "original": "Office of Species Conservation",
+              "amount": 23002700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "195 - Office of Species Conservation: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-the-arts",
+              "name": "Commission on the Arts",
+              "original": "Commission on the Arts",
+              "amount": 2300600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "196 - Commission on the Arts: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-wolf-depredation-control-board",
+              "name": "Idaho Wolf Depredation Control Board",
+              "original": "Idaho Wolf Depredation Control Board",
+              "amount": 380200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "197 - Idaho Wolf Depredation Control Board: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-drug-policy",
+              "name": "Office of Drug Policy",
+              "original": "Office of Drug Policy",
+              "amount": 4953100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "198 - Office of Drug Policy: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-energy-and-mineral-resources",
+              "name": "Office of Energy and Mineral Resources",
+              "original": "Office of Energy and Mineral Resources",
+              "amount": 12888200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "199 - Office of Energy and Mineral Resources: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 34777600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "200 - Department of Administration: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 55783600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "210 - Department of Agriculture: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "soil-and-water-conservation-commission",
+              "name": "Soil and Water Conservation Commission",
+              "original": "Soil and Water Conservation Commission",
+              "amount": 4165500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "215 - Soil and Water Conservation Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Department of Commerce",
+              "amount": 203807900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "220 - Department of Commerce: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-correction",
+              "name": "Department of Correction",
+              "original": "Department of Correction",
+              "amount": 431807800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "230 - Department of Correction: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-of-pardons-and-parole",
+              "name": "Commission of Pardons and Parole",
+              "original": "Commission of Pardons & Parole",
+              "amount": 4391700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "232 - Commission of Pardons & Parole: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Department of Labor",
+              "amount": 106231800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "240 - Department of Labor: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Department of Environmental Quality",
+              "amount": 98671700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "245 - Department of Environmental Quality: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-finance",
+              "name": "Department of Finance",
+              "original": "Department of Finance",
+              "amount": 11880300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "250 - Department of Finance: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-fish-and-game",
+              "name": "Department of Fish and Game",
+              "original": "Department of Fish and Game",
+              "amount": 173359000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "260 - Department of Fish and Game: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-health-and-welfare",
+              "name": "Department of Health and Welfare",
+              "original": "Department of Health and Welfare",
+              "amount": 6525344900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "270 - Department of Health and Welfare: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-insurance",
+              "name": "Department of Insurance",
+              "original": "Department of Insurance",
+              "amount": 12226100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "280 - Department of Insurance: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-juvenile-corrections",
+              "name": "Department of Juvenile Corrections",
+              "original": "Department of Juvenile Corrections",
+              "amount": 62253900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "285 - Department of Juvenile Corrections: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-transportation-department",
+              "name": "Idaho Transportation Department",
+              "original": "Idaho Transportation Department",
+              "amount": 1032669600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "290 - Idaho Transportation Department: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 22307100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "300 - Industrial Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-lands",
+              "name": "Department of Lands",
+              "original": "Department of Lands",
+              "amount": 78926300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "320 - Department of Lands: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "endowment-fund-investment-board",
+              "name": "Endowment Fund Investment Board",
+              "original": "Endowment Fund Investment Board",
+              "amount": 1023400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "322 - Endowment Fund Investment Board: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-police",
+              "name": "Idaho State Police",
+              "original": "Idaho State Police",
+              "amount": 124189200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "330 - Idaho State Police: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "brand-inspection",
+              "name": "Brand Inspection",
+              "original": "Brand Inspection",
+              "amount": 4405100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "331 - Brand Inspection: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "racing-commission",
+              "name": "Racing Commission",
+              "original": "Racing Commission",
+              "amount": 443100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "332 - Racing Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-parks-and-recreation",
+              "name": "Department of Parks and Recreation",
+              "original": "Department of Parks and Recreation",
+              "amount": 68732200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "340 - Department of Parks and Recreation: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "board-of-tax-appeals",
+              "name": "Board of Tax Appeals",
+              "original": "Board of Tax Appeals",
+              "amount": 670900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "351 - Board of Tax Appeals: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-tax-commission",
+              "name": "State Tax Commission",
+              "original": "State Tax Commission",
+              "amount": 56767400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "352 - State Tax Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-water-resources",
+              "name": "Department of Water Resources",
+              "original": "Department of Water Resources",
+              "amount": 112841000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "360 - Department of Water Resources: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-occupational-and-professional-licenses",
+              "name": "Division of Occupational and Professional Licenses",
+              "original": "Division of Occupational and Professional Licenses",
+              "amount": 37374100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "427 - Division of Occupational and Professional Licenses: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-public-defender",
+              "name": "Office of the State Public Defender",
+              "original": "Office of the State Public Defender",
+              "amount": 83101000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "438 - Office of the State Public Defender: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-lottery",
+              "name": "State Lottery",
+              "original": "State Lottery",
+              "amount": 8686600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "440 - State Lottery: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-hispanic-affairs",
+              "name": "Commission on Hispanic Affairs",
+              "original": "Commission on Hispanic Affairs",
+              "amount": 541200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "441 - Commission on Hispanic Affairs: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-appellate-public-defender",
+              "name": "Office of the State Appellate Public Defender",
+              "original": "Office of the State Appellate Public Defender",
+              "amount": 4281300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "443 - Office of the State Appellate Public Defender: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-veterans-services",
+              "name": "Division of Veterans Services",
+              "original": "Division of Veterans Services",
+              "amount": 66501100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "444 - Division of Veterans Services: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-administrative-hearings",
+              "name": "Office of Administrative Hearings",
+              "original": "Office of Administrative Hearings",
+              "amount": 1598900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "460 - Office of Administrative Hearings: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-health-and-social-services-ombudsman",
+              "name": "Office of Health and Social Services Ombudsman",
+              "original": "Office of Health and Social Services Ombudsman",
+              "amount": 460200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "470 - Office of Health and Social Services Ombudsman: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 3108958000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "500 - Public School Support: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-board-of-education",
+              "name": "Office of the State Board of Education",
+              "original": "Office of the State Board of Education",
+              "amount": 30980400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "501 - Office of the State Board of Education: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-career-technical-education",
+              "name": "Division of Career Technical Education",
+              "original": "Division of Career Technical Education",
+              "amount": 108585900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "503 - Division of Career Technical Education: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 68170100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "505 - Community Colleges: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 753290500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "510 - College and Universities: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "ag-research-university-of-idaho",
+              "name": "Ag Research: University of Idaho",
+              "original": "Ag Research: University of Idaho",
+              "amount": 39462400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "514 - Ag Research: University of Idaho: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 30477000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "515 - Health Education Programs: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 35610500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "516 - Special Programs: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 4047600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "520 - Idaho Public Television: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-commission-for-libraries",
+              "name": "Idaho Commission for Libraries",
+              "original": "Idaho Commission for Libraries",
+              "amount": 6879600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "521 - Idaho Commission for Libraries: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-historical-society",
+              "name": "Idaho State Historical Society",
+              "original": "Idaho State Historical Society",
+              "amount": 11316600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "522 - Idaho State Historical Society: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 26946700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "523 - Vocational Rehabilitation: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 748700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "525 - Charter School Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 7717500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "900 - Public Utilities Commission: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 696500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "905 - State Independent Living Council: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "permanent-building-fund",
+              "name": "Permanent Building Fund",
+              "original": "Permanent Building Fund",
+              "amount": 72507300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "990 - Permanent Building Fund: Total",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 5631918100,
+            "receipt": {
+              "doc": "eb-2027-c",
+              "page": 11,
+              "pageLabel": "printed page C-11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: General",
+              "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "senate",
+              "name": "Senate",
+              "original": "Senate",
+              "amount": 3149100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "100 - Senate: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "house-of-representatives",
+              "name": "House of Representatives",
+              "original": "House of Representatives",
+              "amount": 5361900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "101 - House of Representatives: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "legislative-services-office",
+              "name": "Legislative Services Office",
+              "original": "Legislative Services Office",
+              "amount": 9128800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "102 - Legislative Services Office: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-performance-evaluations",
+              "name": "Office of Performance Evaluations",
+              "original": "Office of Performance Evaluations",
+              "amount": 1146200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "104 - Office of Performance Evaluations: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 78642700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "110 - Judicial Branch: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "lieutenant-governor",
+              "name": "Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 309400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "120 - Lieutenant Governor: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 5944700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "130 - Secretary of State: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-uniform-state-laws",
+              "name": "Commission on Uniform State Laws",
+              "original": "Commission on Uniform State Laws",
+              "amount": 60500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 1,
+                "pageLabel": "printed page C-1",
+                "table": "Agency Summary by Fund",
+                "row": "131 - Commission on Uniform State Laws: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-controller",
+              "name": "State Controller",
+              "original": "State Controller",
+              "amount": 23805300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "140 - State Controller: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-treasurer",
+              "name": "State Treasurer",
+              "original": "State Treasurer",
+              "amount": 1726400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "150 - State Treasurer: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "attorney-general",
+              "name": "Attorney General",
+              "original": "Attorney General",
+              "amount": 32711300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "160 - Attorney General: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 11859300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "170 - Department of Education: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "information-technology-services-office-of",
+              "name": "Information Technology Services, Office of",
+              "original": "Information Technology Services, Office of",
+              "amount": 6429300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "177 - Information Technology Services, Office of: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "workforce-development-council",
+              "name": "Workforce Development Council",
+              "original": "Workforce Development Council",
+              "amount": 3007800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 2,
+                "pageLabel": "printed page C-2",
+                "table": "Agency Summary by Fund",
+                "row": "178 - Workforce Development Council: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-financial-management",
+              "name": "Division of Financial Management",
+              "original": "Division of Financial Management",
+              "amount": 2302600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "180 - Division of Financial Management: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "executive-office-of-the-governor",
+              "name": "Executive Office of the Governor",
+              "original": "Executive Office of the Governor",
+              "amount": 2728200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "181 - Executive Office of the Governor: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-aging",
+              "name": "Commission on Aging",
+              "original": "Commission on Aging",
+              "amount": 6319700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "187 - Commission on Aging: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-for-the-blind-and-visually-impaired",
+              "name": "Commission for the Blind and Visually Impaired",
+              "original": "Commission for the Blind and Visually Impaired",
+              "amount": 1773500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "189 - Commission for the Blind and Visually Impaired: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "military-division",
+              "name": "Military Division",
+              "original": "Military Division",
+              "amount": 9691400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 3,
+                "pageLabel": "printed page C-3",
+                "table": "Agency Summary by Fund",
+                "row": "190 - Military Division: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-species-conservation",
+              "name": "Office of Species Conservation",
+              "original": "Office of Species Conservation",
+              "amount": 1797500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "195 - Office of Species Conservation: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-the-arts",
+              "name": "Commission on the Arts",
+              "original": "Commission on the Arts",
+              "amount": 945500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "196 - Commission on the Arts: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-wolf-depredation-control-board",
+              "name": "Idaho Wolf Depredation Control Board",
+              "original": "Idaho Wolf Depredation Control Board",
+              "amount": 380200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "197 - Idaho Wolf Depredation Control Board: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-drug-policy",
+              "name": "Office of Drug Policy",
+              "original": "Office of Drug Policy",
+              "amount": 390700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "198 - Office of Drug Policy: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 2486300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "200 - Department of Administration: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 15351100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 4,
+                "pageLabel": "printed page C-4",
+                "table": "Agency Summary by Fund",
+                "row": "210 - Department of Agriculture: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "soil-and-water-conservation-commission",
+              "name": "Soil and Water Conservation Commission",
+              "original": "Soil and Water Conservation Commission",
+              "amount": 3630700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "215 - Soil and Water Conservation Commission: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-commerce",
+              "name": "Department of Commerce",
+              "original": "Department of Commerce",
+              "amount": 5736500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "220 - Department of Commerce: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-correction",
+              "name": "Department of Correction",
+              "original": "Department of Correction",
+              "amount": 388145200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "230 - Department of Correction: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-of-pardons-and-parole",
+              "name": "Commission of Pardons and Parole",
+              "original": "Commission of Pardons & Parole",
+              "amount": 4273700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "232 - Commission of Pardons & Parole: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Department of Labor",
+              "amount": 632900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "240 - Department of Labor: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-environmental-quality",
+              "name": "Department of Environmental Quality",
+              "original": "Department of Environmental Quality",
+              "amount": 29158100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 5,
+                "pageLabel": "printed page C-5",
+                "table": "Agency Summary by Fund",
+                "row": "245 - Department of Environmental Quality: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-health-and-welfare",
+              "name": "Department of Health and Welfare",
+              "original": "Department of Health and Welfare",
+              "amount": 1271364800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "270 - Department of Health and Welfare: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-juvenile-corrections",
+              "name": "Department of Juvenile Corrections",
+              "original": "Department of Juvenile Corrections",
+              "amount": 51805500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "285 - Department of Juvenile Corrections: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "industrial-commission",
+              "name": "Industrial Commission",
+              "original": "Industrial Commission",
+              "amount": 285200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "300 - Industrial Commission: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-lands",
+              "name": "Department of Lands",
+              "original": "Department of Lands",
+              "amount": 11414200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 6,
+                "pageLabel": "printed page C-6",
+                "table": "Agency Summary by Fund",
+                "row": "320 - Department of Lands: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-police",
+              "name": "Idaho State Police",
+              "original": "Idaho State Police",
+              "amount": 69200900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "330 - Idaho State Police: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-parks-and-recreation",
+              "name": "Department of Parks and Recreation",
+              "original": "Department of Parks and Recreation",
+              "amount": 4248200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "340 - Department of Parks and Recreation: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "board-of-tax-appeals",
+              "name": "Board of Tax Appeals",
+              "original": "Board of Tax Appeals",
+              "amount": 670900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "351 - Board of Tax Appeals: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-tax-commission",
+              "name": "State Tax Commission",
+              "original": "State Tax Commission",
+              "amount": 45181400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "352 - State Tax Commission: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "department-of-water-resources",
+              "name": "Department of Water Resources",
+              "original": "Department of Water Resources",
+              "amount": 54882600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 7,
+                "pageLabel": "printed page C-7",
+                "table": "Agency Summary by Fund",
+                "row": "360 - Department of Water Resources: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-public-defender",
+              "name": "Office of the State Public Defender",
+              "original": "Office of the State Public Defender",
+              "amount": 43940600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "438 - Office of the State Public Defender: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "commission-on-hispanic-affairs",
+              "name": "Commission on Hispanic Affairs",
+              "original": "Commission on Hispanic Affairs",
+              "amount": 283700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "441 - Commission on Hispanic Affairs: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-appellate-public-defender",
+              "name": "Office of the State Appellate Public Defender",
+              "original": "Office of the State Appellate Public Defender",
+              "amount": 4281300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "443 - Office of the State Appellate Public Defender: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-veterans-services",
+              "name": "Division of Veterans Services",
+              "original": "Division of Veterans Services",
+              "amount": 1777100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "444 - Division of Veterans Services: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-administrative-hearings",
+              "name": "Office of Administrative Hearings",
+              "original": "Office of Administrative Hearings",
+              "amount": 1598900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "460 - Office of Administrative Hearings: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-health-and-social-services-ombudsman",
+              "name": "Office of Health and Social Services Ombudsman",
+              "original": "Office of Health and Social Services Ombudsman",
+              "amount": 460200,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 8,
+                "pageLabel": "printed page C-8",
+                "table": "Agency Summary by Fund",
+                "row": "470 - Office of Health and Social Services Ombudsman: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "public-school-support",
+              "name": "Public School Support",
+              "original": "Public School Support",
+              "amount": 2734098800,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "500 - Public School Support: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "office-of-the-state-board-of-education",
+              "name": "Office of the State Board of Education",
+              "original": "Office of the State Board of Education",
+              "amount": 17575700,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "501 - Office of the State Board of Education: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "division-of-career-technical-education",
+              "name": "Division of Career Technical Education",
+              "original": "Division of Career Technical Education",
+              "amount": 90775400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "503 - Division of Career Technical Education: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "community-colleges",
+              "name": "Community Colleges",
+              "original": "Community Colleges",
+              "amount": 67370100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "505 - Community Colleges: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "college-and-universities",
+              "name": "College and Universities",
+              "original": "College and Universities",
+              "amount": 382721100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "510 - College and Universities: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "ag-research-university-of-idaho",
+              "name": "Ag Research: University of Idaho",
+              "original": "Ag Research: University of Idaho",
+              "amount": 39462400,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "514 - Ag Research: University of Idaho: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "health-education-programs",
+              "name": "Health Education Programs",
+              "original": "Health Education Programs",
+              "amount": 30055000,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 9,
+                "pageLabel": "printed page C-9",
+                "table": "Agency Summary by Fund",
+                "row": "515 - Health Education Programs: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "special-programs",
+              "name": "Special Programs",
+              "original": "Special Programs",
+              "amount": 30856600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "516 - Special Programs: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-public-television",
+              "name": "Idaho Public Television",
+              "original": "Idaho Public Television",
+              "amount": 3040600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "520 - Idaho Public Television: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-commission-for-libraries",
+              "name": "Idaho Commission for Libraries",
+              "original": "Idaho Commission for Libraries",
+              "amount": 4857900,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "521 - Idaho Commission for Libraries: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "idaho-state-historical-society",
+              "name": "Idaho State Historical Society",
+              "original": "Idaho State Historical Society",
+              "amount": 4839300,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "522 - Idaho State Historical Society: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "vocational-rehabilitation",
+              "name": "Vocational Rehabilitation",
+              "original": "Vocational Rehabilitation",
+              "amount": 5357100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "523 - Vocational Rehabilitation: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "charter-school-commission",
+              "name": "Charter School Commission",
+              "original": "Charter School Commission",
+              "amount": 196600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 10,
+                "pageLabel": "printed page C-10",
+                "table": "Agency Summary by Fund",
+                "row": "525 - Charter School Commission: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "state-independent-living-council",
+              "name": "State Independent Living Council",
+              "original": "State Independent Living Council",
+              "amount": 289500,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "905 - State Independent Living Council: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dfm-gov-rec",
+          "precision": 1,
+          "title": "Agency Summary by Fund",
+          "total": {
+            "amount": 14437733800,
+            "receipt": {
+              "doc": "eb-2027-c",
+              "page": 11,
+              "pageLabel": "printed page C-11",
+              "table": "Agency Summary by Fund",
+              "row": "Statewide Totals: Total",
+              "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 5631918100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: General",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "dedicated",
+              "name": "Dedicated",
+              "original": "Dedicated",
+              "amount": 3398464100,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: Dedicated",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 5407351600,
+              "receipt": {
+                "doc": "eb-2027-c",
+                "page": 11,
+                "pageLabel": "printed page C-11",
+                "table": "Agency Summary by Fund",
+                "row": "Statewide Totals: Federal",
+                "column": "Agency Summary by Fund: FY 2027 Gov Rec"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Spending: the Executive Budget's Section C, \"Agency Summary by Fund\", column \"FY 2027 Gov Rec\" (the Governor's recommendation), 76 agencies.",
+        "Budgeted revenue estimate (FY 2027 General Fund Budget Summary): the row \"FY 2027 General Fund Revenue\" of the Governor's General Fund budget summary (Executive Budget, Section A, PDF page 14)."
+      ]
+    },
+    {
       "id": "fy2027-adopted",
       "fiscalYear": 2027,
       "stage": "adopted",
@@ -148,6 +2237,23 @@
               "table": "FY 2027 Appropriation by Fund Source by Agency",
               "row": "Statewide Total",
               "column": "FY 2027 Appropriation by Fund Source by Agency: FTP"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "basis": "Budgeted revenue estimate: General Fund revenue for the year as the Joint Finance-Appropriations Committee set the budget, the January executive forecast the Economic Outlook and Revenue Assessment Committee recommended, adjusted for the session's legislation affecting General Fund revenue (\"With Law Changes\"). An estimate, not actual collections; beginning balances and transfers are not included.",
+          "value": {
+            "amount": 5639670000,
+            "receipt": {
+              "doc": "lfr-2026",
+              "page": 35,
+              "pageLabel": "printed page 27 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
             }
           }
         }
@@ -1962,17 +4068,280 @@
               }
             }
           ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "lfr-gf-revenue-with-law-changes",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Fund Revenue Collections and Estimates)",
+          "total": {
+            "amount": 5639670000,
+            "receipt": {
+              "doc": "lfr-2026",
+              "page": 35,
+              "pageLabel": "printed page 27 (Statewide Reports)",
+              "table": "General Fund Revenue Collections and Estimates",
+              "row": "TOTAL REVENUES*",
+              "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 2468145175,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Individual Income Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "corporate-income-tax",
+              "name": "Corporate Income Tax",
+              "original": "Corporate Income Tax",
+              "amount": 469706214,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Corporate Income Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "sales-tax",
+              "name": "Sales Tax",
+              "original": "Sales Tax",
+              "amount": 2430055263,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Sales Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "liquor-transfer",
+              "name": "Liquor Transfer",
+              "original": "Liquor Transfer",
+              "amount": 45978000,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Liquor Transfer",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 2444207,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Beer Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "kilowatt-hour-tax",
+              "name": "Kilowatt Hour Tax",
+              "original": "Kilowatt Hour Tax",
+              "amount": 1571495,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Kilowatt Hour Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 10743384,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Tobacco Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "wine-tax",
+              "name": "Wine Tax",
+              "original": "Wine Tax",
+              "amount": 6077159,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Wine Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "judicial-branch",
+              "name": "Judicial Branch",
+              "original": "Judicial Branch",
+              "amount": 8209843,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Judicial Branch",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 8919528,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Secretary of State",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "unclaimed-property",
+              "name": "Unclaimed Property",
+              "original": "Unclaimed Property",
+              "amount": 30772533,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Unclaimed Property",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "state-treasurer-interest-earnings",
+              "name": "State Treasurer Interest Earnings",
+              "original": "State Treasurer Interest Earnings",
+              "amount": 11400000,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "State Treasurer Interest Earnings",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "insurance-premium-tax",
+              "name": "Insurance Premium Tax",
+              "original": "Insurance Premium Tax",
+              "amount": 131034429,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Insurance Premium Tax",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            },
+            {
+              "key": "other-dept-transfers",
+              "name": "Other/Dept. Transfers",
+              "original": "Other/Dept. Transfers",
+              "amount": 14612770,
+              "receipt": {
+                "doc": "lfr-2026",
+                "page": 35,
+                "pageLabel": "printed page 27 (Statewide Reports)",
+                "table": "General Fund Revenue Collections and Estimates",
+                "row": "Other/Dept. Transfers",
+                "column": "General Fund Revenue Collections and Estimates: FY 2027 With Law Changes"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Legislative Services Office's record of the budget as enacted: the 2026 Legislative Fiscal Report's \"FY 2027 Appropriation by Fund Source by Agency\" (PDF page 45). Idaho enacts its budget as about a hundred appropriation bills, one or more per agency; this table adds each agency's bills for the year.",
         "Vetoes: LSO's 2026 Sine Die Report (page 26) lists four bills the Governor vetoed (H 674, H 758a, H 975, S 1359a) and line-item vetoes in H 968 and H 978. Of these only H 978 changed an FY 2027 appropriation: the Governor vetoed its $478,600 reduction to the Health Care Policy Initiatives Program, \"effectively retaining $478,600\". The Legislative Fiscal Report prints that decision unit as \"Health Care Policy Reduction-Vetoed\" with zeros (PDF page 177), so its FY 2027 appropriation is already after the veto and nothing is subtracted. H 968's line-item vetoes struck a cash transfer from the Permanent Building Fund to the Legislative Account and the words \"sufficient funds\" (transfers, not appropriations), and H 975 was a transfer from the Budget Stabilization Fund.",
         "Authorized FTP are the position caps the appropriation bills set (\"Authorized positions (cap)\"), not filled positions.",
-        "Budgeted revenue is printed in the report's \"General Fund Revenue Collections and Estimates\" (PDF page 35, column \"FY 2027 With Law Changes\") and is recorded once the column's stage alias is approved (docs/budgets-requests.md)."
+        "Budgeted revenue estimate (General Fund Revenue Collections and Estimates): the column \"FY 2027 With Law Changes\" under \"Revenue Estimates\"; the report notes that its \"Revenue forecast numbers have been adjusted for rounding\"."
       ]
     }
   ],
   "checks": [
+    {
+      "id": "sum-fy2027-proposed-all-funds-by-agency",
+      "description": "fy2027-proposed: the 75 lines of \"Agency Summary by Fund\" add up to its stated total of 14,437,733,800 (within the book's rounding, 38)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-all-funds-by-agency",
+      "description": "fy2027-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-by-agency",
+      "description": "fy2027-proposed: the 60 lines of \"Agency Summary by Fund\" add up to its stated total of 5,631,918,100 (within the book's rounding, 30.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-by-agency",
+      "description": "fy2027-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-all-funds-by-fund-type",
+      "description": "fy2027-proposed: the 3 lines of \"Agency Summary by Fund\" add up to its stated total of 14,437,733,800 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-all-funds-by-fund-type",
+      "description": "fy2027-proposed: the total of \"Agency Summary by Fund\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
     {
       "id": "sum-fy2027-adopted-all-funds-by-agency",
       "description": "fy2027-adopted: the 43 lines of \"FY 2027 Appropriation by Fund Source by Agency\" add up to its stated total of 14,449,723,200 (within the book's rounding, 22)",
@@ -2014,6 +4383,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the 14 lines of \"Budgeted revenue estimate (General Fund Revenue Collections and Estimates)\" add up to its stated total of 5,639,670,000 (within the book's rounding, 7.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (General Fund Revenue Collections and Estimates)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2027-adopted-spending",
       "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
       "passed": true
@@ -2045,7 +4424,6 @@
     }
   ],
   "notes": [
-    "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation).",
-    "No proposed snapshot yet: the Governor's recommended spending is printed in the Executive Budget's Section C, \"Agency Summary by Fund\" (column \"FY 2027 Gov Rec\"), and is recorded, with the General Fund revenue estimate in Section A's FY 2027 General Fund Budget Summary ($5,679,246,700), once the column's stage alias is approved (docs/budgets-requests.md, Idaho)."
+    "Idaho budgets one fiscal year at a time; each agency's budget is its own appropriation bill. The adopted figures are the Legislative Services Office's Legislative Fiscal Report; the proposed figures are the Division of Financial Management's Executive Budget (the Governor's recommendation)."
   ]
 }
