@@ -1,0 +1,501 @@
+{
+  "worker": "checkbooks-de",
+  "entries": [
+    {
+      "url": "https://accountingfiles.delaware.gov/docs/2025acfr.pdf",
+      "label": "ACFR FY2025",
+      "path": "data/raw/checkbooks/10/acfr/2025acfr.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "5aca03aff01c813d5582e7e5f537e161d5e3ccefca1126d0964ec0a2e084d41b",
+      "bytes": 10919749
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202015%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2015/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "96e8168017a87666410c4f7490a9d70c6c6da27004a2082829b43055e8c7306f",
+      "bytes": 2491103
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202016%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2016/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1b593a552a7c947c730ca9b187ad75ea2d0b652024717f46b01d31e1e537970a",
+      "bytes": 2479893
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202017%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2017/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "409b8505de5e0fdb31edc4f5995473daa8658806e27025c4d93c30ca8dc09b2a",
+      "bytes": 2425652
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2018/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b0e601542d9f54379fd0485172ee8770bf3f24455902104e1f37ccbbab2bb14e",
+      "bytes": 2409190
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2019/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "a46e6c40e32fa1a6ef1557b4ad40c13769c3a34472453aeee5b3b381c6c56233",
+      "bytes": 2545953
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1798e7ea024082ca14eafeb2065221b76f66dba5106bf78ba9bc7756005c8793",
+      "bytes": 2901873
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "a87b808d6a425e247532ee8ff0d0ee93f0d3828eaf4cddccbfcd7ff1e5a98e7a",
+      "bytes": 2593678
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3f0a91118adaffddd74e71684bea0bbf13a1b0d46b024a1370cf6795dc1aa4e0",
+      "bytes": 2808275
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3788067d8adc819e18455ebdfe4419649f4fe3afd89eaf7a7e63b92cb2800ea1",
+      "bytes": 2893515
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "79ac0eea47a18957e8fb0e9e276537643a18558e9344230031a1107b3e8a4da1",
+      "bytes": 2898345
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "cb6a26b3bf0363d11c46aeec4e0b739f2fce95a3f1b61de246a87ea623c9cfa3",
+      "bytes": 2935085
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20fund_type%20AS%20fund_kind%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20fund_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/10/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8b28a5869ca332e0aadb5826b1454b554a51f572ae80374a00ae3e18fabf89d0",
+      "bytes": 2879211
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202015%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2015/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "625193c2a31380fd9148a668acac85ff431bc42e8f4867a18b303bd0b3c837af",
+      "bytes": 154604
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202016%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2016/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9e877543ce528be1b7acdcc1c7599b4f4d92bf17b59704194b15a9dab078d425",
+      "bytes": 144152
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202017%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2017/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b4b0faea7e80008f3f291c1ac8eb8203c032ecb73ece90d473e3bb5a2e395d4f",
+      "bytes": 174858
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202018%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2018/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "4f1997bdc4b4604aaece03ea69dc06b017f81ab459c98efe56f948880786818f",
+      "bytes": 167205
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202019%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2019/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "83839b066e67775729081cf068d0f025157f0b61b232a2258776761a69bf5d2b",
+      "bytes": 179679
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202020%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2020/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d0f2c7edd83c9d55cfc693004054c9f2e7acc80e43cace92f3e4ca10745f5362",
+      "bytes": 189126
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202021%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2021/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "19bacc4fc064160b7e38340824ca48d775a17dfbc6b9b48f577894bd47d18aea",
+      "bytes": 534963
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202022%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2022/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "918e6a369c8742facb9bf54abdf05c84885d6eb171c852b8f449b360e5e19649",
+      "bytes": 197814
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202023%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2023/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "728f781f35d8e1ab5010e4ebec4ca7832d443dbb82390bf12a24834513e06191",
+      "bytes": 179517
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202024%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2024/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8d5282845818b970f375bfdce5f5a6ab3540d36e3bc51ffd6b60a16c7a232a17",
+      "bytes": 200980
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202025%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2025/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "415f34fa194037ed2269b702be0a144d56f6c567eb19f1dc3573735224823214",
+      "bytes": 206179
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20department%20AS%20dept_name%2C%20division%20AS%20division_name%2C%20category%20AS%20account_name%2C%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%20WHERE%20fiscal_year%20%3D%202026%20AND%20category%20IN%20('GRANTS'%2C%20'GRANTS%20IN%20AID'%2C%20'FED%20GRANT%20SUB%20RECIPIENT')%20GROUP%20BY%20department%2C%20division%2C%20category%2C%20vendor%20ORDER%20BY%20department%2C%20division%2C%20category%2C%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "grants, page 1",
+      "path": "data/raw/checkbooks/10/fy2026/grants-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2a66eed268bc1b2eb10c689f10e00ec54c807471cc2aaccd7eec9895c3608bfc",
+      "bytes": 182623
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202015%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2015/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6aae172fe808c5cb2773481677859dd7165983c29d0ef1840e697a67965bde38",
+      "bytes": 371
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202016%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2016/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2296141c4421ead090ae889226dc2648839a1d22590d43f3b4bce252ea145637",
+      "bytes": 370
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202017%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2017/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f962c3bcc9456c9b89c5516467186edbb6ecb735332076a2975ed7208f974cb8",
+      "bytes": 370
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2018/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e28e58a0a221343b31f2667a7eb2dfd824c621391311f9e16a49ce11df477506",
+      "bytes": 370
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2019/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2f8a6ee96057292eef0e0b094459c1829154b6b04905a31c8d15ebd97252b57a",
+      "bytes": 371
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7f63cb983100365efd033ab05ad33299db5781a75f650fd0ccc745f31d474175",
+      "bytes": 373
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9f0de5a20cc8847484cc560dbd7dfc2a16b5b8bcdbac76dbce11d46309874609",
+      "bytes": 376
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d8b1cbfab94a2921de598b9219e6cf7b09d48bdbe1a6bf3a5fec5ebe31f38dde",
+      "bytes": 382
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "cd0a28ab8735ef0d02754a77146a2e521f6a5f7e7a0a2c34d1be1afa00e74d10",
+      "bytes": 382
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "737495521b1f62c2ead56da0a44082485ab18cdaff44dace4504e5a9dcadf7e5",
+      "bytes": 382
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "94562e498c05be225397e0b8a2da9b11d7ab1dc4dce485f0af37262169fb971d",
+      "bytes": 383
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20fiscal_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20fiscal_period%20ORDER%20BY%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/10/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e0b2c671fb84a769407201cf1521a3e7903d07e89b7e993809cb87e7c2de4ec0",
+      "bytes": 383
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202015%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2015/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "c914e80ee06f0262e551e2388930251191af493a191fd852e402f3a8ff0a9f06",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202016%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2016/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "979e5d9da44cae61c3aa8c333861c6aa635f2d0b4c8c846eac6259576e524ab3",
+      "bytes": 46
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202017%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2017/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "c4c9bbdfb4ec5ee7a1bb0c2a93bce674afe2ff0157dc627a27a36e23b9f4cb10",
+      "bytes": 46
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202018%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2018/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "44f4c8c1d2d51d1414d3fd36cf385eb6b64a8768c0c29f66fbaa95044ef0c1f9",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202019%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2019/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "acd356ff9a738ae8ec25ffad976f367be12008ab0388badb354a62011c849cf7",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2020/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d9ab779ff79bf9f32be2b44af337a914dc8042f2d8616c55eb6a82b449f90d85",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2021/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6adbd44a509c330730ded9795f7c4aa6b375fa7a200bd9959855303312afc7cc",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2022/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "73d3bec7a65a104eafc94381c3eafd5a6969b39279879e4dfd13fc3a0de29e05",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2023/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "77f67456589ce2074e3c95fcc3042a210b85d4f1bbf34df10205e562965e3e0c",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2024/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1d21bb5ffa0b7dee4c417a6fdc30f9183c6c33d6133deec38416fd04528b1c07",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2025/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "bc8c03c8966ee40e92785ae914441668d14bc2f1cf20dd1db04c3ccb7acb675e",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/10/fy2026/total-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2608ec934d41c1f26559d5390fba251306e51b015c991a3381969cf645bc98d2",
+      "bytes": 47
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202015%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2015/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6ad2a622d6823a97623c6169d49c5829d9eeb4b80400a5781b620a6d0d2c6ed9",
+      "bytes": 1346455
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202016%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2016/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "edbd4c6b4d5b93253956ef07c6124573f9c74ebcb0fc1f6d21e7b71e5cc05bee",
+      "bytes": 1285701
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202017%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2017/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "059043b299a391db7c8ea6de553077842851b306fe7ca224704e3230d00b0c24",
+      "bytes": 1318335
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2018/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fed0b9514fd30e05b8aa51c4d2506b757b3ee69c9b8e366b3748287ed3de9d85",
+      "bytes": 1117980
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2019/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e981454245f0d9354123df9ee37e7bb6e28d4f659e83de630878defb2d6ab25d",
+      "bytes": 1250312
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "23cb66a8d706a927ee3b9e562bcbc6a7e557b357ffa554cd2676f87ff97ff057",
+      "bytes": 1156551
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fcf8e6fb9336561772f5d327df991df2e9a8124e7c85f0a081dcafaa83461713",
+      "bytes": 1228701
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "92ff3e8c964db8a78c592be1d951f3a585789c2b7debca13e2fb46b36e458d9e",
+      "bytes": 1050383
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "92f1f54c952032de479899b5965b5e7646ea031c6c40969f29d3adee1c5afb82",
+      "bytes": 1164850
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8979edde969ab3cafe4cbe6102903a7f187192035fc9b605c262809e1b82e836",
+      "bytes": 1154357
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7e8c40622fd4d6a81db3ac1ecacd824cda6c072fa895660adcc9741b61bb8181",
+      "bytes": 1231050
+    },
+    {
+      "url": "https://data.delaware.gov/resource/5s6n-7hpx.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/10/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "09e87379030c5f9f655fe0aa9ad6214a8bf1bf773a6efe68e3cd233437a2bea3",
+      "bytes": 1042733
+    },
+    {
+      "url": "https://data.delaware.gov/resource/7bip-nb4g.csv?$query=SELECT%20fiscal_year%20AS%20fy%2C%20sum(amount%3A%3Anumber)%20AS%20amount%2C%20count(*)%20AS%20payments%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "totals, page 1",
+      "path": "data/raw/checkbooks/10/details/totals-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "11539747dc5ec9d7b7c81770b40c1ff16a159e30c5c36468d97919dd56f6e2b3",
+      "bytes": 262
+    }
+  ]
+}
