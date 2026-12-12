@@ -25,7 +25,8 @@ All data comes from official sources. Each source's record (URL, year, retrieval
 
 ## How the numbers are checked
 
-- **Reconciliation tests.** Pipeline totals must equal the totals the source publishes, to the dollar after unit conversion, or the tests fail. Raw downloads aren't committed, so CI checks the data against committed extracts of each source's published totals (such as `data/census/published-lines.json`); the tests that re-read the raw files run wherever `data/raw/` exists, which includes every scheduled refresh, and are skipped elsewhere. See `tests/*/reconciliation.test.ts`.
+- **Reconciliation tests.** Pipeline totals must equal the totals the source publishes, to the dollar after unit conversion, or the pipeline run and the tests fail. Raw downloads aren't committed, so CI checks the data against committed extracts of each source's published totals (such as `data/census/published-lines.json`). The tests that re-read the raw files (`tests/*/reconciliation.test.ts` and a few others) run only where `data/raw/` exists: locally after a pipeline run, and in every scheduled refresh. Plain CI skips them.
+- **CI.** Every pull request and push to main runs `npm run check`, `npm test`, `npm run build` and `npm run e2e` (`.github/workflows/ci.yml`). The scheduled refresh runs the pipelines, then check, test (with the raw files) and build, and pushes to a `data-refresh` branch for review, never to main ([`docs/operations.md`](docs/operations.md)).
 - **Independent review.** A reviewer who did not build the pipeline recomputed figures from the raw files with their own scripts. Findings, evidence and what was fixed are in [`docs/review/`](docs/review/2026-12-review.md); spot checks for each dataset are in `docs/*-spotchecks.md`.
 - **Missing is never zero.** A figure a government didn't report is shown as not reported. Mistakes are logged on the site's corrections page.
 
@@ -41,7 +42,7 @@ npm run check     # types, lint, format
 npm run e2e       # Playwright: accessibility, keyboard, CSP (uses /usr/bin/google-chrome locally)
 ```
 
-Serve `dist/` with any static file server. To refresh data, run `npm run pipeline:census`, `pipeline:cities`, `pipeline:federal`, `pipeline:flows`, `pipeline:prices`, `pipeline:geo`, `pipeline:transparency` or `pipeline:findings`; a scheduled workflow does this too ([`docs/operations.md`](docs/operations.md)). Link-preview images are drawn at build time and cached in `node_modules/.cache/`. Set `SITE_URL` to build for another domain.
+Serve `dist/` with any static file server. To refresh data, run `npm run pipeline:census`, `pipeline:cities`, `pipeline:federal`, `pipeline:flows`, `pipeline:prices`, `pipeline:geo`, `pipeline:transparency` or `pipeline:findings` (what each reads and writes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#pipelines)); a scheduled workflow does this too ([`docs/operations.md`](docs/operations.md)). Link-preview images are drawn at build time and cached in `node_modules/.cache/`. Set `SITE_URL` to build for another domain.
 
 ## Layout
 
@@ -53,6 +54,7 @@ Serve `dist/` with any static file server. To refresh data, run `npm run pipelin
 | `site/`          | The static build, page templates and the design system (`site/ui/`)  |
 | `tests/`, `e2e/` | Unit, reconciliation, page and browser tests                         |
 | `docs/`          | Project goals, architecture, methods, spot checks and reviews        |
+| `.github/`       | CI and the scheduled data refresh                                    |
 
 ## Contributing
 

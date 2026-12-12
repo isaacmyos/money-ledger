@@ -39,21 +39,27 @@ Everyday citizens first, with no budget background assumed. It is built carefull
 ## How it works
 
 ```
-official sources ──> pipeline ──> national.json ──> build ──> static pages
- (Census, Treasury,   (convert,    (one checked     (one     (state, city, federal,
-  USAspending, NASBO,  validate,    data file,       template compare, transparency
-  annual reports)      reconcile)   versioned)       per page) map, receipts)
+official sources ──> pipeline/<source> ──> data/ ──────────> site/build.ts ──> static pages
+ (Census, Treasury,   (download, convert,   (validated JSON,   (one template    (state, city, federal,
+  USAspending, FAC,    validate, reconcile)  one file per      per page kind)   compare, transparency,
+  BLS)                                       place, versioned)                  audit findings, map)
 ```
 
-- **One small data file.** The standard data for every place fits in about 1 MB: roughly 116 places × 40 fields × 15 years. Every page, the compare tool and the map read it. It is also published as free downloads and static JSON URLs, so the dataset is a product in its own right.
-- **Receipts are computed, not stored.** A receipt follows from source table, line and year.
-- **Missing, zero and not-applicable are different types.** The code can't confuse "didn't report" with "spent nothing" or "doesn't run schools".
-- **Who runs what is data.** Each place records which services it provides, and comparisons use only what both places run.
-- **Money flows are data.** Federal → state → local → services, each transfer with its program and receipt. That powers the flow chart on every state page.
-- **Two sources check each other.** Census totals vs audited annual reports (ACFRs), and USAspending federal grants vs states' reported federal revenue. Mismatches beyond known definitional gaps are flagged automatically.
-- **Fresher data from annual reports.** Census lags about two years. AI extracts the standard statements from each place's audited annual report (free on MSRB EMMA), and every extraction must pass arithmetic checks before it's accepted. When federal machine-readable reporting rules arrive (Financial Data Transparency Act), that feed replaces extraction.
+Built (December 2026):
+
+- **Validated JSON per place.** `data/places/` holds one file for the federal government, each state and DC, and each of 64 cities, with flows, audit findings and transparency evidence beside it. The build derives an index of every place, published with the compare data at `/data/`, so the dataset is a product in its own right.
+- **Receipts are data.** Every field names its source, table, lines and year; repeated item lists are stored once in a mapping file and cited.
+- **Missing, zero and not-applicable are different types.** The code can't confuse "didn't report" with "spent nothing", "doesn't run schools" or "not counted in this measure".
+- **Who runs what is data.** Each city records which services it provides; a function with no spending for a service a separate government runs shows as not applicable, not zero.
+- **Federal awards by place.** USAspending obligations for every state and city, with their caveats on every view.
+- **Checks against other sources.** USAspending grants are cross-checked against the federal aid states report to Census, and Census's city figures were spot-checked against audited annual reports (ACFRs); where Census is known to be off, the record says so.
+- **Anyone can verify the build.** Source files are fingerprinted, and the pipelines rebuild the data from the official files.
+
+Planned, not built:
+
+- **Money flows between levels** beyond federal awards: state → local → services, each transfer with its program and receipt.
+- **Fresher data from annual reports.** Census lags about two years. AI extracts the standard statements from each place's audited annual report (from each government's own site; EMMA's terms forbid automated downloads), and every extraction must pass arithmetic checks before it's accepted. When federal machine-readable reporting rules arrive (Financial Data Transparency Act), that feed replaces extraction.
 - **Ask AI can't invent numbers.** The model turns a question into a structured query, code computes the answer, and the model explains using only computed numbers. Code verifies that before showing it.
-- **Anyone can verify the build.** Source files are fingerprinted, and one command rebuilds identical output from the official files.
 
 ## Scope and depth
 
@@ -94,6 +100,26 @@ Effort is split by kind of work:
 - **Sonnet sub-agents:** mechanical coding.
 - **The main model:** judgment (neutrality, comparability, findings) and every final review.
 
+## Current state (December 2026)
+
+**Built and reviewed.** Phases 0 and 1 and most of phase 2:
+
+- **Data:** the federal overview (Treasury, fiscal 2015 to this year), all 50 states and DC (state government and state-and-local, Census fiscal 2012-2024), 64 cities (Census, fiscal 2011-2024), federal awards by state and city (USAspending, federal fiscal 2025), audit findings for every state, DC and city (FAC), transparency evidence for 16 criteria, and CPI-U for inflation adjustment.
+- **Site:** 570 static pages (states, cities, federal, compare, places, transparency, audit findings, methods, glossary, corrections, about, data), the design system and style guide.
+- **Checks:** reconciliation, unit, page and browser tests, CI on every pull request, and a scheduled refresh that pushes data to a review branch.
+- **Review:** two rounds of independent review (`docs/review/`), with every finding fixed or deferred to a named owner.
+
+**Pending Isaac's decisions:**
+
+1. **Name and domain.** "Money Ledger" is a working name; `SITE_URL` defaults to `https://money-ledger.vercel.app`.
+2. **Transparency criteria.** Approve the 16 criteria (`docs/transparency-criteria.md`), then publish scores: the site shows the evidence without scores, ranks or bands until then (`docs/operations.md`, "Publishing transparency scores").
+3. **Vercel import.** Import the repository into Vercel. `vercel.json` already sets the build, output folder and security headers.
+4. **Launch flip.** Open the site to search engines (`LAUNCHED`, the `X-Robots-Tag` header and the other steps in `docs/operations.md`, "Launching").
+
+Also still open in the decisions log: the city threshold (the build uses every city of 500,000+ plus each state's largest) and whether to start a new public repository.
+
+Not built yet: budgets in progress, annual-report extraction, Ask AI, money flows below the federal level, and the Minnesota and Minneapolis sites moving in.
+
 ## Roadmap
 
 0. **Set up:** repo, schema, pipeline skeleton, design system. Gate: Isaac approves name, criteria and design.
@@ -111,4 +137,17 @@ Effort is split by kind of work:
 | 2026-12-11 | First-principles stack: TypeScript, one data file, no framework |
 | 2026-12-11 | Federal level included; flows between levels are first-class data |
 | 2026-12-11 | Claude GitHub App installed; scheduled work every ~5 hours, auto-publishing checked work |
-| Pending | Name and domain; the 16 transparency criteria (until approved, the site shows the evidence without scores: `docs/operations.md`); city threshold; new public repo |
+| 2026-12-12 | Each pipeline writes its own `data/sources/<pipeline>.json`; the build merges them and fails on an unknown or duplicate source |
+| 2026-12-12 | Per-person figures use the same year's population only; otherwise none is shown, and the page says the estimate isn't out yet |
+| 2026-12-12 | The deficit is computed at display, never stored; federal debt is held by the public, state and city debt is Census gross debt, and only like kinds are set side by side (`debtKind`) |
+| 2026-12-12 | Federal spending keeps Treasury's 19 functions (`byFederalFunction`); `byFunction` holds only the lines that match state and local ones |
+| 2026-12-12 | Each dataset keeps its own year label; figures from different years are shown side by side, never added or divided |
+| 2026-12-12 | Flows are "federal awards obligated for work in a place", always with their caveats; direct payments are left out of every state and city |
+| 2026-12-12 | `outside_basis` ("not counted in this measure") is distinct from `not_applicable` ("doesn't do it") |
+| 2026-12-12 | Repeated receipt item lists live once in `data/mappings/`; every record carries a population receipt |
+| 2026-12-12 | Census's latest release matching its detail file is used, and revised records say so |
+| 2026-12-12 | Census's numbers are never changed: odd codings get a record note, and records mostly estimated by Census or known to be understated say so next to the headline |
+| 2026-12-12 | Data is fetched by scripts only, official APIs first, with an honest User-Agent; scheduled refreshes run in GitHub Actions and push to a review branch, never to main |
+| 2026-12-12 | Until the transparency criteria are approved, the site publishes the evidence without scores, ranks or bands |
+| 2026-12-12 | The site stays closed to search engines until launch (`docs/operations.md`) |
+| Pending | Name and domain; approval of the 16 transparency criteria and publishing the scores; the Vercel import; the launch flip; city threshold; new public repo (see "Current state") |

@@ -6,10 +6,10 @@ Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITEC
 
 - TypeScript (strict), Node 22, no framework. HTML comes from plain functions that return strings.
 - Small single-purpose files with clear names. No `any`, no dead code, no commented-out code. Comments explain why.
-- Missing is never zero. Use the `Amount` kinds (`value`, `not_reported`, `not_applicable`).
+- Missing is never zero. Use the `Amount` kinds (`value`, `not_reported`, `not_applicable`, `outside_basis`).
 - Money is whole dollars as integers. Per-person figures use the same fiscal year's population.
 - Every number has a receipt: source, table, year and link.
-- Pipeline totals must equal the source's published totals, or the build fails.
+- Pipeline totals must equal the source's published totals, or the pipeline run and the tests fail (raw-file tests run where `data/raw/` exists; see `docs/ARCHITECTURE.md`, "Checks").
 - Fewer than 10 runtime dependencies. Ask in `docs/requests.md` before adding one.
 - Under 50 KB of JavaScript per page, and a full build under 5 seconds.
 - WCAG 2.1 AA. Every chart has an equivalent table.
