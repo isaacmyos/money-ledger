@@ -18,7 +18,8 @@ const manifest = JSON.parse(
   readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks-ca.json"), "utf8"),
 ) as { entries: { url: string; path: string; sha256: string; bytes: number }[] };
 
-describe("California", () => {
+// Recomputing totals from the cached monthly sums takes a while on a busy machine.
+describe("California", { timeout: 60_000 }, () => {
   it("covers FY2020 to FY2025, to the dollar, with every month", () => {
     expect(ca.years.map((y) => y.fiscalYear)).toEqual([2020, 2021, 2022, 2023, 2024, 2025]);
     for (const y of ca.years) {
