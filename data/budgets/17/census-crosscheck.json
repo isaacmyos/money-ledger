@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "17",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 121215380980,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Operating appropriations from all appropriated funds (general funds, other state funds and federal funds), as GOMB's Table I-A totals them: the revolving funds' appropriations are subtracted on their own line to avoid double counting, and capital appropriations are not included"
+      },
+      "census": {
+        "amount": 119423161000,
+        "sourceId": "census-aslgf-gs00localfin-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.015,
+      "differences": [
+        "Plan versus spending: the appropriations were enacted in June 2023; Census counts what was spent in fiscal 2024.",
+        "Appropriations are ceilings, not forecasts: unspent authority lapses, and federal and other state fund appropriations run well above what agencies spend.",
+        "Capital: Table I-A's operating appropriations leave out capital appropriations (printed in the same workbook's capital columns, mostly reappropriations of earlier years), while Census general expenditure includes the capital outlay spent in the year.",
+        "Funds outside the appropriation process, such as the public universities' locally held funds, are in Census's spending of state agencies and institutions but not in Table I-A.",
+        "Transfers between funds: GOMB subtracts the revolving funds' appropriations to avoid double counting, but other appropriations that move money between the State's own funds are counted, while Census counts each dollar once."
+      ]
+    }
+  ],
+  "unavailable": null
+}

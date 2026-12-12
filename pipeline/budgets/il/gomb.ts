@@ -31,6 +31,21 @@ export interface Cell {
   page: number | null;
   /** "printed page 113", or 'sheet "TableTrack", row 455'. */
   pageLabel: string;
+  /** A workbook only: the sheet's name and the cell, A1 style ("G455"). */
+  sheet?: string;
+  range?: string;
+}
+
+/** A 0-based column index in A1 letters: 0 -> "A", 26 -> "AA". */
+export function columnLetters(index: number): string {
+  let n = index + 1;
+  let out = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    out = String.fromCharCode(65 + r) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
 }
 
 export interface Entity {
@@ -188,7 +203,13 @@ export function readTableIASheet(
       indexes.map((i) => {
         const v = row[i];
         if (typeof v !== "number") throw new Error(`${pageLabel} ("${label}"): not a number: ${v}`);
-        return { value: v, page: null, pageLabel };
+        return {
+          value: v,
+          page: null,
+          pageLabel,
+          sheet: sheet.sheet,
+          range: `${columnLetters(i)}${n + 1}`,
+        };
       });
     const fund = FUND_LABEL.get(label);
     if (fund) {
@@ -302,6 +323,8 @@ function receipt(m: TableIAMeta, cell: Cell, row: string): BudgetReceipt {
     doc: m.doc,
     page: cell.page,
     pageLabel: cell.pageLabel,
+    ...(cell.sheet !== undefined ? { sheet: cell.sheet } : {}),
+    ...(cell.range !== undefined ? { range: cell.range } : {}),
     table: m.title,
     row,
     column: m.columnLabel,

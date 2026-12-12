@@ -59,11 +59,9 @@ const TERMS =
   "Public record published by the State of Illinois; no license stated, reused as a public record with attribution";
 const BOOKS = "https://budget.illinois.gov/content/dam/soi/en/web/budget/documents/budget-book";
 
-// Pending docs/budgets-requests.md (Illinois, point 1): the schema's document formats do not yet
-// include spreadsheets. Until "xlsx" and "xls" are added to BudgetDocument["format"], these casts
-// let the place file compile; schema validation refuses the cycles, so Illinois stays unregistered.
-const XLSX = "xlsx" as unknown as BudgetDocument["format"];
-const XLS = "xls" as unknown as BudgetDocument["format"];
+// GOMB's enacted Table I-A workbooks are .xlsx in some years and the older binary .xls in others.
+const XLSX: BudgetDocument["format"] = "xlsx";
+const XLS: BudgetDocument["format"] = "xls";
 
 const BASIS = {
   all: "Operating appropriations from all appropriated funds (general funds, other state funds and federal funds), as GOMB's Table I-A totals them: the revolving funds' appropriations are subtracted on their own line to avoid double counting, and capital appropriations are not included",

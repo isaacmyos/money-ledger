@@ -4,6 +4,7 @@
 // enacted workbook stores it (agency code and "X", abbreviated names, a trailing "*" footnote).
 import { describe, expect, it } from "vitest";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { columnLetters } from "../../pipeline/budgets/il/gomb.ts";
 import {
   allFundsByAgency,
   allFundsByFundGroup,
@@ -106,6 +107,12 @@ const META: TableIAMeta = {
   basisKey: "gomb-operating-appropriations",
   aliases: { "Courts Commission": "Illinois Courts Commission" },
 };
+
+describe("A1 column letters", () => {
+  it("names columns the way Excel does", () => {
+    expect([0, 6, 25, 26, 27, 701].map(columnLetters)).toEqual(["A", "G", "Z", "AA", "AB", "ZZ"]);
+  });
+});
 
 describe("Illinois stage alias", () => {
   it("reads the Governor's recommended column as proposed, and nothing else in Table I-A", () => {
@@ -290,6 +297,8 @@ describe("Illinois enacted Table I-A workbook", () => {
     ]);
     expect(all.total.amount).toBe(104_040);
     expect(all.total.receipt.page).toBeNull();
+    expect(all.lines[0]?.receipt).toMatchObject({ sheet: "TableTrack", range: "G5" });
+    expect(all.total.receipt).toMatchObject({ sheet: "TableTrack", range: "G22" });
   });
 
   it("refuses a column the workbook does not have", () => {
