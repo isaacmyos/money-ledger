@@ -144,8 +144,7 @@ export function readBill(pages: string[]): BillReading {
     for (; i < body.length; i++) {
       const line = body[i] as BillLine;
       const m = AMOUNT.exec(line.text);
-      const continues =
-        afterSubhead && !m && !/[a-z]/.test(line.text) && !SUBHEAD.test(line.text);
+      const continues = afterSubhead && !m && !/[a-z]/.test(line.text) && !SUBHEAD.test(line.text);
       afterSubhead = false;
       if (continues) {
         // A program heading wrapped onto the next line ("(2) PUBLIC EMPLOYEES' BENEFITS BOARD AND
