@@ -38,6 +38,7 @@ import { NEVADA } from "../nv/32.ts";
 import { SAN_DIEGO } from "../sandiego/0666000.ts";
 import { SACRAMENTO } from "../sacramento/0664000.ts";
 import { HONOLULU } from "../honolulu/1517000.ts";
+import { DENVER } from "../denver/0820000.ts";
 import { KENTUCKY } from "../ky/21.ts";
 import { HAWAII } from "../hi/15.ts";
 import { LOUISIANA } from "../la/22.ts";
@@ -81,6 +82,7 @@ export const PLACES: PlaceBudgetSpec[] = [
   HAWAII,
   NEVADA,
   HONOLULU,
+  DENVER,
   KENTUCKY,
   LOUISIANA,
 ];
