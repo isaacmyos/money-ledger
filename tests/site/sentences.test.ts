@@ -170,8 +170,10 @@ describe("every place page's first screen", () => {
       ]);
     let checked = 0;
     for (const p of placePages) {
-      const lede = words(between(p.html, /<p class="answer-lede">/, "</p>")[0] ?? "");
-      if (lede === "") continue;
+      // The lede closes the hero's sentence (redesign §5.1).
+      const lede = words(between(p.html, /<p class="hero-detail">/, "</p>")[0] ?? "");
+      // A hero with no lede (an estimate, a count known to be short) names no largest rows.
+      if (!/took in|spent/.test(lede)) continue;
       const names = phrases(p.kind);
       for (const [title, preposition] of [
         [/^Of every \$100 (it|they) took in$/, "from"],
@@ -219,10 +221,12 @@ describe("every place page's first screen", () => {
 
   it("says the first screen's change is per resident", () => {
     for (const p of placePages) {
-      const answer = p.html.split('<header class="answer">')[1]?.split("</header>")[0] ?? "";
-      const change = words(between(answer, /<p class="compare[^"]*">/, "</p>")[0] ?? "");
-      if (change === "") continue;
-      expect(change, p.path).toMatch(/per resident (than|as) fiscal \d{4}/);
+      // The hero's sentence: "That's $X per resident, 4.3% more than fiscal 2023 …".
+      const detail = words(between(p.html, /<p class="hero-detail">/, "</p>")[0] ?? "");
+      if (!/than fiscal \d{4}|same as fiscal \d{4}/.test(detail)) continue;
+      expect(detail, p.path).toMatch(
+        /per resident, (?:about the same as|[\d.]+% (?:more|less) than) fiscal \d{4}/,
+      );
     }
   });
 });
@@ -292,8 +296,9 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
     if (html === undefined) throw new Error(`no page at /${path}/`);
     return html;
   };
+  /** The hero's text: eyebrow, figure, headline, caveat and sentence. */
   const answer = (path: string): string =>
-    page(path).split('<header class="answer">')[1]?.split("</header>")[0] ?? "";
+    page(path).split('<div class="hero-body">')[1]?.split('<div class="hero-chart">')[0] ?? "";
   const debtCard = (path: string): string => {
     const html = page(path);
     const at = html.indexOf('id="debt"');
@@ -309,7 +314,7 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
         r.understates?.some((u) => u.field === "debtOutstanding"),
       );
       if (!debtOnly) continue;
-      expect(answer(path), path).toContain('class="compare"');
+      expect(answer(path), path).toContain('class="compare-tap"');
     }
   });
 

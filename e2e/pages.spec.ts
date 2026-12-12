@@ -72,9 +72,13 @@ test.describe("Minnesota's numbers equal the data file", () => {
       const r = latest(scope);
       const people = file.place.population[String(r.fiscalYear)] as number;
       const total = amount(r.spending.total);
-      await expect(page.locator(".answer .fig--hero")).toContainText(money(total / people));
+      // The hero (redesign §5): the total is the big number, per resident leads the sentence.
+      await expect(page.locator(".hero .fig--hero-num")).toContainText(
+        money(total).replace(/[KMBT]$/, ""),
+      );
+      await expect(page.locator(".hero-detail")).toContainText(money(total / people));
       await expect(page.locator("h1")).toContainText(money(total, { words: true }));
-      await expect(page.locator(".answer-lede")).toContainText(
+      await expect(page.locator(".hero-detail")).toContainText(
         money(amount(r.revenue.total), { words: true }),
       );
       // The exact figures, one tap away, match to the dollar.
@@ -129,6 +133,39 @@ test.describe("interaction", () => {
     expect(Math.abs(((await button.boundingBox())?.y ?? 0) - (before ?? 0))).toBeLessThanOrEqual(1);
   });
 
+  test("the hero's three views switch, and sync the page's dollar charts", async ({ page }) => {
+    await page.goto("/mn/");
+    const hero = page.locator(".hero");
+    await expect(hero).toHaveAttribute("data-view", "per-person");
+    await page.locator('.hero-seg [data-show="actual"]').click();
+    await expect(hero).toHaveAttribute("data-view", "actual");
+    await expect(page.locator(".hero .view--actual")).toBeVisible();
+    await expect(page.locator(".hero .view--per-person")).toBeHidden();
+    const views = await page
+      .locator(".dollars")
+      .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset["view"]));
+    expect(new Set(views)).toEqual(new Set(["actual"]));
+    // Per person exists only in the hero: the dollar charts keep their own view.
+    await page.locator('.hero-seg [data-show="per-person"]').click();
+    await expect(hero).toHaveAttribute("data-view", "per-person");
+    await expect(page.locator(".dollars").first()).toHaveAttribute("data-view", "actual");
+    // Each view's chart summary names its own measure.
+    await expect(page.locator(".hero .view--per-person .chart")).toHaveAttribute(
+      "aria-label",
+      /per resident/,
+    );
+  });
+
+  test("reduced motion draws the hero chart without animation", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/mn/");
+    const animation = await page
+      .locator(".hero .view--per-person .drawn")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(animation).toBe("none");
+  });
+
   test("the compare picker renders any pick", async ({ page }) => {
     await page.goto("/compare/?s=ca&s=tx&s=ny&scope=state_government");
     await expect(page.locator("h1")).toHaveText("California, Texas and New York compared");
@@ -145,7 +182,14 @@ test.describe("without JavaScript", () => {
 
   test("state pages, pre-rendered comparisons and drawers still work", async ({ page }) => {
     await page.goto("/mn/");
-    await expect(page.locator(".answer .fig--hero")).toBeVisible();
+    await expect(page.locator(".hero .fig--hero-num")).toBeVisible();
+    // The hero shows the per-person view, under its label, and only that view.
+    await expect(page.locator(".hero .view--per-person")).toBeVisible();
+    await expect(page.locator(".hero .view--actual")).toBeHidden();
+    await expect(page.locator(".hero .views-label")).toHaveText(
+      /Per resident, in fiscal\s\d{4} dollars/,
+    );
+    await expect(page.locator(".hero-seg")).toBeHidden();
     await page.locator('a[href="#spending-rest"]').click();
     await expect(page.locator("#spending-rest")).toBeVisible();
     await page.goto("/compare/");

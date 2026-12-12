@@ -337,9 +337,14 @@
   }
 }
 
-/* The scope switch is a link control. */
+/* The scope switch is a link control, as tall as its pills, at the start of its column. */
+.switch {
+  align-content: start;
+}
+
 .switch .seg {
-  margin-bottom: var(--space-8);
+  justify-self: start;
+  align-self: start;
 }
 
 /* ---------- KPI row ---------- */
@@ -1068,4 +1073,347 @@
   font-size: var(--text-17);
   font-weight: var(--weight-medium);
   letter-spacing: 0;
+}
+
+/* ---------- Trend chart: the MN look (§3.1) ---------- */
+
+/* Value labels in a gutter on the right, left-aligned, as on MN. */
+.chart-ticks {
+  left: auto;
+  right: 0;
+}
+
+.chart-svg {
+  margin-left: 0;
+  margin-right: var(--chart-gutter);
+}
+
+.tick {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  paint-order: stroke;
+  stroke: var(--gap-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.grid--zero {
+  stroke: var(--line-strong);
+}
+
+.line {
+  stroke: var(--accent);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stop-top {
+  stop-color: var(--accent);
+  stop-opacity: 0.24;
+}
+
+.stop-bottom {
+  stop-color: var(--accent);
+  stop-opacity: 0;
+}
+
+.dot--first {
+  fill: var(--gap-color);
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.dot--end {
+  fill: var(--accent);
+  stroke: var(--gap-color);
+  stroke-width: 3px;
+}
+
+.first-label,
+.end-label {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--gap-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.first-label {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.end-label {
+  fill: var(--accent-text);
+  font-size: 17px;
+}
+
+/* Draw-in: the line reveals left to right, then the area and dots fade in. CSS only, no inline
+   lengths; off for reduced motion. */
+.drawn {
+  animation: draw var(--duration-draw) var(--ease-draw) 50ms both;
+}
+
+.areas,
+.marks {
+  animation: rise 700ms var(--ease-rise) 450ms both;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The readout: a dashed rule and MN's ink tooltip. */
+.cross {
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+}
+
+.cross-dot {
+  fill: var(--accent);
+  r: 5px;
+}
+
+.readout {
+  padding: 5px 10px;
+  border-radius: var(--radius-8);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  box-shadow: none;
+}
+
+.readout strong {
+  color: var(--bg);
+}
+
+.readout span {
+  margin-left: 6px;
+  font-size: 11.5px;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn,
+  .areas,
+  .marks {
+    animation: none;
+  }
+}
+
+/* ---------- Hero (§3.1) ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 22px 36px;
+  padding: var(--pad-hero);
+  isolation: isolate;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      55% 80% at 88% 8%,
+      color-mix(in oklab, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 60% at 6% 108%,
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+}
+
+.hero-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.hero-text {
+  display: grid;
+  gap: 14px;
+}
+
+.hero-num {
+  margin-top: 6px;
+}
+
+.fig--hero-num small {
+  margin-left: 0.12em;
+  color: var(--ink-2);
+  font-size: 0.26em;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
+}
+
+.hero-detail {
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: var(--text-16);
+  line-height: 1.55;
+}
+
+.hero-caveat {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.hero-caveat .notice-caveat {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-16);
+  background: var(--attention-wash);
+  font-size: var(--text-15);
+  line-height: 1.5;
+}
+
+.notice-caveat p {
+  margin: 0;
+}
+
+.hero-caveat .notice-caveat .icon {
+  display: block;
+  margin-top: 2px;
+  color: var(--attention);
+}
+
+.hero-chart {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fig-panel {
+  --gap-color: var(--bg);
+  min-height: 340px;
+  padding: 14px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+}
+
+.fig-panel .chart-figure {
+  gap: var(--space-8);
+}
+
+.fig-panel .block-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+
+.views-label {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+.src {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+
+.src .row {
+  margin-top: 6px;
+}
+
+/* One view at a time: the card's data-view picks it (JavaScript sets it; per person without). */
+.views[data-view="actual"] .view:not(.view--actual),
+.views[data-view="adjusted"] .view:not(.view--adjusted),
+.views[data-view="per-person"] .view:not(.view--per-person),
+.views[data-view="actual"] .src[data-for]:not([data-for="actual"]),
+.views[data-view="adjusted"] .src[data-for]:not([data-for="adjusted"]),
+.views[data-view="per-person"] .src[data-for]:not([data-for="per-person"]) {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-seg {
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .fig-panel {
+    min-height: 260px;
+    padding: 10px 10px 4px;
+  }
+
+  .hero-seg {
+    width: 100%;
+  }
+}
+
+/* Under the hero until the Overview cards arrive: the scope switch and the $100 bars. */
+.first-after {
+  display: grid;
+  gap: var(--gap-grid);
+  margin-top: var(--gap-grid);
+}
+
+@media (min-width: 900px) {
+  .first-after {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.main > .hero:first-child {
+  margin-top: var(--page-top);
+}
+
+/* The hero's control has fixed columns, so the font swap can't resize it (no layout shift). */
+.hero-seg {
+  grid-auto-columns: 8.75rem;
+}
+
+@media (max-width: 600px) {
+  .hero-seg {
+    grid-auto-columns: minmax(0, 1fr);
+  }
 }

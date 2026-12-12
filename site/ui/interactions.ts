@@ -297,8 +297,13 @@ function initToggles(): void {
     // no two charts on a page are in different dollars. The tapped toggle stays where it was on
     // screen even when charts above it change height.
     const before = button.getBoundingClientRect().top;
-    const targets = figure.classList.contains("dollars")
-      ? [...document.querySelectorAll<HTMLElement>(".dollars[data-view]")]
+    // The hero's three views and every dollars toggle are one choice too: a control that has the
+    // chosen view takes it, and one that lacks it (per person, on a dollars toggle) keeps its own.
+    const synced = figure.classList.contains("dollars") || figure.classList.contains("views");
+    const targets = synced
+      ? [
+          ...document.querySelectorAll<HTMLElement>(".dollars[data-view], .views[data-view]"),
+        ].filter((t) => t === figure || t.querySelector(`[data-show="${view}"]`) !== null)
       : [figure];
     for (const target of targets) setView(target, view);
     const shift = button.getBoundingClientRect().top - before;

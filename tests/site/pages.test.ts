@@ -157,8 +157,9 @@ describe("fiscal years", () => {
   const plain = (path: string) => text(page(path)).replace(/\u00a0/g, " ");
 
   it("are named with their months on the first screen (review I8)", () => {
+    // The hero's eyebrow (redesign §5.1): who, what, and the year with its months.
     expect(plain("tx")).toContain(
-      "Texas · State government · Fiscal 2024, September 2023 to August 2024",
+      "Texas · State government spending · Fiscal 2024, September 2023 to August 2024",
     );
     expect(plain("ny")).toContain("Fiscal 2024, April 2023 to March 2024");
     expect(plain("mn/minneapolis")).toContain("Fiscal 2023, January to December 2023");
@@ -341,13 +342,20 @@ describe("inflation", () => {
   it("headline changes are after inflation, like the chart, with actual dollars on tap (review I1)", () => {
     // Minnesota's state government, per resident: $10,476.89 in fiscal 2024 against $9,726.88 in
     // fiscal 2023, which is $10,047.72 in fiscal 2024 dollars (the chart's table): +4.3%, not +7.7%.
+    // The hero's sentence says it is per resident and after inflation once, around both changes
+    // (redesign §5.1); the actual-dollar change is on tap.
     const answer = text(
-      page("mn").split('<header class="answer">')[1]?.split("</header>")[0] ?? "",
-    ).replace(/\u00a0/g, " ");
-    // The line sits under "spent per resident", so it says it is per resident (QA states-a 2).
-    expect(answer).toContain("4.3% more per resident than fiscal 2023, after inflation");
+      page("mn").split('<div class="hero-body">')[1]?.split('<div class="hero-chart">')[0] ?? "",
+    )
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ");
+    expect(answer).toContain("That's $10,477 $10,477 per resident , show exact figure");
     expect(answer).toContain(
-      "In actual dollars, 7.7% more per resident than fiscal 2023: $9,726.88 then, $10,476.89 now.",
+      "per resident, 4.3% more than fiscal 2023 , show the change in actual dollars",
+    );
+    expect(answer).toContain("and 26% more than fiscal 2012, after inflation.");
+    expect(answer).toContain(
+      "In actual dollars, 7.7% more than fiscal 2023: $9,726.88 then, $10,476.89 now.",
     );
     expect(answer).toContain("the earlier figure is $10,048 in fiscal 2024 dollars");
   });
@@ -482,12 +490,12 @@ describe("records Census mostly estimated (review B2, I1)", () => {
     f.records
       .filter((r) => r.scope === scope && r.spending.total.kind === "value")
       .sort((a, b) => b.fiscalYear - a.fiscalYear)[0];
-  /** The answer header: the first screen's sentence, figure and change. */
+  /** The hero's text: the first screen's eyebrow, figure, headline, caveat and sentence. */
   const header = (path: string): string => {
     const html = page(path);
     return html.slice(
-      html.indexOf('<header class="answer">'),
-      html.indexOf("</header>", html.indexOf('<header class="answer">')),
+      html.indexOf('<div class="hero-body">'),
+      html.indexOf('<div class="hero-chart">'),
     );
   };
 
@@ -527,7 +535,7 @@ describe("records Census mostly estimated (review B2, I1)", () => {
         latest.imputedShare?.mostlyEstimated === true ||
         before?.imputedShare?.mostlyEstimated === true;
       if (!involved) continue;
-      expect(header(f.place.slug), f.place.slug).not.toContain('class="compare"');
+      expect(header(f.place.slug), f.place.slug).not.toMatch(/class="compare(-tap)?"/);
       expect(text(header(f.place.slug)), f.place.slug).not.toMatch(/(more|less) than fiscal/);
     }
   });
@@ -547,8 +555,8 @@ describe("records Census mostly estimated (review B2, I1)", () => {
 describe("records Census is known to understate (review I1)", () => {
   const header = (path: string): string => {
     const html = page(path);
-    const start = html.indexOf('<header class="answer">');
-    return html.slice(start, html.indexOf("</header>", start));
+    const start = html.indexOf('<div class="hero-body">');
+    return html.slice(start, html.indexOf('<div class="hero-chart">', start));
   };
   const flagged = () =>
     data.places.filter((f) => {
@@ -574,7 +582,7 @@ describe("records Census is known to understate (review I1)", () => {
       expect(header(f.place.slug), f.place.slug).toContain('href="/methods/#understated"');
       expect(head, f.place.slug).not.toMatch(/the most on|mostly on/);
       expect(head, f.place.slug).not.toMatch(/(more|less) than fiscal/);
-      expect(header(f.place.slug), f.place.slug).not.toContain('class="compare"');
+      expect(header(f.place.slug), f.place.slug).not.toMatch(/class="compare(-tap)?"/);
     }
   });
 

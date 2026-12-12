@@ -17,7 +17,9 @@ import {
 } from "../../schema/types.ts";
 import { PROGRAMS, splitTop, type Part } from "../ui/categories.ts";
 import { categoryList } from "../ui/components/category-list.ts";
-import { answerHeader } from "../ui/components/answer-header.ts";
+import { hero } from "../ui/components/hero.ts";
+import { changeInline } from "../ui/components/kit.ts";
+import { figure } from "../ui/figure.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
 import { page } from "../ui/components/frame.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
@@ -53,7 +55,8 @@ import {
 } from "./data.ts";
 import { GLOSSARY, revenueLabel, SCOPE_LABELS, SERVICE_LABELS, spendingLabel } from "./labels.ts";
 import { capitalFirst, cityGovernment, inSentence, possessive, possessiveName } from "./names.ts";
-import { realChange, trendPair } from "./inflation.ts";
+import { deflator, realChange, trendPair } from "./inflation.ts";
+import { heroViews } from "./hero-views.ts";
 import type { ChartNote } from "../ui/components/trend-chart.ts";
 import { deepLinkFor } from "./deep-links.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
@@ -514,57 +517,118 @@ function hundreds(c: Context): string {
   ].join("");
 }
 
+/** The eyebrow over the hero: "State government spending · Fiscal 2024, July 2023 to June 2024". */
+function eyebrowWords(c: Context): string {
+  const who = soleGovernment(c.file)
+    ? "District government"
+    : c.file.place.kind === "city"
+      ? capitalFirst(c.govNoun)
+      : c.scope === "state_and_local"
+        ? "State and local governments'"
+        : "State government";
+  const where = c.file.place.kind === "city" ? `${cityContext(c)} · ` : `${c.name} · `;
+  return `${where}${who} spending · ${periodWords(c)}`;
+}
+
+/**
+ * The sentence under the headline (§5.1): the per-resident figure, the change from the year
+ * before and since the first year, after inflation, each dropped when it can't be said honestly,
+ * then the lede.
+ */
+function heroDetail(c: Context, longChange: number | null, firstYear: number): string {
+  const total = c.latest.spending.total;
+  const people = population(c.file, c.latest.fiscalYear);
+  const parts: string[] = [];
+  if (total.kind === "value" && people === null) {
+    parts.push(`Per-resident figures wait for Census's population estimate for ${esc(c.fy)}.`);
+  } else if (total.kind === "value" && people !== null) {
+    const perNow = perResidentValue(c, c.latest, (r) => r.spending.total);
+    const perBefore = perResidentValue(c, c.previous, (r) => r.spending.total);
+    const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
+    const cmp = changeFrom(c, perNow, perBefore, prevLabel, "spending");
+    const each = figure({
+      display: showPerPerson(total, people),
+      label: `Spending per resident, ${c.fy}`,
+      size: "small",
+      receipt: receiptRows(c.data, c.latest, "population"),
+    });
+    const after = cmp !== null && cmp.text.endsWith(", after inflation");
+    // Mid-sentence, so a change that starts "About the same" is lowercased.
+    const changeWords = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+    const yearChange =
+      cmp === null
+        ? ""
+        : `, ${changeInline(cmp, changeWords(after ? cmp.text.slice(0, -", after inflation".length) : cmp.text))}`;
+    // The long change, per resident after inflation, only beside a year-on-year change that is
+    // after inflation too, and only when neither end is an estimate or understated (heroViews).
+    let long = "";
+    if (after && longChange !== null && firstYear < c.latest.fiscalYear) {
+      const since = esc(fyOf(c, firstYear));
+      long =
+        longChange >= 1
+          ? ` and more than double ${since}`
+          : Math.abs(longChange) < 0.01
+            ? ` and about the same as ${since}`
+            : ` and ${Math.round(Math.abs(longChange) * 100)}% ${longChange > 0 ? "more" : "less"} than ${since}`;
+    }
+    parts.push(
+      `That's ${each} per resident${yearChange}${long}${after ? ", after inflation" : ""}.`,
+    );
+  }
+  const l = lede(c);
+  if (l !== undefined) parts.push(esc(l));
+  return parts.join(" ");
+}
+
 function firstScreen(c: Context): string {
   const total = c.latest.spending.total;
-  const perNow = perResidentValue(c, c.latest, (r) => r.spending.total);
-  const perBefore = perResidentValue(c, c.previous, (r) => r.spending.total);
-  const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
-  const stamp = `${chips(
+  const notes = yearNotes(c, "spending");
+  const hv = heroViews(c.data, {
+    id: "trend-hero",
+    fy: c.file.place.fiscalYear,
+    noun: "Spending",
+    points: c.records.map((r) => ({
+      year: r.fiscalYear,
+      total: r.spending.total,
+      population: population(c.file, r.fiscalYear),
+      flagged: estimated(r) || understated(r, "spending"),
+    })),
+    notes,
+  });
+  const noteYears = [...new Set(notes.flatMap((n) => n.years))].sort((a, b) => a - b);
+  const d = deflator(c.data, c.file.place.fiscalYear, c.latest.fiscalYear);
+  const foot = `${chips(
     chip(c.data, c.latest, "spending.total", `Spending, ${c.fy}`, "spending"),
     chip(c.data, c.latest, "population", `Population, ${c.fy}`, "population"),
-  )}${dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" })}`;
-  const header = answerHeader({
-    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : c.file.place.kind === "city" ? capitalFirst(c.govNoun) : SCOPE_LABELS[c.scope].short} · ${periodWords(c)}`,
-    sentence: sentence(c),
-    // A record can be both mostly estimated and known to fall short (Salt Lake City): both say so.
-    caveat:
-      [estimateNotice(c), understatementNotice(c), jumpNotice(c)]
-        .filter((n): n is string => n !== undefined)
-        .join("") || undefined,
-    lede: lede(c),
-    display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
-    label: `Spending per resident, ${c.fy}`,
-    unit: "spent per resident",
-    comparison: changeFrom(c, perNow, perBefore, prevLabel, "spending", "per resident"),
-    stamp,
+    d === null ? "" : d.chip(d.gapNote(c.records.map((r) => r.fiscalYear))),
+  )}${
+    noteYears.length === 0
+      ? ""
+      : `<p class="src"><a href="#trend-spending">Notes on ${esc(listWords(noteYears.map(String)))}</a></p>`
+  }`;
+  const caveat = [estimateNotice(c), understatementNotice(c), jumpNotice(c)]
+    .filter((n): n is string => n !== undefined)
+    .map((n) => `<div class="notice-caveat">${n}</div>`)
+    .join("");
+  const card = hero({
+    eyebrow: eyebrowWords(c),
+    display: show(total),
+    label: `Spending, ${c.fy}`,
+    receipt: receiptRows(c.data, c.latest, "spending.total"),
     whyHref: "/methods/#missing",
+    title: sentence(c).replace(/\.$/, ""),
+    caveat,
+    detail: heroDetail(c, hv?.longChange ?? null, hv?.firstYear ?? c.latest.fiscalYear),
+    views: hv?.views ?? {},
+    initial: "per-person",
+    initialLabel: hv?.initialLabel,
+    foot,
   });
-  const first = c.records[0]?.fiscalYear ?? c.latest.fiscalYear;
-  const chart =
-    c.records.length > 1 && c.records.some((r) => r.spending.total.kind === "value")
-      ? trendPair(c.data, {
-          id: "trend-per-resident",
-          title: `Spending per resident, ${first} to ${c.latest.fiscalYear}`,
-          description: "Each fiscal year's spending divided by that year's population.",
-          points: c.records.map((r) => ({
-            year: r.fiscalYear,
-            amount: perResident(c.file, r.fiscalYear, r.spending.total),
-          })),
-          valueLabel: "Spending per resident",
-          fy: c.file.place.fiscalYear,
-          level: 2,
-          notes: yearNotes(c, "spending"),
-          after:
-            yearNotes(c, "spending").length === 0
-              ? ""
-              : `<p class="chart-notes-key"><svg class="chart-notes-ring" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5"/></svg><span>A ringed year has a note under the <a href="#trend-spending">spending chart</a> below.</span></p>`,
-        })
-      : "";
   // A sister site with more on this place, right after the answer: found by anyone who wants
   // more, and out of the way of anyone who doesn't.
   const deep = deepLinkFor(c.file.place.id);
   const deeper = deep === undefined ? "" : goDeeper({ ...deep, level: 2 });
-  return `<div class="first"><div class="first-main">${header}${switcher(c)}</div><div class="first-aside">${hundreds(c)}</div></div>${chart}${deeper}`;
+  return `${card}<div class="first-after">${switcher(c)}<div class="first-aside">${hundreds(c)}</div></div>${deeper}`;
 }
 
 function categories(c: Context): string {

@@ -3,7 +3,9 @@
 // this fiscal year so far, and federal awards to each state.
 import { FEDERAL_FUNCTIONS, type FinanceRecord, type PlaceFile } from "../../schema/types.ts";
 import type { Part } from "../ui/categories.ts";
-import { answerHeader } from "../ui/components/answer-header.ts";
+import { hero } from "../ui/components/hero.ts";
+import { changeInline } from "../ui/components/kit.ts";
+import { figure } from "../ui/figure.ts";
 import { categoryList } from "../ui/components/category-list.ts";
 import { page } from "../ui/components/frame.ts";
 import { columns, section } from "../ui/components/layout.ts";
@@ -11,18 +13,35 @@ import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
-import { date, fiscalYear, money, show, type Display, MONTHS } from "../ui/format.ts";
+import {
+  date,
+  fiscalYear,
+  money,
+  show,
+  showPerPerson,
+  type Display,
+  MONTHS,
+} from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { buckets } from "./buckets.ts";
-import { federalFile, readerNotes, series, states, value, type SiteData } from "./data.ts";
+import {
+  federalFile,
+  population,
+  readerNotes,
+  series,
+  states,
+  value,
+  type SiteData,
+} from "./data.ts";
+import { heroViews } from "./hero-views.ts";
 import {
   FEDERAL_FUNCTION_LABELS,
   FEDERAL_RECEIPT_LABELS,
   federalFunctionLabel,
   sentenceCase,
 } from "./labels.ts";
-import { realChange, realChangeOverMonths, trendPair } from "./inflation.ts";
+import { deflator, realChange, realChangeOverMonths, trendPair } from "./inflation.ts";
 import { term } from "./place.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 
@@ -107,24 +126,55 @@ function firstScreen(
         ? `It took in ${money(inn, { words: true })}, so it borrowed to cover a deficit of ${money(-gap, { words: true })}.`
         : `It took in ${money(inn, { words: true })}, a surplus of ${money(gap, { words: true })}.`;
   const before = previous === undefined ? null : value(previous.spending.total);
-  const header = answerHeader({
-    context: `United States · Federal government · ${fiscalYear(latest.fiscalYear, FY, "long").replace(/^f/, "F")}`,
-    sentence,
-    lede,
+  const change =
+    out === null || before === null || previous === undefined
+      ? null
+      : realChange(
+          data,
+          FY,
+          { year: latest.fiscalYear, amount: out },
+          { year: previous.fiscalYear, amount: before },
+          fy(previous.fiscalYear),
+        );
+  const people = population(file, latest.fiscalYear);
+  const perPart =
+    out === null
+      ? ""
+      : people === null
+        ? `Spending per person waits for Census's ${latest.fiscalYear} population estimate.`
+        : `That's ${figure({ display: showPerPerson(latest.spending.total, people), label: `Net outlays per person, ${label}`, size: "small" })} per person.`;
+  const changePart =
+    change === null
+      ? ""
+      : ` Spending was ${changeInline(change, change.text.charAt(0).toLowerCase() + change.text.slice(1))}.`;
+  const records = series(file, "federal");
+  const hv = heroViews(data, {
+    id: "trend-hero",
+    fy: FY,
+    noun: "Spending",
+    perWord: "Per person",
+    points: records.map((r) => ({
+      year: r.fiscalYear,
+      total: r.spending.total,
+      population: population(file, r.fiscalYear),
+    })),
+  });
+  const d = deflator(data, FY, latest.fiscalYear);
+  const header = hero({
+    eyebrow: `Federal spending · ${fiscalYear(latest.fiscalYear, FY, "long").replace(/^f/, "F")}`,
     display: show(latest.spending.total),
     label: `Net outlays, ${label}`,
-    unit: "spent",
-    comparison:
-      out === null || before === null || previous === undefined
-        ? null
-        : realChange(
-            data,
-            FY,
-            { year: latest.fiscalYear, amount: out },
-            { year: previous.fiscalYear, amount: before },
-            fy(previous.fiscalYear),
-          ),
-    stamp: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"), chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
+    receipt: receiptRows(data, latest, "spending.total"),
+    title: sentence.replace(/\.$/, ""),
+    detail: [perPart + changePart, lede === undefined ? "" : esc(lede)]
+      .filter((x) => x !== "")
+      .join(" "),
+    views: hv?.views ?? {},
+    // Until Census publishes the latest year's population, the per-person line stops a year
+    // short, so the page opens on the after-inflation view.
+    initial: people === null ? "adjusted" : "per-person",
+    initialLabel: hv?.labels[people === null ? "adjusted" : "per-person"],
+    foot: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"), chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"), d === null ? "" : d.chip(d.gapNote(records.map((r) => r.fiscalYear))))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
   });
   const note = `<div class="switch"><p class="switch-note">Figures are Treasury's ${term("net-outlays")} and receipts for each federal ${term("fiscal-year")}, which runs October to September.</p></div>`;
   const receipts = receiptParts(data, latest.fiscalYear);
@@ -135,18 +185,7 @@ function firstScreen(
       : perHundredBar({ title: "Of every $100 it took in", parts: receipts, level: 2 }),
     parts.length === 0 ? "" : perHundredBar({ title: "Of every $100 it spent", parts, level: 2 }),
   ].join("");
-  const records = series(file, "federal");
-  const firstYear = records[0]?.fiscalYear ?? latest.fiscalYear;
-  const chart = trendPair(data, {
-    id: "trend-outlays",
-    title: `Spending, ${firstYear} to ${latest.fiscalYear}`,
-    description: "Net outlays each federal fiscal year (October to September).",
-    points: records.map((r) => ({ year: r.fiscalYear, amount: r.spending.total })),
-    valueLabel: "Net outlays",
-    fy: FY,
-    level: 2,
-  });
-  return `<div class="first"><div class="first-main">${header}${note}</div><div class="first-aside">${aside}</div></div>${chart}`;
+  return `${header}<div class="first-after">${note}<div class="first-aside">${aside}</div></div>`;
 }
 
 function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | undefined): string {

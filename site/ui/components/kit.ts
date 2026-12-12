@@ -7,6 +7,7 @@ import type { Comparison, Display } from "../format.ts";
 import { figure, type FigureSize } from "../figure.ts";
 import { cx, esc, heading, num, pct, stableId, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
+import { popover } from "../popover.ts";
 import { comparison } from "./comparison.ts";
 
 const DOT = `<span class="dot" aria-hidden="true"></span>`;
@@ -422,6 +423,17 @@ export interface NStat {
 /** Four big stats in a row, 2×2 on phones (Workforce, Pensions). */
 export function nstats(items: readonly NStat[]): string {
   return `<dl class="nstats">${items.map((i) => `<div><dt>${esc(i.label)}</dt><dd>${i.value}</dd></div>`).join("")}</dl>`;
+}
+
+/**
+ * A change inside a sentence, with its actual-dollar detail a tap away: "4.3% more than fiscal
+ * 2023". `text` replaces the comparison's own words when the sentence says the rest.
+ */
+export function changeInline(c: Comparison, text = c.text): string {
+  if (c.detail === undefined) return esc(text);
+  const id = stableId("chg", c.text, c.detail.text);
+  const body = `<span class="pop-label">${esc(c.detail.label)}</span><span class="pop-text">${esc(c.detail.text)}</span>`;
+  return `<button type="button" class="compare-tap" popovertarget="${esc(id)}">${esc(text)}<span class="sr">, show the change in actual dollars</span></button>${popover({ id, label: c.detail.label, body, kind: "figure" })}`;
 }
 
 /** The comparison line in MN's quiet style, for cards (not KPI tiles). */

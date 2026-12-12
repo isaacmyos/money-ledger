@@ -8,7 +8,7 @@
 // Content-Security-Policy requires.
 import type { Amount } from "../../../schema/types.ts";
 import { money, show, surfaceText } from "../format.ts";
-import { cx, esc, heading, num, pct, type HeadingLevel } from "../html.ts";
+import { cx, esc, heading, num, pct, stableId, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { linearScale, position } from "../scale.ts";
 
@@ -48,6 +48,10 @@ export interface TrendChartProps {
   level?: HeadingLevel;
   /** Notes on years shown; their years are marked on the chart. */
   notes?: readonly ChartNote[] | undefined;
+  /** Trusted HTML of a table to show instead of the one-column table (the hero's three series). */
+  table?: string | undefined;
+  /** Label the first point too (MN's hero charts). */
+  firstLabel?: boolean;
 }
 
 /** "2022", "2020 to 2023", "2017 and 2019": the years a note is about. */
@@ -194,12 +198,12 @@ export function trendChart(p: TrendChartProps): string {
       return `<line class="${cx("grid", t === 0 && "grid--zero")}" x1="0" x2="100%" y1="${y}" y2="${y}"/>`;
     })
     .join("");
-  // Value labels sit in the gutter, right-aligned and centered on their grid line.
+  // Value labels sit in the gutter on the right, as on MN, centered on their grid line.
   const tickTexts = scale.ticks.map((t) => money(t));
   const tickLabels = scale.ticks
     .map(
       (t, i) =>
-        `<text class="tick" x="100%" dx="-8" y="${num(yOf(t) + 4)}" text-anchor="end">${esc(tickTexts[i] ?? "")}</text>`,
+        `<text class="tick" x="0" dx="10" y="${num(yOf(t) + 4)}" text-anchor="start">${esc(tickTexts[i] ?? "")}</text>`,
     )
     .join("");
   const years = labelledYears(first, last)
@@ -210,6 +214,23 @@ export function trendChart(p: TrendChartProps): string {
     })
     .join("");
   const runs = segments(plotted);
+  const gradient = stableId("grad", p.id);
+  // The area fills down to the bottom of the plot (its lowest gridline).
+  const base = num(PLOT_HEIGHT);
+  // The soft area under each run of years, fading from the accent to nothing (MN).
+  const areas = runs
+    .filter((run) => run.length > 1)
+    .map((run) => {
+      const top = run
+        .map(
+          (pt, i) => `${i === 0 ? "M" : "L"}${num(pt.x * INNER_WIDTH)} ${num((pt.y ?? 0) - TOP)}`,
+        )
+        .join("");
+      const last = run.at(-1)?.x ?? 0;
+      const first = run[0]?.x ?? 0;
+      return `<path class="area" d="${top}L${num(last * INNER_WIDTH)} ${base}L${num(first * INNER_WIDTH)} ${base}Z" fill="url(#${gradient})"/>`;
+    })
+    .join("");
   const paths = runs
     .filter((run) => run.length > 1)
     .map((run) => {
@@ -252,8 +273,25 @@ export function trendChart(p: TrendChartProps): string {
   const endMark =
     end === undefined || end.value === null || end.y === null
       ? ""
-      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="4"/><text class="end-label" x="${pct(end.x)}" y="${num(fromAbove ? end.y + 24 : end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
+      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="6"/><text class="end-label" x="${pct(end.x)}" y="${num(fromAbove ? end.y + 24 : end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
   const height = TOP + PLOT_HEIGHT + AXIS;
+  // The first point, labeled on MN's hero charts: below it when the line rises away from it (and
+  // there is room above the axis), otherwise above.
+  const start = plotted.find((pt) => pt.value !== null);
+  const next =
+    start === undefined ? undefined : plotted.find((pt) => pt.year > start.year && pt.y !== null);
+  const firstMark =
+    p.firstLabel !== true ||
+    start === undefined ||
+    start === end ||
+    start.y === null ||
+    start.value === null
+      ? ""
+      : (() => {
+          const sy = start.y;
+          const below = (next?.y ?? sy) <= sy && sy + 24 < TOP + PLOT_HEIGHT;
+          return `<circle class="dot dot--first" cx="${pct(start.x)}" cy="${num(sy)}" r="4"/><text class="first-label" x="${pct(start.x)}" dx="2" y="${num(below ? sy + 22 : sy - 12)}" text-anchor="start">${esc(money(start.value))}</text>`;
+        })();
 
   const firstValue = plotted.find((pt) => pt.value !== null);
   const notedYears = [...noted].filter((y) => y >= first && y <= last).sort((a, b) => a - b);
@@ -298,18 +336,22 @@ export function trendChart(p: TrendChartProps): string {
 <svg class="chart-ticks" width="1" height="${height}" aria-hidden="true">${tickLabels}</svg>
 <svg class="chart-svg" width="100%" height="${height}" role="img" aria-label="${esc(summary)}">
 ${grid}${years}
-<svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible">${paths}</svg>
-${lone}${rings}${endMark}
+<defs><linearGradient id="${gradient}" x1="0" y1="0" x2="0" y2="1"><stop class="stop-top" offset="0"/><stop class="stop-bottom" offset="1"/></linearGradient></defs>
+<svg x="0" y="${TOP}" width="100%" height="${PLOT_HEIGHT}" viewBox="0 0 ${INNER_WIDTH} ${PLOT_HEIGHT}" preserveAspectRatio="none" overflow="visible"><g class="areas">${areas}</g><g class="drawn">${paths}</g></svg>
+${lone}${rings}<g class="marks">${firstMark}${endMark}</g>
 <line class="cross" x1="0" x2="0" y1="${TOP}" y2="${TOP + PLOT_HEIGHT}"/><circle class="cross-dot" cx="0" cy="0" r="4"/>
 </svg>
 <div class="readout" aria-live="polite"></div>
 </div>
 <div class="chart-table">
-<table>
+${
+  p.table ??
+  `<table>
 <caption class="sr">${esc(p.title)}</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">${esc(p.valueLabel)}</th></tr></thead>
 <tbody>${tableRows}</tbody>
-</table>
+</table>`
+}
 </div>
 ${missingNote(sorted, yearLabel)}
 </figure>`;

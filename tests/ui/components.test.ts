@@ -194,11 +194,12 @@ describe("trend chart value labels", () => {
     points: [2020, 2021, 2022].map((year) => ({ year, amount: v(40_000_000_000 + year) })),
     valueLabel: "Spending",
   });
+  // The gutter moved to the right, labels left-aligned, as on MN (redesign §3.1).
   it("sit in their own gutter, outside the plot the line is drawn in", () => {
     const ticks = /<svg class="chart-ticks"[^>]*>([\s\S]*?)<\/svg>/.exec(html)?.[1] ?? "";
     const plot = /<svg class="chart-svg"[\s\S]*$/.exec(html)?.[0] ?? "";
     expect(ticks).toContain("$40B");
-    expect(ticks).toContain('text-anchor="end"');
+    expect(ticks).toContain('text-anchor="start"');
     expect(plot).not.toMatch(/<text class="tick"[^>]*>\$/);
     expect(html).toMatch(/class="chart chart--gutter-[sml]"/);
   });

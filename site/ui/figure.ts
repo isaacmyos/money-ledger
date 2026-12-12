@@ -53,10 +53,14 @@ export function figure({
     const body = `<span class="pop-label">${esc(label)}</span><span class="pop-title">${NOT_COUNTED}</span><span class="pop-text">${esc(basisNote ?? NOT_COUNTED_NOTE)}</span>${whyHref === undefined ? "" : `<a class="pop-link" href="${esc(whyHref)}">How we define each measure</a>`}`;
     return `<button type="button" class="${base} fig--outside" popovertarget="${esc(popId)}">${icon("outside", "icon fig-mark")}${NOT_COUNTED}<span class="sr">, why</span></button>${popover({ id: popId, label: `${NOT_COUNTED}: ${label}`, body, kind: "term" })}`;
   }
+  // The hero number sets its unit small, as MN does: "$60.7" then a small "B".
+  const unit = size === "hero-num" ? /^(.*\d)([KMBT])$/.exec(display.text) : null;
+  const surface =
+    unit === null ? esc(display.text) : `${esc(unit[1] ?? "")}<small>${esc(unit[2] ?? "")}</small>`;
   const words =
-    display.spoken === display.text
-      ? esc(display.text)
-      : `<span aria-hidden="true">${esc(display.text)}</span><span class="sr">${esc(display.spoken)}</span>`;
+    display.spoken === display.text && unit === null
+      ? surface
+      : `<span aria-hidden="true">${surface}</span><span class="sr">${esc(display.spoken)}</span>`;
   if (display.exact === display.text && receipt === undefined)
     return `<span class="${base}">${words}</span>`;
   const popId = id ?? stableId("fig", label, display.exact);
