@@ -23,15 +23,6 @@ const PAGES = {
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-/**
- * The map's state links are named "Minnesota: $10,477 per resident" while their visible text is
- * the abbreviation ("MN"). Asked of the map's owner in docs/requests.md (2026-12-12); until then
- * only that rule, only on map state links, is set aside.
- */
-function isKnownMapIssue(rule: string, html: string): boolean {
-  return rule === "label-content-name-mismatch" && html.startsWith('<a class="map-state"');
-}
-
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -53,12 +44,7 @@ for (const width of [390, 1280]) {
         await page.waitForLoadState("networkidle");
         expect(errors).toEqual([]);
         const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-        expect(
-          violations
-            .map((v) => ({ ...v, nodes: v.nodes.filter((n) => !isKnownMapIssue(v.id, n.html)) }))
-            .filter((v) => v.nodes.length > 0)
-            .map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`),
-        ).toEqual([]);
+        expect(violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`)).toEqual([]);
         // Nothing wider than the screen.
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -88,7 +74,7 @@ test.describe("Minnesota's numbers equal the data file", () => {
       const total = amount(r.spending.total);
       await expect(page.locator(".answer .fig--hero")).toContainText(money(total / people));
       await expect(page.locator("h1")).toContainText(money(total, { words: true }));
-      await expect(page.locator("h1")).toContainText(
+      await expect(page.locator(".answer-lede")).toContainText(
         money(amount(r.revenue.total), { words: true }),
       );
       // The exact figures, one tap away, match to the dollar.

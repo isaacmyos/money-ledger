@@ -22,7 +22,7 @@ import { columns, linkList, scopeSwitch, section } from "../ui/components/layout
 import { notApplicable } from "../ui/components/notices.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
-import { trendChart } from "../ui/components/trend-chart.ts";
+import { perHundredBar } from "../ui/components/per-hundred.ts";
 import {
   compare,
   fiscalYear,
@@ -42,6 +42,7 @@ import {
   series,
   states,
   value,
+  readerNotes,
   type SiteData,
 } from "./data.ts";
 import {
@@ -52,10 +53,17 @@ import {
   SERVICE_LABELS,
   SPENDING_LABELS,
 } from "./labels.ts";
+import { trendPair } from "./inflation.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
+
+/** The by-recipient split in city flows files (schema/flows.ts), read structurally. */
+interface CityFlows {
+  byRecipient?: { rows: Record<string, number>; total: number };
+  headline?: number;
+}
 
 export interface RenderedPage {
   /** URL path without slashes at either end: "mn", "mn/state-and-local". */
@@ -161,30 +169,37 @@ function largest(share: number, words: string[], preposition: string): string {
   return `, ${share >= 0.5 ? "mostly" : "the most"} ${preposition} ${a}${join}${b}`;
 }
 
-/**
- * The one sentence that answers where the money comes from and where it goes:
- * "Minnesota's state government took in $63 billion in fiscal 2024, mostly from federal aid and
- * income taxes, and spent $60.7 billion, mostly on Medicaid and welfare and on K–12 schools."
- */
+/** The headline: "Minnesota's state government spent $60.7 billion in fiscal 2024." */
 function sentence(c: Context): string {
   const spent = c.latest.spending.total;
-  const raised = c.latest.revenue.total;
   if (spent.kind !== "value") return `${c.who} hasn't reported its ${c.fy} spending.`;
+  return `${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
+}
+
+/**
+ * The one sentence under it, for where the money comes from and goes: "It took in $63 billion,
+ * mostly from federal aid and income taxes, and spent the most on Medicaid and welfare and on
+ * K–12 schools."
+ */
+function lede(c: Context): string | undefined {
+  const raised = c.latest.revenue.total;
+  if (c.latest.spending.total.kind !== "value") return undefined;
   const out = topTwo(SPENDING_FUNCTIONS, c.latest.spending.byFunction);
   const where = largest(
     out.share,
     out.keys.map((k: SpendingFunction) => SPENDING_LABELS[k].phrase),
     "on",
   );
-  const spentWords = money(spent.amount, { words: true });
-  if (raised.kind !== "value") return `${c.who} spent ${spentWords} in ${c.fy}${where}.`;
+  const subject = c.their === "its" ? "It" : "They";
+  if (raised.kind !== "value")
+    return where === "" ? undefined : `${subject} spent${where.slice(1)}.`;
   const inn = topTwo(REVENUE_SOURCES, c.latest.revenue.bySource);
   const from = largest(
     inn.share,
     inn.keys.map((k: RevenueSource) => REVENUE_LABELS[k].phrase),
     "from",
   );
-  return `${c.who} took in ${money(raised.amount, { words: true })} in ${c.fy}${from}, and spent ${spentWords}${where}.`;
+  return `${subject} took in ${money(raised.amount, { words: true })}${from}${where === "" ? "" : `, and spent${where.slice(1)}`}.`;
 }
 
 function perResidentDisplay(
@@ -245,6 +260,26 @@ function switcher(c: Context): string {
   });
 }
 
+/** "Of every $100" for where the money comes from and where it goes, beside the answer. */
+function hundreds(c: Context): string {
+  const has = (parts: Part[]) =>
+    parts.some((p) => p.amount.kind === "value" && p.amount.amount > 0);
+  // A share of $100 can't be negative; a rare negative line stays in the full lists below.
+  const positive = (parts: Part[]) =>
+    parts.filter((p) => p.amount.kind !== "value" || p.amount.amount >= 0);
+  const inn = positive(revenueParts(c, c.latest));
+  const out = positive(spendingParts(c, c.latest));
+  const subject = c.their === "its" ? "it" : "they";
+  return [
+    has(inn)
+      ? perHundredBar({ title: `Of every $100 ${subject} took in`, parts: inn, level: 2 })
+      : "",
+    has(out)
+      ? perHundredBar({ title: `Of every $100 ${subject} spent`, parts: out, level: 2 })
+      : "",
+  ].join("");
+}
+
 function firstScreen(c: Context): string {
   const total = c.latest.spending.total;
   const perNow = perResidentValue(c, c.latest, (r) => r.spending.total);
@@ -257,6 +292,7 @@ function firstScreen(c: Context): string {
   const header = answerHeader({
     context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short}`,
     sentence: sentence(c),
+    lede: lede(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
     unit: "spent per resident",
@@ -264,25 +300,23 @@ function firstScreen(c: Context): string {
     stamp,
     whyHref: "/methods/#missing",
   });
-  const points = c.records.map((r) => ({
-    year: r.fiscalYear,
-    amount: perResident(c.file, r.fiscalYear, r.spending.total),
-  }));
   const first = c.records[0]?.fiscalYear ?? c.latest.fiscalYear;
   const chart =
-    points.some((p) => p.amount.kind === "value") && c.records.length > 1
-      ? trendChart({
+    c.records.length > 1 && c.records.some((r) => r.spending.total.kind === "value")
+      ? trendPair(c.data, {
           id: "trend-per-resident",
           title: `Spending per resident, ${first} to ${c.latest.fiscalYear}`,
-          description:
-            "Each fiscal year's spending divided by that year's population. Not adjusted for inflation.",
-          points,
+          description: "Each fiscal year's spending divided by that year's population.",
+          points: c.records.map((r) => ({
+            year: r.fiscalYear,
+            amount: perResident(c.file, r.fiscalYear, r.spending.total),
+          })),
           valueLabel: "Spending per resident",
-          yearLabel: (y) => String(y),
+          fy: c.file.place.fiscalYear,
           level: 2,
         })
       : "";
-  return `${header}${switcher(c)}${chart}`;
+  return `<div class="first"><div class="first-main">${header}${switcher(c)}</div><div class="first-aside">${hundreds(c)}</div></div>${chart}`;
 }
 
 function categories(c: Context): string {
@@ -344,7 +378,7 @@ function trend(c: Context): string {
   const first = c.records[0]?.fiscalYear;
   if (first === undefined || c.records.length < 2) return "";
   const chart = (kind: "spending" | "revenue") =>
-    trendChart({
+    trendPair(c.data, {
       id: `trend-${kind}`,
       title: kind === "spending" ? "Spending" : "Revenue",
       description: "Total each fiscal year.",
@@ -353,11 +387,12 @@ function trend(c: Context): string {
         amount: kind === "spending" ? r.spending.total : r.revenue.total,
       })),
       valueLabel: kind === "spending" ? "Spending" : "Revenue",
+      fy: c.file.place.fiscalYear,
     });
   return section({
     id: "trend",
     title: "How it has changed",
-    intro: `Fiscal ${first} to ${c.latest.fiscalYear}, in each year's dollars, not adjusted for inflation.`,
+    intro: `Fiscal ${first} to ${c.latest.fiscalYear}. Charts are adjusted for inflation; the cards show each year's actual dollars.`,
     body: `<div class="cards">${totalsCard(c, "spending")}${totalsCard(c, "revenue")}</div>${columns(chart("spending"), chart("revenue"))}`,
   });
 }
@@ -387,11 +422,12 @@ function debt(c: Context): string {
   });
   const chart =
     c.records.length > 1 && c.records.some((r) => r.debtOutstanding.kind === "value")
-      ? trendChart({
+      ? trendPair(c.data, {
           id: "trend-debt",
           title: "Debt at the end of each fiscal year",
           points: c.records.map((r) => ({ year: r.fiscalYear, amount: r.debtOutstanding })),
           valueLabel: "Debt outstanding",
+          fy: c.file.place.fiscalYear,
         })
       : "";
   return section({
@@ -458,50 +494,60 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
     ),
   });
   const grants = flows.grants.byRecipientType;
-  const split = flows.byRecipient;
+  // City files split awards by recipient. Read through CityFlows so this type-checks whether or
+  // not the schema in this checkout has the split yet.
+  const city = flows as FlowsPlaceFile & CityFlows;
+  const split = city.byRecipient;
+  const headline = city.headline;
+  const onlyCity =
+    "The city and its departments only. Money to school districts, state agencies, universities and others located in the city isn't the city government's.";
   const cityCard =
-    split === undefined || flows.headline === undefined
+    split === undefined || headline === undefined
       ? null
-      : statCard({
-          title: "To the city government",
-          figures: [
-            {
-              label: "Total obligated",
-              display: show({ kind: "value", amount: flows.headline }),
-              exactLabel: `Federal awards to ${c.name}'s city government, ${period}`,
-            },
-            {
-              label: "Per resident",
-              display: perPersonDisplay(
-                flows.headline,
-                people === null ? null : flows.headline / people.value,
-              ),
-              exactLabel: `Federal awards to the city government per resident, ${period}`,
-            },
-            ...(split.total > 0 && flows.headline > 0
-              ? [
-                  {
-                    label: "Of all awards in the city",
-                    display: show(
-                      { kind: "value", amount: flows.headline / split.total },
-                      "percent",
-                    ),
-                    exactLabel: `City government's share of federal awards for work in ${c.name}, ${period}`,
-                  },
-                ]
-              : []),
-          ],
-          note: `<p class="block-note">${icon("info", "icon")}<span>${
-            flows.headline < 0
-              ? "Below zero: in this year, earlier awards to the city were reduced by more than it was newly awarded. "
-              : ""
-          }The city and its departments only. Money to school districts, state agencies, universities and others located in the city isn't the city government's.</span></p>`,
-          receipt: sourceChip(
-            c.data,
-            geo,
-            `Federal awards to ${c.name}'s city government, ${period}`,
-          ),
-        });
+      : headline <= 0
+        ? statCard({
+            title: "To the city government",
+            figures: [],
+            note: `<p class="block-note">${icon("info", "icon")}<span>In ${esc(period)}, more federal money to the city government was cancelled or returned than newly awarded, so it has no positive total to show. The exact net amount is under "All award types and notes". ${esc(onlyCity)}</span></p>`,
+            receipt: sourceChip(
+              c.data,
+              geo,
+              `Federal awards to ${c.name}'s city government, ${period}`,
+            ),
+          })
+        : statCard({
+            title: "To the city government",
+            figures: [
+              {
+                label: "Total obligated",
+                display: show({ kind: "value", amount: headline }),
+                exactLabel: `Federal awards to ${c.name}'s city government, ${period}`,
+              },
+              {
+                label: "Per resident",
+                display: perPersonDisplay(
+                  headline,
+                  people === null ? null : headline / people.value,
+                ),
+                exactLabel: `Federal awards to the city government per resident, ${period}`,
+              },
+              ...(split.total > 0
+                ? [
+                    {
+                      label: "Of all awards in the city",
+                      display: show({ kind: "value", amount: headline / split.total }, "percent"),
+                      exactLabel: `City government's share of federal awards for work in ${c.name}, ${period}`,
+                    },
+                  ]
+                : []),
+            ],
+            note: `<p class="block-note">${icon("info", "icon")}<span>${esc(onlyCity)}</span></p>`,
+            receipt: sourceChip(
+              c.data,
+              geo,
+              `Federal awards to ${c.name}'s city government, ${period}`,
+            ),
+          });
   const grantCard = statCard({
     title: "Grants",
     figures: [
@@ -643,7 +689,9 @@ function responsibilities(c: Context): string {
 }
 
 function about(c: Context): string {
-  const notes = c.latest.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  const notes = readerNotes(c.latest.notes)
+    .map((n) => `<li>${esc(n)}</li>`)
+    .join("");
   const near = neighbors(c.file.place.slug);
   const names = new Map(states(c.data).map((s) => [s.place.slug, s.place.name]));
   const compareLinks =

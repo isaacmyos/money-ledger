@@ -3,6 +3,7 @@
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
 import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
 import type { MappingFile } from "../../schema/mappings.ts";
+import type { CpiFile } from "../../pipeline/prices/schema.ts";
 import type {
   Amount,
   FinanceRecord,
@@ -25,6 +26,8 @@ export interface SiteData {
     byPlace: ReadonlyMap<string, FlowsPlaceFile>;
     national: FlowsNationalFile | null;
   };
+  /** Consumer prices for inflation adjustment; null until the prices pipeline has run. */
+  cpi: CpiFile | null;
   /** The newest retrieval date of any source: when the data was last refreshed. */
   updated: string;
 }
@@ -108,6 +111,16 @@ export function shortSource(source: Source): string {
       ? "Treasury"
       : source.name.startsWith("US Census")
         ? "Census"
-        : source.name.split(",")[0];
+        : source.name.startsWith("US Bureau of Labor Statistics")
+          ? "BLS"
+          : source.name.split(",")[0];
   return `${who} ${source.coversYear}`;
+}
+
+/**
+ * A record's notes for readers: notes written for developers (naming fields like
+ * spending.byFederalFunction or files under data/) stay in the data and off the page.
+ */
+export function readerNotes(notes: readonly string[]): string[] {
+  return notes.filter((n) => !/\b[a-z]+\.[a-z]+[A-Z]\w*|\bdata\/|<year>|'not reported'/.test(n));
 }

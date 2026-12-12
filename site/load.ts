@@ -17,6 +17,7 @@ import {
   type FlowsPlaceFile,
 } from "../schema/flows.ts";
 import { validateMapping, type MappingFile } from "../schema/mappings.ts";
+import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
@@ -172,14 +173,22 @@ function newestRetrieval(sources: Map<string, Source>): string {
   return newest;
 }
 
+/** data/prices/cpi-u.json, or null before the prices pipeline has run. */
+async function loadCpi(DATA: string): Promise<CpiFile | null> {
+  const path = join(DATA, "prices", "cpi-u.json");
+  if (!(await exists(path))) return null;
+  return validateCpi(await readJson(path), "data/prices/cpi-u.json");
+}
+
 /** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
 export async function loadSiteData(DATA: string): Promise<SiteData> {
-  const [places, sources, mappings, federal, flows] = await Promise.all([
+  const [places, sources, mappings, federal, flows, cpi] = await Promise.all([
     loadPlaces(DATA),
     loadSources(DATA),
     loadMappings(DATA),
     loadFederal(DATA),
     loadFlows(DATA),
+    loadCpi(DATA),
   ]);
   checkSourceRefs(places, sources, mappings, [
     ...[...flows.byPlace.values()].map((f) => ({
@@ -189,10 +198,14 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     ...(flows.national === null
       ? []
       : [{ label: "data/flows/national.json", sourceIds: flows.national.sourceIds }]),
+    ...(cpi === null ? [] : [{ label: "data/prices/cpi-u.json", sourceIds: cpi.sourceIds }]),
+    ...(federal.ytd?.sourceIds === undefined
+      ? []
+      : [{ label: "data/federal/ytd.json", sourceIds: federal.ytd.sourceIds }]),
     ...[...federal.functions.values()].map((f) => ({
       label: `data/federal/functions-${f.fiscalYear}.json`,
       sourceIds: [f.sourceId],
     })),
   ]);
-  return { places, sources, mappings, federal, flows, updated: newestRetrieval(sources) };
+  return { places, sources, mappings, federal, flows, cpi, updated: newestRetrieval(sources) };
 }

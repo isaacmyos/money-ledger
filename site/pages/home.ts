@@ -99,9 +99,10 @@ function nationalPicture(data: SiteData): string {
   });
 }
 
+/** States side by side use state and local together: the only fair comparison, whoever runs what. */
 function map(data: SiteData): string {
   const list = states(data);
-  const heads = list.map((s) => ({ file: s, lead: headline(s, "state_government") }));
+  const heads = list.map((s) => ({ file: s, lead: headline(s, "state_and_local") }));
   const year = Math.max(...heads.map((h) => h.lead?.year ?? 0));
   const known = heads.flatMap((h) =>
     h.lead?.year === year && h.lead.perResident !== null ? [h.lead.perResident] : [],
@@ -114,33 +115,28 @@ function map(data: SiteData): string {
     const each = h?.lead?.year === year ? (h.lead.perResident ?? null) : null;
     values[p.fips] = {
       bucket: each === null ? null : groups.of(each),
-      label:
-        each === null
-          ? h === undefined
-            ? "No data"
-            : "No state government; see state and local"
-          : `${money(each)} per resident`,
+      label: each === null ? "No data" : `${money(each)} per resident`,
       href: h === undefined ? "/places/" : `/${h.file.place.slug}/`,
+      sortValue: each ?? undefined,
     };
   }
   return section({
     id: "map",
     title: "State by state",
-    intro: `What each state government spent per resident in fiscal ${year}. Tap a state for the full picture.`,
-    body: `${usMap({
+    intro: `What state and local governments together spent per resident in fiscal ${year}. Tap a state for the full picture.`,
+    body: usMap({
       id: "home-map",
-      title: `State government spending per resident, fiscal ${year}`,
+      title: `State and local spending per resident, fiscal ${year}`,
       description:
-        "Census general spending divided by each state's population. States that pay for more services themselves spend more at the state level; each state's page also shows state and local together.",
+        "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently.",
       values,
       legend: {
-        title: `Spending per resident, fiscal ${year}`,
+        title: `State and local spending per resident, fiscal ${year}`,
         buckets: groups.labels,
-        noData: "No state government (DC)",
       },
       valueLabel: "Spending per resident",
       level: 3,
-    })}`,
+    }),
   });
 }
 

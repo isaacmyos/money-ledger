@@ -31,6 +31,7 @@ const page = (path: string): string => {
 /** Visible text, without tags or SVG geometry. */
 const text = (html: string): string =>
   html
+    .replace(/<text class="tick"[^>]*>[^<]*<\/text>/g, "") // axis labels: $0 is a real scale value
     .replace(/<svg[\s\S]*?<\/svg>/g, "")
     .replace(/<[^>]+>/g, " ")
     .replace(/&amp;/g, "&")
@@ -219,5 +220,19 @@ describe("map groups", () => {
     expect(b.labels[0]).toMatch(/^Under \$/);
     expect(b.labels.at(-1)).toMatch(/or more$/);
     for (const v of values) expect(b.of(v)).toBeLessThan(b.labels.length);
+  });
+});
+
+describe("inflation", () => {
+  it("trends default to fiscal 2024 dollars, with actual dollars beside them and labeled", () => {
+    const html = page("mn");
+    expect(html).toContain('data-view="adjusted"');
+    expect(html).toContain("Adjusted for inflation, in fiscal 2024 dollars.");
+    expect(html).toContain("In each year&#39;s dollars, as reported.");
+    expect(html).toContain("BLS 2026 · prices");
+  });
+
+  it("say which month BLS never published when a year shown includes it", () => {
+    expect(text(page("federal"))).toContain("published no price index for October 2025");
   });
 });

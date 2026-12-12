@@ -5,19 +5,19 @@ import { FEDERAL_FUNCTIONS, type FinanceRecord, type PlaceFile } from "../../sch
 import type { Part } from "../ui/categories.ts";
 import { answerHeader } from "../ui/components/answer-header.ts";
 import { categoryList } from "../ui/components/category-list.ts";
-import { comparisonBar } from "../ui/components/comparison-bar.ts";
 import { page } from "../ui/components/frame.ts";
 import { columns, section } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
-import { trendChart } from "../ui/components/trend-chart.ts";
+import { perHundredBar } from "../ui/components/per-hundred.ts";
 import { compare, date, fiscalYear, money, show, type Display } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { buckets } from "./buckets.ts";
-import { federalFile, series, states, value, type SiteData } from "./data.ts";
+import { federalFile, readerNotes, series, states, value, type SiteData } from "./data.ts";
 import { FEDERAL_FUNCTION_LABELS, FEDERAL_RECEIPT_LABELS, sentenceCase } from "./labels.ts";
+import { trendPair } from "./inflation.ts";
 import { term } from "./place.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 
@@ -40,6 +40,41 @@ const MONTHS = [
 
 const valueDisplay = (n: number): Display => show({ kind: "value", amount: n });
 
+/** Treasury's function lines, with the negative ones (money flowing back) apart. */
+function outlayParts(
+  data: SiteData,
+  latest: FinanceRecord,
+): { parts: Part[]; negatives: string[] } {
+  const by = latest.spending.byFederalFunction;
+  const negatives: string[] = [];
+  const parts: Part[] = [];
+  if (by === undefined) return { parts, negatives };
+  for (const f of FEDERAL_FUNCTIONS) {
+    const amount = by[f];
+    if (amount.kind === "value" && amount.amount < 0) {
+      negatives.push(`${FEDERAL_FUNCTION_LABELS[f]} (${money(amount.amount)})`);
+      continue;
+    }
+    parts.push({
+      label: FEDERAL_FUNCTION_LABELS[f],
+      amount,
+      receipt: receiptRows(data, latest, `spending.byFederalFunction.${f}`),
+    });
+  }
+  return { parts, negatives };
+}
+
+/** Treasury's receipt lines for a fiscal year, in plain words. */
+function receiptParts(data: SiteData, year: number): Part[] {
+  const lines = data.federal.functions.get(year);
+  if (lines === undefined) return [];
+  return lines.receipts.map((r) => ({
+    label: FEDERAL_RECEIPT_LABELS[r.code] ?? sentenceCase(r.name),
+    amount: { kind: "value" as const, amount: r.amount },
+    receipt: sourceRows(data, lines.sourceId, [r.code], `Treasury's line: ${r.name}.`),
+  }));
+}
+
 function firstScreen(
   data: SiteData,
   file: PlaceFile,
@@ -49,18 +84,19 @@ function firstScreen(
   const out = value(latest.spending.total);
   const inn = value(latest.revenue.total);
   const label = fy(latest.fiscalYear);
-  let sentence = `The federal government spent ${out === null ? "an unreported amount" : money(out, { words: true })} in ${label}`;
-  if (out !== null && inn !== null) {
-    const gap = inn - out;
-    sentence +=
-      gap < 0
-        ? ` and took in ${money(inn, { words: true })}, so it borrowed to cover a deficit of ${money(-gap, { words: true })}.`
-        : ` and took in ${money(inn, { words: true })}, a surplus of ${money(gap, { words: true })}.`;
-  } else sentence += ".";
+  const sentence = `The federal government spent ${out === null ? "an unreported amount" : money(out, { words: true })} in ${label}.`;
+  const gap = out === null || inn === null ? null : inn - out;
+  const lede =
+    inn === null || gap === null
+      ? undefined
+      : gap < 0
+        ? `It took in ${money(inn, { words: true })}, so it borrowed to cover a deficit of ${money(-gap, { words: true })}.`
+        : `It took in ${money(inn, { words: true })}, a surplus of ${money(gap, { words: true })}.`;
   const before = previous === undefined ? null : value(previous.spending.total);
   const header = answerHeader({
     context: "United States · Federal government",
     sentence,
+    lede,
     display: show(latest.spending.total),
     label: `Net outlays, ${label}`,
     unit: "spent",
@@ -70,18 +106,27 @@ function firstScreen(
         : compare(out, before, fy(previous.fiscalYear)),
     stamp: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"), chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
   });
+  const note = `<div class="switch"><p class="switch-note">Figures are Treasury's ${term("net-outlays")} and receipts for each federal ${term("fiscal-year")}, which runs October to September.</p></div>`;
+  const receipts = receiptParts(data, latest.fiscalYear);
+  const { parts } = outlayParts(data, latest);
+  const aside = [
+    receipts.length === 0
+      ? ""
+      : perHundredBar({ title: "Of every $100 it took in", parts: receipts, level: 2 }),
+    parts.length === 0 ? "" : perHundredBar({ title: "Of every $100 it spent", parts, level: 2 }),
+  ].join("");
   const records = series(file, "federal");
   const firstYear = records[0]?.fiscalYear ?? latest.fiscalYear;
-  const chart = trendChart({
+  const chart = trendPair(data, {
     id: "trend-outlays",
     title: `Spending, ${firstYear} to ${latest.fiscalYear}`,
-    description:
-      "Net outlays each federal fiscal year (October to September). Not adjusted for inflation.",
+    description: "Net outlays each federal fiscal year (October to September).",
     points: records.map((r) => ({ year: r.fiscalYear, amount: r.spending.total })),
     valueLabel: "Net outlays",
+    fy: FY,
     level: 2,
   });
-  return `${header}<div class="switch"><p class="switch-note">Figures are Treasury's ${term("net-outlays")} and receipts for each federal ${term("fiscal-year")}, which runs October to September.</p></div>${chart}`;
+  return `<div class="first"><div class="first-main">${header}${note}</div><div class="first-aside">${aside}</div></div>${chart}`;
 }
 
 function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | undefined): string {
@@ -164,23 +209,7 @@ function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | 
 
 function categories(data: SiteData, latest: FinanceRecord): string {
   const label = fy(latest.fiscalYear);
-  const by = latest.spending.byFederalFunction;
-  const negatives: string[] = [];
-  const parts: Part[] = [];
-  if (by !== undefined) {
-    for (const f of FEDERAL_FUNCTIONS) {
-      const amount = by[f];
-      if (amount.kind === "value" && amount.amount < 0) {
-        negatives.push(`${FEDERAL_FUNCTION_LABELS[f]} (${money(amount.amount)})`);
-        continue;
-      }
-      parts.push({
-        label: FEDERAL_FUNCTION_LABELS[f],
-        amount,
-        receipt: receiptRows(data, latest, `spending.byFederalFunction.${f}`),
-      });
-    }
-  }
+  const { parts, negatives } = outlayParts(data, latest);
   const out = categoryList({
     title: "Where the money goes",
     description: `${label.replace(/^f/, "F")} net outlays by Treasury's budget functions.`,
@@ -192,18 +221,14 @@ function categories(data: SiteData, latest: FinanceRecord): string {
     negatives.length === 0
       ? ""
       : `<p class="block-note">${icon("info", "icon")}<span>Shares are of spending before money that flows back in. Not in the list because they are negative, money coming back to the government: ${esc(negatives.join(", "))}. With them, net outlays are ${esc(money(value(latest.spending.total) ?? 0))}.</span></p>`;
-  const lines = data.federal.functions.get(latest.fiscalYear);
+  const receipts = receiptParts(data, latest.fiscalYear);
   const inn =
-    lines === undefined
+    receipts.length === 0
       ? ""
       : categoryList({
           title: "Where the money comes from",
           description: `${label.replace(/^f/, "F")} receipts by source.`,
-          parts: lines.receipts.map((r) => ({
-            label: FEDERAL_RECEIPT_LABELS[r.code] ?? sentenceCase(r.name),
-            amount: { kind: "value" as const, amount: r.amount },
-            receipt: sourceRows(data, lines.sourceId, [r.code], `Treasury's line: ${r.name}.`),
-          })),
+          parts: receipts,
           drawerId: "receipts-rest",
           context: `, ${label}`,
         });
@@ -215,7 +240,7 @@ function categories(data: SiteData, latest: FinanceRecord): string {
   });
 }
 
-function trends(file: PlaceFile): string {
+function trends(data: SiteData, file: PlaceFile): string {
   const records = series(file, "federal");
   if (records.length < 2) return "";
   const first = records[0]?.fiscalYear;
@@ -226,13 +251,15 @@ function trends(file: PlaceFile): string {
     label: string,
     pick: (r: FinanceRecord) => FinanceRecord["revenue"]["total"],
   ) =>
-    trendChart({
+    trendPair(data, {
       id,
       title,
       points: records.map((r) => ({ year: r.fiscalYear, amount: pick(r) })),
       valueLabel: label,
+      fy: FY,
     });
-  const balance = trendChart({
+  const balance = trendPair(data, {
+    fy: FY,
     id: "trend-balance",
     title: "Surplus or deficit",
     description: "Receipts minus net outlays. Below zero is a deficit.",
@@ -252,7 +279,7 @@ function trends(file: PlaceFile): string {
   return section({
     id: "trend",
     title: "How it has changed",
-    intro: `Federal fiscal ${first} to ${last}, in each year's dollars, not adjusted for inflation.`,
+    intro: `Federal fiscal ${first} to ${last}. Charts are adjusted for inflation, with each year's actual dollars one tap away.`,
     body: `${columns(
       chart("trend-receipts", "Receipts", "Receipts", (r) => r.revenue.total),
       balance,
@@ -276,7 +303,10 @@ function yearToDate(data: SiteData): string {
   const months = now.months.map((m) => MONTHS[m.month - 1] ?? "").filter((m) => m !== "");
   const span = months.length === 1 ? months[0] : `${months[0]} to ${months.at(-1)}`;
   const vs = last === undefined ? "" : `the same months of ${fy(last.fiscalYear)}`;
-  const card = (title: string, n: number, before: number | undefined) =>
+  const [t1] = ytd.sourceIds ?? [];
+  const t9 = ytd.sourceIds?.[1];
+  const through = `${fy(now.fiscalYear)} through ${ytd.dataThroughLabel}`;
+  const card = (title: string, n: number, before: number | undefined, items: string[]) =>
     statCard({
       title,
       figures: [
@@ -287,9 +317,19 @@ function yearToDate(data: SiteData): string {
             before === undefined || Math.sign(before) !== Math.sign(n)
               ? null
               : compare(Math.abs(n), Math.abs(before), vs),
-          exactLabel: `${title}, ${fy(now.fiscalYear)} through ${ytd.dataThroughLabel}`,
+          exactLabel: `${title}, ${through}`,
         },
       ],
+      receipt:
+        t1 === undefined
+          ? undefined
+          : sourceChip(
+              data,
+              t1,
+              `${title}, ${through}`,
+              items,
+              "Fiscal year to date, from the month-by-month rows of Table 1.",
+            ),
     });
   const outlays = categoryList({
     title: "Spending so far, by function",
@@ -298,6 +338,10 @@ function yearToDate(data: SiteData): string {
       .map((c) => ({
         label: sentenceCase(c.name),
         amount: { kind: "value" as const, amount: c.amount },
+        receipt:
+          t9 === undefined
+            ? undefined
+            : sourceRows(data, t9, [c.code], `Treasury's line: ${c.name}.`),
       })),
     drawerId: "ytd-rest",
     context: `, ${fy(now.fiscalYear)} through ${ytd.dataThroughLabel}`,
@@ -311,7 +355,7 @@ function yearToDate(data: SiteData): string {
     title: `${fy(now.fiscalYear).replace(/^f/, "F")} so far`,
     intro: `The first ${ytd.monthsReported === 1 ? "month" : `${ytd.monthsReported} months`} of the federal fiscal year, from the latest Monthly Treasury Statement.`,
     body: `${dataStamp({ through: ytd.dataThroughLabel, updated: data.updated, href: "/corrections/" })}
-<div class="cards">${card("Receipts", now.total.receipts, last?.total.receipts)}${card("Net outlays", now.total.outlays, last?.total.outlays)}${card(now.total.balance < 0 ? "Deficit" : "Surplus", now.total.balance, last?.total.balance)}</div>
+<div class="cards">${card("Receipts", now.total.receipts, last?.total.receipts, ["Total receipts"])}${card("Net outlays", now.total.outlays, last?.total.outlays, ["Total outlays"])}${card(now.total.balance < 0 ? "Deficit" : "Surplus", now.total.balance, last?.total.balance, ["Deficit/surplus"])}</div>
 ${columns(outlays, `<div class="block"><h3 class="block-title">About these figures</h3><ul class="notes">${notes}</ul></div>`)}`,
   });
 }
@@ -325,67 +369,47 @@ function toStates(data: SiteData): string {
   if (flows.length === 0) return "";
   const year = flows[0]?.flows.fiscalYear ?? national?.fiscalYear ?? 0;
   const period = `federal fiscal ${year} (October ${year - 1} to September ${year})`;
-  const perTotal = flows.flatMap((f) =>
-    f.flows.perPerson.total === null ? [] : [f.flows.perPerson.total],
+  const grants = flows.flatMap((f) =>
+    f.flows.perPerson.grants === null ? [] : [f.flows.perPerson.grants],
   );
-  const groups = buckets(perTotal, 5);
+  const groups = buckets(grants, 5);
   const values: Record<string, MapValue> = {};
+  const allAwards: Record<string, string> = {};
   for (const p of US_MAP_PLACES) {
     const f = flows.find((x) => x.place.id === p.fips);
-    const each = f?.flows.perPerson.total ?? null;
+    const each = f?.flows.perPerson.grants ?? null;
     values[p.fips] = {
       bucket: each === null ? null : groups.of(each),
-      label: each === null ? "No estimate" : `${money(each)} per resident`,
+      label: each === null ? "No population estimate" : `${money(each)} in grants per resident`,
       href: f === undefined ? "/places/" : `/${f.place.slug}/#federal-money`,
+      sortValue: each ?? undefined,
     };
+    const total = f?.flows.perPerson.total ?? null;
+    allAwards[p.fips] = total === null ? "No estimate" : money(total);
   }
   const map = usMap({
-    id: "awards-map",
-    title: "All federal awards per resident",
-    description: `Grants, direct payments such as Social Security and Medicare, contracts, loans and other aid obligated for work in each state, ${period}.`,
+    id: "grants-map",
+    title: "Federal grants per resident",
+    description: `Grants obligated for work in each state, ${period}. Most go to state and local governments: Medicaid, highways, schools and more.`,
     values,
-    legend: { title: `Federal awards per resident, ${period}`, buckets: groups.labels },
-    valueLabel: "Awards per resident",
+    legend: { title: `Grants per resident, ${period}`, buckets: groups.labels },
+    valueLabel: "Grants per resident",
+    secondary: { label: "All federal awards per resident", values: allAwards },
     level: 3,
   });
   const geo = flows[0]?.flows.sourceIds.find((id) => id.includes("geography")) ?? "";
-  const ranked = [...flows]
-    .sort(
-      (a, b) => (b.flows.perPerson.grants ?? -Infinity) - (a.flows.perPerson.grants ?? -Infinity),
-    )
-    .map((f) => ({
-      label: f.place.name,
-      href: `/${f.place.slug}/#federal-money`,
-      amount:
-        f.flows.perPerson.grants === null
-          ? { kind: "not_reported" as const }
-          : { kind: "value" as const, amount: f.flows.perPerson.grants },
-      receipt: sourceRows(
-        data,
-        geo,
-        [],
-        `Grants obligated for work in ${f.place.name} (${money(f.flows.byType.grants, { style: "exact" })}) divided by its population on July 1, ${f.flows.population?.year ?? year}.`,
-      ),
-    }));
-  const list = comparisonBar({
-    title: "Federal grants per resident, by state",
-    description:
-      "Grants go mostly to state and local governments: Medicaid, highways, schools and more. Highest first.",
-    rows: ranked,
-    context: `, grants per resident, ${period}`,
-    level: 3,
-  });
   return section({
     id: "states",
     title: "Federal money in the states",
-    intro: `Federal awards obligated for work in each state, ${period}. A different year from the state pages' Census figures, so the two are never added together.`,
+    intro: `Federal grants obligated for work in each state, ${period}. A different year from the state pages' Census figures, so the two are never added together.`,
     body: `${map}
 <ul class="notes">
 <li>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out.</li>
 <li>Place is where the work is done or the program runs, not where residents live.</li>
 <li>Money a state passes on to cities, schools and people appears as going to the state; that pass-through isn't visible here.</li>
+<li>The District of Columbia is a city and a state at once, so federal grants that elsewhere go to a state and to a city both go to it.</li>
+<li>The list also shows all federal awards per resident: grants plus direct payments such as Social Security and Medicare, contracts and loans.</li>
 </ul>
-${list}
 <div class="row">${sourceChip(data, geo, `Federal awards by state, ${period}`)}</div>`,
   });
 }
@@ -405,13 +429,17 @@ export function renderFederal(data: SiteData): string {
       body: cards(data, latest, previous),
     }),
     categories(data, latest),
-    trends(file),
+    trends(data, file),
     yearToDate(data),
     toStates(data),
     section({
       id: "about",
       title: "About these numbers",
-      body: `<ul class="notes">${latest.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/#federal">How we count federal money</a> · <a href="/corrections/">Corrections</a></span></p>`,
+      body: `<ul class="notes">${readerNotes(latest.notes)
+        .map((n) => `<li>${esc(n)}</li>`)
+        .join(
+          "",
+        )}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/#federal">How we count federal money</a> · <a href="/corrections/">Corrections</a></span></p>`,
     }),
   ].join("\n");
   return page({
