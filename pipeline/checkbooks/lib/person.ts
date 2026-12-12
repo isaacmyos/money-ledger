@@ -1,0 +1,198 @@
+// Does a payee name read as a person's? Checkbooks name whoever was paid, and some of those are
+// people: clients, foster parents, landlords, sole proprietors, retirees. We never publish a
+// person's name, so every payee name goes through this detector before it can be shown.
+//
+// The detector errs toward privacy. It answers "person" on any person-like signal, "organization"
+// only on positive evidence (a legal form or an institutional word), and "unknown" otherwise; an
+// unknown name is never shown either (pipeline/checkbooks/lib/privacy.ts), so a miss here costs a
+// row in the payee list, never a person's privacy.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+export type NameKind = "person" | "organization" | "unknown";
+export interface NameVerdict {
+  kind: NameKind;
+  /** Which rule decided, for the redaction log and for review. */
+  rule: string;
+}
+
+/** Census given names that are also common words in organization names; they prove nothing. */
+const NOT_GIVEN = new Set(
+  `ACE ALPHA AMBER ANGEL APRIL ASIA AUGUST AUSTIN AUTUMN BEST BLUE BONITA BRANDY BROOK BROOKS BUENA
+  CANDY CAROLINA CASH CHANCE CHARITY CHASE CHINA CHRISTIAN CLEVELAND CLINTON CRYSTAL DAKOTA DAISY
+  DALLAS DAWN DENVER DESTINY DIAMOND DOLLAR DUKE EASTER EBONY ESSEX FAITH FLORIDA FOREST FORTUNE
+  FRANKLIN FREE GARDEN GEORGIA GINGER GOLDEN GRACE GREEN HARMONY HAVEN HAZEL HEAVEN HOLLY HONEY HOPE
+  HUNTER INDIA IRIS IVORY IVY JADE JASMINE JEWEL JOY JUNE JUSTICE KING LAKE LANE LIBERTY LILY LINCOLN
+  LOVE LUCKY LUNA MADISON MAPLE MARION MARKET MAY MELODY MERCY MESA MIAMI MILES MONTANA NATION
+  NEVADA NOBLE OCEAN OPAL OSCAR PARIS PATIENCE PEACE PEARL PENNY PILOT PRECIOUS PRINCE PRINCESS
+  QUEEN RAIN RAVEN REGAL REMEDY RIVER ROBIN ROSE ROYAL RUBY SAGE SAINT SAVANNAH SEPTEMBER SHADOW
+  SIERRA SKY SOL SPRING STAR STERLING STORM SUMMER SUNNY SUNSHINE TRINITY TRUE UNITY VALLEY VICTORY
+  VIRGINIA VISTA WALKER WARREN WASHINGTON WESLEY WINTER WISDOM YOUNG`
+    .split(/\s+/)
+    .filter((w) => w !== ""),
+);
+
+/** Census 1990 given names (built by given-names-build.ts), less the common words above. */
+const GIVEN: ReadonlySet<string> = new Set(
+  (
+    JSON.parse(readFileSync(join(import.meta.dirname, "given-names.json"), "utf8")) as {
+      names: string[];
+    }
+  ).names.filter((n) => !NOT_GIVEN.has(n)),
+);
+
+/** Legal forms of a business entity: an organization, whatever else the name says. */
+const LEGAL_FORMS = new Set(
+  `INC INCORPORATED LLC CORP CORPORATION CO COMPANY LTD LIMITED LLP LP PLC LLLP GMBH NA FSB
+  CHARTERED`.split(/\s+/),
+);
+
+/** Professional-practice forms: a practice named after its practitioner is treated as a person. */
+const PRACTICE_FORMS = new Set(["PC", "PA", "PLLC", "PSC", "SC", "PS"]);
+
+/** Credentials written after a person's name. */
+const CREDENTIALS = new Set(
+  `MD DDS DMD DO DC OD DPM ESQ PHD PSYD EDD LCSW LICSW LMFT LPC LPCC LADC RN LPN NP CNP APRN CPA JD
+  MSW DVM PT OT SLP CCC RPH PHARMD LMHC`.split(/\s+/),
+);
+
+const GENERATION = new Set(["JR", "SR", "II", "III", "IV"]);
+const HONORIFICS = new Set(["MR", "MRS", "MS", "MISS", "DR", "REV", "HON"]);
+
+/**
+ * Words that institutions use and people's names almost never are. Surnames that are also such
+ * words (Church, Hall, Park, Banks, House, King) are deliberately left out.
+ */
+const ORG_WORDS = new Set(
+  `COUNTY COUNTIES CITY CITIES TOWN TOWNS TOWNSHIP TWP VILLAGE BOROUGH STATE STATES DEPARTMENT DEPT
+  FEDERAL GOVERNMENT GOVT MUNICIPAL MUNICIPALITY PUBLIC TREASURER TREASURY COMPTROLLER
+  UNIVERSITY UNIV COLLEGE COLLEGES SCHOOL SCHOOLS DISTRICT DIST ISD USD ACADEMY INSTITUTE EDUCATION
+  EDUCATIONAL LEARNING LIBRARY LIBRARIES MUSEUM ZOO THEATER THEATRE ARTS BOARD COMMISSION AUTHORITY
+  AGENCY AGENCIES COUNCIL BUREAU OFFICE OFFICES COURT COURTS POLICE SHERIFF RESCUE AMBULANCE
+  ASSOCIATION ASSN ASSOC ASSOCIATES FOUNDATION SOCIETY LEAGUE ALLIANCE COALITION NETWORK FEDERATION
+  UNION CLUB COOPERATIVE COOP MINISTRIES MINISTRY PARISH DIOCESE CONGREGATION SYNAGOGUE MOSQUE
+  HOSPITAL HOSPITALS CLINIC CLINICS CENTER CENTERS CENTRE CTR HEALTH HEALTHCARE MEDICAL DENTAL
+  PHARMACY PHARMACEUTICAL PHARMACEUTICALS LABORATORY LABORATORIES LABS HOSPICE NURSING REHABILITATION
+  BEHAVIORAL TREATMENT RECOVERY THERAPY SERVICES SERVICE SVCS SYSTEMS SYSTEM GROUP PARTNERS
+  PARTNERSHIP ENTERPRISES ENTERPRISE INDUSTRIES INTERNATIONAL NATIONAL GLOBAL AMERICA AMERICAN USA
+  UNITED SOLUTIONS TECHNOLOGIES TECHNOLOGY TECH SOFTWARE DATA DIGITAL CONSULTING CONSULTANTS
+  MANAGEMENT CONSTRUCTION CONTRACTING CONTRACTORS BUILDERS ENGINEERING ENGINEERS ARCHITECTS
+  ARCHITECTURE ELECTRIC ELECTRICAL ENERGY POWER UTILITIES UTILITY TELEPHONE COMMUNICATIONS WIRELESS
+  TELECOM SUPPLY SUPPLIES EQUIPMENT PRODUCTS MANUFACTURING MACHINERY CHEMICAL MATERIALS BANK BANCORP
+  BANKING CREDIT INSURANCE ASSURANCE MUTUAL FINANCIAL FINANCE INVESTMENTS INVESTMENT HOLDINGS
+  VENTURES CAPITAL FUND FUNDS PLAN PLANS PROGRAM PROGRAMS PROJECT PROJECTS RESOURCES ASSISTANCE
+  RELIEF HOUSING APARTMENTS APTS PROPERTIES PROPERTY REALTY RESIDENCE RESIDENCES HOMES DEVELOPMENT
+  COMMUNITY COMMUNITIES CHILDREN CHILDRENS YOUTH SENIOR SENIORS VETERANS TRIBE TRIBAL RESERVATION
+  TRANSIT RAILROAD RAILWAY AIRLINES AIRPORT TRANSPORTATION TRANSPORT TRUCKING LOGISTICS FREIGHT
+  MOTORS AUTOMOTIVE HOTEL HOTELS INN MOTEL RESTAURANT CATERING FOODS MARKET MARKETS STORE STORES
+  SHOP SALES SECURITY STAFFING MEDIA PUBLISHING PUBLISHERS PRESS NEWS NEWSPAPER PRINTING RADIO
+  TELEVISION BROADCASTING REGIONAL METRO METROPOLITAN EMPLOYEES PAYMENTS PAYMENT PAYROLL ACCOUNT
+  RETIREMENT PENSION SOCIAL HUMAN LAW LEGAL ATTORNEYS FARMS RANCH DAIRY ORCHARD NURSERY LANDSCAPING
+  PLUMBING HEATING ROOFING PAVING EXCAVATING TOWING CLEANING JANITORIAL MAINTENANCE REPAIR
+  ENVIRONMENTAL WATER SANITARY SEWER WASTE RECYCLING DISPOSAL TESTING LAB OUTREACH SHELTER
+  VENTURE JOINT`
+    .split(/\s+/)
+    .filter((w) => w !== ""),
+);
+
+/** Two-letter and short state and place abbreviations that mark a public body ("MINN UNIV", "CT"). */
+const PLACE_ABBREVIATIONS = new Set(["MINN", "MN", "CONN", "CT", "US", "USA"]);
+
+function words(name: string): string[] {
+  return name
+    .toUpperCase()
+    .replace(/D\/B\/A/g, " DBA ")
+    .replace(/'S\b/g, "S")
+    .replace(/[^A-Z0-9&]+/g, " ")
+    .split(" ")
+    .filter((w) => w !== "");
+}
+
+function personLike(ws: string[]): string | null {
+  const plain = ws.filter((w) => w !== "&" && w !== "AND");
+  if (plain.some((w) => /\d/.test(w))) return null;
+  const joined = plain.length < ws.length;
+  if (plain.length < 2 || plain.length > (joined ? 6 : 4)) return null;
+  if (plain[0] === "SAINT" || plain[0] === "ST") return null;
+  if (plain.some((w) => PLACE_ABBREVIATIONS.has(w))) return null;
+  if (plain.some((w) => GIVEN.has(w))) return "given_name";
+  const initials = plain.filter((w) => w.length === 1).length;
+  if (initials >= 1 && initials < plain.length && plain.length <= 4) return "initial";
+  return null;
+}
+
+/** A given name next to a middle initial ("LAURA B PLATT", "PLATT LAURA B") anywhere in the name. */
+function embedsPersonName(ws: string[]): boolean {
+  for (let i = 0; i + 1 < ws.length; i++) {
+    const a = ws[i]!;
+    const b = ws[i + 1]!;
+    if (GIVEN.has(a) && b.length === 1) return true;
+    if (a.length === 1 && i > 0 && GIVEN.has(ws[i - 1]!)) return true;
+  }
+  return false;
+}
+
+/** Classify one payee name. */
+export function classifyName(name: string): NameVerdict {
+  const ws = words(name);
+  if (ws.length === 0) return { kind: "unknown", rule: "empty" };
+  const text = ` ${ws.join(" ")} `;
+
+  // Signals that a person is named, whatever else the name holds.
+  if (/ ESTATE OF /.test(text) || ws[0] === "ESTATE")
+    return { kind: "person", rule: "estate_of_person" };
+  if (/ (LIVING|REVOCABLE|IRREVOCABLE|FAMILY) TRUST /.test(text))
+    return { kind: "person", rule: "personal_trust" };
+  if (HONORIFICS.has(ws[0]!) && ws.length >= 2) return { kind: "person", rule: "honorific" };
+  const dba = ws.indexOf("DBA");
+  if (dba > 0) {
+    const before = ws.slice(0, dba);
+    const beforeIsOrg = before.some((w) => LEGAL_FORMS.has(w) || ORG_WORDS.has(w));
+    if (!beforeIsOrg && personLike(before)) return { kind: "person", rule: "dba_person" };
+  }
+
+  const hasLegalForm = ws.some((w) => LEGAL_FORMS.has(w));
+  // A credential or generation suffix follows a person's name ("MARTIN MARK L DO", "SMITH JOHN JR").
+  const hasOrgWord = ws.some((w) => ORG_WORDS.has(w));
+  if (
+    !hasLegalForm &&
+    !hasOrgWord &&
+    ws.length >= 2 &&
+    ws.slice(1).some((w) => CREDENTIALS.has(w) || GENERATION.has(w))
+  )
+    return { kind: "person", rule: "credential_or_suffix" };
+  const stripped = ws.filter((w) => !PRACTICE_FORMS.has(w));
+  if (stripped.length < ws.length && !hasLegalForm && !hasOrgWord) {
+    if (personLike(stripped) || (stripped.length >= 2 && stripped.length <= 4))
+      return { kind: "person", rule: "practice_of_person" };
+  }
+
+  if (hasLegalForm) return { kind: "organization", rule: "legal_form" };
+  if (!hasOrgWord) {
+    const person = personLike(ws);
+    if (person) return { kind: "person", rule: person };
+  }
+  // "Law Offices of Laura B Platt": a business that carries a person's full name is not shown on
+  // the strength of its words alone; the state's own entity type or a reviewed list must say so.
+  if (embedsPersonName(ws)) return { kind: "unknown", rule: "embedded_person_name" };
+  if (hasOrgWord) return { kind: "organization", rule: "institution_word" };
+  if (ws.some((w) => PLACE_ABBREVIATIONS.has(w)) && ws.length >= 2)
+    return { kind: "unknown", rule: "place_abbreviation" };
+  return { kind: "unknown", rule: ws.length === 1 ? "single_word" : "no_signal" };
+}
+
+/** True if the name reads as a person's: the one question most callers need. */
+export function isPersonLike(name: string): boolean {
+  return classifyName(name).kind === "person";
+}
+
+/** Words that mark a government payee, for the payee row's kind. */
+const GOVERNMENT_WORDS = new Set(
+  `COUNTY COUNTIES CITY TOWN TOWNSHIP TWP VILLAGE BOROUGH STATE DEPARTMENT DEPT FEDERAL GOVERNMENT
+  MUNICIPAL TREASURER TREASURY COMPTROLLER DISTRICT DIST ISD USD BOARD COMMISSION AUTHORITY COURT
+  COURTS POLICE SHERIFF TRIBE TRIBAL NATION`.split(/\s+/),
+);
+
+export function looksGovernmental(name: string): boolean {
+  return words(name).some((w) => GOVERNMENT_WORDS.has(w));
+}

@@ -1,0 +1,237 @@
+{
+  "worker": "checkbooks-ct",
+  "entries": [
+    {
+      "url": "https://data.ct.gov/resource/43fc-9893.csv?$query=SELECT%20fiscal_year%2C%20sum(actual_amount)%20AS%20amount%2C%20count(*)%20AS%20lines%20WHERE%20ledger_type%20%3D%20'Expense'%20GROUP%20BY%20fiscal_year%20ORDER%20BY%20fiscal_year%20LIMIT%2050000%20OFFSET%200",
+      "label": "expense-ledger, page 1",
+      "path": "data/raw/checkbooks/ct/expense-ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "0e9f8a259d3130b84c84143c3ce851290a534541cfaf38847fd92e1399603177",
+      "bytes": 518
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b565975d116ad32eba493b9a484a8c5d2df1c015d55252c117d8855cb2bbd29e",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8a9d30ea2b247fa905e846cea2d7d219b957f16a1eec800f143f2159653c63ff",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e26854e38afbf8178b124db92f33e27db7697ceb43c8e4c9d28340ca984a1d08",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2b100039c24f00e6143abc5cc8b1d29a30080d5e2b9fde62c6988d16ea882dfd",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b820ab18dd66bf8b1236c25701c9d7b9aee64f0c92af6855f050b066ee3a7ace",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7c83391e26533b972b0ed8a937bff6f7cfe907750f5a1cc423276ffc4ce50490",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20fiscal_year_period%20AS%20fy_period%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20fiscal_year_period%20ORDER%20BY%20fiscal_year_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ct/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f508083259b3cbebe126ef680013dc7887a91bc8bafc913daa06ddf1f86fc3e2",
+      "bytes": 372
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2020/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2c4e7f024bf4fe37173e056a38fc993ab69b91e7f8eae2f300d551eda357f081",
+      "bytes": 103
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2021/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fc474eab4b42968954bf87cf76b1a035c7aee74ae453d6ec0539bfa8a234778c",
+      "bytes": 104
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2022/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "60eccdf83e4b9ffd91f0b7da86253775751091f31a01898d5ffb1bd6dbbe12fb",
+      "bytes": 104
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2023/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "5627b41edb8672b935b1686fb52c94114b267bac91837b16cdd8215dd8970fea",
+      "bytes": 105
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2024/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "11e3a0fee841da4427b9c17ee46bb0b5da336877a1fc82546d145e0d1369b6e4",
+      "bytes": 104
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2025/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "81a400ee6b295ecd1f995ce0afb736c6df82ff14c3126037209faa6468ce1604",
+      "bytes": 104
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20payment_description%20AS%20payment_status_text%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20payment_description%20ORDER%20BY%20payment_description%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ct/fy2026/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "48ccfc8b63a8cec4617e8760fd27e4583fddb0602466ecb4ccdb46357b089b9d",
+      "bytes": 104
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "43401a683389fc0333d2c56e4f3edc278698c37a728dfa65592adcff5036dfe6",
+      "bytes": 2081795
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d18db88747688cd28d3673726eb2bc1a2a79c198f0eecbd77c8fdbc52bfc2a4c",
+      "bytes": 1927599
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8978a126d7ed2ddbcb57742287613c4668afa639eab275a71ac1185c5d3f3b4d",
+      "bytes": 1992592
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "c36aafe89b292cd6a78e098dd234eed072d8f5044ef90848eacb6721eedc2a88",
+      "bytes": 2123308
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "14478e9f5c3d154ff081a1ba849fde4d084ed46b7d9772b75613210219a72a15",
+      "bytes": 2216589
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "903dc7861d422a8c6e9ba8e7adf4a0d27e835635f78ad258c90dc52fba165c1e",
+      "bytes": 2196346
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20program%20AS%20agency_name%2C%20department%20AS%20program_name%2C%20account%2C%20expense_category%2C%20vendor_type%20AS%20payee_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20ORDER%20BY%20program%2C%20department%2C%20account%2C%20expense_category%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ct/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9dfccfac6bba22af0cc77d74b2491339705a5ac36b563efc92ea5dedf78a7949",
+      "bytes": 2120956
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202020%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "398e84f84826a46751e69081e1b920d926fee87ea976d50d9402dc3183efe1a0",
+      "bytes": 1912143
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202021%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1c2dca80708c169c185ed1b69705844d5bd5c8ced68c2416abffd9276d31dff5",
+      "bytes": 1641893
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202022%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "79bc38e4a70922c9c7901e4d1000d8549f19e2992af38d275fc8b7d6a7a96e17",
+      "bytes": 1805416
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202023%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "aa3e58546e3510495383dffc450e43643b90a85a6894bd8eff92e775a617fc7a",
+      "bytes": 2030493
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202024%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d226abb46e5a38dd3cd18c1b51a51e5ec4aaaafcd4a251dda7425837922b4150",
+      "bytes": 2119468
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202025%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "991928b878370b86b99e03ffc8f977e5d9573791625955dfcf388d4e9dfb2e87",
+      "bytes": 2088445
+    },
+    {
+      "url": "https://data.ct.gov/resource/ajdm-rvz7.csv?$query=SELECT%20vendor%2C%20vendor_type%2C%20sum(amount)%20AS%20amount%2C%20count(*)%20AS%20payments%20WHERE%20fiscal_year%20%3D%202026%20AND%20payment_description%20%3D%20'Paid'%20GROUP%20BY%20vendor%2C%20vendor_type%20ORDER%20BY%20vendor%2C%20vendor_type%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ct/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8a7691a2ba80fa6f82d2f5cc57f307819c48cd78f66a1e64aaf9b48b23dc3fbe",
+      "bytes": 1927309
+    }
+  ]
+}
