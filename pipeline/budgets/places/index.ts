@@ -6,6 +6,7 @@ import { EL_PASO } from "./4824000.ts";
 import { MINNESOTA } from "../mn/27.ts";
 import { NEW_YORK } from "../ny/36.ts";
 import { CALIFORNIA } from "../ca/06.ts";
+import { TEXAS } from "../tx/48.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -13,4 +14,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   MINNESOTA,
   NEW_YORK,
   CALIFORNIA,
+  TEXAS,
 ];
