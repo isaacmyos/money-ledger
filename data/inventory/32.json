@@ -1,0 +1,141 @@
+{
+  "placeId": "32",
+  "name": "Nevada",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://openbudget.nv.gov/OpenGov/EnterVendorSearch.aep",
+      "format": "OpenGov (Ektron .aep) web app; drill-down by vendor, department, budget account and object; statewide Bulk CSV Expense Download per fiscal year (JS link confirmDownload(year) on ViewActualSummary.aep, a YTD summary file)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2006-FY2027 (FY2027 YTD)",
+      "update_frequency": "ongoing/monthly (not confirmed)",
+      "notes": "Vendor totals by department/budget account/object, not clearly individual payment lines. Excludes retirement, unemployment benefits and confidential payments. Bulk file is generated on demand (takes a minute); its columns were not downloaded. open.nv.gov points to the bulk CSV.",
+      "ids": ["ViewActualSummary.aep?fiscalYear=2027&view=Function|Department|ObjectSeries|Vendor", "ViewActualDetail.aep?view=Vendor&fiscalYear=2027&vendorSearch=", "EnterVendorSearch.aep?fiscalYear=YYYY"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://openbudget.nv.gov/OpenGov/ViewBudgetSummary.aep?view=Function",
+      "format": "OpenGov line-item web views (function, department, object series, revenue) plus PDFs on budget.nv.gov",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "2025-2027 Legislatively Approved Budget (biennial); earlier biennia via fiscal-year picker",
+      "update_frequency": "biennial; work-program changes during interim",
+      "notes": "No CSV export confirmed for the budget views; PDFs (Executive Budget, agency request reports, fund balances) at budget.nv.gov/budget-division/statebudget/2026-2027/. NEBS (nebs.state.nv.us) is the internal budget system link.",
+      "ids": ["https://www.budget.nv.gov/budget-division/statebudget/2026-2027/", "https://www.budget.nv.gov/uploadedFiles/budgetnvgov/content/StateBudget/2026-2027/Executive-Budget-2025-27_final.pdf"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.budget.nv.gov/budget-division/statebudget/2028-2029/",
+      "format": "PDF (Agency Request Budget detailed and summary reports, budget manual, kickoff agenda)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-2029 biennium (the page is labelled 2028-2029); agency requests posted, Governor's Executive Budget not yet posted",
+      "update_frequency": "biennial",
+      "notes": "Agency requests posted as PDFs under /siteassets/statebudget/2027-2029/ (including addenda a03). Governor's recommended budget normally released in January before the February 2027 legislative session; the 2025-27 cycle also posted 50+ numbered Governor Recommended Budget Amendments. Exact 2027 hearing/vote dates not verified.",
+      "ids": ["/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-detailed-report.pdf", "/siteassets/statebudget/2027-2029/2027-2029-agency-request-budget-summary-report.pdf", "/uploadedFiles/budgetnvgov/content/StateBudget/2027-2029/2027-2029 Budget Manual.pdf"]
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://hr.nv.gov/Sections/Compensation/Compensation_Schedules/",
+      "format": "PDF/Excel pay schedules by class; no official employee-level or aggregate payroll download found",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "current schedules",
+      "update_frequency": "unknown",
+      "notes": "Official source only has pay grade ranges and a workforce report. Employee-level pay is on transparentnevada.com (not a government site; unofficial, so do not rely on it without checking). Headcount could come from the OpenGov budget (positions/FTE) via ViewPPBBSummary.aep (position-based budget).",
+      "ids": ["https://openbudget.nv.gov/OpenGov/ViewPPBBSummary.aep"]
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No central grants-awarded database found. Grants to organizations appear as object-coded expenditures in the OpenGov checkbook (grant object series) and in agency pages.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://nevadaepro.com/bso/view/search/external/advancedSearchContractBlanket.xhtml",
+      "format": "NEVADAePro web search of contracts and blanket orders",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown (not fetched this pass)",
+      "years": "current and historical contracts",
+      "update_frequency": "continuous",
+      "notes": "Search UI only; no bulk export confirmed. Statewide contracts also listed by State Purchasing. Board of Examiners contract approvals are another source.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://tax.nv.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not checked. Nevada levies a small state property tax (debt service) and Department of Taxation publishes local property tax rates and levies annually; builder should verify.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.budget.nv.gov/budget-division/statebudget/2026-2027/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2025-2027",
+      "update_frequency": "biennial",
+      "notes": "Executive Budget includes the Capital Improvement Program and debt service; State Treasurer publishes debt reports (not checked). Volcker 2021 data says Nevada has debt tables.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.budget.nv.gov/budget-division/silver-sage-revenue-reports/",
+      "format": "OpenGov revenue views (ViewActualSummary.aep?view=ObjectType&type=Rev) plus Budget Division revenue reports",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "FY2006-FY2027 for OpenGov",
+      "update_frequency": "monthly (assumed)",
+      "notes": "Revenue by source in the same OpenGov app; Department of Taxation also publishes annual tax collection reports (not checked).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.controller.nv.gov/financial-reports/annual-comprehensive-financial-report-acfr/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2022, FY2023, FY2024 listed (latest FY2024, auditor report dated 2026-06-26, very late)",
+      "update_frequency": "annual",
+      "notes": "Direct links: /siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf (and fy-2023, fy-2022).",
+      "ids": ["https://www.controller.nv.gov/siteassets/content/financialrpts/acfr/fy-2024-acfr.pdf"]
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://openbudget.nv.gov/",
+      "format": "OpenGov (Ektron AEP) budget and spending site only; no Socrata/CKAN/ArcGIS Hub portal (data.nv.gov does not resolve)",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "open.nv.gov is a landing page linking to the transparency tools.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.leg.state.nv.us/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legislative Counsel Bureau Fiscal Analysis Division is the legislative budget office (not fetched). Budget Division also posts Board of Examiners meetings, Statement of Fund Balances and the Silver Sage revenue reports.",
+      "ids": []
+    }
+  },
+  "summary": "Nevada has a reachable OpenGov checkbook with per-year bulk CSV and an approved-budget browser, but proposed budget is PDF-only, payroll has no official download, and there is no open data portal."
+}

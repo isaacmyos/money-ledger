@@ -1,0 +1,141 @@
+{
+  "placeId": "38",
+  "name": "North Dakota",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/dashboards/checkbook-dashboard",
+      "format": "Checkbook dashboard plus Excel mass-download files per fiscal year (mass_download_fyNN.xlsx)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010-FY2027 (FY2027 file last modified 2026-11-17, transactions through 2026-08-31)",
+      "update_frequency": "monthly (mid-month)",
+      "notes": "Payment level by date, agency, vendor, expense category and fund for state agencies and universities (NDCC 54-44.1-18). Files are large: FY25 is 22 MB and FY26 is 37 MB. URL patterns: https://www.omb.nd.gov/sites/www/files/documents/financial-transparency/transparency/mass_download_fy10.xlsx through fy25.xlsx; FY26 is under /sites/default/files/documents/financial-transparency/transparency/mass_download_fy26.xlsx; a combined mass_download_checkbook.xlsx also exists under /sites/default/.",
+      "ids": ["https://www.omb.nd.gov/financial-transparency/dashboards/mass-download", "https://www.omb.nd.gov/sites/www/files/documents/financial-transparency/transparency/mass_download_fy25.xlsx", "https://www.omb.nd.gov/sites/default/files/documents/financial-transparency/transparency/mass_download_fy26.xlsx"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/past-and-present-state-budget-information",
+      "format": "PDFs (approved state budget archive, budget detail archive, 2025-27 Appropriation Book) plus a State Appropriation Reports dashboard",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "2025-27 biennium and archive; appropriation bills posted under /financial-transparency/appropbills/",
+      "update_frequency": "biennial",
+      "notes": "The dashboard is the best route to machine-readable appropriation data (https://www.omb.nd.gov/financial-transparency/dashboards/state-appropriation-reports-dashboard); export options not verified. Funds dashboard also exists.",
+      "ids": ["https://www.omb.nd.gov/financial-transparency/past-and-present-state-budget-information/approved-state-budget-archive", "https://www.omb.nd.gov/financial-transparency/past-and-present-state-budget-information/budget-detail-archive"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/past-and-present-state-budget-information/executive-budget-summary-archive",
+      "format": "PDF (2027-29 Executive State Budget summary and highlights brochure; supplemental budget documents)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-29 posted (Governor Armstrong); archive back through earlier bienniums",
+      "update_frequency": "biennial",
+      "notes": "Executive budget is delivered in December before the biennial session that opens in early January 2027 (session is 80 days, so adjournment around April; specific hearing and vote dates not verified). 2027-29 summary: https://www.omb.nd.gov/sites/default/files/documents/financial-transparency/state-budgets/2027-29-executive-budget-summary.pdf. Governor's recommended appropriation bills for 2025-27 are at /financial-transparency/appropbills/appropr-bills-2025-27/.",
+      "ids": ["https://www.omb.nd.gov/sites/default/files/documents/financial-transparency/state-budgets/2027-29-executive-budget-summary.pdf", "https://www.omb.nd.gov/sites/default/files/documents/financial-transparency/state-budgets/2027-29-executive-highlights-brochure.pdf"]
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/dashboards/employee-compensation-dashboard",
+      "format": "Employee Compensation dashboard (monthly payroll by agency and position from PeopleSoft); no file download confirmed",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly",
+      "notes": "Dashboard has a Position Description filter, so aggregates by position and agency are possible. Check in a browser whether a data export exists. Headcount may also come from budget detail.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No central grants-awarded dataset found. Grants are expense category lines in the checkbook mass download files.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.omb.nd.gov/doing-business-state/procurement/state-contracts-and-cooperative-purchasing",
+      "format": "Web page of state contracts and cooperative purchasing; no searchable contract award database found",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not verified further.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://www.tax.nd.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "North Dakota does not levy a state property tax; local data are with the Office of State Tax Commissioner (not checked).",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.omb.nd.gov/sites/www/files/documents/financial-transparency/cafr/2025-acfr.pdf",
+      "format": "PDF (ACFR long-term debt notes and statistical section; capital projects in budget detail)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "FY2025",
+      "update_frequency": "annual",
+      "notes": "Bank of North Dakota and Public Finance Authority debt reports not checked.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/dashboards/state-revenues-dashboard",
+      "format": "State Revenues dashboard and a monthly report dashboard (https://www.omb.nd.gov/financial-transparency/dashboards/monthly-report-dashboard); /staterevenues link also exists",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly",
+      "notes": "Export options not verified. Also a daily cash balance dashboard and funds dashboard.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/sites/www/files/documents/financial-transparency/cafr/2025-acfr.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown (not fetched; omb.nd.gov is reachable)",
+      "years": "FY2025 (transmittal 2025-12-11); earlier ACFRs in the same /cafr/ folder",
+      "update_frequency": "annual",
+      "notes": "",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://www.omb.nd.gov/financial-transparency",
+      "format": "OMB Financial Transparency site (Drupal) with dashboards and mass downloads; no Socrata or CKAN portal verified",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "A general open data portal was not confirmed; the state IT department (ND.gov) may host a Hub, builder to check in a browser.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.omb.nd.gov/financial-transparency/dashboards",
+      "format": "Dashboards: checkbook, employee compensation, funds, state revenues, appropriation reports, daily cash balance, monthly report; the Legislative Council posts budget analyses",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The Dashboards transparency-sources page documents the data feeds.",
+      "ids": []
+    }
+  },
+  "summary": "North Dakota publishes payment-level Excel files for every fiscal year FY2010 to FY2027 that are reachable, but budgets are PDF and payroll is dashboard-only."
+}

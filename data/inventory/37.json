@@ -1,0 +1,141 @@
+{
+  "placeId": "37",
+  "name": "North Carolina",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://openbudget.nc.gov/",
+      "format": "OpenBudget NC (React single-page app) Vendor Payments report with rollup summaries; a Bulk Download Data page offers vendor payment files",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "bulk files FY2020 to FY2024 Q1; report picker FY2024 to FY2027 (in progress)",
+      "update_frequency": "monthly with about a two-month lag (data last updated 2026-12-11)",
+      "notes": "Covers General Fund (budget codes starting 1) and Highway Fund / Highway Trust Fund (codes starting 8) only, with payee rollups rather than individual payments. The site is client-rendered, so bulk file URLs are not in the static HTML; a builder should open the Bulk Download Data page in a browser. https://www.nc.gov/government/open-budget redirects to the app.",
+      "ids": ["https://openbudget.nc.gov/bulk-download"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.osbm.nc.gov/budget/certified-budget",
+      "format": "PDF (agency BD307 documents and statewide BD307 for 2026-27, DOT BD307) and a searchable State Budget report in OpenBudget",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "2026-27 certified budget; archive at /budget/certified-budget/prior-certified-budgets-archive",
+      "update_frequency": "annual/biennial (NC biennium 2025-27)",
+      "notes": "Links such as /statewide-bd307-2026-27/download?attachment on osbm.nc.gov. The OpenBudget State Budget report may be easier to scrape in a browser.",
+      "ids": ["https://www.osbm.nc.gov/statewide-bd307-2026-27/download?attachment", "https://www.osbm.nc.gov/dot-bd307-2026-27/download?attachment"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.osbm.nc.gov/budget/governors-budget-recommendations",
+      "format": "PDF (FY2026-27 budget recommendation book, capital, education, general government, HHS sections and highlights)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 recommendation posted; the 2027-29 biennial recommendation is expected in early 2027 after the Governor's budget message",
+      "update_frequency": "biennial with annual adjustments",
+      "notes": "NC fiscal year starts July 1. Governor recommends, General Assembly writes and enacts its own budget (no line-item veto but the Governor may veto). Exact 2027 dates not verified.",
+      "ids": ["https://www.osbm.nc.gov/fy2026-27-budget-rec-budget/download?attachment", "https://www.osbm.nc.gov/fy2026-27-budget-rec-budget-book/open"]
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://oshr.nc.gov/state-employee-resources/classification-compensation/compensation",
+      "format": "OSHR pay plans, salary grade ranges and annual compensation report (PDF); OpenBudget has a state employees by department view at https://openbudget.nc.gov/working/state-employees-departments",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Employee-level salaries are public record in NC but the official state employee pay database was not confirmed. The OpenBudget employees-by-department page is the best lead for headcount; check it in a browser.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://www.osbm.nc.gov/grants/legislative-grants-database",
+      "format": "OSBM legislative and directed grants database (web); OpenBudget links grants dashboards",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Related OSBM pages: /grants/osbm-administered-grants, /grants/about-legislative-grants, /directed-grants (200).",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://openbudget.nc.gov/",
+      "format": "OpenBudget dashboards (Statewide and Agency Contracts, IT Contracts, Transportation Contracts); Department of Administration statewide term contracts page",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Dashboards are SAS Visual Analytics reports (ncfvapublicprod.ondemand.sas.com) embedded in the site. https://www.doa.nc.gov/divisions/purchase-contract/statewide-term-contracts.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://www.ncdor.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "North Carolina does not levy a state property tax; county rates and levies come from the Department of Revenue and the Local Government Commission (data-and-reports page at nctreasurer.gov), not checked.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.nctreasurer.gov/divisions/debt-management",
+      "format": "PDF (Treasurer debt reports and official statements; ACFR statistical table of Ratios of Outstanding Debt); capital recommendations section of the budget",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "NC holds a AAA rating from all three agencies per Treasurer materials (not verified here).",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.ncdor.gov/news/reports-and-statistics",
+      "format": "Department of Revenue collections reports (PDF/Excel) and OpenBudget revenue report",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly",
+      "notes": "The 2025 Biennial Tax Expenditure Report and Tax Expenditure Database are at ncdor.gov/news/reports-and-statistics/biennial-tax-expenditure-report.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://ncosc.gov/sites/default/files/2025-12/2025_North_Carolina_Annual_Comprehensive_Financial_Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown (not fetched)",
+      "years": "FY2025 (auditor report 2025-12-08)",
+      "update_frequency": "annual",
+      "notes": "Office of the State Controller (ncosc.gov).",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://www.nconemap.gov/",
+      "format": "NC OneMap (ArcGIS Hub, geographic data); finance data lives in OpenBudget, not on a general portal",
+      "machine_readable": "partial",
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://openbudget.nc.gov/",
+      "format": "OpenBudget NC hub (budget, grants, vendor payments, contracts); Fiscal Research Division of the General Assembly is the legislative budget office",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Fiscal Research Division site not fetched.",
+      "ids": []
+    }
+  },
+  "summary": "North Carolina's OpenBudget site is reachable with vendor-payment bulk files (FY2020 to FY2024 Q1 plus a rollup report) and PDF budgets, but payroll data and bulk file URLs need a browser to confirm."
+}

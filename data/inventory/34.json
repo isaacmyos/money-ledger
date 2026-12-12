@@ -1,0 +1,141 @@
+{
+  "placeId": "34",
+  "name": "New Jersey",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://data.nj.gov/Governor-s-Transparency-Data/YourMoney-Agency-Expenditures/apet-rp2i",
+      "format": "Socrata dataset with API/CSV; rows are agency x program x expenditure category x payee with YTD, obligated and expended amounts (not individual payment lines)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2003-FY2027 (latest FY_THROUGH_DATE 2026-09-30, FY2027 Q1)",
+      "update_frequency": "quarterly",
+      "notes": "4,688,328 rows. Columns: BUDGET_FISCAL_YEAR, FY_THROUGH_DATE, IBNO_AGENCY, EXPENDITURE_DESC, ORGANIZATION_NAME, STATEWIDE_PROGRAM, FUNDING_CATEGORY, EXPENDITURE_CATEGORY, PAYEE_NAME, OBLIGATION_AMT, EXPENDED_AMT, YTD_AMT. Multi-year pivot of the same data is whpi-savb (2,354 rows, FY2015+ columns). Authority spending: s7ep-27n7; agency plus authority totals: xh2f-e2pu (11,959 rows).",
+      "ids": ["apet-rp2i", "whpi-savb", "s7ep-27n7", "xh2f-e2pu"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.nj.gov/treasury/omb/budgetpubs.shtml",
+      "format": "PDF (FY2027 Budget Detail, Appropriations Handbook and Appropriations Act sections, Budget in Brief); Socrata dataset for FY2026 Detailed Budget reported earlier by the transparency pass but not found in the catalog this time",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "FY2027 enacted (appropriations handbook at publications/27approp/); archives back to the 1990s at /treasury/omb/archived-*budgetpubs.shtml",
+      "update_frequency": "annual (July)",
+      "notes": "PDF files include publications/27approp/FY2027AppropriationsHandbook-Full.pdf, DepartmentAppropriations.pdf, DebtService.pdf, FederalFunds.pdf, RevenuesAnticipated.pdf. Dataset YourMoney Agency Expenditures Multi-Year (whpi-savb) gives actuals as a machine-readable proxy. Search for the FY detailed budget dataset on data.nj.gov by title if needed.",
+      "ids": ["https://www.nj.gov/treasury/omb/publications/27approp/FY2027AppropriationsHandbook-Full.pdf", "https://www.nj.gov/treasury/omb/publications/27budget/FY%202027%20Budget%20Detail%20-%20Full.pdf", "https://www.nj.gov/treasury/omb/publications/27bib/BIB.pdf"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.nj.gov/treasury/omb/budgetprocess.shtml",
+      "format": "PDF (Governor's Budget Message, Budget Detail, Budget in Brief, Department Recommendations)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 posted (Governor Sherrill, 2026 cycle); FY2028 budget due February-March 2027",
+      "update_frequency": "annual",
+      "notes": "OMB process page: September-January review of Governor's priorities; January-February Governor makes final decisions and delivers the Budget Message; February-June legislative review (Appropriations committees hearings); June: Governor may line-item veto and must certify revenue; fiscal year starts July 1 (FY2027 begins 2026-07-01). Veto Message and Summary posted at publications/27budget/VetoMessageandSummary.pdf. Exact FY2028 dates not yet published.",
+      "ids": ["https://www.nj.gov/treasury/omb/publications/27budget/Department%20Recommendations.pdf"]
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.nj.gov/Governor-s-Transparency-Data/YourMoney-Agency-Payroll/iqwc-r2w7",
+      "format": "Socrata dataset (employee-level rows; aggregate by agency/title only)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "calendar years with quarterly snapshots (CALENDAR_YEAR, CALENDAR_QUARTER, AS_OF_DATE); updated 2026-11-05",
+      "update_frequency": "quarterly",
+      "notes": "2,847,245 rows. Fields include FULL_NAME (do not display), SALARY_HOURLY_RATE, MASTER_DEPARTMENT_AGENCY_DESC, MASTER_SECTION_DESC, MASTER_TITLE_DESC, EMPLOYEE_RELATIONS_GROUP. Use SoQL group by agency/title to aggregate and count headcount. Authority payroll is kiki-imre (293,674 rows, includes regular pay, overtime, YTD earnings). Pension members: 44xg-bswk, nma7-ti96.",
+      "ids": ["iqwc-r2w7", "kiki-imre", "44xg-bswk", "nma7-ti96"]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://www.nj.gov/transparency/financial-management/expenditures/",
+      "format": "Grant-in-aid appears in YourMoney expenditures by EXPENDITURE_CATEGORY and in the budget PDF; agency-specific grant datasets exist (for example TCA All Approved Grants FY25 pp37-5cwt, Green Energy Program Grants nsgd-n2gb, 911 Municipal Grants 4hyt-4nhy)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "varies by dataset",
+      "update_frequency": "varies",
+      "notes": "No single statewide grants-awarded dataset found. Check apet-rp2i expenditure categories for grants.",
+      "ids": ["pp37-5cwt", "nsgd-n2gb", "4hyt-4nhy"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.nj.gov/transparency/financial-management/purchasing/",
+      "format": "Socrata: YourMoney Agency Purchasing (ubnu-tqu7, 660,425 rows: fiscal year, agency, commodity sector, vendor, YTD amount) and multi-year pivot qvvf-qhtv (FY2015-FY2025); NJSTART for contract search",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2015-FY2027 YTD",
+      "update_frequency": "quarterly",
+      "notes": "Purchasing totals by vendor and commodity sector, not individual contract awards. Contract-level search is in NJSTART (njstart.gov, not fetched).",
+      "ids": ["ubnu-tqu7", "qvvf-qhtv"]
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://www.nj.gov/treasury/taxation/",
+      "format": "",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "New Jersey does not levy a state property tax; local rates and levies come from the Division of Local Government Services and Division of Taxation (Table of Equalized Valuations, Abstract of Ratables), not checked.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.nj.gov/treasury/public_finance/",
+      "format": "PDF (annual Debt Report, FY2025 report submitted 2026-04-24; State Capital Improvement Plan FY27-SCIP.pdf; Capital Construction and Debt Service budget section); also a Debt Data page on the transparency site",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Debt reports FY2007 to FY2025 (links as pdf/DebtReportFYxxxx.pdf)",
+      "update_frequency": "annual",
+      "notes": "Ratings and official statements are on the Division of Public Finance (Treasury) site. CIP at https://www.nj.gov/treasury/omb/publications/27capital/FY27-SCIP.pdf.",
+      "ids": ["https://www.nj.gov/treasury/public_finance/pdf/DebtReportFY2025.pdf", "https://www.nj.gov/treasury/omb/publications/27capital/FY27-SCIP.pdf"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.nj.gov/Governor-s-Transparency-Data/YourMoney-Agency-Revenue/k9iw-i8yt",
+      "format": "Socrata datasets: YourMoney Agency Revenue k9iw-i8yt (55,288 rows, monthly columns by fund, revenue type, source), Multi-Year sk3g-zv89, Combined Revenue akr9-8jzi, Authority Revenue 7zwc-bxag",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "multi-year back to about FY2015 in pivot; updated 2026-11-18 and 2026-12-04",
+      "update_frequency": "monthly/quarterly",
+      "notes": "Monthly revenue by source with MONTH_ENDING_DATE. Tax Revenue by Month was found only on non-NJ portals, not NJ.",
+      "ids": ["k9iw-i8yt", "sk3g-zv89", "akr9-8jzi", "7zwc-bxag"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://nj.gov/treasury/omb/publications/25fr/NJFY2025Financial.pdf",
+      "format": "PDF (also NJFY2025Complete.pdf)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-03-27); earlier years under /treasury/omb/publications/",
+      "update_frequency": "annual",
+      "notes": "Linked from OMB home page as publications/25fr/NJFY2025Complete.pdf.",
+      "ids": ["https://www.nj.gov/treasury/omb/publications/25fr/NJFY2025Complete.pdf"]
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.nj.gov/",
+      "format": "Socrata (catalog API works with domains=data.nj.gov&search_context=data.nj.gov; omit them and results are global)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "YourMoney datasets live in category Governor's Transparency Data. Dataset JSON metadata at /api/views/<id>.json; rows at /resource/<id>.json.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.nj.gov/transparency/",
+      "format": "YourMoney.NJ.Gov Transparency Center; Office of the State Comptroller reports dataset yb3i-t7ee; State Tax Expenditures Report dataset igvr-kxxq (2023 edition); Office of Legislative Services (OLS) is the legislative budget office with Budget Review documents",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "OLS site not fetched.",
+      "ids": ["yb3i-t7ee", "igvr-kxxq"]
+    }
+  },
+  "summary": "New Jersey is the best of this batch: Socrata datasets for spending (payee totals), payroll, purchasing and revenue are all reachable and machine-readable, while the enacted and proposed budgets are PDF."
+}

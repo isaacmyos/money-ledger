@@ -1,0 +1,141 @@
+{
+  "placeId": "36",
+  "name": "New York",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "http://wwe2.osc.state.ny.us/transparency/checkbook/chkbkMain.cfm",
+      "format": "Open Book New York State Payments search; tab-delimited downloads (first page, up to 500 pages, or all State Payments for a fiscal year)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "payments since 2012-04-01 (FY2013 onward)",
+      "update_frequency": "daily (about 17,000 new payments a day per the Comptroller)",
+      "notes": "Payment level by agency, payee, date and voucher ID. Page loaded (HTTP 200) but the downloads need a form submit, so file URLs were not captured. Related Open Book pages: contracts (wwe2.osc.state.ny.us/transparency/contracts/contractsearch.cfm, 200) and https://www.osc.ny.gov/open-book-new-york.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://data.ny.gov/resource/ctxp-cw4g",
+      "format": "Socrata datasets of enacted appropriations by agency, fund, subfund, program and appropriation category with estimated FTEs; Division of the Budget publishes PDFs and web pages",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2013-14 to 2026-27 (non-capital and capital series)",
+      "update_frequency": "annual after enactment (2026-27 non-capital updated 2026-07-02)",
+      "notes": "ctxp-cw4g has 1,346 rows. Columns: Agency Name, Fund Type, Fund Name, Subfund, Program Name, Appropriation Category, Appropriations Available 2025-26, Enacted Appropriations 2026-27, Reappropriations, Estimated FTEs. Capital: a9yt-44f6 (2026-27), d6bh-r694 (2025-26). Prior year non-capital: um85-223c (2025-26), da8p-pr34 (2024-25). Actuals and estimates by agency: 4mpt-rfrw 'Budget and Actuals: Beginning FY1994-95' (3,824 rows, updated 2026-10-30). Division of the Budget (www.budget.ny.gov) timed out/reset from the workspace.",
+      "ids": ["ctxp-cw4g", "a9yt-44f6", "um85-223c", "d6bh-r694", "4mpt-rfrw"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://data.ny.gov/resource/psp9-qzgk",
+      "format": "Socrata (Executive Budget appropriations non-capital psp9-qzgk, capital 8ei4-c8dc, both 2026-27) plus PDFs and web pages at budget.ny.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Executive Budget datasets from 2013-14; FY2027 Executive released 2026-01-20",
+      "update_frequency": "annual",
+      "notes": "New York fiscal year runs April 1 to March 31. Governor presents the Executive Budget in January (FY2028 Executive due January 2027); 30-day amendments, legislative hearings, one-house budgets and enactment follow (FY2027 enacted late, datasets updated June-July 2026). budget.ny.gov (Executive Budget book, Financial Plan, Briefing Book) is not reachable from the workspace.",
+      "ids": ["psp9-qzgk", "8ei4-c8dc"]
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://data.ny.gov/resource/t3vp-5tka",
+      "format": "Socrata: Title and Salary Listing t3vp-5tka (4,729 rows; title code, grade, negotiating unit, agency); Salary Information for State Authorities unag-2p27 (887,717 rows, includes base and actual salary and overtime, employee-level); MTA Employee Payroll kcjb-nf3e (from 2025)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "authorities: fiscal years; updated 2025-12-01 (unag-2p27)",
+      "update_frequency": "annual (authorities); monthly (MTA)",
+      "notes": "No official statewide agency employee payroll file; SeeThroughNY is run by a private think tank and is not official. Headcount: enacted appropriation datasets carry Estimated FTEs by agency and program. SUNY employee counts: r7v3-sp8n. Local authority salary sets: fx93-cifz, wryv-rizw, 9yx9-29p4.",
+      "ids": ["t3vp-5tka", "unag-2p27", "kcjb-nf3e", "r7v3-sp8n"]
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://grantsreform.ny.gov/",
+      "format": "Agency-specific Socrata datasets: Council on the Arts Grant Awards 5q72-7g66 (from 2003), Conservation Partnership Program Grants pvur-3dya, Hudson River Estuary Grants a828-8j32, Local Government Efficiency Grants fc8g-rgwz, CDBG Contracts n9bu-8eic, Local Development Corporations Grants j5ab-5nj2",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "varies",
+      "update_frequency": "varies",
+      "notes": "Statewide Grants Gateway not checked. Open Book payments also show grant payments by payee.",
+      "ids": ["5q72-7g66", "pvur-3dya", "a828-8j32", "fc8g-rgwz", "n9bu-8eic", "j5ab-5nj2"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://wwe2.osc.state.ny.us/transparency/contracts/contractsearch.cfm",
+      "format": "Open Book New York State Contracts search (contracts in effect since 2012-04-01, including those not needing Comptroller approval); contract reporting datasets on data.ny.gov for some entities",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "2012 to present",
+      "update_frequency": "continuous",
+      "notes": "Download format not verified. Related datasets: SUCF Contracts cfjm-ii27, GOSR Contract Reporting ss7k-76ub, MTA Procurements twsw-2mqa.",
+      "ids": ["cfjm-ii27", "ss7k-76ub", "twsw-2mqa"]
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://www.tax.ny.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "New York State does not levy a general property tax. Local assessment rolls are on data.ny.gov (7vem-aaz7 Property Assessment Data from Local Assessment Rolls, updated 2026-11-19).",
+      "ids": ["7vem-aaz7"]
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://data.ny.gov/resource/f7ju-wpvk",
+      "format": "Socrata: Schedule of Debt for State Authorities f7ju-wpvk, Local Authorities vfju-zm9q, IDAs dtk8-znku, LDCs utc6-v4cn, New Debt Issuance for State Authorities 83xh-6x8i, MTA Debt Outstanding sze3-m8qh; capital appropriations datasets; Comptroller annual debt reports",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "updated 2026-05-06 (authorities)",
+      "update_frequency": "annual",
+      "notes": "Authority Budget Office data. State-supported debt outstanding is in the Comptroller's financial reports at osc.ny.gov/reports/finance (reachable) and the Division of the Budget Capital Program and Financing Plan (not reachable).",
+      "ids": ["f7ju-wpvk", "vfju-zm9q", "83xh-6x8i", "sze3-m8qh"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://data.ny.gov/resource/2vni-8tmb",
+      "format": "Socrata: monthly tax collections 2vni-8tmb (24,483 rows; fiscal year, month, tax type, tax, amount in thousands, from April 1996); State Taxes and Fees Collected cpjr-ezcj; State and Local Sales Tax Distributions 5g2s-tnb7; State Revenue eda3-in2f (from FY1991-92, last updated 2022)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY1995/1996 to present",
+      "update_frequency": "monthly (2vni-8tmb updated 2026-11-16)",
+      "notes": "Best revenue-by-source dataset of this batch.",
+      "ids": ["2vni-8tmb", "cpjr-ezcj", "5g2s-tnb7", "eda3-in2f"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.osc.ny.gov/files/reports/finance/pdf/nys-basic-financial-statements-2026.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026 (year ended 2026-03-31; transmitted 2026-07-24); archive at osc.ny.gov/reports/finance",
+      "update_frequency": "annual",
+      "notes": "Report index page returned HTTP 200.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.ny.gov/",
+      "format": "Socrata (catalog API works with domains=data.ny.gov&search_context=data.ny.gov)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Metadata at /api/views/<id>.json, rows at /resource/<id>.json.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.osc.ny.gov/open-book-new-york",
+      "format": "Open Book NY (also local government, public authority and school data); tax expenditure report FY2027 at tax.ny.gov/data/stats/ter/fiscal-year27/; Authorities Budget Office data on data.ny.gov",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Senate Finance and Assembly Ways and Means committees are the legislative budget offices (not fetched). Comptroller's State Agency payroll page exists at osc.ny.gov/state-agencies/payroll (this is payroll guidance for agencies, not published pay data).",
+      "ids": []
+    }
+  },
+  "summary": "New York has a reachable payment-level checkbook with tab-delimited downloads and many Socrata datasets for enacted and executive budgets, tax collections and debt, but no official agency payroll file, and budget.ny.gov is unreachable."
+}

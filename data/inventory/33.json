@@ -1,0 +1,141 @@
+{
+  "placeId": "33",
+  "name": "New Hampshire",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://business.nh.gov/ExpenditureTransparency/",
+      "format": "State Expenditure Register web search (agency, activity, account, vendor, transaction) plus zipped CSV transaction files per fiscal year at https://www.nh.gov/transparentnh/where-the-money-goes/fiscal-yr-downloads.htm",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "FY2009-FY2027 (FY2027 data through 2026-08-31 per the earlier verified pass; FY2009-FY2026 downloads)",
+      "update_frequency": "monthly (current-year file)",
+      "notes": "Individual payment level. Workspace gets HTTP 403 on all nh.gov, business.nh.gov, das.nh.gov and data.nh.gov hosts; gc.nh.gov times out. Facts here come from the verified data/transparency/33.json record. Builder needs a browser to fetch the zips. Some vendor names redacted by law.",
+      "ids": ["https://www.nh.gov/transparentnh/where-the-money-goes/fiscal-yr-downloads.htm"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://gc.nh.gov/lba/budget/fy2026_2027_budget.aspx",
+      "format": "PDF and Excel (Legislative Budget Assistant posts HB 1 chaptered enacted FY2026-2027 operating budget)",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "FY2026-2027 biennium (earlier biennia on the same LBA pages)",
+      "update_frequency": "biennial",
+      "notes": "gc.nh.gov timed out from the workspace. Excel versions exist per the earlier verified pass. Also on the TransparentNH site (blocked).",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://gc.nh.gov/lba/budget/fy2026_2027_budget.aspx",
+      "format": "PDF and Excel (Governor's recommended budget, House Finance, Senate and Committee of Conference versions)",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "FY2026-2027 posted; FY2028-2029 cycle starts with agency requests in fall 2026 and the Governor's budget by mid-February 2027 (statutory; not verified from workspace)",
+      "update_frequency": "biennial",
+      "notes": "The LBA page was where the 2025 budget debate documents were posted, and it is likely to be reused for FY2028-2029; timeline dates are not verified.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://business.nh.gov/paytransparency/",
+      "format": "State Employee Pay Search web app (by job title, agency, pay type and calendar year)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": false,
+      "years": "calendar 2009 onward",
+      "update_frequency": "annual (assumed)",
+      "notes": "Per the earlier verified record. Download format not verified; blocked from the workspace. Employee-level, so only aggregate by title/agency should be used.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Not checked (site blocked). Governor and Executive Council approve grants and contracts weekly; agendas and items are posted on the Secretary of State/Governor's Executive Council pages.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://apps.das.nh.gov/NHProcurement/Contract",
+      "format": "DAS Bids and Contracts search (agency, vendor, commodity; downloadable contract files)",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "current contracts",
+      "update_frequency": "continuous",
+      "notes": "apps.das.nh.gov not fetched; das.nh.gov returns 403.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://www.revenue.nh.gov/",
+      "format": "",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "State levies the Statewide Education Property Tax; Department of Revenue Administration publishes municipal tax rates and the Equalization report (not fetched this pass; builder to verify).",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.treasury.nh.gov/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "",
+      "notes": "State Treasury debt reports and the Capital Budget in the biennial budget; not verified. Volcker 2021 data says debt tables exist.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.das.nh.gov/accounting/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "monthly (DAS monthly revenue/financial reports are believed to exist)",
+      "notes": "Blocked; builder to check the Department of Administrative Services monthly revenue report and LBA revenue reports.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://das.nh.gov/accounting/annual-comprehensive-financial-report.aspx",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "unknown (site blocks the workspace)",
+      "update_frequency": "annual",
+      "notes": "Latest year not verified. Federal Audit Clearinghouse has the FY2025 single audit (app.fac.gov summary 2025-06-GSAFAC-0000402775).",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "unknown",
+      "url": "https://www.nh.gov/transparentnh/",
+      "format": "TransparentNH site plus state data portal data.nh.gov (403 from workspace; platform unconfirmed)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "RSA 21-R:13 and 21-R:14 require open data formats and a statewide open government data policy.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://gc.nh.gov/lba/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legislative Budget Assistant is the legislative fiscal office (audit, budget and fiscal committee materials). Not reachable from the workspace.",
+      "ids": []
+    }
+  },
+  "summary": "New Hampshire publishes payment-level CSV, Excel budgets and employee pay search, but every nh.gov host returned 403 or timed out, so all of it needs a browser to verify and fetch."
+}

@@ -1,0 +1,141 @@
+{
+  "placeId": "35",
+  "name": "New Mexico",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "partial",
+      "url": "https://ssp.nm.gov/purchases",
+      "format": "Sunshine Portal (Next.js app): purchase orders by branch, agency, vendor and PO line from SHARE, plus budget expenditures by agency and fund; CSV exports on https://ssp.nm.gov/data-download",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2010-FY2027 in the portal; line-level purchase exports FY2022-FY2027 only",
+      "update_frequency": "monthly (data as of 2026-10-31, updated 2026-11-17)",
+      "notes": "Purchase-order lines rather than payments. The portal is client-rendered, so the download file URLs and any JSON API are not visible in static HTML; a builder should inspect network calls in a browser. Other portal sections: /revenue, /reversions, /cash-balances, /investment-accounts, /capital-projects, /annual-fiscal-summary, /state-land-contracts.",
+      "ids": ["https://ssp.nm.gov/data-download"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://ssp.nm.gov/budget",
+      "format": "Portal table (approved, adjusted, expenditures, balance by branch, agency and fund) with CSV download; Legislative Finance Committee posts the General Appropriation Act and Post-Session Review as PDF",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2027 operating budget in CSV; older fiscal years selectable in the portal",
+      "update_frequency": "monthly",
+      "notes": "LFC budget pages at https://www.nmlegis.gov/Entity/LFC/Default are reachable.",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.nmdfa.state.nm.us/budget-division/executive-budget-recommendations/",
+      "format": "PDF (Executive Budget Recommendation, Budget in Brief); LFC posts its own budget recommendation PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2009 through FY2027 recommendations listed (FY2028 not yet posted as of check)",
+      "update_frequency": "annual",
+      "notes": "Executive recommendation is released in December/January before the 60-day legislative session starting in January 2027 (30-day in even years). LFC and DFA recommendations are released around the same time. Exact 2027 dates not verified.",
+      "ids": ["https://www.nmlegis.gov/Entity/LFC/Documents/Session_Publications/Budget_Recommendations/"]
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://ssp.nm.gov/employees",
+      "format": "Portal listing of positions, classifications and salaries from SHARE with drill-down to individual employees; CSV availability not confirmed",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "FY2027 (current)",
+      "update_frequency": "monthly",
+      "notes": "Employee-level; aggregate by agency/classification only. Check the data-download page in a browser for an employees export.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants-awarded dataset found. The Sunshine Portal has Rule Hearing, Settlement and Jury Awards searches (Salesforce) and DFA Local Government Division posts capital outlay awards.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://statenm.my.salesforce-sites.com/public/SSP_ContractSearchPublic",
+      "format": "Salesforce public contract search; State Land contracts on the portal; sole-source search at spd.gsd.state.nm.us",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown (not fetched)",
+      "years": "",
+      "update_frequency": "",
+      "notes": "Linked from the Sunshine Portal navigation. The Legislature also lists Legislative Contracts at nmlegis.gov.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://www.tax.newmexico.gov/",
+      "format": "",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "New Mexico levies a small state property tax for debt service; the Department of Finance and Administration sets rates yearly and Taxation and Revenue publishes the Property Tax Facts report. Not verified.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.nmdfa.state.nm.us/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Portal has a Capital Projects section (/capital-projects); State Board of Finance posts continuing disclosure filings with debt tables. ACFR statistical section also has debt.",
+      "ids": ["https://ssp.nm.gov/capital-projects"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://ssp.nm.gov/revenue",
+      "format": "Sunshine Portal revenue view; Taxation and Revenue Department publishes the annual Tax Expenditure Report PDF (2025 edition released November 2025) and a statistical report",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly",
+      "notes": "Consensus Revenue Estimating Group reports also exist (not fetched).",
+      "ids": ["https://www.tax.newmexico.gov/wp-content/uploads/2025/11/20251114_2025TaxExpenditureReport.pdf"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.nmdfa.state.nm.us/wp-content/uploads/2026/04/FINAL-341-A-State-of-New-Mexico-FY-2025-FS-1.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown (not fetched this pass; DFA site is reachable)",
+      "years": "FY2025 (auditor report 2026-03-06)",
+      "update_frequency": "annual",
+      "notes": "FY2025 audit and ACFR released around April 2026; no primary-government single audit found at FAC (needs browser check).",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://ssp.nm.gov/",
+      "format": "Finance-only transparency portal (Next.js); no Socrata/CKAN/ArcGIS Hub found for state finance",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Created under the Sunshine Portal Transparency Act (NMSA 10-16D-1).",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.nmlegis.gov/Entity/LFC/Default",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Legislative Finance Committee: budget recommendations, performance report cards, agency performance measures and fiscal analysis. Portal also has cash balances, investment accounts and reversions views.",
+      "ids": []
+    }
+  },
+  "summary": "New Mexico's Sunshine Portal is reachable and offers CSV for budget and line-level purchases (FY2022+), but payroll CSV is unconfirmed and proposed budgets are PDFs."
+}
