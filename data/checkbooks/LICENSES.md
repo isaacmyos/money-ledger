@@ -11,3 +11,5 @@ Most checkbook data comes from US state and city governments as public records. 
 | `0446000.json` | City of Mesa, data.mesaaz.gov "Vendor Payments" (`j7s9-qiuq`) FY2016-FY2026         | [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States](https://creativecommons.org/licenses/by-nc-sa/3.0/us/) (the dataset says "See Terms of Use"; the portal's terms link, mesaaz.gov "ADA, Policies & Disclaimer", puts City web content under this license) | Contains information from the City of Mesa's open data portal (data.mesaaz.gov), Financial Services, under CC BY-NC-SA 3.0 US. Our derived file `0446000.json` is offered under the same license.  |
 
 When you add a place whose data has a license, add a row here, and put the license in that place's `data/sources/checkbooks-<code>.json` `terms`.
+
+**Note on NonCommercial terms (Mesa):** the site is free, carries no ads and sells nothing, so CC BY-NC-SA data can be shown. If the site ever earns money (ads, paid tiers, sponsorship tied to the data), the Mesa checkbook must be removed or re-licensed first. ShareAlike: the derived file data/checkbooks/0446000.json is offered under CC BY-NC-SA 3.0 US.
