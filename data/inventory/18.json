@@ -1,0 +1,129 @@
+{
+  "placeId": "18",
+  "name": "Indiana",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.in.gov/itp/vendors",
+      "format": "Interactive dashboard (PeopleSoft Financials); no bulk file",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2022-FY2027 YTD on dashboard (FAQ says back to 2011 on the Management Performance Hub, but no vendor file found there)",
+      "update_frequency": "Monthly (dashboard stamp 12/8/2026)",
+      "notes": "Aggregated vendor totals by agency and fiscal year; excludes distributions and grants to other governments. The data hub (CKAN) has NO vendor-payment or total-expenditure file, only revenue, assets, p-card/t-card, COVID spending, cash balances and local distributions. Builders likely need a browser to drive the dashboard.",
+      "dataset_ids": ["https://www.in.gov/itp/data-dictionary (field dictionary, also downloadable as spreadsheet)", "hub.mph.in.gov/dataset/purchase-and-travel-card-data (CSV pcard_and_tcard.csv)", "hub.mph.in.gov/dataset/covid-19-funds-expenditures (CSV itp_covid_expenditures.csv)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.in.gov/sba/budget-information/budget-data/2025-2027-budget/2025-2027-as-passed-budget",
+      "format": "Excel (Detailed Budget Data) plus PDFs by section",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Biennium 2025-2027 (FY2026-FY2027); older bienniums in the same budget-data archive",
+      "update_frequency": "Biennial (HEA 1001 of 2025)",
+      "notes": "Detailed Budget Data xlsx is about 150 KB, HTTP 200 verified. Also Whole Budget Report PDF, revenue summaries, general fund statements as PDFs.",
+      "file_urls": ["https://www.in.gov/dA/868dd1b540/AP_2025_0_0_0_3_Detailed_Budget_Data-2025.xlsx?language_id=1", "https://www.in.gov/dA/7bebe4f142/TheWholeBudgetReport.pdf?language_id=1"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.in.gov/sba/budget-committee/2027-2029-budget-committee-hearings",
+      "format": "PDF presentations and agency 001A reports; as-submitted budget pages",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-2029 biennium in progress; 2025-2027 as-submitted also posted",
+      "update_frequency": "Biennial",
+      "notes": "Timeline for 2027-2029: State Budget Committee agency hearings held Oct 29, Nov 9 and Nov 10, 2026 (agency presentations and 001A requests posted). Governor presents recommended budget in January 2027 (2025 cycle: 2025-01-16), General Assembly passes HB 1001 by end of April 2027 session."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://www.in.gov/itp/state-employees/employee-salaries",
+      "format": "Web search by agency and name; no download seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Current",
+      "update_frequency": "Unknown",
+      "notes": "Individual annualized salaries searchable by agency/name; no aggregate by job title and no bulk file found on the hub. Local/school salaries are in DLGF Gateway (gateway.ifionline.org, reachable)."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://hub.mph.in.gov/organization/itp",
+      "format": "CSV (COVID funds only)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "COVID-era",
+      "update_frequency": "Updated Dec 2026 stamps",
+      "notes": "No general grants-to-organizations dataset found. COVID-19 Funds Transparency dataset (hub.mph.in.gov/dataset/covid-19-funds-transparency, CSV) and Local Government Distributions CSV exist. Portal vendor dashboard excludes grants."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.in.gov/itp/contracts",
+      "format": "Searchable web database (Dept of Administration); INDOT listings",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Unknown",
+      "update_frequency": "Unknown",
+      "notes": "No bulk download confirmed."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.in.gov/dlgf/",
+      "format": "Gateway portal (local levies, rates, budgets)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "Unknown",
+      "update_frequency": "Unknown",
+      "notes": "Indiana levies property tax locally, not at state level. DLGF Gateway (gateway.ifionline.org) holds local unit budgets, levies and rates; not probed in depth. Hub dataset Local Government Distributions (CSV) covers state-to-local tax distributions by fiscal year."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.in.gov/sba/budget-information/budget-data/2025-2027-budget/2025-2027-as-passed-budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2025-2027",
+      "update_frequency": "Biennial",
+      "notes": "Capital appropriations are in the budget documents; debt tables and ratings are in the ACFR. Volcker Alliance scored debt tables as followed. No separate CIP dataset probed."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://hub.mph.in.gov/dataset/non-general-fund-revenue",
+      "format": "CSV by year plus XLSX dictionary",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2015 onward (one CSV per year)",
+      "update_frequency": "Updated Dec 2026",
+      "notes": "Non-general fund revenue by source via CKAN. State Budget Agency revenue data page: https://www.in.gov/sba/budget-information/revenue-data. CKAN API works: https://hub.mph.in.gov/api/3/action/package_search?fq=organization:itp (62 datasets total on hub)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.in.gov/comptroller/files/Fiscal-2025-Annual-Comprehensive-Financial-Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2025-12-23)",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405804"
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://hub.mph.in.gov/",
+      "format": "CKAN (Indiana Data Hub, Management Performance Hub)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "n/a",
+      "update_frequency": "n/a",
+      "notes": "CKAN action API open to the workspace. Transparency Portal org 'itp' has 6 datasets: non-general-fund-revenue, assets-data, purchase-and-travel-card-data, covid-19-funds-expenditures, indiana-state-agency-cash-balance-by-fiscal-year, local-government-distributions. Org 'state-budget-agency' has only COVID funds transparency."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.in.gov/sba/budget-committee/",
+      "format": "Web/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "State Budget Committee agendas, minutes and hearing videos; Gateway for local government finance; Assets dashboard; cash balances by agency."
+    }
+  },
+  "summary": "Indiana's budget is machine-readable (Excel) and everything is reachable, but the checkbook is a dashboard with no bulk vendor file and payroll is name-search only."
+}

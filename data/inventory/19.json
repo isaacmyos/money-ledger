@@ -1,0 +1,116 @@
+{
+  "placeId": "19",
+  "name": "Iowa",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.iowa.gov/catalog/dataset/1021",
+      "format": "Iowa Data Hub dataset 1021 (BigQuery-backed Next.js platform), download button",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2014 (Jul 2013) to FY2027 in progress; data through Oct 2026",
+      "update_frequency": "Monthly (last updated 2026-11-18)",
+      "notes": "State of Iowa Executive Branch Checkbook Ledger, about 26.3 million rows, CC BY. Fields: rec_no, payment_date, doc_code, fiscal_year, fiscal_year_name, fiscal_year_period, accounting_period, dept_no, department, fund_code, fund_name, appropriation_code, appropriation_name, program, expense_category, vendor_no, vendor_name, is_actual_vendor, invoice_no, invoice_date, description, amount. Executive branch only (no Legislature, Judiciary or Regents). The dataset page loads from the workspace but this is NOT Socrata: /api/catalog and /api/views return 404 and no public API URL was found in the page, so a builder must find the download endpoint in a browser.",
+      "dataset_ids": ["data.iowa.gov dataset 1021"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.legis.iowa.gov/publications/fiscal/endOfSession",
+      "format": "PDF (LSA tracking reports; General Fund balance sheet, appropriations tracking, other funds, FTE tracking)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (2026 session)",
+      "update_frequency": "Annual",
+      "notes": "PDFs such as https://www.legis.iowa.gov/docs/publications/EOS/1604752.pdf (General Fund appropriations tracking). No Excel or open-data version of appropriations found."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://dom.iowa.gov/state-government/state-budget",
+      "format": "PDF (Iowa Budget Report FY2027, Program and Budget Brief) plus 35 agency budget reports",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 posted; FY2028 cycle in progress",
+      "update_frequency": "Annual",
+      "notes": "Process per DOM: agencies submit requests by Oct 1; Governor holds public budget hearings; Governor must submit recommendations and appropriation bills to the Legislature by Feb 1; appropriations pass mostly in the last week of the session (April/May); Governor signs or item-vetoes within 30 days after adjournment. Files: https://dom.iowa.gov/media/984/download?inline (Budget Report), /media/983/download?inline (Program and Budget Brief)."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.iowa.gov/catalog/lookerartifact/27",
+      "format": "State of Iowa Salary Book Explorer (Looker dashboard on the Data Hub)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "FY2007 onward",
+      "update_frequency": "Unknown",
+      "notes": "Filter by fiscal year, department, sub-organization and employee position title; covers state departments and Regents institutions. A downloadable dataset behind it was not located; may be a Looker explore only. FTE tracking also in LSA PDFs."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://dom.iowa.gov/state-government/grant-management",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "DOM has a Grant Management page; checkbook ledger carries expense_category/appropriation fields that include grant payments. No standalone grants-to-recipients dataset confirmed."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://bidopportunities.iowa.gov/Home/AwardedContracts",
+      "format": "Searchable web list (DAS Active Contract Listing)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "Central procurement active contracts only (vendor, contract number, product/service, expiration). No values or bulk file confirmed. Not re-probed."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://dom.iowa.gov/local-government/property-tax-tax-replacement",
+      "format": "Web/PDF/Excel (local)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "No state-level property tax levy of note. DOM publishes local property valuations, levy rates and TIF data for cities/counties/schools (pages under dom.iowa.gov/local-government). Not probed for file formats."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://dom.iowa.gov/state-government/state-budget",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Capital (Rebuild Iowa Infrastructure Fund) and debt sections in the Iowa Budget Report and ACFR. No separate CIP/debt dataset found."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://dom.iowa.gov/boards-committees/revenue-estimating-conference",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "Revenue Estimating Conference page exists (DOM). Department of Revenue tax collections reports were not probed. Builders should check Iowa Data Hub for revenue datasets."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://publications.iowa.gov/54805/1/ACFR%20FY2025%20-%20Protected%2012.22.2025.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "FY2025 latest (auditor report 2025-12-18)",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000406236"
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.iowa.gov/",
+      "format": "Iowa Data Hub (custom Next.js catalog; behind Cloudflare, loads fine with a browser UA)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "notes": "Catalog paths: /catalog/dataset/<id>, /catalog/lookerartifact/<id>, /catalog?q=<term>. Not Socrata. Public API not found. Geodata at https://geodata.iowa.gov/."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://dom.iowa.gov/state-government/fiscal-transparency",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "DOM Fiscal Transparency and Planning and Performance Management pages; LSA fiscal publications; agency budget reports at dom.iowa.gov/state-government/state-budget/state-agency-budget-reports."
+    }
+  },
+  "summary": "Iowa has the strongest checkbook of this group, a 26-million-row monthly ledger on its data hub, but the hub is not Socrata and its download endpoint was not confirmed; budgets are PDF."
+}

@@ -1,0 +1,119 @@
+{
+  "placeId": "22",
+  "name": "Louisiana",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://checkbook.la.gov/vendorPayments.cfm",
+      "format": "ColdFusion search pages (vendor search, drill to transactions); no export seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2016-FY2027 in progress",
+      "update_frequency": "Roughly daily (last updated December 8, 2026)",
+      "notes": "Vendor search requires 3+ characters or an A-Z letter. Linked Data Analytics dashboard (expendituredashboard.doa.la.gov) returns 502 and openspend.la.gov (Fiscal & Staffing Dashboard) did not resolve from the workspace, so bulk access is unconfirmed. Scraping the alphabet index is possible but slow."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.doa.la.gov/media/4calauw0/state_budget_fy27.pdf",
+      "format": "PDF (314 pages, born-digital)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 (FY2025-26 also posted; archive pages exist)",
+      "update_frequency": "Annual",
+      "notes": "OPB budget documents: https://www.doa.la.gov/doa/opb/budget-documents/state-budgets/ ; appropriation letter packages: .../appropriation-letter-packages/ . No dataset."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.doa.la.gov/doa/opb/budget-documents/executive-budgets/fy27/",
+      "format": "PDF; HB1 bill page with amendments",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2026-27 executive budget (done); FY2027-28 comes with the 2027 regular session",
+      "update_frequency": "Annual",
+      "notes": "Governor's Executive Budget is submitted to the Legislature for the regular session (spring); HB1 is the general appropriation bill: https://legis.la.gov/legis/BillInfo.aspx?s=26RS&b=HB1&sbi=y . Legislative Fiscal Office (https://lfo.louisiana.gov/budget) has analysis documents."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://checkbook.la.gov/stateEmployees/index.cfm",
+      "format": "Searchable database by job title; no bulk file seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Current (Act 1 of 2018 2nd Extraordinary Session)",
+      "update_frequency": "Unknown",
+      "notes": "Executive branch departments, boards, commissions. Searchable by job title and shows compensation."
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://checkbook.la.gov/COVIDTransparency.cfm",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "COVID (CARES/ARPA) distribution page and economic incentives page (https://checkbook.la.gov/incentives.cfm); no general grants dataset found."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://checkbook.la.gov/contracts/index.cfm",
+      "format": "Searches plus Excel annual reports",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Annual source data FY2018-FY2024 plus FY2025 sole source and emergency",
+      "update_frequency": "Annual; monthly legislative reports",
+      "notes": "Office of State Procurement Act 589 source data Excel files, checked: https://checkbook.la.gov/Reports/AnnualSource/FY24AnnualReportSourceData.xlsx (about 2,800 rows, 393 KB) and https://checkbook.la.gov/Reports/SSE/SoleSourceAndEmergencyFY25.xlsx (sole source 1,249 rows, emergency 1,435 rows). Same folder pattern for FY23, FY22, FY21, FY20, FY19, FY18."
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "https://www.lla.la.gov/",
+      "format": "n/a",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "No state property tax of significance (local parishes levy it). Not probed."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://stories.opengov.com/latreasurer/published/6CtG3h7aO",
+      "format": "OpenGov story (Treasurer's state debt report)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "State debt story linked from the Checkbook; capital outlay bill and Dedicated Funds page (https://checkbook.la.gov/dedicatedFunds.cfm) also available. Not probed."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://checkbook.la.gov/Reports/reports.cfm",
+      "format": "PDF and Excel report list; LFO revenue page",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "Revenue Estimating Conference forecasts FY2018-FY2023; Tax Exemption Budget 2020-2024",
+      "update_frequency": "Annual",
+      "notes": "Also https://lfo.louisiana.gov/rev (official revenue estimates)."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.doa.la.gov/media/lqvhnfhs/fy25-acfr-final.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "FY2025 latest (auditor report 2025-12-30); Popular Annual Financial Report FY2014-FY2024",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000405806"
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://checkbook.la.gov/",
+      "format": "Louisiana Checkbook (custom ColdFusion)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "No statewide open data portal; data.louisiana.gov does not resolve."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://wwwcfprd.doa.louisiana.gov/lapas/public/index.cfm",
+      "format": "LaPAS performance database",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "Performance measures (LaPAS), economic incentives with expenditure forecasts, Legislative Fiscal Office, Legislative Auditor reports."
+    }
+  },
+  "summary": "Louisiana is reachable but largely not machine-readable: the checkbook is search-only and the budget is PDF, though procurement and sole-source Excel files are open."
+}

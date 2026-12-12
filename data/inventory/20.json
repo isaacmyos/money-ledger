@@ -1,0 +1,115 @@
+{
+  "placeId": "20",
+  "name": "Kansas",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://kanview.ks.gov/DataDownload.aspx",
+      "format": "CSV via KanView Data Download Center (ASP.NET postback form)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2011-FY2026 (completed years; summary to FY2006)",
+      "update_frequency": "Annual after year end (by Aug 14); latest FY2026",
+      "notes": "Vendor payments for all agencies by fiscal year, then quarter or month (monthly/quarterly files because of volume). Fields: fiscal year, agency (business unit), account description, funding, vendor name, document number, payment date, amount. The download form (MainContent_uxVendorYearList, uxQtrList, uxMonthList, uxVendorDownloadBtn) needs a scripted postback with __VIEWSTATE; no direct file URLs. Search UI: https://kanview.ks.gov/Expenditures/VendorExpenditures.aspx."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.kansas.gov/comparison-reports/",
+      "format": "PDF (Comparison Report, 184 pages)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 (updated 2026-07-30)",
+      "update_frequency": "Annual",
+      "notes": "KanView also has agency/function/fund/account-code expenditure and revenue summaries as downloadable CSV by agency and year (Data Download Center, 'Agency Expenditures or Revenues'), which gives an actuals view; the glossary mentions variance to state budget."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.kansas.gov/budget-report/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 Governor's Budget Report (2 volumes, released 2026-01-14); Governor's Budget Amendment #1 (2026-02-05)",
+      "update_frequency": "Annual",
+      "notes": "Timeline: Governor's Budget Report mid-January; Budget Amendment early February; Legislature appropriates during the Jan-May session; Comparison Report posted after. Files: https://budget.kansas.gov/wp-content/uploads/FY2027_GBR_Vol1-01.14.2026.pdf and ..._Vol2-01.14.2026.pdf; director presentation PDF; GBA1-02.05.2026.pdf."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://kanview.ks.gov/PayRates/PayRates_Job.aspx",
+      "format": "Web search by job title and agency; CSV download via Data Download Center (Employee Compensation)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Download year list in MainContent_uxEmpYearList; FY2026 shown in search; pay rates before FY2015, gross and overtime pay from FY2015",
+      "update_frequency": "Annual",
+      "notes": "Download includes employee name, so the builder must aggregate by agency and job title and never display individuals. Some confidential positions excluded. Also https://kanview.ks.gov/PayRates/PayRates_Agency.aspx."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://kanview.ks.gov/EcoDev/EDHome.aspx",
+      "format": "Web (economic development incentives data, downloadable)",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "KanView lists economic development incentive recipients. General grants to organizations appear only inside vendor payments."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://supplier.sok.ks.gov/psp/sokfsprdsup/SUPPLIER/ERP/c/KS_SUPPLIER_MENU.KS_PROCR_CNTRCT.GBL",
+      "format": "PeopleSoft contract search with documents",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "Statewide and agency contracts by title, agency, supplier, dates. Not re-probed."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.ksrevenue.gov/",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "notes": "Property tax is mostly local; Kansas does levy a small statewide mill levy (education, building fund). Not probed."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://budget.kansas.gov/budget-report/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Capital improvements and debt service sections are in Governor's Budget Report Volume 2; debt tables scored as followed by Volcker Alliance. No CIP dataset found."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://kanview.ks.gov/Revenues/AcctCodeRevenues.aspx",
+      "format": "Web plus CSV download by agency and fiscal year",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "notes": "Revenue by account code, agency, function and fund. Kansas Department of Revenue monthly collections not probed."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://admin.ks.gov/browse/files/d2d39a0deef8464faaba21b8f4e69a24/download",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "FY2025 latest (auditor report 2025-11-26)",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000408209"
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://hub.kansasgis.org/",
+      "format": "GIS geoportal (DASC); KanView is the finance portal",
+      "machine_readable": true,
+      "reachable_from_workspace": "unknown",
+      "notes": "No general Socrata/CKAN portal. Finance data lives in KanView."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://kanview.ks.gov/",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "KanView expenditure and revenue views by account code, agency, function and fund; Division of the Budget population data page and director presentations."
+    }
+  },
+  "summary": "Kansas KanView offers CSV downloads of vendor payments (FY2011-FY2026) and pay by job title, all reachable, though budgets are PDF and downloads need a scripted ASP.NET form."
+}

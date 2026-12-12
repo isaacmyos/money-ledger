@@ -1,0 +1,116 @@
+{
+  "placeId": "23",
+  "name": "Maine",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://opencheckbook.maine.gov/index.html",
+      "format": "Open Checkbook search (Excel export per view) plus yearly Excel vendor files on Controller Data Share page",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Open Checkbook FY2009-FY2027 (data through 10/30/2026); Excel vendor files FY2015-FY2025",
+      "update_frequency": "Monthly (last updated 2026-11-12)",
+      "notes": "Data Share files are vendor-by-department-by-object annual totals, not individual payments. Verified fy2025_Vendor_data.xlsx (4.8 MB, one sheet per department code, columns: DEPT CODE, FY, FUND, DEPT NAME, NAME, ALIAS, ADDRESS1/2, CITY, ST, ZIP, OBJ, OBJECT NAME, AMOUNT); includes some individuals' names, so drop them. Payment-level detail only through the search UI.",
+      "file_urls": ["https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/fy2025_Vendor_data.xlsx", "https://www.maine.gov/osc/administration/data-share (index of all years)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://legislature.maine.gov/ofpr/total-state-budget-information/9304",
+      "format": "PDF (891 pages, Total Appropriations and Allocations, All Funds)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-2027 biennium (updated May 8, 2026)",
+      "update_frequency": "Biennial plus supplemental",
+      "notes": "Legislature's Office of Fiscal and Program Review posts the enacted totals; line detail inside the PDF. No spreadsheet found."
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.maine.gov/budget/home",
+      "format": "PDF/bill language",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Governor's 2026-2027 biennial and supplemental budgets and change packages; next biennial (2028-2029) is proposed in early 2027",
+      "update_frequency": "Biennial",
+      "notes": "The Governor submits the biennial budget in January of odd-numbered years (so about Jan 2027 for FY2028-29), followed by Appropriations Committee hearings and a vote before July 1."
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://www.maine.gov/osc/administration/data-share",
+      "format": "Excel, one file per calendar year",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2006-2025 (2025 file is non-legislative employees)",
+      "update_frequency": "Annual",
+      "notes": "Verified https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/2025EmployeeWageandBendata_NONLEG_bulkdownload.xlsx (1.9 MB, about 16,000 rows). Columns: Year, Company Number/Name (agency), name fields, Position Number, Job Title, Regular Wages, Stipend, Overtime, Dental, Health, Life, MainePERS, Paid FML. Names are present; aggregate by agency and job title, never show individuals. Open Checkbook also lists compensation by name."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://opencheckbook.maine.gov/index.html",
+      "format": "Within checkbook (object codes)",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "notes": "No standalone grants dataset; grants appear as payments under grant object codes. Federal awards via FAC single audit."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://www.maine.gov/dafs/bbm/procurementservices/reports/statewide-contracts",
+      "format": "Web lists and PDFs",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Statewide master agreements and RFP award packages; no searchable database of all agency contracts found."
+    },
+    "property_tax": {
+      "exists": "unknown",
+      "url": "https://www.maine.gov/revenue/",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "notes": "No general state property tax (local levies; state taxes the unorganized territory). Maine Revenue Services publishes municipal valuation and tax rate data; not probed."
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://legislature.maine.gov/ofpr/total-state-budget-information/9304",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Bond issues go to voters (referendum); debt is in the ACFR and Treasurer's reports. Not probed."
+    },
+    "revenue_detail": {
+      "exists": "unknown",
+      "url": "https://www.maine.gov/osc/",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "Controller monthly reports and the Revenue Forecasting Committee are expected sources; not verified. The Financial Data Warehouse (https://www.maine.gov/osc/erp-operations/financial-data-warehouse) is linked from Data Share."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/acfr2025financial.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2025-12-12)",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000407077. Some www.maine.gov/osc section paths returned 403 to curl; the files above returned 200."
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://mainegeolibrary-maine.hub.arcgis.com/",
+      "format": "ArcGIS Hub (Maine GeoLibrary)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "notes": "GIS-focused; no Socrata/CKAN finance portal. Finance data is via opencheckbook.maine.gov and the OSC Data Share page."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://opencheckbook.maine.gov/index.html",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Open Checkbook search tabs: organization, category, fund, transactions, name. Legislature's OFPR posts fiscal notes and budget tracking."
+    }
+  },
+  "summary": "Maine posts machine-readable Excel for annual vendor totals and employee wages by job title (2006-2025), all reachable, while the budget is PDF and payment-level detail is search-only."
+}

@@ -1,0 +1,117 @@
+{
+  "placeId": "21",
+  "name": "Kentucky",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://transparency.ky.gov/search/Pages/spendingsearch.aspx#/spending",
+      "format": "Angular search app on SharePoint; Export Records capped at 10,000 rows per search",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "years": "FY2019-FY2027",
+      "update_frequency": "Daily (latest payment dates 12/09/2026)",
+      "notes": "Line-item payments by vendor, date, cabinet, department, amount; executive and judicial branches including universities. No bulk file or documented API. The page loads, but the data comes from a SharePoint-hosted backend (SearchCenterProxy at secure.kentucky.gov); a builder would have to slice by day/agency under the 10k cap or inspect network calls in a browser."
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://osbd.ky.gov/Publications/Pages/Budget-Documents.aspx",
+      "format": "PDF (Budget in Brief, Operating Volume I 429 pages, Capital Volume II, enacted bills)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-2028 biennium (HB 500); archive for 2024-2026 at /Archives/Pages/Budget-Period-2024-2026.aspx",
+      "update_frequency": "Biennial",
+      "notes": "Born-digital PDFs. Example: https://osbd.ky.gov/Publications/Documents/Budget%20Documents/2026-2028%20Budget%20of%20the%20Commonwealth/2026-2028%20Budget%20of%20the%20Commonwealth%20-%20Volume%20I.pdf"
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://osbd.ky.gov/Publications/Pages/Budget-Documents.aspx",
+      "format": "PDF; legislative record page for HB 500",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-2028 Executive Budget Recommendation (done); next cycle 2028-2030 starts in the 2028 session",
+      "update_frequency": "Biennial (even-year sessions)",
+      "notes": "No proposal is pending in Dec 2026. Process: Governor presents the Executive Budget to the General Assembly in January of the even year, HB 500 passes by mid-April, effective July 1. Legislative record: https://apps.legislature.ky.gov/record/26rs/hb500.html"
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://transparency.ky.gov/search/Pages/SalarySearch.aspx#/salary",
+      "format": "Search app with advanced filters (title, branch, salary range); export not verified",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "Current",
+      "update_frequency": "Unknown",
+      "notes": "Executive, judicial and legislative branch agencies and public universities. Aggregation by title would require scraping or export in slices."
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://transparency.ky.gov/search/Pages/spendingsearch.aspx#/spending",
+      "format": "Within spending search",
+      "machine_readable": "partial",
+      "reachable_from_workspace": true,
+      "notes": "No separate grants dataset found; grants appear as payments in spending search."
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://transparency.ky.gov/search/Pages/contractsearch.aspx#/contract",
+      "format": "Search app",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "years": "All active contracts",
+      "update_frequency": "Nightly",
+      "notes": "Executive, judicial and participating constitutional officers; no exemption threshold."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://revenue.ky.gov/News/Publications/Pages/Annual-Reports.aspx",
+      "format": "Department of Revenue annual reports (PDF); transparency site also has a Property Search",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "notes": "Kentucky levies a state property tax rate. Not probed further. https://transparency.ky.gov/search/Pages/property_search.aspx is a state property listing, not tax rates."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://finance.ky.gov/office-of-the-controller/office-of-financial-management/Pages/debt-management.aspx",
+      "format": "Web and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "Capital Budget Volume II (PDF) from OSBD; debt management and monthly investment reports from Office of Financial Management. Not opened."
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://osbd.ky.gov/Publications/Pages/Special-Reports.aspx",
+      "format": "PDF (quarterly economic and revenue reports, tax analyses)",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "Linked from the transparency site's Financial Documents page: https://transparency.ky.gov/transparency/Pages/financial.aspx. Monthly receipts reports likely at the same site; not opened."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://finance.ky.gov/office-of-the-controller/office-of-statewide-accounting-services/financial-reporting-branch/ACFR/2025%20Commonwealth%20of%20Kentucky%20Annual%20Comprehensive%20Financial%20Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 latest (auditor report 2026-02-27); page: finance.ky.gov .../ACFR/Pages/annual-comprehensive-financial-reports.aspx",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000396391"
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://opengisdata.ky.gov/",
+      "format": "KyGovMaps ArcGIS open data (geospatial)",
+      "machine_readable": true,
+      "reachable_from_workspace": "unknown",
+      "notes": "data.ky.gov and opendata.ky.gov do not resolve. No general finance portal besides transparency.ky.gov."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://transparency.ky.gov/transparency/Pages/default.aspx",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Citizen Tax Calculator, Your Money, How the Budget is Made, budget maker; legislative HB 500 record with all amendments; LRC budget documents."
+    }
+  },
+  "summary": "Kentucky's daily-updated spending and salary searches are reachable, but exports are capped at 10,000 rows and budgets are PDF only, so nothing is cleanly bulk machine-readable."
+}

@@ -1,0 +1,119 @@
+{
+  "placeId": "24",
+  "name": "Maryland",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://opendata.maryland.gov/resource/7syw-q4cy.json",
+      "format": "Socrata dataset and SODA API (CSV/JSON)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2008-FY2027 (FY2027 year to date; max date 2027-01-01)",
+      "update_frequency": "Monthly (portal copy updated 2026-12-07)",
+      "notes": "State of Maryland Payments Data, 414,273 rows (about 20,000 per year). Fields: fiscal_year, agency_name, vendor_name, vendor_zip, amount, fiscal_period, date, category. These are vendor totals by agency/period (vendors paid $25,000 or more), not individual invoices. Excludes Judiciary, Legislature, University System of Maryland, Morgan State, St. Mary's College. Dataset title still says FY2008 to FY2024 but contains through FY2027. SODA query verified from the workspace.",
+      "dataset_ids": ["7syw-q4cy (payments)", "https://vendorpayments.maryland.gov/ (front end)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://opendata.maryland.gov/resource/yu65-jmmv.json",
+      "format": "Socrata dataset (also Open Operating Budget site https://operatingbudget.maryland.gov/)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2017-FY2027 (actuals through FY2025 and 2024 detail, FY2026 working, FY2027 Governor's Allowance type in the open dataset)",
+      "update_frequency": "Annual (rows updated 2026-08-10)",
+      "notes": "Maryland Operating Budget (current), about 742,000 rows. Fields: fiscal_year, agency_code/name, unit, program, subprogram, object, comptroller and agency subobject, fund_type_name, budget, type, category. Variants: 4mca-332u (CUR/CR higher education, 84k rows), gy87-e27x (by funding source, 26k rows), x8qy-486w (FTEs). Check the 'type' column per year (Actual, Working, Appropriation, Governors Allowance) before combining.",
+      "dataset_ids": ["yu65-jmmv", "4mca-332u", "gy87-e27x"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://dbm.maryland.gov/budget/Pages/operbudhome.aspx",
+      "format": "PDF books plus agency detail pages",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 proposed (Volumes I and II, Highlights, Supplemental Budgets No. 1 and 2); FY2028 proposal due January 2027",
+      "update_frequency": "Annual",
+      "notes": "Governor submits the budget to the General Assembly in January; legislature may only cut; session ends early April; DBM hearing testimony page exists. Files such as https://dbm.maryland.gov/budget/Documents/operbudget/2027/proposed/FY2027-Volume1.pdf. The Open Data 'Governors Allowance' rows give a machine-readable version of the proposal."
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://opendata.maryland.gov/resource/x8qy-486w.json",
+      "format": "Socrata (FTE counts by agency/unit/program)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2017-FY2027 (about 80,500 to 91,000 FTEs statewide)",
+      "update_frequency": "Annual",
+      "notes": "Headcount by program is machine-readable. Actual pay is not published as data; DBM posts the State Salary Plan (salary ranges by class, https://dbm.maryland.gov/employees/Pages/SalaryInformation.aspx). Operating budget object codes carry salary spend by program."
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://opendata.maryland.gov/resource/absk-avps.json",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "Grants FY2009-FY2025, loans FY2010-FY2025",
+      "update_frequency": "Annual (updated 2026-10-09)",
+      "notes": "State aid payments of $50,000 or more to profit and non-profit entities, 23,085 rows. Fields: grantor, grantee, zipcode, fiscalyear, amount, description, category, fiscalperiod, date, nonprofit. Also CDBG awards qubt-bv3h and county board of education spending disclosures t6vk-rvwe."
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://dbm.maryland.gov/contracts/Pages/contract-library/home.aspx",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "eMMA (statewide procurement) is behind a CAPTCHA browser check per the prior transparency check; DBM contract library covers DBM awards only. No open-data contracts dataset found in catalog searches."
+    },
+    "property_tax": {
+      "exists": "yes",
+      "url": "https://dat.maryland.gov/",
+      "format": "Unknown",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": "unknown",
+      "notes": "Maryland levies a state property tax (rate per $100 of assessment); counties levy theirs. Not probed. Open data has 'County Revenues By Source' (kdwv-2zym) for 2010 only."
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://dbm.maryland.gov/budget/Pages/capbudhome.aspx",
+      "format": "PDF (capital budget and five-year Capital Improvement Program)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "notes": "Debt affordability and bond ratings via State Treasurer and Capital Debt Affordability Committee (not probed). Local Government Infrastructure Financing FY2011-2025 dataset 4est-kgbm on open data."
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://www.marylandtaxes.gov/reports/",
+      "format": "Web/PDF reports",
+      "machine_readable": "unknown",
+      "reachable_from_workspace": true,
+      "notes": "Comptroller revenue reports and DBM Fiscal Digest (https://dbm.maryland.gov/budget/Pages/operbudget/Fiscal-Digest.aspx) and Tax Expenditure Reports; comptroller.maryland.gov did not resolve while marylandtaxes.gov did."
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/md/reports/financial/2025-acfr-accessible.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "years": "FY2025 latest (auditor report 2026-01-28)",
+      "update_frequency": "Annual",
+      "notes": "Single audit FAC: https://app.fac.gov/dissemination/summary/2025-06-GSAFAC-0000411359"
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://opendata.maryland.gov/",
+      "format": "Socrata",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "notes": "Catalog API works: https://opendata.maryland.gov/api/catalog/v1?q=<term>&only=datasets ; metadata at /api/views/<id>.json ; SODA at /resource/<id>.json."
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://operatingbudget.maryland.gov/",
+      "format": "Interactive Open Operating Budget and vendor payments sites; Managing for Results performance measures",
+      "machine_readable": false,
+      "reachable_from_workspace": "unknown",
+      "notes": "DBM FY2027 Managing for Results, Evidence-based Budgeting Report, Dept of Legislative Services (mgaleg.maryland.gov, reachable) budget analyses, Statement of Dedicated Special Funds."
+    }
+  },
+  "summary": "Maryland is the model of this group: Socrata datasets for payments, operating budget (FY2017-FY2027), grants and FTEs are all machine-readable and reachable, with only pay by title missing."
+}
