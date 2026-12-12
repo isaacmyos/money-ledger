@@ -75,7 +75,13 @@ function summary(p: PlaceScore, publish: boolean): string {
   return `<section class="block" aria-labelledby="tr-summary-title"><header class="block-head"><h2 class="block-title" id="tr-summary-title">By category</h2><p class="block-sub">${sub}</p></header><ul class="tr-cats">${rows}</ul></section>`;
 }
 
-function item(e: Evidence, points: number | null, data: TransparencyData, fips: string): string {
+function item(
+  e: Evidence,
+  points: number | null,
+  data: TransparencyData,
+  fips: string,
+  auditNote?: string,
+): string {
   const c = criterion(e.criterion);
   const audit = e.criterion === 11 ? latestStateAudit(data.fac, fips) : undefined;
   const unknown = e.value === "unknown";
@@ -92,6 +98,11 @@ function item(e: Evidence, points: number | null, data: TransparencyData, fips: 
             : "Older than our own checks; we haven't checked the state's own pages for this yet."
       }</span></p>`
     : "";
+  // Shown unless the criterion's own note already says whose audit it is.
+  const partial =
+    e.criterion === 11 && auditNote !== undefined && !/\bfile (their own|separate)\b/.test(e.note)
+      ? `<p class="tr-flag">${icon("info", "icon")}<span>${esc(auditNote)}</span></p>`
+      : "";
   const stamp =
     e.flags?.includes("updated-stamp") === true
       ? `<p class="tr-flag">${icon("info", "icon")}<span>Counted from a "last updated" date or stated schedule; the page didn't show the latest date the data covers.</span></p>`
@@ -117,7 +128,7 @@ function item(e: Evidence, points: number | null, data: TransparencyData, fips: 
       : `<p class="tr-item-receipt">${when === "" ? receipt.replace(/<span aria-hidden="true"> · <\/span>$/, "") : `${receipt}${when}`}</p>`;
   return `<li class="${cx("tr-item", unknown && "tr-item--unknown")}">
 <div class="tr-item-head"><h3 class="tr-item-title">${esc(c.name)}</h3><p class="tr-item-value"><strong>${esc(valueWords(e, audit))}</strong>${pointsHtml}</p></div>
-<p class="tr-item-note">${noteHtml(e.note)}</p>${stale}${stamp}
+<p class="tr-item-note">${noteHtml(e.note)}</p>${stale}${partial}${stamp}
 ${foot}
 </li>`;
 }
@@ -129,6 +140,8 @@ export function renderTransparencyState(
   evidence: readonly Evidence[],
   /** The state's findings page, when it has audits there. */
   findingsHref?: string,
+  /** The findings note, when the state's single audit is one department's (Hawaii). */
+  auditNote?: string,
 ): string {
   const name = file.place.name;
   const points = new Map(p.criteria.map((c) => [c.criterion, c.points]));
@@ -137,7 +150,7 @@ export function renderTransparencyState(
     const items = c.criteria
       .map((n) => evidence[n - 1])
       .filter((e): e is Evidence => e !== undefined)
-      .map((e) => item(e, points.get(e.criterion) ?? null, t, file.place.id))
+      .map((e) => item(e, points.get(e.criterion) ?? null, t, file.place.id, auditNote))
       .join("\n");
     const intro =
       cat === undefined || cat.known === 0

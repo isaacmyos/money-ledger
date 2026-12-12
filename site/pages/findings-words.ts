@@ -126,7 +126,7 @@ export function auditSentence(
   // One department's audit (Hawaii's departments file their own) isn't the state government's:
   // it is "this single audit", and the file's note says whose (review states-a, Hawaii).
   const opening = partOfGovernment(file, audit)
-    ? `In this ${t("single-audit", "single audit")}, of federal programs for ${period.short}${both}`
+    ? `In this ${t("single-audit", "single audit")} for ${period.short}${both}`
     : `In ${whose(file)} ${t("single-audit", "single audit")} of its federal programs for ${period.short}${both}`;
   if (c.findings === 0) return `${opening} the auditor reported no ${t("finding", "findings")}.`;
   const reported = `${opening} the auditor reported ${c.findings.toLocaleString("en-US")} ${t("finding", c.findings === 1 ? "finding" : "findings")}`;

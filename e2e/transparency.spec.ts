@@ -86,8 +86,8 @@ test.describe("transparency numbers equal the data files", () => {
       // "Could answer", never "found evidence for": a No is an answer, not a gap (QA states-c 3).
       expect(lede).toContain(
         wa?.known === 16
-          ? "We could answer all 16 criteria"
-          : `We could answer ${String(wa?.known)} of the 16 criteria`,
+          ? "We could check all 16 criteria"
+          : `We could check ${String(wa?.known)} of the 16 criteria`,
       );
       expect(lede).not.toContain("evidence for");
       await expect(page.locator("main")).not.toContainText(/of 100|ranked/);

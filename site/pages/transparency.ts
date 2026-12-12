@@ -20,7 +20,7 @@ import { date, fiscalYear } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { NATIONAL_PATH } from "./findings-card.ts";
-import { findingsPath } from "./findings-words.ts";
+import { findingsPath, partOfGovernment } from "./findings-words.ts";
 import { cities, states, type SiteData } from "./data.ts";
 import type { RenderedPage } from "./place.ts";
 import type { TransparencyData } from "./transparency-data.ts";
@@ -396,12 +396,22 @@ export function renderTransparency(data: SiteData, t: TransparencyData): Rendere
       const file = byFips.get(p.fips);
       const evidence = t.evidence.get(p.fips);
       if (file === undefined || evidence === undefined) return [];
-      const audits = data.findings.byPlace.get(file.place.id)?.audits.length ?? 0;
+      const placeFindings = data.findings.byPlace.get(file.place.id);
+      const audits = placeFindings?.audits.length ?? 0;
       const findings = audits === 0 ? undefined : `/${findingsPath(file.place.slug)}/`;
+      // When the audit is one department's (Hawaii), criterion 11 says so with the findings note.
+      const latest = placeFindings?.audits[0];
+      const auditNote =
+        placeFindings !== undefined &&
+        latest !== undefined &&
+        placeFindings.note !== null &&
+        partOfGovernment(placeFindings, latest)
+          ? placeFindings.note
+          : undefined;
       return [
         {
           path: statePath(file),
-          html: renderTransparencyState(t, file, p, evidence, findings),
+          html: renderTransparencyState(t, file, p, evidence, findings, auditNote),
         },
       ];
     }),
