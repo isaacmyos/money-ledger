@@ -22,6 +22,8 @@ export interface CompareYear {
   year: number;
   /** "fiscal 2024" */
   label: string;
+  /** The months it covers: "July 2023 to June 2024". */
+  period: string;
   population: number | null;
   total: Lite;
   functions: Record<SpendingFunction, Lite>;
@@ -69,13 +71,19 @@ export function amountOf(l: Lite): Amount {
       : { kind: "outside_basis" };
 }
 
-function year(record: FinanceRecord, people: number | null, label: string): CompareYear {
+function year(
+  record: FinanceRecord,
+  people: number | null,
+  label: string,
+  period: string,
+): CompareYear {
   const functions = Object.fromEntries(
     SPENDING_FUNCTIONS.map((f) => [f, lite(record.spending.byFunction[f])]),
   ) as Record<SpendingFunction, Lite>;
   return {
     year: record.fiscalYear,
     label,
+    period,
     population: people,
     total: lite(record.spending.total),
     functions,
@@ -87,6 +95,9 @@ function year(record: FinanceRecord, people: number | null, label: string): Comp
   };
 }
 
+/** "fiscal 2024, July 2023 to June 2024" -> "July 2023 to June 2024". */
+const months = (long: string): string => long.replace(/^fiscal\s\d{4}, /, "");
+
 export function compareData(data: SiteData): CompareData {
   const used = new Set<string>();
   const places = states(data).map((file) => {
@@ -96,7 +107,12 @@ export function compareData(data: SiteData): CompareData {
         .filter((r) => r.spending.total.kind === "value")
         .slice(-YEARS_KEPT)
         .map((r) =>
-          year(r, population(file, r.fiscalYear), fiscalYear(r.fiscalYear, file.place.fiscalYear)),
+          year(
+            r,
+            population(file, r.fiscalYear),
+            fiscalYear(r.fiscalYear, file.place.fiscalYear),
+            months(fiscalYear(r.fiscalYear, file.place.fiscalYear, "long")),
+          ),
         );
       if (kept.length === 0) continue;
       for (const y of kept)

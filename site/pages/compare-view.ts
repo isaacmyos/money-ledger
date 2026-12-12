@@ -90,6 +90,8 @@ const NOTE: Record<CompareScope, string> = {
     "State governments only. A state that pays for services that cities, counties or school districts pay for elsewhere will look higher here, and its local governments lower. The state-and-local view counts every level together.",
 };
 
+const capitalize = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+
 export interface CompareLinks {
   /** Where the other scope of the same pick lives. */
   scopeHref: (scope: CompareScope) => string;
@@ -241,8 +243,17 @@ export function renderComparison(
     ...popIds.map((id) => chipFor(id, `Population, July 1, ${shared.year}`)),
   ].join("");
 
+  const periods = new Set(records.map((y) => y.period));
+  const when =
+    periods.size === 1
+      ? `${capitalize(label)} is ${records[0]?.period ?? ""} for every state shown.`
+      : `${capitalize(label)} covers different months in each state: ${places
+          .map((p, i) => `${p.name}, ${records[i]?.period ?? ""}`)
+          .join("; ")}.`;
+
   return `${switcher}
 <div class="compare-body">
+<p class="block-note">${icon("info", "icon")}<span>${esc(when.replace(/\u00a0/g, " "))}</span></p>
 ${total}
 <section class="block" aria-labelledby="by-function-title"><header class="block-head"><h2 class="block-title" id="by-function-title">By function</h2><p class="block-sub">Largest first. Tap a number for its exact value and source.</p></header>
 <div class="grid-2">${byFunction}</div>

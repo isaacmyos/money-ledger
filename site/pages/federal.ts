@@ -98,7 +98,7 @@ function firstScreen(
         : `It took in ${money(inn, { words: true })}, a surplus of ${money(gap, { words: true })}.`;
   const before = previous === undefined ? null : value(previous.spending.total);
   const header = answerHeader({
-    context: "United States · Federal government",
+    context: `United States · Federal government · ${fiscalYear(latest.fiscalYear, FY, "long").replace(/^f/, "F")}`,
     sentence,
     lede,
     display: show(latest.spending.total),

@@ -146,6 +146,25 @@ describe("missing is never zero", () => {
   });
 });
 
+describe("fiscal years", () => {
+  const plain = (path: string) => text(page(path)).replace(/\u00a0/g, " ");
+
+  it("are named with their months on the first screen (review I8)", () => {
+    expect(plain("tx")).toContain(
+      "Texas · State government · Fiscal 2024, September 2023 to August 2024",
+    );
+    expect(plain("ny")).toContain("Fiscal 2024, April 2023 to March 2024");
+    expect(plain("mn/minneapolis")).toContain("Fiscal 2023, January to December 2023");
+    expect(plain("federal")).toContain("Fiscal 2026, October 2025 to September 2026");
+  });
+
+  it("say when the states compared end their years in different months", () => {
+    expect(plain("compare/nj-ny")).toContain(
+      "Fiscal 2024 covers different months in each state: New Jersey, July 2023 to June 2024; New York, April 2023 to March 2024.",
+    );
+  });
+});
+
 describe("debt", () => {
   it("says city debt includes utility debt, which spending leaves out (review I4)", () => {
     for (const f of data.places.filter((p) => p.place.kind === "city")) {
@@ -188,6 +207,7 @@ describe("compare", () => {
   const year = (over: Partial<CompareYear>): CompareYear => ({
     year: 2024,
     label: "fiscal 2024",
+    period: "July 2023 to June 2024",
     population: 1000,
     total: 10_000_000,
     functions: Object.fromEntries(

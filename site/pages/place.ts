@@ -300,7 +300,7 @@ function firstScreen(c: Context): string {
     chip(c.data, c.latest, "population", `Population, ${c.fy}`, "population"),
   )}${dataStamp({ through: c.fy, updated: c.data.updated, href: "/corrections/" })}`;
   const header = answerHeader({
-    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short}`,
+    context: `${c.file.place.kind === "city" ? cityContext(c) : c.name} · ${soleGovernment(c.file) ? "District government" : SCOPE_LABELS[c.scope].short} · ${capital(fyOf(c, c.latest.fiscalYear, "long"))}`,
     sentence: sentence(c),
     lede: lede(c),
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
