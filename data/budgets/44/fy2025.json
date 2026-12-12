@@ -20,6 +20,18 @@
       "sourceId": "budgets-44-sfo-budget-as-enacted-fy2025"
     },
     {
+      "id": "sfo-governors-budget-analysis-fy2025",
+      "title": "Senate Fiscal Office Report, Governor's FY2025 and FY2024 Supplemental Budget, Budget Analysis",
+      "publisher": "Rhode Island Senate Fiscal Office (Senate Committee on Finance)",
+      "url": "https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2025%20SFO%20Governor%27s%20Budget%20Analysis.pdf",
+      "format": "pdf",
+      "sha256": "3f32b1cb936bdafb0195e372f28e483997dc8c034324949f88b1d5eb89d8d6a9",
+      "bytes": 7548451,
+      "retrieved": "2026-12-12",
+      "pages": 544,
+      "sourceId": "budgets-44-sfo-governors-budget-analysis-fy2025"
+    },
+    {
       "id": "hfas-budget-as-enacted-fy2025",
       "title": "House Fiscal Advisory Staff, Budget as Enacted, Fiscal Year 2025",
       "publisher": "Rhode Island House Fiscal Advisory Staff (House Committee on Finance)",
@@ -110,6 +122,1182 @@
     }
   ],
   "snapshots": [
+    {
+      "id": "fy2025-proposed",
+      "fiscalYear": 2025,
+      "stage": "proposed",
+      "stageLabel": "Governor's proposal, as presented in the Senate Fiscal Office's Governor's Budget Analysis",
+      "role": "budget_year",
+      "columnLabel": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from all funds as the Senate Fiscal Office's summary table prints them: general revenues, federal funds, restricted receipts and other funds (including Rhode Island Capital Plan funds, the employment security and temporary disability insurance trust funds, the public higher education institutions' own funds and transportation funds), by agency, as appropriated in Article 1 of the budget act.",
+          "value": {
+            "amount": 13676054368,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2025",
+              "page": 530,
+              "pageLabel": "printed page 528",
+              "table": "ALL FUND EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from general revenues (Rhode Island's general fund) by agency, as the Senate Fiscal Office's summary table prints them.",
+          "value": {
+            "amount": 5500088983,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2025",
+              "page": 531,
+              "pageLabel": "printed page 529",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ri-general-revenues",
+          "basis": "Budgeted revenue estimate: total general revenues for the year on which the budget is built, the Revenue Estimating Conference's consensus estimate with the revenue changes in the budget (the Governor's proposals in the Governor's budget; those the Assembly enacted in the enacted budget). An estimate, not actual collections.",
+          "value": {
+            "amount": 5475253452,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2025",
+              "page": 529,
+              "pageLabel": "printed page 527",
+              "table": "GENERAL REVENUE SURPLUS",
+              "row": "Total Revenues",
+              "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE SURPLUS: FY2025 Governor"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "ALL FUND EXPENDITURES",
+          "total": {
+            "amount": 13676054368,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2025",
+              "page": 530,
+              "pageLabel": "printed page 528",
+              "table": "ALL FUND EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 519398065,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 39644775,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 68652163,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Department of Housing",
+              "amount": 36035416,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Housing",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 594346262,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 832465599,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 55789931,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "General Assembly",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1447015,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 18280239,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 22886874,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 5156957,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2299337,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 8471265,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2505726,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 14451272,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Public Utilities Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 3968779983,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 361735263,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 342181505,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Health",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 797155718,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 706308616,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1680507,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 914184,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1641426,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 981608,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1961849047,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 1471790624,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 3976337,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1593911,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 3727660,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 45456627,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 328179090,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 147898237,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 101453180,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 36678483,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 185051911,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 15920594,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 146372168,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 6176963,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 816719830,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 530,
+                "pageLabel": "printed page 528",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Transportation",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, ALL FUND EXPENDITURES: FY2025 Governor"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "GENERAL REVENUE EXPENDITURES",
+          "total": {
+            "amount": 5500088983,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2025",
+              "page": 531,
+              "pageLabel": "printed page 529",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 227870824,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 24517764,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 38255983,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Department of Housing",
+              "amount": 9840596,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Housing",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 17990653,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 399021730,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 53358280,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "General Assembly",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1447015,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 12112241,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 3915333,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 5156957,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2299337,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 8471265,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2055616,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 1408896492,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 235873200,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 37353947,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Health",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 142005719,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 321342155,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1528968,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 782651,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1641426,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 981608,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1563472718,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 311989386,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 2395211,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1180419,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 1898100,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 35103418,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 293746087,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 124266261,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 3106655,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 7165529,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 122424040,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 15835559,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 57178456,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 3607384,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2025",
+                "page": 531,
+                "pageLabel": "printed page 529",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2025 and FY2024 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2025 Governor"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's budget as introduced (2024-H 7225), as the Senate Fiscal Office's analysis of the Governor's budget prints it (summary tables, column \"FY2025 Governor\"; the reader requires each row's figure less its prior enacted figure to equal the printed change). The Governor's own budget documents (omb.ri.gov) refuse automated requests (HTTP 403, a Cloudflare challenge). Amendments the Governor requested later in the session (Governor's Budget Amendments) are not included.",
+        "FTE positions are not recorded: the book's personnel table prints no grand total, so its lines cannot be checked against one.",
+        "Budgeted revenue estimate: the revenues for the year in the GENERAL REVENUE SURPLUS (column \"FY2025 Governor\"), total only. The Senate Fiscal Office prints the Governor's revenue by source only in millions."
+      ]
+    },
     {
       "id": "fy2025-adopted",
       "fiscalYear": 2025,
@@ -2192,6 +3380,41 @@
   ],
   "checks": [
     {
+      "id": "sum-fy2025-proposed-all-funds-by-agency",
+      "description": "fy2025-proposed: the 39 lines of \"ALL FUND EXPENDITURES\" add up to its stated total of 13,676,054,368 (within the book's rounding, 20)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-all-funds-by-agency",
+      "description": "fy2025-proposed: the total of \"ALL FUND EXPENDITURES\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-general-revenue-by-agency",
+      "description": "fy2025-proposed: the 37 lines of \"GENERAL REVENUE EXPENDITURES\" add up to its stated total of 5,500,088,983 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-general-revenue-by-agency",
+      "description": "fy2025-proposed: the total of \"GENERAL REVENUE EXPENDITURES\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-spending",
+      "description": "fy2025-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-proposed",
+      "description": "fy2025-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-proposed",
+      "description": "fy2025-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
       "id": "sum-fy2025-adopted-all-funds-by-agency",
       "description": "fy2025-adopted: the 39 lines of \"ALL FUNDS EXPENDITURES\" add up to its stated total of 13,963,224,540 (within the book's rounding, 20)",
       "passed": true
@@ -2264,7 +3487,6 @@
   ],
   "notes": [
     "Rhode Island enacts one annual budget. Each snapshot's stage comes from the book's edition (its cover): the Senate Fiscal Office's analysis of the Governor's budget is the proposal, its Budget as Enacted the adopted budget.",
-    "The Governor's proposal is printed in the Senate Fiscal Office's analysis of the Governor's budget under the column \"FY2025 Governor\", which names no stage; it is recorded once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved. The Governor's own documents (omb.ri.gov) refuse automated requests.",
     "Dates: the House Fiscal Advisory Staff's Budget as Enacted states the bill's introduction, the House Finance Committee's recommendation, both chambers' passage and the Governor's action."
   ]
 }

@@ -18,10 +18,1797 @@
       "retrieved": "2026-12-12",
       "pages": 490,
       "sourceId": "budgets-44-sfo-budget-as-enacted-fy2023"
+    },
+    {
+      "id": "sfo-governors-budget-analysis-fy2023",
+      "title": "Senate Fiscal Office Report, Governor's FY2023 and FY2022 Supplemental Budget, Budget Analysis",
+      "publisher": "Rhode Island Senate Fiscal Office (Senate Committee on Finance)",
+      "url": "https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2023%20SFO%20Governor%27s%20Budget%20Analysis.pdf",
+      "format": "pdf",
+      "sha256": "9d8f837be51372fe3a869dd67df680106f34920e16b003228466d0fbc6e221bf",
+      "bytes": 10731781,
+      "retrieved": "2026-12-12",
+      "pages": 564,
+      "sourceId": "budgets-44-sfo-governors-budget-analysis-fy2023"
     }
   ],
   "events": [],
   "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Governor's proposal, as presented in the Senate Fiscal Office's Governor's Budget Analysis",
+      "role": "budget_year",
+      "columnLabel": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from all funds as the Senate Fiscal Office's summary table prints them: general revenues, federal funds, restricted receipts and other funds (including Rhode Island Capital Plan funds, the employment security and temporary disability insurance trust funds, the public higher education institutions' own funds and transportation funds), by agency, as appropriated in Article 1 of the budget act.",
+          "value": {
+            "amount": 12825015028,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 554,
+              "pageLabel": "printed page 548",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from general revenues (Rhode Island's general fund) by agency, as the Senate Fiscal Office's summary table prints them.",
+          "value": {
+            "amount": 4731312148,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 555,
+              "pageLabel": "printed page 549",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+            }
+          }
+        },
+        {
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "basisKey": "ri-fte-cap",
+          "basis": "Full-time equivalent positions by agency as the Senate Fiscal Office's personnel table prints them: the caps Article 1 of the budget act sets, not filled positions; including the public higher education institutions' positions supported by sponsored research.",
+          "value": {
+            "amount": 15416.5,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 556,
+              "pageLabel": "printed page 550",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ri-general-revenues",
+          "basis": "Budgeted revenue estimate: total general revenues for the year on which the budget is built, the Revenue Estimating Conference's consensus estimate with the revenue changes in the budget (the Governor's proposals in the Governor's budget; those the Assembly enacted in the enacted budget). An estimate, not actual collections.",
+          "value": {
+            "amount": 4750363927,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 553,
+              "pageLabel": "printed page 547",
+              "table": "GENERAL REVENUE BUDGET SURPLUS",
+              "row": "Total Revenues",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE BUDGET SURPLUS: FY2023 Governor"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "ALL FUNDS EXPENDITURES",
+          "total": {
+            "amount": 12825015028,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 554,
+              "pageLabel": "printed page 548",
+              "table": "ALL FUNDS EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 674988778,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Administration",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 38501342,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Business Regulation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 271935471,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 557968915,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Labor and Training",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 876904002,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Revenue",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 50462193,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Legislature",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 1353568,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Lieutenant Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 14063777,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 49400452,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "General Treasurer",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 6126861,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 2029145,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Ethics Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 7152280,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 2041315,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Commission for Human Rights",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 13419765,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Utilities Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 3285316761,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of Health and Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 295470910,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Children, Youth, and Families",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 372988689,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Health",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 882471321,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 596462607,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "BHDDH",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Commission on Disabilities",
+              "amount": 1604382,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Commission on Disabilities",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Deaf & Hard of Hearing",
+              "amount": 816876,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Deaf & Hard of Hearing",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1160468,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 973329,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1896274154,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 1309209443,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 4058765,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Council on the Arts",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 1536396,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Atomic Energy Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation",
+              "amount": 2912736,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Historical Preservation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 40503027,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Attorney General",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 250656965,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Corrections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 140314039,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 46997278,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management Agency",
+              "amount": 37111828,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Emergency Management Agency",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 161809686,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Safety",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 14634150,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Public Defender",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 123577644,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Environmental Management",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management",
+              "amount": 7407579,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Coastal Resources Management",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation",
+              "amount": 784398131,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 554,
+                "pageLabel": "printed page 548",
+                "table": "ALL FUNDS EXPENDITURES",
+                "row": "Transportation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, ALL FUNDS EXPENDITURES: FY2023 Governor"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "GENERAL REVENUE EXPENDITURES",
+          "total": {
+            "amount": 4731312148,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 555,
+              "pageLabel": "printed page 549",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 224631464,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Administration",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 22949009,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Business Regulation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 38133622,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 16357270,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Labor and Training",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 300382840,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Revenue",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 48542952,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Legislature",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 1353568,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Lieutenant Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 11727015,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 3558632,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "General Treasurer",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 6126861,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 2029145,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Ethics Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 7152280,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 1632904,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Commission for Human Rights",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 1163179267,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Health and Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 200369523,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Children, Youth, and Families",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 32752820,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Health",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 127939433,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 305683880,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "BHDDH",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1141489,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Governor's Commission on the Deaf",
+              "amount": 716876,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on the Deaf",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 1152930,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 738882,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1372667896,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 263669406,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Higher Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 2134088,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Council on the Arts",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 1146763,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Atomic Energy Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation & Heritage Comm.",
+              "amount": 1572452,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Historical Preservation & Heritage Comm.",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 32301963,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Attorney General",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 234393527,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Corrections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 115267766,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 3145133,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management Agency",
+              "amount": 4038154,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Emergency Management Agency",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 113379333,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Safety",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 14568485,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Public Defender",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 51597245,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Environmental Management",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 3177275,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 555,
+                "pageLabel": "printed page 549",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2023 Governor"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fte-positions-by-agency",
+          "measure": "authorized_positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-fte-cap",
+          "precision": 0.1,
+          "title": "PERSONNEL",
+          "total": {
+            "amount": 15416.5,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2023",
+              "page": 556,
+              "pageLabel": "printed page 550",
+              "table": "PERSONNEL",
+              "row": "Grand Total",
+              "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Administration",
+              "amount": 660.7,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Administration",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Business Regulation",
+              "amount": 176,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Business Regulation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 21,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Labor and Training",
+              "amount": 461.7,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Labor and Training",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue",
+              "amount": 575.5,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Revenue",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Legislature",
+              "amount": 298.5,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Legislature",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Lieutenant Governor",
+              "amount": 8,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Lieutenant Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 59,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Secretary of State",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "General Treasurer",
+              "amount": 90,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "General Treasurer",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 13,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Board of Elections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Ethics Commission",
+              "amount": 12,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Ethics Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 45,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Commission for Human Rights",
+              "amount": 14,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Commission for Human Rights",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 54,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Public Utilities Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Office of Health and Human Services",
+              "amount": 200,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Office of Health and Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Children, Youth, and Families",
+              "amount": 702.5,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Children, Youth, and Families",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Health",
+              "amount": 535.4,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Health",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services",
+              "amount": 1047,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Human Services",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "BHDDH",
+              "amount": 1201.4,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "BHDDH",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 10,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Governor's Commission on the Deaf",
+              "amount": 4,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on the Deaf",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 4,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 6,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 328.1,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "public-higher-education",
+              "name": "Public Higher Education",
+              "original": "Public Higher Education",
+              "amount": 3866.5,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Public Higher Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Council on the Arts",
+              "amount": 9.6,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Council on the Arts",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Atomic Energy Commission",
+              "amount": 8.6,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Atomic Energy Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 15.6,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Attorney General",
+              "amount": 249.1,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Attorney General",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections",
+              "amount": 1427,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Corrections",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 733.3,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Judiciary",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 93,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Military Staff",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Emergency Management",
+              "amount": 33,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Emergency Management",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety",
+              "amount": 635.2,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Public Safety",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Public Defender",
+              "amount": 99,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Public Defender",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Environmental Management",
+              "amount": 410,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Environmental Management",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 31,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation",
+              "amount": 755,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Transportation",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "office-of-higher-education-sponsored-research",
+              "name": "Office of Higher Education (sponsored research)",
+              "original": "Office of Higher Education",
+              "amount": 1,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "Office of Higher Education",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "community-college-of-rhode-island-sponsored-research",
+              "name": "Community College of Rhode Island (sponsored research)",
+              "original": "CCRI",
+              "amount": 89,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "CCRI",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-college-sponsored-research",
+              "name": "Rhode Island College (sponsored research)",
+              "original": "RIC",
+              "amount": 76,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "RIC",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            },
+            {
+              "key": "university-of-rhode-island-sponsored-research",
+              "name": "University of Rhode Island (sponsored research)",
+              "original": "URI",
+              "amount": 357.8,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2023",
+                "page": 556,
+                "pageLabel": "printed page 550",
+                "table": "PERSONNEL",
+                "row": "URI",
+                "column": "Governor's FY2023 and FY2022 Supplemental Budget, PERSONNEL: FY2023 Governor"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's budget as introduced (2022-H 7123), as the Senate Fiscal Office's analysis of the Governor's budget prints it (summary tables, column \"FY2023 Governor\"; the reader requires each row's figure less its prior enacted figure to equal the printed change). The Governor's own budget documents (omb.ri.gov) refuse automated requests (HTTP 403, a Cloudflare challenge). Amendments the Governor requested later in the session (Governor's Budget Amendments) are not included.",
+        "FTE positions are the caps the budget act sets (\"Authorized positions (cap)\"), not filled positions; the table includes the public higher education institutions' positions supported by sponsored research.",
+        "Budgeted revenue estimate: the revenues for the year in the GENERAL REVENUE BUDGET SURPLUS (column \"FY2023 Governor\"), total only. The Senate Fiscal Office prints the Governor's revenue by source only in millions."
+      ]
+    },
     {
       "id": "fy2023-adopted",
       "fiscalYear": 2023,
@@ -1801,6 +3588,51 @@
   ],
   "checks": [
     {
+      "id": "sum-fy2023-proposed-all-funds-by-agency",
+      "description": "fy2023-proposed: the 38 lines of \"ALL FUNDS EXPENDITURES\" add up to its stated total of 12,825,015,028 (within the book's rounding, 19.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-all-funds-by-agency",
+      "description": "fy2023-proposed: the total of \"ALL FUNDS EXPENDITURES\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-revenue-by-agency",
+      "description": "fy2023-proposed: the 36 lines of \"GENERAL REVENUE EXPENDITURES\" add up to its stated total of 4,731,312,148 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-revenue-by-agency",
+      "description": "fy2023-proposed: the total of \"GENERAL REVENUE EXPENDITURES\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-fte-positions-by-agency",
+      "description": "fy2023-proposed: the 42 lines of \"PERSONNEL\" add up to its stated total of 15,416.5 (within the book's rounding, 2.15)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-fte-positions-by-agency",
+      "description": "fy2023-proposed: the total of \"PERSONNEL\" equals the snapshot's authorized_positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
       "id": "sum-fy2023-adopted-all-funds-by-agency",
       "description": "fy2023-adopted: the 38 lines of \"ALL FUNDS EXPENDITURES\" add up to its stated total of 13,602,454,626 (within the book's rounding, 19.5)",
       "passed": true
@@ -1868,7 +3700,6 @@
   ],
   "notes": [
     "Rhode Island enacts one annual budget. Each snapshot's stage comes from the book's edition (its cover): the Senate Fiscal Office's analysis of the Governor's budget is the proposal, its Budget as Enacted the adopted budget.",
-    "The Governor's proposal is printed in the Senate Fiscal Office's analysis of the Governor's budget under the column \"FY2023 Governor\", which names no stage; it is recorded once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved. The Governor's own documents (omb.ri.gov) refuse automated requests.",
     "Dates: none recorded; no dated source for this year's proposal, legislative steps or signing was read (the House Fiscal Advisory Staff's statement of dates is in its Budget as Enacted, not posted for this year)."
   ]
 }

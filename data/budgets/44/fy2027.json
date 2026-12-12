@@ -20,6 +20,18 @@
       "sourceId": "budgets-44-sfo-budget-as-enacted-fy2027"
     },
     {
+      "id": "sfo-governors-budget-analysis-fy2027",
+      "title": "Senate Fiscal Office Report, Governor's FY2027 and FY2026 Supplemental Budget, Budget Analysis",
+      "publisher": "Rhode Island Senate Fiscal Office (Senate Committee on Finance)",
+      "url": "https://rilegislature.gov/sfiscal/Budget%20Analyses/FY2027%20SFO%20Governor%27s%20Budget%20Analysis.pdf",
+      "format": "pdf",
+      "sha256": "d7dee3c861c5f54938db9e1beb1a8f66cf161fa24888ea9899c681d820028fb2",
+      "bytes": 7877788,
+      "retrieved": "2026-12-12",
+      "pages": 590,
+      "sourceId": "budgets-44-sfo-governors-budget-analysis-fy2027"
+    },
+    {
       "id": "hfas-budget-as-enacted-fy2027",
       "title": "House Fiscal Advisory Staff, Budget as Enacted, Fiscal Year 2027",
       "publisher": "Rhode Island House Fiscal Advisory Staff (House Committee on Finance)",
@@ -110,6 +122,1294 @@
     }
   ],
   "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Governor's proposal, as presented in the Senate Fiscal Office's Governor's Budget Analysis",
+      "role": "budget_year",
+      "columnLabel": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from all funds as the Senate Fiscal Office's summary table prints them: general revenues, federal funds, restricted receipts and other funds (including Rhode Island Capital Plan funds, the employment security and temporary disability insurance trust funds, the public higher education institutions' own funds and transportation funds), by agency, as appropriated in Article 1 of the budget act.",
+          "value": {
+            "amount": 14859022660,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2027",
+              "page": 578,
+              "pageLabel": "printed page 576",
+              "table": "ALL FUND EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "ri-budget",
+          "basis": "Expenditures from general revenues (Rhode Island's general fund) by agency, as the Senate Fiscal Office's summary table prints them.",
+          "value": {
+            "amount": 5954722537,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2027",
+              "page": 579,
+              "pageLabel": "printed page 577",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "ri-general-revenues",
+          "basis": "Budgeted revenue estimate: total general revenues for the year on which the budget is built, the Revenue Estimating Conference's consensus estimate with the revenue changes in the budget (the Governor's proposals in the Governor's budget; those the Assembly enacted in the enacted budget). An estimate, not actual collections.",
+          "value": {
+            "amount": 6043486806,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2027",
+              "page": 577,
+              "pageLabel": "printed page 575",
+              "table": "GENERAL REVENUE SURPLUS STATEMENT",
+              "row": "Total Revenues",
+              "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE SURPLUS STATEMENT: FY2027 Governor"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-agency",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "ALL FUND EXPENDITURES",
+          "total": {
+            "amount": 14859022660,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2027",
+              "page": 578,
+              "pageLabel": "printed page 576",
+              "table": "ALL FUND EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 410362416,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-energy-resources",
+              "name": "Office of Energy Resources",
+              "original": "Office of Energy Resources",
+              "amount": 86655825,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Energy Resources",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 35868911,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-cannabis-control-commission",
+              "name": "Rhode Island Cannabis Control Commission",
+              "original": "Rhode Island Cannabis Control Commission",
+              "amount": 7964425,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Cannabis Control Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 54812983,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Executive Office of Housing",
+              "amount": 52363302,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Executive Office of Housing",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 693131740,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 857291680,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 64066257,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "General Assembly",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1574369,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 16259559,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 26318147,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 9147157,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2556898,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 9630312,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2801879,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "public-utilities-commission",
+              "name": "Public Utilities Commission",
+              "original": "Public Utilities Commission",
+              "amount": 16017352,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Public Utilities Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 4408951714,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 405887233,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 277471021,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Health",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 755707755,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 800099703,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 954081,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1829581,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 2405487,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 1111709,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 2007385663,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-postsecondary-commissioner",
+              "name": "Office of the Postsecondary Commissioner",
+              "original": "Office of the Postsecondary Commissioner",
+              "amount": 57022951,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of the Postsecondary Commissioner",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "university-of-rhode-island",
+              "name": "University of Rhode Island",
+              "original": "University of Rhode Island",
+              "amount": 1123709806,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "University of Rhode Island",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-college",
+              "name": "Rhode Island College",
+              "original": "Rhode Island College",
+              "amount": 232598905,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island College",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "community-college-of-rhode-island",
+              "name": "Community College of Rhode Island",
+              "original": "Community College of Rhode Island",
+              "amount": 223699060,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Community College of Rhode Island",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 4513141,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1726858,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 3651691,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 51846935,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 350675878,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 165514856,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 58396032,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 63576710,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 174797031,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 18850924,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 19191896,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 165868480,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 1134754347,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 578,
+                "pageLabel": "printed page 576",
+                "table": "ALL FUND EXPENDITURES",
+                "row": "Department of Transportation",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Governor"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-agency",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "ri-budget",
+          "precision": 1,
+          "title": "GENERAL REVENUE EXPENDITURES",
+          "total": {
+            "amount": 5954722537,
+            "receipt": {
+              "doc": "sfo-governors-budget-analysis-fy2027",
+              "page": 579,
+              "pageLabel": "printed page 577",
+              "table": "GENERAL REVENUE EXPENDITURES",
+              "row": "Grand Total",
+              "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+            }
+          },
+          "lines": [
+            {
+              "key": "department-of-administration",
+              "name": "Department of Administration",
+              "original": "Department of Administration",
+              "amount": 247978609,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Administration",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-business-regulation",
+              "name": "Department of Business Regulation",
+              "original": "Department of Business Regulation",
+              "amount": 26381481,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Business Regulation",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-commerce",
+              "name": "Executive Office of Commerce",
+              "original": "Executive Office of Commerce",
+              "amount": 29520382,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Commerce",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-housing",
+              "name": "Executive Office of Housing",
+              "original": "Executive Office of Housing",
+              "amount": 8343617,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Housing",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-labor-and-training",
+              "name": "Department of Labor and Training",
+              "original": "Department of Labor and Training",
+              "amount": 18332180,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Labor and Training",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 413010117,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Revenue",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 61280709,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "General Assembly",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-lieutenant-governor",
+              "name": "Office of Lieutenant Governor",
+              "original": "Office of Lieutenant Governor",
+              "amount": 1574369,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Lieutenant Governor",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 13841085,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Secretary of State",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-general-treasurer",
+              "name": "Office of the General Treasurer",
+              "original": "Office of the General Treasurer",
+              "amount": 4417820,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the General Treasurer",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "board-of-elections",
+              "name": "Board of Elections",
+              "original": "Board of Elections",
+              "amount": 9147157,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Board of Elections",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-ethics-commission",
+              "name": "Rhode Island Ethics Commission",
+              "original": "Rhode Island Ethics Commission",
+              "amount": 2556898,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Ethics Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 9630312,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Governor",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-commission-for-human-rights",
+              "name": "Rhode Island Commission for Human Rights",
+              "original": "Rhode Island Commission for Human Rights",
+              "amount": 2358433,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Commission for Human Rights",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "executive-office-of-health-and-human-services",
+              "name": "Executive Office of Health and Human Services",
+              "original": "Executive Office of Health and Human Services",
+              "amount": 1549504451,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Executive Office of Health and Human Services",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-children-youth-and-families",
+              "name": "Department of Children, Youth, and Families",
+              "original": "Department of Children, Youth, and Families",
+              "amount": 268265257,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Children, Youth, and Families",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-health",
+              "name": "Department of Health",
+              "original": "Department of Health",
+              "amount": 42552271,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Health",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "behavioral-healthcare-developmental-disabilities-and-hospitals",
+              "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "original": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+              "amount": 334100085,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Behavioral Healthcare, Developmental Disabilities and Hospitals",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 151791028,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Human Services",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "commission-on-the-deaf-and-hard-of-hearing",
+              "name": "Commission on the Deaf and Hard of Hearing",
+              "original": "Commission on the Deaf & Hard of Hearing",
+              "amount": 835904,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Commission on the Deaf & Hard of Hearing",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "governors-commission-on-disabilities",
+              "name": "Governor's Commission on Disabilities",
+              "original": "Governor's Commission on Disabilities",
+              "amount": 1422299,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Governor's Commission on Disabilities",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-child-advocate",
+              "name": "Office of the Child Advocate",
+              "original": "Office of the Child Advocate",
+              "amount": 2405487,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Child Advocate",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-mental-health-advocate",
+              "name": "Office of the Mental Health Advocate",
+              "original": "Office of the Mental Health Advocate",
+              "amount": 1111709,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Mental Health Advocate",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1660788322,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Elementary and Secondary Education",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-postsecondary-commissioner",
+              "name": "Office of the Postsecondary Commissioner",
+              "original": "Office of the Postsecondary Commissioner",
+              "amount": 36172492,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of the Postsecondary Commissioner",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "university-of-rhode-island",
+              "name": "University of Rhode Island",
+              "original": "University of Rhode Island",
+              "amount": 154763934,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "University of Rhode Island",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-college",
+              "name": "Rhode Island College",
+              "original": "Rhode Island College",
+              "amount": 83682828,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island College",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "community-college-of-rhode-island",
+              "name": "Community College of Rhode Island",
+              "original": "Community College of Rhode Island",
+              "amount": 66630713,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Community College of Rhode Island",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-council-on-the-arts",
+              "name": "Rhode Island Council on the Arts",
+              "original": "Rhode Island Council on the Arts",
+              "amount": 2610565,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Council on the Arts",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-atomic-energy-commission",
+              "name": "Rhode Island Atomic Energy Commission",
+              "original": "Rhode Island Atomic Energy Commission",
+              "amount": 1316004,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Atomic Energy Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "historical-preservation-and-heritage-commission",
+              "name": "Historical Preservation and Heritage Commission",
+              "original": "Historical Preservation and Heritage Commission",
+              "amount": 2097428,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Historical Preservation and Heritage Commission",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-the-attorney-general",
+              "name": "Office of the Attorney General",
+              "original": "Office of Attorney General",
+              "amount": 39369297,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Attorney General",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 335029054,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Corrections",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 139466764,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Judiciary",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "military-staff",
+              "name": "Military Staff",
+              "original": "Military Staff",
+              "amount": 3634593,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Military Staff",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "rhode-island-emergency-management-agency",
+              "name": "Rhode Island Emergency Management Agency",
+              "original": "Rhode Island Emergency Management Agency",
+              "amount": 8375436,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Rhode Island Emergency Management Agency",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 136717145,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Public Safety",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "office-of-public-defender",
+              "name": "Office of Public Defender",
+              "original": "Office of Public Defender",
+              "amount": 18765889,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Office of Public Defender",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "coastal-resources-management-council",
+              "name": "Coastal Resources Management Council",
+              "original": "Coastal Resources Management Council",
+              "amount": 4324771,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Coastal Resources Management Council",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            },
+            {
+              "key": "department-of-environmental-management",
+              "name": "Department of Environmental Management",
+              "original": "Department of Environmental Management",
+              "amount": 60615642,
+              "receipt": {
+                "doc": "sfo-governors-budget-analysis-fy2027",
+                "page": 579,
+                "pageLabel": "printed page 577",
+                "table": "GENERAL REVENUE EXPENDITURES",
+                "row": "Department of Environmental Management",
+                "column": "Governor's FY2027 and FY2026 Supplemental Budget, GENERAL REVENUE EXPENDITURES: FY2027 Governor"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's budget as introduced (2026-H 7127), as the Senate Fiscal Office's analysis of the Governor's budget prints it (summary tables, column \"FY2027 Governor\"; the reader requires each row's figure less its prior enacted figure to equal the printed change). The Governor's own budget documents (omb.ri.gov) refuse automated requests (HTTP 403, a Cloudflare challenge). Amendments the Governor requested later in the session (Governor's Budget Amendments) are not included.",
+        "FTE positions are not recorded: the Governor recommended eliminating the University of Rhode Island's FTE cap, and the personnel table prints URI at the enacted level instead (its footnote says so), so the printed total is not the Governor's cap.",
+        "Budgeted revenue estimate: the revenues for the year in the GENERAL REVENUE SURPLUS STATEMENT (column \"FY2027 Governor\"), total only. The Senate Fiscal Office prints the Governor's revenue by source only in millions."
+      ]
+    },
     {
       "id": "fy2027-adopted",
       "fiscalYear": 2027,
@@ -2289,6 +3589,41 @@
   ],
   "checks": [
     {
+      "id": "sum-fy2027-proposed-all-funds-by-agency",
+      "description": "fy2027-proposed: the 44 lines of \"ALL FUND EXPENDITURES\" add up to its stated total of 14,859,022,660 (within the book's rounding, 22.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-all-funds-by-agency",
+      "description": "fy2027-proposed: the total of \"ALL FUND EXPENDITURES\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-revenue-by-agency",
+      "description": "fy2027-proposed: the 40 lines of \"GENERAL REVENUE EXPENDITURES\" add up to its stated total of 5,954,722,537 (within the book's rounding, 20.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-revenue-by-agency",
+      "description": "fy2027-proposed: the total of \"GENERAL REVENUE EXPENDITURES\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
       "id": "sum-fy2027-adopted-all-funds-by-agency",
       "description": "fy2027-adopted: the 42 lines of \"ALL FUND EXPENDITURES\" add up to its stated total of 15,243,155,943 (within the book's rounding, 21.5)",
       "passed": true
@@ -2366,7 +3701,6 @@
   ],
   "notes": [
     "Rhode Island enacts one annual budget. Each snapshot's stage comes from the book's edition (its cover): the Senate Fiscal Office's analysis of the Governor's budget is the proposal, its Budget as Enacted the adopted budget.",
-    "The Governor's proposal is printed in the Senate Fiscal Office's analysis of the Governor's budget under the column \"FY2027 Governor\", which names no stage; it is recorded once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved. The Governor's own documents (omb.ri.gov) refuse automated requests.",
     "Dates: the House Fiscal Advisory Staff's Budget as Enacted states the bill's introduction, the House Finance Committee's recommendation, both chambers' passage and the Governor's action."
   ]
 }

@@ -122,12 +122,47 @@ describe("Rhode Island readers", () => {
     expect(printedFolio("574 | FY2027 BUDGET AS ENACTED\nPERSONNEL\n")).toBe("printed page 574");
   });
 
-  it("records the Governor's column with its edition, which no general stage word reads", () => {
-    expect(govColumn(2027)).toBe(
-      "Governor's FY2027 and FY2026 Supplemental Budget: FY2027 Governor",
+  it("reads the Governor's columns of the Governor's Budget Analysis as proposed (approved alias)", () => {
+    for (const table of [
+      "ALL FUND EXPENDITURES",
+      "ALL FUNDS EXPENDITURES",
+      "GENERAL REVENUE EXPENDITURES",
+      "PERSONNEL",
+      "FTE POSITIONS",
+      "GENERAL REVENUE SURPLUS",
+      "GENERAL REVENUE BUDGET SURPLUS",
+      "GENERAL REVENUE SURPLUS STATEMENT",
+    ])
+      expect(aliasStage(govColumn(2027, table))).toBe("proposed");
+    expect(govColumn(2027, "PERSONNEL")).toBe(
+      "Governor's FY2027 and FY2026 Supplemental Budget, PERSONNEL: FY2027 Governor",
     );
-    // Until the alias is approved, the column names no stage and the proposal is not built.
-    expect(aliasStage(govColumn(2027))).toBeNull();
-    expect(SFO_GOV_READY(2027)).toBe(false);
+    expect(SFO_GOV_READY(2027)).toBe(true);
+  });
+
+  it("matches no column of the Budget as Enacted", () => {
+    // Every header the Budget as Enacted's summary tables and surplus statements print, as
+    // recorded or bare, and the year-mismatched and HFAS forms.
+    const enacted = [
+      "FY2027 Enacted",
+      "FY2026 Enacted",
+      "FY2026 Final",
+      "FY2026 Revised",
+      "FY2025 Actual",
+      "FY2027 Budget",
+      "FY2023",
+      "ALL FUND EXPENDITURES: FY2027 Enacted",
+      "PERSONNEL: FY2027 Enacted",
+      "GENERAL REVENUE SURPLUS: FY2027 Budget",
+      "FY 2027 Governor",
+      "FY 2027 Enacted",
+      "FY 2027 Recommended",
+      "FY2027 Governor",
+      "ALL FUND EXPENDITURES: FY2027 Governor",
+      "Senate Fiscal Office Report, FY2027 Budget as Enacted, ALL FUND EXPENDITURES: FY2027 Governor",
+      "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2026 Governor",
+      "Governor's FY2027 and FY2026 Supplemental Budget, ALL FUND EXPENDITURES: FY2027 Enacted",
+    ];
+    for (const column of enacted) expect(aliasStage(column)).not.toBe("proposed");
   });
 });

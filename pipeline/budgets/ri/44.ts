@@ -10,10 +10,9 @@
 // - Adopted, FY 2022 to 2027: the Senate Fiscal Office's (SFO) Budget as Enacted, its summary
 //   tables "All Funds Expenditures", "General Revenue Expenditures" and "Personnel" by agency
 //   (column "FY<year> Enacted"), and its General Revenue Surplus Statement's revenues for the year.
-// - Proposed, FY 2022 to 2027: SFO's analysis of the Governor's budget, the same tables in the
-//   column "FY<year> Governor". That header names no stage, so the proposed snapshots are built
-//   only once the stage alias requested in docs/budgets-requests.md (Rhode Island) is approved
-//   (`SFO_GOV_READY`).
+// - Proposed, FY 2022 to 2027: SFO's Governor's Budget Analysis, the same tables in the column
+//   "FY<year> Governor", read through the stage alias the lead approved on 2026-12-12
+//   (./aliases.ts; `SFO_GOV_READY`), since the Governor's own documents are blocked.
 // - The House Fiscal Advisory Staff's (HFAS) Budget as Enacted, FY 2025 to 2027: its statement of
 //   each year's dates (introduction, House Finance Committee, both chambers, the Governor) and,
 //   where its page reads cleanly, its General Revenues table by source.
@@ -45,6 +44,7 @@ import {
   HFAS_SUBTOTALS,
   printedFolio,
   requireHfasColumn,
+  printedTitle,
   SFO_SUBTOTALS,
   summaryTable,
   type SummaryTableSpec,
@@ -107,12 +107,15 @@ export const AGENCY_ALIASES: Readonly<Record<string, string>> = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// The proposed column. SFO heads it "FY<year> Governor"; the place records it with the edition's
-// title from the cover, so an alias can name its stage without matching any other column.
+// The proposed column. SFO's Governor's Budget Analysis heads it "FY<year> Governor"; the place
+// records it as "<the edition's title from its cover>, <the table's title>: <header>", which the
+// alias the lead approved on 2026-12-12 (./aliases.ts) reads as proposed. No column of the Budget
+// as Enacted is recorded that way.
 
-export const govColumn = (fy: number) =>
-  `Governor's FY${fy} and FY${fy - 1} Supplemental Budget: FY${fy} Governor`;
-export const SFO_GOV_READY = (fy: number) => aliasStage(govColumn(fy)) === "proposed";
+export const govColumn = (fy: number, table: string) =>
+  `Governor's FY${fy} and FY${fy - 1} Supplemental Budget, ${table}: FY${fy} Governor`;
+export const SFO_GOV_READY = (fy: number) =>
+  aliasStage(govColumn(fy, "ALL FUNDS EXPENDITURES")) === "proposed";
 
 // ---------------------------------------------------------------------------------------------
 // Years
@@ -410,7 +413,9 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
   requireEdition(ctx, doc, stage);
   const pages = proposed ? y.gov : y.bae;
   const word = proposed ? "Governor" : "Enacted";
-  const columnLabel = proposed ? govColumn(y.fy) : `FY${y.fy} Enacted`;
+  const label = (page: number, title: RegExp) =>
+    proposed ? govColumn(y.fy, printedTitle(ctx.pageText(doc, page), title)) : `FY${y.fy} Enacted`;
+  const columnLabel = label(pages.all, TITLES.all);
   const spec = (
     id: string,
     pageList: number[],
@@ -435,7 +440,7 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
       end: /^Grand Total$/,
       columns: 6,
       column: 4,
-      columnLabel,
+      columnLabel: label(pageList[0] ?? 0, title),
       // Each row's budget-year figure less its prior enacted figure is the printed change.
       changeCheck: { priorEnacted: 1, change: 5 },
       subtotals: SFO_SUBTOTALS,
@@ -546,7 +551,7 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
   if (!surplusTitle || !header)
     throw new Error(`${doc} p${pages.surplus}: no surplus statement ending in a FY${y.fy} column`);
   const printedHeader = (/FY\d{4}( Budget| Enacted| Governor)?\s*$/.exec(header)?.[0] ?? "").trim();
-  const revColumn = proposed ? govColumn(y.fy) : printedHeader;
+  const revColumn = proposed ? govColumn(y.fy, surplusTitle) : printedHeader;
   if (proposed && printedHeader !== `FY${y.fy} Governor`)
     throw new Error(`${doc} p${pages.surplus}: the last column is "${printedHeader}"`);
   const revRow = /^\s*((Total )?Revenues)\s+\$?[\d(]/m.exec(sText)?.[1] ?? "";
@@ -628,7 +633,9 @@ function sfoSnapshot(ctx: PlaceContext, y: Year, stage: "proposed" | "adopted"):
     id: `fy${y.fy}-${stage}`,
     fiscalYear: y.fy,
     stage,
-    stageLabel: proposed ? "Governor's recommended budget" : "Enacted budget",
+    stageLabel: proposed
+      ? "Governor's proposal, as presented in the Senate Fiscal Office's Governor's Budget Analysis"
+      : "Enacted budget",
     role: "budget_year",
     columnLabel,
     totals,
