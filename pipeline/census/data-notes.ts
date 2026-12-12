@@ -576,6 +576,11 @@ export const CASE_NOTES: readonly CaseNote[] = [
     note: "Census's debt for Louisville Metro leaves out about $3-4 billion of long-term debt in fiscal 2022 and 2023 that it counts in 2021 and 2024: it starts fiscal 2022 at $1.32 billion though it ended 2021 at $3.75 billion, and starts fiscal 2024 at $4.31 billion though it ended 2023 at $0.47 billion, while interest paid stays at $126-141 million a year. The swing is in what Census counts, most likely the Metropolitan Sewer District's debt (its sewer construction is in this record every year), not new borrowing or repayment.",
   },
   {
+    placeId: "2148003",
+    fiscalYears: [2023, 2024],
+    note: "Census's police spending for Louisville Metro falls from $207.6 million in fiscal 2022 to $153.4 million in 2023 and $105.7 million in 2024 (item E62), while total spending barely changes; in 2023, current spending on highways and roads rises by about as much ($67.3 million, item E44). Cuts of this size would be unusual, so the change is probably in how Metro's spending was reported to Census; Metro's audited report hasn't been checked.",
+  },
+  {
     placeId: "0908000",
     fiscalYears: [2024],
     note: "Census's police spending for Bridgeport falls from $101.4 million in fiscal 2023 to $28.8 million in fiscal 2024 (item E62), while spending Census can't assign to a function rises $44.8 million (items E89 and F89). A cut of this size in one year would be unusual, so the change is probably in how the spending was reported; the City's audited report hasn't been checked.",

@@ -169,6 +169,17 @@
       }
     },
     {
+      "id": "finding:louisville-police-and-highways",
+      "cause": "census_coding",
+      "checked": true,
+      "reason": "Louisville Metro's police spending (E62) falls from $207.6M (survey 2022) to $153.4M (2023) and $105.7M (2024) while total spending is flat ($2.22B, $2.25B, $2.21B); in 2023 current highway spending (E44) rises $67.3M, about the police drop. Probably a change in how spending was reported, not cuts; Metro's audited report hasn't been checked. The 2024 highway rise is construction (F44 +$126.6M) and stays under its rule.",
+      "cases": {
+        "2148003|city_government|2023|spending.byFunction.highways": "E44 +$67.3M; F44 +$2.5M",
+        "2148003|city_government|2023|spending.byFunction.police": "E62 -$49.9M; F62 -$4.3M",
+        "2148003|city_government|2024|spending.byFunction.police": "E62 -$49.5M; F62 +$1.8M"
+      }
+    },
+    {
       "id": "finding:memphis-2024-revenue",
       "cause": "unexplained",
       "checked": true,
@@ -1893,9 +1904,6 @@
         "2148003|city_government|2021|spending.byFunction.health": "E32 +$31.0M; G32 -$2.7M; F32 -$1.6M",
         "2148003|city_government|2022|spending.byFunction.parks_recreation": "E61 +$56.1M; G61 -$3.8M; F61 +$91K",
         "2148003|city_government|2023|spending.byFunction.fire": "E24 +$25.9M; F24 -$323K",
-        "2148003|city_government|2023|spending.byFunction.highways": "E44 +$67.3M; F44 +$2.5M",
-        "2148003|city_government|2023|spending.byFunction.police": "E62 -$49.9M; F62 -$4.3M",
-        "2148003|city_government|2024|spending.byFunction.police": "E62 -$49.5M; F62 +$1.8M",
         "22|state_and_local|2013|spending.byFunction.housing_community_development": "E50 -$353.3M; F50 -$100.9M; G50 -$66.6M",
         "22|state_and_local|2015|spending.byFunction.hospitals": "E36 -$1.2B; F36 -$53.2M; G36 +$32.7M",
         "22|state_and_local|2021|spending.byFunction.health": "E32 +$229.1M; F32 +$3.6M; G32 -$564K",

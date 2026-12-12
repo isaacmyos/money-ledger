@@ -357,6 +357,20 @@ export const FINDINGS: readonly Finding[] = [
     ],
   },
   {
+    id: "finding:louisville-police-and-highways",
+    cause: "census_coding",
+    reason:
+      "Louisville Metro's police spending (E62) falls from $207.6M (survey 2022) to $153.4M (2023) and $105.7M (2024) while total spending is flat ($2.22B, $2.25B, $2.21B); in 2023 current highway spending (E44) rises $67.3M, about the police drop. Probably a change in how spending was reported, not cuts; Metro's audited report hasn't been checked. The 2024 highway rise is construction (F44 +$126.6M) and stays under its rule.",
+    match: [
+      {
+        placeId: "2148003",
+        years: [2023],
+        fields: ["spending.byFunction.police", "spending.byFunction.highways"],
+      },
+      { placeId: "2148003", years: [2024], fields: ["spending.byFunction.police"] },
+    ],
+  },
+  {
     id: "finding:nashville-2024-property-tax",
     cause: "unexplained",
     reason:

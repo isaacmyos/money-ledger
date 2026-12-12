@@ -97,6 +97,7 @@ The five page-by-page QA reviews named jumps that pages showed without a word. E
 - **Washington individual income tax from 2023:** the capital gains tax.
 - **Wilmington's wage tax:** T40 $57.6M through survey 2016, T99 (other taxes) $60.3M from survey 2017.
 - **Louisville Metro debt (2022 -88%, 2024 +810%).** Opening debt 2022 $1.32B against closing 2021 $3.75B; opening 2024 $4.31B against closing 2023 $0.47B; interest paid $126-141M a year throughout. About $3-4B, most likely the Metropolitan Sewer District's, is out of Census's count in 2022-2023. Records 2022-2023 are flagged `understates` (debt).
+- **Louisville Metro police 2023-2024 (-49% over two years):** E62 $207.6M, $153.4M, $105.7M with total spending flat; in 2023 current highway spending (E44) rises $67.3M. Records 2023-2024 carry a note; not flagged `understates`, since the audited report wasn't checked.
 - **Bridgeport police 2024 (-72%):** E62 $101.4M to $28.8M while E89 and F89 rise $44.8M.
 - **Nashville property tax 2024 (-35%):** T01 $1.68B to $1.09B, reported, nothing rising to match.
 - **Memphis 2024:** C89 $169.7M to $479.6M and T01 $412.9M to $287.3M, both reported; all debt items Census's estimate.
@@ -136,11 +137,11 @@ Everything from "Counts" down is generated.
 | Cause | Cases |
 | --- | ---: |
 | real_event (likely; assigned by rule, not checked) | 2707 |
-| unexplained (flagged; not checked) | 1207 |
+| unexplained (flagged; not checked) | 1204 |
 | census_imputation (likely; assigned by rule, not checked) | 199 |
 | census_reclassification (checked) | 79 |
 | real_event (checked) | 47 |
-| census_coding (checked) | 22 |
+| census_coding (checked) | 25 |
 | census_reclassification (likely; assigned by rule, not checked) | 20 |
 | unit_change (checked) | 8 |
 | census_imputation (checked) | 6 |
@@ -175,6 +176,7 @@ Causes:
 | `finding:idaho-2024-kootenai-hospital` | unit_change | yes | 1 | Idaho's local hospital spending (E36) falls from $1.19B to $0.33B in fiscal 2024 because the Kootenai Hospital District (Census ID 164055189897; E36 $754.5M in 2022 and $828.5M in 2023) is in the 2022 and 2023 unit files and directories and not in 2024's. |
 | `finding:interest-earnings-california` | real_event | yes | 4 | Interest earnings (U20) rose with interest rates: California's state-and-local U20 went from $2.5B (fiscal 2022) to $10.7B and $20.7B in fiscal 2023 and 2024. Other miscellaneous revenue (U99) also rose. |
 | `finding:louisville-debt-coverage` | census_reclassification | yes | 2 | Census's debt for Louisville Metro: closing 49U $3.75B in survey 2021, opening 19U $1.32B and closing $0.54B in 2022, $0.47B in 2023, opening $4.31B and closing $4.41B in 2024, while interest paid (I89) stays at $126-141M a year and sewer construction (F80, the Metropolitan Sewer District's) is in the record every year. About $3-4B of long-term debt, most likely the sewer district's, is out of Census's count in 2022-2023 and back in 2024; the conduit bonds (44T $0.90B) account for little of it. |
+| `finding:louisville-police-and-highways` | census_coding | yes | 3 | Louisville Metro's police spending (E62) falls from $207.6M (survey 2022) to $153.4M (2023) and $105.7M (2024) while total spending is flat ($2.22B, $2.25B, $2.21B); in 2023 current highway spending (E44) rises $67.3M, about the police drop. Probably a change in how spending was reported, not cuts; Metro's audited report hasn't been checked. The 2024 highway rise is construction (F44 +$126.6M) and stays under its rule. |
 | `finding:memphis-2024-revenue` | unexplained | yes | 3 | Memphis in survey 2024: other state aid (C89, reported) $169.7M to $479.6M, property tax (T01, reported) $412.9M to $287.3M, federal aid (B89) $128.7M to $60.4M; Census estimated 21 of the 58 items, including all debt items. The audited report hasn't been checked. |
 | `finding:memphis-schools` | unit_change | yes | 7 | Memphis City Schools was part of the City of Memphis in Census's files until it merged into Shelby County Schools in July 2013: about $1.1B a year of K-12 spending (E12) and the state and county school aid that paid for it (C21, D21) leave the city's record in fiscal 2014. The 2012 and 2013 records already say so. |
 | `finding:minneapolis-2020-2021-revenue` | census_coding | yes | 3 | Minneapolis's Census revenue falls 28% from fiscal 2020 to 2021 ($1.37B to $0.99B), while the City's audited governmental revenue barely moved. The fall is Census coding on both sides: fiscal 2020 property tax (T01 $427.8M) is $50.2M above the audited property tax plus tax increment ($377.6M), and 2020 sales tax is tax increment (above); fiscal 2021 drops conduit-bond interest earnings (-$88.7M, above) and leaves out the City's community development charges (A50, $97.6M in 2020; audited charges for community planning and economic development $62.5M in 2021, back in 2022 under A89), which is also why charges rise again in 2022. |
@@ -199,7 +201,7 @@ Causes:
 | `rule:census-imputed` | census_imputation | rule | 199 | Most of the change is in items Census estimated (flag I) because the government did not report them that year, or the record is mostly estimated. The jump compares an estimate with reported figures. |
 | `rule:charges` | real_event | rule | 38 | Most of the change is current charges (A codes): fees, tuition, hospital or airport charges and similar. |
 | `rule:conduit-debt` | real_event | rule | 2 | Most of the change is debt issued for private borrowers (Census item 44T, conduit or industrial revenue bonds), which Census counted in total debt through 2021. It rises and falls with conduit deals, and the borrowers, not the government, repay it. |
-| `rule:current-operations` | unexplained | rule | 1133 | Most of the change is current spending or aid paid to other governments (E, J, L, M, Q, S codes) in this function: a new or ended program, a one-time payment, or a change in how the government reports the function to Census. Not checked case by case. |
+| `rule:current-operations` | unexplained | rule | 1130 | Most of the change is current spending or aid paid to other governments (E, J, L, M, Q, S codes) in this function: a new or ended program, a one-time payment, or a change in how the government reports the function to Census. Not checked case by case. |
 | `rule:federal-aid` | real_event | rule | 105 | Most of the change is federal aid (B codes), for example the Medicaid expansion of 2014-2016 or a large one-time grant. |
 | `rule:federal-relief-2020-2024` | real_event | rule | 228 | Most of the change is federal aid (B codes) in fiscal 2020-2024: CARES Act and American Rescue Plan relief and enhanced Medicaid matching rising, then ending. |
 | `rule:income-taxes` | real_event | rule | 365 | Most of the change is individual or corporate income tax (T40, T41). These swing with capital gains and profits: the 2020 filing deadline moved from April to July (lower fiscal 2020, higher fiscal 2021), receipts boomed in 2021-2022 and fell back in 2023, and some states changed rates or business tax structure. |
@@ -2820,7 +2822,7 @@ Causes:
 | 2599 | Nevada | state | 2023→2024 | spend: housing_community_development | $196.3M | $126.4M | -$69.9M (-36%) | `rule:pandemic-programs` | M50 -$99.3M; E50 +$29.5M; F50 +$3K |
 | 2600 | Honolulu, HI | city | 2019→2020 | rev: other_revenue | $259.1M | $328.9M | $69.8M (+27%) | `rule:misc-revenue` | U99 +$79.9M; U01 -$6.4M; U20 -$2.6M |
 | 2601 | Louisville, KY | city | 2015→2016 | spend: other | $259.2M | $329.0M | $69.8M (+27%) | `rule:current-operations` | E89 +$112.6M; M89 -$42.7M; G89 +$10.9M |
-| 2602 | Louisville, KY | city | 2022→2023 | spend: highways | $65.2M | $134.9M | $69.7M (+107%) | `rule:current-operations` | E44 +$67.3M; F44 +$2.5M |
+| 2602 | Louisville, KY | city | 2022→2023 | spend: highways | $65.2M | $134.9M | $69.7M (+107%) | `finding:louisville-police-and-highways` | E44 +$67.3M; F44 +$2.5M |
 | 2603 | Baltimore, MD | city | 2021→2022 | spend: interest_on_debt | $106.6M | $36.9M | -$69.7M (-65%) | `rule:interest-paid` | I89 -$69.7M |
 | 2604 | Rhode Island | state+local | 2014→2015 | spend: sewerage_solid_waste | $248.6M | $318.3M | $69.7M (+28%) | `rule:capital-outlay` | G81 +$34.5M; F80 +$19.0M; E81 +$7.5M |
 | 2605 | Alaska | state+local | 2020→2021 | rev: corporate_income_tax | $194.7M | $125.0M | -$69.7M (-36%) | `rule:income-taxes` | T41 -$69.7M |
@@ -3106,7 +3108,7 @@ Causes:
 | 2885 | Idaho | state+local | 2016→2017 | spend: fire | $173.4M | $227.7M | $54.3M (+31%) | `rule:current-operations` | E24 +$40.5M; G24 +$9.2M; F24 +$4.6M |
 | 2886 | Manchester, NH | city | 2014→2015 | rev: local_aid | $65.5M | $11.2M | -$54.3M (-83%) | `rule:state-local-aid` | D21 -$51.3M; D94 -$1.1M; D50 -$993K |
 | 2887 | Las Vegas, NV | city | 2015→2016 | spend: sewerage_solid_waste | $117.5M | $63.2M | -$54.3M (-46%) | `rule:capital-outlay` | F80 -$58.9M; E80 +$3.1M; E81 +$1.5M |
-| 2888 | Louisville, KY | city | 2022→2023 | spend: police | $207.6M | $153.4M | -$54.2M (-26%) | `rule:current-operations` | E62 -$49.9M; F62 -$4.3M |
+| 2888 | Louisville, KY | city | 2022→2023 | spend: police | $207.6M | $153.4M | -$54.2M (-26%) | `finding:louisville-police-and-highways` | E62 -$49.9M; F62 -$4.3M |
 | 2889 | Wichita, KS | city | 2017→2018 | spend: highways | $86.3M | $32.1M | -$54.2M (-63%) | `rule:census-imputed` | F44 -$66.0M (imputed); E44 +$11.8M (imputed) |
 | 2890 | Minneapolis, MN | city | 2012→2013 | rev: local_aid | $18.4M | $72.5M | $54.1M (+295%) | `rule:state-local-aid` | D89 +$54.1M |
 | 2891 | Maine | state | 2019→2020 | spend: interest_on_debt | $130.3M | $184.4M | $54.1M (+42%) | `rule:interest-paid` | I89 +$54.1M |
@@ -3227,7 +3229,7 @@ Causes:
 | 3006 | Milwaukee, WI | city | 2016→2017 | spend: sewerage_solid_waste | $89.7M | $137.7M | $48.0M (+53%) | `rule:capital-outlay` | F80 +$31.6M; E80 +$11.0M; E81 +$5.4M |
 | 3007 | San Antonio, TX | city | 2020→2021 | spend: housing_community_development | $118.2M | $166.1M | $47.9M (+41%) | `rule:pandemic-programs` | E50 +$48.1M; G50 -$512K; F50 +$376K |
 | 3008 | Austin, TX | city | 2014→2015 | rev: other_revenue | $115.7M | $163.6M | $47.9M (+41%) | `rule:misc-revenue` | U01 +$30.3M; U99 +$7.1M; U11 +$5.7M |
-| 3009 | Louisville, KY | city | 2023→2024 | spend: police | $153.4M | $105.7M | -$47.7M (-31%) | `rule:current-operations` | E62 -$49.5M; F62 +$1.8M |
+| 3009 | Louisville, KY | city | 2023→2024 | spend: police | $153.4M | $105.7M | -$47.7M (-31%) | `finding:louisville-police-and-highways` | E62 -$49.5M; F62 +$1.8M |
 | 3010 | El Paso, TX | city | 2020→2021 | spend: fire | $109.7M | $157.3M | $47.7M (+43%) | `rule:current-operations` | E24 +$41.8M; F24 +$10.3M; G24 -$4.5M |
 | 3011 | Sioux Falls, SD | city | 2022→2023 | spend: sewerage_solid_waste | $86.7M | $134.4M | $47.7M (+55%) | `rule:capital-outlay` | F80 +$50.1M; F81 -$3.6M; E80 +$1.0M |
 | 3012 | Anchorage, AK | city | 2020→2021 | spend: housing_community_development | $39K | $47.7M | $47.6M (+122092%) | `rule:pandemic-programs` | E50 +$47.6M |
