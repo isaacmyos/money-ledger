@@ -119,3 +119,21 @@ export const COUNTY_LEVEL_GOVERNMENTS: readonly CountyLevelGovernment[] = [
     note: "Virginia Beach is an independent city outside any county; it carries out county duties itself.",
   },
 ];
+
+/**
+ * A city whose own fiscal year differs from the end date in Census's directory. New Orleans: the
+ * directory says November 30, but the City's fiscal year is the calendar year: every single audit
+ * in the Federal Audit Clearinghouse ends December 31 (fy_end_date 2023-12-31, 2024-12-31 and
+ * 2025-12-31; data/transparency/fac-single-audit.json), as docs/cities-method.md notes. Census's
+ * survey-year rule gives the same fiscal year either way (QA cities-a I2).
+ */
+export const FISCAL_YEAR_END_OVERRIDES: Readonly<
+  Record<string, { month: number; day: number; censusSays: string; evidence: string }>
+> = {
+  "2255000": {
+    month: 12,
+    day: 31,
+    censusSays: "November 30",
+    evidence: "Federal Audit Clearinghouse single audits, fiscal years ending December 31",
+  },
+};

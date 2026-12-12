@@ -84,12 +84,15 @@ const financeRecord = z.strictObject({
   understates: z
     .array(
       z.strictObject({
-        field: z.string().regex(/^(revenue|spending)\.(total|bySource\.\w+|byFunction\.\w+)$/),
+        field: z
+          .string()
+          .regex(/^(?:(revenue|spending)\.(total|bySource\.\w+|byFunction\.\w+)|debtOutstanding)$/),
         note: z.string().min(1),
       }),
     )
     .min(1)
     .optional(),
+  estimated: z.array(z.literal("debtOutstanding")).min(1).optional(),
 });
 
 const serviceStatus = z.enum(["direct", "separate_body", "not_provided", "unknown"]);

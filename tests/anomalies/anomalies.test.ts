@@ -191,7 +191,7 @@ describe("the scan", () => {
 describe("the notes on the records", () => {
   it("say what Census coded or estimated oddly, where the review found it", () => {
     expect(record("4967000", 2024).notes.join(" ")).toMatch(
-      /Census estimated all of Salt Lake City/,
+      /Census's estimate for fiscal 2024 leaves out construction/,
     );
     expect(record("0137000", 2023).notes.join(" ")).toMatch(/Huntsville City Schools/);
     for (const year of [2017, 2018, 2019, 2020]) {
@@ -213,7 +213,15 @@ describe("the notes on the records", () => {
     expect(
       ohio.notes.some((n) => n.startsWith("Census stopped counting debt issued for private")),
     ).toBe(true);
-    expect(record("39", 2023, "state_and_local").notes.join(" ")).not.toMatch(/private borrowers/);
+    // On the jump year and the year after, whose chart and change line still show it.
+    expect(record("39", 2023, "state_and_local").notes.join(" ")).toMatch(
+      /At the end of fiscal 2021, \$32\.65 billion of this government's \$98\.80 billion/,
+    );
+    expect(record("39", 2024, "state_and_local").notes.join(" ")).not.toMatch(/private borrowers/);
+    // Where Census kept the conduit bonds in long-term debt, the note says so (QA states-c 2).
+    expect(record("54", 2022, "state_government").notes.join(" ")).toMatch(
+      /Census appears to have kept it in this government's long-term debt in fiscal 2022/,
+    );
     expect(record("2743000", 2021).notes.join(" ")).toMatch(
       /\$1\.74 billion of this government's \$2\.57 billion/,
     );
@@ -244,9 +252,10 @@ describe("the notes on the records", () => {
   it("explain financial administration's survey-2022 jump where it lasts (review R2-I1)", () => {
     const nyc = record("3651000", 2022).notes.join(" ");
     expect(nyc).toMatch(
-      /financial administration \(Census item E23\), which goes from \$565\.1 million to \$10\.12 billion/,
+      /financial administration \(Census item E23\), which goes from \$565\.1 million in fiscal 2021 to \$10\.12 billion in fiscal 2022/,
     );
-    expect(record("3651000", 2023).notes.join(" ")).not.toMatch(/Census item E23/);
+    expect(record("3651000", 2023).notes.join(" ")).toMatch(/Census item E23/);
+    expect(record("3651000", 2024).notes.join(" ")).not.toMatch(/Census item E23/);
     expect(record("4260000", 2022).notes.join(" ")).toMatch(/Census item E23/);
     // California's 2022 rise (Golden State Stimulus) fell back, so it gets no such note.
     expect(record("06", 2022, "state_government").notes.join(" ")).not.toMatch(/Census item E23/);
@@ -254,7 +263,16 @@ describe("the notes on the records", () => {
     const group = allowlist.groups.find(
       (g) => g.id === "rule:census-2022-financial-administration",
     )!;
-    const ruled = new Set(Object.keys(group.cases).map((k) => k.split("|").slice(0, 3).join("|")));
+    // The note is on each ruled record and on the record after it (QA round, December 2026).
+    const next = (key: string): string => {
+      const [placeId, scope, year] = key.split("|");
+      const after = file(placeId!)
+        .records.filter((r) => r.scope === scope && r.fiscalYear > Number(year))
+        .sort((a, b) => a.fiscalYear - b.fiscalYear)[0]!;
+      return `${placeId}|${scope}|${after.fiscalYear}`;
+    };
+    const ruledKeys = Object.keys(group.cases).map((k) => k.split("|").slice(0, 3).join("|"));
+    const ruled = new Set([...ruledKeys, ...ruledKeys.map(next)]);
     const noted = new Set(
       places.flatMap((p) =>
         p.records

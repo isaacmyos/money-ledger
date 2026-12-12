@@ -256,10 +256,11 @@ const CASES: Case[] = [
     source: "2023-09-GSAFAC-0000038344 p.14, MD&A changes in net position, property tax",
   },
   {
-    // Census lists November 30; the City's year is the calendar year.
+    // Census lists November 30; the City's year is the calendar year (FAC fy_end_date December
+    // 31), which the pipeline uses (cities/governments.ts, QA cities-a I2). Same fiscal year.
     city: "New Orleans",
     censusId: "222071166094",
-    endMonth: 11,
+    endMonth: 12,
     surveyYear: 2022,
     item: "T09",
     census: 218_860,
@@ -270,7 +271,7 @@ const CASES: Case[] = [
   {
     city: "New Orleans",
     censusId: "222071166094",
-    endMonth: 11,
+    endMonth: 12,
     surveyYear: 2021,
     item: "T09",
     census: 194_329,

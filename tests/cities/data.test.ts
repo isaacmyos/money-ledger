@@ -197,10 +197,16 @@ describe("how much Census estimated (site review I1, B2)", () => {
           (n) => n.startsWith("Census estimated ") && n.includes(" items "),
         );
         if (e!.imputedItems === 0) expect(note).toBeUndefined();
-        else
+        else {
+          // "all 46 items ... for them", "1 of the 65 items ... for it" (QA cities-a P2).
+          const count =
+            e!.imputedItems === e!.totalItems
+              ? `all ${e!.totalItems} items`
+              : `${e!.imputedItems} of the ${e!.totalItems} items`;
           expect(note).toBe(
-            `Census estimated ${e!.imputedItems} of the ${e!.totalItems} items in this record; it had no survey response from the city for them.`,
+            `Census estimated ${count} in this record; it had no survey response from the city for ${e!.imputedItems === 1 ? "it" : "them"}.`,
           );
+        }
       }
   });
 
@@ -217,17 +223,23 @@ describe("how much Census estimated (site review I1, B2)", () => {
 describe("figures Census is known to understate (site review I1)", () => {
   const housing = "spending.byFunction.housing_community_development";
 
-  it("flag Minneapolis's housing and community development spending in fiscal 2021-2023 only", () => {
-    const flagged = file("2743000")
-      .records.filter((r) => r.understates !== undefined)
-      .map((r) => r.fiscalYear);
-    expect(flagged).toEqual([2021, 2022, 2023]);
-    for (const f of files.values())
-      if (f.place.id !== "2743000")
-        expect(
-          f.records.filter((r) => r.understates !== undefined),
-          f.place.name,
-        ).toEqual([]);
+  it("flag only the checked cases: Minneapolis, Huntsville, Louisville's debt, Salt Lake City", () => {
+    const flagged = Object.fromEntries(
+      [...files.values()]
+        .map((f) => [
+          f.place.id,
+          f.records
+            .filter((r) => r.understates !== undefined)
+            .map((r) => `${r.fiscalYear} ${r.understates!.map((u) => u.field).join(",")}`),
+        ])
+        .filter(([, list]) => list.length > 0),
+    );
+    expect(flagged).toEqual({
+      "2743000": [2021, 2022, 2023].map((y) => `${y} ${housing}`),
+      "0137000": ["2022 spending.total", "2023 spending.total"],
+      "2148003": ["2022 debtOutstanding", "2023 debtOutstanding"],
+      "4967000": ["2024 spending.total"],
+    });
   });
 
   it("say what Census counts and what the audit shows, in step with the record and its note", () => {
@@ -317,7 +329,7 @@ describe("the series", () => {
     // (24202700100000 is Minneapolis, Kansas: Census's alphabetical state code 24 is Minnesota.)
     expect(fy(2014).revenue.bySource.property_tax).toEqual({ kind: "value", amount: 292_458_000 });
     expect(fy(2014).notes).toContain(
-      "Census reports these figures for Minneapolis City (Census government ID 24202702000000).",
+      "Census lists this government as “Minneapolis City” (Census government ID 24202702000000).",
     );
     // Survey 2019 (Fin_PID_2019), 272053193551, calendar 2018: T01 = 347,823; T15 = 34,772.
     expect(fy(2018).revenue.bySource.property_tax).toEqual({ kind: "value", amount: 347_823_000 });

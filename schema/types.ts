@@ -133,6 +133,11 @@ export interface FinanceRecord {
   imputedShare?: ImputedShare;
   /** Figures Census is known to understate, found by checking the government's audited report. */
   understates?: Understatement[];
+  /**
+   * Fields that are entirely Census's estimate in this record (every item behind them has Census's
+   * flag I), so a change to or from this year is the estimate's as much as the government's.
+   */
+  estimated?: "debtOutstanding"[];
 }
 
 /**
@@ -141,7 +146,8 @@ export interface FinanceRecord {
  * so up front, as it does when `ImputedShare.mostlyEstimated`.
  */
 export interface Understatement {
-  /** Field path, as in `receipts`: "spending.byFunction.housing_community_development". */
+  /** Field path, as in `receipts`: "spending.byFunction.housing_community_development", or
+   *  "debtOutstanding". */
   field: string;
   /** One plain-English sentence for the first screen: what Census counts, and what the audit shows. */
   note: string;

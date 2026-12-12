@@ -40,7 +40,7 @@ import {
   WORKER,
 } from "./config.ts";
 import { imputedShare } from "./estimated.ts";
-import { COUNTY_LEVEL_GOVERNMENTS } from "./governments.ts";
+import { COUNTY_LEVEL_GOVERNMENTS, FISCAL_YEAR_END_OVERRIDES } from "./governments.ts";
 import { identityProblems } from "./identity.ts";
 import { checkCityFile } from "./invariants.ts";
 import { cityList, type CityEntry, type CityList } from "./list.ts";
@@ -60,6 +60,7 @@ import {
   FORMER_CITY_SCHOOL_SYSTEMS,
   checkSchoolTable,
   parseDependentSystems,
+  POST_SECONDARY,
 } from "./schools.ts";
 import { selectCities, type CityChoice } from "./select.ts";
 import { understatementsFor } from "./understated.ts";
@@ -131,6 +132,15 @@ function totalsOf(items: Map<string, { amount: number }>): PublishedTotals {
     generalExpenditure: sumBy(items, isGeneralExpenditureItem),
     debtOutstanding: sumBy(items, (c) => DEBT_ITEMS.includes(c)),
   };
+}
+
+/** What a city's dependent systems are, in words: its public schools, colleges, or both. */
+function schoolKind(levels: readonly string[]): string {
+  const colleges = levels.filter((l) => l === POST_SECONDARY).length;
+  if (colleges === 0) return "the city's public schools";
+  return colleges === levels.length
+    ? "the city's public colleges"
+    : "the city's public schools and colleges";
 }
 
 function isoDate(year: number, month: number, day: number): string {
@@ -357,8 +367,11 @@ async function main() {
     const { year, unit } = unitOf.get(c.id)!;
     const cityItems = items.get(year)!.get(unit.id);
     if (!cityItems || cityItems.size === 0) throw new Error(`${c.name}: no items in ${year}`);
-    const end = unit.fiscalYearEnd;
+    const override = FISCAL_YEAR_END_OVERRIDES[c.id];
+    const end = override ?? unit.fiscalYearEnd;
     if (!end) throw new Error(`${c.name}: Census lists no fiscal year end for ${unit.id}`);
+    const fyNote = (month: number, day: number, fy: number, y: number): string =>
+      `Fiscal year ending ${MONTHS[month - 1]} ${day}, ${fy}${override ? ` (Census's directory lists ${override.censusSays})` : ""}: Census survey year ${y}, which covers fiscal years ending July 1, ${y - 1} through June 30, ${y}.`;
     const fiscalYear = fiscalYearEnding(year, end.month);
     const fyEnds = isoDate(fiscalYear, end.month, end.day);
     const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
@@ -382,11 +395,18 @@ async function main() {
       count: population[String(fy)] ?? null,
     });
 
+    // From the latest year the city reported: a year Census mostly estimated can leave whole
+    // services out (Salt Lake City's 2024 estimate has no utility items; QA cities-b).
+    const reported = [...SERIES_YEARS]
+      .reverse()
+      .map((y) => ({ y, found: itemsOf(c, y) }))
+      .find(({ found }) => found !== undefined && !imputedShare(found.items).mostlyEstimated);
+    const respYear = reported?.y ?? year;
     const responsibilities = buildResponsibilities({
       placeId: c.id,
-      items: cityItems,
-      surveyYear: year,
-      unitsSourceId: SOURCE_IDS.units(year),
+      items: reported?.found?.items ?? cityItems,
+      surveyYear: respYear,
+      unitsSourceId: SOURCE_IDS.units(respYear),
       govUnitsSourceId: SOURCE_IDS.govUnits,
       dependentSystems: dependentById,
       sheetName: GOV_UNITS.dependentSchoolsSheet,
@@ -415,41 +435,48 @@ async function main() {
           unitsSourceId: SOURCE_IDS.units(y),
           mappingId: MAPPING_ID,
           population: populationRef(fy),
-          notes: [
-            `Fiscal year ending ${MONTHS[end.month - 1]} ${end.day}, ${fy}: Census survey year ${y}, which covers fiscal years ending July 1, ${y - 1} through June 30, ${y}.`,
-            ...cityNotes,
-          ],
+          notes: [fyNote(end.month, end.day, fy, y), ...cityNotes],
         });
       }
-      const yEnd = found.unit.fiscalYearEnd;
+      const yEnd = override ?? found.unit.fiscalYearEnd;
       if (!yEnd)
         throw new Error(`${c.name}: Census lists no ${y} fiscal year end for ${found.unit.id}`);
       const fy = fiscalYearEnding(y, yEnd.month);
       const notes: string[] = [
-        `Fiscal year ending ${MONTHS[yEnd.month - 1]} ${yEnd.day}, ${fy}: Census survey year ${y}, which covers fiscal years ending July 1, ${y - 1} through June 30, ${y}.`,
-        `Census reports these figures for ${titleCase(found.unit.name)} (Census government ID ${found.unit.id}).`,
+        fyNote(yEnd.month, yEnd.day, fy, y),
+        // Census's own unit name ("Charleston City"), quoted as Census's, not as the city's name.
+        `Census lists this government as “${titleCase(found.unit.name)}” (Census government ID ${found.unit.id}).`,
         ...cityNotes,
       ];
       if (schoolNames.length > 0) {
+        // Census's names for school systems aren't their own ("Boston City Schools"), so the note
+        // says what they are and quotes Census's names (QA cities-a P14, cities-b NYC row).
+        const what = schoolKind(schools!.systems.map((id) => dependentById.get(id)!.level));
+        const listed = listOf(schoolNames.map((n) => `“${n}”`));
         notes.push(
           y === year
-            ? `Includes ${listOf(schoolNames)}, which Census counts as part of the city government.`
-            : `Includes ${listOf(schoolNames)}, which Census's ${GOV_UNITS.year} government units list counts as part of the city government.`,
+            ? `Includes ${what}, which Census counts as part of the city government (Census lists ${schoolNames.length === 1 ? "it" : "them"} as ${listed}).`
+            : `Includes ${what}, which Census's ${GOV_UNITS.year} government units list counts as part of the city government (as ${listed}).`,
         );
       }
       const former = FORMER_CITY_SCHOOL_SYSTEMS[c.id];
       if (former?.surveyYears.includes(y)) notes.push(former.note);
       const estimate = imputedShare(found.items);
       if (estimate.imputedItems > 0) {
+        // "1 of the 65 items ... for it", "all 46 items ... for them" (QA cities-a P2).
+        const count =
+          estimate.imputedItems === estimate.totalItems
+            ? `all ${estimate.totalItems} items`
+            : `${estimate.imputedItems} of the ${estimate.totalItems} items`;
         notes.push(
-          `Census estimated ${estimate.imputedItems} of the ${estimate.totalItems} items in this record; it had no survey response from the city for them.`,
+          `Census estimated ${count} in this record; it had no survey response from the city for ${estimate.imputedItems === 1 ? "it" : "them"}.`,
         );
       }
       // The survey year before, for the missing-value rule (lib/missing.ts).
       const prior = itemsOf(c, y - 1);
       const adjacent: AdjacentItems[] = [];
       if (prior) {
-        const pEnd = prior.unit.fiscalYearEnd ?? yEnd;
+        const pEnd = override ?? prior.unit.fiscalYearEnd ?? yEnd;
         adjacent.push({
           label: `Census survey ${y - 1} (fiscal year ending ${MONTHS[pEnd.month - 1]} ${pEnd.day}, ${fiscalYearEnding(y - 1, pEnd.month)})`,
           items: prior.items,

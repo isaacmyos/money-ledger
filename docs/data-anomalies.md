@@ -85,14 +85,37 @@ These were not checked against audited reports; the rule groups below say what t
 - **Fargo's swings (34-42%):** construction each time (F89, F44, F01; in 2019, F59 +$71M, natural resources), `rule:capital-outlay`.
 - **Phoenix 1.54, Tucson 1.62, Manchester 0.74:** flagged, not explained (`rule:ratio-surplus`, `rule:ratio-deficit`). For Phoenix and Tucson, utility and transit spending above their own revenue doesn't cover the gap; for Manchester, capital outlay doesn't.
 
+### QA round, December 2026 (docs/qa/)
+
+The five page-by-page QA reviews named jumps that pages showed without a word. Each was traced through Census's raw items (state type files and the Individual Unit Files in `data/raw/`); no audited report was opened this time, so a note says where a cause isn't confirmed. They are the QA `finding:` groups in `pipeline/census/anomaly-findings.ts`, and each has a record note.
+
+- **Pass-through entity taxes (21 states; Census reclassification).** Corporate income tax (T41) jumps in one year, by 45% or more and by more than individual income tax (T40) moves, and stays up, in states with elective pass-through entity (PTE) taxes, which partnerships and S corporations pay for their owners. Census's survey has only these two income-tax items; its 2024 technical documentation lists T41 as "Corporation Net Income Tax" and says nothing about PTE taxes. Minnesota Management and Budget's own fiscal 2025 figures show corporate franchise tax of $3.19B and individual income tax of $16.66B, against Census's fiscal 2024 $5.88B and $13.27B; the sums are close ($19.85B and $19.15B), so Census's corporate figure holds about $2.7B that the state books as individual income tax. Census appears to count PTE taxes as corporate income tax; Census hasn't said so. Jump years and T41 (state government): New Jersey 2021 ($3.57B to $5.96B); Alabama, California, Idaho, Illinois, Maryland, Massachusetts, Michigan, Minnesota and New York 2022 (New York $4.95B to $23.69B, Minnesota $2.42B to $5.27B, Illinois $5.73B to $11.03B); Arizona, Colorado, Georgia, Kansas, Rhode Island, Utah and Virginia 2023; Iowa, Kentucky, Missouri and Nebraska 2024 (Nebraska $0.69B to $1.72B). The note is on every record from the jump year, in both scopes, with that scope's numbers. Florida, Tennessee and Wisconsin also jump (2021-2023) but levy no individual income tax or had no new entity tax then, so they get no note.
+- **Conduit debt kept or dropped (states and cities; Census reclassification).** Census's 2022 survey dropped item 44T (debt for private borrowers). For each government with such debt, its 2022 long-term debt (49U) was compared with the 2021 debt plus 2022 borrowing (29U) less repayment (39U): for 52 records the conduit debt left the record, for 94 Census appears to have kept it in long-term debt (West Virginia, North Carolina, Oregon, Utah and Minnesota's state governments: all of it), and for 62 part of it. The note now says which, with the fiscal years; before, every one said debt "drops for that reason alone", which was wrong where it didn't drop.
+- **Alabama state and local debt 2024 (+32% after inflation).** Local short-term debt (64V) in Census's estimate: $13.06B against $0.41-0.60B in 2022-2023. The 2024 unit file has the Townley Water Authority (014127218273) reporting 64V of 364,000 (thousand dollars) while its 19U, 49U and 61V are 364: a thousand times too large, which Census's sample weighting multiplies into most of the jump.
+- **Idaho state and local hospitals 2024 (-73%).** The Kootenai Hospital District (164055189897; E36 $828.5M in 2023) is in the 2022 and 2023 unit files and directories and not in 2024's.
+- **West Virginia state debt (2022 +50%, 2024 -28%).** 2022: Census kept the $7.48B of conduit bonds in 49U and records $7.03B of new long-term debt issued (29U, against $1.0-1.4B in other years). 2024: $6.67B retired (39U, against $0.3-0.6B a year). Neither large item is confirmed.
+- **Washington individual income tax from 2023:** the capital gains tax.
+- **Wilmington's wage tax:** T40 $57.6M through survey 2016, T99 (other taxes) $60.3M from survey 2017.
+- **Louisville Metro debt (2022 -88%, 2024 +810%).** Opening debt 2022 $1.32B against closing 2021 $3.75B; opening 2024 $4.31B against closing 2023 $0.47B; interest paid $126-141M a year throughout. About $3-4B, most likely the Metropolitan Sewer District's, is out of Census's count in 2022-2023. Records 2022-2023 are flagged `understates` (debt).
+- **Bridgeport police 2024 (-72%):** E62 $101.4M to $28.8M while E89 and F89 rise $44.8M.
+- **Nashville property tax 2024 (-35%):** T01 $1.68B to $1.09B, reported, nothing rising to match.
+- **Memphis 2024:** C89 $169.7M to $479.6M and T01 $412.9M to $287.3M, both reported; all debt items Census's estimate.
+- **Houston fire 2024 (+139%):** E24 $497M to $1.19B, and $1.92B of long-term debt issued: the size of the firefighters' back-pay settlement.
+- **New Orleans debt 2023 (-41%):** retirement of $55M and no issue explain only $55M of a $385M fall.
+- **Atlanta interest 2024 (+161%):** I89 $168.9M to $440.3M; airport debt is in it.
+- **Wichita, Huntsville, Wilmington: no federal aid** in recent years although their single audits show federal spending; Wichita's state aid doubles twice.
+- **Utilities from Census items:** a utility the city runs now needs items the city reported (an item Census estimated is no evidence), from the latest year the city reported (Salt Lake City's 2024 estimate has no utility items); Anchorage's electric remnants after its 2020 sale and Charleston, SC's electric items (it runs no electric utility) are listed as not run (`pipeline/cities/responsibilities.ts`).
+
 ## Notes added to records
 
 Notes are added by `pipeline/census/data-notes.ts`, which both pipelines call; `tests/anomalies/anomalies.test.ts` checks them.
 
-- **Conduit debt (104 records):** on the first record from Census's 2022 survey wherever debt for private borrowers (44T) was 10% or more of the previous record's debt. It says how much of the previous year's debt it was.
+- **Conduit debt (208 records):** on the first record from Census's 2022 survey and the record after it, wherever debt for private borrowers (44T) was 10% or more of the previous record's debt. It says how much of the previous year's debt it was and whether it left the record (52), stayed in long-term debt (94) or partly stayed (62).
 - **Federal COVID-19 relief (548 records):** "Federal aid includes federal COVID-19 relief (the CARES Act of 2020 and the American Rescue Plan of 2021)", on state records for fiscal 2020-2023 and city records for fiscal 2020-2024 whose federal aid is more than 25% and more than $50M (states) or $10M (cities) above the last pre-2020 record.
-- **Case notes (36 records):** California 2022-2024 (pass-through entity tax; storm postponement), New York 2022 (pass-through entity tax), Texas state government 2022-2024 (debt doesn't reconcile), Minneapolis 2017-2023 (sales tax is tax increment; 2020 property tax; conduit interest; community development; 2023 interest earnings), Salt Lake City 2016-2023 (airport) and 2024 (imputation), Huntsville 2022-2023, Anchorage 2020, Chicago 2021.
-- **Financial administration from Census's 2022 survey (19 records):** on the first record of each case in `rule:census-2022-financial-administration` (the note and the rule use the same test, and a test checks they pick the same records), saying how much E23 rose and that earlier years aren't comparable.
+- **Pass-through entity taxes (98 records):** every record from the jump year in the 21 states above.
+- **Case notes:** California 2023-2024 (storm postponement), Texas state government 2022-2024 (debt doesn't reconcile), the QA round's cases above, Minneapolis 2017-2023 (sales tax is tax increment; 2020 property tax; conduit interest; community development; 2023 interest earnings), Salt Lake City 2016-2023 (airport) and 2024 (imputation), Huntsville 2022-2023, Anchorage 2020, Chicago 2021.
+- **Financial administration from Census's 2022 survey (38 records):** on the first record of each case in `rule:census-2022-financial-administration` and the record after it (the note and the rule use the same test, and a test checks they pick the same records), saying how much E23 rose and that earlier years aren't comparable.
+- **A jump's note goes on two records:** the year of the jump and the year after, so a page whose latest year is the one after still explains the jump in its chart and change line. Such notes name their fiscal years.
 - **Payments to other governments by purpose (27 records):** on every city record from Census's 2022 survey on where, in survey 2021, payments to other governments split by purpose (L and M codes other than L89 and M89, outside "other") were 1% or more of spending: Boston, Bridgeport, Denver, Las Vegas, New York City, Omaha, Philadelphia, Seattle and Virginia Beach. It names the functions and amounts that moved into "other" (Las Vegas police $146.6M, its payment to the Las Vegas Metropolitan Police Department; New York City public welfare $5.76B). States lost S67 and J85 the same year, but they were under 1% of spending everywhere (largest California, 0.73%), so no state gets this note.
 - **Debt Census estimated (53 records, plus 17 on the year after):** on every city record whose year-end debt (49U) Census imputed. In 40 of them Census carried the debt forward and subtracted the last reported retirement with no new borrowing (Austin fiscal 2016-2020: $6.45B to $1.16B, $1.04B a year, then $7.44B in fiscal 2021), and the note says so with the amount; the other 13 say the change may come from the estimate. The first reported year after an estimate says the year before was an estimate.
 
@@ -112,15 +135,16 @@ Everything from "Counts" down is generated.
 
 | Cause | Cases |
 | --- | ---: |
-| real_event (likely; assigned by rule, not checked) | 2768 |
-| unexplained (flagged; not checked) | 1211 |
+| real_event (likely; assigned by rule, not checked) | 2707 |
+| unexplained (flagged; not checked) | 1207 |
 | census_imputation (likely; assigned by rule, not checked) | 199 |
-| real_event (checked) | 49 |
-| census_reclassification (checked) | 28 |
+| census_reclassification (checked) | 79 |
+| real_event (checked) | 47 |
+| census_coding (checked) | 22 |
 | census_reclassification (likely; assigned by rule, not checked) | 20 |
-| census_coding (checked) | 13 |
-| unit_change (checked) | 7 |
+| unit_change (checked) | 8 |
 | census_imputation (checked) | 6 |
+| unexplained (checked) | 6 |
 
 Causes:
 
@@ -137,45 +161,58 @@ Causes:
 
 | Group | Cause | Checked | Cases | Reason |
 | --- | --- | --- | ---: | --- |
+| `finding:alabama-2024-short-term-debt` | census_coding | yes | 1 | Alabama's local short-term debt (64V) in Census's 2024 estimate is $13.06B, against $0.41-0.60B in 2022-2023. In the 2024 Individual Unit File the Townley Water Authority (Census ID 014127218273), a sampled special district, reports 64V of 364,000 (thousand dollars) while its 19U, 49U and 61V are 364: a thousand times too large, most likely a keying error, which Census's sample weighting multiplies into most of the jump. Not confirmed with Census. |
 | `finding:anchorage-utility-sale` | census_coding | yes | 5 | Census records $694.6M of special assessments (U11) for Anchorage in fiscal 2020, against $1-4M in other years. The Municipality sold its electric utility (Municipal Light & Power) to Chugach Electric Association on October 30, 2020 (audited 2020 report, FAC 2020-12-CENSUS-0000129836, Note 23), and electric utility revenue (A92) disappears from Census's record the next year. The audited report treats the sale as a special item of the utility, not as special assessments; Census appears to have counted sale proceeds as general revenue. Fiscal 2021 revenue falls back for the same reason. |
+| `finding:atlanta-2024-interest` | unexplained | yes | 2 | Atlanta's interest on general debt (I89) rises from $168.9M to $440.3M in survey 2024. It includes interest on Hartsfield-Jackson Atlanta International Airport's debt (Census counts airports in general government; airport charges A01 $682.1M); the rise hasn't been checked against the audited report. |
+| `finding:bridgeport-2024-police` | census_coding | yes | 2 | Bridgeport's police spending (E62) falls from $101.4M to $28.8M in survey 2024 while spending Census can't assign to a function rises $44.8M (E89 +$28.4M, F89 +$16.4M); fire (E24) also falls $8.6M. A cut of this size is unlikely; probably a change in how the spending was reported. The City's audited report hasn't been checked. |
 | `finding:california-2022-spending` | real_event | yes | 6 | California's fiscal 2022 (July 2021 to June 2022) spent a record surplus and federal relief: Medi-Cal and other public welfare +$21.6B (Census moved Medicaid vendor payments from E74 to E79 that year, inside the same field), financial administration (E23) +$11.6B, consistent with the Golden State Stimulus payments to residents, aid to local governments in 'other' (M89, M30) +$10.9B, higher education +$13.3B and K-12 +$10.5B. Census's 2022 code change also moved $2.7B of Medicare drug payments to the federal government (S67, public welfare) into S89 ('other'). |
 | `finding:california-income-tax-timing` | real_event | yes | 13 | California's income taxes (T40, T41) moved with filing deadlines and capital gains. Fiscal 2020 (to June 2020) lost payments when the 2020 deadline moved from April 15 to July 15, and fiscal 2021 received them on top of a capital-gains surge (individual income tax $84.4B to $146.3B). In 2023 the state postponed its filing and payment deadline to November 16, 2023 for most counties after winter storms, so payments normally made by June 2023 arrived in fiscal 2024 (individual $146.2B, $96.4B, $123.1B in fiscal 2022-2024). |
 | `finding:california-medicaid-expansion` | real_event | yes | 4 | Medi-Cal's expansion under the Affordable Care Act (January 2014) had its first full year in fiscal 2015, paid almost entirely by the federal government at first: vendor payments (E74) rose $27.4B and federal public welfare aid (B79) $20.3B. |
 | `finding:chicago-2021-census-coverage` | census_reclassification | yes | 4 | From fiscal 2021 Census's record for Chicago takes in more of the City's funds. Census's 2021 property tax (T01 $3,348.0M, up from $1,450.2M) equals the audited property tax ($1,568.8M) plus special area (tax increment financing) property tax ($1,027.1M) plus the real estate transaction tax ($752.1M) exactly (FAC 2021-12-CENSUS-0000138815). Financial administration (E23) jumps from $162.9M to $2,227.1M, while the City's audited general government expenses rose only from $2,258.9M to $2,592.8M. |
 | `finding:federal-relief-texas-new-york` | real_event | yes | 5 | Federal COVID-19 relief: the CARES Act Coronavirus Relief Fund (spring 2020) and the American Rescue Plan's state fiscal recovery funds (2021), plus higher Medicaid matching. In Census's items it is mostly federal aid for health and hospitals (B42, fiscal 2019-2021: Texas state government $2.1B, $12.5B, $33.3B; Texas state and local $2.5B, $13.0B, $35.3B) and 'other' federal aid (B89, B94). |
+| `finding:houston-2024-fire` | real_event | yes | 1 | Houston's fire spending (E24) rises from $497.1M to $1,189.6M in survey 2024 and long-term debt issued (29U) is $1.92B, against $7.7M the year before: about the size and timing of the City's one-time back-pay settlement with its firefighters, paid with judgment bonds in June 2024. The audited report hasn't been checked. |
 | `finding:huntsville-2022-2023-spending` | census_coding | yes | 2 | Census's general expenditure for Huntsville in fiscal 2022 and 2023 is far below the City's audited spending, so revenue is 1.64 and 1.57 times spending. Census counts $90.9M and $87.1M of general capital outlay where the audited governmental funds show $157.3M and $196.1M, and none of the City's payments to Huntsville City Schools (audited intergovernmental assistance $33.9M and $36.6M; Census recorded such payments as M12 before 2022). Census's fiscal 2023 taxes also repeat fiscal 2022's (sales tax T09 303,110 both years; audited $303.1M and $325.5M). Source: FAC 2024-09-GSAFAC-0000373984, Schedule D and tax revenues by source. |
+| `finding:idaho-2024-kootenai-hospital` | unit_change | yes | 1 | Idaho's local hospital spending (E36) falls from $1.19B to $0.33B in fiscal 2024 because the Kootenai Hospital District (Census ID 164055189897; E36 $754.5M in 2022 and $828.5M in 2023) is in the 2022 and 2023 unit files and directories and not in 2024's. |
 | `finding:interest-earnings-california` | real_event | yes | 4 | Interest earnings (U20) rose with interest rates: California's state-and-local U20 went from $2.5B (fiscal 2022) to $10.7B and $20.7B in fiscal 2023 and 2024. Other miscellaneous revenue (U99) also rose. |
+| `finding:louisville-debt-coverage` | census_reclassification | yes | 2 | Census's debt for Louisville Metro: closing 49U $3.75B in survey 2021, opening 19U $1.32B and closing $0.54B in 2022, $0.47B in 2023, opening $4.31B and closing $4.41B in 2024, while interest paid (I89) stays at $126-141M a year and sewer construction (F80, the Metropolitan Sewer District's) is in the record every year. About $3-4B of long-term debt, most likely the sewer district's, is out of Census's count in 2022-2023 and back in 2024; the conduit bonds (44T $0.90B) account for little of it. |
+| `finding:memphis-2024-revenue` | unexplained | yes | 3 | Memphis in survey 2024: other state aid (C89, reported) $169.7M to $479.6M, property tax (T01, reported) $412.9M to $287.3M, federal aid (B89) $128.7M to $60.4M; Census estimated 21 of the 58 items, including all debt items. The audited report hasn't been checked. |
 | `finding:memphis-schools` | unit_change | yes | 7 | Memphis City Schools was part of the City of Memphis in Census's files until it merged into Shelby County Schools in July 2013: about $1.1B a year of K-12 spending (E12) and the state and county school aid that paid for it (C21, D21) leave the city's record in fiscal 2014. The 2012 and 2013 records already say so. |
 | `finding:minneapolis-2020-2021-revenue` | census_coding | yes | 3 | Minneapolis's Census revenue falls 28% from fiscal 2020 to 2021 ($1.37B to $0.99B), while the City's audited governmental revenue barely moved. The fall is Census coding on both sides: fiscal 2020 property tax (T01 $427.8M) is $50.2M above the audited property tax plus tax increment ($377.6M), and 2020 sales tax is tax increment (above); fiscal 2021 drops conduit-bond interest earnings (-$88.7M, above) and leaves out the City's community development charges (A50, $97.6M in 2020; audited charges for community planning and economic development $62.5M in 2021, back in 2022 under A89), which is also why charges rise again in 2022. |
 | `finding:minneapolis-2023` | real_event | yes | 3 | Fiscal 2023: police (E62) +$84.0M, partly real (the City's audited public safety expenses rose from $305.8M to $362.0M) and partly Census no longer listing protective inspection (E66, $24.3M in 2022, in 'other') separately. Other revenue falls $72.2M because Census's 2023 interest earnings (U20 $1.1M) match only the City's business-type activities ($1.1M audited); its governmental activities earned $47.9M, and special assessments (U11, $37.6M in 2022) are missing. |
 | `finding:minneapolis-conduit-debt` | census_reclassification | yes | 4 | Through survey 2021 (fiscal 2020) Census counted debt Minneapolis issued for private borrowers (conduit bonds, 44T: $1.74B at the end of 2020) and, it appears, the interest on it: Census's interest paid (I89) was $112-138M a year in fiscal 2018-2020 against the City's audited interest on its own debt of $18-21M, and Census's interest earnings (U20) $92-105M against audited $15-31M. Census stopped collecting conduit debt in survey 2022, and in fiscal 2021 I89 falls to $19.0M (audited $17.5M) and U20 to $8.3M (audited $0.8M). |
 | `finding:minneapolis-housing-2021-2023` | census_coding | yes | 1 | From fiscal 2021 Census has no current housing and community development spending (E50) for Minneapolis, only construction (F50: $54.4M, $48.8M, none in 2023), after $144-200M a year of E50 in 2015-2020. The City's audited community planning and economic development expenses were $194.2M, $228.5M and $198.4M in 2021-2023, in line with earlier years, so Census leaves most of this spending out (2023 is shown as not reported). |
 | `finding:minneapolis-sales-tax-is-tax-increment` | census_coding | yes | 1 | Census's general sales tax (T09) for Minneapolis in fiscal 2017-2020 equals the City's audited property tax increment to the thousand (55,666; 62,129; 66,303; 69,418), and tax increment is also in Census's property tax (T01; 2019: T01 353,456 vs audited property tax 287,049 + tax increment 66,303). The City's actual local sales, entertainment and lodging taxes (audited 'local taxes' 83,266; 89,794; 89,182; 49,290) are left out. From fiscal 2021, T09 is the real sales tax again, so the 2021 drop is the coding ending, not a fall in sales tax. Source: the City's ACFRs (FAC 2020-12-CENSUS-0000186308 and 2024-12-GSAFAC-0000370997, Schedule 2). |
-| `finding:pass-through-entity-taxes` | real_event | yes | 5 | New York's and California's corporate income tax (T41) jumps in fiscal 2022 (New York $4.95B to $23.69B, and it stays there; California $26.10B to $46.01B). Both states began elective pass-through entity taxes for tax year 2021, paid by partnerships and S corporations as a workaround for the federal $10,000 cap on deducting state taxes, and Census appears to count them as corporate income tax. Individual income tax (T40) and federal aid also rose in New York's fiscal 2022 total. |
+| `finding:nashville-2024-property-tax` | unexplained | yes | 1 | Nashville's property tax (T01, reported) falls from $1.68B to $1.09B in survey 2024 with no other revenue rising to match, so general revenue falls 15%. Metro's audited report hasn't been checked; the change may be in what was reported. |
+| `finding:new-orleans-2023-debt` | census_coding | yes | 1 | New Orleans survey 2024 (fiscal 2023): opening long-term debt (19U) $1.005B, retired (39U) $55.1M, none issued, closing (49U) $619.1M; about $331M of the fall isn't explained by Census's own items. Not confirmed with Census. |
+| `finding:pass-through-entity-taxes` | census_reclassification | yes | 48 | Corporate income tax (T41) jumps in one year, by 45% or more and by more than individual income tax (T40) moves, and stays up, in 21 states that offer elective pass-through entity taxes (paid by partnerships and S corporations for their owners, a response to the federal cap on deducting state taxes): New York $4.95B to $23.69B and California $26.10B to $46.01B in fiscal 2022, Minnesota $2.42B to $5.27B, Massachusetts $3.67B to $6.86B, Illinois $5.73B to $11.03B, New Jersey $3.57B to $5.96B (2021), Kentucky $1.21B to $2.04B and Nebraska $0.69B to $1.72B (2024), and others (docs/data-anomalies.md). Census's survey has one item for corporate (T41, 'Corporation Net Income Tax') and one for individual income tax (T40), and its documentation doesn't mention these taxes. Minnesota Management and Budget's fiscal 2025 figures show corporate franchise tax of $3.19B and individual income tax of $16.66B, against Census's fiscal 2024 $5.88B and $13.27B; the sums are close. So Census appears to count the entity taxes as corporate income tax; Census hasn't said so. |
 | `finding:salt-lake-city-2024-imputed` | census_imputation | yes | 6 | Salt Lake City did not report for survey 2024: Census estimated all 50 items (flag I). The estimate repeats or scales fiscal 2023's current items and leaves out every capital outlay (F) item and the utility items, so spending falls 50% and revenue is 1.84 times spending. The City's audited fiscal 2024 report (FAC 2024-06-GSAFAC-0000357232) shows $522.6M paid for airport construction, $231.4M for the sewer utility and $73.4M of governmental capital outlay, and $655.0M of new airport debt, none of which is in Census's figures. |
 | `finding:salt-lake-city-airport` | real_event | yes | 9 | The rebuilding of Salt Lake City International Airport (terminal redevelopment substantially opened in 2020, final phases through 2024, per the City's audited report): airport construction (F01) $154M (2016), $298M, $546M (2018) and $395-464M in 2022-2023, financed with airport revenue bonds (debt $0.58B in 2016 to $1.68B in 2017 and $4.11B in 2022). Spending exceeds revenue in 2018-2021 for the same reason. |
 | `finding:texas-debt` | census_coding | yes | 1 | Census's year-end long-term debt (49U) for the Texas state government doesn't follow from the borrowing and repayment Census itself records: $38.4B (2021), $59.5B, $48.0B, $64.9B (2024), while long-term debt issued minus retired (29U - 39U) was +$2.0B, +$3.2B and +$4.3B in 2022-2024. The 2023 figure looks low or the 2022 and 2024 figures high; not resolved with Census. |
+| `finding:washington-capital-gains-tax` | real_event | yes | 2 | Washington's individual income tax (T40) appears in fiscal 2023: its tax on long-term capital gains, first collected that year. Washington taxes no wages or salaries. |
+| `finding:west-virginia-debt` | census_coding | yes | 3 | West Virginia state government: in survey 2022 long-term debt (49U) goes from $5.89B to $20.01B. Census kept the former conduit bonds (44T, $7.48B) in 49U, and records $7.03B of new long-term debt issued (29U) against $1.0-1.4B in other years. In 2024 it records $6.67B retired (39U) against $0.3-0.6B a year in 2021-2023, and 49U falls to $15.07B. Neither large item is confirmed with Census. |
+| `finding:wichita-federal-and-state-aid` | census_coding | yes | 2 | Census records no federal aid for Wichita in surveys 2023-2024 (fiscal 2022-2023), while the City's single audits show $406M of federal spending in fiscal 2024; other state aid (C89) doubles each year, $38.5M, $84.5M, $154.6M. Census appears to leave out the City's federal money or count it as state aid; not confirmed with Census. |
+| `finding:wilmington-wage-tax` | census_reclassification | yes | 1 | Census counts Wilmington's wage tax (earned income tax) as individual income tax (T40, $57.6M) through survey 2016 and as other taxes (T99, $60.3M) from survey 2017. |
 | `rule:census-2022-codes` | census_reclassification | yes | 20 | Survey year 2022 (Census of Governments): Census stopped using several item codes, which appear in no 2022-2024 file for any state or city. Debt issued for private borrowers (44T) is no longer collected, cities' payments to other governments by purpose (L and M codes) became one code (L89, M89) in 'other', and states' Medicare drug payments to the federal government (S67, public welfare) moved to S89 ('other'). Most of this change is those codes. |
-| `rule:borrowing` | real_event | rule | 50 | New long-term borrowing, refunding or repayment (Census items 49U long-term and 64V short-term debt outstanding at year end). |
+| `rule:borrowing` | real_event | rule | 43 | New long-term borrowing, refunding or repayment (Census items 49U long-term and 64V short-term debt outstanding at year end). |
 | `rule:capital-outlay` | real_event | rule | 630 | Most of the change is construction or other capital outlay (Census F and G codes), which rises and falls as large projects start and finish. |
 | `rule:census-2022-financial-administration` | census_reclassification | rule | 20 | Most of the change is financial administration (E23) rising in Census's 2022 survey and staying up in every later year (at least half the rise is kept), so it is not relief that ended. Many governments' E23 rose at once that year (New York City $0.57B to $10.12B, Philadelphia $0.08B to $1.03B, the states' total $31.7B to $57.4B), with no matching fall in the cities' other functions, and Census's own published financial administration for all state and local governments rose from $59.3B (2021) to $98.6B (2022), then $98.1B and $101.0B (GS00LOCALFIN line LF0180). That points to a change in what Census counts as financial administration in its 2022 survey; Census's technical documentation doesn't describe it, and the cases were not checked one by one against audited reports (Chicago's, which was, is the finding chicago-2021-census-coverage). The first record of each case carries a note. |
 | `rule:census-imputed` | census_imputation | rule | 199 | Most of the change is in items Census estimated (flag I) because the government did not report them that year, or the record is mostly estimated. The jump compares an estimate with reported figures. |
 | `rule:charges` | real_event | rule | 38 | Most of the change is current charges (A codes): fees, tuition, hospital or airport charges and similar. |
 | `rule:conduit-debt` | real_event | rule | 2 | Most of the change is debt issued for private borrowers (Census item 44T, conduit or industrial revenue bonds), which Census counted in total debt through 2021. It rises and falls with conduit deals, and the borrowers, not the government, repay it. |
-| `rule:current-operations` | unexplained | rule | 1137 | Most of the change is current spending or aid paid to other governments (E, J, L, M, Q, S codes) in this function: a new or ended program, a one-time payment, or a change in how the government reports the function to Census. Not checked case by case. |
+| `rule:current-operations` | unexplained | rule | 1133 | Most of the change is current spending or aid paid to other governments (E, J, L, M, Q, S codes) in this function: a new or ended program, a one-time payment, or a change in how the government reports the function to Census. Not checked case by case. |
 | `rule:federal-aid` | real_event | rule | 105 | Most of the change is federal aid (B codes), for example the Medicaid expansion of 2014-2016 or a large one-time grant. |
-| `rule:federal-relief-2020-2024` | real_event | rule | 229 | Most of the change is federal aid (B codes) in fiscal 2020-2024: CARES Act and American Rescue Plan relief and enhanced Medicaid matching rising, then ending. |
-| `rule:income-taxes` | real_event | rule | 410 | Most of the change is individual or corporate income tax (T40, T41). These swing with capital gains and profits: the 2020 filing deadline moved from April to July (lower fiscal 2020, higher fiscal 2021), receipts boomed in 2021-2022 and fell back in 2023, and some states changed rates or business tax structure. |
+| `rule:federal-relief-2020-2024` | real_event | rule | 228 | Most of the change is federal aid (B codes) in fiscal 2020-2024: CARES Act and American Rescue Plan relief and enhanced Medicaid matching rising, then ending. |
+| `rule:income-taxes` | real_event | rule | 365 | Most of the change is individual or corporate income tax (T40, T41). These swing with capital gains and profits: the 2020 filing deadline moved from April to July (lower fiscal 2020, higher fiscal 2021), receipts boomed in 2021-2022 and fell back in 2023, and some states changed rates or business tax structure. |
 | `rule:interest-earnings` | real_event | rule | 156 | Most of the change is interest earnings (U20), which fell with interest rates in 2020-2021 and rose with them in 2023-2024 (some governments also record investment losses or gains). |
-| `rule:interest-paid` | real_event | rule | 142 | Interest on general debt (I89) changed with borrowing, refunding or one-time payments. |
+| `rule:interest-paid` | real_event | rule | 141 | Interest on general debt (I89) changed with borrowing, refunding or one-time payments. |
 | `rule:medicaid-welfare` | real_event | rule | 59 | Most of the change is public welfare, mostly Medicaid (E74, E77, E79, M79 and related codes): the 2014-2016 Medicaid expansion and the 2020-2023 continuous-enrollment rule grew it, and the end of continuous enrollment in 2023-2024 shrank it. |
 | `rule:misc-revenue` | real_event | rule | 231 | Most of the change is miscellaneous general revenue (U codes other than interest: special assessments, sale of property, settlements, donations and other). |
-| `rule:pandemic-programs` | real_event | rule | 174 | Most of the change is current spending or aid to other governments (E, J, M, Q codes) in fiscal 2020-2024 in a function that pandemic relief money was largely spent through: public health and hospitals (testing, vaccination), housing and community development (emergency rental assistance), and administration or 'other' (relief payments and grants), and the value rose and fell back: a rise is at least half undone by the latest record, and a fall comes after the value had risen more than 25% above its last pre-2020 level. Likely relief spending rising and then ending; not checked case by case. |
+| `rule:pandemic-programs` | real_event | rule | 173 | Most of the change is current spending or aid to other governments (E, J, M, Q codes) in fiscal 2020-2024 in a function that pandemic relief money was largely spent through: public health and hospitals (testing, vaccination), housing and community development (emergency rental assistance), and administration or 'other' (relief payments and grants), and the value rose and fell back: a rise is at least half undone by the latest record, and a fall comes after the value had risen more than 25% above its last pre-2020 level. Likely relief spending rising and then ending; not checked case by case. |
 | `rule:ratio-capital` | real_event | rule | 3 | Spending is well above revenue because of a large construction program (Census F and G codes) paid for with borrowing or savings; the capital outlay is at least as large as the gap. |
 | `rule:ratio-deficit` | unexplained | rule | 9 | Spending is well above revenue and capital outlay doesn't account for the gap. Possible causes are spending of reserves or borrowed money and revenue counted outside the general basis; not checked case by case. |
 | `rule:ratio-surplus` | unexplained | rule | 57 | Revenue is well above spending and neither utility or transit spending nor capital outlay accounts for the gap. Possible causes are savings, transfers to funds outside the general basis (pensions, utilities) or Census leaving out spending; not checked case by case. |
-| `rule:state-local-aid` | real_event | rule | 350 | Most of the change is aid from the state or from other local governments (C and D codes), including federal relief passed through the state in 2020-2023. |
-| `rule:taxes` | real_event | rule | 189 | Most of the change is taxes (T codes): a rate or base change, a new tax, or a swing in collections. |
+| `rule:state-local-aid` | real_event | rule | 347 | Most of the change is aid from the state or from other local governments (C and D codes), including federal relief passed through the state in 2020-2023. |
+| `rule:taxes` | real_event | rule | 186 | Most of the change is taxes (T codes): a rate or base change, a new tax, or a swing in collections. |
 | `rule:unexplained` | unexplained | rule | 8 | No single kind of item accounts for most of the change; the largest item changes are listed. Not checked case by case. |
 
 ## All year-over-year swings, largest first (4216)
@@ -214,7 +251,7 @@ Causes:
 | 30 | Texas | state | 2019→2020 | rev: federal_aid | $46.15B | $62.35B | $16.20B (+35%) | `finding:federal-relief-texas-new-york` | B42 +$10.4B; B79 +$4.4B; B46 +$1.2B |
 | 31 | California | state+local | 2022→2023 | rev: corporate_income_tax | $46.01B | $29.94B | -$16.07B (-35%) | `finding:california-income-tax-timing` | T41 -$16.1B |
 | 32 | California | state | 2022→2023 | rev: corporate_income_tax | $46.01B | $29.94B | -$16.07B (-35%) | `finding:california-income-tax-timing` | T41 -$16.1B |
-| 33 | New York | state | 2021→2022 | rev: individual_income_tax | $55.00B | $70.74B | $15.74B (+29%) | `rule:income-taxes` | T40 +$15.7B |
+| 33 | New York | state | 2021→2022 | rev: individual_income_tax | $55.00B | $70.74B | $15.74B (+29%) | `finding:pass-through-entity-taxes` | T40 +$15.7B |
 | 34 | Florida | state+local | 2022→2023 | spend: other | $20.98B | $36.55B | $15.56B (+74%) | `rule:pandemic-programs` | E03 +$13.0B; E21 +$1.4B; E89 +$555.1M |
 | 35 | Florida | state | 2022→2023 | spend: other | $10.58B | $25.90B | $15.33B (+145%) | `rule:pandemic-programs` | E03 +$13.0B; E21 +$1.4B; M89 +$403.2M |
 | 36 | Illinois | state+local | 2021→2022 | spend: k12_education | $30.43B | $45.30B | $14.87B (+49%) | `rule:current-operations` | E12 +$14.4B; F12 +$1.0B; G12 -$506.1M |
@@ -234,7 +271,7 @@ Causes:
 | 50 | Illinois | state+local | 2021→2022 | rev: federal_aid | $37.10B | $48.59B | $11.49B (+31%) | `rule:federal-relief-2020-2024` | B42 +$8.3B; B89 +$4.1B; B79 +$1.9B |
 | 51 | California | state+local | 2023→2024 | rev: corporate_income_tax | $29.94B | $41.41B | $11.47B (+38%) | `finding:california-income-tax-timing` | T41 +$11.5B |
 | 52 | California | state | 2023→2024 | rev: corporate_income_tax | $29.94B | $41.41B | $11.47B (+38%) | `finding:california-income-tax-timing` | T41 +$11.5B |
-| 53 | Alabama | state+local | 2023→2024 | DEBT | $31.43B | $42.78B | $11.36B (+36%) | `rule:borrowing` | 64V +$12.6B; 49U -$1.2B |
+| 53 | Alabama | state+local | 2023→2024 | DEBT | $31.43B | $42.78B | $11.36B (+36%) | `finding:alabama-2024-short-term-debt` | 64V +$12.6B; 49U -$1.2B |
 | 54 | Florida | state+local | 2023→2024 | spend: other | $36.55B | $25.26B | -$11.29B (-31%) | `rule:pandemic-programs` | E03 -$12.6B; F89 +$898.1M; E21 -$834.6M |
 | 55 | New York | state | 2021→2022 | spend: other | $11.73B | $22.91B | $11.18B (+95%) | `rule:current-operations` | E89 +$9.1B; M89 +$5.1B; M94 -$3.5B |
 | 56 | Florida | state | 2021→2022 | rev: federal_aid | $43.29B | $54.44B | $11.15B (+26%) | `rule:federal-relief-2020-2024` | B79 +$7.4B; B21 +$3.6B; B50 +$148.1M |
@@ -274,10 +311,10 @@ Causes:
 | 90 | Washington | state+local | 2020→2021 | rev: federal_aid | $17.65B | $24.44B | $6.78B (+38%) | `rule:federal-relief-2020-2024` | B42 +$1.9B; B79 +$1.5B; B89 +$1.4B |
 | 91 | New York City, NY | city | 2021→2022 | spend: other | $15.60B | $22.33B | $6.73B (+43%) | `rule:current-operations` | L89 +$8.2B; L94 -$1.9B; E89 +$516.9M |
 | 92 | Texas | state+local | 2017→2018 | spend: highways | $15.21B | $21.94B | $6.73B (+44%) | `rule:capital-outlay` | F45 +$6.1B; G45 +$767.8M; F44 -$279.5M |
-| 93 | West Virginia | state | 2021→2022 | DEBT | $13.37B | $20.01B | $6.64B (+50%) | `rule:borrowing` | 49U +$14.1B; 44T -$7.5B; 64V +$4.3M |
+| 93 | West Virginia | state | 2021→2022 | DEBT | $13.37B | $20.01B | $6.64B (+50%) | `finding:west-virginia-debt` | 49U +$14.1B; 44T -$7.5B; 64V +$4.3M |
 | 94 | Nevada | state | 2021→2022 | REVENUE TOTAL | $18.66B | $25.15B | $6.49B (+35%) | `rule:taxes` | B42 +$2.4B; T09 +$1.5B; T01 +$1.0B |
 | 95 | California | state | 2015→2016 | rev: charges_fees | $21.37B | $27.79B | $6.41B (+30%) | `rule:charges` | A89 +$3.2B; A18 +$2.6B; A36 +$512.7M |
-| 96 | West Virginia | state+local | 2021→2022 | DEBT | $17.09B | $23.44B | $6.34B (+37%) | `rule:borrowing` | 49U +$14.1B; 44T -$7.8B; 64V +$15.7M |
+| 96 | West Virginia | state+local | 2021→2022 | DEBT | $17.09B | $23.44B | $6.34B (+37%) | `finding:west-virginia-debt` | 49U +$14.1B; 44T -$7.8B; 64V +$15.7M |
 | 97 | Austin, TX | city | 2020→2021 | DEBT | $1.16B | $7.44B | $6.27B (+540%) | `rule:census-imputed` | 49U +$6.4B (imputed); 44T -$146.1M (imputed) |
 | 98 | New Jersey | state+local | 2020→2021 | rev: federal_aid | $20.06B | $26.25B | $6.19B (+31%) | `rule:federal-relief-2020-2024` | B42 +$3.1B; B79 +$1.4B; B89 +$1.2B |
 | 99 | Utah | state | 2020→2021 | REVENUE TOTAL | $21.27B | $27.40B | $6.13B (+29%) | `rule:income-taxes` | T40 +$2.9B; B79 +$670.3M; B42 +$629.1M |
@@ -300,17 +337,17 @@ Causes:
 | 116 | Texas | state | 2020→2021 | spend: health | $4.13B | $9.70B | $5.57B (+135%) | `rule:pandemic-programs` | E32 +$5.5B; M32 +$53.1M; F32 +$52.5M |
 | 117 | Texas | state | 2020→2021 | rev: other_revenue | $15.44B | $21.01B | $5.57B (+36%) | `rule:misc-revenue` | U99 +$5.1B; U20 -$358.2M; U95 +$343.1M |
 | 118 | Detroit, MI | city | 2015→2016 | DEBT | $7.83B | $2.46B | -$5.36B (-69%) | `rule:borrowing` | 49U -$5.4B; 64V -$6.4M |
-| 119 | Illinois | state+local | 2021→2022 | rev: corporate_income_tax | $5.73B | $11.03B | $5.30B (+93%) | `rule:income-taxes` | T41 +$5.3B |
-| 120 | Illinois | state | 2021→2022 | rev: corporate_income_tax | $5.73B | $11.03B | $5.30B (+93%) | `rule:income-taxes` | T41 +$5.3B |
+| 119 | Illinois | state+local | 2021→2022 | rev: corporate_income_tax | $5.73B | $11.03B | $5.30B (+93%) | `finding:pass-through-entity-taxes` | T41 +$5.3B |
+| 120 | Illinois | state | 2021→2022 | rev: corporate_income_tax | $5.73B | $11.03B | $5.30B (+93%) | `finding:pass-through-entity-taxes` | T41 +$5.3B |
 | 121 | Nevada | state | 2022→2023 | SPENDING TOTAL | $18.42B | $23.71B | $5.29B (+29%) | `rule:current-operations` | Q12 +$3.6B; E79 +$1.0B; M89 +$192.7M |
 | 122 | Missouri | state | 2021→2022 | rev: federal_aid | $15.11B | $20.38B | $5.27B (+35%) | `rule:federal-relief-2020-2024` | B42 +$2.8B; B79 +$1.5B; B21 +$954.3M |
 | 123 | Kentucky | state | 2021→2022 | DEBT | $15.36B | $10.22B | -$5.15B (-33%) | `rule:census-2022-codes` | 44T -$7.7B; 49U +$2.5B; 64V +$21.8M |
-| 124 | West Virginia | state | 2023→2024 | DEBT | $20.23B | $15.08B | -$5.15B (-25%) | `rule:borrowing` | 49U -$5.1B; 64V +$697K |
+| 124 | West Virginia | state | 2023→2024 | DEBT | $20.23B | $15.08B | -$5.15B (-25%) | `finding:west-virginia-debt` | 49U -$5.1B; 64V +$697K |
 | 125 | Pennsylvania | state+local | 2021→2022 | rev: other_revenue | $11.08B | $5.95B | -$5.13B (-46%) | `rule:misc-revenue` | U99 -$4.5B; U20 -$884.1M; U41 +$175.0M |
 | 126 | Virginia | state | 2020→2021 | rev: federal_aid | $17.56B | $22.61B | $5.05B (+29%) | `rule:federal-relief-2020-2024` | B42 +$3.3B; B79 +$1.6B; B21 +$252.0M |
 | 127 | Illinois | state+local | 2017→2018 | spend: other | $10.94B | $15.85B | $4.91B (+45%) | `rule:current-operations` | E89 +$4.4B; F01 +$294.7M; E52 +$294.0M |
-| 128 | Colorado | state+local | 2022→2023 | rev: individual_income_tax | $11.69B | $6.78B | -$4.91B (-42%) | `rule:income-taxes` | T40 -$4.9B |
-| 129 | Colorado | state | 2022→2023 | rev: individual_income_tax | $11.69B | $6.78B | -$4.91B (-42%) | `rule:income-taxes` | T40 -$4.9B |
+| 128 | Colorado | state+local | 2022→2023 | rev: individual_income_tax | $11.69B | $6.78B | -$4.91B (-42%) | `finding:pass-through-entity-taxes` | T40 -$4.9B |
+| 129 | Colorado | state | 2022→2023 | rev: individual_income_tax | $11.69B | $6.78B | -$4.91B (-42%) | `finding:pass-through-entity-taxes` | T40 -$4.9B |
 | 130 | Washington | state | 2020→2021 | rev: federal_aid | $15.78B | $20.68B | $4.90B (+31%) | `rule:federal-relief-2020-2024` | B42 +$1.6B; B79 +$1.4B; B89 +$1.2B |
 | 131 | Arizona | state | 2017→2018 | DEBT | $14.29B | $9.44B | -$4.85B (-34%) | `rule:conduit-debt` | 44T -$4.3B; 49U -$590.1M; 64V +$2.5M |
 | 132 | South Carolina | state+local | 2021→2022 | rev: federal_aid | $13.46B | $18.29B | $4.82B (+36%) | `rule:federal-relief-2020-2024` | B42 +$3.1B; B79 +$1.2B; B89 +$849.8M |
@@ -342,7 +379,7 @@ Causes:
 | 158 | Illinois | state | 2015→2016 | spend: other | $13.55B | $9.36B | -$4.19B (-31%) | `rule:current-operations` | E89 -$3.6B; M89 -$315.8M; M21 -$100.0M |
 | 159 | Connecticut | state+local | 2021→2022 | spend: other | $5.51B | $9.70B | $4.19B (+76%) | `rule:current-operations` | E89 +$4.1B; G89 -$197.2M; F89 +$189.1M |
 | 160 | New York City, NY | city | 2022→2023 | rev: state_aid | $14.43B | $18.58B | $4.15B (+29%) | `rule:state-local-aid` | C89 +$4.2B |
-| 161 | Louisville, KY | city | 2021→2022 | DEBT | $4.65B | $539.0M | -$4.11B (-88%) | `rule:borrowing` | 49U -$3.2B; 44T -$896.6M (imputed); 64V +$909K |
+| 161 | Louisville, KY | city | 2021→2022 | DEBT | $4.65B | $539.0M | -$4.11B (-88%) | `finding:louisville-debt-coverage` | 49U -$3.2B; 44T -$896.6M (imputed); 64V +$909K |
 | 162 | Georgia | state+local | 2021→2022 | rev: individual_income_tax | $14.22B | $18.29B | $4.07B (+29%) | `rule:income-taxes` | T40 +$4.1B |
 | 163 | Georgia | state | 2021→2022 | rev: individual_income_tax | $14.22B | $18.29B | $4.07B (+29%) | `rule:income-taxes` | T40 +$4.1B |
 | 164 | Illinois | state+local | 2017→2018 | rev: individual_income_tax | $13.26B | $17.28B | $4.03B (+30%) | `rule:income-taxes` | T40 +$4.0B |
@@ -351,7 +388,7 @@ Causes:
 | 167 | California | state | 2022→2023 | spend: highways | $12.78B | $16.76B | $3.99B (+31%) | `rule:current-operations` | M44 +$1.8B; E44 +$1.1B; F44 +$1.1B |
 | 168 | California | state+local | 2019→2020 | rev: corporate_income_tax | $13.79B | $9.82B | -$3.97B (-29%) | `rule:income-taxes` | T41 -$4.0B |
 | 169 | California | state | 2019→2020 | rev: corporate_income_tax | $13.79B | $9.82B | -$3.97B (-29%) | `rule:income-taxes` | T41 -$4.0B |
-| 170 | Louisville, KY | city | 2023→2024 | DEBT | $472.2M | $4.44B | $3.97B (+840%) | `rule:borrowing` | 49U +$3.9B; 64V +$23.8M |
+| 170 | Louisville, KY | city | 2023→2024 | DEBT | $472.2M | $4.44B | $3.97B (+840%) | `finding:louisville-debt-coverage` | 49U +$3.9B; 64V +$23.8M |
 | 171 | Florida | state+local | 2021→2022 | spend: government_administration | $8.91B | $12.84B | $3.93B (+44%) | `rule:census-2022-financial-administration` | E23 +$3.6B; E25 +$410.8M; G29 -$129.4M |
 | 172 | New York City, NY | city | 2023→2024 | rev: federal_aid | $15.30B | $11.41B | -$3.89B (-25%) | `rule:federal-relief-2020-2024` | B89 -$3.9B |
 | 173 | Pennsylvania | state+local | 2022→2023 | rev: other_revenue | $5.95B | $9.84B | $3.89B (+65%) | `rule:interest-earnings` | U20 +$2.1B; U99 +$1.6B; U41 +$192.1M |
@@ -387,8 +424,8 @@ Causes:
 | 203 | Connecticut | state | 2014→2015 | spend: public_welfare | $7.49B | $4.26B | -$3.23B (-43%) | `rule:medicaid-welfare` | E74 -$3.0B; M79 -$136.1M; E75 -$107.7M |
 | 204 | Missouri | state | 2022→2023 | spend: public_welfare | $12.04B | $15.24B | $3.20B (+27%) | `rule:medicaid-welfare` | E79 +$3.2B; E77 +$24.0M; M79 -$8.3M |
 | 205 | Kentucky | state | 2019→2020 | rev: federal_aid | $12.22B | $15.41B | $3.19B (+26%) | `rule:federal-relief-2020-2024` | B42 +$1.6B; B79 +$1.3B; B46 +$101.1M |
-| 206 | Massachusetts | state+local | 2021→2022 | rev: corporate_income_tax | $3.67B | $6.86B | $3.18B (+87%) | `rule:income-taxes` | T41 +$3.2B |
-| 207 | Massachusetts | state | 2021→2022 | rev: corporate_income_tax | $3.67B | $6.86B | $3.18B (+87%) | `rule:income-taxes` | T41 +$3.2B |
+| 206 | Massachusetts | state+local | 2021→2022 | rev: corporate_income_tax | $3.67B | $6.86B | $3.18B (+87%) | `finding:pass-through-entity-taxes` | T41 +$3.2B |
+| 207 | Massachusetts | state | 2021→2022 | rev: corporate_income_tax | $3.67B | $6.86B | $3.18B (+87%) | `finding:pass-through-entity-taxes` | T41 +$3.2B |
 | 208 | Texas | state | 2021→2022 | spend: health | $9.70B | $6.58B | -$3.11B (-32%) | `rule:pandemic-programs` | E32 -$3.1B; F32 -$44.1M; M32 +$31.8M |
 | 209 | Connecticut | state+local | 2014→2015 | spend: public_welfare | $6.84B | $3.75B | -$3.09B (-45%) | `rule:medicaid-welfare` | E74 -$3.0B; E75 -$107.7M; E79 +$51.2M |
 | 210 | California | state | 2015→2016 | spend: natural_resources | $3.81B | $6.90B | $3.09B (+81%) | `rule:current-operations` | E59 +$1.6B; F59 +$1.1B; M59 +$362.5M |
@@ -416,8 +453,8 @@ Causes:
 | 232 | California | state+local | 2015→2016 | spend: natural_resources | $4.83B | $7.71B | $2.88B (+60%) | `rule:current-operations` | E59 +$1.6B; F59 +$1.3B; G59 +$22.0M |
 | 233 | Georgia | state+local | 2020→2021 | spend: other | $5.87B | $8.73B | $2.86B (+49%) | `rule:current-operations` | E89 +$2.4B; E21 +$162.7M; E87 +$113.1M |
 | 234 | Rhode Island | state | 2020→2021 | REVENUE TOTAL | $9.83B | $12.68B | $2.85B (+29%) | `rule:federal-relief-2020-2024` | B42 +$1.7B; T40 +$515.8M; B89 +$308.6M |
-| 235 | Minnesota | state+local | 2021→2022 | rev: corporate_income_tax | $2.42B | $5.27B | $2.85B (+117%) | `rule:income-taxes` | T41 +$2.8B |
-| 236 | Minnesota | state | 2021→2022 | rev: corporate_income_tax | $2.42B | $5.27B | $2.85B (+117%) | `rule:income-taxes` | T41 +$2.8B |
+| 235 | Minnesota | state+local | 2021→2022 | rev: corporate_income_tax | $2.42B | $5.27B | $2.85B (+117%) | `finding:pass-through-entity-taxes` | T41 +$2.8B |
+| 236 | Minnesota | state | 2021→2022 | rev: corporate_income_tax | $2.42B | $5.27B | $2.85B (+117%) | `finding:pass-through-entity-taxes` | T41 +$2.8B |
 | 237 | Kentucky | state+local | 2021→2022 | spend: k12_education | $7.91B | $10.75B | $2.84B (+36%) | `rule:current-operations` | E12 +$2.7B; F12 +$376.0M; G12 -$239.3M |
 | 238 | Arizona | state+local | 2015→2016 | spend: public_welfare | $10.11B | $12.94B | $2.83B (+28%) | `rule:medicaid-welfare` | E74 +$2.7B; E79 +$163.3M; J67 +$118.4M |
 | 239 | California | state | 2021→2022 | spend: health | $9.46B | $12.28B | $2.82B (+30%) | `rule:current-operations` | M32 +$3.7B; E32 -$844.8M; F32 +$341K |
@@ -459,8 +496,8 @@ Causes:
 | 275 | Baltimore, MD | city | 2015→2016 | DEBT | $3.21B | $804.4M | -$2.41B (-75%) | `rule:borrowing` | 49U -$2.4B |
 | 276 | Florida | state | 2018→2019 | spend: other | $9.03B | $11.43B | $2.40B (+27%) | `rule:current-operations` | E03 +$1.4B; E89 +$736.6M; E21 +$136.0M |
 | 277 | Idaho | state+local | 2021→2022 | DEBT | $6.08B | $3.68B | -$2.40B (-39%) | `rule:census-2022-codes` | 44T -$2.4B; 49U +$35.4M; 64V -$1.0M |
-| 278 | New Jersey | state+local | 2020→2021 | rev: corporate_income_tax | $3.57B | $5.96B | $2.39B (+67%) | `rule:income-taxes` | T41 +$2.4B |
-| 279 | New Jersey | state | 2020→2021 | rev: corporate_income_tax | $3.57B | $5.96B | $2.39B (+67%) | `rule:income-taxes` | T41 +$2.4B |
+| 278 | New Jersey | state+local | 2020→2021 | rev: corporate_income_tax | $3.57B | $5.96B | $2.39B (+67%) | `finding:pass-through-entity-taxes` | T41 +$2.4B |
+| 279 | New Jersey | state | 2020→2021 | rev: corporate_income_tax | $3.57B | $5.96B | $2.39B (+67%) | `finding:pass-through-entity-taxes` | T41 +$2.4B |
 | 280 | New York City, NY | city | 2019→2020 | rev: federal_aid | $6.10B | $8.48B | $2.39B (+39%) | `rule:federal-relief-2020-2024` | B42 +$1.5B; B79 +$846.6M; B94 +$45.7M |
 | 281 | Ohio | state | 2020→2021 | rev: individual_income_tax | $8.28B | $10.66B | $2.38B (+29%) | `rule:income-taxes` | T40 +$2.4B |
 | 282 | New Jersey | state+local | 2021→2022 | spend: higher_education | $7.99B | $10.34B | $2.35B (+29%) | `rule:current-operations` | J19 +$1.9B; E18 +$334.2M; F18 +$195.9M |
@@ -469,8 +506,8 @@ Causes:
 | 285 | Louisville, KY | city | 2019→2020 | DEBT | $2.28B | $4.62B | $2.34B (+103%) | `rule:borrowing` | 49U +$2.3B; 44T -$3.6M (imputed) |
 | 286 | Louisiana | state | 2016→2017 | spend: public_welfare | $8.89B | $11.23B | $2.34B (+26%) | `rule:medicaid-welfare` | E74 +$2.3B; E79 +$79.5M; J67 -$2.9M |
 | 287 | Rhode Island | state+local | 2020→2021 | rev: federal_aid | $4.33B | $6.63B | $2.30B (+53%) | `rule:federal-relief-2020-2024` | B42 +$1.7B; B89 +$369.2M; B79 +$179.3M |
-| 288 | Arizona | state+local | 2022→2023 | rev: individual_income_tax | $7.53B | $5.24B | -$2.29B (-30%) | `rule:income-taxes` | T40 -$2.3B |
-| 289 | Arizona | state | 2022→2023 | rev: individual_income_tax | $7.53B | $5.24B | -$2.29B (-30%) | `rule:income-taxes` | T40 -$2.3B |
+| 288 | Arizona | state+local | 2022→2023 | rev: individual_income_tax | $7.53B | $5.24B | -$2.29B (-30%) | `finding:pass-through-entity-taxes` | T40 -$2.3B |
+| 289 | Arizona | state | 2022→2023 | rev: individual_income_tax | $7.53B | $5.24B | -$2.29B (-30%) | `finding:pass-through-entity-taxes` | T40 -$2.3B |
 | 290 | Wisconsin | state | 2021→2022 | spend: government_administration | $1.12B | $3.41B | $2.29B (+204%) | `rule:census-2022-financial-administration` | E23 +$2.2B; E25 +$29.0M; G29 -$20.6M |
 | 291 | Indiana | state | 2020→2021 | rev: individual_income_tax | $8.30B | $10.58B | $2.28B (+27%) | `rule:income-taxes` | T40 +$2.3B |
 | 292 | Montana | state | 2020→2021 | REVENUE TOTAL | $7.70B | $9.98B | $2.27B (+29%) | `rule:federal-relief-2020-2024` | B42 +$1.3B; T40 +$550.7M; B79 +$178.8M |
@@ -539,8 +576,8 @@ Causes:
 | 355 | Texas | state | 2021→2022 | spend: government_administration | $3.18B | $4.99B | $1.80B (+57%) | `rule:census-2022-financial-administration` | E23 +$1.6B; E25 +$88.5M; F31 +$56.9M |
 | 356 | Wisconsin | state+local | 2016→2017 | spend: highways | $3.80B | $5.60B | $1.80B (+47%) | `rule:capital-outlay` | F44 +$2.0B; E44 -$370.8M; G44 +$182.7M |
 | 357 | California | state | 2018→2019 | spend: interest_on_debt | $7.03B | $5.25B | -$1.79B (-25%) | `rule:interest-paid` | I89 -$1.8B |
-| 358 | Michigan | state+local | 2021→2022 | rev: corporate_income_tax | $1.50B | $3.28B | $1.79B (+119%) | `rule:income-taxes` | T41 +$1.8B |
-| 359 | Michigan | state | 2021→2022 | rev: corporate_income_tax | $1.50B | $3.28B | $1.79B (+119%) | `rule:income-taxes` | T41 +$1.8B |
+| 358 | Michigan | state+local | 2021→2022 | rev: corporate_income_tax | $1.50B | $3.28B | $1.79B (+119%) | `finding:pass-through-entity-taxes` | T41 +$1.8B |
+| 359 | Michigan | state | 2021→2022 | rev: corporate_income_tax | $1.50B | $3.28B | $1.79B (+119%) | `finding:pass-through-entity-taxes` | T41 +$1.8B |
 | 360 | Washington | state+local | 2019→2020 | spend: other | $6.35B | $8.12B | $1.77B (+28%) | `rule:current-operations` | E89 +$1.1B; E21 +$386.4M; G87 +$137.1M |
 | 361 | Alaska | state | 2012→2013 | rev: other_taxes | $6.17B | $4.40B | -$1.77B (-29%) | `rule:taxes` | T53 -$1.8B; T16 +$1.8M; T23 -$1.7M |
 | 362 | South Dakota | state | 2021→2022 | REVENUE TOTAL | $5.21B | $6.97B | $1.76B (+34%) | `rule:federal-relief-2020-2024` | B42 +$1.3B; T09 +$250.8M; B79 +$184.0M |
@@ -556,8 +593,8 @@ Causes:
 | 372 | Massachusetts | state+local | 2022→2023 | rev: other_revenue | $6.48B | $8.22B | $1.74B (+27%) | `rule:interest-earnings` | U20 +$1.5B; U95 +$96.4M; U99 +$59.1M |
 | 373 | Arizona | state | 2016→2017 | spend: higher_education | $5.42B | $7.16B | $1.74B (+32%) | `rule:current-operations` | J19 +$1.6B; E18 +$96.4M; F16 +$28.2M |
 | 374 | New Mexico | state | 2021→2022 | rev: charges_fees | $2.17B | $3.89B | $1.72B (+79%) | `rule:charges` | A36 +$1.7B; A18 -$22.6M; A16 +$20.6M |
-| 375 | Virginia | state+local | 2022→2023 | rev: corporate_income_tax | $2.65B | $4.37B | $1.72B (+65%) | `rule:income-taxes` | T41 +$1.7B |
-| 376 | Virginia | state | 2022→2023 | rev: corporate_income_tax | $2.65B | $4.37B | $1.72B (+65%) | `rule:income-taxes` | T41 +$1.7B |
+| 375 | Virginia | state+local | 2022→2023 | rev: corporate_income_tax | $2.65B | $4.37B | $1.72B (+65%) | `finding:pass-through-entity-taxes` | T41 +$1.7B |
+| 376 | Virginia | state | 2022→2023 | rev: corporate_income_tax | $2.65B | $4.37B | $1.72B (+65%) | `finding:pass-through-entity-taxes` | T41 +$1.7B |
 | 377 | North Carolina | state | 2023→2024 | spend: other | $4.54B | $6.24B | $1.70B (+38%) | `rule:current-operations` | E89 +$1.1B; M30 +$298.0M; M01 +$294.7M |
 | 378 | Minneapolis, MN | city | 2020→2021 | DEBT | $2.57B | $879.1M | -$1.69B (-66%) | `finding:minneapolis-conduit-debt` | 44T -$1.7B; 49U +$49.1M |
 | 379 | Texas | state | 2019→2020 | spend: other | $5.18B | $6.88B | $1.69B (+33%) | `rule:current-operations` | E89 +$1.7B; G85 -$351.8M; M89 +$213.4M |
@@ -681,8 +718,8 @@ Causes:
 | 497 | Michigan | state | 2022→2023 | rev: other_revenue | $4.10B | $5.41B | $1.31B (+32%) | `rule:interest-earnings` | U20 +$1.3B; U50 -$121.2M; U95 +$81.4M |
 | 498 | Missouri | state+local | 2022→2023 | rev: other_revenue | $4.07B | $5.37B | $1.30B (+32%) | `rule:interest-earnings` | U20 +$707.3M; U99 +$481.0M; U50 +$75.1M |
 | 499 | Texas | state | 2022→2023 | rev: local_aid | $4.63B | $5.93B | $1.30B (+28%) | `rule:state-local-aid` | D21 +$1.3B; D89 +$28.6M; D42 +$8.0M |
-| 500 | Georgia | state+local | 2022→2023 | rev: corporate_income_tax | $2.51B | $3.81B | $1.30B (+52%) | `rule:income-taxes` | T41 +$1.3B |
-| 501 | Georgia | state | 2022→2023 | rev: corporate_income_tax | $2.51B | $3.81B | $1.30B (+52%) | `rule:income-taxes` | T41 +$1.3B |
+| 500 | Georgia | state+local | 2022→2023 | rev: corporate_income_tax | $2.51B | $3.81B | $1.30B (+52%) | `finding:pass-through-entity-taxes` | T41 +$1.3B |
+| 501 | Georgia | state | 2022→2023 | rev: corporate_income_tax | $2.51B | $3.81B | $1.30B (+52%) | `finding:pass-through-entity-taxes` | T41 +$1.3B |
 | 502 | Iowa | state+local | 2020→2021 | rev: other_revenue | $3.76B | $2.47B | -$1.30B (-34%) | `rule:misc-revenue` | U11 -$1.1B; U20 -$77.2M; U50 -$65.8M |
 | 503 | Connecticut | state+local | 2018→2019 | rev: corporate_income_tax | $770.9M | $2.07B | $1.29B (+168%) | `rule:income-taxes` | T41 +$1.3B |
 | 504 | Connecticut | state | 2018→2019 | rev: corporate_income_tax | $770.9M | $2.07B | $1.29B (+168%) | `rule:income-taxes` | T41 +$1.3B |
@@ -693,8 +730,8 @@ Causes:
 | 509 | Alaska | state | 2022→2023 | spend: k12_education | $632.2M | $1.90B | $1.27B (+201%) | `rule:current-operations` | M12 +$1.2B; F12 +$44.6M; E12 +$24.8M |
 | 510 | Colorado | state | 2021→2022 | spend: health | $1.18B | $2.44B | $1.27B (+108%) | `rule:current-operations` | E32 +$1.1B; F32 +$241.8M; G32 -$76.7M |
 | 511 | Louisiana | state+local | 2014→2015 | spend: hospitals | $4.18B | $2.91B | -$1.26B (-30%) | `rule:current-operations` | E36 -$1.2B; F36 -$53.2M; G36 +$32.7M |
-| 512 | Maryland | state+local | 2021→2022 | rev: corporate_income_tax | $1.84B | $3.10B | $1.26B (+69%) | `rule:income-taxes` | T41 +$1.3B |
-| 513 | Maryland | state | 2021→2022 | rev: corporate_income_tax | $1.84B | $3.10B | $1.26B (+69%) | `rule:income-taxes` | T41 +$1.3B |
+| 512 | Maryland | state+local | 2021→2022 | rev: corporate_income_tax | $1.84B | $3.10B | $1.26B (+69%) | `finding:pass-through-entity-taxes` | T41 +$1.3B |
+| 513 | Maryland | state | 2021→2022 | rev: corporate_income_tax | $1.84B | $3.10B | $1.26B (+69%) | `finding:pass-through-entity-taxes` | T41 +$1.3B |
 | 514 | Oregon | state+local | 2022→2023 | spend: government_administration | $3.10B | $4.36B | $1.26B (+41%) | `rule:pandemic-programs` | E25 +$465.7M; E29 +$404.0M; E23 +$250.9M |
 | 515 | South Carolina | state | 2023→2024 | spend: government_administration | $2.30B | $1.04B | -$1.26B (-55%) | `rule:pandemic-programs` | E23 -$1.3B; M25 +$14.4M; E29 +$13.0M |
 | 516 | Maryland | state+local | 2023→2024 | spend: health | $4.24B | $2.99B | -$1.26B (-30%) | `rule:pandemic-programs` | E32 -$1.3B; F32 +$16.0M |
@@ -794,8 +831,8 @@ Causes:
 | 610 | Connecticut | state | 2021→2022 | rev: corporate_income_tax | $2.61B | $3.65B | $1.04B (+40%) | `rule:income-taxes` | T41 +$1.0B |
 | 611 | Oregon | state | 2020→2021 | spend: other | $3.59B | $4.62B | $1.04B (+29%) | `rule:current-operations` | E89 +$451.4M; M89 +$230.9M; E21 +$221.1M |
 | 612 | New York City, NY | city | 2013→2014 | rev: other_revenue | $3.93B | $4.97B | $1.03B (+26%) | `rule:misc-revenue` | U99 +$718.5M; U11 +$240.6M; U30 +$75.8M |
-| 613 | Nebraska | state+local | 2023→2024 | rev: corporate_income_tax | $693.0M | $1.72B | $1.03B (+149%) | `rule:income-taxes` | T41 +$1.0B |
-| 614 | Nebraska | state | 2023→2024 | rev: corporate_income_tax | $693.0M | $1.72B | $1.03B (+149%) | `rule:income-taxes` | T41 +$1.0B |
+| 613 | Nebraska | state+local | 2023→2024 | rev: corporate_income_tax | $693.0M | $1.72B | $1.03B (+149%) | `finding:pass-through-entity-taxes` | T41 +$1.0B |
+| 614 | Nebraska | state | 2023→2024 | rev: corporate_income_tax | $693.0M | $1.72B | $1.03B (+149%) | `finding:pass-through-entity-taxes` | T41 +$1.0B |
 | 615 | Louisiana | state | 2016→2017 | rev: sales_tax | $3.19B | $4.22B | $1.03B (+32%) | `rule:taxes` | T09 +$1.0B |
 | 616 | Louisiana | state+local | 2022→2023 | spend: health | $2.11B | $1.08B | -$1.03B (-49%) | `rule:pandemic-programs` | E32 -$1.0B; F32 -$3.2M |
 | 617 | New York City, NY | city | 2017→2018 | spend: highways | $2.55B | $3.57B | $1.02B (+40%) | `rule:capital-outlay` | F45 +$801.6M; F44 +$306.7M; G45 -$99.3M |
@@ -823,8 +860,8 @@ Causes:
 | 639 | California | state | 2020→2021 | spend: sewerage_solid_waste | $3.56B | $2.59B | -$965.3M (-27%) | `rule:current-operations` | E81 -$501.3M; M80 -$448.1M; M81 -$33.5M |
 | 640 | Nebraska | state+local | 2023→2024 | rev: other_revenue | $1.72B | $2.68B | $963.7M (+56%) | `rule:misc-revenue` | U99 +$670.9M; U20 +$252.2M; U50 +$36.2M |
 | 641 | Alaska | state | 2021→2022 | spend: k12_education | $1.59B | $632.2M | -$961.1M (-60%) | `rule:current-operations` | M12 -$1.0B; E12 +$67.8M; F12 +$55.7M |
-| 642 | Alabama | state+local | 2021→2022 | rev: corporate_income_tax | $1.13B | $2.10B | $960.8M (+85%) | `rule:income-taxes` | T41 +$960.8M |
-| 643 | Alabama | state | 2021→2022 | rev: corporate_income_tax | $1.13B | $2.10B | $960.8M (+85%) | `rule:income-taxes` | T41 +$960.8M |
+| 642 | Alabama | state+local | 2021→2022 | rev: corporate_income_tax | $1.13B | $2.10B | $960.8M (+85%) | `finding:pass-through-entity-taxes` | T41 +$960.8M |
+| 643 | Alabama | state | 2021→2022 | rev: corporate_income_tax | $1.13B | $2.10B | $960.8M (+85%) | `finding:pass-through-entity-taxes` | T41 +$960.8M |
 | 644 | Kansas | state | 2022→2023 | spend: hospitals | $3.44B | $4.39B | $949.4M (+28%) | `rule:current-operations` | E36 +$825.7M; F36 +$123.7M |
 | 645 | Georgia | state+local | 2015→2016 | spend: highways | $3.19B | $4.13B | $946.9M (+30%) | `rule:capital-outlay` | F44 +$701.1M; E44 +$298.3M; G44 -$57.4M |
 | 646 | South Carolina | state | 2020→2021 | spend: other | $2.38B | $3.33B | $946.3M (+40%) | `rule:current-operations` | E89 +$701.4M; M30 +$105.6M; E21 +$87.0M |
@@ -832,7 +869,7 @@ Causes:
 | 648 | Oregon | state | 2022→2023 | rev: other_revenue | $3.59B | $4.54B | $944.6M (+26%) | `rule:misc-revenue` | U99 +$641.7M; U20 +$209.1M; U30 +$81.6M |
 | 649 | Charlotte, NC | city | 2012→2013 | DEBT | $3.23B | $4.17B | $942.9M (+29%) | `rule:borrowing` | 49U +$942.9M |
 | 650 | Tennessee | state+local | 2016→2017 | rev: other_revenue | $3.02B | $3.96B | $942.6M (+31%) | `rule:interest-earnings` | U20 +$628.7M; U99 +$276.5M; U01 +$40.0M |
-| 651 | Idaho | state+local | 2023→2024 | spend: hospitals | $1.29B | $350.5M | -$941.7M (-73%) | `rule:pandemic-programs` | E36 -$857.0M; F36 -$84.7M |
+| 651 | Idaho | state+local | 2023→2024 | spend: hospitals | $1.29B | $350.5M | -$941.7M (-73%) | `finding:idaho-2024-kootenai-hospital` | E36 -$857.0M; F36 -$84.7M |
 | 652 | Louisiana | state | 2023→2024 | rev: other_revenue | $3.59B | $2.65B | -$940.0M (-26%) | `rule:misc-revenue` | U50 -$865.1M; U20 +$372.9M; U99 -$212.1M |
 | 653 | Georgia | state | 2023→2024 | rev: other_taxes | $3.19B | $4.13B | $938.6M (+29%) | `rule:taxes` | T13 +$922.7M; T12 +$43.4M; T19 -$26.9M |
 | 654 | South Carolina | state+local | 2022→2023 | rev: other_revenue | $3.72B | $4.65B | $936.3M (+25%) | `rule:interest-earnings` | U20 +$693.6M; U50 +$77.3M; U30 +$54.8M |
@@ -880,18 +917,18 @@ Causes:
 | 696 | Oregon | state | 2013→2014 | spend: health | $1.72B | $871.0M | -$851.6M (-49%) | `rule:current-operations` | E32 -$859.4M; M32 +$7.6M; G32 +$207K |
 | 697 | Massachusetts | state+local | 2013→2014 | spend: government_administration | $3.31B | $4.16B | $850.8M (+26%) | `rule:current-operations` | E23 +$665.7M; F31 +$151.3M; E25 -$75.5M |
 | 698 | Kentucky | state | 2022→2023 | spend: hospitals | $2.87B | $3.72B | $849.7M (+30%) | `rule:current-operations` | E36 +$827.2M; F36 +$21.1M; M36 +$1.4M |
-| 699 | Kentucky | state+local | 2023→2024 | rev: corporate_income_tax | $1.49B | $2.34B | $847.5M (+57%) | `rule:income-taxes` | T41 +$847.5M |
-| 700 | Washington | state+local | 2022→2023 | rev: individual_income_tax | $0K | $846.8M | $846.8M (new) | `rule:income-taxes` | T40 +$846.8M |
-| 701 | Washington | state | 2022→2023 | rev: individual_income_tax | $0K | $846.8M | $846.8M (new) | `rule:income-taxes` | T40 +$846.8M |
+| 699 | Kentucky | state+local | 2023→2024 | rev: corporate_income_tax | $1.49B | $2.34B | $847.5M (+57%) | `finding:pass-through-entity-taxes` | T41 +$847.5M |
+| 700 | Washington | state+local | 2022→2023 | rev: individual_income_tax | $0K | $846.8M | $846.8M (new) | `finding:washington-capital-gains-tax` | T40 +$846.8M |
+| 701 | Washington | state | 2022→2023 | rev: individual_income_tax | $0K | $846.8M | $846.8M (new) | `finding:washington-capital-gains-tax` | T40 +$846.8M |
 | 702 | Wichita, KS | city | 2016→2017 | DEBT | $2.49B | $1.65B | -$842.6M (-34%) | `rule:census-imputed` | 44T -$529.1M (imputed); 49U -$215.9M (imputed); 64V -$97.5M |
 | 703 | Connecticut | state | 2020→2021 | spend: other | $2.49B | $3.33B | $841.9M (+34%) | `rule:current-operations` | M30 +$550.0M; M89 +$158.1M; E89 +$102.3M |
 | 704 | Alaska | state+local | 2020→2021 | rev: other_revenue | $2.75B | $3.59B | $837.9M (+30%) | `rule:misc-revenue` | U11 +$829.2M; U20 -$332.1M; U99 +$326.0M |
 | 705 | Nevada | state+local | 2018→2019 | spend: parks_recreation | $718.7M | $1.55B | $834.6M (+116%) | `rule:capital-outlay` | F61 +$787.4M; G61 +$57.9M; E61 -$10.7M |
-| 706 | Colorado | state+local | 2022→2023 | rev: corporate_income_tax | $1.51B | $2.34B | $833.6M (+55%) | `rule:income-taxes` | T41 +$833.6M |
-| 707 | Colorado | state | 2022→2023 | rev: corporate_income_tax | $1.51B | $2.34B | $833.6M (+55%) | `rule:income-taxes` | T41 +$833.6M |
+| 706 | Colorado | state+local | 2022→2023 | rev: corporate_income_tax | $1.51B | $2.34B | $833.6M (+55%) | `finding:pass-through-entity-taxes` | T41 +$833.6M |
+| 707 | Colorado | state | 2022→2023 | rev: corporate_income_tax | $1.51B | $2.34B | $833.6M (+55%) | `finding:pass-through-entity-taxes` | T41 +$833.6M |
 | 708 | Milwaukee, WI | city | 2015→2016 | DEBT | $1.22B | $2.05B | $831.2M (+68%) | `rule:conduit-debt` | 44T +$544.6M; 49U +$236.6M; 64V +$50.0M |
 | 709 | Missouri | state | 2022→2023 | spend: other | $3.14B | $3.97B | $830.8M (+26%) | `rule:current-operations` | E89 +$557.2M; E21 +$215.2M; M30 +$47.4M |
-| 710 | Kentucky | state | 2023→2024 | rev: corporate_income_tax | $1.21B | $2.04B | $830.7M (+69%) | `rule:income-taxes` | T41 +$830.7M |
+| 710 | Kentucky | state | 2023→2024 | rev: corporate_income_tax | $1.21B | $2.04B | $830.7M (+69%) | `finding:pass-through-entity-taxes` | T41 +$830.7M |
 | 711 | San Francisco, CA | city | 2022→2023 | rev: federal_aid | $1.66B | $831.7M | -$828.3M (-50%) | `rule:federal-relief-2020-2024` | B89 -$828.3M |
 | 712 | West Virginia | state+local | 2023→2024 | rev: other_revenue | $1.71B | $2.53B | $827.9M (+49%) | `rule:interest-earnings` | U20 +$717.0M; U99 +$64.8M; U50 +$62.1M |
 | 713 | Texas | state | 2019→2020 | spend: health | $3.30B | $4.13B | $826.7M (+25%) | `rule:current-operations` | E32 +$866.2M; M32 -$41.3M; G32 +$1.6M |
@@ -929,7 +966,7 @@ Causes:
 | 745 | Georgia | state+local | 2020→2021 | rev: corporate_income_tax | $984.1M | $1.75B | $766.6M (+78%) | `rule:income-taxes` | T41 +$766.6M |
 | 746 | Georgia | state | 2020→2021 | rev: corporate_income_tax | $984.1M | $1.75B | $766.6M (+78%) | `rule:income-taxes` | T41 +$766.6M |
 | 747 | Alaska | state+local | 2023→2024 | rev: other_taxes | $2.48B | $1.72B | -$765.1M (-31%) | `rule:taxes` | T53 -$782.7M; T19 +$14.3M; T12 +$10.5M |
-| 748 | Missouri | state+local | 2023→2024 | rev: corporate_income_tax | $1.03B | $1.80B | $764.9M (+74%) | `rule:income-taxes` | T41 +$764.9M |
+| 748 | Missouri | state+local | 2023→2024 | rev: corporate_income_tax | $1.03B | $1.80B | $764.9M (+74%) | `finding:pass-through-entity-taxes` | T41 +$764.9M |
 | 749 | Alaska | state+local | 2018→2019 | spend: other | $2.41B | $1.65B | -$760.7M (-32%) | `rule:current-operations` | E89 -$752.8M; F01 +$66.7M; E01 -$65.8M |
 | 750 | Florida | state | 2023→2024 | spend: natural_resources | $2.17B | $2.93B | $760.6M (+35%) | `rule:current-operations` | E59 +$384.2M; F59 +$292.0M; M59 +$84.5M |
 | 751 | Los Angeles, CA | city | 2020→2021 | rev: other_revenue | $1.48B | $725.8M | -$759.1M (-51%) | `rule:interest-earnings` | U20 -$761.3M; U01 +$55.8M; U99 -$43.8M |
@@ -944,7 +981,7 @@ Causes:
 | 760 | Iowa | state | 2023→2024 | rev: other_revenue | $2.33B | $3.07B | $745.6M (+32%) | `rule:misc-revenue` | U99 +$533.3M; U20 +$159.7M; U50 +$60.4M |
 | 761 | Idaho | state+local | 2023→2024 | rev: individual_income_tax | $2.14B | $2.89B | $743.9M (+35%) | `rule:income-taxes` | T40 +$743.9M |
 | 762 | Idaho | state | 2023→2024 | rev: individual_income_tax | $2.14B | $2.89B | $743.7M (+35%) | `rule:income-taxes` | T40 +$743.7M |
-| 763 | Missouri | state | 2023→2024 | rev: corporate_income_tax | $911.3M | $1.65B | $741.2M (+81%) | `rule:income-taxes` | T41 +$741.2M |
+| 763 | Missouri | state | 2023→2024 | rev: corporate_income_tax | $911.3M | $1.65B | $741.2M (+81%) | `finding:pass-through-entity-taxes` | T41 +$741.2M |
 | 764 | San Francisco, CA | city | 2018→2019 | rev: property_tax | $2.22B | $2.96B | $740.9M (+33%) | `rule:taxes` | T01 +$740.9M |
 | 765 | Hawaii | state+local | 2017→2018 | spend: other | $2.03B | $2.77B | $738.5M (+36%) | `rule:current-operations` | E89 +$499.1M; G01 +$133.7M; F87 +$36.6M |
 | 766 | Tennessee | state | 2020→2021 | spend: other | $1.83B | $2.57B | $736.7M (+40%) | `rule:current-operations` | E89 +$451.9M; M30 +$173.3M; E22 +$49.9M |
@@ -973,17 +1010,17 @@ Causes:
 | 789 | Nebraska | state | 2023→2024 | rev: other_revenue | $1.07B | $1.77B | $698.5M (+65%) | `rule:misc-revenue` | U99 +$556.6M; U20 +$93.6M; U50 +$44.8M |
 | 790 | California | state | 2021→2022 | spend: parks_recreation | $1.26B | $1.95B | $698.2M (+56%) | `rule:current-operations` | E61 +$703.7M; F61 -$172.7M; M61 +$167.1M |
 | 791 | Texas | state | 2023→2024 | spend: housing_community_development | $820.6M | $124.0M | -$696.6M (-85%) | `rule:pandemic-programs` | E50 -$686.4M; M50 -$10.3M |
-| 792 | Iowa | state+local | 2023→2024 | rev: corporate_income_tax | $838.1M | $1.53B | $695.0M (+83%) | `rule:income-taxes` | T41 +$695.0M |
-| 793 | Iowa | state | 2023→2024 | rev: corporate_income_tax | $838.1M | $1.53B | $695.0M (+83%) | `rule:income-taxes` | T41 +$695.0M |
-| 794 | Kansas | state+local | 2022→2023 | rev: corporate_income_tax | $868.3M | $1.56B | $693.3M (+80%) | `rule:income-taxes` | T41 +$693.3M |
-| 795 | Kansas | state | 2022→2023 | rev: corporate_income_tax | $868.3M | $1.56B | $693.3M (+80%) | `rule:income-taxes` | T41 +$693.3M |
+| 792 | Iowa | state+local | 2023→2024 | rev: corporate_income_tax | $838.1M | $1.53B | $695.0M (+83%) | `finding:pass-through-entity-taxes` | T41 +$695.0M |
+| 793 | Iowa | state | 2023→2024 | rev: corporate_income_tax | $838.1M | $1.53B | $695.0M (+83%) | `finding:pass-through-entity-taxes` | T41 +$695.0M |
+| 794 | Kansas | state+local | 2022→2023 | rev: corporate_income_tax | $868.3M | $1.56B | $693.3M (+80%) | `finding:pass-through-entity-taxes` | T41 +$693.3M |
+| 795 | Kansas | state | 2022→2023 | rev: corporate_income_tax | $868.3M | $1.56B | $693.3M (+80%) | `finding:pass-through-entity-taxes` | T41 +$693.3M |
 | 796 | Hawaii | state | 2022→2023 | spend: government_administration | $1.30B | $602.5M | -$693.2M (-53%) | `rule:pandemic-programs` | E23 -$706.5M; E25 +$18.7M; F23 -$5.6M |
 | 797 | Anchorage, AK | city | 2019→2020 | rev: other_revenue | $94.0M | $785.6M | $691.5M (+735%) | `finding:anchorage-utility-sale` | U11 +$693.3M; U20 -$6.5M; U01 +$3.0M |
 | 798 | New Mexico | state+local | 2020→2021 | spend: other | $1.43B | $2.12B | $691.2M (+48%) | `rule:current-operations` | E89 +$557.8M; G89 +$89.7M; E21 +$39.9M |
 | 799 | Jacksonville, FL | city | 2020→2021 | SPENDING TOTAL | $2.30B | $2.99B | $690.7M (+30%) | `rule:census-2022-financial-administration` | E23 +$527.6M; E59 +$98.8M; F89 +$73.0M |
-| 800 | Houston, TX | city | 2023→2024 | spend: fire | $508.4M | $1.20B | $689.6M (+136%) | `rule:current-operations` | E24 +$692.5M; F24 -$2.8M |
-| 801 | Idaho | state+local | 2021→2022 | rev: corporate_income_tax | $351.5M | $1.04B | $689.5M (+196%) | `rule:income-taxes` | T41 +$689.5M |
-| 802 | Idaho | state | 2021→2022 | rev: corporate_income_tax | $351.5M | $1.04B | $689.5M (+196%) | `rule:income-taxes` | T41 +$689.5M |
+| 800 | Houston, TX | city | 2023→2024 | spend: fire | $508.4M | $1.20B | $689.6M (+136%) | `finding:houston-2024-fire` | E24 +$692.5M; F24 -$2.8M |
+| 801 | Idaho | state+local | 2021→2022 | rev: corporate_income_tax | $351.5M | $1.04B | $689.5M (+196%) | `finding:pass-through-entity-taxes` | T41 +$689.5M |
+| 802 | Idaho | state | 2021→2022 | rev: corporate_income_tax | $351.5M | $1.04B | $689.5M (+196%) | `finding:pass-through-entity-taxes` | T41 +$689.5M |
 | 803 | Florida | state+local | 2018→2019 | rev: corporate_income_tax | $2.43B | $3.11B | $687.8M (+28%) | `rule:income-taxes` | T41 +$687.8M |
 | 804 | Florida | state | 2018→2019 | rev: corporate_income_tax | $2.43B | $3.11B | $687.8M (+28%) | `rule:income-taxes` | T41 +$687.8M |
 | 805 | Memphis, TN | city | 2013→2014 | rev: state_aid | $803.7M | $116.6M | -$687.0M (-85%) | `finding:memphis-schools` | C21 -$688.4M; C89 +$3.9M; C30 -$2.1M |
@@ -1024,14 +1061,14 @@ Causes:
 | 840 | Missouri | state | 2019→2020 | spend: other | $1.67B | $2.32B | $647.5M (+39%) | `rule:current-operations` | M89 +$538.1M; E89 +$49.9M; F89 +$12.9M |
 | 841 | Sacramento, CA | city | 2016→2017 | DEBT | $1.64B | $2.28B | $646.9M (+40%) | `rule:borrowing` | 49U +$660.3M; 44T -$13.4M (imputed) |
 | 842 | Alaska | state+local | 2016→2017 | spend: other | $2.26B | $1.61B | -$646.4M (-29%) | `rule:current-operations` | E89 -$676.3M; F01 +$63.5M; G89 +$33.3M |
-| 843 | Atlanta, GA | city | 2023→2024 | SPENDING TOTAL | $1.55B | $2.19B | $643.8M (+42%) | `rule:current-operations` | I89 +$271.5M; E23 +$100.3M; E61 +$59.2M |
+| 843 | Atlanta, GA | city | 2023→2024 | SPENDING TOTAL | $1.55B | $2.19B | $643.8M (+42%) | `finding:atlanta-2024-interest` | I89 +$271.5M; E23 +$100.3M; E61 +$59.2M |
 | 844 | San Francisco, CA | city | 2014→2015 | rev: local_aid | $459.5M | $1.10B | $643.3M (+140%) | `rule:state-local-aid` | D42 +$545.1M; D94 +$56.4M; D89 +$41.8M |
 | 845 | Connecticut | state | 2022→2023 | rev: local_aid | $663.4M | $20.2M | -$643.1M (-97%) | `rule:state-local-aid` | D89 -$644.0M; D21 +$933K |
-| 846 | Arizona | state | 2022→2023 | rev: corporate_income_tax | $1.16B | $1.81B | $642.9M (+55%) | `rule:income-taxes` | T41 +$642.9M |
+| 846 | Arizona | state | 2022→2023 | rev: corporate_income_tax | $1.16B | $1.81B | $642.9M (+55%) | `finding:pass-through-entity-taxes` | T41 +$642.9M |
 | 847 | Colorado | state | 2014→2015 | spend: health | $1.08B | $435.8M | -$642.8M (-60%) | `rule:current-operations` | E32 -$637.6M; M32 -$8.7M; G32 +$3.7M |
 | 848 | District of Columbia | state+local | 2019→2020 | spend: other | $965.8M | $1.61B | $642.4M (+67%) | `rule:current-operations` | E89 +$627.6M; G89 +$21.7M; E22 -$5.3M |
 | 849 | Missouri | state+local | 2021→2022 | spend: interest_on_debt | $1.77B | $1.13B | -$641.5M (-36%) | `rule:interest-paid` | I89 -$641.5M |
-| 850 | Arizona | state+local | 2022→2023 | rev: corporate_income_tax | $1.18B | $1.82B | $640.1M (+54%) | `rule:income-taxes` | T41 +$640.1M |
+| 850 | Arizona | state+local | 2022→2023 | rev: corporate_income_tax | $1.18B | $1.82B | $640.1M (+54%) | `finding:pass-through-entity-taxes` | T41 +$640.1M |
 | 851 | Michigan | state | 2017→2018 | spend: health | $1.81B | $2.45B | $635.5M (+35%) | `rule:current-operations` | M32 +$422.6M; E32 +$208.8M; F32 +$3.4M |
 | 852 | Illinois | state | 2022→2023 | spend: health | $2.40B | $1.77B | -$634.1M (-26%) | `rule:pandemic-programs` | E32 -$575.2M; M32 -$52.2M; F32 -$6.7M |
 | 853 | Louisiana | state | 2016→2017 | rev: other_revenue | $2.40B | $1.76B | -$632.4M (-26%) | `rule:misc-revenue` | U40 -$264.7M; U99 -$211.5M; U50 -$100.4M |
@@ -1071,7 +1108,7 @@ Causes:
 | 887 | Louisiana | state | 2023→2024 | spend: highways | $2.06B | $2.66B | $594.0M (+29%) | `rule:capital-outlay` | F44 +$533.2M; M44 +$31.4M; E44 +$26.6M |
 | 888 | West Virginia | state | 2021→2022 | rev: other_taxes | $1.93B | $2.52B | $590.0M (+31%) | `rule:taxes` | T53 +$494.5M; T19 +$82.6M; T13 +$20.1M |
 | 889 | Colorado | state+local | 2018→2019 | spend: fire | $1.03B | $1.61B | $589.4M (+57%) | `rule:current-operations` | E24 +$551.6M; G24 +$24.0M; F24 +$13.8M |
-| 890 | Nashville, TN | city | 2023→2024 | rev: property_tax | $1.68B | $1.09B | -$588.9M (-35%) | `rule:taxes` | T01 -$588.9M |
+| 890 | Nashville, TN | city | 2023→2024 | rev: property_tax | $1.68B | $1.09B | -$588.9M (-35%) | `finding:nashville-2024-property-tax` | T01 -$588.9M |
 | 891 | Vermont | state+local | 2020→2021 | spend: other | $408.6M | $997.3M | $588.6M (+144%) | `rule:current-operations` | E89 +$543.0M; E66 +$18.8M; E21 +$15.9M |
 | 892 | Indiana | state+local | 2021→2022 | spend: interest_on_debt | $1.88B | $1.29B | -$588.3M (-31%) | `rule:interest-paid` | I89 -$588.3M |
 | 893 | Oregon | state+local | 2013→2014 | spend: hospitals | $1.83B | $2.42B | $586.9M (+32%) | `rule:current-operations` | E36 +$527.6M; G36 +$40.3M; F36 +$19.0M |
@@ -1163,8 +1200,8 @@ Causes:
 | 979 | Maryland | state+local | 2020→2021 | spend: housing_community_development | $1.84B | $2.35B | $512.5M (+28%) | `rule:current-operations` | E50 +$493.1M; F50 +$18.1M; G50 +$1.3M |
 | 980 | Wyoming | state+local | 2021→2022 | spend: other | $1.70B | $1.19B | -$511.9M (-30%) | `rule:pandemic-programs` | E89 -$314.1M; E21 -$214.4M; F01 +$79.2M |
 | 981 | Connecticut | state | 2022→2023 | spend: highways | $1.66B | $2.17B | $508.2M (+31%) | `rule:capital-outlay` | F44 +$269.7M; E44 +$186.4M; M44 +$52.1M |
-| 982 | Utah | state+local | 2022→2023 | rev: corporate_income_tax | $935.5M | $1.44B | $507.8M (+54%) | `rule:income-taxes` | T41 +$507.8M |
-| 983 | Utah | state | 2022→2023 | rev: corporate_income_tax | $935.5M | $1.44B | $507.8M (+54%) | `rule:income-taxes` | T41 +$507.8M |
+| 982 | Utah | state+local | 2022→2023 | rev: corporate_income_tax | $935.5M | $1.44B | $507.8M (+54%) | `finding:pass-through-entity-taxes` | T41 +$507.8M |
+| 983 | Utah | state | 2022→2023 | rev: corporate_income_tax | $935.5M | $1.44B | $507.8M (+54%) | `finding:pass-through-entity-taxes` | T41 +$507.8M |
 | 984 | San Francisco, CA | city | 2012→2013 | spend: other | $1.06B | $1.57B | $507.4M (+48%) | `rule:capital-outlay` | F01 +$164.0M; E89 +$114.3M; E01 +$69.2M |
 | 985 | Idaho | state+local | 2023→2024 | rev: other_revenue | $1.20B | $1.70B | $507.2M (+42%) | `rule:interest-earnings` | U20 +$349.2M; U99 +$145.1M; U01 +$13.3M |
 | 986 | Wyoming | state | 2020→2021 | spend: other | $966.4M | $1.47B | $504.3M (+52%) | `rule:pandemic-programs` | E89 +$383.3M; E21 +$102.0M; E01 +$37.9M |
@@ -1299,7 +1336,7 @@ Causes:
 | 1115 | New Hampshire | state+local | 2019→2020 | spend: other | $652.4M | $1.04B | $389.0M (+60%) | `rule:current-operations` | E89 +$344.0M; G89 +$20.7M; F01 +$20.3M |
 | 1116 | Chicago, IL | city | 2020→2021 | rev: other_revenue | $1.54B | $1.92B | $387.5M (+25%) | `rule:misc-revenue` | U99 +$149.4M; U01 +$132.3M; U30 +$82.3M |
 | 1117 | Chicago, IL | city | 2022→2023 | spend: housing_community_development | $397.5M | $11.1M | -$386.4M (-97%) | `rule:pandemic-programs` | E50 -$382.0M; F50 -$4.4M |
-| 1118 | New Orleans, LA | city | 2022→2023 | DEBT | $1.01B | $620.3M | -$386.1M (-38%) | `rule:borrowing` | 49U -$384.7M; 64V -$1.5M |
+| 1118 | New Orleans, LA | city | 2022→2023 | DEBT | $1.01B | $620.3M | -$386.1M (-38%) | `finding:new-orleans-2023-debt` | 49U -$384.7M; 64V -$1.5M |
 | 1119 | San Francisco, CA | city | 2023→2024 | spend: sewerage_solid_waste | $865.5M | $1.25B | $386.0M (+45%) | `rule:current-operations` | E80 +$195.9M; F80 +$190.1M |
 | 1120 | California | state | 2018→2019 | spend: parks_recreation | $759.8M | $1.15B | $386.0M (+51%) | `rule:current-operations` | M61 +$364.6M; E61 +$86.2M; F61 -$44.2M |
 | 1121 | Utah | state+local | 2020→2021 | rev: corporate_income_tax | $360.2M | $745.7M | $385.5M (+107%) | `rule:income-taxes` | T41 +$385.5M |
@@ -1436,7 +1473,7 @@ Causes:
 | 1252 | Philadelphia, PA | city | 2022→2023 | rev: other_taxes | $614.5M | $925.9M | $311.4M (+51%) | `rule:taxes` | T51 +$232.9M; T19 +$47.3M; T11 +$23.1M |
 | 1253 | North Dakota | state | 2017→2018 | spend: highways | $1.06B | $752.3M | -$311.4M (-29%) | `rule:capital-outlay` | F44 -$179.8M; M44 -$103.2M; E44 -$25.7M |
 | 1254 | Kansas City, MO | city | 2022→2023 | spend: other | $640.8M | $330.2M | -$310.6M (-48%) | `rule:capital-outlay` | F01 -$307.5M; E01 +$16.1M; M89 -$13.6M |
-| 1255 | Memphis, TN | city | 2023→2024 | rev: state_aid | $169.7M | $479.6M | $309.8M (+183%) | `rule:state-local-aid` | C89 +$309.8M |
+| 1255 | Memphis, TN | city | 2023→2024 | rev: state_aid | $169.7M | $479.6M | $309.8M (+183%) | `finding:memphis-2024-revenue` | C89 +$309.8M |
 | 1256 | North Carolina | state+local | 2016→2017 | rev: corporate_income_tax | $1.07B | $757.0M | -$309.5M (-29%) | `rule:income-taxes` | T41 -$309.5M |
 | 1257 | North Carolina | state | 2016→2017 | rev: corporate_income_tax | $1.07B | $757.0M | -$309.5M (-29%) | `rule:income-taxes` | T41 -$309.5M |
 | 1258 | San Antonio, TX | city | 2011→2012 | rev: other_revenue | $143.8M | $453.2M | $309.4M (+215%) | `rule:misc-revenue` | U99 +$317.4M; U20 -$7.9M; U50 -$2.9M |
@@ -1522,7 +1559,7 @@ Causes:
 | 1338 | Wyoming | state | 2021→2022 | DEBT | $924.2M | $1.20B | $273.2M (+30%) | `rule:borrowing` | 49U +$1.1B; 44T -$832.5M |
 | 1339 | Detroit, MI | city | 2013→2014 | spend: sewerage_solid_waste | $367.7M | $640.7M | $273.1M (+74%) | `rule:current-operations` | E80 +$254.9M; F80 +$16.9M; E81 +$1.4M |
 | 1340 | Fresno, CA | city | 2022→2023 | REVENUE TOTAL | $972.0M | $1.24B | $272.1M (+28%) | `rule:unexplained` | C89 +$102.8M; B89 +$70.1M; T99 +$45.7M |
-| 1341 | Atlanta, GA | city | 2023→2024 | spend: interest_on_debt | $168.9M | $440.3M | $271.5M (+161%) | `rule:interest-paid` | I89 +$271.5M |
+| 1341 | Atlanta, GA | city | 2023→2024 | spend: interest_on_debt | $168.9M | $440.3M | $271.5M (+161%) | `finding:atlanta-2024-interest` | I89 +$271.5M |
 | 1342 | South Carolina | state | 2023→2024 | spend: housing_community_development | $527.9M | $256.5M | -$271.4M (-51%) | `rule:pandemic-programs` | E50 -$271.0M; M50 -$250K; F50 -$132K |
 | 1343 | Connecticut | state+local | 2020→2021 | spend: health | $1.04B | $1.31B | $270.7M (+26%) | `rule:current-operations` | E32 +$273.3M; G32 -$2.7M; F32 +$122K |
 | 1344 | Minnesota | state+local | 2023→2024 | spend: natural_resources | $976.0M | $1.25B | $270.7M (+28%) | `rule:current-operations` | E59 +$191.7M; F59 +$79.1M |
@@ -1812,8 +1849,8 @@ Causes:
 | 1628 | Mississippi | state | 2020→2021 | spend: health | $477.8M | $661.0M | $183.2M (+38%) | `rule:current-operations` | E32 +$175.1M; M32 +$16.1M; G32 -$9.9M |
 | 1629 | Phoenix, AZ | city | 2019→2020 | rev: other_revenue | $226.9M | $409.8M | $182.8M (+81%) | `rule:misc-revenue` | U99 +$90.3M; U50 +$82.5M; U11 +$8.3M |
 | 1630 | Anchorage, AK | city | 2019→2020 | rev: state_aid | $537.8M | $720.1M | $182.3M (+34%) | `rule:state-local-aid` | C89 +$159.1M; C42 +$42.8M; C21 -$10.0M |
-| 1631 | Rhode Island | state+local | 2022→2023 | rev: corporate_income_tax | $288.4M | $470.3M | $181.9M (+63%) | `rule:income-taxes` | T41 +$181.9M |
-| 1632 | Rhode Island | state | 2022→2023 | rev: corporate_income_tax | $288.4M | $470.3M | $181.9M (+63%) | `rule:income-taxes` | T41 +$181.9M |
+| 1631 | Rhode Island | state+local | 2022→2023 | rev: corporate_income_tax | $288.4M | $470.3M | $181.9M (+63%) | `finding:pass-through-entity-taxes` | T41 +$181.9M |
+| 1632 | Rhode Island | state | 2022→2023 | rev: corporate_income_tax | $288.4M | $470.3M | $181.9M (+63%) | `finding:pass-through-entity-taxes` | T41 +$181.9M |
 | 1633 | Las Vegas, NV | city | 2015→2016 | DEBT | $623.0M | $804.6M | $181.6M (+29%) | `rule:borrowing` | 49U +$181.6M |
 | 1634 | New Hampshire | state | 2022→2023 | spend: highways | $492.6M | $674.0M | $181.5M (+37%) | `rule:current-operations` | F44 +$71.8M; M44 +$69.9M; E44 +$16.6M |
 | 1635 | Wyoming | state+local | 2016→2017 | spend: health | $424.4M | $605.9M | $181.4M (+43%) | `rule:current-operations` | E32 +$186.4M; G32 -$3.4M; F32 -$1.6M |
@@ -2168,7 +2205,7 @@ Causes:
 | 1984 | Honolulu, HI | city | 2021→2022 | rev: federal_aid | $486.5M | $360.8M | -$125.7M (-26%) | `rule:federal-relief-2020-2024` | B89 +$354.3M; B42 -$282.2M; B94 -$111.6M |
 | 1985 | Chicago, IL | city | 2013→2014 | spend: housing_community_development | $280.4M | $406.1M | $125.7M (+45%) | `rule:current-operations` | E50 +$123.0M; F50 +$2.7M; G50 -$10K |
 | 1986 | Maine | state | 2023→2024 | spend: housing_community_development | $426.8M | $301.1M | -$125.7M (-29%) | `rule:pandemic-programs` | E50 -$125.7M |
-| 1987 | Memphis, TN | city | 2023→2024 | rev: property_tax | $412.9M | $287.3M | -$125.6M (-30%) | `rule:taxes` | T01 -$125.6M |
+| 1987 | Memphis, TN | city | 2023→2024 | rev: property_tax | $412.9M | $287.3M | -$125.6M (-30%) | `finding:memphis-2024-revenue` | T01 -$125.6M |
 | 1988 | South Dakota | state | 2022→2023 | spend: natural_resources | $200.5M | $325.9M | $125.4M (+63%) | `rule:current-operations` | M59 +$82.5M; E59 +$21.5M; F59 +$21.4M |
 | 1989 | Honolulu, HI | city | 2020→2021 | rev: other_revenue | $328.9M | $203.6M | -$125.4M (-38%) | `rule:misc-revenue` | U99 -$77.9M; U20 -$47.9M; U50 +$809K |
 | 1990 | Jacksonville, FL | city | 2022→2023 | spend: natural_resources | $200.7M | $75.3M | -$125.3M (-62%) | `rule:current-operations` | E59 -$128.8M; F59 +$3.5M |
@@ -2726,7 +2763,7 @@ Causes:
 | 2542 | Massachusetts | state | 2022→2023 | spend: parks_recreation | $232.3M | $305.2M | $72.9M (+31%) | `rule:current-operations` | E61 +$75.6M; M61 -$4.7M; F61 +$2.0M |
 | 2543 | Louisville, KY | city | 2021→2022 | rev: local_aid | $72.0M | $144.9M | $72.8M (+101%) | `rule:state-local-aid` | D89 +$132.7M; D94 -$49.9M; D21 -$6.0M |
 | 2544 | Alaska | state+local | 2020→2021 | spend: housing_community_development | $238.9M | $311.6M | $72.7M (+30%) | `rule:current-operations` | E50 +$60.3M; F50 +$15.4M; G50 -$3.0M |
-| 2545 | Bridgeport, CT | city | 2023→2024 | spend: police | $101.4M | $28.8M | -$72.7M (-72%) | `rule:current-operations` | E62 -$72.7M |
+| 2545 | Bridgeport, CT | city | 2023→2024 | spend: police | $101.4M | $28.8M | -$72.7M (-72%) | `finding:bridgeport-2024-police` | E62 -$72.7M |
 | 2546 | Minneapolis, MN | city | 2020→2021 | spend: interest_on_debt | $91.6M | $19.0M | -$72.7M (-79%) | `finding:minneapolis-conduit-debt` | I89 -$72.7M |
 | 2547 | Vermont | state | 2021→2022 | spend: police | $168.6M | $96.0M | -$72.6M (-43%) | `rule:current-operations` | E62 -$60.9M; G62 -$9.0M; M62 -$7.0M |
 | 2548 | San Jose, CA | city | 2022→2023 | rev: other_revenue | $130.1M | $202.6M | $72.6M (+56%) | `rule:misc-revenue` | U99 +$30.4M; U20 +$18.6M; U40 +$16.6M |
@@ -2776,7 +2813,7 @@ Causes:
 | 2592 | Delaware | state | 2021→2022 | spend: housing_community_development | $126.4M | $196.6M | $70.2M (+55%) | `rule:pandemic-programs` | E50 +$70.4M; G50 -$712K; F50 +$494K |
 | 2593 | Fresno, CA | city | 2022→2023 | rev: federal_aid | $137.2M | $207.4M | $70.1M (+51%) | `rule:federal-relief-2020-2024` | B89 +$70.1M |
 | 2594 | Montana | state+local | 2016→2017 | spend: natural_resources | $261.2M | $331.3M | $70.1M (+27%) | `rule:current-operations` | E59 +$71.0M; G59 -$1.3M; F59 +$326K |
-| 2595 | Wichita, KS | city | 2022→2023 | rev: state_aid | $84.5M | $154.6M | $70.1M (+83%) | `rule:state-local-aid` | C89 +$70.1M |
+| 2595 | Wichita, KS | city | 2022→2023 | rev: state_aid | $84.5M | $154.6M | $70.1M (+83%) | `finding:wichita-federal-and-state-aid` | C89 +$70.1M |
 | 2596 | Indianapolis, IN | city | 2017→2018 | spend: health | $119.8M | $189.7M | $69.9M (+58%) | `rule:capital-outlay` | F32 +$49.4M; E32 +$20.0M; G32 +$464K |
 | 2597 | Montana | state | 2016→2017 | spend: health | $220.8M | $290.7M | $69.9M (+32%) | `rule:current-operations` | E32 +$75.0M; M32 -$3.1M; G32 -$2.2M |
 | 2598 | Nashville, TN | city | 2012→2013 | spend: parks_recreation | $81.0M | $150.9M | $69.9M (+86%) | `rule:capital-outlay` | E61 +$32.8M; F61 +$26.5M; G61 +$10.6M |
@@ -2804,7 +2841,7 @@ Causes:
 | 2620 | Alaska | state | 2015→2016 | spend: interest_on_debt | $250.3M | $181.7M | -$68.6M (-27%) | `rule:interest-paid` | I89 -$68.6M |
 | 2621 | North Dakota | state | 2015→2016 | spend: natural_resources | $210.3M | $141.8M | -$68.5M (-33%) | `rule:current-operations` | E59 -$71.7M; F59 +$4.2M; G59 -$1.4M |
 | 2622 | Maine | state | 2022→2023 | spend: natural_resources | $228.3M | $296.7M | $68.5M (+30%) | `rule:current-operations` | E59 +$52.7M; F59 +$14.7M; M59 +$1.0M |
-| 2623 | Memphis, TN | city | 2023→2024 | rev: federal_aid | $128.7M | $60.4M | -$68.3M (-53%) | `rule:federal-relief-2020-2024` | B89 -$68.3M |
+| 2623 | Memphis, TN | city | 2023→2024 | rev: federal_aid | $128.7M | $60.4M | -$68.3M (-53%) | `finding:memphis-2024-revenue` | B89 -$68.3M |
 | 2624 | Maine | state+local | 2020→2021 | rev: corporate_income_tax | $216.1M | $284.3M | $68.2M (+32%) | `rule:income-taxes` | T41 +$68.2M |
 | 2625 | Maine | state | 2020→2021 | rev: corporate_income_tax | $216.1M | $284.3M | $68.2M (+32%) | `rule:income-taxes` | T41 +$68.2M |
 | 2626 | Maine | state+local | 2022→2023 | spend: natural_resources | $231.2M | $299.3M | $68.1M (+29%) | `rule:current-operations` | E59 +$53.7M; F59 +$14.5M |
@@ -2919,7 +2956,7 @@ Causes:
 | 2735 | Jacksonville, FL | city | 2012→2013 | spend: government_administration | $136.2M | $73.4M | -$62.8M (-46%) | `rule:current-operations` | E23 -$42.6M; E29 -$8.2M; M23 -$5.1M |
 | 2736 | New Hampshire | state | 2020→2021 | spend: health | $140.5M | $203.3M | $62.8M (+45%) | `rule:current-operations` | E32 +$61.6M; G32 +$723K; M32 +$402K |
 | 2737 | Las Vegas, NV | city | 2016→2017 | rev: other_revenue | $133.4M | $70.6M | -$62.7M (-47%) | `rule:misc-revenue` | U99 -$59.1M; U01 -$26.5M; U50 +$23.4M |
-| 2738 | Wilmington, DE | city | 2016→2017 | rev: other_taxes | $9.1M | $71.6M | $62.5M (+685%) | `rule:taxes` | T99 +$60.3M; T51 +$2.3M; T29 -$135K |
+| 2738 | Wilmington, DE | city | 2016→2017 | rev: other_taxes | $9.1M | $71.6M | $62.5M (+685%) | `finding:wilmington-wage-tax` | T99 +$60.3M; T51 +$2.3M; T29 -$135K |
 | 2739 | Louisville, KY | city | 2023→2024 | rev: federal_aid | $138.7M | $201.1M | $62.5M (+45%) | `rule:federal-relief-2020-2024` | B89 +$62.5M |
 | 2740 | Texas | state | 2022→2023 | spend: sewerage_solid_waste | $237.3M | $174.9M | -$62.4M (-26%) | `rule:current-operations` | E80 -$71.8M; E81 +$7.0M; M81 +$2.2M |
 | 2741 | North Dakota | state+local | 2021→2022 | spend: fire | $63.0M | $125.4M | $62.4M (+99%) | `rule:capital-outlay` | F24 +$43.9M; E24 +$21.9M; G24 -$3.5M |
@@ -3216,12 +3253,12 @@ Causes:
 | 3032 | Salt Lake City, UT | city | 2017→2018 | spend: interest_on_debt | $19.0M | $65.5M | $46.5M (+245%) | `rule:census-imputed` | I89 +$46.5M (imputed) |
 | 3033 | Louisville, KY | city | 2023→2024 | rev: state_aid | $67.9M | $114.3M | $46.5M (+69%) | `rule:state-local-aid` | C89 +$46.5M |
 | 3034 | Albuquerque, NM | city | 2020→2021 | spend: public_welfare | $20.9M | $67.4M | $46.4M (+222%) | `rule:medicaid-welfare` | E79 +$46.4M |
-| 3035 | Bridgeport, CT | city | 2023→2024 | spend: other | $62.6M | $109.0M | $46.4M (+74%) | `rule:current-operations` | E89 +$28.4M; F89 +$16.4M; F52 +$680K |
+| 3035 | Bridgeport, CT | city | 2023→2024 | spend: other | $62.6M | $109.0M | $46.4M (+74%) | `finding:bridgeport-2024-police` | E89 +$28.4M; F89 +$16.4M; F52 +$680K |
 | 3036 | Little Rock, AR | city | 2011→2012 | rev: sales_tax | $23.3M | $69.6M | $46.4M (+199%) | `rule:taxes` | T09 +$46.4M |
 | 3037 | San Antonio, TX | city | 2014→2015 | spend: highways | $97.7M | $144.0M | $46.3M (+47%) | `rule:current-operations` | E44 +$32.1M; G44 +$14.3M |
 | 3038 | Denver, CO | city | 2021→2022 | spend: public_welfare | $153.8M | $200.0M | $46.2M (+30%) | `rule:medicaid-welfare` | E79 +$44.9M; F77 +$1.4M |
 | 3039 | Minneapolis, MN | city | 2019→2020 | spend: interest_on_debt | $137.8M | $91.6M | -$46.1M (-33%) | `finding:minneapolis-conduit-debt` | I89 -$46.1M |
-| 3040 | Wichita, KS | city | 2021→2022 | rev: state_aid | $38.5M | $84.5M | $46.0M (+120%) | `rule:state-local-aid` | C89 +$46.0M |
+| 3040 | Wichita, KS | city | 2021→2022 | rev: state_aid | $38.5M | $84.5M | $46.0M (+120%) | `finding:wichita-federal-and-state-aid` | C89 +$46.0M |
 | 3041 | Louisville, KY | city | 2013→2014 | rev: local_aid | $63.3M | $17.2M | -$46.0M (-73%) | `rule:census-imputed` | D94 -$56.6M (imputed); D89 +$5.5M (imputed); D21 +$3.5M (imputed) |
 | 3042 | Sacramento, CA | city | 2013→2014 | rev: sales_tax | $67.8M | $113.7M | $45.9M (+68%) | `rule:taxes` | T09 +$45.9M |
 | 3043 | Salt Lake City, UT | city | 2016→2017 | rev: other_revenue | $81.0M | $35.2M | -$45.9M (-57%) | `rule:misc-revenue` | U50 -$52.5M; U20 +$9.4M; U11 -$2.6M |

@@ -45,12 +45,31 @@ export const FINDINGS: readonly Finding[] = [
   // The 30 largest swings (all states), docs/data-anomalies.md.
   {
     id: "finding:pass-through-entity-taxes",
-    cause: "real_event",
+    cause: "census_reclassification",
     reason:
-      "New York's and California's corporate income tax (T41) jumps in fiscal 2022 (New York $4.95B to $23.69B, and it stays there; California $26.10B to $46.01B). Both states began elective pass-through entity taxes for tax year 2021, paid by partnerships and S corporations as a workaround for the federal $10,000 cap on deducting state taxes, and Census appears to count them as corporate income tax. Individual income tax (T40) and federal aid also rose in New York's fiscal 2022 total.",
+      "Corporate income tax (T41) jumps in one year, by 45% or more and by more than individual income tax (T40) moves, and stays up, in 21 states that offer elective pass-through entity taxes (paid by partnerships and S corporations for their owners, a response to the federal cap on deducting state taxes): New York $4.95B to $23.69B and California $26.10B to $46.01B in fiscal 2022, Minnesota $2.42B to $5.27B, Massachusetts $3.67B to $6.86B, Illinois $5.73B to $11.03B, New Jersey $3.57B to $5.96B (2021), Kentucky $1.21B to $2.04B and Nebraska $0.69B to $1.72B (2024), and others (docs/data-anomalies.md). Census's survey has one item for corporate (T41, 'Corporation Net Income Tax') and one for individual income tax (T40), and its documentation doesn't mention these taxes. Minnesota Management and Budget's fiscal 2025 figures show corporate franchise tax of $3.19B and individual income tax of $16.66B, against Census's fiscal 2024 $5.88B and $13.27B; the sums are close. So Census appears to count the entity taxes as corporate income tax; Census hasn't said so.",
     match: [
-      ...both("36", [2022], [CORPORATE, "revenue.total"]),
-      ...both("06", [2022], [CORPORATE]),
+      ...both("01", [2022], [CORPORATE, INCOME]),
+      ...both("04", [2023], [CORPORATE, INCOME]),
+      ...both("06", [2022], [CORPORATE, INCOME]),
+      ...both("08", [2023], [CORPORATE, INCOME]),
+      ...both("13", [2023], [CORPORATE, INCOME]),
+      ...both("16", [2022], [CORPORATE, INCOME]),
+      ...both("17", [2022], [CORPORATE, INCOME]),
+      ...both("19", [2024], [CORPORATE, INCOME]),
+      ...both("20", [2023], [CORPORATE, INCOME]),
+      ...both("21", [2024], [CORPORATE, INCOME]),
+      ...both("24", [2022], [CORPORATE, INCOME]),
+      ...both("25", [2022], [CORPORATE, INCOME]),
+      ...both("26", [2022], [CORPORATE, INCOME]),
+      ...both("27", [2022], [CORPORATE, INCOME]),
+      ...both("29", [2024], [CORPORATE, INCOME]),
+      ...both("31", [2024], [CORPORATE, INCOME]),
+      ...both("34", [2021], [CORPORATE, INCOME]),
+      ...both("36", [2022], [CORPORATE, INCOME, "revenue.total"]),
+      ...both("44", [2023], [CORPORATE, INCOME]),
+      ...both("49", [2023], [CORPORATE, INCOME]),
+      ...both("51", [2023], [CORPORATE, INCOME]),
     ],
   },
   {
@@ -262,5 +281,149 @@ export const FINDINGS: readonly Finding[] = [
     reason:
       "Memphis City Schools was part of the City of Memphis in Census's files until it merged into Shelby County Schools in July 2013: about $1.1B a year of K-12 spending (E12) and the state and county school aid that paid for it (C21, D21) leave the city's record in fiscal 2014. The 2012 and 2013 records already say so.",
     match: [{ placeId: "4748000", years: [2014] }],
+  },
+  // QA round, December 2026 (docs/qa/; docs/data-anomalies.md, "QA round").
+  {
+    id: "finding:alabama-2024-short-term-debt",
+    cause: "census_coding",
+    reason:
+      "Alabama's local short-term debt (64V) in Census's 2024 estimate is $13.06B, against $0.41-0.60B in 2022-2023. In the 2024 Individual Unit File the Townley Water Authority (Census ID 014127218273), a sampled special district, reports 64V of 364,000 (thousand dollars) while its 19U, 49U and 61V are 364: a thousand times too large, most likely a keying error, which Census's sample weighting multiplies into most of the jump. Not confirmed with Census.",
+    match: [
+      { placeId: "01", scope: "state_and_local", years: [2024], fields: ["debtOutstanding"] },
+    ],
+  },
+  {
+    id: "finding:idaho-2024-kootenai-hospital",
+    cause: "unit_change",
+    reason:
+      "Idaho's local hospital spending (E36) falls from $1.19B to $0.33B in fiscal 2024 because the Kootenai Hospital District (Census ID 164055189897; E36 $754.5M in 2022 and $828.5M in 2023) is in the 2022 and 2023 unit files and directories and not in 2024's.",
+    match: [
+      {
+        placeId: "16",
+        scope: "state_and_local",
+        years: [2024],
+        fields: ["spending.byFunction.hospitals"],
+      },
+    ],
+  },
+  {
+    id: "finding:west-virginia-debt",
+    cause: "census_coding",
+    reason:
+      "West Virginia state government: in survey 2022 long-term debt (49U) goes from $5.89B to $20.01B. Census kept the former conduit bonds (44T, $7.48B) in 49U, and records $7.03B of new long-term debt issued (29U) against $1.0-1.4B in other years. In 2024 it records $6.67B retired (39U) against $0.3-0.6B a year in 2021-2023, and 49U falls to $15.07B. Neither large item is confirmed with Census.",
+    match: [
+      { placeId: "54", years: [2022], fields: ["debtOutstanding"] },
+      { placeId: "54", scope: "state_government", years: [2024], fields: ["debtOutstanding"] },
+    ],
+  },
+  {
+    id: "finding:washington-capital-gains-tax",
+    cause: "real_event",
+    reason:
+      "Washington's individual income tax (T40) appears in fiscal 2023: its tax on long-term capital gains, first collected that year. Washington taxes no wages or salaries.",
+    match: both("53", [2023], [INCOME]),
+  },
+  {
+    id: "finding:wilmington-wage-tax",
+    cause: "census_reclassification",
+    reason:
+      "Census counts Wilmington's wage tax (earned income tax) as individual income tax (T40, $57.6M) through survey 2016 and as other taxes (T99, $60.3M) from survey 2017.",
+    match: [
+      {
+        placeId: "1077580",
+        years: [2017],
+        fields: [INCOME, "revenue.bySource.other_taxes"],
+      },
+    ],
+  },
+  {
+    id: "finding:louisville-debt-coverage",
+    cause: "census_reclassification",
+    reason:
+      "Census's debt for Louisville Metro: closing 49U $3.75B in survey 2021, opening 19U $1.32B and closing $0.54B in 2022, $0.47B in 2023, opening $4.31B and closing $4.41B in 2024, while interest paid (I89) stays at $126-141M a year and sewer construction (F80, the Metropolitan Sewer District's) is in the record every year. About $3-4B of long-term debt, most likely the sewer district's, is out of Census's count in 2022-2023 and back in 2024; the conduit bonds (44T $0.90B) account for little of it.",
+    match: [{ placeId: "2148003", years: [2022, 2024], fields: ["debtOutstanding"] }],
+  },
+  {
+    id: "finding:bridgeport-2024-police",
+    cause: "census_coding",
+    reason:
+      "Bridgeport's police spending (E62) falls from $101.4M to $28.8M in survey 2024 while spending Census can't assign to a function rises $44.8M (E89 +$28.4M, F89 +$16.4M); fire (E24) also falls $8.6M. A cut of this size is unlikely; probably a change in how the spending was reported. The City's audited report hasn't been checked.",
+    match: [
+      {
+        placeId: "0908000",
+        years: [2024],
+        fields: ["spending.byFunction.police", "spending.byFunction.other"],
+      },
+    ],
+  },
+  {
+    id: "finding:nashville-2024-property-tax",
+    cause: "unexplained",
+    reason:
+      "Nashville's property tax (T01, reported) falls from $1.68B to $1.09B in survey 2024 with no other revenue rising to match, so general revenue falls 15%. Metro's audited report hasn't been checked; the change may be in what was reported.",
+    match: [
+      {
+        placeId: "4752004",
+        years: [2024],
+        fields: ["revenue.bySource.property_tax", "revenue.total"],
+      },
+    ],
+  },
+  {
+    id: "finding:memphis-2024-revenue",
+    cause: "unexplained",
+    reason:
+      "Memphis in survey 2024: other state aid (C89, reported) $169.7M to $479.6M, property tax (T01, reported) $412.9M to $287.3M, federal aid (B89) $128.7M to $60.4M; Census estimated 21 of the 58 items, including all debt items. The audited report hasn't been checked.",
+    match: [
+      {
+        placeId: "4748000",
+        years: [2024],
+        fields: [
+          "revenue.bySource.state_aid",
+          "revenue.bySource.property_tax",
+          "revenue.bySource.federal_aid",
+        ],
+      },
+    ],
+  },
+  {
+    id: "finding:houston-2024-fire",
+    cause: "real_event",
+    reason:
+      "Houston's fire spending (E24) rises from $497.1M to $1,189.6M in survey 2024 and long-term debt issued (29U) is $1.92B, against $7.7M the year before: about the size and timing of the City's one-time back-pay settlement with its firefighters, paid with judgment bonds in June 2024. The audited report hasn't been checked.",
+    match: [{ placeId: "4835000", years: [2024], fields: ["spending.byFunction.fire"] }],
+  },
+  {
+    id: "finding:new-orleans-2023-debt",
+    cause: "census_coding",
+    reason:
+      "New Orleans survey 2024 (fiscal 2023): opening long-term debt (19U) $1.005B, retired (39U) $55.1M, none issued, closing (49U) $619.1M; about $331M of the fall isn't explained by Census's own items. Not confirmed with Census.",
+    match: [{ placeId: "2255000", years: [2023], fields: ["debtOutstanding"] }],
+  },
+  {
+    id: "finding:atlanta-2024-interest",
+    cause: "unexplained",
+    reason:
+      "Atlanta's interest on general debt (I89) rises from $168.9M to $440.3M in survey 2024. It includes interest on Hartsfield-Jackson Atlanta International Airport's debt (Census counts airports in general government; airport charges A01 $682.1M); the rise hasn't been checked against the audited report.",
+    match: [
+      {
+        placeId: "1304000",
+        years: [2024],
+        fields: ["spending.byFunction.interest_on_debt", "spending.total"],
+      },
+    ],
+  },
+  {
+    id: "finding:wichita-federal-and-state-aid",
+    cause: "census_coding",
+    reason:
+      "Census records no federal aid for Wichita in surveys 2023-2024 (fiscal 2022-2023), while the City's single audits show $406M of federal spending in fiscal 2024; other state aid (C89) doubles each year, $38.5M, $84.5M, $154.6M. Census appears to leave out the City's federal money or count it as state aid; not confirmed with Census.",
+    match: [
+      {
+        placeId: "2079000",
+        years: [2022, 2023],
+        fields: ["revenue.bySource.state_aid", "revenue.bySource.federal_aid"],
+      },
+    ],
   },
 ];

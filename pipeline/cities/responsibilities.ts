@@ -47,8 +47,25 @@ export interface ResponsibilityInputs {
   sheetName: string;
 }
 
+/**
+ * Items the city itself reported (or Census took from another source). An item Census estimated
+ * (flag I) is no evidence that the city runs a service: Charleston, South Carolina has no electric
+ * utility, and its only electric item is Census's estimate (QA cities-b).
+ */
 const positive = (items: Map<string, UnitItem>, codes: readonly string[]) =>
-  codes.filter((c) => (items.get(c)?.amount ?? 0) > 0);
+  codes.filter((c) => (items.get(c)?.amount ?? 0) > 0 && items.get(c)?.flag !== "I");
+
+/**
+ * Utilities a city doesn't run although Census has items for them, checked one by one (QA round,
+ * December 2026). Anchorage sold Municipal Light & Power to Chugach Electric Association on
+ * October 30, 2020 (finding:anchorage-utility-sale); its electric items since are $0.2-2.5 million a
+ * year of remnants. Charleston, South Carolina is served by Dominion Energy and runs no electric
+ * utility; its electric items are $5.3 million in survey 2023 and Census's estimate in 2024.
+ */
+export const NOT_RUN: Readonly<Record<string, readonly Service[]>> = {
+  "0203000": ["electric_utility"],
+  "4513330": ["electric_utility"],
+};
 
 export function buildResponsibilities(input: ResponsibilityInputs): Responsibilities {
   const services = {} as Record<Service, ServiceStatus>;
@@ -104,7 +121,7 @@ export function buildResponsibilities(input: ResponsibilityInputs): Responsibili
       continue;
     }
 
-    if (spent.length > 0) {
+    if (spent.length > 0 && !(NOT_RUN[input.placeId] ?? []).includes(service)) {
       services[service] = "direct";
       receipts[service] = own();
     } else {

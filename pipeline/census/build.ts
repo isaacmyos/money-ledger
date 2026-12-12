@@ -155,9 +155,11 @@ function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] 
       "Spending includes the state's aid to local governments, counted under the function it pays for (for example, school aid under K-12 education).",
     );
   } else {
-    notes.push(
-      "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
-    );
+    // The District is one government, so there is nothing to combine (QA states-a, DC row).
+    if (fips !== DC_FIPS)
+      notes.push(
+        "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
+      );
     // Census's file has every one of the District's governments in every year, so its figures are
     // never sample estimates and the note would mislead (review round 2, R2-M5).
     if (fips !== DC_FIPS)
@@ -171,7 +173,7 @@ function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] 
     notes.push(
       fips === DC_FIPS
         ? `Census reports the District's finances as local government but on the state schedule: this is the District's fiscal year ending September 30, ${data.year.year}.`
-        : "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
+        : `For the state, this is its fiscal year ending in ${data.year.year}. For local governments, Census counts fiscal years that ended between July 1, ${data.year.year - 1} and June 30, ${data.year.year}.`,
     );
   }
   return notes;
