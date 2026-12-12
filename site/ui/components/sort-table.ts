@@ -31,6 +31,12 @@ export interface SortTableProps {
   rows: readonly SortRow[];
   /** The orders offered, first is the default; "name" sorts by name, any other id by its value. */
   sorts: readonly { id: string; label: string }[];
+  /**
+   * Show only the first rows of each order until the reader asks for all of them, as MN's site
+   * shows the first 24 job titles: a checkbox under the table, so it works without JavaScript.
+   * `noun` names the rows in the control ("Show all 118 agencies").
+   */
+  limit?: { rows: number; noun: string } | undefined;
 }
 
 /** Plain code-unit order, so a list never depends on the machine's locale. */
@@ -50,13 +56,14 @@ export function sortTable(p: SortTableProps): string {
   if (p.sorts.length === 0 || p.sorts.length > MAX_SORTS)
     throw new RangeError(`A sort table offers 1 to ${MAX_SORTS} orders, got ${p.sorts.length}`);
   const num = (i: number) => p.columns[i]?.numeric === true;
-  const row = (r: SortRow): string => {
+  const cut = p.limit !== undefined && p.rows.length > p.limit.rows + 4 ? p.limit.rows : null;
+  const row = (r: SortRow, i: number): string => {
     const [head = "", ...rest] = r.cells;
     const cells =
       r.note === undefined
         ? rest.map((c, i) => `<td class="${cx(num(i + 1) && "st-num")}">${c}</td>`).join("")
         : `<td class="st-note" colspan="${p.columns.length - 1}">${r.note}</td>`;
-    return `<tr><th scope="row">${head}</th>${cells}</tr>`;
+    return `<tr${cut !== null && i >= cut ? ' class="st-x"' : ""}><th scope="row">${head}</th>${cells}</tr>`;
   };
   const name = `${p.id}-sort`;
   const choices = p.sorts
@@ -68,6 +75,10 @@ export function sortTable(p: SortTableProps): string {
   const bodies = p.sorts
     .map((s, i) => `<tbody class="st-by-${i}">${ordered(p.rows, s.id).map(row).join("")}</tbody>`)
     .join("\n");
+  const more =
+    cut === null || p.limit === undefined
+      ? ""
+      : `<label class="st-more"><input class="st-more-in" type="checkbox"><span class="st-more-off">Show all ${p.rows.length} ${esc(p.limit.noun)}</span><span class="st-more-on">Show the first ${cut}</span></label>`;
   const heads = p.columns
     .map(
       (c) => `<th scope="col" class="${cx(c.numeric === true && "st-num")}">${esc(c.label)}</th>`,
@@ -79,6 +90,6 @@ export function sortTable(p: SortTableProps): string {
 <caption class="sr">${esc(p.caption)}</caption>
 <thead><tr>${heads}</tr></thead>
 ${bodies}
-</table></div>
+</table></div>${more}
 </div>`;
 }

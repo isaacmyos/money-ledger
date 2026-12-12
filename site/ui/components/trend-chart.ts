@@ -7,7 +7,7 @@
 // so the line never runs through them. No inline styles are needed, which the site's
 // Content-Security-Policy requires.
 import type { Amount } from "../../../schema/types.ts";
-import { money, show, surfaceText } from "../format.ts";
+import { money, show, surfaceText, type Display } from "../format.ts";
 import { cx, esc, heading, num, pct, stableId, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { linearScale, position } from "../scale.ts";
@@ -52,6 +52,8 @@ export interface TrendChartProps {
   table?: string | undefined;
   /** Label the first point too (MN's hero charts). */
   firstLabel?: boolean;
+  /** "number" for counts and rates (employees per 1,000 residents); money by default. */
+  format?: "money" | "number";
 }
 
 /** "2022", "2020 to 2023", "2017 and 2019": the years a note is about. */
@@ -199,7 +201,12 @@ export function trendChart(p: TrendChartProps): string {
     })
     .join("");
   // Value labels sit in the gutter on the right, as on MN, centered on their grid line.
-  const tickTexts = scale.ticks.map((t) => money(t));
+  const isNumber = p.format === "number";
+  const fmt = (n: number, words = false): string =>
+    isNumber
+      ? n.toLocaleString("en-US", { maximumFractionDigits: 1 })
+      : money(n, words ? { words: true } : {});
+  const tickTexts = scale.ticks.map((t) => fmt(t));
   const tickLabels = scale.ticks
     .map(
       (t, i) =>
@@ -273,7 +280,7 @@ export function trendChart(p: TrendChartProps): string {
   const endMark =
     end === undefined || end.value === null || end.y === null
       ? ""
-      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="6"/><text class="end-label" x="${pct(end.x)}" y="${num(fromAbove ? end.y + 24 : end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(money(end.value))}</text>`;
+      : `<circle class="dot dot--end" cx="${pct(end.x)}" cy="${num(end.y)}" r="6"/><text class="end-label" x="${pct(end.x)}" y="${num(fromAbove ? end.y + 24 : end.y - 14)}" text-anchor="${end.x > 0.5 ? "end" : "start"}">${esc(fmt(end.value))}</text>`;
   const height = TOP + PLOT_HEIGHT + AXIS;
   // The first point, labeled on MN's hero charts: below it when the line rises away from it (and
   // there is room above the axis), otherwise above.
@@ -290,7 +297,7 @@ export function trendChart(p: TrendChartProps): string {
       : (() => {
           const sy = start.y;
           const below = (next?.y ?? sy) <= sy && sy + 24 < TOP + PLOT_HEIGHT;
-          return `<circle class="dot dot--first" cx="${pct(start.x)}" cy="${num(sy)}" r="4"/><text class="first-label" x="${pct(start.x)}" dx="2" y="${num(below ? sy + 22 : sy - 12)}" text-anchor="start">${esc(money(start.value))}</text>`;
+          return `<circle class="dot dot--first" cx="${pct(start.x)}" cy="${num(sy)}" r="4"/><text class="first-label" x="${pct(start.x)}" dx="2" y="${num(below ? sy + 22 : sy - 12)}" text-anchor="start">${esc(fmt(start.value))}</text>`;
         })();
 
   const firstValue = plotted.find((pt) => pt.value !== null);
@@ -301,8 +308,8 @@ export function trendChart(p: TrendChartProps): string {
       : ` ${notedYears.length === 1 ? "One year has" : "Some years have"} a note under the chart: ${listYears(notedYears.map(yearLabel))}.`;
   const summary = `${
     firstValue === undefined || end === undefined || firstValue === end
-      ? `${p.title}: ${money(values[0] ?? 0, { words: true })} in ${yearLabel(end?.year ?? first)}.`
-      : `${p.title}: went from ${money(firstValue.value ?? 0, { words: true })} in ${yearLabel(firstValue.year)} to ${money(end.value ?? 0, { words: true })} in ${yearLabel(end.year)}.`
+      ? `${p.title}: ${fmt(values[0] ?? 0, true)} in ${yearLabel(end?.year ?? first)}.`
+      : `${p.title}: went from ${fmt(firstValue.value ?? 0, true)} in ${yearLabel(firstValue.year)} to ${fmt(end.value ?? 0, true)} in ${yearLabel(end.year)}.`
   }${notedWords}`;
   const readings = plotted.map((pt, i) => {
     const amount = sorted[i]?.amount ?? { kind: "not_reported" as const };
@@ -310,12 +317,20 @@ export function trendChart(p: TrendChartProps): string {
       x: pt.x,
       y: pt.y,
       label: noted.has(pt.year) ? `${yearLabel(pt.year)} (note below)` : yearLabel(pt.year),
-      value: amount.kind === "value" ? money(amount.amount) : surfaceText(show(amount)),
+      value: amount.kind === "value" ? fmt(amount.amount) : surfaceText(show(amount)),
     };
   });
   const tableRows = sorted
     .map((pt) => {
-      const d = show(pt.amount);
+      const d: Display =
+        isNumber && pt.amount.kind === "value"
+          ? {
+              kind: "value",
+              text: fmt(pt.amount.amount),
+              exact: fmt(pt.amount.amount),
+              spoken: fmt(pt.amount.amount),
+            }
+          : show(pt.amount);
       const cell =
         d.kind === "value" ? esc(d.exact) : `<span class="muted">${esc(surfaceText(d))}</span>`;
       const flag = noted.has(pt.year)

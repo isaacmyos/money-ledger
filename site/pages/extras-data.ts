@@ -76,7 +76,9 @@ export function extras(data: SiteData, file: PlaceFile): PlaceExtras {
       return latest !== undefined && hasValue(latest) ? records : null;
     },
     pensionsFor: (scope) => {
-      if (pensions === null) return null;
+      // A file with no year in it (a city whose workers are all in state-run systems) has nothing
+      // to show: the tab stays "Debt".
+      if (pensions === null || pensions.years.length === 0) return null;
       // A state's levels map to its scopes; a city's systems are the city government's.
       if (file.place.kind === "city") return scope === "city_government" ? pensions : null;
       return scope === "state_government" || scope === "state_and_local" ? pensions : null;

@@ -113,6 +113,11 @@ export interface Kpi {
   sub?: string | undefined;
   accent?: boolean;
   whyHref?: string | undefined;
+  /**
+   * Words in place of the figure for a step that hasn't happened yet ("Not yet"): a budget not
+   * adopted isn't a figure the source failed to report.
+   */
+  pending?: string | undefined;
 }
 
 const ARROW = { up: "▲", down: "▼", same: "●" } as const;
@@ -133,13 +138,16 @@ export function changePill(c: Comparison | null | undefined): string {
 export function kpis(label: string, tiles: readonly Kpi[]): string {
   const items = tiles
     .map((t) => {
-      const value = figure({
-        display: t.display,
-        label: t.exactLabel,
-        size: "kpi",
-        receipt: t.receipt,
-        whyHref: t.whyHref,
-      });
+      const value =
+        t.pending !== undefined
+          ? `<span class="kpi-pending">${esc(t.pending)}</span>`
+          : figure({
+              display: t.display,
+              label: t.exactLabel,
+              size: "kpi",
+              receipt: t.receipt,
+              whyHref: t.whyHref,
+            });
       const chg = t.display.kind === "value" ? changePill(t.change) : "";
       const sub = t.sub === undefined ? "" : `<p class="kpi-sub">${t.sub}</p>`;
       return `<div class="${cx("kpi", t.accent === true && "kpi--accent")}"><p class="kpi-value">${value}</p><p class="kpi-label">${esc(t.label)}${chg === "" ? "" : ` ${chg}`}</p>${sub}</div>`;

@@ -25,6 +25,11 @@ import {
 import { validateMapping, type MappingFile } from "../schema/mappings.ts";
 import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
+import { validateBudgetCrosscheck, validateBudgetCycle } from "../schema/budgets.ts";
+import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.ts";
+import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
+import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
+import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
 import type { PlaceFile, Source } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
 
@@ -243,9 +248,96 @@ async function loadAvailability(DATA: string): Promise<NonNullable<SiteData["ava
   };
 }
 
+/** One file per place in a folder: "27.json", "2743000.json". */
+async function placeFiles(dir: string): Promise<string[]> {
+  return (await jsonNames(dir)).filter((n) => /^(\d{2}|\d{7})\.json$/.test(n));
+}
+
+/** A license a checkbook publisher attached, from data/checkbooks/LICENSES.md's table. */
+export interface CheckbookLicense {
+  name: string;
+  url: string;
+  attribution: string;
+}
+
+/**
+ * The beyond-Census datasets: checkbooks, workforce, pensions and budgets, each validated by its
+ * schema and keyed by place id. A new file in any of these folders is picked up by its name.
+ */
+async function loadExtras(
+  DATA: string,
+): Promise<ExtraData & { licenses: ReadonlyMap<string, CheckbookLicense> }> {
+  const read = async <T>(dir: string, validate: (json: unknown, label: string) => T) =>
+    Promise.all(
+      (await placeFiles(join(DATA, dir))).map(
+        async (name) =>
+          [
+            name.replace(/\.json$/, ""),
+            validate(await readJson(join(DATA, dir, name)), `data/${dir}/${name}`),
+          ] as const,
+      ),
+    );
+  const [checkbooks, workforce, pensions, budgetDirs, licenses] = await Promise.all([
+    read<CheckbookFile>("checkbooks", validateCheckbookFile),
+    read<WorkforceFile>("workforce", validateWorkforceFile),
+    read<PensionFile>("pensions", (json, label) =>
+      /\d{7}\.json$/.test(label)
+        ? validateCityPensionFile(json, label)
+        : validateStatePensionFile(json, label),
+    ),
+    names(join(DATA, "budgets")),
+    readLicenses(join(DATA, "checkbooks", "LICENSES.md")),
+  ]);
+  const budgets = await Promise.all(
+    budgetDirs
+      .filter((d) => /^(\d{2}|\d{7})$/.test(d))
+      .map(async (id): Promise<[string, PlaceBudgets]> => {
+        const dir = join(DATA, "budgets", id);
+        const files = await jsonNames(dir);
+        const cycles = await Promise.all(
+          files
+            .filter((n) => /^fy\d{4}(-\d{4})?\.json$/.test(n))
+            .map(async (n) =>
+              validateBudgetCycle(await readJson(join(dir, n)), `data/budgets/${id}/${n}`),
+            ),
+        );
+        const crosscheck = files.includes("census-crosscheck.json")
+          ? validateBudgetCrosscheck(
+              await readJson(join(dir, "census-crosscheck.json")),
+              `data/budgets/${id}/census-crosscheck.json`,
+            )
+          : null;
+        return [id, { cycles: cycles.sort((a, b) => a.cycle.localeCompare(b.cycle)), crosscheck }];
+      }),
+  );
+  return {
+    checkbooks: new Map(checkbooks),
+    workforce: new Map(workforce),
+    pensions: new Map(pensions),
+    budgets: new Map(budgets.filter(([, b]) => b.cycles.length > 0)),
+    transparency: new Set(),
+    licenses,
+  };
+}
+
+/** LICENSES.md's table: "| `50.json` | source | [License](url) | Attribution |". */
+async function readLicenses(path: string): Promise<Map<string, CheckbookLicense>> {
+  const out = new Map<string, CheckbookLicense>();
+  if (!(await exists(path))) return out;
+  for (const line of (await readFile(path, "utf8")).split("\n")) {
+    const m =
+      /^\|\s*`(\d{2}|\d{7})\.json`\s*\|[^|]*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]+?)\s*\|/.exec(
+        line,
+      );
+    if (m !== null)
+      out.set(m[1] ?? "", { name: m[2] ?? "", url: m[3] ?? "", attribution: m[4] ?? "" });
+  }
+  return out;
+}
+
 /** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
 export async function loadSiteData(DATA: string): Promise<SiteData> {
-  const [places, sources, mappings, federal, flows, findings, cpi, availability] =
+  const [places, sources, mappings, federal, flows, findings, cpi, availability, extras] =
     await Promise.all([
       loadPlaces(DATA),
       loadSources(DATA),
@@ -255,6 +347,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
       loadFindings(DATA),
       loadCpi(DATA),
       loadAvailability(DATA),
+      loadExtras(DATA),
     ]);
   checkSourceRefs(places, sources, mappings, [
     ...[...flows.byPlace.values()].map((f) => ({
@@ -289,6 +382,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     findings,
     cpi,
     availability,
+    extras,
     updated: newestRetrieval(sources),
   };
 }

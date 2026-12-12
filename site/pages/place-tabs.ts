@@ -33,6 +33,7 @@ import {
   type GapItem,
   type Kpi,
 } from "../ui/components/kit.ts";
+import { section } from "../ui/components/layout.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
 import { sortTable } from "../ui/components/sort-table.ts";
 import { splitNotes } from "../ui/components/split-notes.ts";
@@ -95,6 +96,13 @@ import {
 import { chip, chips, receiptRows, sourceRows } from "./receipts.ts";
 import { placeScopes, placeTabs, scopeBase, tabsFor, type TabKey } from "./tabs.ts";
 import { citySingleAudit, transparencyLinkCard } from "./transparency-card.ts";
+import {
+  agenciesTab,
+  budgetTab,
+  extraLinkCards,
+  pensionsSection,
+  workforceTab,
+} from "./extra-tabs.ts";
 
 // ---------- Frame ----------
 
@@ -467,6 +475,18 @@ function linkCards(c: Context): string {
         text: `owed on bonds and other borrowing at the end of ${esc(c.fy)}`,
       }),
     );
+  // The place's other datasets, each a card when its file is here (checkbook, budget, workforce).
+  cards.push(...extraLinkCards(c, (key) => tabHref(c, key)));
+  const pension = extras(c.data, c.file).pensionsFor(c.scope);
+  if (pension !== null && transparency !== "")
+    cards.push(
+      linkCard({
+        href: tabHref(c, "debt"),
+        eyebrow: "Pensions & debt",
+        big: debtNow.kind === "value" ? money(debtNow.amount) : "Pensions",
+        text: `owed at the end of ${esc(c.fy)}, with the public pension systems' assets, members and funded status`,
+      }),
+    );
   const deep = deepLinkFor(c.file.place.id);
   if (deep !== undefined)
     cards.push(
@@ -527,7 +547,15 @@ function cantShow(c: Context): string {
       ? "<li>Who was paid: Census counts spending by category, not payments to anyone.</li>"
       : `<li>Who was paid is on <a href="${tabHref(c, "agencies")}">Agencies &amp; payees</a>, from the state's own payment records: a different measure from these figures.</li>`,
     `<li>Whether spending was proper. That's the auditors' job: see <a href="/${esc(findingsPath(c.file.place.slug))}/">Audits</a>.</li>`,
-    "<li>This year: Census publishes about two years after a fiscal year ends.</li>",
+    x.budgets.length === 0
+      ? "<li>This year: Census publishes about two years after a fiscal year ends.</li>"
+      : `<li>This year: Census publishes about two years after a fiscal year ends, so the plan for this year is on <a href="${tabHref(c, "budget")}">Budget</a>, from the government's own books.</li>`,
+    x.workforceFor(c.scope) === null
+      ? ""
+      : `<li>Who does the work: employees and their March pay are on <a href="${tabHref(c, "workforce")}">Workforce</a>, a different measure from spending.</li>`,
+    x.pensionsFor(c.scope) === null
+      ? "<li>Future pension promises: debt here is borrowing only.</li>"
+      : `<li>Future pension promises: debt here is borrowing only; pension systems' assets and funded status are on <a href="${tabHref(c, "debt")}">Pensions &amp; debt</a>.</li>`,
     "<li>Utilities, liquor stores and pension funds a government runs as businesses: Census general spending leaves them out by definition.</li>",
   ];
   return note(
@@ -809,19 +837,38 @@ function renderCategoryTab(c: Context, kind: "spending" | "revenue"): string {
 // ---------- Debt, Federal money, Cities, Sources ----------
 
 function renderDebt(c: Context): string {
+  const pensions = pensionsSection(c);
+  const title = pensions === "" ? "Debt" : "Pensions and debt";
   const head = pageHead({
     above: asof(c),
-    title: "Debt",
-    sub: `What ${esc(c.who)} owed at the end of each fiscal year, from Census.`,
+    title,
+    sub:
+      pensions === ""
+        ? `What ${esc(c.who)} owed at the end of each fiscal year, from Census.`
+        : `What ${esc(c.who)} owed on bonds and other borrowing, from Census's finance survey, and its public pension systems, from Census's pension survey. Two surveys, each with its own year; pension figures are never added to debt.`,
     control: switcher(c),
   });
   return frame(
     c,
     "debt",
-    "Debt",
-    `Debt outstanding for ${c.who}, each year, from Census.`,
-    `${head}${stack(debt(c))}`,
+    pensions === "" ? "Debt" : "Pensions & debt",
+    `Debt outstanding for ${c.who}, each year, from Census${pensions === "" ? "" : ", and its public pensions"}.`,
+    `${head}${stack(
+      debt(c),
+      pensions === "" ? "" : section({ id: "pensions", title: "Pensions", body: pensions }),
+    )}`,
   );
+}
+
+/** A tab built from a dataset beyond Census finances, in the place's frame. */
+function renderExtra(
+  c: Context,
+  key: TabKey,
+  title: string,
+  body: string,
+  description: string,
+): string {
+  return body === "" ? "" : frame(c, key, title, description, body);
 }
 
 function renderFederalMoney(c: Context): string {
@@ -1149,7 +1196,31 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                     ? renderCities(c)
                     : tab.key === "sources"
                       ? renderSources(c)
-                      : "";
+                      : tab.key === "agencies"
+                        ? renderExtra(
+                            c,
+                            "agencies",
+                            "Agencies & payees",
+                            agenciesTab(c),
+                            `Who ${c.name}'s government paid, by agency, category and payee, from its checkbook. People are never named.`,
+                          )
+                        : tab.key === "workforce"
+                          ? renderExtra(
+                              c,
+                              "workforce",
+                              "Workforce",
+                              workforceTab(c),
+                              `Employees and March payroll of ${c.who}, by function, from Census.`,
+                            )
+                          : tab.key === "budget"
+                            ? renderExtra(
+                                c,
+                                "budget",
+                                "Budget",
+                                budgetTab(c),
+                                `What ${c.name}'s government proposed and adopted, with the timeline, departments and revenue, from its budget books.`,
+                              )
+                            : "";
       if (html !== "") pages.push({ path: tab.path, html });
     }
   });

@@ -1,5 +1,6 @@
 // What the pages read: every validated data file, gathered once by the build, plus small helpers
 // for finding a record, a population and a receipt. Pages never read files themselves.
+import type { ExtraData } from "./extras-data.ts";
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
 import type { FindingsSummary, PlaceFindings } from "../../schema/findings.ts";
 import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
@@ -36,6 +37,11 @@ export interface SiteData {
   cpi: CpiFile | null;
   /** The newest retrieval date of any source: when the data was last refreshed. */
   updated: string;
+  /** Checkbooks, workforce, pensions and budgets, by place id (site/load.ts, extras-data.ts). */
+  extras?: ExtraData & {
+    /** Licenses some checkbook publishers attach (data/checkbooks/LICENSES.md), by place id. */
+    licenses: ReadonlyMap<string, { name: string; url: string; attribution: string }>;
+  };
   /** Files and pipelines beyond what the pages read yet (site/load.ts), for the Sources tab. */
   availability?: {
     files: Record<"checkbooks" | "workforce" | "pensions" | "budgets", ReadonlySet<string>>;

@@ -16,6 +16,7 @@ import {
   segLinks,
   sparkline,
 } from "../../site/ui/components/kit.ts";
+import { sortTable } from "../../site/ui/components/sort-table.ts";
 import { compare, show } from "../../site/ui/format.ts";
 import { uiCss } from "../../site/ui/assets.ts";
 
@@ -147,5 +148,38 @@ describe("the rest of the kit", () => {
     const html = gapList([{ status: "not_found", title: "Budget as data", body: "x" }]);
     expect(html).toContain('class="badge badge--not-found"><svg');
     expect(html).toContain("Not found");
+  });
+});
+
+describe("a long sort table", () => {
+  const rows = Array.from({ length: 40 }, (_, i) => ({
+    name: `Agency ${String(i).padStart(2, "0")}`,
+    cells: [`Agency ${i}`, String(i)],
+    values: { amount: i },
+  }));
+  const props = {
+    id: "t",
+    caption: "Agencies",
+    columns: [{ label: "Agency" }, { label: "Paid", numeric: true }],
+    rows,
+    sorts: [
+      { id: "amount", label: "Largest" },
+      { id: "name", label: "Name" },
+    ],
+  };
+
+  it("shows each order's first rows and a no-JavaScript control for the rest", () => {
+    const html = sortTable({ ...props, limit: { rows: 25, noun: "agencies" } });
+    // Every row stays in the page; 15 of 40 are folded in each of the two orders.
+    expect(html.match(/<tr class="st-x">/g)).toHaveLength(30);
+    expect(html).toContain('<input class="st-more-in" type="checkbox">');
+    expect(html).toContain("Show all 40 agencies");
+    expect(uiCss()).toContain(".st:has(.st-more-in:not(:checked)) .st-x");
+  });
+
+  it("doesn't fold a table only a few rows over the limit", () => {
+    const html = sortTable({ ...props, rows: rows.slice(0, 28), limit: { rows: 25, noun: "x" } });
+    expect(html).not.toContain("st-x");
+    expect(html).not.toContain("st-more");
   });
 });
