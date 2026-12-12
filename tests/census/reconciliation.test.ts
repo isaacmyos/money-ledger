@@ -207,7 +207,7 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
       const checks: Check[] = [];
       // Each series' records, and its debt for private borrowers (44T), for the review notes.
       const series = new Map<string, FinanceRecord[]>();
-      const privatePurposeDebt = new Map<string, number>();
+      const rawItems = new Map<string, ReadonlyMap<string, number>>();
       for (const y of CENSUS_YEARS) {
         const data = {
           ...(await loadYear(options, y, gs00, [])),
@@ -227,10 +227,7 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
             });
             const key = `${s.fips} ${scope}`;
             series.set(key, [...(series.get(key) ?? []), built.record]);
-            privatePurposeDebt.set(
-              `${key} ${y.year}`,
-              data.items.get(itemKey(s.fips, scope))?.get("44T") ?? 0,
-            );
+            rawItems.set(`${key} ${y.year}`, data.items.get(itemKey(s.fips, scope)) ?? new Map());
           }
         }
       }
@@ -239,7 +236,7 @@ describe.runIf(rawCached)("Census raw files (cached under data/raw/)", () => {
       for (const [key, records] of series) {
         annotateSeries(
           "state",
-          stateSeries(records, (year) => privatePurposeDebt.get(`${key} ${year}`) ?? 0),
+          stateSeries(records, (year) => rawItems.get(`${key} ${year}`)),
         );
         const [fips, scope] = key.split(" ") as [string, CensusScope];
         for (const r of records) expect(r).toEqual(record(fips, r.fiscalYear, scope));

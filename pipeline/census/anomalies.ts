@@ -91,6 +91,12 @@ function fieldsOf(r: FinanceRecord): [AnomalyField, Amount][] {
   ];
 }
 
+/** A field's value in a record (whole dollars), or null when it isn't a value. */
+export function fieldValue(r: FinanceRecord, field: AnomalyField): number | null {
+  const found = fieldsOf(r).find(([f]) => f === field);
+  return found === undefined ? null : valueOf(found[1]);
+}
+
 /** Whether a change from `before` to `after` is large enough to flag. */
 export function isLargeChange(before: number, after: number, kind: "state" | "city"): boolean {
   const change = Math.abs(after - before);

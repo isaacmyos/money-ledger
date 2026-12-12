@@ -19,7 +19,7 @@ import {
 import { RAW_DIR as CITY_RAW_DIR } from "../cities/config.ts";
 import { parseUnitItems } from "../cities/units.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
-import type { Anomaly, Cause } from "./anomalies.ts";
+import { THRESHOLDS, type Anomaly, type Cause } from "./anomalies.ts";
 import { DEBT_ITEMS, REVENUE_MAPPING, SPENDING_MAPPING, type CensusScope } from "./mapping.ts";
 import { itemKey, parseStateType } from "./statetype.ts";
 import { CENSUS_YEARS } from "./years.ts";
@@ -268,11 +268,17 @@ export const RULES = {
     reason:
       "Most of the change is public welfare, mostly Medicaid (E74, E77, E79, M79 and related codes): the 2014-2016 Medicaid expansion and the 2020-2023 continuous-enrollment rule grew it, and the end of continuous enrollment in 2023-2024 shrank it.",
   },
+  financialAdministration2022: {
+    id: "rule:census-2022-financial-administration",
+    cause: "census_reclassification",
+    reason:
+      "Most of the change is financial administration (E23) rising in Census's 2022 survey and staying up in every later year (at least half the rise is kept), so it is not relief that ended. Many governments' E23 rose at once that year (New York City $0.57B to $10.12B, Philadelphia $0.08B to $1.03B, the states' total $31.7B to $57.4B), with no matching fall in the cities' other functions, and Census's own published financial administration for all state and local governments rose from $59.3B (2021) to $98.6B (2022), then $98.1B and $101.0B (GS00LOCALFIN line LF0180). That points to a change in what Census counts as financial administration in its 2022 survey; Census's technical documentation doesn't describe it, and the cases were not checked one by one against audited reports (Chicago's, which was, is the finding chicago-2021-census-coverage). The first record of each case carries a note.",
+  },
   pandemicPrograms: {
     id: "rule:pandemic-programs",
     cause: "real_event",
     reason:
-      "Most of the change is current spending or aid to other governments (E, J, M, Q codes) in fiscal 2020-2024 in a function that pandemic relief money was largely spent through: public health and hospitals (testing, vaccination), housing and community development (emergency rental assistance), and administration or 'other' (relief payments and grants). Likely relief spending rising and then ending; not checked case by case.",
+      "Most of the change is current spending or aid to other governments (E, J, M, Q codes) in fiscal 2020-2024 in a function that pandemic relief money was largely spent through: public health and hospitals (testing, vaccination), housing and community development (emergency rental assistance), and administration or 'other' (relief payments and grants), and the value rose and fell back: a rise is at least half undone by the latest record, and a fall comes after the value had risen more than 25% above its last pre-2020 level. Likely relief spending rising and then ending; not checked case by case.",
   },
   operations: {
     id: "rule:current-operations",
@@ -333,11 +339,32 @@ const letter =
   (d: Delta) =>
     letters.includes(d.code[0]!);
 
+/** What the rules need from the rest of a case's series. */
+export interface SeriesContext {
+  /** The field's values in the records after this one, oldest first (null: not a value). */
+  later: readonly (number | null)[];
+  /** The field's value in the last record before fiscal 2020, or null. */
+  preRelief: number | null;
+  /** The raw items of the records after this one, oldest first. */
+  laterItems: readonly RecordItems[];
+}
+
+/** A pandemic-era swing that rose and fell back: a rise mostly undone by the latest record, or a
+ *  fall from a level well above the last pre-2020 one. Anything else isn't relief "ending". */
+function roseAndFell(a: Anomaly & { kind: "change" }, ctx: SeriesContext): boolean {
+  if (a.change > 0) {
+    const last = ctx.later.at(-1);
+    return last !== undefined && last !== null && last <= a.before + a.change / 2;
+  }
+  return ctx.preRelief !== null && a.before > ctx.preRelief * (1 + THRESHOLDS.share);
+}
+
 /** Classify one change, given its record's and the previous record's items. */
 export function classifyChange(
   a: Anomaly & { kind: "change" },
   before: RecordItems,
   after: RecordItems,
+  ctx: SeriesContext,
 ): { rule: RuleGroup; evidence: string } {
   const isCity = a.placeKind === "city";
   const deltas = deltasFor(a, before, after);
@@ -363,6 +390,16 @@ export function classifyChange(
     ) >= 0.5
   )
     return pick(RULES.reclass2022);
+  if (after.surveyYear === 2022 && before.surveyYear < 2022 && a.change > 0) {
+    const e23 = (r: RecordItems) => r.items.get("E23")?.amount ?? 0;
+    const rise = e23(after) - e23(before);
+    if (
+      shareOf(deltas, (d) => d.code === "E23") >= 0.5 &&
+      ctx.laterItems.length > 0 &&
+      ctx.laterItems.every((r) => e23(r) >= e23(before) + rise / 2)
+    )
+      return pick(RULES.financialAdministration2022);
+  }
   if (field === "debtOutstanding") {
     return pick(
       shareOf(deltas, (d) => d.code === "44T") >= 0.5 ? RULES.privateDebt : RULES.borrowing,
@@ -386,7 +423,8 @@ export function classifyChange(
     const pandemic =
       a.fiscalYear >= 2020 &&
       a.fiscalYear <= 2024 &&
-      PANDEMIC_FUNCTIONS.some((f) => field === `spending.byFunction.${f}`);
+      PANDEMIC_FUNCTIONS.some((f) => field === `spending.byFunction.${f}`) &&
+      roseAndFell(a, ctx);
     return pick(pandemic ? RULES.pandemicPrograms : RULES.operations);
   }
   return pick(RULES.unexplained);

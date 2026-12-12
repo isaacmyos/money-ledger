@@ -100,7 +100,7 @@ async function main() {
   const extract: PublishedExtract = {};
   const builtBySeries = new Map<string, Built[]>();
   /** "fips scope year" -> debt issued for private borrowers (44T), thousands. */
-  const privatePurposeDebt = new Map<string, number>();
+  const rawItems = new Map<string, ReadonlyMap<string, number>>();
   for (const y of CENSUS_YEARS) {
     log(`building ${y.year}`);
     const pop = population.get(y.year);
@@ -120,10 +120,7 @@ async function main() {
         checks.push(...built.checks);
         const key = `${s.fips} ${scope}`;
         builtBySeries.set(key, [...(builtBySeries.get(key) ?? []), built]);
-        privatePurposeDebt.set(
-          `${key} ${y.year}`,
-          data.items.get(itemKey(s.fips, scope))?.get("44T") ?? 0,
-        );
+        rawItems.set(`${key} ${y.year}`, data.items.get(itemKey(s.fips, scope)) ?? new Map());
         publishedExtractEntry(extract, data, s.fips, scope, built.totals);
       }
     }
@@ -143,7 +140,7 @@ async function main() {
     const records = built.map((b) => b.record);
     annotateSeries(
       "state",
-      stateSeries(records, (year) => privatePurposeDebt.get(`${key} ${year}`) ?? 0),
+      stateSeries(records, (year) => rawItems.get(`${key} ${year}`)),
     );
   }
 

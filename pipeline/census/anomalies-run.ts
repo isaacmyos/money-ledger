@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { PlaceFile } from "../../schema/types.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import {
   ALLOWLIST_PATH,
@@ -18,6 +19,7 @@ import {
   THRESHOLDS,
   allowlistIndex,
   anomalyKey,
+  fieldValue,
   parseAllowlist,
   readPlaceFiles,
   scanPlaces,
@@ -33,6 +35,9 @@ import {
   evidenceOf,
   itemsFor,
   loadItemIndex,
+  recordKey,
+  type ItemIndex,
+  type SeriesContext,
 } from "./anomaly-causes.ts";
 import { FINDINGS, findingFor } from "./anomaly-findings.ts";
 
@@ -42,6 +47,23 @@ const log = (line: string) => console.log(`[anomalies] ${line}`);
 
 const ABOUT =
   "Every year-over-year swing and revenue/spending ratio that pipeline/census/anomalies.ts flags in data/places, grouped by explanation. Cases are keyed placeId|scope|fiscalYear|field; each value is the evidence (the Census items that moved, in dollars). Groups with checked: true were checked case by case (docs/data-anomalies.md); the others were assigned by a rule over the raw item codes (pipeline/census/anomaly-causes.ts). tests/anomalies/anomalies.test.ts fails on any scan result not listed here.";
+
+/** The case's field in the records after it, its last pre-2020 value, and the later raw items. */
+function seriesContext(index: ItemIndex, places: readonly PlaceFile[], a: Anomaly): SeriesContext {
+  const records = places
+    .find((p) => p.place.id === a.placeId)!
+    .records.filter((r) => r.scope === a.scope)
+    .sort((x, y) => x.fiscalYear - y.fiscalYear);
+  const later = records.filter((r) => r.fiscalYear > a.fiscalYear);
+  const pre = records.filter((r) => r.fiscalYear < 2020).at(-1);
+  return {
+    later: later.map((r) => fieldValue(r, a.field)),
+    preRelief: pre === undefined ? null : fieldValue(pre, a.field),
+    laterItems: later
+      .map((r) => index.get(recordKey(a.placeId, a.scope, r.fiscalYear)))
+      .filter((x) => x !== undefined),
+  };
+}
 
 function classifyAll(anomalies: readonly Anomaly[]): Allowlist {
   const places = readPlaceFiles(join(REPO, "data/places"));
@@ -75,7 +97,9 @@ function classifyAll(anomalies: readonly Anomaly[]): Allowlist {
       continue;
     }
     const { rule, evidence } =
-      a.kind === "change" ? classifyChange(a, before!, after) : classifyRatio(a, after);
+      a.kind === "change"
+        ? classifyChange(a, before!, after, seriesContext(index, places, a))
+        : classifyRatio(a, after);
     add(rule.id, rule.cause, rule.checked ?? false, rule.reason, key, evidence);
   }
   const unused = FINDINGS.filter((f) => !groups.has(f.id)).map((f) => f.id);
@@ -138,7 +162,13 @@ function renderDoc(anomalies: readonly Anomaly[], list: Allowlist, intro: string
   const causeCount = new Map<string, number>();
   for (const a of anomalies) {
     const g = index.get(anomalyKey(a));
-    const k = g ? `${g.cause}${g.checked ? " (checked)" : ""}` : "NOT IN ALLOWLIST";
+    // Rule-assigned causes are likely, not confirmed; the table says so (review round 2, R2-M4).
+    const how = g?.checked
+      ? " (checked)"
+      : g?.cause === "unexplained"
+        ? " (flagged; not checked)"
+        : " (likely; assigned by rule, not checked)";
+    const k = g ? `${g.cause}${how}` : "NOT IN ALLOWLIST";
     causeCount.set(k, (causeCount.get(k) ?? 0) + 1);
   }
   const lines: string[] = [intro.trimEnd(), ""];

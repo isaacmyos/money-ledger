@@ -158,11 +158,14 @@ function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] 
     notes.push(
       "State and local governments combined. Census removes payments between them, so aid is counted once, where it is spent.",
     );
-    notes.push(
-      data.year.censusOfGovernments
-        ? `${data.year.year} was a Census of Governments year: local figures cover every local government.`
-        : `Local government figures for ${data.year.year} are Census estimates from a sample of local governments.`,
-    );
+    // Census's file has every one of the District's governments in every year, so its figures are
+    // never sample estimates and the note would mislead (review round 2, R2-M5).
+    if (fips !== DC_FIPS)
+      notes.push(
+        data.year.censusOfGovernments
+          ? `${data.year.year} was a Census of Governments year: local figures cover every local government.`
+          : `Local government figures for ${data.year.year} are Census estimates from a sample of local governments.`,
+      );
     // DC is the one exception to the local rule: Census puts it on the state schedule, so its
     // year is the one shown (checked against DC's ACFR tax schedules, docs/census-mapping.md).
     notes.push(

@@ -486,7 +486,7 @@ async function main() {
       SERIES_YEARS.map((y, i) => ({
         record: records[i]!,
         surveyYear: y,
-        privatePurposeDebt: itemsOf(c, y)?.items.get("44T")?.amount ?? 0,
+        items: itemsOf(c, y)?.items ?? new Map(),
       })),
     );
 

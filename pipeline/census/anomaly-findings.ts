@@ -20,7 +20,10 @@ export interface Finding {
   match: readonly FindingMatch[];
 }
 
-export const matches = (m: FindingMatch, a: Anomaly): boolean =>
+export const matches = (
+  m: FindingMatch,
+  a: Pick<Anomaly, "placeId" | "scope" | "fiscalYear" | "field">,
+): boolean =>
   m.placeId === a.placeId &&
   (m.scope === undefined || m.scope === a.scope) &&
   (m.years === undefined || m.years.includes(a.fiscalYear)) &&
@@ -88,7 +91,7 @@ export const FINDINGS: readonly Finding[] = [
     id: "finding:federal-relief-texas-new-york",
     cause: "real_event",
     reason:
-      "Federal COVID-19 relief: the CARES Act Coronavirus Relief Fund (spring 2020) and the American Rescue Plan's state fiscal recovery funds (2021), plus higher Medicaid matching. In Census's items it is mostly federal aid for health and hospitals (B42: Texas $2.1B, $12.5B, $33.3B in fiscal 2019-2021) and 'other' federal aid (B89, B94).",
+      "Federal COVID-19 relief: the CARES Act Coronavirus Relief Fund (spring 2020) and the American Rescue Plan's state fiscal recovery funds (2021), plus higher Medicaid matching. In Census's items it is mostly federal aid for health and hospitals (B42, fiscal 2019-2021: Texas state government $2.1B, $12.5B, $33.3B; Texas state and local $2.5B, $13.0B, $35.3B) and 'other' federal aid (B89, B94).",
     match: [
       ...both("48", [2020, 2021], ["revenue.bySource.federal_aid"]),
       ...both("36", [2021], ["revenue.bySource.federal_aid"]),

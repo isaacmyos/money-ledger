@@ -11,6 +11,7 @@ import {
   THRESHOLDS,
   anomalyKey,
   compareWithAllowlist,
+  fieldValue,
   isLargeChange,
   parseAllowlist,
   readPlaceFiles,
@@ -93,6 +94,25 @@ describe("the committed data", () => {
       expect(g!.checked).toBe(true);
       expect(g!.reason).toBe(f.reason);
     }
+  });
+
+  it("files a swing as pandemic programs only if it rose and fell back (review R2-I1)", () => {
+    const group = allowlist.groups.find((g) => g.id === "rule:pandemic-programs")!;
+    const valuesAfter = (placeId: string, scope: string, year: number, field: string) =>
+      file(placeId)
+        .records.filter((r) => r.scope === scope && r.fiscalYear > year)
+        .sort((a, b) => a.fiscalYear - b.fiscalYear)
+        .map((r) => fieldValue(r, field));
+    for (const a of anomalies) {
+      if (a.kind !== "change" || !(anomalyKey(a) in group.cases) || a.change < 0) continue;
+      const last = valuesAfter(a.placeId, a.scope, a.fiscalYear, a.field).at(-1);
+      expect(last, anomalyKey(a)).toBeDefined();
+      expect(last! <= a.before + a.change / 2, anomalyKey(a)).toBe(true);
+    }
+    const groupOf = (key: string) => allowlist.groups.find((g) => key in g.cases)?.id;
+    expect(
+      groupOf("3651000|city_government|2022|spending.byFunction.government_administration"),
+    ).toBe("rule:census-2022-financial-administration");
   });
 
   it("checks every one of the 30 largest swings case by case", () => {
@@ -209,7 +229,7 @@ describe("the notes on the records", () => {
         debtOutstanding: { kind: "value", amount: 0 },
         notes: [] as string[],
       } as unknown as FinanceRecord;
-      return { record: r, surveyYear: survey, privatePurposeDebt: 0 };
+      return { record: r, surveyYear: survey, items: new Map() };
     };
     const series = [entry(2019, 50e6), entry(2020, 70e6), entry(2021, 55e6), entry(2025, 90e6)];
     annotateSeries("city", series);
@@ -219,6 +239,56 @@ describe("the notes on the records", () => {
       false,
       false,
     ]);
+  });
+
+  it("explain financial administration's survey-2022 jump where it lasts (review R2-I1)", () => {
+    const nyc = record("3651000", 2022).notes.join(" ");
+    expect(nyc).toMatch(
+      /financial administration \(Census item E23\), which goes from \$565\.1 million to \$10\.12 billion/,
+    );
+    expect(record("3651000", 2023).notes.join(" ")).not.toMatch(/Census item E23/);
+    expect(record("4260000", 2022).notes.join(" ")).toMatch(/Census item E23/);
+    // California's 2022 rise (Golden State Stimulus) fell back, so it gets no such note.
+    expect(record("06", 2022, "state_government").notes.join(" ")).not.toMatch(/Census item E23/);
+    // The note and the anomaly rule pick the same records.
+    const group = allowlist.groups.find(
+      (g) => g.id === "rule:census-2022-financial-administration",
+    )!;
+    const ruled = new Set(Object.keys(group.cases).map((k) => k.split("|").slice(0, 3).join("|")));
+    const noted = new Set(
+      places.flatMap((p) =>
+        p.records
+          .filter((r) => r.notes.some((n) => n.includes("(Census item E23)")))
+          .map((r) => `${r.placeId}|${r.scope}|${r.fiscalYear}`),
+      ),
+    );
+    expect([...noted].sort()).toEqual([...ruled].sort());
+  });
+
+  it("say where Census's 2022 survey moved payments to other governments into 'other' (R2-I2)", () => {
+    for (const year of [2022, 2023, 2024]) {
+      expect(record("3240000", year).notes.join(" ")).toMatch(
+        /no longer splits the city's payments to other governments by purpose.*police \(\$146\.6 million\)/,
+      );
+      expect(record("3651000", year).notes.join(" ")).toMatch(/public welfare \(\$5\.76 billion\)/);
+    }
+    expect(record("3240000", 2021).notes.join(" ")).not.toMatch(/no longer splits/);
+  });
+
+  it("say how Census estimated debt in years a city didn't report it (R2-I3)", () => {
+    for (const year of [2016, 2017, 2018, 2019, 2020]) {
+      expect(record("4805000", year).notes.join(" ")).toMatch(
+        /Census estimated this year's debt.*subtracts \$1\.04 billion of debt repaid/,
+      );
+    }
+    expect(record("4805000", 2021).notes.join(" ")).toMatch(/Census estimated this year's debt/);
+    expect(record("4805000", 2022).notes.join(" ")).toMatch(/year before was a Census estimate/);
+    expect(record("4805000", 2015).notes.join(" ")).not.toMatch(/estimated this year's debt/);
+  });
+
+  it("don't call DC's figures sample estimates (R2-M5)", () => {
+    for (const r of file("11").records.filter((x) => x.scope === "state_and_local"))
+      expect(r.notes.join(" ")).not.toMatch(/sample of local governments/);
   });
 
   it("say conduit debt in plain words", () => {

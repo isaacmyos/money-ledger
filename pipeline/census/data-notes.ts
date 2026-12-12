@@ -3,35 +3,59 @@
 // a reader of a trend chart, the record says so in a short note.
 //
 // Two kinds:
-// - Series notes, worked out from a place's own records in every survey year (both pipelines call
-//   annotateSeries after building a place's records): Census's 2022 drop of conduit debt, and
-//   federal COVID-19 relief in federal aid.
+// - Series notes, worked out from a place's own records and raw Census items in every survey year
+//   (both pipelines call annotateSeries after building a place's records): Census's 2022 changes
+//   (conduit debt, payments to other governments by purpose, financial administration), debt that
+//   Census estimated for a city that didn't report it, and federal COVID-19 relief in federal aid.
 // - Case notes for particular records, checked against the raw items and, where named, the
 //   government's audited report (anomaly-findings.ts has the evidence).
-import type { FinanceRecord, Scope } from "../../schema/types.ts";
+import {
+  SPENDING_FUNCTIONS,
+  type FinanceRecord,
+  type Scope,
+  type SpendingFunction,
+} from "../../schema/types.ts";
+import { SPENDING_FIELDS } from "../cities/mapping.ts";
+import { isLargeChange } from "./anomalies.ts";
+import { FINDINGS, matches } from "./anomaly-findings.ts";
+import { SPENDING_MAPPING } from "./mapping.ts";
 
-/** A record with what the series notes need from its raw Census items. */
+/** One raw Census item: thousands of dollars, and Census's flag for city items ("I" imputed) or "". */
+export interface RawItem {
+  amount: number;
+  flag: string;
+}
+
+/** A record with the raw Census items behind it. */
 export interface SeriesEntry {
   record: FinanceRecord;
   /** Census survey year (equal to fiscalYear for states). */
   surveyYear: number;
-  /** Debt issued for private borrowers (44T), thousands of dollars; 0 if none. */
-  privatePurposeDebt: number;
+  /** The record's raw items by Census code; empty where they aren't known. */
+  items: ReadonlyMap<string, RawItem>;
 }
 
 /** A state's records in one scope, oldest first; a state's survey year is its fiscal year. */
 export function stateSeries(
   records: readonly FinanceRecord[],
-  privatePurposeDebt: (year: number) => number,
+  itemsOf: (year: number) => ReadonlyMap<string, number> | undefined,
 ): SeriesEntry[] {
   return [...records]
     .sort((a, b) => a.fiscalYear - b.fiscalYear)
     .map((record) => ({
       record,
       surveyYear: record.fiscalYear,
-      privatePurposeDebt: privatePurposeDebt(record.fiscalYear),
+      items: new Map(
+        [...(itemsOf(record.fiscalYear) ?? [])].map(([code, amount]) => [
+          code,
+          { amount, flag: "" },
+        ]),
+      ),
     }));
 }
+
+/** An item's amount in dollars (Census publishes thousands); 0 if the record doesn't have it. */
+const dollarsOf = (e: SeriesEntry, code: string): number => (e.items.get(code)?.amount ?? 0) * 1000;
 
 export const CONDUIT_DEBT_SHARE = 0.1;
 
@@ -54,6 +78,102 @@ export const RELIEF = {
   dollars: { state: 50_000_000, city: 10_000_000 },
 } as const;
 
+/** Census's first survey with its new item codes (a Census of Governments year). */
+export const CODES_2022 = 2022;
+
+// Financial administration (E23). In Census's 2022 survey it jumps for many governments at once and
+// stays up (New York City $0.57 billion to $10.12 billion, the states' total from $31.7 billion to
+// $57.4 billion), and Census's own published total for all state and local governments rises from
+// $59.3 billion to $98.6 billion (GS00LOCALFIN line LF0180, 2021 and 2022; $98.1 billion and
+// $101.0 billion in 2023-2024). It is not relief that ends; Census hasn't said what changed.
+/** E23's share of the rise in government administration, and the share of E23's rise every later
+ *  record keeps, for the note. */
+export const FINANCIAL_ADMINISTRATION_KEPT = 0.5;
+const ADMIN_FIELD = "spending.byFunction.government_administration";
+
+export function financialAdministrationNote(beforeDollars: number, afterDollars: number): string {
+  return `Government administration includes financial administration (Census item E23), which goes from ${billions(beforeDollars)} to ${billions(afterDollars)} this year and stays near that level in later years. Many governments' financial administration rose at once in Census's 2022 survey and stayed up, and Census's own published total for all state and local governments rose from $59.3 billion to $98.6 billion that year, so this looks like a change in what Census counts as financial administration rather than new spending. Census hasn't said what changed, so earlier years aren't comparable.`;
+}
+
+// Payments to other governments by purpose. Census's 2022 survey dropped the codes that split a
+// city's payments to the state (L) and to other local governments (M) by function; from 2022 they
+// are all L89 and M89, which count in "other". States lost S67 (Medicare drug payments to the
+// federal government, public welfare) and J85. Under 1% of a state's spending everywhere
+// (California 0.73%), so in practice only cities get the note.
+const DISCONTINUED_BY_PURPOSE = (code: string, kind: "state" | "city"): boolean =>
+  kind === "city"
+    ? /^[LM]\d\d$/.test(code) && code !== "L89" && code !== "M89"
+    : ["S67", "J85"].includes(code);
+/** Share of the last pre-2022 record's spending that such payments must reach to earn the note. */
+export const BY_PURPOSE_SHARE = 0.01;
+
+const FUNCTION_WORDS: Partial<Record<SpendingFunction, string>> = {
+  k12_education: "K-12 education",
+  housing_community_development: "housing and community development",
+  sewerage_solid_waste: "sewerage and solid waste",
+  parks_recreation: "parks and recreation",
+};
+const functionWords = (f: SpendingFunction) => FUNCTION_WORDS[f] ?? f.replace(/_/g, " ");
+
+function functionOf(code: string, kind: "state" | "city"): SpendingFunction | undefined {
+  return SPENDING_FUNCTIONS.find((f) =>
+    (kind === "city" ? SPENDING_FIELDS[f] : SPENDING_MAPPING[f]).items.includes(code),
+  );
+}
+
+export function byPurposeNote(
+  kind: "state" | "city",
+  surveyYear: number,
+  moved: readonly [SpendingFunction, number][],
+): string {
+  const parts = moved.map(([f, dollars]) => `${functionWords(f)} (${billions(dollars)})`);
+  const list =
+    parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+  return `From its 2022 survey on, Census no longer splits the ${kind}'s payments to other governments by purpose: all of them are counted in "other". In survey ${surveyYear} such payments were counted in ${list}; from 2022 that money counts in "other" instead, which lowers ${parts.length === 1 ? "that function" : "those functions"} and raises "other".`;
+}
+
+/** The by-purpose payments in a pre-2022 record that the 2022 codes move into "other", largest first. */
+function movedByPurpose(kind: "state" | "city", base: SeriesEntry): [SpendingFunction, number][] {
+  const byFunction = new Map<SpendingFunction, number>();
+  for (const [code, item] of base.items) {
+    if (!DISCONTINUED_BY_PURPOSE(code, kind)) continue;
+    const f = functionOf(code, kind);
+    if (f === undefined || f === "other") continue;
+    byFunction.set(f, (byFunction.get(f) ?? 0) + item.amount * 1000);
+  }
+  return [...byFunction].filter(([, d]) => d > 0).sort((a, b) => b[1] - a[1]);
+}
+
+// Debt Census estimated for a city that didn't report it (flag I on 49U). Census carries the debt
+// forward: the year's opening debt is the year before's closing debt, minus the last reported
+// retirement, with no new borrowing, so the estimate runs down every year (Austin fiscal 2016-2020:
+// -$1.04 billion a year) and jumps when the city reports again.
+export function estimatedDebtNote(repaidDollars: number | null): string {
+  return repaidDollars === null
+    ? "Census estimated this year's debt because the city did not report it, so the change from the year before may come from the estimate rather than from the city's borrowing or repayment."
+    : `Census estimated this year's debt because the city did not report it: the estimate starts from the debt at the end of the year before and subtracts ${billions(repaidDollars)} of debt repaid, with no new borrowing. Estimated debt therefore falls in every estimated year and can jump when the city reports again; the change isn't the city's own borrowing or repayment.`;
+}
+export const AFTER_ESTIMATED_DEBT_NOTE =
+  "Debt changes from the year before partly because the year before was a Census estimate (the city did not report its debt that year).";
+
+const isEstimatedDebt = (e: SeriesEntry | undefined) => e?.items.get("49U")?.flag === "I";
+
+/** Whether an estimate is Census's run-off: opening debt carried from the year before, less retirement. */
+function isRunOff(e: SeriesEntry, prev: SeriesEntry | undefined): boolean {
+  const opening = e.items.get("19U")?.amount;
+  const retired = e.items.get("39U")?.amount;
+  const closing = e.items.get("49U")?.amount;
+  return (
+    prev !== undefined &&
+    opening !== undefined &&
+    retired !== undefined &&
+    closing !== undefined &&
+    (e.items.get("29U")?.amount ?? 0) === 0 &&
+    opening === prev.items.get("49U")?.amount &&
+    closing === opening - retired
+  );
+}
+
 const value = (r: FinanceRecord, get: (r: FinanceRecord) => FinanceRecord["debtOutstanding"]) => {
   const a = get(r);
   return a.kind === "value" ? a.amount : null;
@@ -61,16 +181,63 @@ const value = (r: FinanceRecord, get: (r: FinanceRecord) => FinanceRecord["debtO
 
 /** Add the series notes and case notes to one place's records in one scope, oldest first. */
 export function annotateSeries(kind: "state" | "city", series: readonly SeriesEntry[]): void {
+  const lastBefore2022 = [...series].reverse().find((e) => e.surveyYear < CODES_2022);
   series.forEach((entry, i) => {
     const r = entry.record;
     const notes: string[] = [];
     const prev = series[i - 1];
-    if (prev && entry.surveyYear >= 2022 && prev.surveyYear < 2022 && prev.privatePurposeDebt > 0) {
+    const first2022 =
+      prev !== undefined && entry.surveyYear >= CODES_2022 && prev.surveyYear < CODES_2022;
+    if (first2022 && prev.items.has("44T")) {
       const debt = value(prev.record, (x) => x.debtOutstanding);
-      const conduit = prev.privatePurposeDebt * 1000;
-      if (debt !== null && conduit >= CONDUIT_DEBT_SHARE * debt) {
+      const conduit = dollarsOf(prev, "44T");
+      if (debt !== null && conduit > 0 && conduit >= CONDUIT_DEBT_SHARE * debt) {
         notes.push(conduitDebtNote(conduit, debt));
       }
+    }
+    if (first2022 && entry.items.has("E23")) {
+      const before = dollarsOf(prev, "E23");
+      const rise = dollarsOf(entry, "E23") - before;
+      const admin0 = value(prev.record, (x) => x.spending.byFunction.government_administration);
+      const admin1 = value(r, (x) => x.spending.byFunction.government_administration);
+      const later = series.slice(i + 1);
+      // The same test as the anomaly rule (anomaly-causes.ts, census-2022-financial-administration):
+      // a flagged rise in government administration, at least half of it E23, at least half of
+      // that kept in every later record, and no checked finding that explains it otherwise.
+      if (
+        admin0 !== null &&
+        admin1 !== null &&
+        admin1 > admin0 &&
+        isLargeChange(admin0, admin1, kind) &&
+        rise >= FINANCIAL_ADMINISTRATION_KEPT * (admin1 - admin0) &&
+        later.length > 0 &&
+        later.every((e) => dollarsOf(e, "E23") >= before + FINANCIAL_ADMINISTRATION_KEPT * rise) &&
+        !FINDINGS.some((f) =>
+          f.match.some((m) =>
+            matches(m, {
+              placeId: r.placeId,
+              scope: r.scope,
+              fiscalYear: r.fiscalYear,
+              field: ADMIN_FIELD,
+            }),
+          ),
+        )
+      ) {
+        notes.push(financialAdministrationNote(before, before + rise));
+      }
+    }
+    if (entry.surveyYear >= CODES_2022 && lastBefore2022 !== undefined) {
+      const moved = movedByPurpose(kind, lastBefore2022);
+      const total = moved.reduce((s, [, d]) => s + d, 0);
+      const spending = total > 0 ? value(lastBefore2022.record, (x) => x.spending.total) : null;
+      if (spending !== null && total >= BY_PURPOSE_SHARE * spending) {
+        notes.push(byPurposeNote(kind, lastBefore2022.surveyYear, moved));
+      }
+    }
+    if (isEstimatedDebt(entry)) {
+      notes.push(estimatedDebtNote(isRunOff(entry, prev) ? dollarsOf(entry, "39U") : null));
+    } else if (isEstimatedDebt(prev) && entry.items.has("49U")) {
+      notes.push(AFTER_ESTIMATED_DEBT_NOTE);
     }
     if ((RELIEF.years[kind] as readonly number[]).includes(r.fiscalYear)) {
       const base = [...series].reverse().find((e) => e.record.fiscalYear <= 2019);
