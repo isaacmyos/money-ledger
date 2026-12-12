@@ -1,5 +1,5 @@
-// "What auditors found": the numbers on every page equal data/findings, every AI-written summary
-// is labeled and carries its receipt link, and the wording reads right in every case.
+// "What auditors found": the numbers on every page equal data/findings, every summary is labeled
+// "From the auditor's description" and carries its source link, notes render, and the wording reads right in every case.
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Audit, Finding, PlaceFindings } from "../../schema/findings.ts";
@@ -7,7 +7,7 @@ import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { findingsSection } from "../../site/pages/findings-card.ts";
 import { renderFindingsNational } from "../../site/pages/findings-national.ts";
-import { AI_LABEL, findingsPages } from "../../site/pages/findings-place.ts";
+import { findingsPages, SHORTENED, SUMMARY_LABEL } from "../../site/pages/findings-place.ts";
 import {
   auditDetail,
   auditPeriod,
@@ -147,8 +147,9 @@ describe("each place's findings page", () => {
     }
   });
 
-  it("labels every summary as AI-written, next to its receipt link", () => {
+  it("labels every summary as from the auditor's description, next to its source links", () => {
     let summaries = 0;
+    let none = 0;
     for (const file of files()) {
       const place = placeOf(file.placeId);
       const html = place === undefined ? undefined : detail.get(findingsPath(place.place.slug));
@@ -159,41 +160,83 @@ describe("each place's findings page", () => {
       for (const chunk of items) {
         // One finding, up to the end of its source line.
         const item = chunk.slice(0, chunk.indexOf("</p>\n</li>"));
-        const summary = /<p class="af-summary">([^<]*)<\/p>/.exec(item);
-        expect(summary, file.name).not.toBeNull();
-        summaries += 1;
-        expect(item).toContain(`<span class="af-ai">${AI_LABEL}</span>`);
         expect(item).toContain("Read the auditor's text");
+        // The auditor's full text, in the PDF, and the FAC report.
+        expect(item).toContain('href="https://app.fac.gov/dissemination/report/pdf/');
         expect(item).toMatch(
           /<a class="af-receipt" href="https:\/\/app\.fac\.gov\/dissemination\/summary\/\d{4}-\d{2}-[A-Z]+-\d{10}">/,
         );
+        const summary = /<p class="af-summary">([^<]*)<\/p>/.exec(item);
+        if (summary === null) {
+          // No summary: only the auditor's text.
+          none += 1;
+          expect(item).not.toContain(SUMMARY_LABEL);
+          continue;
+        }
+        summaries += 1;
+        const shortened = summary[1]!.endsWith("…");
+        expect(item).toContain(
+          `<span class="af-origin">${SUMMARY_LABEL}${shortened ? ` ${SHORTENED}` : ""}</span>`,
+        );
+        if (!shortened) expect(item).not.toContain(SHORTENED);
       }
-      // Each summary is the data's own, word for word, in the auditor's order within programs.
+      // Each summary is the data's own, word for word; a null summary renders none.
       for (const { f } of findings)
-        expect(html).toContain(`<p class="af-summary">${esc(f.summary)}</p>`);
+        if (f.summary !== null)
+          expect(html).toContain(`<p class="af-summary">${esc(f.summary)}</p>`);
     }
-    expect(summaries).toBe(
-      files().reduce((n, f) => n + f.audits.flatMap((a) => a.findings).length, 0),
-    );
+    const all = files().flatMap((f) => f.audits.flatMap((a) => a.findings));
+    expect(summaries).toBe(all.filter((f) => f.summary !== null).length);
+    expect(none).toBe(all.filter((f) => f.summary === null).length);
+    expect(summaries).toBeGreaterThan(3000);
+    expect(none).toBeGreaterThan(0);
   });
 
-  it("never renders a summary without the label and a receipt link", () => {
+  it("never renders a summary without its label and a source link", () => {
     for (const html of detail.values()) {
       const summaries = html.match(/<p class="af-summary">/g)?.length ?? 0;
       expect(
-        html.match(new RegExp(`<span class="af-ai">${AI_LABEL.replace(/[()]/g, "\\$&")}`, "g"))
-          ?.length ?? 0,
+        html.match(/<span class="af-origin">From the auditor's description/g)?.length ?? 0,
       ).toBe(summaries);
+      // Every finding, with or without a summary, links its FAC report.
       expect(
         html.match(/<a class="af-receipt" href="https:\/\/app\.fac\.gov\//g)?.length ?? 0,
-      ).toBe(summaries);
+      ).toBe(html.match(/<li class="af-item/g)?.length ?? 0);
     }
+  });
+
+  it('says "AI-written" nowhere, on any page', () => {
+    const pages = [
+      ...detail.values(),
+      renderFindingsNational(data, data.findings.summary!),
+      ...data.places.flatMap((p) => renderPlace(data, p).map((r) => r.html)),
+    ];
+    for (const html of pages) {
+      expect(html).not.toMatch(/AI-written|written by an AI|AI model/i);
+      expect(html).not.toContain("af-ai");
+    }
+    expect(JSON.stringify(GLOSSARY)).not.toMatch(/AI-written|written by an AI/i);
+  });
+
+  it("shows a file's note on its findings page and place page, not only without audits", () => {
+    const note = (id: string) => data.findings.byPlace.get(id)!.note!;
+    const mt = detail.get("mt/audit-findings") ?? "";
+    expect(note("30")).toMatch(/two fiscal years/);
+    expect(mt).toContain(esc(note("30")));
+    expect(mt).toContain('class="block-note af-note"');
+    const mtPlace = placeOf("30")!;
+    expect(findingsSection(data, mtPlace, "state_government")).toContain(esc(note("30")));
+    // A place without a note shows none.
+    const mn = detail.get("mn/minneapolis/audit-findings") ?? "";
+    expect(mn).not.toContain("af-note");
+    // New Mexico has no audit: its note is the whole section.
+    expect(findingsSection(data, placeOf("35")!, "state_government")).toContain(esc(note("35")));
   });
 
   it("says when one audit covers two fiscal years (Montana)", () => {
     const html = detail.get("mt/audit-findings") ?? "";
     expect(text(html)).toContain("Fiscal 2024 and 2025 audit");
-    expect(text(html)).toContain("this one audit covers 24 months");
+    expect(text(html)).toContain("These counts are for 24 months");
   });
 
   it("offers type filters on long lists only, each with a target", () => {
@@ -269,7 +312,7 @@ describe("findings wording", () => {
     types: { ...types, ...t },
     priorReferenceNumbers: t.repeatFinding === true ? ["2024-003"] : [],
     summary: "A summary long enough to pass.",
-    summaryBy: "ai",
+    summaryBy: "excerpt",
     excerpt: "Finding text.",
   });
   const audit = (findings: Finding[], start = "2024-07-01", end = "2025-06-30"): Audit => {

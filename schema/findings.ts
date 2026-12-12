@@ -25,19 +25,26 @@ const program = z.strictObject({
   agency: z.string().min(1),
 });
 
-export const finding = z.strictObject({
-  referenceNumber: z.string().min(1), // as the auditor numbered it, e.g. "2025-001"
-  program: z.string().min(1), // display label: one program, a cluster, or "X and N other programs"
-  agency: z.string().min(1), // federal awarding agency, or "Several federal agencies"
-  programs: z.array(program).min(1).max(10), // up to ten, by Assistance Listing number
-  programCount: z.number().int().positive(),
-  complianceRequirements: z.array(z.string().min(1)), // e.g. "Eligibility", "Reporting"
-  types: findingTypes,
-  priorReferenceNumbers: z.array(z.string()), // the earlier findings a repeat finding repeats
-  summary: z.string().min(20).max(400),
-  summaryBy: z.literal("ai"), // a plain-English summary written by an AI model from the official text
-  excerpt: z.string().min(1).max(301), // the first 300 characters of the official finding text
-});
+export const finding = z
+  .strictObject({
+    referenceNumber: z.string().min(1), // as the auditor numbered it, e.g. "2025-001"
+    program: z.string().min(1), // display label: one program, a cluster, or "X and N other programs"
+    agency: z.string().min(1), // federal awarding agency, or "Several federal agencies"
+    programs: z.array(program).min(1).max(10), // up to ten, by Assistance Listing number
+    programCount: z.number().int().positive(),
+    complianceRequirements: z.array(z.string().min(1)), // e.g. "Eligibility", "Reporting"
+    types: findingTypes,
+    priorReferenceNumbers: z.array(z.string()), // the earlier findings a repeat finding repeats
+    // Cut from the auditor's own condition statement, at most 35 words, ending in "…" when shortened.
+    // null when the statement could not be summarized reliably (summaryBy "none").
+    summary: z.string().min(20).max(400).nullable(),
+    summaryBy: z.enum(["excerpt", "none"]),
+    excerpt: z.string().min(1).max(301), // the first 300 characters of the official finding text
+  })
+  .refine((f) => (f.summaryBy === "excerpt") === (f.summary !== null), {
+    message: 'summaryBy "excerpt" needs a summary, and "none" needs summary null',
+    path: ["summaryBy"],
+  });
 
 export const auditCounts = z.strictObject({
   findings: z.number().int().nonnegative(),

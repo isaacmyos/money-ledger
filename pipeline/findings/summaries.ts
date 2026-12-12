@@ -1,5 +1,5 @@
-// The plain-English finding summaries, keyed "<reportId>#<referenceNumber>". They are written by an
-// AI model from the official finding text in bulk (see batches.ts) and checked in tests/findings/.
+// The finding summaries, keyed "<reportId>#<referenceNumber>". Each is cut from the auditor's own
+// condition statement by resummarize.ts (condition.ts) and checked in tests/findings/.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 

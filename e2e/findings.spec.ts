@@ -57,8 +57,11 @@ test.describe("findings numbers equal the data files", () => {
     await page.goto("/mt/audit-findings/");
     const all = montana.audits.flatMap((a) => a.findings);
     await expect(page.locator(".af-item")).toHaveCount(all.length);
-    await expect(page.locator(".af-summary")).toHaveCount(all.length);
-    await expect(page.locator(".af-ai")).toHaveCount(all.length);
+    const summarized = all.filter((f) => f.summary !== null).length;
+    await expect(page.locator(".af-summary")).toHaveCount(summarized);
+    await expect(page.locator(".af-origin")).toHaveCount(summarized);
+    await expect(page.locator(".af-note")).toHaveCount(1);
+    await expect(page.locator("body")).not.toContainText("AI-written");
     await expect(page.locator(".af-receipt")).toHaveCount(all.length);
     for (const a of montana.audits) {
       const stats = page.locator(`#audit-${a.auditYear} .af-stats .fig`);

@@ -236,7 +236,7 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
   finding: {
     term: "finding",
     definition:
-      "A problem an auditor reports in a government's federal programs, with a reference number such as 2025-001. It states what the auditor found, the rule involved and a recommendation. A finding is the auditor's statement, and the government's response is in the same report.",
+      "A problem an auditor reports in a government's federal programs, with a reference number such as 2025-001. It states what the auditor found, the rule involved and a recommendation. A finding is the auditor's statement, and the government's response is in the same report. The short summaries on this site are cut from the auditor's own description, not written by anyone else.",
   },
   "material-weakness": {
     term: "material weakness",

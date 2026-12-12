@@ -1,5 +1,5 @@
-// Summary work batches. Summaries are written by an AI model from the official finding text, in
-// bulk: this script writes compact work files (outside the repo, since they quote the auditor),
+// LEGACY: the first summaries were written by an AI model and were replaced by the extractive method
+// (resummarize.ts). Summary work batches, as they were made: the summaries were written in bulk: this script writes compact work files (outside the repo, since they quote the auditor),
 // one line per group of near-identical findings, and later imports the written summaries.
 //   npx tsx pipeline/findings/batches.ts write [dir]   -> dir/batches/NN.txt and dir/groups.json
 //   npx tsx pipeline/findings/batches.ts import [dir]  -> reads dir/out/*.txt ("G0001<TAB>summary",

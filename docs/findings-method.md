@@ -63,7 +63,7 @@ The excerpt is the first 300 characters of the official finding text, with white
 
 ## How the summaries are made
 
-Each finding has a summary of at most 35 words taken from the auditor's own **condition statement**: what happened, in which program, and the amount if the auditor gave one. The first summaries were written by an AI model and grouped similar findings; an independent check found 16% of them wrong (see `docs/findings-verification.md`), so all 3,234 were replaced in December 2026 by the extractive method below. The schema still marks them `summaryBy: "ai"`, because that literal is fixed in `schema/findings.ts`; they are now chosen and trimmed by a script, not written by a model. The official report is always the receipt.
+Each finding has a summary of at most 35 words taken from the auditor's own **condition statement**: what happened, in which program, and the amount if the auditor gave one. The first summaries were written by an AI model and grouped similar findings; an independent check found 16% of them wrong (see "How summaries are made and checked" below), so all 3,234 were replaced in December 2026 by the extractive method below. They are now chosen and trimmed by a script, not written by a model, and the schema marks them `summaryBy: "excerpt"`. Where the condition could not be summarized (92 findings), `summaryBy` is `"none"` and `summary` is null, and the site shows only "Read the auditor's text". The official report is always the receipt.
 
 `pipeline/findings/condition.ts` does the work and `resummarize.ts` runs it over every finding:
 
@@ -81,6 +81,18 @@ Rules the summaries follow:
 
 Tests in `tests/findings/` check that every summary is non-empty and at most 40 words, has at most two sentences, names no individual (against the auditee and auditor contact names when the FAC cache is present, and title patterns), uses no loaded words, uses "fail" only where the auditor did, and takes every number from the auditor's text. They also check that every finding has exactly one summary and that Montana carries its two-year note.
 
+## How summaries are made and checked
+
+**The method is extractive.** Each summary is cut from the auditor's own condition statement by `pipeline/findings/condition.ts` (run over every finding by `resummarize.ts`), at most 35 words, ending in "…" when it was shortened. The site labels it "From the auditor's description", adds "(shortened)" when it ends in "…", and links the auditor's text and the FAC report. No model writes or rewrites the words.
+
+**Verification rounds.** Each round is a stratified random sample of findings, with a fixed seed, graded against the auditor's full text as accurate, minor (true but imprecise or awkward) or wrong.
+
+- **Before (AI-written summaries, seed 20261212, 210 findings):** 34 wrong, 53 minor, 123 accurate. **16.2% wrong** (34 of 210), largely from grouping that copied a prior year's or a neighbouring finding's facts.
+- **After (extractive method, 101 findings per round):** eight rounds, each followed by fixes to the method. Wrong counts were 6, 4, 4, 2, 3, 4, 2 and finally **0** (seed 20261220, with 9 minor and 92 accurate).
+- **What 0 of 101 shows.** With no wrong summaries in 101, the true error rate could still be up to about 3% at 95% confidence (the rule of three: 3 / 101). It is a sample, not proof that no summary is wrong. The official report is always the record.
+
+**Graded samples.** Every graded sample, with its seed, the findings drawn, the summary shown and the grade and note for each, is in `pipeline/findings/verification/` (`before.json` and `after1.json` to `after8.json`). `pipeline/findings/verify.ts` draws a new sample from the same method.
+
 ## Refreshing
 
 The pipeline is run with:
@@ -91,4 +103,4 @@ NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/run.ts
 
 It uses the cache when the request URLs are unchanged. When new audits are added, the request URLs change and four new reads are made; the public DEMO_KEY allows about 10 requests an hour.
 
-To summarize new findings, run `npx tsx pipeline/findings/resummarize.ts` (it rewrites `summaries.json` for every finding from the cached text), then rerun `run.ts`. Add `--dump <file>` to get a TSV of each summary with the sentence tier it came from, for review. To re-check accuracy, draw a new sample with `pipeline/findings/verify.ts` as described in `docs/findings-verification.md`.
+To summarize new findings, run `npx tsx pipeline/findings/resummarize.ts` (it rewrites `summaries.json` for every finding from the cached text), then rerun `run.ts`. Add `--dump <file>` to get a TSV of each summary with the sentence tier it came from, for review. To re-check accuracy, draw a new sample with `pipeline/findings/verify.ts` and grade it as described in "How summaries are made and checked" above; keep the graded file in `pipeline/findings/verification/`.

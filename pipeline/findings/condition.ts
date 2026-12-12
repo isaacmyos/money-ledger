@@ -1,4 +1,4 @@
-// The stricter summary method (docs/findings-verification.md): each summary is built only from
+// The stricter summary method (docs/findings-method.md, "How summaries are made and checked"): each summary is built only from
 // the auditor's own condition statement, the part of a finding that says what the auditor found.
 // No model writes these words. The script finds the condition, picks the sentence(s) that state
 // what happened, rewrites the auditor's "we"/"our" as "auditors"/"the", spells out the agency the
@@ -8,6 +8,13 @@ import type { Program } from "./join.ts";
 import { readableName, requirementNames } from "./labels.ts";
 
 export const MAX_WORDS = 35;
+
+/** The two notices that say a condition could not be summarized (84 + 8 findings). */
+export const isUnsummarized = (summary: string): boolean =>
+  /its condition could not be summarized reliably, so see the official report\.$/.test(summary) ||
+  /is in a table or format that could not be summarized; the official report gives the details\.$/.test(
+    summary,
+  );
 
 const squash = (s: string): string =>
   s

@@ -1,6 +1,7 @@
 // /<place>/audit-findings/: every finding of a place's two latest single audits, grouped by
-// federal program. Each finding shows its reference number, its type and flags, a plain-English
-// summary labeled as AI-written, the auditor's own opening words and a link to the report.
+// federal program. Each finding shows its reference number, its type and flags, a short summary cut
+// from the auditor's own description (labeled so, and "(shortened)" when cut), the auditor's text and
+// a link to the FAC report. A finding the script could not summarize shows only the auditor's text.
 // Filtering by type works without JavaScript: the filter links are anchors, and CSS reads
 // :target (findings.css). Long audits fold into one row per program, with counts.
 import type { Audit, Finding, PlaceFindings } from "../../schema/findings.ts";
@@ -32,8 +33,10 @@ import { sourceChip } from "./receipts.ts";
 /** Audits with more findings than this fold into one row per program. */
 export const OPEN_UP_TO = 12;
 
-/** The words every AI-written summary carries. Tests check each summary has them. */
-export const AI_LABEL = "Plain-English summary (AI-written)";
+/** The words every summary carries. Tests check each summary has them. */
+export const SUMMARY_LABEL = "From the auditor's description";
+/** Added after the label when the summary ends in "…". */
+export const SHORTENED = "(shortened)";
 
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -70,8 +73,8 @@ function item(audit: Audit, f: Finding): string {
   return `<li class="${itemClasses(f)}">
 <div class="af-item-head"><span class="af-ref">${esc(f.referenceNumber)}</span>${reqs}<a class="af-receipt" href="${esc(audit.reportUrl)}">FAC report<span class="sr">: finding ${esc(f.referenceNumber)} at the Federal Audit Clearinghouse</span>${icon("external")}</a></div>
 <ul class="af-tags" aria-label="Type">${tags}</ul>
-<p class="af-summary">${esc(f.summary)}</p>
-<p class="af-source"><span class="af-ai">${AI_LABEL}</span><span class="af-dot" aria-hidden="true">·</span><button type="button" class="af-text-btn" popovertarget="${esc(popId)}">Read the auditor's text</button>${auditorText(audit, f, popId)}</p>
+${f.summary === null ? "" : `<p class="af-summary">${esc(f.summary)}</p>`}
+<p class="af-source">${f.summary === null ? "" : `<span class="af-origin">${SUMMARY_LABEL}${f.summary.endsWith("…") ? ` ${SHORTENED}` : ""}</span><span class="af-dot" aria-hidden="true">·</span>`}<button type="button" class="af-text-btn" popovertarget="${esc(popId)}">Read the auditor's text</button>${auditorText(audit, f, popId)}</p>
 </li>`;
 }
 
@@ -99,9 +102,6 @@ function auditSection(data: SiteData, place: PlaceFile, file: PlaceFindings, aud
   const period = auditPeriod(audit);
   const t = termsFor(`af-${audit.reportId}`);
   const facts = `${period.months}. The audit covered ${money(audit.totalFederalExpended, { words: true })} of federal spending, and the Clearinghouse accepted it on ${date(audit.accepted)}.`;
-  const twoYears = period.twoYears
-    ? `<p class="block-note">${icon("info", "icon")}<span>${esc(place.place.name)}'s auditor audits two fiscal years at once, so this one audit covers 24 months. Its counts include findings from both years.</span></p>`
-    : "";
   const detail = auditDetail(audit, t);
   const receipts = `<div class="row">${reportLink(audit, "Audit report")}<a class="chip" href="${esc(audit.pdfUrl)}">${icon("source")}<span>Full report (PDF)</span><span class="sr">, ${esc(period.short)}</span></a></div>`;
   const groups = byProgram(audit.findings);
@@ -115,7 +115,6 @@ function auditSection(data: SiteData, place: PlaceFile, file: PlaceFindings, aud
       : `<div class="af-groups">${groups.map((g) => group(audit, g, open)).join("")}</div>${none}`;
   return `<section class="section af-audit" id="audit-${audit.auditYear}" aria-labelledby="audit-${audit.auditYear}-title">
 <header class="section-head"><h2 class="section-title" id="audit-${audit.auditYear}-title">${esc(capital(period.short))} audit</h2><p class="section-intro">${esc(facts)}</p></header>
-${twoYears}
 <div class="af-summary-block"><p class="af-sentence">${auditSentence(file, audit, t)}</p>${audit.counts.findings === 0 ? "" : auditStats(audit, `${period.short} single audit`)}${detail === "" ? "" : `<p class="af-detail">${detail}</p>`}${receipts}</div>
 ${list}
 </section>`;
@@ -136,6 +135,13 @@ function filters(file: PlaceFindings): string {
   return `${targets}<nav class="af-filter" aria-label="Show findings by type"><p class="af-filter-label">Show</p><ul class="af-filter-list">${links}</ul></nav>`;
 }
 
+/** A findings file's own note (Montana's two-year audits), whenever it has one. */
+export function noteBlock(file: PlaceFindings): string {
+  return file.note === null
+    ? ""
+    : `<p class="block-note af-note">${icon("info", "icon")}<span>${esc(file.note)}</span></p>`;
+}
+
 function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
   const latest = file.audits[0];
   const t = termsFor("af-lede");
@@ -148,7 +154,7 @@ function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
             "The Federal Audit Clearinghouse has no single audit for this government in these years.",
         )
       : `Every ${t("finding", "finding")} in ${whose(file)} ${audits} of its federal programs, grouped by program, each with a link to the auditor's report.`;
-  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(place.place.name)}'s federal programs</h1><p class="intro-lede">${lede}</p></header>`;
+  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(place.place.name)}'s federal programs</h1><p class="intro-lede">${lede}</p>${latest === undefined ? "" : noteBlock(file)}</header>`;
 }
 
 function about(data: SiteData, file: PlaceFindings): string {
@@ -157,7 +163,7 @@ function about(data: SiteData, file: PlaceFindings): string {
   return `<div class="af-about">
 <h2 class="block-title">What this covers</h2>
 ${coverageNotes()}
-<p class="af-about-ai">Each finding's summary was written by an AI model from the auditor's text, in plain English. The auditor's own words and the full report are one tap away, and the report is the record.</p>
+<p class="af-about-origin">Each finding's summary is cut from the auditor's own description of it, in at most 35 words, and ends in "…" when it is shortened. Where the description could not be summarized reliably, only the auditor's text is shown. The auditor's words and the FAC report are one tap away, and the report is the record.</p>
 ${chip === "" ? "" : `<div class="row">${chip}</div>`}
 </div>`;
 }
@@ -196,7 +202,7 @@ ${more(place)}`;
   const label = placeLabel(data, place);
   return page({
     title: `${label}: what auditors found`,
-    description: `Every finding in the latest single audits of ${label}'s federal programs, grouped by program, each with a plain-English summary and a link to the auditor's report.`,
+    description: `Every finding in the latest single audits of ${label}'s federal programs, grouped by program, each with a short summary from the auditor's description and a link to the auditor's report.`,
     body,
     current: "places",
     cssHref: FINDINGS_CSS_PATH,

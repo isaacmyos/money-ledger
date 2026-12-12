@@ -12,7 +12,7 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { readableName } from "../../pipeline/findings/labels.ts";
 import { excerpt } from "../../pipeline/findings/extract.ts";
-import { buildSummary } from "../../pipeline/findings/condition.ts";
+import { buildSummary, isUnsummarized } from "../../pipeline/findings/condition.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/findings");
@@ -26,6 +26,11 @@ const sources = validateSources(read(join(ROOT, "data/sources/findings.json")), 
 const summaries = read(join(ROOT, "pipeline/findings/summaries.json")) as Record<string, string>;
 const findings = places.flatMap((p) =>
   p.audits.flatMap((a) => a.findings.map((f) => ({ place: p, audit: a, f }))),
+);
+
+/** Findings that have a summary (summaryBy "excerpt"), with the summary typed as a string. */
+const summarized = findings.flatMap((x) =>
+  x.f.summary === null ? [] : [{ ...x, f: { ...x.f, summary: x.f.summary } }],
 );
 
 /** The auditor's full finding text from the cached FAC records, when they are present. */
@@ -138,13 +143,35 @@ describe("finding summaries", () => {
     const keys = findings.map(({ audit, f }) => `${audit.reportId}#${f.referenceNumber}`);
     expect(new Set(keys).size).toBe(keys.length);
     expect(Object.keys(summaries).sort()).toEqual([...keys].sort());
-    for (const { audit, f } of findings)
-      expect(f.summary).toBe(summaries[`${audit.reportId}#${f.referenceNumber}`]);
+    for (const { audit, f } of findings) {
+      const stored = summaries[`${audit.reportId}#${f.referenceNumber}`]!;
+      // The "could not be summarized" notices are no summary: null, and summaryBy "none".
+      expect(f.summary).toBe(isUnsummarized(stored) ? null : stored);
+      expect(f.summaryBy).toBe(isUnsummarized(stored) ? "none" : "excerpt");
+    }
+  });
+
+  it("keeps the schema strict about summaryBy", () => {
+    const place = structuredClone(places.find((p) => p.placeId === "30")!);
+    const f = place.audits[0]!.findings[0]!;
+    expect(() => validatePlaceFindings({ ...place, audits: [] })).not.toThrow();
+    f.summaryBy = "ai" as never;
+    expect(() => validatePlaceFindings(place)).toThrow(/invalid/i);
+    f.summaryBy = "none";
+    expect(() => validatePlaceFindings(place)).toThrow(); // "none" needs a null summary
+    f.summary = null;
+    expect(() => validatePlaceFindings(place)).not.toThrow(); // "none" with null is valid
+    f.summaryBy = "excerpt";
+    expect(() => validatePlaceFindings(place)).toThrow(); // "excerpt" needs a string
+  });
+
+  it("has a null summary for exactly the 92 'could not be summarized' notices", () => {
+    expect(findings.filter(({ f }) => f.summaryBy === "none").length).toBe(92);
+    expect(summarized.length + 92).toBe(findings.length);
   });
 
   it("keeps every summary non-empty and to at most 40 words", () => {
-    for (const { f } of findings) {
-      expect(f.summaryBy).toBe("ai");
+    for (const { f } of summarized) {
       expect(f.summary.trim().length, f.referenceNumber).toBeGreaterThan(0);
       expect(f.summary, f.referenceNumber).toMatch(/[A-Za-z]{3,}/);
       expect(f.summary.split(/\s+/).length, f.summary).toBeLessThanOrEqual(40);
@@ -152,7 +179,7 @@ describe("finding summaries", () => {
   });
 
   it("keeps each summary to one or two sentences, ending in a period or a cut mark", () => {
-    for (const { f } of findings) {
+    for (const { f } of summarized) {
       expect(f.summary.match(/[.!?](\s|$)/g)?.length ?? 0, f.summary).toBeLessThanOrEqual(2);
       // "…" marks a statement cut to fit; a summary can open with an amount or a count.
       expect(f.summary, f.summary).toMatch(/^[A-Z0-9$].*[.…]$/);
@@ -161,7 +188,7 @@ describe("finding summaries", () => {
 
   it("names no individuals", () => {
     const title = /\b(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]+/;
-    for (const { f } of findings) expect(f.summary, f.summary).not.toMatch(title);
+    for (const { f } of summarized) expect(f.summary, f.summary).not.toMatch(title);
     // The auditee and auditor contact names from the cached FAC records, when present.
     const general = join(ROOT, "data/raw/findings/general.json");
     if (!existsSync(general)) return;
@@ -187,7 +214,7 @@ describe("finding summaries", () => {
         forms.add(`${first[0]}. ${last}`);
       }
     expect(forms.size).toBeGreaterThan(0);
-    const found = findings.flatMap(({ f }) => {
+    const found = summarized.flatMap(({ f }) => {
       const text = f.summary.toLowerCase();
       return [...forms].filter((n) => text.includes(n)).map((n) => `${n}: ${f.summary}`);
     });
@@ -197,10 +224,10 @@ describe("finding summaries", () => {
   it("uses neutral words: no loaded adjectives, and 'fail' only where the auditor used it", () => {
     const loaded =
       /\b(egregious|blatant|careless|reckless|shocking|scandal|negligent|incompetent|mismanag\w*|squander\w*|poor(ly)?|disastrous|alarming)\b/i;
-    for (const { f } of findings) expect(f.summary, f.summary).not.toMatch(loaded);
+    for (const { f } of summarized) expect(f.summary, f.summary).not.toMatch(loaded);
     const text = sourceText();
     if (!text) return;
-    for (const { audit, f } of findings) {
+    for (const { audit, f } of summarized) {
       if (!/\bfail/i.test(f.summary)) continue;
       expect(text.get(`${audit.reportId}#${f.referenceNumber}`) ?? "", f.summary).toMatch(
         /\bfail/i,
@@ -211,7 +238,7 @@ describe("finding summaries", () => {
   it("takes every number in a summary from the auditor's text", () => {
     const text = sourceText();
     if (!text) return;
-    for (const { audit, f } of findings) {
+    for (const { audit, f } of summarized) {
       const source = text.get(`${audit.reportId}#${f.referenceNumber}`);
       expect(source, f.referenceNumber).toBeDefined();
       for (const n of f.summary.match(/\d[\d,.]*\d|\d/g) ?? [])

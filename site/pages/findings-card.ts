@@ -111,6 +111,7 @@ export function findingsSection(data: SiteData, place: PlaceFile, scope: Scope):
   const detail = auditDetail(latest, t);
   const card = `<div class="card af-card">
 <p class="af-sentence">${auditSentence(file, latest, t)}</p>
+${file.note === null ? "" : `<p class="block-note af-note">${icon("info", "icon")}<span>${esc(file.note)}</span></p>`}
 ${latest.counts.findings === 0 ? "" : auditStats(latest, `${period.short} single audit`)}
 ${detail === "" ? "" : `<p class="af-detail">${detail}</p>`}
 <footer class="card-foot">${reportLink(latest)}</footer>

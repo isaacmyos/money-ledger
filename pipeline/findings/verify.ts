@@ -1,5 +1,5 @@
 // Independent check of the AI finding summaries against the official finding text (see
-// docs/findings-verification.md). Draws a stratified random sample with a fixed seed and writes
+// docs/findings-method.md, "How summaries are made and checked"). Draws a stratified random sample with a fixed seed and writes
 // review sheets outside the repo, since they quote the auditor's full text.
 //   npx tsx pipeline/findings/verify.ts sample <seed> <name> [scale] [dir]
 //     -> dir/<name>.txt (one block per finding) and pipeline/findings/verification/<name>.json

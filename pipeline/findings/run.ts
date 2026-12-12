@@ -2,8 +2,9 @@
 // national roll-up data/findings/summary.json, and data/sources/findings.json.
 // Usage: NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/run.ts [--offline]
 // Every FAC read is cached (see fac-api.ts); with the cache present this makes no requests.
-// Summaries come from pipeline/findings/summaries.json (written in bulk; see batches.ts), and
-// the build fails if any finding lacks one.
+// Summaries come from pipeline/findings/summaries.json (cut from the auditor's condition
+// statement by resummarize.ts), and the build fails if any finding lacks one. The "could not be
+// summarized" notices become summaryBy "none" with a null summary.
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Source } from "../../schema/types.ts";
@@ -18,6 +19,7 @@ import {
 } from "../../schema/findings.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readSummaries } from "./summaries.ts";
+import { isUnsummarized } from "./condition.ts";
 import { excerpt } from "./extract.ts";
 import { ROOT, readFindingsManifest } from "./fac-api.ts";
 import { fetchAll, type FacData } from "./fetch.ts";
@@ -69,8 +71,9 @@ function toFinding(f: JoinedFinding, summary: string | undefined): Finding {
       otherFindings: f.otherFindings,
     },
     priorReferenceNumbers: f.priorReferenceNumbers,
-    summary,
-    summaryBy: "ai",
+    // The extractive method's "could not be summarized" notice is no summary at all.
+    summary: isUnsummarized(summary) ? null : summary,
+    summaryBy: isUnsummarized(summary) ? "none" : "excerpt",
     excerpt: excerpt(f.text),
   };
 }
