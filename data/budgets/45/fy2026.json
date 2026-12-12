@@ -20,6 +20,18 @@
       "sourceId": "budgets-45-gov-2026-part-ia"
     },
     {
+      "id": "gov-2026-revenue",
+      "title": "Governor McMaster's Proposed Budget, Fiscal Year 2025-2026: Statement of Revenues",
+      "publisher": "Office of the Governor of South Carolina, Executive Budget Office",
+      "url": "https://www.scstatehouse.gov/sess126_2025-2026/appropriations2025/GOVRev.pdf",
+      "format": "pdf",
+      "sha256": "f5b01d9f2ba0f271c7d377540c9b00fdacfc10b99448e5fdcef492a3808e48d3",
+      "bytes": 94616,
+      "retrieved": "2026-12-12",
+      "pages": 2,
+      "sourceId": "budgets-45-gov-2026-revenue"
+    },
+    {
       "id": "gov-2026-executive-budget",
       "title": "Executive Budget, State of South Carolina, Fiscal Year 2025-26 (Governor Henry Dargan McMaster)",
       "publisher": "Office of the Governor of South Carolina, Executive Budget Office",
@@ -248,6 +260,23 @@
               "table": "Part IA, RECAPITULATION",
               "row": "STATE OF SOUTH CAROLINA",
               "column": "Governor McMaster's Proposed Budget, Part IA Recapitulation: 2025-2026 GOVERNOR GENERAL FUNDS (4)"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "sc-gf-revenue-gross",
+          "basis": "Budgeted revenue estimate: General Fund revenue by source for the year, as the Governor estimated it for his budget (the Board of Economic Advisors' forecast adjusted for his proposals), before the transfer to the Tax Relief Trust Fund (§11-11-150) and other adjustments that give the net General Fund revenue available for appropriation. An estimate, not actual collections; Education Improvement Act, transportation and lottery revenues are not included.",
+          "value": {
+            "amount": 13841794000,
+            "receipt": {
+              "doc": "gov-2026-revenue",
+              "page": 2,
+              "pageLabel": "printed page 267",
+              "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+              "row": "Subtotal",
+              "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
             }
           }
         }
@@ -3454,11 +3483,411 @@
               }
             }
           ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "sc-gf-revenue-gross",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26)",
+          "total": {
+            "amount": 13841794000,
+            "receipt": {
+              "doc": "gov-2026-revenue",
+              "page": 2,
+              "pageLabel": "printed page 267",
+              "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+              "row": "Subtotal",
+              "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax",
+              "amount": 4970806000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Sales and Use Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 6158539000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Individual Income Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "corporate-income-tax",
+              "name": "Corporate Income Tax",
+              "original": "Corporate Income Tax",
+              "amount": 1038482000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Corporate Income Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "insurance-taxes",
+              "name": "Insurance Taxes",
+              "original": "Insurance Taxes",
+              "amount": 362995000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Insurance Taxes",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "admissions-tax",
+              "name": "Admissions Tax",
+              "original": "Admissions Tax",
+              "amount": 46632000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Admissions Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "alcoholic-liquor-tax",
+              "name": "Alcoholic Liquor Tax",
+              "original": "Alcoholic Liquor Tax",
+              "amount": 123052000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Alcoholic Liquor Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "bank-tax",
+              "name": "Bank Tax",
+              "original": "Bank Tax",
+              "amount": 54911000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Bank Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "beer-and-wine-tax",
+              "name": "Beer and Wine Tax",
+              "original": "Beer and Wine Tax",
+              "amount": 112737000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Beer and Wine Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "business-filing-fees",
+              "name": "Business Filing Fees",
+              "original": "Business Filing Fees",
+              "amount": 11604000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Business Filing Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "circuit-and-family-court-fines",
+              "name": "Circuit and Family Court Fines",
+              "original": "Circuit & Family Court Fines",
+              "amount": 6013000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Circuit & Family Court Fines",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "corporation-license-tax",
+              "name": "Corporation License Tax",
+              "original": "Corporation License Tax",
+              "amount": 196255000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Corporation License Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "documentary-tax",
+              "name": "Documentary Tax",
+              "original": "Documentary Tax",
+              "amount": 129264000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Documentary Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "earned-on-investments",
+              "name": "Earned on Investments",
+              "original": "Earned on Investments",
+              "amount": 450000000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Earned on Investments",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "indirect-cost-recoveries",
+              "name": "Indirect Cost Recoveries",
+              "original": "Indirect Cost Recoveries",
+              "amount": 16542000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Indirect Cost Recoveries",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "motor-vehicle-licenses",
+              "name": "Motor Vehicle Licenses",
+              "original": "Motor Vehicle Licenses",
+              "amount": 12010000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Motor Vehicle Licenses",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "nursing-home-licenses-fees",
+              "name": "Nursing Home Licenses/Fees",
+              "original": "Nursing Home Licenses/Fees",
+              "amount": 2923000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Nursing Home Licenses/Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "parole-and-probation-supervision-fees",
+              "name": "Parole and Probation Supervision Fees",
+              "original": "Parole & Probation Supervision Fees",
+              "amount": 3393000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Parole & Probation Supervision Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "private-car-lines-tax",
+              "name": "Private Car Lines Tax",
+              "original": "Private Car Lines Tax",
+              "amount": 7280000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Private Car Lines Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "public-service-authority",
+              "name": "Public Service Authority",
+              "original": "Public Service Authority",
+              "amount": 19985000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Public Service Authority",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "purchase-card-rebates",
+              "name": "Purchase Card Rebates",
+              "original": "Purchase Card Rebates",
+              "amount": 4411000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Purchase Card Rebates",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "record-search-fees",
+              "name": "Record Search Fees",
+              "original": "Record Search Fees",
+              "amount": 4461000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Record Search Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "savings-and-loan-association-tax",
+              "name": "Savings and Loan Association Tax",
+              "original": "Savings & Loan Association Tax",
+              "amount": 1005000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Savings & Loan Association Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "security-dealer-fees",
+              "name": "Security Dealer Fees",
+              "original": "Security Dealer Fees",
+              "amount": 36684000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Security Dealer Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 27055000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Tobacco Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "unclaimed-property-fund-transfer",
+              "name": "Unclaimed Property Fund Transfer",
+              "original": "Unclaimed Property Fund Transfer",
+              "amount": 15000000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 1,
+                "pageLabel": "printed page 266",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Unclaimed Property Fund Transfer",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "workers-compensation-insurance-tax",
+              "name": "Workers' Compensation Insurance Tax",
+              "original": "Workers' Compensation Insurance Tax",
+              "amount": 13698000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 2,
+                "pageLabel": "printed page 267",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Workers' Compensation Insurance Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            },
+            {
+              "key": "other-source-revenues",
+              "name": "Other Source Revenues",
+              "original": "Other Source Revenues",
+              "amount": 16057000,
+              "receipt": {
+                "doc": "gov-2026-revenue",
+                "page": 2,
+                "pageLabel": "printed page 267",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26",
+                "row": "Other Source Revenues",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2025-26"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Governor's bill, Part IA, RECAPITULATION (PDF pages 260 to 265), columns (3) and (4), \"2025-2026 GOVERNOR\". Columns (1) and (2) are the current year's appropriations; columns (5) and (6), for the Ways and Means Committee, are blank in this edition. The stage is the edition: the Legislature's budget page lists it under \"Governor McMaster's Proposed Budget\".",
-        "Revenue is not recorded yet: the Governor's Statement of Revenues heads his column \"Governor's Estimate FY 2025-26\" (beside the Board of Economic Advisors' estimate), which the stage check reads as an estimate; it is recorded as a budgeted revenue estimate once its stage alias is approved (docs/budgets-requests.md, South Carolina). His Total General Fund Revenues after the transfer to the Tax Relief Trust Fund is $13,027,772,477; his bill appropriates $13,026,775,293 of general funds in Part IA."
+        "Revenue: the Governor's Statement of Revenues, column \"Governor's Estimate FY 2025-26\", General Fund revenues to the Subtotal. His Total General Fund Revenues after the transfer to the Tax Relief Trust Fund is $13,027,772,477; his bill appropriates $13,026,775,293 of general funds in Part IA."
       ]
     },
     {
@@ -7147,6 +7576,16 @@
     {
       "id": "total-fy2026-proposed-all-funds-by-source-of-funds",
       "description": "fy2026-proposed: the total of \"Part IA, RECAPITULATION: SOURCE OF FUNDS\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-proposed-general-fund-revenue-by-source",
+      "description": "fy2026-proposed: the 27 lines of \"Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26)\" add up to its stated total of 13,841,794,000 (within the book's rounding, 14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-general-fund-revenue-by-source",
+      "description": "fy2026-proposed: the total of \"Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2025-26)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {

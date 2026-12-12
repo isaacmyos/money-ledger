@@ -11,8 +11,9 @@
 // - Proposed: the Governor's bill, Part IA ("Governor McMaster's Proposed Budget"), its
 //   RECAPITULATION, columns (3) and (4), "GOVERNOR" TOTAL FUNDS and GENERAL FUNDS, by agency, with
 //   its GRAND TOTAL, general funds total ("STATE OF SOUTH CAROLINA") and SOURCE OF FUNDS. The
-//   Governor's Statement of Revenues ("Governor's Estimate" column) is recorded only once the lead
-//   approves its stage alias (./aliases.ts; GOV_REVENUE_READY).
+//   Governor's Statement of Revenues, column "Governor's Estimate FY <yyyy-yy>", is recorded as
+//   "Budgeted revenue estimate (...)" through the stage alias the lead approved on 2026-12-12
+//   (./aliases.ts; GOV_REVENUE_READY).
 // - Adopted: the act as ratified, Part IA, as printed in the Statutes at Large: its
 //   RECAPITULATION (TOTAL FUNDS and GENERAL FUNDS by agency, totals, SOURCE OF FUNDS) and its
 //   STATEMENT OF REVENUES (the estimate of General Fund revenue the act is built on: the Board of
@@ -346,7 +347,7 @@ function documentsOf(y: YearSpec): DocumentSpec[] {
 // ---------------------------------------------------------------------------------------------
 // Labels
 
-/** The Governor's Statement of Revenues column, with its edition (needs an approved alias). */
+/** The Governor's Statement of Revenues column, with its edition (read through ./aliases.ts). */
 export const govRevenueColumn = (fyShort: string) =>
   `Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY ${fyShort}`;
 const GOV_REVENUE_READY = (y: YearSpec) => aliasStage(govRevenueColumn(fyLabel(y))) === "proposed";

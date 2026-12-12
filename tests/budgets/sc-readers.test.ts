@@ -257,11 +257,27 @@ describe("the Governor's statement of revenues", () => {
     expect(rev.net.figures.get(2)).toBe(14037887021);
     expect(rev.net.figures.get(1)).toBe(14185237021);
   });
-  it("is recorded only through an approved alias, which reads no other column", () => {
-    const column = govRevenueColumn("2026-27");
-    const approved = aliasStage(column);
-    expect(approved === null || approved === "proposed").toBe(true);
-    expect(aliasStage("Board of Economic Advisors Estimate FY 2026-27")).toBeNull();
+  it("is read as proposed through the approved alias, which matches nothing else", () => {
+    expect(aliasStage(govRevenueColumn("2026-27"))).toBe("proposed");
+    expect(aliasStage(govRevenueColumn("2021-22"))).toBe("proposed");
+    for (const other of [
+      // The Board of Economic Advisors' column beside it, bare or with the edition.
+      "Board of Economic Advisors Estimate FY 2026-27",
+      "Governor McMaster's Proposed Budget, Statement of Revenues: Board of Economic Advisors Estimate FY 2026-27",
+      // The header alone, without the Governor's edition and table.
+      "Governor's Estimate FY 2026-27",
+      // The ratified act's Statement of Revenues and spending columns, as the place file records them.
+      "Act No. 259 of 2026 (R. 276, H. 5126), General Appropriations Act, Statement of Revenues: FISCAL YEAR 2026-27",
+      "Act No. 259 of 2026 (R. 276, H. 5126), General Appropriations Act, Statement of Revenues: Governor's Estimate FY 2026-27",
+      "Act No. 259 of 2026 (R. 276, H. 5126), General Appropriations Act, TOTAL FUNDS",
+      "Act No. 259 of 2026 (R. 276, H. 5126), General Appropriations Act, GENERAL FUNDS",
+      "Governor McMaster's Proposed Budget, Part IA Recapitulation: 2026-2027 GOVERNOR TOTAL FUNDS (3)",
+      "Governor McMaster's Proposed Budget, Part IA Recapitulation: 2026-2027 GOVERNOR GENERAL FUNDS (4)",
+      // Another table of the Governor's edition, and a trailing word.
+      "Governor McMaster's Proposed Budget, Part IA Recapitulation: Governor's Estimate FY 2026-27",
+      `${govRevenueColumn("2026-27")} (revised)`,
+    ])
+      expect(aliasStage(other), other).toBeNull();
   });
 });
 

@@ -20,6 +20,18 @@
       "sourceId": "budgets-45-gov-2024-part-ia"
     },
     {
+      "id": "gov-2024-revenue",
+      "title": "Governor McMaster's Proposed Budget, Fiscal Year 2023-2024: Statement of Revenues",
+      "publisher": "Office of the Governor of South Carolina, Executive Budget Office",
+      "url": "https://www.scstatehouse.gov/sess125_2023-2024/appropriations2023/GOVRev.pdf",
+      "format": "pdf",
+      "sha256": "0d02fa715e2732d670cee57e82b334daedfd9394fc31caad747764d04d2332ca",
+      "bytes": 94346,
+      "retrieved": "2026-12-12",
+      "pages": 2,
+      "sourceId": "budgets-45-gov-2024-revenue"
+    },
+    {
       "id": "gov-2024-executive-budget",
       "title": "Executive Budget, State of South Carolina, Fiscal Year 2023-24 (Governor Henry Dargan McMaster)",
       "publisher": "Office of the Governor of South Carolina, Executive Budget Office",
@@ -233,6 +245,23 @@
               "table": "Part IA, RECAPITULATION",
               "row": "STATE OF SOUTH CAROLINA",
               "column": "Governor McMaster's Proposed Budget, Part IA Recapitulation: 2023-2024 GOVERNOR GENERAL FUNDS (4)"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "sc-gf-revenue-gross",
+          "basis": "Budgeted revenue estimate: General Fund revenue by source for the year, as the Governor estimated it for his budget (the Board of Economic Advisors' forecast adjusted for his proposals), before the transfer to the Tax Relief Trust Fund (§11-11-150) and other adjustments that give the net General Fund revenue available for appropriation. An estimate, not actual collections; Education Improvement Act, transportation and lottery revenues are not included.",
+          "value": {
+            "amount": 12164385000,
+            "receipt": {
+              "doc": "gov-2024-revenue",
+              "page": 2,
+              "pageLabel": "printed page 260",
+              "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+              "row": "Subtotal",
+              "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
             }
           }
         }
@@ -3369,11 +3398,411 @@
               }
             }
           ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "sc-gf-revenue-gross",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24)",
+          "total": {
+            "amount": 12164385000,
+            "receipt": {
+              "doc": "gov-2024-revenue",
+              "page": 2,
+              "pageLabel": "printed page 260",
+              "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+              "row": "Subtotal",
+              "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+            }
+          },
+          "lines": [
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax",
+              "amount": 4432962000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Sales and Use Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 5833860000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Individual Income Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "corporate-income-tax",
+              "name": "Corporate Income Tax",
+              "original": "Corporate Income Tax",
+              "amount": 626057000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Corporate Income Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "insurance-taxes",
+              "name": "Insurance Taxes",
+              "original": "Insurance Taxes",
+              "amount": 338773000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Insurance Taxes",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "admissions-tax",
+              "name": "Admissions Tax",
+              "original": "Admissions Tax",
+              "amount": 41587000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Admissions Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "alcoholic-liquor-tax",
+              "name": "Alcoholic Liquor Tax",
+              "original": "Alcoholic Liquor Tax",
+              "amount": 110143000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Alcoholic Liquor Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "bank-tax",
+              "name": "Bank Tax",
+              "original": "Bank Tax",
+              "amount": 60844000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Bank Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "beer-and-wine-tax",
+              "name": "Beer and Wine Tax",
+              "original": "Beer and Wine Tax",
+              "amount": 117630000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Beer and Wine Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "business-filing-fees",
+              "name": "Business Filing Fees",
+              "original": "Business Filing Fees",
+              "amount": 12315000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Business Filing Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "circuit-and-family-court-fines",
+              "name": "Circuit and Family Court Fines",
+              "original": "Circuit & Family Court Fines",
+              "amount": 4992000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Circuit & Family Court Fines",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "corporation-license-tax",
+              "name": "Corporation License Tax",
+              "original": "Corporation License Tax",
+              "amount": 134198000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Corporation License Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "documentary-tax",
+              "name": "Documentary Tax",
+              "original": "Documentary Tax",
+              "amount": 118042000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Documentary Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "earned-on-investments",
+              "name": "Earned on Investments",
+              "original": "Earned on Investments",
+              "amount": 150000000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Earned on Investments",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "indirect-cost-recoveries",
+              "name": "Indirect Cost Recoveries",
+              "original": "Indirect Cost Recoveries",
+              "amount": 25627000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Indirect Cost Recoveries",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "motor-vehicle-licenses",
+              "name": "Motor Vehicle Licenses",
+              "original": "Motor Vehicle Licenses",
+              "amount": 12074000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Motor Vehicle Licenses",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "nursing-home-licenses-fees",
+              "name": "Nursing Home Licenses/Fees",
+              "original": "Nursing Home Licenses/Fees",
+              "amount": 3149000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Nursing Home Licenses/Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "parole-and-probation-supervision-fees",
+              "name": "Parole and Probation Supervision Fees",
+              "original": "Parole & Probation Supervision Fees",
+              "amount": 3393000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Parole & Probation Supervision Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "private-car-lines-tax",
+              "name": "Private Car Lines Tax",
+              "original": "Private Car Lines Tax",
+              "amount": 8968000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Private Car Lines Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "public-service-authority",
+              "name": "Public Service Authority",
+              "original": "Public Service Authority",
+              "amount": 17489000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Public Service Authority",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "purchase-card-rebates",
+              "name": "Purchase Card Rebates",
+              "original": "Purchase Card Rebates",
+              "amount": 3842000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Purchase Card Rebates",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "record-search-fees",
+              "name": "Record Search Fees",
+              "original": "Record Search Fees",
+              "amount": 4461000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Record Search Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "savings-and-loan-association-tax",
+              "name": "Savings and Loan Association Tax",
+              "original": "Savings & Loan Association Tax",
+              "amount": 1463000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Savings & Loan Association Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "security-dealer-fees",
+              "name": "Security Dealer Fees",
+              "original": "Security Dealer Fees",
+              "amount": 31738000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Security Dealer Fees",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "tobacco-tax",
+              "name": "Tobacco Tax",
+              "original": "Tobacco Tax",
+              "amount": 29261000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Tobacco Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "unclaimed-property-fund-transfer",
+              "name": "Unclaimed Property Fund Transfer",
+              "original": "Unclaimed Property Fund Transfer",
+              "amount": 15000000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 1,
+                "pageLabel": "printed page 259",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Unclaimed Property Fund Transfer",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "workers-compensation-insurance-tax",
+              "name": "Workers' Compensation Insurance Tax",
+              "original": "Workers' Compensation Insurance Tax",
+              "amount": 10429000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 2,
+                "pageLabel": "printed page 260",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Workers' Compensation Insurance Tax",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            },
+            {
+              "key": "other-source-revenues",
+              "name": "Other Source Revenues",
+              "original": "Other Source Revenues",
+              "amount": 16088000,
+              "receipt": {
+                "doc": "gov-2024-revenue",
+                "page": 2,
+                "pageLabel": "printed page 260",
+                "table": "Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24",
+                "row": "Other Source Revenues",
+                "column": "Governor McMaster's Proposed Budget, Statement of Revenues: Governor's Estimate FY 2023-24"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "The Governor's bill, Part IA, RECAPITULATION (PDF pages 254 to 258), columns (3) and (4), \"2023-2024 GOVERNOR\". Columns (1) and (2) are the current year's appropriations; columns (5) and (6), for the Ways and Means Committee, are blank in this edition. The stage is the edition: the Legislature's budget page lists it under \"Governor McMaster's Proposed Budget\".",
-        "Revenue is not recorded yet: the Governor's Statement of Revenues heads his column \"Governor's Estimate FY 2023-24\" (beside the Board of Economic Advisors' estimate), which the stage check reads as an estimate; it is recorded as a budgeted revenue estimate once its stage alias is approved (docs/budgets-requests.md, South Carolina). His Total General Fund Revenues after the transfer to the Tax Relief Trust Fund is $11,368,442,268; his bill appropriates $11,368,396,431 of general funds in Part IA."
+        "Revenue: the Governor's Statement of Revenues, column \"Governor's Estimate FY 2023-24\", General Fund revenues to the Subtotal. His Total General Fund Revenues after the transfer to the Tax Relief Trust Fund is $11,368,442,268; his bill appropriates $11,368,396,431 of general funds in Part IA."
       ]
     },
     {
@@ -7020,6 +7449,16 @@
     {
       "id": "total-fy2024-proposed-all-funds-by-source-of-funds",
       "description": "fy2024-proposed: the total of \"Part IA, RECAPITULATION: SOURCE OF FUNDS\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-general-fund-revenue-by-source",
+      "description": "fy2024-proposed: the 27 lines of \"Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24)\" add up to its stated total of 12,164,385,000 (within the book's rounding, 14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-general-fund-revenue-by-source",
+      "description": "fy2024-proposed: the total of \"Budgeted revenue estimate (Statement of Revenues: Estimate of General, School, Transportation, Education Improvement Act and Education Lottery Revenues, Fiscal Year 2023-24)\" equals the snapshot's revenue general fund total on the same basis",
       "passed": true
     },
     {
