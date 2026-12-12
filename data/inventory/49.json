@@ -9,7 +9,7 @@
       "url": "https://transparent.utah.gov/entities/vendor-payments-search",
       "format": "React web app (State Auditor); CSV, Excel, HTML and JSON export of each search; BigQuery research dataset ut-sao-transparency-prod.transaction.transaction",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "2009 onward across all entities (2009-2025 seen); state-only years not confirmed",
       "update_frequency": "unknown; entities submit reports, so state-level data may lag",
       "notes": "The app shell loads but results come from JS calls, so the export needs a browser or reverse-engineering the app's calls. A schema page documents the research BigQuery table: https://old.transparent.utah.gov/database_schema.php (contact the Auditor's office for access; not tested). Data is CC BY 4.0. Covers state and local entities, so filter to State of Utah.",
@@ -17,7 +17,9 @@
         "https://old.transparent.utah.gov/transaction_details.php",
         "https://old.transparent.utah.gov/ven.php",
         "https://old.transparent.utah.gov/database_schema.php"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "No bulk download; query backend denied; BigQuery needs login"
     },
     "budget_enacted": {
       "exists": "yes",

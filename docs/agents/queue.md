@@ -23,7 +23,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 15 | Hawaii | todo | MR | todo | — (blocked) |
 | 16 | Idaho | todo | pdf/web | todo | pdf/web |
 | 17 | Illinois | done | MR | todo | pdf/web |
-| 18 | Indiana | todo | MR | todo | pdf/web |
+| 18 | Indiana | done | MR | todo | pdf/web |
 | 19 | Iowa | todo | pdf/web | todo | MR |
 | 20 | Kansas | todo | pdf/web | todo | MR |
 | 21 | Kentucky | todo | pdf/web | todo | MR |
@@ -53,12 +53,12 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 46 | South Dakota | todo | pdf/web | done | MR |
 | 47 | Tennessee | todo | pdf/web | todo | pdf/web |
 | 48 | Texas | done | pdf/web | todo | pdf/web |
-| 49 | Utah | todo | pdf/web | todo | MR |
+| 49 | Utah | todo | pdf/web | todo | MR (blocked) |
 | 50 | Vermont | todo | MR | done | MR |
 | 51 | Virginia | done | MR | todo | MR |
 | 53 | Washington | done | pdf/web | done | MR |
 | 54 | West Virginia | todo | pdf/web | todo | pdf/web |
-| 55 | Wisconsin | todo | pdf/web | todo | MR |
+| 55 | Wisconsin | done | pdf/web | todo | MR |
 | 56 | Wyoming | todo | pdf/web | todo | MR |
 | 0137000 | Huntsville | todo | pdf/web | todo | — |
 | 0203000 | Anchorage | todo | pdf/web (blocked) | todo | — |
@@ -67,10 +67,10 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 0477000 | Tucson | todo | — (blocked) | todo | — (blocked) |
 | 0541000 | Little Rock | todo | pdf/web | todo | — |
 | 0627000 | Fresno | todo | pdf/web | todo | — |
-| 0644000 | Los Angeles | todo | MR | todo | MR |
+| 0644000 | Los Angeles | done | MR | todo | MR |
 | 0664000 | Sacramento | todo | MR | todo | MR |
 | 0666000 | San Diego | todo | MR | todo | MR |
-| 0667000 | San Francisco | todo | MR | todo | MR |
+| 0667000 | San Francisco | done | MR | todo | MR |
 | 0668000 | San Jose | todo | — (blocked) | todo | — (blocked) |
 | 0820000 | Denver | todo | pdf/web | todo | MR |
 | 0908000 | Bridgeport | todo | pdf/web | todo | — |
@@ -79,7 +79,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 1304000 | Atlanta | todo | — (blocked) | todo | — (blocked) |
 | 1517000 | Honolulu (City and County) | todo | MR | todo | — |
 | 1608830 | Boise | todo | pdf/web | todo | — |
-| 1714000 | Chicago | todo | MR | done | MR |
+| 1714000 | Chicago | done | MR | done | MR |
 | 1836000 | Indianapolis (consolidated city-county) | todo | pdf/web | todo | — |
 | 1921000 | Des Moines | todo | pdf/web | todo | — |
 | 2079000 | Wichita | todo | — (blocked) | todo | — (blocked) |
@@ -87,7 +87,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 2255000 | New Orleans LA | todo | pdf/web | todo | — |
 | 2360545 | Portland ME | todo | — (blocked) | todo | — (blocked) |
 | 2404000 | Baltimore MD | todo | MR | todo | MR |
-| 2507000 | Boston MA | todo | MR | todo | MR |
+| 2507000 | Boston MA | todo | MR | done | MR |
 | 2622000 | Detroit MI | todo | pdf/web (blocked) | todo | MR |
 | 2743000 | Minneapolis MN | done | pdf/web (blocked) | todo | — |
 | 2836000 | Jackson MS | todo | pdf/web | todo | — |
@@ -98,7 +98,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 3345140 | Manchester | todo | pdf/web | todo | pdf/web |
 | 3451000 | Newark | todo | — (blocked) | todo | — |
 | 3502000 | Albuquerque | todo | pdf/web | todo | MR |
-| 3651000 | New York City | todo | MR | todo | MR (blocked) |
+| 3651000 | New York City | done | MR | todo | MR (blocked) |
 | 3712000 | Charlotte | todo | MR | todo | — |
 | 3755000 | Raleigh | todo | MR | todo | — (blocked) |
 | 3825700 | Fargo | todo | pdf/web | todo | — |
@@ -111,16 +111,16 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 4659020 | Sioux Falls SD | todo | — (blocked) | todo | — (blocked) |
 | 4748000 | Memphis TN | todo | — (blocked) | todo | — |
 | 4752004 | Nashville TN (Metropolitan Government of Nashville and Davidson County) | todo | MR | todo | MR |
-| 4805000 | Austin TX | todo | MR | todo | MR |
-| 4819000 | Dallas TX | todo | MR | todo | MR |
+| 4805000 | Austin TX | done | MR | todo | MR |
+| 4819000 | Dallas TX | done | MR | todo | MR |
 | 4824000 | El Paso TX | done | pdf/web | todo | — |
 | 4827000 | Fort Worth TX | todo | — (blocked) | todo | — (blocked) |
-| 4835000 | Houston TX | todo | MR | todo | MR |
+| 4835000 | Houston TX | done | MR | done | MR |
 | 4865000 | San Antonio | todo | — (blocked) | todo | — (blocked) |
 | 4967000 | Salt Lake City | todo | pdf/web | todo | — (blocked) |
 | 5010675 | Burlington | todo | MR | todo | MR |
 | 5182000 | Virginia Beach | todo | pdf/web | todo | — |
-| 5363000 | Seattle | todo | MR | todo | — |
+| 5363000 | Seattle | done | MR | todo | — |
 | 5414600 | Charleston | todo | pdf/web | todo | — |
 | 5553000 | Milwaukee | todo | pdf/web (blocked) | todo | pdf/web |
 | 5613900 | Cheyenne | todo | — (blocked) | todo | — (blocked) |
