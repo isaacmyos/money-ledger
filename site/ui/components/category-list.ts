@@ -6,6 +6,7 @@ import { figure } from "../figure.ts";
 import { esc, heading, pct, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { drawer, drawerLink } from "./drawer.ts";
+import { splitNotes } from "./split-notes.ts";
 
 export interface CategoryListProps {
   title: string;
@@ -55,10 +56,7 @@ ${bar(scale(split.restAmount))}`;
       body: `<ol class="detail-list">${detail}</ol>`,
     });
   }
-  const missing =
-    split.notReported.length === 0
-      ? ""
-      : `<p class="block-note">${icon("gap", "icon")}<span>Not reported, so not included: ${esc(split.notReported.join(", "))}.</span></p>`;
+  const missing = splitNotes(split);
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block">
 <header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>

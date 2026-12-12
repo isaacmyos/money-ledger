@@ -1,6 +1,12 @@
 // A single figure: rounded on the surface, exact on tap.
 // Missing and not-applicable figures render words, never a number, and never "$0".
-import { NOT_APPLICABLE, NOT_REPORTED, type Display } from "./format.ts";
+import {
+  NOT_APPLICABLE,
+  NOT_COUNTED,
+  NOT_COUNTED_NOTE,
+  NOT_REPORTED,
+  type Display,
+} from "./format.ts";
 import { cx, esc, stableId } from "./html.ts";
 import { icon } from "./icons.ts";
 import { popover } from "./popover.ts";
@@ -15,9 +21,18 @@ export interface FigureProps {
   /** Where "Not reported" explains itself. */
   whyHref?: string | undefined;
   id?: string | undefined;
+  /** Why this figure is outside the measure, for "Not counted here". Defaults to a general note. */
+  basisNote?: string | undefined;
 }
 
-export function figure({ display, label, size = "medium", whyHref, id }: FigureProps): string {
+export function figure({
+  display,
+  label,
+  size = "medium",
+  whyHref,
+  id,
+  basisNote,
+}: FigureProps): string {
   const base = cx("fig", `fig--${size}`);
   if (display.kind === "not_reported") {
     const why =
@@ -28,6 +43,11 @@ export function figure({ display, label, size = "medium", whyHref, id }: FigureP
   }
   if (display.kind === "not_applicable") {
     return `<span class="${base} fig--na">${icon("notApplicable", "icon fig-mark")}${NOT_APPLICABLE}</span>`;
+  }
+  if (display.kind === "outside_basis") {
+    const popId = id ?? stableId("basis", label, basisNote ?? "");
+    const body = `<span class="pop-label">${esc(label)}</span><span class="pop-title">${NOT_COUNTED}</span><span class="pop-text">${esc(basisNote ?? NOT_COUNTED_NOTE)}</span>${whyHref === undefined ? "" : `<a class="pop-link" href="${esc(whyHref)}">How we define each measure</a>`}`;
+    return `<button type="button" class="${base} fig--outside" popovertarget="${esc(popId)}">${icon("outside", "icon fig-mark")}${NOT_COUNTED}<span class="sr">, why</span></button>${popover({ id: popId, label: `Not counted here: ${label}`, body, kind: "term" })}`;
   }
   const words =
     display.spoken === display.text

@@ -534,29 +534,58 @@ html:not(.js) .js-only {
 }
 
 .fig--missing,
-.fig--na {
+.fig--na,
+.fig--outside {
   color: var(--ink-2);
   font-weight: var(--weight-medium);
   letter-spacing: 0;
 }
 
+/* "Not counted here" opens a short explanation, so it is a button with the dotted "tap" rule. */
+.fig--outside {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+.fig--outside::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.fig--outside:hover {
+  color: var(--ink);
+}
+
 /* An absence is stated calmly: smaller than the number it stands in for. */
 .fig--hero.fig--missing,
-.fig--hero.fig--na {
+.fig--hero.fig--na,
+.fig--hero.fig--outside {
   font-size: var(--text-28);
   line-height: var(--leading-28);
 }
 
 .fig--large.fig--missing,
 .fig--large.fig--na,
+.fig--large.fig--outside,
 .fig--medium.fig--missing,
-.fig--medium.fig--na {
+.fig--medium.fig--na,
+.fig--medium.fig--outside {
   font-size: var(--text-20);
   line-height: var(--leading-20);
 }
 
 .fig--small.fig--missing,
-.fig--small.fig--na {
+.fig--small.fig--na,
+.fig--small.fig--outside {
   font-size: var(--text-14);
 }
 
@@ -1689,11 +1718,22 @@ html:not(.js) .js-only {
 
 .stamp {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-8);
   color: var(--ink-2);
   font-size: var(--text-12);
   line-height: var(--leading-12);
+}
+
+.stamp > span:last-child,
+.stamp > a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stamp-part {
+  white-space: nowrap;
 }
 
 .stamp a {
@@ -1708,6 +1748,7 @@ html:not(.js) .js-only {
 .stamp-dot {
   width: 6px;
   height: 6px;
+  margin-top: 5px;
   flex: none;
   border-radius: var(--radius-full);
   background: var(--accent);

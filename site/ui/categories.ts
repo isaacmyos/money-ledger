@@ -29,18 +29,22 @@ export interface Split {
   total: number;
   /** Categories with no reported figure, by label. Never counted as zero. */
   notReported: string[];
+  /** Categories this measure doesn't count (outside its accounting basis), by label. */
+  outsideBasis: string[];
 }
 
 /**
  * Splits categories into the top six and everything else. Not-applicable categories drop out,
- * not-reported ones are listed separately, and a lone leftover keeps its own name rather than
+ * not-reported and outside-basis ones are listed separately, and a lone leftover keeps its own name rather than
  * becoming "Everything else (1 category)".
  */
 export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
   const reported: (Slice & { catchAll: boolean })[] = [];
   const notReported: string[] = [];
+  const outsideBasis: string[] = [];
   for (const part of parts) {
     if (part.amount.kind === "not_reported") notReported.push(part.label);
+    if (part.amount.kind === "outside_basis") outsideBasis.push(part.label);
     if (part.amount.kind !== "value") continue;
     if (part.amount.amount < 0) {
       throw new RangeError(`"${part.label}" is negative; shares need amounts of zero or more`);
@@ -74,6 +78,7 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
     restShare: restAmount === null || total === 0 ? null : restAmount / total,
     total,
     notReported,
+    outsideBasis,
   };
 }
 

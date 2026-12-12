@@ -3,7 +3,7 @@
 // words are rounded.
 import { dollarsOfHundred, splitTop, type Part } from "../categories.ts";
 import { esc, heading, num, pct, type HeadingLevel } from "../html.ts";
-import { icon } from "../icons.ts";
+import { splitNotes } from "./split-notes.ts";
 
 export const BAR_HEIGHT = 24;
 
@@ -59,10 +59,7 @@ export function perHundredBar(p: PerHundredProps): string {
         `<li class="legend-row"><span class="swatch ${item.tone}" aria-hidden="true"></span><span class="legend-label">${esc(item.label)}${item.note === "" ? "" : `<span class="legend-note">${esc(item.note)}</span>`}</span><span class="legend-value">${dollars(whole[i] ?? 0)}</span></li>`,
     )
     .join("");
-  const missing =
-    split.notReported.length === 0
-      ? ""
-      : `<p class="block-note">${icon("gap", "icon")}<span>Not reported, so not included: ${esc(split.notReported.join(", "))}.</span></p>`;
+  const missing = splitNotes(split);
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   return `<section class="block per100">
 <header class="block-head">${heading(p.level ?? 3, p.title, "block-title")}${sub}</header>

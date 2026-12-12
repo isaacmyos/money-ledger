@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MINUS,
+  NBSP,
   change,
   compare,
   count,
@@ -80,8 +81,8 @@ describe("money, short", () => {
     expect(money(-0.0001, { style: "exact" })).toBe("$0");
   });
   it("can use words for sentences and screen readers", () => {
-    expect(money(12_800_000_000, { words: true })).toBe("$12.8 billion");
-    expect(money(1_000_000, { words: true })).toBe("$1 million");
+    expect(money(12_800_000_000, { words: true })).toBe(`$12.8${NBSP}billion`);
+    expect(money(1_000_000, { words: true })).toBe(`$1${NBSP}million`);
     expect(money(4_512, { words: true })).toBe("$4,512");
   });
   it("can sign changes", () => {
@@ -177,8 +178,8 @@ describe("counts and people", () => {
     expect(count(-12)).toBe(`${MINUS}12`);
   });
   it("describes population in plain words", () => {
-    expect(people(5_717_184)).toBe("5.7 million people");
-    expect(people(334_900_000)).toBe("335 million people");
+    expect(people(5_717_184)).toBe(`5.7${NBSP}million people`);
+    expect(people(334_900_000)).toBe(`335${NBSP}million people`);
     expect(people(412_345)).toBe("412,000 people");
     expect(people(4_321)).toBe("4,321 people");
     expect(people(1)).toBe("1 person");
@@ -188,15 +189,17 @@ describe("counts and people", () => {
 describe("fiscal years", () => {
   const july = { startMonth: 7, endMonth: 6 };
   it("names a fiscal year for the year it ends in", () => {
-    expect(fiscalYear(2024, july)).toBe("fiscal 2024");
-    expect(fiscalYear(2024, july, "long")).toBe("fiscal 2024, July 2023 to June 2024");
+    expect(fiscalYear(2024, july)).toBe(`fiscal${NBSP}2024`);
+    expect(fiscalYear(2024, july, "long")).toBe(
+      `fiscal${NBSP}2024, July${NBSP}2023 to June${NBSP}2024`,
+    );
   });
   it("handles the federal October start and calendar years", () => {
     expect(fiscalYear(2024, { startMonth: 10, endMonth: 9 }, "long")).toBe(
-      "fiscal 2024, October 2023 to September 2024",
+      `fiscal${NBSP}2024, October${NBSP}2023 to September${NBSP}2024`,
     );
     expect(fiscalYear(2024, { startMonth: 1, endMonth: 12 }, "long")).toBe(
-      "fiscal 2024, January to December 2024",
+      `fiscal${NBSP}2024, January to December${NBSP}2024`,
     );
   });
   it("refuses impossible fiscal years", () => {
@@ -211,10 +214,18 @@ describe("fiscal years", () => {
   });
 });
 
+describe("line breaks", () => {
+  it("never split a number from its unit or a month from its year", () => {
+    expect(money(54_900_000_000, { words: true })).not.toContain(" ");
+    expect(fiscalYear(2024, { startMonth: 7, endMonth: 6 })).not.toContain(" ");
+    expect(date("2026-12-11")).not.toContain(" ");
+  });
+});
+
 describe("dates", () => {
   it("formats ISO dates without time zone drift", () => {
-    expect(date("2026-12-11")).toBe("December 11, 2026");
-    expect(date("2026-01-01T00:00:00Z", "short")).toBe("Jan 1, 2026");
+    expect(date("2026-12-11")).toBe(`December${NBSP}11,${NBSP}2026`);
+    expect(date("2026-01-01T00:00:00Z", "short")).toBe(`Jan${NBSP}1,${NBSP}2026`);
   });
   it("refuses things that aren't dates", () => {
     expect(() => date("yesterday")).toThrow(RangeError);
@@ -250,10 +261,11 @@ describe("show", () => {
       kind: "value",
       text: "$12.8B",
       exact: "$12,834,221,004",
-      spoken: "$12.8 billion",
+      spoken: `$12.8${NBSP}billion`,
     });
     expect(show({ kind: "not_reported" })).toEqual({ kind: "not_reported" });
     expect(show({ kind: "not_applicable" })).toEqual({ kind: "not_applicable" });
+    expect(show({ kind: "outside_basis" })).toEqual({ kind: "outside_basis" });
   });
   it("formats percent, change and count values", () => {
     expect(show({ kind: "value", amount: 0.0312 }, "percent")).toMatchObject({
@@ -270,5 +282,7 @@ describe("show", () => {
   it("gives missing data words, never a zero", () => {
     expect(surfaceText(show({ kind: "not_reported" }))).toBe("Not reported");
     expect(surfaceText(show({ kind: "not_applicable" }))).toBe("Doesn't apply");
+    expect(surfaceText(show({ kind: "outside_basis" }))).toBe("Not counted here");
+    expect(showPerPerson({ kind: "outside_basis" }, 100)).toEqual({ kind: "outside_basis" });
   });
 });

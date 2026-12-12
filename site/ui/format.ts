@@ -11,15 +11,22 @@
 // - Never print NaN or Infinity: a non-finite input is a bug upstream, so it throws.
 import type { Amount } from "../../schema/types.ts";
 
-export const MINUS = "−";
+export const MINUS = "\u2212";
+/** Joins a number to its unit or a month to its year, so a line never breaks between them. */
+export const NBSP = "\u00A0";
 export const NOT_REPORTED = "Not reported";
 export const NOT_APPLICABLE = "Doesn't apply";
+export const NOT_COUNTED = "Not counted here";
+/** Why a figure is outside this measure's accounting basis. Shown in the "Not counted here" popover. */
+export const NOT_COUNTED_NOTE =
+  "This measure leaves it out by definition. For example, Census general spending doesn't count utilities a government runs as businesses. It isn't zero, and the government may still spend on it.";
 
 /** What a component needs to show one figure: rounded text, exact text, and words for screen readers. */
 export type Display =
   | { kind: "value"; text: string; exact: string; spoken: string }
   | { kind: "not_reported" }
-  | { kind: "not_applicable" };
+  | { kind: "not_applicable" }
+  | { kind: "outside_basis" };
 
 export type ValueFormat = "money" | "percent" | "change" | "count";
 
@@ -96,7 +103,7 @@ function shortMagnitude(abs: number, words: boolean): string {
     const bigger = UNITS[i - 1];
     if (rounded >= 1000 && bigger !== undefined) continue;
     const number = trimZero(digits(rounded, rounded < 100 ? 1 : 0));
-    return words ? `$${number} ${unit.word}` : `$${number}${unit.letter}`;
+    return words ? `$${number}${NBSP}${unit.word}` : `$${number}${unit.letter}`;
   }
   throw new RangeError(`Unreachable money magnitude for ${abs}`);
 }
@@ -166,7 +173,7 @@ export function people(n: number): string {
   if (n === 1) return "1 person";
   if (n >= 1e6) {
     const millions = roundHalfUp(n / 1e6, n < 1e8 ? 1 : 0);
-    return `${trimZero(digits(millions, n < 1e8 ? 1 : 0))} million people`;
+    return `${trimZero(digits(millions, n < 1e8 ? 1 : 0))}${NBSP}million people`;
   }
   if (n >= 10_000) return `${digits(roundHalfUp(n / 1000, 0) * 1000, 0)} people`;
   return `${count(n)} people`;
@@ -204,12 +211,12 @@ export function fiscalYear(
   form: "short" | "long" = "short",
 ): string {
   checkFiscalYear(year, fy);
-  const short = `fiscal ${year}`;
+  const short = `fiscal${NBSP}${year}`;
   if (form === "short") return short;
   const start = MONTHS[fy.startMonth - 1] as string;
   const end = MONTHS[fy.endMonth - 1] as string;
-  if (fy.startMonth === 1) return `${short}, ${start} to ${end} ${year}`;
-  return `${short}, ${start} ${year - 1} to ${end} ${year}`;
+  if (fy.startMonth === 1) return `${short}, ${start} to ${end}${NBSP}${year}`;
+  return `${short}, ${start}${NBSP}${year - 1} to ${end}${NBSP}${year}`;
 }
 
 export function yearRange(first: number, last: number): string {
@@ -227,7 +234,7 @@ export function date(iso: string, form: "long" | "short" = "long"): string {
     throw new RangeError(`Expected an ISO date, got "${iso}"`);
   }
   const name = form === "short" ? month.slice(0, 3) : month;
-  return `${name} ${Number(d)}, ${y}`;
+  return `${name}${NBSP}${Number(d)},${NBSP}${y}`;
 }
 
 export interface Comparison {
@@ -290,6 +297,8 @@ export function show(amount: Amount, format: ValueFormat = "money"): Display {
       return { kind: "not_reported" };
     case "not_applicable":
       return { kind: "not_applicable" };
+    case "outside_basis":
+      return { kind: "outside_basis" };
   }
 }
 
@@ -319,5 +328,7 @@ export function surfaceText(display: Display): string {
       return NOT_REPORTED;
     case "not_applicable":
       return NOT_APPLICABLE;
+    case "outside_basis":
+      return NOT_COUNTED;
   }
 }

@@ -11,6 +11,9 @@ const PATHS = {
     '<path d="M11 4.75h4.25V9"/><path d="M15 5l-6.5 6.5"/><path d="M13 11.5V15a.75.75 0 0 1-.75.75H5a.75.75 0 0 1-.75-.75V7.75A.75.75 0 0 1 5 7h3.5"/>',
   info: '<circle cx="10" cy="10" r="7.25"/><path d="M10 9v4.5"/><path d="M10 6.5v.01"/>',
   gap: '<circle cx="10" cy="10" r="7.25"/><path d="M6.75 10h6.5"/>',
+  // A dashed boundary: the thing exists, but sits outside what this measure counts.
+  outside:
+    '<rect x="3.75" y="3.75" width="12.5" height="12.5" rx="3" stroke-dasharray="2.5 2.25"/>',
   notApplicable: '<circle cx="10" cy="10" r="7.25"/><path d="m5 15 10-10"/>',
   alert:
     '<path d="M10 3.25 17.25 16H2.75L10 3.25Z"/><path d="M10 8.25v3.5"/><path d="M10 13.75v.01"/>',

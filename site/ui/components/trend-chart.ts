@@ -6,7 +6,7 @@
 // horizontally, with non-scaling strokes. No inline styles are needed, which the site's
 // Content-Security-Policy requires.
 import type { Amount } from "../../../schema/types.ts";
-import { money, NOT_APPLICABLE, NOT_REPORTED, show, surfaceText } from "../format.ts";
+import { money, show, surfaceText } from "../format.ts";
 import { cx, esc, heading, num, pct, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { linearScale, position } from "../scale.ts";
@@ -72,14 +72,29 @@ function segments(points: readonly Plotted[]): Plotted[][] {
   return runs;
 }
 
+function listYears(years: readonly string[]): string {
+  return years.length === 1
+    ? (years[0] ?? "")
+    : `${years.slice(0, -1).join(", ")} and ${years.at(-1)}`;
+}
+
 function missingNote(points: readonly TrendPoint[], yearLabel: (y: number) => string): string {
-  const missing = points
-    .filter((p) => p.amount.kind === "not_reported")
-    .map((p) => yearLabel(p.year));
-  if (missing.length === 0) return "";
-  const list =
-    missing.length === 1 ? missing[0] : `${missing.slice(0, -1).join(", ")} and ${missing.at(-1)}`;
-  return `<p class="block-note">${icon("gap", "icon")}<span>No figure reported for ${esc(list ?? "")}. The line breaks there instead of dropping to zero.</span></p>`;
+  const of = (kind: Amount["kind"]) =>
+    points.filter((p) => p.amount.kind === kind).map((p) => yearLabel(p.year));
+  const notes: string[] = [];
+  const missing = of("not_reported");
+  if (missing.length > 0) {
+    notes.push(
+      `<p class="block-note">${icon("gap", "icon")}<span>No figure reported for ${esc(listYears(missing))}. The line breaks there instead of dropping to zero.</span></p>`,
+    );
+  }
+  const outside = of("outside_basis");
+  if (outside.length > 0) {
+    notes.push(
+      `<p class="block-note">${icon("outside", "icon")}<span>Not counted in this measure for ${esc(listYears(outside))}, so the line breaks there.</span></p>`,
+    );
+  }
+  return notes.join("\n");
 }
 
 export function trendChart(p: TrendChartProps): string {
@@ -153,12 +168,7 @@ export function trendChart(p: TrendChartProps): string {
       x: pt.x,
       y: pt.y,
       label: yearLabel(pt.year),
-      value:
-        amount.kind === "value"
-          ? money(amount.amount)
-          : amount.kind === "not_reported"
-            ? NOT_REPORTED
-            : NOT_APPLICABLE,
+      value: amount.kind === "value" ? money(amount.amount) : surfaceText(show(amount)),
     };
   });
   const tableRows = sorted

@@ -13,7 +13,8 @@ export interface StampProps {
 
 export function dataStamp({ through, updated, href }: StampProps): string {
   const when = `<time datetime="${esc(updated.slice(0, 10))}">${esc(date(updated))}</time>`;
-  const text = `Data through ${esc(through)}<span class="stamp-sep" aria-hidden="true">·</span>Updated ${when}`;
+  // Each half stays on one line; on a narrow screen the second half wraps as a whole.
+  const text = `<span class="stamp-part">Data through ${esc(through)}</span><span class="stamp-sep" aria-hidden="true">·</span><span class="stamp-part">Updated ${when}</span>`;
   const body = href === undefined ? text : `<a href="${esc(href)}">${text}</a>`;
   return `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span>${body}</p>`;
 }
