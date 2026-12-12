@@ -32,7 +32,14 @@
     "censusRatioBand": {
       "min": 0.9,
       "max": 1.4,
-      "justification": "This checkbook holds nearly all of the state's own spending, including payroll, as Census does. It also holds the state's pension contributions, debt principal, unemployment, disability and family leave benefits paid from trust funds, lottery prizes and money moved between state funds, which Census general expenditure leaves out, and it leaves out what the state colleges and universities and the independent authorities spend from their own accounts. Observed FY2012-FY2024: 0.94-1.17, except FY2021 at 1.51, when pandemic unemployment benefits ($21.4 billion, against $1.9 billion in FY2019) sat outside Census general expenditure; that year is outside this band and recorded as explained (docs/checkbooks-requests.md, New Jersey). This is the band set in pipeline/checkbooks/nj/run.ts."
+      "justification": "This checkbook holds nearly all of the state's own spending, including payroll, as Census does. It also holds the state's pension contributions, debt principal, unemployment, disability and family leave benefits paid from trust funds, lottery prizes and money moved between state funds, which Census general expenditure leaves out, and it leaves out what the state colleges and universities and the independent authorities spend from their own accounts. Observed FY2012-FY2024: 0.94-1.17, except FY2021 at 1.51, when pandemic unemployment benefits ($21.4 billion, against $1.9 billion in FY2019) sat outside Census general expenditure; that year is outside this band and listed as an exception. This is the band set in pipeline/checkbooks/nj/run.ts.",
+      "exceptions": [
+        {
+          "fiscalYear": 2021,
+          "ratio": 1.51,
+          "reason": "Unemployment insurance benefits paid from the state's trust fund were $21.4 billion in FY2021 (against $1.9 billion in FY2019) with the federal pandemic programs; Census general expenditure leaves unemployment benefits out."
+        }
+      ]
     }
   },
   "years": [

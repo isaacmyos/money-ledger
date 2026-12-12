@@ -98,6 +98,70 @@ const ORG_WORDS = new Set(
 /** Two-letter and short state and place abbreviations that mark a public body ("MINN UNIV", "CT"). */
 const PLACE_ABBREVIATIONS = new Set(["MINN", "MN", "CONN", "CT", "US", "USA"]);
 
+const TRUSTEE_WORDS = new Set(["TRUSTEE", "TRUSTEES", "TTEE", "TR"]);
+
+/** Banks and card networks, as word sequences. Only used with `BANK_RESIDUE`: a bank's name alone. */
+const BANK_NAMES = [
+  "JP MORGAN CHASE",
+  "JPMORGAN CHASE",
+  "JP MORGAN",
+  "JPMORGAN",
+  "MORGAN STANLEY",
+  "CHASE MANHATTAN",
+  "CITIBANK",
+  "CITIGROUP",
+  "CITI",
+  "US BANK",
+  "U S BANK",
+  "WELLS FARGO",
+  "BANK OF AMERICA",
+  "BANKAMERICA",
+  "AMERICAN EXPRESS",
+  "AMEX",
+  "PNC",
+  "KEYBANK",
+  "KEY BANK",
+  "FIFTH THIRD",
+  "M&T",
+  "M & T",
+  "HUNTINGTON",
+  "CAPITAL ONE",
+  "GOLDMAN SACHS",
+  "BANK OF NEW YORK MELLON",
+  "BNY MELLON",
+  "VISA",
+  "MASTERCARD",
+  "MASTER CARD",
+].map((b) => b.split(" "));
+
+/** What may remain beside a bank's name for it still to be the bank or its card program. */
+const BANK_RESIDUE = new Set(
+  `CARD CARDS PCARD PCARDS NET TRAVEL PURCHASING PURCHASE PROCUREMENT CORPORATE FLEET COMMERCIAL
+  PROGRAM SERVICES SERVICE SECURITIES FINANCIAL BANK NA N A TRUST CO & AND THE`.split(/\s+/),
+);
+
+/** "JP MORGAN - P CARD": a bank's card program or the bank itself, never a person named Morgan. */
+function bankOrCardProgram(ws: string[]): string | null {
+  const rest = [...ws];
+  let found = false;
+  for (const seq of BANK_NAMES) {
+    for (let i = 0; i + seq.length <= rest.length; i++) {
+      if (seq.every((w, j) => rest[i + j] === w)) {
+        rest.splice(i, seq.length);
+        found = true;
+        break;
+      }
+    }
+  }
+  const hasCard = rest.some(
+    (w) => w === "CARD" || w === "CARDS" || w === "PCARD" || w === "PCARDS",
+  );
+  if (!found && !hasCard) return null;
+  // single letters ("P CARD", "T CARD") are program codes; any other word could be a person's.
+  if (!rest.every((w) => BANK_RESIDUE.has(w) || w.length === 1)) return null;
+  return hasCard ? "card_program" : "bank_name";
+}
+
 function words(name: string): string[] {
   return name
     .toUpperCase()
@@ -139,11 +203,13 @@ export function classifyName(name: string): NameVerdict {
   const text = ` ${ws.join(" ")} `;
 
   // Signals that a person is named, whatever else the name holds.
-  if (/ ESTATE OF /.test(text) || ws[0] === "ESTATE")
+  if (/ (ESTATE|EST) OF /.test(text) || ws[0] === "ESTATE" || / (DECEASED|DECD|HEIRS) /.test(text))
     return { kind: "person", rule: "estate_of_person" };
   if (/ (LIVING|REVOCABLE|IRREVOCABLE|FAMILY) TRUST /.test(text))
     return { kind: "person", rule: "personal_trust" };
   if (HONORIFICS.has(ws[0]!) && ws.length >= 2) return { kind: "person", rule: "honorific" };
+  const bank = bankOrCardProgram(ws);
+  if (bank) return { kind: "organization", rule: bank };
   const dba = ws.indexOf("DBA");
   if (dba > 0) {
     const before = ws.slice(0, dba);
@@ -168,6 +234,15 @@ export function classifyName(name: string): NameVerdict {
   }
 
   if (hasLegalForm) return { kind: "organization", rule: "legal_form" };
+  // "SMITH JOHN TRUSTEE": a trustee is a person unless an institution is named; never shown on
+  // the word TRUSTEE alone.
+  const trustee = ws.some((w) => TRUSTEE_WORDS.has(w));
+  if (trustee && !hasOrgWord) {
+    const rest = ws.filter((w) => !TRUSTEE_WORDS.has(w) && w !== "AS" && w !== "OF" && w !== "THE");
+    return personLike(rest)
+      ? { kind: "person", rule: "trustee_of_person" }
+      : { kind: "unknown", rule: "trustee" };
+  }
   if (!hasOrgWord) {
     const person = personLike(ws);
     if (person) return { kind: "person", rule: person };
@@ -193,6 +268,31 @@ const GOVERNMENT_WORDS = new Set(
   COURTS POLICE SHERIFF TRIBE TRIBAL NATION`.split(/\s+/),
 );
 
+/** "COUNTY OF X", "STATE OF X", "DEPT OF X": the body itself, whatever else the name holds. */
+const GOVERNMENT_LEADS = new Set(
+  `COUNTY CITY TOWN TOWNSHIP VILLAGE BOROUGH STATE DEPARTMENT DEPT COMMONWEALTH OFFICE BOARD
+  COMMISSION TREASURER COMPTROLLER SHERIFF`.split(/\s+/),
+);
+
+/** Words that show a company or a private nonprofit using a place's name ("SALT CITY CONSTRUCTORS",
+ *  "CAPITAL DISTRICT PHYSICIANS HEALTH PLAN", "THE RESEARCH FOUNDATION FOR THE STATE"). */
+const PRIVATE_WORDS = new Set(
+  `CONSTRUCTION CONSTRUCTORS CONTRACTORS BUILDERS SOLUTIONS CONSULTING CONSULTANTS TECHNOLOGIES
+  SOFTWARE PHYSICIANS PHYSICIAN HEALTHCARE PLAN PLANS FOUNDATION ASSOCIATION ASSN SOCIETY CHAMBER
+  CHARITIES MINISTRIES CHURCH ARC BANK BANCORP INSURANCE MUTUAL FINANCIAL HOLDINGS PARTNERS GROUP
+  ENTERPRISES INDUSTRIES MOTORS SUPPLY EQUIPMENT PRODUCTS PHARMACY LABORATORIES RESEARCH MANAGEMENT
+  ASSOCIATES MEDICAL TRUST`.split(/\s+/),
+);
+
+/**
+ * Does the name read as a public body? Words like STATE and CITY appear in companies' names too, so
+ * a legal form or a private-sector word vetoes them, unless the name leads with "COUNTY OF" and the like.
+ */
 export function looksGovernmental(name: string): boolean {
-  return words(name).some((w) => GOVERNMENT_WORDS.has(w));
+  const ws = words(name);
+  if (ws.some((w) => LEGAL_FORMS.has(w))) return false;
+  const lead = ws[0] === "THE" ? 1 : 0;
+  if (GOVERNMENT_LEADS.has(ws[lead] ?? "") && ws[lead + 1] === "OF") return true;
+  if (ws.some((w) => PRIVATE_WORDS.has(w))) return false;
+  return ws.some((w) => GOVERNMENT_WORDS.has(w));
 }

@@ -63,10 +63,13 @@ export function classifyPayee(
     return { bucket: "individual", reason: "person_like_name", rule: verdict.rule };
   const reviewed =
     config.knownOrganizations.has(key) || (config.knownGovernments?.has(key) ?? false);
+  // A reviewed organization is an organization by its review, not by the words in its name.
   const government =
     stateTypes.some((t) => config.isGovernmentType(t)) ||
     (config.knownGovernments?.has(key) ?? false) ||
-    (verdict.kind === "organization" && looksGovernmental(name));
+    (!config.knownOrganizations.has(key) &&
+      verdict.kind === "organization" &&
+      looksGovernmental(name));
   const verified =
     verdict.kind === "organization" ||
     reviewed ||

@@ -12,6 +12,9 @@ export const CHECKBOOK_SCHEMA_VERSION = 1;
 
 /** Widest allowed `coverage.censusRatioBand` (max minus min): a wider band says nothing. */
 export const CENSUS_BAND_MAX_WIDTH = 0.5;
+/** Most years a place may list in `censusRatioBand.exceptions`, and the shortest accepted reason. */
+export const CENSUS_EXCEPTIONS_MAX = 2;
+export const CENSUS_EXCEPTION_MIN_REASON = 40;
 
 /**
  * The shared "what they bought" categories, modeled on the Minnesota site's spending categories.
@@ -300,6 +303,18 @@ export const checkbookFileSchema = z
         /** Why the checkbook sits in this band (what Census counts that it does not, and the
          *  reverse); the same reasoning as the notes of the file's census_ratio checks. */
         justification: z.string().min(1),
+        /** Years allowed outside the band, each with the cause (at least 40 characters; the site
+         *  shows it as a note). The shared test checks the ratio against the computed one. */
+        exceptions: z
+          .array(
+            z.strictObject({
+              fiscalYear,
+              ratio: z.number().positive(),
+              reason: z.string().min(CENSUS_EXCEPTION_MIN_REASON),
+            }),
+          )
+          .max(CENSUS_EXCEPTIONS_MAX)
+          .optional(),
       }),
     }),
     years: z.array(checkbookYear).min(1),

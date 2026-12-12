@@ -130,12 +130,26 @@ describe("checkbook files", () => {
       it("compares every complete year that Census covers, inside its declared band", () => {
         const census = file.reconciliation.filter((r) => r.check === "census_ratio");
         const kind = isCity(file) ? "city" : "state";
-        const { min, max } = file.coverage.censusRatioBand;
+        const { min, max, exceptions = [] } = file.coverage.censusRatioBand;
+        expect(exceptions.length, "exceptions").toBeLessThanOrEqual(2);
         expect(census.length).toBeGreaterThanOrEqual(MIN_CENSUS_YEARS[kind]);
         for (const c of census) {
           expect(c.status).toBe("explained");
-          expect(c.ratio, `FY${c.fiscalYear} ratio`).toBeGreaterThanOrEqual(min);
-          expect(c.ratio, `FY${c.fiscalYear} ratio`).toBeLessThanOrEqual(max);
+          const outside = c.ratio < min || c.ratio > max;
+          const exception = exceptions.find((e) => e.fiscalYear === c.fiscalYear);
+          if (!outside) continue;
+          expect(
+            exception,
+            `FY${c.fiscalYear} ratio ${c.ratio} is outside the band: list it`,
+          ).toBeDefined();
+          expect(
+            exception!.reason.trim().length,
+            `FY${c.fiscalYear} reason`,
+          ).toBeGreaterThanOrEqual(40);
+          expect(
+            Math.abs(exception!.ratio - c.ratio),
+            `FY${c.fiscalYear} listed ratio`,
+          ).toBeLessThanOrEqual(0.01);
         }
       });
 

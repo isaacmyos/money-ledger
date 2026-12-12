@@ -21,6 +21,39 @@ const CONFIG: PrivacyConfig = {
   knownOrganizations: new Set(["BLUE PLUS"].map(nameKey)),
 };
 
+describe("classifyPayee kinds", () => {
+  const cfg: PrivacyConfig = {
+    ...CONFIG,
+    knownOrganizations: new Set(
+      ["XEROX STATE & LOCAL SOLUTIONS INC", "CITY BANK NA", "SALT CITY CONSTRUCTORS"].map(nameKey),
+    ),
+  };
+  it("keeps a reviewed organization an organization, whatever its words", () => {
+    for (const n of ["XEROX STATE & LOCAL SOLUTIONS INC", "CITY BANK NA", "SALT CITY CONSTRUCTORS"])
+      expect(classifyPayee(n, [], cfg)).toMatchObject({ kind: "organization", verified: true });
+  });
+  it("still takes the state's own government type, and public-body words", () => {
+    expect(classifyPayee("SALT CITY CONSTRUCTORS", ["Governmental"], cfg)).toMatchObject({
+      kind: "government",
+    });
+    expect(classifyPayee("COUNTY OF ERIE", [], cfg)).toMatchObject({ kind: "government" });
+    expect(classifyPayee("CAPITAL DISTRICT PHYSICIANS HEALTH PLAN", [], cfg)).toMatchObject({
+      kind: "organization",
+    });
+  });
+  it("counts bank card lines as organizations and estates and trustees as individuals", () => {
+    expect(classifyPayee("JP MORGAN - P CARD", [], cfg)).toMatchObject({
+      bucket: "candidate",
+      kind: "organization",
+      verified: true,
+    });
+    expect(classifyPayee("ESTATE OF JOHN SMITH", ["Corporation"], cfg)).toMatchObject({
+      bucket: "individual",
+    });
+    expect(classifyPayee("SMITH JOHN TRUSTEE", [], cfg)).toMatchObject({ bucket: "individual" });
+  });
+});
+
 describe("classifyPayee", () => {
   it("counts the state's own person flag, whatever the name says", () => {
     expect(

@@ -1,7 +1,11 @@
 // The person-name detector: people are found in every format states use, organizations need
 // positive evidence, and nothing person-like is ever classed as an organization.
 import { describe, expect, it } from "vitest";
-import { classifyName, isPersonLike } from "../../pipeline/checkbooks/lib/person.ts";
+import {
+  classifyName,
+  isPersonLike,
+  looksGovernmental,
+} from "../../pipeline/checkbooks/lib/person.ts";
 
 const PEOPLE = [
   "WELTER GARY L", // Minnesota: last, first, middle initial
@@ -72,4 +76,68 @@ describe("classifyName", () => {
     expect(classifyName("welter, gary l.").kind).toBe("person");
     expect(classifyName("  Acme   Holdings,  L.L.C. ").kind).toBe("organization");
   });
+});
+
+describe("bank card programs, trustees, estates", () => {
+  it.each([
+    "JP MORGAN - P CARD",
+    "JP MORGAN - NET CARD",
+    "JP MORGAN - T CARD",
+    "JPMORGAN CHASE PURCHASING CARD",
+    "US BANK PCARD",
+    "WELLS FARGO",
+    "MORGAN STANLEY",
+  ])("reads %s as an organization, not a person named Morgan", (name) =>
+    expect(classifyName(name).kind).toBe("organization"),
+  );
+  it("still withholds a person who merely shares a word with a card program", () => {
+    for (const name of [
+      "MARY CHASE P CARD",
+      "JOHN MORGAN",
+      "MORGAN JAMES T",
+      "JOHN SMITH DBA JP MORGAN P CARD",
+    ])
+      expect(classifyName(name).kind).toBe("person");
+  });
+  it("reads a trustee as a person unless an institution is named", () => {
+    expect(classifyName("SMITH JOHN TRUSTEE").kind).toBe("person");
+    expect(classifyName("TRUSTEE").kind).toBe("unknown");
+    expect(classifyName("US BANK NA TRUSTEE").kind).toBe("organization");
+    expect(classifyName("SHELBY COUNTY TRUSTEE").kind).toBe("organization");
+  });
+  it.each([
+    "ESTATE OF JOHN SMITH",
+    "THE ESTATE OF MARY JONES",
+    "EST OF JOHN SMITH",
+    "SMITH JOHN DECEASED",
+    "ESTATE OF SMITH FAMILY",
+  ])("reads %s as a person", (name) => expect(classifyName(name).kind).toBe("person"));
+});
+
+describe("looksGovernmental", () => {
+  it.each([
+    "COUNTY OF ERIE",
+    "CITY OF HARTFORD",
+    "TOWN OF X",
+    "STATE OF NEW YORK",
+    "DEPT OF HEALTH",
+    "DEPARTMENT OF REVENUE",
+    "THE COUNTY OF X",
+    "ERIE COUNTY BOARD OF EDUCATION",
+    "NASSAU COUNTY",
+    "WATER DISTRICT",
+    "SAN DIEGO UNIFIED SCHOOL DIST",
+  ])("%s is a public body", (name) => expect(looksGovernmental(name)).toBe(true));
+  it.each([
+    "CITY BANK NA",
+    "XEROX STATE & LOCAL SOLUTIONS INC",
+    "SALT CITY CONSTRUCTORS",
+    "CSRA STATE AND LOCAL SOLUTIONS LLC",
+    "CAPITAL DISTRICT PHYSICIANS HEALTH PLAN",
+    "THE RESEARCH FOUNDATION FOR THE STATE",
+    "STATE STREET BANK & TRUST CO",
+    "CGI FEDERAL INC",
+    "ARC OF WASHINGTON COUNTY INC",
+    "JP MORGAN - P CARD",
+  ])("%s is a company, not a public body", (name) => expect(looksGovernmental(name)).toBe(false));
 });
