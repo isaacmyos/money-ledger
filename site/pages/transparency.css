@@ -1,0 +1,220 @@
+/* The transparency pages: the ranked table with category mini-bars, the category summary and the
+   evidence list. Built on the design system's tokens; nothing here sets a color by itself. */
+
+/* A grid item's minimum width is its content's, so the wrapper must opt out to scroll; and it
+   must be positioned so the screen-reader-only text inside it scrolls with it, not the page. */
+.tr-table-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-8);
+}
+
+.tr-table-wrap:focus-visible {
+  outline: 2px solid var(--ring-color);
+  outline-offset: 2px;
+}
+
+.tr-table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-table--cities {
+  min-width: 30rem;
+}
+
+.tr-table th,
+.tr-table td {
+  padding: 10px var(--space-12) 10px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: var(--weight-regular);
+}
+
+.tr-table thead th {
+  border-top: 0;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-medium);
+  vertical-align: bottom;
+}
+
+.tr-table tbody th a {
+  font-weight: var(--weight-medium);
+}
+
+.tr-band {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.tr-rank,
+.tr-score,
+.tr-coverage {
+  white-space: nowrap;
+}
+
+.tr-score {
+  font-weight: var(--weight-semibold);
+}
+
+.tr-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.tr-mini-svg {
+  display: block;
+  flex: none;
+}
+
+.tr-mini-track {
+  fill: var(--grid);
+}
+
+.tr-mini-fill {
+  fill: var(--accent);
+}
+
+.tr-mini-num {
+  min-width: 1.75rem;
+  text-align: right;
+}
+
+.tr-mini--none {
+  color: var(--ink-2);
+}
+
+/* State page: category summary. */
+
+.tr-cats {
+  display: grid;
+  gap: var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.tr-cat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-16);
+  row-gap: var(--space-4);
+}
+
+.tr-cat-known {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+@media (min-width: 640px) {
+  .tr-cat {
+    grid-template-columns: minmax(12rem, 16rem) auto minmax(0, 1fr);
+  }
+
+  .tr-cat-known {
+    grid-column: auto;
+  }
+}
+
+/* State page: one entry per criterion. */
+
+.tr-items {
+  display: grid;
+  gap: var(--space-16);
+  padding: 0;
+  list-style: none;
+}
+
+.tr-item {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+}
+
+.tr-item-head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .tr-item-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-24);
+    align-items: baseline;
+  }
+}
+
+.tr-item-title {
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-semibold);
+}
+
+.tr-item-num {
+  color: var(--ink-2);
+  font-weight: var(--weight-regular);
+}
+
+.tr-item-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.tr-item-points,
+.tr-item-receipt,
+.tr-flag {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+.tr-item-note {
+  max-width: var(--measure);
+}
+
+.tr-item--unknown .tr-item-value strong {
+  font-weight: var(--weight-regular);
+  color: var(--ink-2);
+}
+
+.tr-flag {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+
+.tr-flag .icon,
+.tr-item-receipt .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.tr-item-receipt a {
+  display: inline-flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.tr-corrections {
+  margin-top: var(--space-48);
+}

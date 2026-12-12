@@ -56,6 +56,7 @@ import {
 import { realChange, trendPair } from "./inflation.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
+import { transparencyBlock } from "./transparency-card.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
@@ -780,7 +781,10 @@ function about(c: Context): string {
   return section({
     id: "about",
     title: "More",
-    body: columns(notesBlock, `${compareLinks}${cityLinks(c)}${stateLink(c)}`),
+    body: columns(
+      notesBlock,
+      `${compareLinks}${cityLinks(c)}${stateLink(c)}${transparencyBlock(c.data, c.file, c.scope === scopesOf(c.file)[0])}`,
+    ),
   });
 }
 

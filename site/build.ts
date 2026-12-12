@@ -10,6 +10,9 @@ import { deriveIndex } from "./pages/index-data.ts";
 import { extraFiles, renderSite, type RenderedPage } from "./pages/site.ts";
 import { uiCss, uiJs } from "./ui/assets.ts";
 import { renderStyleguide } from "./ui/styleguide.ts";
+import { loadTransparency, type WithTransparency } from "./pages/transparency-data.ts";
+import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-parts.ts";
+import { renderTransparency } from "./pages/transparency.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
@@ -68,6 +71,13 @@ async function checkPageWeight(pages: string[]): Promise<void> {
 async function writeAssets(): Promise<void> {
   const css = await transform(uiCss(), { loader: "css", minify: true, target: "chrome120" });
   await writeFile(join(DIST, "ui.css"), css.code);
+  // The transparency pages' stylesheet: the design system's plus their own few rules.
+  const transparencyCss = await transform(`${uiCss()}\n${transparencyStyles()}`, {
+    loader: "css",
+    minify: true,
+    target: "chrome120",
+  });
+  await writeFile(join(DIST, TRANSPARENCY_CSS_PATH.slice(1)), transparencyCss.code);
   await writeFile(join(DIST, "ui.js"), uiJs());
   // The compare page's own script: the same renderer the build uses, bundled for the browser.
   await bundle({
@@ -94,7 +104,8 @@ async function build(): Promise<void> {
       `Warning: building with ${origin.uncommitted.length} uncommitted input files (${list}${more}). This dist/ can't be reproduced from ${origin.commit?.slice(0, 7) ?? "HEAD"}; build a clean checkout for review or deploy.`,
     );
   }
-  const data = await loadSiteData(DATA);
+  const transparency = await loadTransparency(DATA);
+  const data: WithTransparency = { ...(await loadSiteData(DATA)), transparency };
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
@@ -106,7 +117,14 @@ async function build(): Promise<void> {
   await mkdir(join(DIST, "data"), { recursive: true });
   await writeFile(join(DIST, "data", "index.json"), `${JSON.stringify(index, null, 2)}\n`);
 
-  const rendered = [...renderSite(data, index), { path: "styleguide", html: renderStyleguide() }];
+  // The transparency pages replace the placeholder at /transparency/ once scores exist.
+  const scored = transparency === null ? [] : renderTransparency(data, transparency);
+  const replaced = new Set(scored.map((p) => p.path));
+  const rendered = [
+    ...renderSite(data, index).filter((p) => !replaced.has(p.path)),
+    ...scored,
+    { path: "styleguide", html: renderStyleguide() },
+  ];
   const seen = new Set<string>();
   for (const p of rendered) {
     if (seen.has(p.path)) throw new Error(`Two pages share the path "/${p.path}/"`);

@@ -1,0 +1,67 @@
+// Plain words for transparency values, points, scores and ranks. Shared by the transparency pages
+// and the cards on state and city pages, so every place says the same thing the same way.
+import type { FacEntry } from "../../pipeline/transparency/audits.ts";
+import { criterion, isVolcker, type Evidence } from "../../pipeline/transparency/evidence.ts";
+import {
+  NOT_ENOUGH_EVIDENCE,
+  SCORE_BANDS,
+  type PlaceScore,
+} from "../../pipeline/transparency/scores-schema.ts";
+
+export const CORRECTIONS_URL = "https://github.com/isaacmyos/money-ledger/issues";
+export const NOT_CHECKED = "Couldn't confirm";
+
+/** 1st, 2nd, 3rd, 11th, 22nd. */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
+/** "93.3" or "75" (no trailing ".0"). */
+export const scoreText = (score: number): string =>
+  Number.isInteger(score) ? String(score) : score.toFixed(1);
+
+/** "Very high" for a ranked state, or "Not enough evidence yet". */
+export const bandLabel = (p: PlaceScore): string =>
+  p.band === null ? NOT_ENOUGH_EVIDENCE : (SCORE_BANDS[p.band]?.label ?? NOT_ENOUGH_EVIDENCE);
+
+const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+
+/** The recorded value in words: "Yes", "Partly", "42 days behind", "11 years". */
+export function valueWords(e: Evidence, audit?: FacEntry): string {
+  const v = e.value;
+  if (v === "unknown") return NOT_CHECKED;
+  const kind = criterion(e.criterion).kind;
+  if (typeof v === "number") {
+    if (kind === "years") return plural(v, "year", "years");
+    if (e.criterion === 3)
+      return v === 0 ? "Current to the day" : `${plural(v, "day", "days")} behind`;
+    return `${plural(v, "day", "days")} after year end`;
+  }
+  if (e.criterion === 11 && audit !== undefined) {
+    if (v === "yes") return `Yes, ${plural(audit.days, "day", "days")} after year end`;
+    return audit.nextAuditOverdueNotFiled
+      ? `No, fiscal ${audit.auditYear + 1} audit overdue`
+      : `No, ${plural(audit.days, "day", "days")} after year end`;
+  }
+  return v === "yes" ? "Yes" : v === "partial" ? "Partly" : "No";
+}
+
+/** "1 point", "½ point", "0 points", "Not counted". */
+export function pointsWords(points: number | null): string {
+  if (points === null) return "Not counted";
+  if (points === 1) return "1 point";
+  if (points === 0.5) return "½ point";
+  return "0 points";
+}
+
+/** Where the evidence came from, for the receipt link. */
+export function receiptWords(e: Evidence): string {
+  if (isVolcker(e)) return "Volcker Alliance data, fiscal 2019";
+  if (e.url.startsWith("https://app.fac.gov/")) return "Federal Audit Clearinghouse record";
+  return "Official page";
+}
+
+/** "Washington", but "the District" in running text. */
+export const subject = (name: string): string => (/^District\b/.test(name) ? "the District" : name);
