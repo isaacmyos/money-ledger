@@ -58,6 +58,10 @@ export interface UsMapProps {
   valueLabel: string;
   /** A second measure shown only in the list, by FIPS code, e.g. all federal awards per resident. */
   secondary?: { label: string; values: Readonly<Record<string, string>> } | undefined;
+  /** Words for the list's group-order option; defaults to "Highest first". */
+  sortLabel?: string | undefined;
+  /** Source chips for the values, shown under the caption like a stat card's. */
+  receipt?: string | undefined;
   level?: HeadingLevel;
 }
 
@@ -96,37 +100,45 @@ function checked(p: UsMapProps): void {
   }
 }
 
-const fillClass = (bucket: number | null): string =>
-  bucket === null ? "map-none" : `map-b${bucket + 1}`;
-const inkClass = (bucket: number | null): string =>
-  bucket === null ? "map-ink-none" : `map-ink-${bucket + 1}`;
+/**
+ * The ramp step (1 to 5) for a group. Fewer groups than steps spread over the whole ramp (three
+ * groups use steps 1, 3 and 5), so neighboring groups are as far apart as the ramp allows.
+ */
+function step(bucket: number, groups: number): number {
+  return groups <= 1 ? 1 : Math.round((bucket * (MAP_MAX_BUCKETS - 1)) / (groups - 1)) + 1;
+}
 
-function callout(s: GeoState, bucket: number | null, hatch: string): string {
+const fillClass = (bucket: number | null, groups: number): string =>
+  bucket === null ? "map-none" : `map-b${step(bucket, groups)}`;
+const inkClass = (bucket: number | null, groups: number): string =>
+  bucket === null ? "map-ink-none" : `map-ink-${step(bucket, groups)}`;
+
+function callout(s: GeoState, bucket: number | null, hatch: string, groups: number): string {
   if (s.anchorX === undefined || s.anchorY === undefined) return "";
   const isDc = s.abbr === "DC";
   const edge = isDc ? DC_R : CHIP_W / 2;
   const fill = bucket === null ? ` fill="${hatch}"` : "";
   const chip = isDc
-    ? `<circle class="map-chip ${fillClass(bucket)}"${fill} cx="${num(s.labelX)}" cy="${num(s.labelY - 3.5)}" r="${DC_R}"/>`
-    : `<rect class="map-chip ${fillClass(bucket)}"${fill} x="${num(s.labelX - CHIP_W / 2)}" y="${num(s.labelY - CHIP_H + 3.5)}" width="${CHIP_W}" height="${CHIP_H}" rx="3"/>`;
+    ? `<circle class="map-chip ${fillClass(bucket, groups)}"${fill} cx="${num(s.labelX)}" cy="${num(s.labelY - 3.5)}" r="${DC_R}"/>`
+    : `<rect class="map-chip ${fillClass(bucket, groups)}"${fill} x="${num(s.labelX - CHIP_W / 2)}" y="${num(s.labelY - CHIP_H + 3.5)}" width="${CHIP_W}" height="${CHIP_H}" rx="3"/>`;
   return `<line class="map-leader" x1="${num(s.labelX - edge)}" y1="${num(s.labelY - 3.5)}" x2="${num(s.anchorX)}" y2="${num(s.anchorY)}"/><circle class="map-anchor" cx="${num(s.anchorX)}" cy="${num(s.anchorY)}" r="1.6"/>${chip}`;
 }
 
-function stateLink(s: GeoState, v: MapValue, hatch: string): string {
+function stateLink(s: GeoState, v: MapValue, hatch: string, groups: number): string {
   // The link is named by its <title> (also the hover tooltip), which starts with the visible
   // label, the abbreviation, so speech input can say "click MN" (WCAG 2.5.3, label in name). An
   // aria-label beside the title would make the title count as visible text and fail that check.
   const name = `${s.abbr}, ${s.name}: ${v.label}`;
   const fill = v.bucket === null ? ` fill="${hatch}"` : "";
-  const label = `<text class="map-label ${inkClass(v.bucket)}" x="${num(s.labelX)}" y="${num(s.labelY)}" text-anchor="middle" aria-hidden="true">${esc(s.abbr)}</text>`;
-  return `<a class="map-state" href="${esc(v.href)}" data-fips="${esc(s.fips)}"><title>${esc(name)}</title><path class="map-shape ${fillClass(v.bucket)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch)}${label}</a>`;
+  const label = `<text class="map-label ${inkClass(v.bucket, groups)}" x="${num(s.labelX)}" y="${num(s.labelY)}" text-anchor="middle" aria-hidden="true">${esc(s.abbr)}</text>`;
+  return `<a class="map-state" href="${esc(v.href)}" data-fips="${esc(s.fips)}"><title>${esc(name)}</title><path class="map-shape ${fillClass(v.bucket, groups)}"${fill} d="${s.d}"/>${callout(s, v.bucket, hatch, groups)}${label}</a>`;
 }
 
 function legendHtml(p: UsMapProps, hatch: string, hasNoData: boolean): string {
   const items = p.legend.buckets
     .map(
       (words, i) =>
-        `<li><span class="map-swatch ${fillClass(i)}" aria-hidden="true"></span>${esc(words)}</li>`,
+        `<li><span class="map-swatch ${fillClass(i, p.legend.buckets.length)}" aria-hidden="true"></span>${esc(words)}</li>`,
     )
     .join("");
   const none = hasNoData
@@ -154,7 +166,7 @@ function listHtml(p: UsMapProps): string {
   return `<details class="map-list">
 <summary class="map-list-summary"><span>All 51 as a list</span><span class="map-list-hint">States and DC, with their values</span></summary>
 <div class="map-list-body">
-<fieldset class="segmented map-sort"><legend class="sr">Sort the list by</legend><label><input type="radio" name="${esc(sortId)}" value="name" checked><span>Name</span></label><label><input type="radio" name="${esc(sortId)}" value="group"><span>Highest first</span></label></fieldset>
+<fieldset class="segmented map-sort"><legend class="sr">Sort the list by</legend><label><input type="radio" name="${esc(sortId)}" value="name" checked><span>Name</span></label><label><input type="radio" name="${esc(sortId)}" value="group"><span>${esc(p.sortLabel ?? "Highest first")}</span></label></fieldset>
 <div class="map-table-wrap"><table class="map-table">
 <caption class="sr">${esc(p.title)}</caption>
 <thead><tr><th scope="col">State</th><th scope="col">${esc(p.valueLabel)}</th>${p.secondary === undefined ? "" : `<th scope="col">${esc(p.secondary.label)}</th>`}<th scope="col">Group</th></tr></thead>
@@ -168,18 +180,19 @@ function listHtml(p: UsMapProps): string {
 /** The map, its legend and the list of the same values. Throws if a state is missing. */
 export function usMap(p: UsMapProps): string {
   checked(p);
+  const groups = p.legend.buckets.length;
   const box = geo.viewBox.join(" ");
   const hatchId = `${p.id}-nodata`;
   const hatch = `url(#${hatchId})`;
   const hasNoData = ALPHABETICAL.some((s) => (p.values[s.fips] as MapValue).bucket === null);
-  const links = ALPHABETICAL.map((s) => stateLink(s, p.values[s.fips] as MapValue, hatch)).join(
-    "\n",
-  );
+  const links = ALPHABETICAL.map((s) =>
+    stateLink(s, p.values[s.fips] as MapValue, hatch, groups),
+  ).join("\n");
   const titleId = `${p.id}-title`;
   const sub = p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}</p>`;
   const summary = `${p.title}. A map of the 50 states and DC; each state is a link. The list below has the same values.`;
   return `<figure class="block map-figure" id="${esc(p.id)}">
-<figcaption class="block-head map-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}</figcaption>
+<figcaption class="block-head map-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}${p.receipt ?? ""}</figcaption>
 <div class="map-frame">
 <svg class="map-svg" viewBox="${box}" role="group" aria-label="${esc(summary)}">
 <defs><pattern id="${esc(hatchId)}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="map-hatch-bg" width="6" height="6"/><line class="map-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>

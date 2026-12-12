@@ -250,3 +250,63 @@
 .tr-corrections {
   margin-top: var(--space-48);
 }
+
+/* Notes quote addresses and long names; a long word wraps rather than widening the page (I6). */
+.tr-item-note,
+.tr-flag {
+  overflow-wrap: anywhere;
+}
+
+.tr-draft {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+
+.tr-draft .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 2px;
+}
+
+/* The method in three lines, right under the intro (review I4). */
+.tr-summary {
+  max-width: var(--measure);
+  margin-bottom: var(--space-24);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+}
+
+.tr-summary ul {
+  display: grid;
+  gap: var(--space-4);
+  padding-left: 1.25rem;
+}
+
+.tr-summary-links {
+  margin-top: var(--space-8);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+
+/* How many of a group's criteria were checked, beside its bar: "2 of 3". */
+.tr-mini-known {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.tr-criteria {
+  padding-left: 1.75rem;
+}
+
+/* Without scores, a category row is its name and how much we checked. */
+@media (min-width: 640px) {
+  .tr-cat--plain {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+}

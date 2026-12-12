@@ -62,3 +62,14 @@ To launch:
 5. Submit `/sitemap.xml` in the search engines' webmaster tools.
 
 `tests/site/seo.test.ts` follows the constant, so it needs no change.
+
+## Publishing transparency scores
+
+Until Isaac approves the transparency criteria, the site publishes the evidence without scores. `PUBLISH_TRANSPARENCY_SCORES = false` in `site/pages/transparency-publish.ts` makes every transparency page, and the transparency card on each state page, show each state's criteria, values, notes, sources and check dates, the criteria list and the method, but no score, rank, band, points or score-colored map. The map shows how many criteria we could check, and states are listed by name. Each page says: "We're publishing the evidence first. Scores will follow once the criteria are final."
+
+To publish scores, once the criteria are approved:
+
+1. Record the approval, with its date, in the decisions log of `docs/PROJECT.md`, and mark `docs/transparency-criteria.md` as approved.
+2. Set `PUBLISH_TRANSPARENCY_SCORES = true` in `site/pages/transparency-publish.ts`.
+3. Change the first test in `tests/transparency/pages.test.ts` ("ships with scores unpublished") to expect `true`. It pins the setting so the switch is never flipped by accident; both settings are rendered and tested either way.
+4. Run `npm test`, `npm run build` and `npm run e2e`, then read `/transparency/`, one state's evidence page and that state's main page: the score, rank, band and ranked table appear, and the draft notice is gone.

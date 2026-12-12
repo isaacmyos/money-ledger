@@ -1,5 +1,6 @@
-// The small transparency block on state and city pages. A state's main page shows its score and
-// links to its evidence; a city page shows one line on its federal single audit.
+// The small transparency block on state and city pages. A state's main page shows its score (once
+// scores are published; until then, how much we checked) and links to its evidence; a city page
+// shows one line on its federal single audit.
 import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
@@ -10,7 +11,7 @@ import type { SiteData } from "./data.ts";
 import { GLOSSARY } from "./labels.ts";
 import { transparencyOf } from "./transparency-data.ts";
 import { statePath } from "./transparency-parts.ts";
-import { bandLabel, rankWords, scoreText, subject } from "./transparency-words.ts";
+import { bandLabel, EVIDENCE_FIRST, rankWords, scoreText, subject } from "./transparency-words.ts";
 
 function stateBlock(data: SiteData, file: PlaceFile): string {
   const t = transparencyOf(data);
@@ -18,8 +19,9 @@ function stateBlock(data: SiteData, file: PlaceFile): string {
   if (t === null || p === undefined || p.score === null) return "";
   const who = subject(file.place.name);
   const capital = who.charAt(0).toUpperCase() + who.slice(1);
-  const line =
-    p.rank === null
+  const line = !t.publishScores
+    ? `We checked what ${who}'s government publishes about its money against 16 criteria and found evidence for ${p.known} of them, each linked to the official page. ${EVIDENCE_FIRST}`
+    : p.rank === null
       ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far. ${bandLabel(p)}; unknowns are left out, not counted against it.`
       : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, t.scores.places)} of ${t.scores.rankedCount}.`;
   return `<div class="block"><h3 class="block-title">Transparency</h3><p>${esc(line)}</p>${linkList(

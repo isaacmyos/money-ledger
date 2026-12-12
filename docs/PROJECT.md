@@ -111,4 +111,4 @@ Effort is split by kind of work:
 | 2026-12-11 | First-principles stack: TypeScript, one data file, no framework |
 | 2026-12-11 | Federal level included; flows between levels are first-class data |
 | 2026-12-11 | Claude GitHub App installed; scheduled work every ~5 hours, auto-publishing checked work |
-| Pending | Name and domain; the 12 transparency criteria; city threshold; new public repo |
+| Pending | Name and domain; the 16 transparency criteria (until approved, the site shows the evidence without scores: `docs/operations.md`); city threshold; new public repo |

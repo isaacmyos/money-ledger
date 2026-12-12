@@ -61,13 +61,17 @@ export function cardsFor(data: SiteData, paths: readonly string[]): Map<string, 
           : `Federal spending per resident, fiscal ${lead.year}. Where public money comes from and where it goes.`,
     },
   };
-  const scored = transparencyOf(data)?.scores.places.length ?? null;
+  const t = transparencyOf(data);
+  const scored = t?.scores.places.length ?? null;
   const transparency: PageCard = {
     key: "transparency",
     card: {
       title: "Transparency",
       figure: scored === null ? null : `${scored} places`,
-      caption: "How well each state publishes its spending, checked against its own records",
+      caption:
+        t?.publishScores === true
+          ? "How well each state publishes its spending, checked against its own records"
+          : "What each state publishes about its money, linked to the official pages",
     },
   };
   const out = new Map<string, PageCard>();

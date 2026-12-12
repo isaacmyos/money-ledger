@@ -1,8 +1,10 @@
 // The transparency pages at phone and desktop widths: they load cleanly under the production
-// Content-Security-Policy, pass axe, fit the screen, and show the values in the data files.
-import { readFileSync } from "node:fs";
+// Content-Security-Policy, pass axe, fit the screen, and show the values in the data files. With
+// scores unpublished (site/pages/transparency-publish.ts), no page shows a score.
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { PUBLISH_TRANSPARENCY_SCORES } from "../site/pages/transparency-publish.ts";
 
 const PAGES = {
   transparency: "/transparency/",
@@ -43,16 +45,47 @@ for (const width of [390, 1280]) {
   });
 }
 
+// Every state's evidence page fits a phone: a long address in a note once pushed one 314 px wide
+// (review I6), and only two pages were checked.
+const STATE_CODES = readdirSync("data/transparency")
+  .filter((f) => /^\d{2}\.json$/.test(f))
+  .map((f) => f.slice(0, 2));
+
+test.describe("every transparency page at 390px", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("fits the screen", async ({ page }) => {
+    await page.goto("/transparency/");
+    const hrefs = await page
+      .locator("#transparency-map a.map-state")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    const paths = ["/transparency/", ...new Set(hrefs)];
+    expect(paths.length).toBe(STATE_CODES.length + 1);
+    const wide: string[] = [];
+    for (const path of paths) {
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      if (overflow > 0) wide.push(`${path} +${overflow}px`);
+    }
+    expect(wide).toEqual([]);
+  });
+});
+
 test.describe("transparency numbers equal the data files", () => {
   const scores = JSON.parse(readFileSync("data/transparency/scores.json", "utf8")) as {
-    places: { fips: string; score: number | null; rank: number | null }[];
+    places: { fips: string; score: number | null; rank: number | null; known: number }[];
   };
   const wa = scores.places.find((p) => p.fips === "53");
 
-  test("Washington's score and rank on its page", async ({ page }) => {
+  test("Washington's page: its score once published, its evidence either way", async ({ page }) => {
     await page.goto("/transparency/wa/");
     const lede = await page.locator(".intro-lede").innerText();
-    expect(lede).toContain(`scores ${String(wa?.score)} of 100`);
+    if (PUBLISH_TRANSPARENCY_SCORES) expect(lede).toContain(`scores ${String(wa?.score)} of 100`);
+    else {
+      expect(lede).toContain(`evidence for ${String(wa?.known)} of the 16 criteria`);
+      await expect(page.locator("main")).not.toContainText(/of 100|ranked/);
+    }
     await expect(page.locator(".tr-item")).toHaveCount(16);
   });
 
@@ -61,7 +94,10 @@ test.describe("transparency numbers equal the data files", () => {
     await expect(
       page.locator('#transparency-map a.map-state[href="/transparency/wa/"]'),
     ).toHaveCount(1);
-    await expect(page.locator(".tr-table tbody tr").first()).toContainText("Washington");
+    // Ranked: Washington first. Unpublished: name order, so Alabama first.
+    await expect(page.locator(".tr-table tbody tr").first()).toContainText(
+      PUBLISH_TRANSPARENCY_SCORES ? "Washington" : "Alabama",
+    );
   });
 
   test("a state page links to its transparency page", async ({ page }) => {

@@ -10,11 +10,14 @@ import { scoreAll } from "../../pipeline/transparency/score.ts";
 import { validateScores, type ScoresFile } from "../../pipeline/transparency/scores-schema.ts";
 import { exists } from "../load.ts";
 import type { SiteData } from "./data.ts";
+import { PUBLISH_TRANSPARENCY_SCORES } from "./transparency-publish.ts";
 
 export interface TransparencyData {
   evidence: ReadonlyMap<string, readonly Evidence[]>;
   scores: ScoresFile;
   fac: FacFile;
+  /** Show scores, ranks and bands; otherwise only the evidence (PUBLISH_TRANSPARENCY_SCORES). */
+  publishScores: boolean;
 }
 
 /** SiteData as the build passes it to pages: with the transparency data when it exists. */
@@ -46,5 +49,5 @@ export async function loadTransparency(DATA: string): Promise<TransparencyData |
     throw new Error(
       "data/transparency/scores.json is out of date with the evidence; run npx tsx pipeline/transparency/score.ts",
     );
-  return { evidence, scores, fac };
+  return { evidence, scores, fac, publishScores: PUBLISH_TRANSPARENCY_SCORES };
 }

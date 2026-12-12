@@ -8,7 +8,6 @@ import {
   type PlaceScore,
 } from "../../pipeline/transparency/scores-schema.ts";
 
-export const CORRECTIONS_URL = "https://github.com/isaacmyos/money-ledger/issues";
 export const NOT_CHECKED = "Couldn't confirm";
 
 /** 1st, 2nd, 3rd, 11th, 22nd. */
@@ -34,8 +33,12 @@ export const bandLabel = (p: PlaceScore): string => {
   return band === undefined ? notRankedLabel(p.known) : band.label;
 };
 
-/** The draft notice shown until the criteria are approved. */
-export const DRAFT_NOTE = "Draft criteria: under review.";
+/** What every page says while scores aren't published (PUBLISH_TRANSPARENCY_SCORES). */
+export const EVIDENCE_FIRST =
+  "We're publishing the evidence first. Scores will follow once the criteria are final.";
+
+/** "16 of 16", "1 of 3". */
+export const ofWords = (known: number, total: number): string => `${known} of ${total}`;
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
@@ -69,7 +72,7 @@ export function pointsWords(points: number | null): string {
 
 /** Where the evidence came from, for the receipt link. */
 export function receiptWords(e: Evidence): string {
-  if (isVolcker(e)) return "Volcker Alliance data, fiscal 2019";
+  if (isVolcker(e)) return "Volcker Alliance data";
   if (e.url.startsWith("https://app.fac.gov/")) return "Federal Audit Clearinghouse record";
   return "Official page";
 }
