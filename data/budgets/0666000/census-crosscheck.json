@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0666000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 5172504768,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Total City expenditures as Table 1 counts them: the five operating fund types (General, Special Revenue, Capital Project, Enterprise and Internal Service Funds) and the year's Capital Improvements Program (CIP) budget. Transfers between funds and internal service charges are counted in the fund that pays and again in the fund that spends; the Water and Sewer utilities and the Airports are included."
+      },
+      "census": {
+        "amount": 5934805000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 0.872,
+      "differences": [
+        "Utilities: the budget includes the Water Utility Operating Fund and the Sewer funds (Enterprise Funds); Census general expenditure leaves water supply out and counts sewerage.",
+        "Transfers between funds and internal service charges: Table 1 counts them in the fund that pays and again in the fund that spends (Internal Service Funds are budgeted on top of the charges to departments); Census counts each dollar once.",
+        "Capital: the budget counts the year's Capital Improvements Program appropriations; Census counts capital outlay spent in the year, including projects funded by bonds and appropriations of earlier years.",
+        "Plan against spending: the budget is set before the year; Census counts what was spent, and departments leave part of their budgets unspent.",
+        "Pensions: the budget counts the City's contribution to the City Employees' Retirement System; the retirement system's own benefit payments (an insurance trust) are outside Census general expenditure."
+      ]
+    }
+  ],
+  "unavailable": null
+}
