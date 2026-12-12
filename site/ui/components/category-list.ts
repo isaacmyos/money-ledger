@@ -6,6 +6,7 @@ import { figure } from "../figure.ts";
 import { esc, heading, pct, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { drawer, drawerLink } from "./drawer.ts";
+import { glossaryTerm } from "./glossary.ts";
 import { splitNotes } from "./split-notes.ts";
 
 export interface CategoryListProps {
@@ -36,13 +37,20 @@ function exactFigure(s: Slice, label: string): string {
   return figure({ display, label, size: "small", receipt: s.receipt });
 }
 
+/** A row's name, with its definition a tap away when it has one. */
+function name(s: Slice): string {
+  return s.definition === undefined
+    ? esc(s.label)
+    : glossaryTerm({ term: s.label, definition: s.definition.text, href: s.definition.href });
+}
+
 export function categoryList(p: CategoryListProps): string {
   const split = splitTop(p.parts);
   const largest = Math.max(split.top[0]?.amount ?? 0, split.restAmount ?? 0);
   const scale = (amount: number) => (largest > 0 ? amount / largest : 0);
   const context = p.context ?? "";
   const row = (s: Slice) => `<li class="cat">
-<span class="cat-name">${esc(s.label)}</span>
+<span class="cat-name">${name(s)}</span>
 <span class="cat-figures">${figure({ display: show({ kind: "value", amount: s.amount }), label: `${s.label}${context}`, size: "small", receipt: s.receipt })}<span class="cat-share">${percent(s.share)}</span></span>
 ${bar(scale(s.amount))}
 </li>`;
@@ -59,7 +67,7 @@ ${bar(scale(split.restAmount))}`;
     const detail = split.rest
       .map(
         (s) =>
-          `<li class="detail-row"><span>${esc(s.label)}</span><span class="detail-figures">${exactFigure(s, `${s.label}${context}`)}<span class="cat-share">${percent(s.share)}</span></span></li>`,
+          `<li class="detail-row"><span>${name(s)}</span><span class="detail-figures">${exactFigure(s, `${s.label}${context}`)}<span class="cat-share">${percent(s.share)}</span></span></li>`,
       )
       .join("");
     restDrawer = drawer({

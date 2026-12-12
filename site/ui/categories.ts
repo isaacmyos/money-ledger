@@ -11,6 +11,13 @@ export interface Part {
   catchAll?: boolean;
   /** Trusted HTML from receiptBody(): where this part's figure comes from. */
   receipt?: string | undefined;
+  /** A definition for the label, opened on tap like a glossary term. */
+  definition?: Definition | undefined;
+}
+
+export interface Definition {
+  text: string;
+  href: string;
 }
 
 export interface Slice {
@@ -19,6 +26,7 @@ export interface Slice {
   /** Fraction of the reported total. */
   share: number;
   receipt?: string | undefined;
+  definition?: Definition | undefined;
 }
 
 export interface Split {
@@ -65,6 +73,7 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
       share: 0,
       catchAll: part.catchAll === true,
       receipt: part.receipt,
+      definition: part.definition,
     });
   }
   const total = reported.reduce((sum, s) => sum + s.amount, 0);
@@ -80,8 +89,13 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
     top = [...top, ...rest];
     rest = [];
   }
-  const strip = ({ label, amount, share, receipt }: Slice): Slice =>
-    receipt === undefined ? { label, amount, share } : { label, amount, share, receipt };
+  const strip = ({ label, amount, share, receipt, definition }: Slice): Slice => ({
+    label,
+    amount,
+    share,
+    ...(receipt === undefined ? {} : { receipt }),
+    ...(definition === undefined ? {} : { definition }),
+  });
   const restAmount = rest.length === 0 ? null : rest.reduce((sum, s) => sum + s.amount, 0);
   return {
     top: top.map(strip),

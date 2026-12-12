@@ -137,6 +137,7 @@ function revenueParts(c: Context, record: FinanceRecord): Part[] {
     (s) => ({
       label: revenueLabel(s, c.file.place.kind).list,
       amount: record.revenue.bySource[s],
+      ...(s === "federal_aid" ? { definition: FEDERAL_AID_DEFINITION } : {}),
       catchAll: CATCH_ALL.has(s),
       receipt: receiptRows(c.data, record, `revenue.bySource.${s}`),
     }),
@@ -336,13 +337,13 @@ function categories(c: Context): string {
     drawerId: "spending-rest",
     context: `, ${c.fy}`,
   });
-  const raise = categoryList({
+  const raise = `${categoryList({
     title: "Where the money comes from",
     description: `${capital(c.fy)} revenue by source.`,
     parts: revenueParts(c, c.latest),
     drawerId: "revenue-rest",
     context: `, ${c.fy}`,
-  });
+  })}${federalAidPointer(c)}`;
   return section({
     id: "categories",
     title: "By category",
@@ -350,6 +351,23 @@ function categories(c: Context): string {
       "The six biggest categories, then everything else. Tap a number for its exact value and source.",
     body: columns(spend, raise),
   });
+}
+
+const FEDERAL_AID_DEFINITION = {
+  text: GLOSSARY["federal-aid-paid-directly"]!.definition,
+  href: "/glossary/#federal-aid-paid-directly",
+};
+
+/**
+ * Census's direct federal aid is a real zero for some cities that still get federal awards: money
+ * routed through the state counts as state aid. Point to the awards rather than leave "none".
+ */
+function federalAidPointer(c: Context): string {
+  const aid = c.latest.revenue.bySource.federal_aid;
+  const flows = c.data.flows.byPlace.get(c.file.place.id) as (CityFlows & object) | undefined;
+  if (aid.kind !== "value" || aid.amount !== 0 || (flows?.headline ?? 0) <= 0) return "";
+  const year = (flows as FlowsPlaceFile).fiscalYear;
+  return `<p class="block-note">${icon("info", "icon")}<span>Census records no ${term("federal-aid-paid-directly")} to ${esc(c.who)} in ${esc(c.fy)}, but USAspending shows federal awards to the city government in federal fiscal ${year}: see <a href="#federal-money">Federal money</a> below.</span></p>`;
 }
 
 function capital(text: string): string {

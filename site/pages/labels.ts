@@ -45,7 +45,7 @@ export const REVENUE_LABELS: Record<RevenueSource, Label> = {
   individual_income_tax: l("Individual income taxes", "income taxes"),
   corporate_income_tax: l("Corporate income taxes", "corporate income taxes"),
   other_taxes: l("Other taxes: fuel, tobacco, licenses and more", "other taxes"),
-  federal_aid: l("Federal aid", "federal aid"),
+  federal_aid: l("Federal aid paid directly", "federal aid"),
   state_aid: l("Aid from the state", "aid from the state"),
   local_aid: l("Payments from local governments", "payments from local governments"),
   charges_fees: l("Charges and fees: tuition, tolls and more", "charges and fees"),
@@ -156,6 +156,11 @@ export const SERVICE_LABELS: Record<Service, string> = {
 
 /** Short definitions for terms readers may not know; the glossary page lists them all. */
 export const GLOSSARY: Record<string, { term: string; definition: string }> = {
+  "federal-aid-paid-directly": {
+    term: "federal aid paid directly",
+    definition:
+      "Federal money paid straight to the government shown. When federal money reaches a city or other local government through the state, such as most highway, Medicaid and school money, Census counts it as aid from the state instead, so a city can show none here and still receive federal money.",
+  },
   "general-spending": {
     term: "general spending",
     definition:

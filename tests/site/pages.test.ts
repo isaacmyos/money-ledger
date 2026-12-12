@@ -189,6 +189,28 @@ describe("city pages (review M4)", () => {
   });
 });
 
+describe("federal aid paid directly (lead, after review I5)", () => {
+  it("names the Census line for what it is, with the pass-through explained on tap", () => {
+    for (const path of ["mn", "mn/state-and-local", "ne/omaha"]) {
+      expect(text(page(path)), path).toContain("Federal aid paid directly");
+      expect(page(path), path).toContain('href="/glossary/#federal-aid-paid-directly"');
+    }
+    expect(text(page("glossary"))).toContain("Census counts it as aid from the state instead");
+  });
+
+  it("points to the federal awards where Census's zero meets awards to the city government", () => {
+    for (const slug of ["ne/omaha", "ks/wichita", "al/huntsville", "de/wilmington"]) {
+      const t = text(page(slug)).replace(/\u00a0/g, " ");
+      expect(t, slug).toMatch(
+        /Census records no\s+federal aid paid directly[\s\S]*?but USAspending shows federal awards to the city government in federal fiscal 2025: see\s+Federal money\s+below\./,
+      );
+    }
+    // Minneapolis has direct federal aid, and Mesa's is not reported rather than zero.
+    for (const slug of ["mn/minneapolis", "az/mesa"])
+      expect(text(page(slug)), slug).not.toContain("Census records no federal aid");
+  });
+});
+
 describe("debt", () => {
   it("says city debt includes utility debt, which spending leaves out (review I4)", () => {
     for (const f of data.places.filter((p) => p.place.kind === "city")) {
