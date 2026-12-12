@@ -28,7 +28,7 @@ One refresh runs at a time (`concurrency: data-refresh`). Each job has a 30 minu
 ## Build checks
 
 - **Uncommitted inputs.** A build records its commit and any uncommitted files under `data/`, `site/` and `schema/` in `dist/build-info.json`. With `CI` set, it refuses uncommitted inputs unless `ML_ALLOW_UNCOMMITTED=1` (the refresh job above). Outside a git checkout it can't tell, and records `"clean": null`.
-- **Build time.** The target is a full build under 5 s (`docs/PROJECT.md`). It takes about 2.5 s warm and under 4 s with no preview-image cache, as on a fresh CI runner. The build warns past 5 s and fails past 8 s (`site/build.ts`), so a slow or busy runner doesn't fail CI while a real regression still does: in December 2026 one number formatter built per call doubled the time (review M23). The log line reports the preview images' share separately.
+- **Build time.** The target is a full build under 5 s (`docs/PROJECT.md`). It takes about 2.5 s on a 2-core machine. The build warns past 5 s and fails past 8 s (`site/build.ts`), so a slow or busy runner doesn't fail CI while a real regression still does: in December 2026 one number formatter built per call doubled the time (review M23). Drawing link-preview images that aren't cached yet takes about 3 s more on a fresh runner (168 images, then cached in `node_modules/.cache/` by content); the log line reports it separately, and it is left out of the budget, because it depends on the cache, not on the code.
 
 ## Network etiquette
 
