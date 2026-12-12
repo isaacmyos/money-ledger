@@ -39,7 +39,7 @@ Each finding also names the **compliance requirements** involved. These come fro
 - **Major programs, by sample.** Auditors test the largest programs and those they judge riskier, and within them they test samples. A program with no finding was not necessarily tested, and a finding in a sample is not a full count of errors.
 - **Federal-award findings only.** FAC's findings data holds the findings on federal programs. Findings on the financial statements, which appear in the report's Part II, are in the PDF but not in this dataset.
 - **Counts are not comparable as scores.** Larger governments run hundreds of programs and get audited more deeply. Auditors also differ in how they split or combine issues: some write one finding per program, others one finding across many programs. Use the counts to see what an audit reported, not to rank places.
-- **Mixed years.** "Audit year" is FAC's label. Fiscal years end on different dates: June 30 for most states, September 30 for some, and various dates for cities. Montana audits two fiscal years at once, so each of its audits covers 24 months and more findings.
+- **Mixed years.** "Audit year" is FAC's label. Fiscal years end on different dates: June 30 for most states, September 30 for some, and various dates for cities. Montana audits two fiscal years at once, so each of its audits covers 24 months and more findings. Its 2025 audit (July 1, 2023 to June 30, 2025) reports 110 findings, 78 of them material weaknesses. Montana's file carries a `note` saying so; `run.ts` writes it for any place with an audit that covers more than one fiscal year, and Montana is the only one. The site shows a place's `note` only when the place has no audits, so showing Montana's note needs a site change.
 - **Coverage gaps:**
   - New Mexico files separate single audits for each state agency rather than a statewide one, so it has no audits in this dataset. Its file says so.
   - Anchorage, Jackson (Mississippi) and North Dakota have only one audit in the window, which covers audit years 2023 to 2025.
@@ -63,24 +63,23 @@ The excerpt is the first 300 characters of the official finding text, with white
 
 ## How the summaries are made
 
-Each finding has a summary of one or two sentences and at most 40 words. The summaries were written by an AI model (Claude) from the official finding text and are marked `summaryBy: "ai"`. The site labels them as AI-written plain-English summaries, and the official report is always the receipt.
+Each finding has a summary of at most 35 words taken from the auditor's own **condition statement**: what happened, in which program, and the amount if the auditor gave one. The first summaries were written by an AI model and grouped similar findings; an independent check found 16% of them wrong (see `docs/findings-verification.md`), so all 3,234 were replaced in December 2026 by the extractive method below. The schema still marks them `summaryBy: "ai"`, because that literal is fixed in `schema/findings.ts`; they are now chosen and trimmed by a script, not written by a model. The official report is always the receipt.
 
-The work was done in bulk, with a script handling the extraction (`batches.ts` and `extract.ts`):
+`pipeline/findings/condition.ts` does the work and `resummarize.ts` runs it over every finding:
 
-1. **Extract.** The script takes each finding's title, when the auditor gave one, and the first sentence of its "Condition" section that states an observation. If there is no Condition section, it takes the first prose paragraph.
-2. **Group.** Findings in the same place with the same programs and compliance requirements, and with nearly identical wording, are grouped. This mostly pairs a repeat finding with the prior-year finding it cites. The 3,234 findings formed 2,824 groups.
-3. **Summarize.** The model wrote one summary per group from these compact lines, in batches of 150. Where the extracted line did not say what happened, it read a longer part of the text.
-4. **Import.** The summaries are stored in `pipeline/findings/summaries.json`, keyed by report and reference number. The build fails if any finding lacks one.
+1. **Find the condition.** The script finds the condition heading in its many forms ("Condition:", "Condition Found:", "Condition and Context", "Description of Condition", Colorado's "What problem did the audit work identify?", Virginia's header block). Where there is none, it uses the first statement after the header fields.
+2. **Pick the statement.** It takes the condition's first sentence when that sentence says what went wrong. Otherwise it takes the first later sentence that does, preferring a list's introduction with its first item, then a "However, ..." sentence, then a negative or problem sentence, then a sample result ("3 of 40 ..."). It skips sentences that state the rule, the method, background, a cause, an effect, a clean result or a prior year's finding. A sentence from later in the condition must state the problem outright, and a present-tense one must state a gap in controls.
+3. **Rewrite lightly.** "We" becomes "auditors", aliases and citations in parentheses are dropped, and acronyms the auditor defined are spelled out when they fit. Nothing is added except a program label ("TANF: ...") when the sentence does not name the program.
+4. **Fit to 35 words.** Optional clauses go first ("During our testing, ..."); if it is still too long, the sentence is cut and ends with "…". A cut never drops a count or amount that limits the scope ("For 1 of 30 ...") and never stops before the problem is stated. About 870 summaries carry the "…" mark.
+5. **Fall back rather than guess.** When no sentence states the problem in a form that fits, the summary names the program and compliance requirement and says the condition could not be summarized reliably, pointing to the report (84 findings). Conditions given only as a table get a similar notice (8). Confidential findings (20) and findings reported in a separate report (7) say so.
 
 Rules the summaries follow:
 
-- **Say what the auditor said happened, and in which program.** Most begin "Auditors found…".
-- **Use neutral words.** No adjectives such as "failed" unless the auditor used them, no speculation about causes or intent, and no named individuals.
-- **Keep figures from the text.** Numbers such as "3 of 60 cases" or dollar amounts are copied from the finding text.
-- **Generic summaries.** For 43 findings the extracted text did not state the condition clearly. Their summary names the program and requirement and says "the full report gives the details".
-- **Confidential findings.** Where the auditor withheld details as confidential (some Maine findings), the summary says so.
+- **Only the auditor's words.** No causes or effects unless the auditor stated them as fact in the condition, and no judgmental words the auditor did not use.
+- **Keep figures from the text.** Every number in a summary appears in the finding text; a test checks this.
+- **No named individuals.** Sentences that name a person from the report's contact fields, or use a title such as "Mr." or "Dr.", are not used.
 
-Tests in `tests/findings/` check the word and sentence limits and a list of loaded words. They also check that every finding has exactly one summary.
+Tests in `tests/findings/` check that every summary is non-empty and at most 40 words, has at most two sentences, names no individual (against the auditee and auditor contact names when the FAC cache is present, and title patterns), uses no loaded words, uses "fail" only where the auditor did, and takes every number from the auditor's text. They also check that every finding has exactly one summary and that Montana carries its two-year note.
 
 ## Refreshing
 
@@ -92,9 +91,4 @@ NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/run.ts
 
 It uses the cache when the request URLs are unchanged. When new audits are added, the request URLs change and four new reads are made; the public DEMO_KEY allows about 10 requests an hour.
 
-To summarize only the new findings:
-
-1. Run `npx tsx pipeline/findings/batches.ts write`. It queues only findings that have no summary.
-2. Write their summaries into `/tmp/findings-work/out/`.
-3. Run `npx tsx pipeline/findings/batches.ts import`.
-4. Rerun `run.ts`.
+To summarize new findings, run `npx tsx pipeline/findings/resummarize.ts` (it rewrites `summaries.json` for every finding from the cached text), then rerun `run.ts`. Add `--dump <file>` to get a TSV of each summary with the sentence tier it came from, for review. To re-check accuracy, draw a new sample with `pipeline/findings/verify.ts` as described in `docs/findings-verification.md`.

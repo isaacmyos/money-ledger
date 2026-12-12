@@ -75,6 +75,40 @@ function toFinding(f: JoinedFinding, summary: string | undefined): Finding {
   };
 }
 
+const longDate = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+/** Months an audit covers, from its fiscal-year start and end dates. */
+const monthsCovered = (a: Audit): number => {
+  const [s, e] = [new Date(a.fiscalYearStart), new Date(a.fiscalYearEnd)];
+  return Math.round((e.getTime() - s.getTime()) / (30.44 * 24 * 3600 * 1000));
+};
+
+/**
+ * A note for a place whose audits cover more than one fiscal year (Montana audits two years at
+ * once), so its counts are not read as one year's.
+ */
+export function periodNote(name: string, audits: Audit[]): string | null {
+  const long = audits.filter((a) => monthsCovered(a) > 13);
+  if (long.length === 0) return null;
+  const [latest, ...rest] = long;
+  const months = monthsCovered(latest!);
+  const c = latest!.counts;
+  const head = `${name}'s single audit${long.length > 1 ? "s each cover" : " covers"} two fiscal years. The ${latest!.auditYear} audit covers ${longDate(latest!.fiscalYearStart)} to ${longDate(latest!.fiscalYearEnd)} and reports ${c.findings} findings, ${c.materialWeaknesses} of them material weaknesses`;
+  const prev = rest
+    .map(
+      (a) =>
+        `; the ${a.auditYear} audit covers ${longDate(a.fiscalYearStart)} to ${longDate(a.fiscalYearEnd)}`,
+    )
+    .join("");
+  return `${head}${prev}. These counts are for ${months} months, so they are not comparable with one-year audits.`;
+}
+
 export function countsOf(findings: Finding[]): AuditCounts {
   const n = (p: (f: Finding) => boolean): number => findings.filter(p).length;
   const qc = n((f) => f.types.questionedCosts);
@@ -131,7 +165,7 @@ async function main(): Promise<void> {
         name: p.name,
         state: p.state,
         sourceIds,
-        note: p.missingNote,
+        note: p.missingNote ?? periodNote(p.name, audits),
         audits,
       },
       p.placeId,
