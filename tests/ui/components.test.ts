@@ -17,6 +17,7 @@ import {
   emptyState,
   errorState,
   glossaryTerm,
+  goDeeper,
   loading,
   missingData,
   NAV,
@@ -206,6 +207,21 @@ describe("trend chart value labels", () => {
     expect(gutterClass(["$0", "$80B"])).toBe("chart--gutter-s");
     expect(gutterClass(["$0", "$15,000"])).toBe("chart--gutter-m");
     expect(gutterClass(["-$150,000"])).toBe("chart--gutter-l");
+  });
+});
+
+describe("go deeper card", () => {
+  it("is one link with the site's name and a line on what is there, escaped", () => {
+    const html = goDeeper({
+      name: "A <b> site",
+      href: "https://x.example/?a=1&b=2",
+      line: "More & more.",
+    });
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain('href="https://x.example/?a=1&amp;b=2"');
+    expect(html).toContain("A &lt;b&gt; site");
+    expect(html).toContain("More &amp; more.");
+    expect(html).toContain('aria-label="Go deeper"');
   });
 });
 

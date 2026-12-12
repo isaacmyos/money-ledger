@@ -411,4 +411,22 @@ describe("design review, December 2026", () => {
     expect(long.length).toBeLessThan(charts.length);
     expect(html).not.toMatch(/<p class="block-sub">[^<]*other eleven months/);
   });
+
+  it("shows a Go deeper card only where a sister site exists", async () => {
+    const { DEEP_LINKS } = await import("../../site/pages/deep-links.ts");
+    for (const [path, href] of [
+      ["mn", "https://minnesota-money-ledger.vercel.app/"],
+      ["mn/state-and-local", "https://minnesota-money-ledger.vercel.app/"],
+      ["mn/minneapolis", "https://minneapolis-money-ledger.vercel.app/"],
+    ] as const) {
+      expect(page(path), path).toContain(`<a class="go-deeper-link" href="${href}">`);
+    }
+    expect(page("wi")).not.toContain("go-deeper");
+    // Every entry points at a real place.
+    for (const id of Object.keys(DEEP_LINKS))
+      expect(
+        data.places.some((p) => p.place.id === id),
+        id,
+      ).toBe(true);
+  });
 });

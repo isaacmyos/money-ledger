@@ -19,6 +19,7 @@ import { answerHeader } from "../ui/components/answer-header.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
 import { page } from "../ui/components/frame.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
+import { goDeeper } from "../ui/components/go-deeper.ts";
 import { columns, linkList, scopeSwitch, section } from "../ui/components/layout.ts";
 import { notApplicable } from "../ui/components/notices.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
@@ -55,6 +56,7 @@ import {
   SPENDING_LABELS,
 } from "./labels.ts";
 import { realChange, trendPair } from "./inflation.ts";
+import { deepLinkFor } from "./deep-links.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 import { transparencyBlock } from "./transparency-card.ts";
@@ -328,7 +330,11 @@ function firstScreen(c: Context): string {
           level: 2,
         })
       : "";
-  return `<div class="first"><div class="first-main">${header}${switcher(c)}</div><div class="first-aside">${hundreds(c)}</div></div>${chart}`;
+  // A sister site with more on this place, right after the answer: found by anyone who wants
+  // more, and out of the way of anyone who doesn't.
+  const deep = deepLinkFor(c.file.place.id);
+  const deeper = deep === undefined ? "" : goDeeper({ ...deep, level: 2 });
+  return `<div class="first"><div class="first-main">${header}${switcher(c)}</div><div class="first-aside">${hundreds(c)}</div></div>${chart}${deeper}`;
 }
 
 function categories(c: Context): string {
