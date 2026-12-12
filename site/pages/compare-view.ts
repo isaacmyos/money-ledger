@@ -82,10 +82,14 @@ const SCOPE_NOTE: Record<CompareScope, string> = {
   state_government: "The state government alone, including the aid it sends to local governments.",
 };
 
+/** DC is a city and a state-equivalent at once, so set beside states it is a different kind of place. */
+const DC_NOTE =
+  "The District of Columbia is one government serving a single city, with no state government and no rural areas. It runs services that states and their cities and counties split elsewhere, and a city's costs are higher than a whole state's, so it is a different kind of place from the states beside it.";
+
 /** Why some states look high: shown under every comparison. */
 const NOTE: Record<CompareScope, string> = {
   state_and_local:
-    "State and local governments together, so it doesn't matter which level runs a service. Spending still reflects different costs, needs and choices: wages and prices, how many children or older residents a state has, its climate and geography.",
+    "State and local governments together, so the split between state and local governments doesn't change the totals (utilities and transit are left out for everyone). Spending still reflects different costs, needs and choices: wages and prices, how many children or older residents a state has, its climate and geography.",
   state_government:
     "State governments only. A state that pays for services that cities, counties or school districts pay for elsewhere will look higher here, and its local governments lower. The state-and-local view counts every level together.",
 };
@@ -261,6 +265,7 @@ ${leftOut}
 </section>
 ${debt}
 <p class="block-note">${icon("info", "icon")}<span>${esc(NOTE[pick.scope])} We show the records side by side; we don't grade them.</span></p>
+${places.some((p) => p.slug === "dc") ? `<p class="block-note">${icon("info", "icon")}<span>${esc(DC_NOTE)}</span></p>` : ""}
 <div class="row">${sourceChips}</div>
 </div>`;
 }

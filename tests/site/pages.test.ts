@@ -245,6 +245,14 @@ describe("compare", () => {
     expect(text(render(fixture({ year: 2023 })))).toContain("No year in common");
   });
 
+  it("doesn't overstate the state-and-local basis, and notes DC beside states (review M9)", () => {
+    const pair = text(page("compare/dc-md"));
+    expect(pair).not.toContain("it doesn't matter which level runs a service");
+    expect(pair).toContain("utilities and transit are left out for everyone");
+    expect(pair).toContain("The District of Columbia is one government serving a single city");
+    expect(text(page("compare/ia-mn"))).not.toContain("The District of Columbia is one government");
+  });
+
   it("ignores unknown states in the query", () => {
     const d = fixture({});
     expect(parsePick("?s=aa&s=zz&s=AA", d).slugs).toEqual(["aa"]);
