@@ -1,0 +1,223 @@
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import type { Amount, FinanceRecord, PlaceFile } from "../../schema/types.ts";
+import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
+import { validateIndex } from "../../schema/validate.ts";
+import { loadSiteData } from "../../site/load.ts";
+import { buckets } from "../../site/pages/buckets.ts";
+import type { CompareData, CompareYear } from "../../site/pages/compare-data.ts";
+import { parsePick, renderComparison } from "../../site/pages/compare-view.ts";
+import { resolveReceipt, type SiteData } from "../../site/pages/data.ts";
+import { deriveIndex } from "../../site/pages/index-data.ts";
+import { renderPlace, renderScope, scopesOf } from "../../site/pages/place.ts";
+import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
+import { money } from "../../site/ui/format.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+let data: SiteData;
+let pages: RenderedPage[];
+
+beforeAll(async () => {
+  data = await loadSiteData(join(ROOT, "data"));
+  pages = renderSite(data, deriveIndex(data.places));
+});
+
+const page = (path: string): string => {
+  const found = pages.find((p) => p.path === path);
+  if (found === undefined) throw new Error(`No page at /${path}/`);
+  return found.html;
+};
+
+/** Visible text, without tags or SVG geometry. */
+const text = (html: string): string =>
+  html
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'");
+
+/** Any rendered dollar zero: "$0", "$0.00", "$0B"... but not "$0.42". */
+const DOLLAR_ZERO = /\$0(?![.,]?\d)/;
+
+describe("every page", () => {
+  it("has one h1, no inline styles or scripts, and no broken values", () => {
+    for (const p of pages) {
+      expect(p.html.match(/<h1[\s>]/g)?.length, `/${p.path}/`).toBe(1);
+      expect(p.html, `/${p.path}/`).not.toMatch(/\sstyle=|<script>|<script\s(?![^>]*src=)/);
+      expect(text(p.html), `/${p.path}/`).not.toMatch(/\bNaN\b|\bundefined\b|\bnull\b|Infinity/);
+    }
+  });
+
+  it("has a page for every state, scope, city and the main sections", () => {
+    const paths = new Set(pages.map((p) => p.path));
+    for (const f of data.places.filter((p) => p.place.kind !== "federal"))
+      expect(paths.has(f.place.slug), f.place.slug).toBe(true);
+    for (const path of ["", "places", "federal", "compare", "methods", "corrections", "glossary"])
+      expect(paths.has(path), path).toBe(true);
+  });
+});
+
+describe("Minnesota's page", () => {
+  const mn = () => data.places.find((p) => p.place.slug === "mn") as PlaceFile;
+  const latest = (scope: FinanceRecord["scope"]) =>
+    mn()
+      .records.filter((r) => r.scope === scope)
+      .sort((a, b) => b.fiscalYear - a.fiscalYear)[0] as FinanceRecord;
+
+  it("shows the totals and every category from the data file", () => {
+    for (const [path, scope] of [
+      ["mn", "state_government"],
+      ["mn/state-and-local", "state_and_local"],
+    ] as const) {
+      const html = page(path);
+      const r = latest(scope);
+      const exact = (a: Amount) => (a.kind === "value" ? money(a.amount, { style: "exact" }) : "");
+      expect(html).toContain(exact(r.spending.total));
+      expect(html).toContain(exact(r.revenue.total));
+      expect(html).toContain(exact(r.debtOutstanding));
+      for (const f of SPENDING_FUNCTIONS) {
+        const a = r.spending.byFunction[f];
+        if (a.kind === "value" && a.amount > 0) expect(html, f).toContain(exact(a));
+      }
+      for (const s of REVENUE_SOURCES) {
+        const a = r.revenue.bySource[s];
+        if (a.kind === "value" && a.amount > 0) expect(html, s).toContain(exact(a));
+      }
+      const people = mn().place.population[String(r.fiscalYear)] as number;
+      const each = (r.spending.total as { amount: number }).amount / people;
+      expect(html).toContain(`>${money(each)}<`);
+    }
+  });
+
+  it("links the two scopes to each other and to its cities", () => {
+    expect(page("mn")).toContain('href="/mn/state-and-local/"');
+    expect(page("mn/state-and-local")).toContain('href="/mn/">State government');
+    expect(page("mn")).toContain('href="/mn/minneapolis/"');
+  });
+});
+
+describe("missing is never zero", () => {
+  it("DC has one page, for state and local, since it has no state government", () => {
+    const dc = data.places.find((p) => p.place.slug === "dc") as PlaceFile;
+    expect(scopesOf(dc)).toEqual(["state_and_local"]);
+    expect(renderPlace(data, dc).map((p) => p.path)).toEqual(["dc"]);
+  });
+
+  it("an unreported year says so instead of showing $0", () => {
+    const mn = data.places.find((p) => p.place.slug === "mn") as PlaceFile;
+    const blank = (r: FinanceRecord): FinanceRecord => {
+      const nr: Amount = { kind: "not_reported" };
+      return {
+        ...r,
+        revenue: {
+          total: nr,
+          bySource: Object.fromEntries(
+            REVENUE_SOURCES.map((k) => [k, nr]),
+          ) as FinanceRecord["revenue"]["bySource"],
+        },
+        spending: {
+          total: nr,
+          byFunction: Object.fromEntries(
+            SPENDING_FUNCTIONS.map((k) => [k, nr]),
+          ) as FinanceRecord["spending"]["byFunction"],
+        },
+        debtOutstanding: nr,
+      };
+    };
+    const records = mn.records.filter(
+      (r) => r.scope === "state_government" && r.fiscalYear >= 2023,
+    );
+    const file: PlaceFile = {
+      ...mn,
+      place: { ...mn.place, id: "99", slug: "zz" },
+      records: records.map((r) => (r.fiscalYear === 2024 ? blank(r) : r)),
+    };
+    const html = renderScope(data, file, "state_government");
+    expect(text(html)).toContain("Not reported");
+    expect(text(html)).not.toMatch(DOLLAR_ZERO);
+  });
+});
+
+describe("receipts", () => {
+  it("take items and note from the mapping table, and add the record's own note", () => {
+    const table = data.mappings.get("census-general");
+    const field = Object.keys(table ?? {})[0] as string;
+    const sourceId = [...data.sources.keys()][0] as string;
+    const r = resolveReceipt(data, field, {
+      sourceId,
+      items: [],
+      mapping: "census-general",
+      note: "Revised.",
+    });
+    expect(r?.ref.items).toEqual(table?.[field]?.items);
+    expect(r?.ref.note?.endsWith("Revised.")).toBe(true);
+  });
+});
+
+describe("the derived index", () => {
+  it("validates, lists every place once, federal first", () => {
+    const index = validateIndex(deriveIndex(data.places));
+    expect(index).toHaveLength(data.places.length);
+    expect(index[0]?.kind).toBe("federal");
+    expect(new Set(index.map((e) => e.id)).size).toBe(index.length);
+  });
+});
+
+describe("compare", () => {
+  const year = (over: Partial<CompareYear>): CompareYear => ({
+    year: 2024,
+    label: "fiscal 2024",
+    population: 1000,
+    total: 10_000_000,
+    functions: Object.fromEntries(
+      SPENDING_FUNCTIONS.map((f) => [f, 100_000]),
+    ) as CompareYear["functions"],
+    debt: 5_000_000,
+    debtKind: "gross_outstanding",
+    totalSource: null,
+    functionSource: null,
+    populationSource: null,
+    ...over,
+  });
+  const fixture = (b: Partial<CompareYear>): CompareData => ({
+    places: [
+      { slug: "aa", name: "Alpha", scopes: { state_and_local: [year({})] } },
+      { slug: "bb", name: "Beta", scopes: { state_and_local: [year(b)] } },
+    ],
+    sources: {},
+  });
+  const render = (d: CompareData) =>
+    renderComparison(d, parsePick("?s=aa&s=bb", d), { scopeHref: () => "/compare/" });
+
+  it("leaves out, by name, a function that doesn't apply to one place", () => {
+    const html = render(fixture({ functions: { ...year({}).functions, fire: "na" } }));
+    expect(text(html)).toMatch(/Not compared.*Fire protection/);
+    expect(html).not.toContain(">Fire protection</h3>");
+  });
+
+  it("compares debt only when both are the same kind of debt", () => {
+    expect(render(fixture({}))).toContain("Debt per resident");
+    expect(render(fixture({ debtKind: "held_by_public" }))).not.toContain("Debt per resident");
+  });
+
+  it("refuses different years", () => {
+    expect(text(render(fixture({ year: 2023 })))).toContain("No year in common");
+  });
+
+  it("ignores unknown states in the query", () => {
+    const d = fixture({});
+    expect(parsePick("?s=aa&s=zz&s=AA", d).slugs).toEqual(["aa"]);
+  });
+});
+
+describe("map groups", () => {
+  it("use round breaks, cover every value and read in plain words", () => {
+    const values = [5100, 6400, 7900, 8800, 9100, 9900, 10400, 12500, 14000, 30000];
+    const b = buckets(values, 5);
+    expect(b.labels.length).toBe(b.breaks.length + 1);
+    expect(b.breaks.every((x) => x % 100 === 0)).toBe(true);
+    expect(b.labels[0]).toMatch(/^Under \$/);
+    expect(b.labels.at(-1)).toMatch(/or more$/);
+    for (const v of values) expect(b.of(v)).toBeLessThan(b.labels.length);
+  });
+});
