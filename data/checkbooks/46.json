@@ -1,0 +1,2214 @@
+{
+  "schemaVersion": 1,
+  "placeId": "46",
+  "state": "SD",
+  "name": "South Dakota",
+  "fiscalYearStartMonth": 7,
+  "basis": "Payments in BFM's checkbook-level detail files linked from Open SD (https://open.sd.gov/vendor.aspx), FY2025-FY2026, summed by agency code, payee and month of payment from the cached files.",
+  "coverage": {
+    "firstYear": 2025,
+    "lastYear": 2026,
+    "latestCompleteYear": 2026,
+    "missingYears": [
+      {
+        "fiscalYear": 2015,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2016,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2017,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2018,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2019,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2020,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2021,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2022,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2023,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      },
+      {
+        "fiscalYear": 2024,
+        "reason": "Open SD publishes checkbook-level detail only for the current fiscal year and the two before it (FY2025-FY2027 on 2026-12-12), and the interactive Open Checkbook only FY2026 and FY2027; earlier years are not published as payment records. (Open SD's vendor pages list one vendor's invoices at a time, which is not a source for a whole year.)"
+      }
+    ],
+    "sourceTotal": {
+      "kind": "none",
+      "reason": "BFM publishes no total beside the detail files that covers the same lines: the Open Checkbook app's total is on a different basis (accounting period, accounting lines; $1.9 million below the FY2026 file and recorded as a cross-check), and the Vendor Payments listing (VendorPmts.csv, described as the current vendor database) has yearly columns that sum to less than the detail files. Yearly totals are checked by hand in tests/checkbooks/sd.test.ts."
+    },
+    "scope": {
+      "includes": [
+        "Every payment in BFM's checkbook-level detail files for FY2025 and FY2026: payments to registered vendors from the state's central accounts payable system, by 32-33 agency codes a year, from the Department of Transportation to the State Auditor.",
+        "Payments to cities, counties, school districts and other public bodies made through accounts payable, such as the Department of Revenue's payments to cities and the Department of Education's payments to school districts.",
+        "Credits recorded as negative amounts, as published."
+      ],
+      "excludes": [
+        "Expenditures outside the vendor checkbook: Open SD says the amounts are 82.5% of all contract and non-contract expenditures.",
+        "Agencies that keep their own financial systems, which Open SD lists as excluded: the SD Housing Development Authority, SD Science and Technology Authority, SD Energy Infrastructure Authority, SD Ellsworth Development Authority, and the Board of Regents and the university system.",
+        "State payroll: employees' pay is not a vendor payment (Open SD lists salaries separately).",
+        "Most Medicaid spending and pension benefits: the Department of Social Services' payments in the files are $0.23-0.25 billion a year, and the South Dakota Retirement System's $2.4-3.0 million (its own suppliers, not benefits to retirees).",
+        "Fiscal years before FY2025, which Open SD does not publish as payment records, and FY2027, which is in progress.",
+        "What was bought (categories): the files have no account or expense code.",
+        "Names of people: payees whose names read as a person's are counted together as payments to individuals."
+      ]
+    },
+    "censusRatioBand": {
+      "min": 0.35,
+      "max": 0.75,
+      "justification": "Expected, not yet observed: Census state general expenditure ends at FY2024 and the checkbook detail starts at FY2025, so no year can be compared yet. The band is 0.35-0.75 because the checkbook holds only payments to registered vendors through the state's accounts payable system, which Open SD says are 82.5% of all contract and non-contract expenditures. Census state general expenditure also counts state payroll, the Board of Regents' universities and the authorities Open SD excludes (they keep their own financial systems), most of Medicaid (the Department of Social Services' payments in the checkbook are $0.23-0.25 billion a year, against $2.74 billion of health, human and social services expenditures in the FY2025 ACFR), pension benefits and debt interest. In the ACFR's ten-year schedule, governmental funds expenditures were 0.87-0.90 of Census general expenditure in FY2022-FY2024, and this checkbook was 0.61 of the FY2025 ACFR figure, so the expected ratio is about 0.5-0.6. Against the ACFR: FY2025 0.61. This is the band set in pipeline/checkbooks/sd/run.ts."
+    }
+  },
+  "years": [
+    {
+      "fiscalYear": 2025,
+      "label": "State fiscal year 2025 (July 2024 to June 2025)",
+      "complete": true,
+      "precision": 1,
+      "total": 4302394530,
+      "paymentCount": 248350,
+      "byAgency": [
+        {
+          "id": "department-of-education",
+          "name": "Department of Education",
+          "originalNames": ["12"],
+          "amount": 1069234163,
+          "paymentCount": 16495
+        },
+        {
+          "id": "department-of-transportation",
+          "name": "Department of Transportation",
+          "originalNames": ["11"],
+          "amount": 1043457990,
+          "paymentCount": 42249
+        },
+        {
+          "id": "department-of-revenue",
+          "name": "Department of Revenue",
+          "originalNames": ["02"],
+          "amount": 798879082,
+          "paymentCount": 12631
+        },
+        {
+          "id": "department-of-agriculture-and-natural-resources",
+          "name": "Department of Agriculture and Natural Resources",
+          "originalNames": ["03"],
+          "amount": 300819027,
+          "paymentCount": 5091
+        },
+        {
+          "id": "department-of-social-services",
+          "name": "Department of Social Services",
+          "originalNames": ["08"],
+          "amount": 253140153,
+          "paymentCount": 20888
+        },
+        {
+          "id": "department-of-corrections",
+          "name": "Department of Corrections",
+          "originalNames": ["18"],
+          "amount": 135340623,
+          "paymentCount": 16095
+        },
+        {
+          "id": "department-of-public-safety",
+          "name": "Department of Public Safety",
+          "originalNames": ["14"],
+          "amount": 121533688,
+          "paymentCount": 14897
+        },
+        {
+          "id": "bureau-of-human-resources-and-administration",
+          "name": "Bureau of Human Resources and Administration",
+          "originalNames": ["012"],
+          "amount": 100645333,
+          "paymentCount": 6287
+        },
+        {
+          "id": "department-of-health",
+          "name": "Department of Health",
+          "originalNames": ["09"],
+          "amount": 85732194,
+          "paymentCount": 10250
+        },
+        {
+          "id": "department-of-game-fish-and-parks",
+          "name": "Department of Game, Fish and Parks",
+          "originalNames": ["06"],
+          "amount": 69627673,
+          "paymentCount": 22166
+        },
+        {
+          "id": "governor-s-office",
+          "name": "Governor's Office",
+          "originalNames": ["010"],
+          "amount": 67284003,
+          "paymentCount": 1444
+        },
+        {
+          "id": "department-of-human-services",
+          "name": "Department of Human Services",
+          "originalNames": ["19"],
+          "amount": 52020540,
+          "paymentCount": 41125
+        },
+        {
+          "id": "bureau-of-information-and-technology",
+          "name": "Bureau of Information and Technology",
+          "originalNames": ["013"],
+          "amount": 32080621,
+          "paymentCount": 4661
+        },
+        {
+          "id": "department-of-tourism",
+          "name": "Department of Tourism",
+          "originalNames": ["04"],
+          "amount": 30667415,
+          "paymentCount": 2369
+        },
+        {
+          "id": "department-of-military",
+          "name": "Department of the Military",
+          "originalNames": ["16"],
+          "amount": 23950116,
+          "paymentCount": 5630
+        },
+        {
+          "id": "bureau-of-finance-and-management",
+          "name": "Bureau of Finance and Management",
+          "originalNames": ["011"],
+          "amount": 17229352,
+          "paymentCount": 474
+        },
+        {
+          "id": "office-of-school-and-public-lands",
+          "name": "Office of School and Public Lands",
+          "originalNames": ["30"],
+          "amount": 17079897,
+          "paymentCount": 373
+        },
+        {
+          "id": "department-of-labor-and-regulation",
+          "name": "Department of Labor and Regulation",
+          "originalNames": ["10"],
+          "amount": 15381034,
+          "paymentCount": 4846
+        },
+        {
+          "id": "state-auditor",
+          "name": "State Auditor",
+          "originalNames": ["33"],
+          "amount": 15266195,
+          "paymentCount": 430
+        },
+        {
+          "id": "unified-judicial-system",
+          "name": "Unified Judicial System",
+          "originalNames": ["27"],
+          "amount": 13491667,
+          "paymentCount": 7530
+        },
+        {
+          "id": "office-of-attorney-general",
+          "name": "Office of the Attorney General",
+          "originalNames": ["29"],
+          "amount": 12428207,
+          "paymentCount": 3311
+        },
+        {
+          "id": "department-of-agriculture-and-natural-resources-agency-code-032",
+          "name": "Department of Agriculture and Natural Resources (agency code 032)",
+          "originalNames": ["032"],
+          "amount": 6551670,
+          "paymentCount": 921
+        },
+        {
+          "id": "department-of-veterans-affairs",
+          "name": "Department of Veterans Affairs",
+          "originalNames": ["17"],
+          "amount": 5587523,
+          "paymentCount": 4411
+        },
+        {
+          "id": "department-of-revenue-agency-code-028",
+          "name": "Department of Revenue (agency code 028)",
+          "originalNames": ["028"],
+          "amount": 3311614,
+          "paymentCount": 843
+        },
+        {
+          "id": "secretary-of-state",
+          "name": "Secretary of State",
+          "originalNames": ["31"],
+          "amount": 3212327,
+          "paymentCount": 801
+        },
+        {
+          "id": "south-dakota-retirement-system",
+          "name": "South Dakota Retirement System",
+          "originalNames": ["25"],
+          "amount": 2398045,
+          "paymentCount": 489
+        },
+        {
+          "id": "south-dakota-investment-council",
+          "name": "South Dakota Investment Council",
+          "originalNames": ["321"],
+          "amount": 2188342,
+          "paymentCount": 246
+        },
+        {
+          "id": "state-treasurer",
+          "name": "State Treasurer",
+          "originalNames": ["320"],
+          "amount": 1768235,
+          "paymentCount": 313
+        },
+        {
+          "id": "legislative-research-council",
+          "name": "Legislative Research Council",
+          "originalNames": ["281"],
+          "amount": 1505509,
+          "paymentCount": 472
+        },
+        {
+          "id": "public-utilities-commission",
+          "name": "Public Utilities Commission",
+          "originalNames": ["26"],
+          "amount": 243488,
+          "paymentCount": 184
+        },
+        {
+          "id": "department-of-legislative-audit",
+          "name": "Department of Legislative Audit",
+          "originalNames": ["288"],
+          "amount": 178798,
+          "paymentCount": 229
+        },
+        {
+          "id": "department-of-tribal-relations",
+          "name": "Department of Tribal Relations",
+          "originalNames": ["07"],
+          "amount": 159775,
+          "paymentCount": 197
+        },
+        {
+          "id": "bureau-of-human-resources",
+          "name": "Bureau of Human Resources",
+          "originalNames": ["014"],
+          "amount": 231,
+          "paymentCount": 2
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "Not published: BFM's checkbook detail files have no account, object or expense code (only agency, payee, invoice and voucher numbers, dates and amounts), so what was bought cannot be mapped to the shared categories from the state's own codes."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "CITY OF SIOUX FALLS",
+            "originalNames": ["CITY OF SIOUX FALLS"],
+            "kind": "government",
+            "amount": 217465268
+          },
+          {
+            "rank": 2,
+            "name": "SIOUX FALLS SCHOOL DISTRICT",
+            "originalNames": ["SIOUX FALLS SCHOOL DISTRICT"],
+            "kind": "government",
+            "amount": 170826186
+          },
+          {
+            "rank": 3,
+            "name": "RAPID CITY -- CITY OF",
+            "originalNames": ["RAPID CITY -- CITY OF", "RAPID CITY-CITY OF"],
+            "kind": "government",
+            "amount": 141970788
+          },
+          {
+            "rank": 4,
+            "name": "BITUMINOUS PAVING INC",
+            "originalNames": ["BITUMINOUS PAVING INC"],
+            "kind": "organization",
+            "amount": 81168877
+          },
+          {
+            "rank": 5,
+            "name": "DELTA DENTAL PLAN OF SD",
+            "originalNames": ["DELTA DENTAL PLAN OF SD"],
+            "kind": "organization",
+            "amount": 65990070
+          },
+          {
+            "rank": 6,
+            "name": "RAPID CITY AREA SCHOOL DIST",
+            "originalNames": ["RAPID CITY AREA SCHOOL DIST"],
+            "kind": "government",
+            "amount": 57299170
+          },
+          {
+            "rank": 7,
+            "name": "REEDE CONSTRUCTION INC",
+            "originalNames": ["REEDE CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 56813549
+          },
+          {
+            "rank": 8,
+            "name": "OGLALA LAKOTA COUNTY",
+            "originalNames": ["OGLALA LAKOTA COUNTY"],
+            "kind": "government",
+            "amount": 47309267
+          },
+          {
+            "rank": 9,
+            "name": "T & R CONTRACTING INC",
+            "originalNames": ["T & R CONTRACTING INC"],
+            "kind": "organization",
+            "amount": 40670473
+          },
+          {
+            "rank": 10,
+            "name": "HARRISBURG SCHOOL DISTRICT41-2",
+            "originalNames": ["HARRISBURG SCHOOL DISTRICT41-2"],
+            "kind": "government",
+            "amount": 34073131
+          },
+          {
+            "rank": 11,
+            "name": "WATERTOWN SCHOOL DISTRICT 14-4",
+            "originalNames": ["WATERTOWN SCHOOL DISTRICT 14-4"],
+            "kind": "government",
+            "amount": 33431373
+          },
+          {
+            "rank": 12,
+            "name": "CITY OF WATERTOWN",
+            "originalNames": ["CITY OF WATERTOWN"],
+            "kind": "government",
+            "amount": 32011551
+          },
+          {
+            "rank": 13,
+            "name": "CITY OF MITCHELL",
+            "originalNames": ["CITY OF MITCHELL"],
+            "kind": "government",
+            "amount": 31703100
+          },
+          {
+            "rank": 14,
+            "name": "BORDER STATES PAVING INC",
+            "originalNames": ["BORDER STATES PAVING INC"],
+            "kind": "organization",
+            "amount": 31207277
+          },
+          {
+            "rank": 15,
+            "name": "ABERDEEN SCHOOL DISTRICT",
+            "originalNames": ["ABERDEEN SCHOOL DISTRICT"],
+            "kind": "government",
+            "amount": 31164372
+          },
+          {
+            "rank": 16,
+            "name": "FLINTCO LLC",
+            "originalNames": ["FLINTCO LLC"],
+            "kind": "organization",
+            "amount": 30443469
+          },
+          {
+            "rank": 17,
+            "name": "BX CIVIL & CONSTRUCTION",
+            "originalNames": ["BX CIVIL & CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 30290095
+          },
+          {
+            "rank": 18,
+            "name": "LOISEAU CONSTRUCTION INC",
+            "originalNames": ["LOISEAU CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 29311133
+          },
+          {
+            "rank": 19,
+            "name": "CITY OF ABERDEEN",
+            "originalNames": ["CITY OF ABERDEEN"],
+            "kind": "government",
+            "amount": 28971298
+          },
+          {
+            "rank": 20,
+            "name": "DUININCK INC",
+            "originalNames": ["DUININCK INC"],
+            "kind": "organization",
+            "amount": 28909598
+          },
+          {
+            "rank": 21,
+            "name": "DOUGLAS SCHOOL DIST NO 51-1",
+            "originalNames": ["DOUGLAS SCHOOL DIST NO 51-1"],
+            "kind": "government",
+            "amount": 28909108
+          },
+          {
+            "rank": 22,
+            "name": "HURON SCHOOL DISTRICT 2-2",
+            "originalNames": ["HURON SCHOOL DISTRICT 2-2"],
+            "kind": "government",
+            "amount": 28633315
+          },
+          {
+            "rank": 23,
+            "name": "MCGOUGH CONSTRUCTION CO LLC",
+            "originalNames": ["MCGOUGH CONSTRUCTION CO LLC"],
+            "kind": "organization",
+            "amount": 28175909
+          },
+          {
+            "rank": 24,
+            "name": "TODD COUNTY SCHOOL DIST 66-1",
+            "originalNames": ["TODD COUNTY SCHOOL DIST 66-1"],
+            "kind": "government",
+            "amount": 28047835
+          },
+          {
+            "rank": 25,
+            "name": "ANDERSON WESTERN INC",
+            "originalNames": ["ANDERSON WESTERN INC"],
+            "kind": "organization",
+            "amount": 27368209
+          },
+          {
+            "rank": 26,
+            "name": "YANKTON-CITY OF",
+            "originalNames": ["YANKTON-CITY OF"],
+            "kind": "government",
+            "amount": 26247342
+          },
+          {
+            "rank": 27,
+            "name": "MINNEHAHA COUNTY TREASURER",
+            "originalNames": ["MINNEHAHA COUNTY TREASURER"],
+            "kind": "government",
+            "amount": 24780968
+          },
+          {
+            "rank": 28,
+            "name": "BROOKINGS SCHOOL DISTRICT 5-1",
+            "originalNames": ["BROOKINGS SCHOOL DISTRICT 5-1"],
+            "kind": "government",
+            "amount": 24513939
+          },
+          {
+            "rank": 29,
+            "name": "CITY OF BROOKINGS",
+            "originalNames": ["CITY OF BROOKINGS"],
+            "kind": "government",
+            "amount": 24145886
+          },
+          {
+            "rank": 30,
+            "name": "SHARED RESOURCES INC",
+            "originalNames": ["SHARED RESOURCES INC"],
+            "kind": "organization",
+            "amount": 23567225
+          },
+          {
+            "rank": 31,
+            "name": "JOURNEY GROUP COMPANIES",
+            "originalNames": ["JOURNEY GROUP COMPANIES"],
+            "kind": "organization",
+            "amount": 22766880
+          },
+          {
+            "rank": 32,
+            "name": "SPENCER QUARRIES INC",
+            "originalNames": ["SPENCER QUARRIES INC"],
+            "kind": "organization",
+            "amount": 22102869
+          },
+          {
+            "rank": 33,
+            "name": "M10 INC",
+            "originalNames": ["M10 INC"],
+            "kind": "organization",
+            "amount": 21086612
+          },
+          {
+            "rank": 34,
+            "name": "HEAVY CONSTRUCTORS INC",
+            "originalNames": ["HEAVY CONSTRUCTORS INC"],
+            "kind": "organization",
+            "amount": 20289580
+          },
+          {
+            "rank": 35,
+            "name": "MITCHELL SCHOOL DISTRICT 17-2",
+            "originalNames": ["MITCHELL SCHOOL DISTRICT 17-2"],
+            "kind": "government",
+            "amount": 20081537
+          },
+          {
+            "rank": 36,
+            "name": "YANKTON SCHOOL DISTRICT 63-3",
+            "originalNames": ["YANKTON SCHOOL DISTRICT 63-3"],
+            "kind": "government",
+            "amount": 20044091
+          },
+          {
+            "rank": 37,
+            "name": "WEB WATER DEVELOPMENT ASSN INC",
+            "originalNames": ["WEB WATER DEVELOPMENT ASSN INC"],
+            "kind": "organization",
+            "amount": 19552726
+          },
+          {
+            "rank": 38,
+            "name": "CITY OF SPEARFISH",
+            "originalNames": ["CITY OF SPEARFISH"],
+            "kind": "government",
+            "amount": 19293065
+          },
+          {
+            "rank": 39,
+            "name": "MID-DAKOTA RURAL WATER SYSTEM",
+            "originalNames": ["MID-DAKOTA RURAL WATER SYSTEM"],
+            "kind": "organization",
+            "amount": 19127118
+          },
+          {
+            "rank": 40,
+            "name": "RAPID CITY PIERRE & EAST RR",
+            "originalNames": ["RAPID CITY PIERRE & EAST RR"],
+            "kind": "organization",
+            "amount": 18970761
+          },
+          {
+            "rank": 41,
+            "name": "JOHN RILEY CONSTRUCTION INC",
+            "originalNames": ["JOHN RILEY CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 18953605
+          },
+          {
+            "rank": 42,
+            "name": "SOUTHEAST TECHNICAL INSTITUTE",
+            "originalNames": ["SOUTHEAST TECHNICAL INSTITUTE"],
+            "kind": "government",
+            "amount": 18418167
+          },
+          {
+            "rank": 43,
+            "name": "PIERRE SCHOOL DISTRICT 32-2",
+            "originalNames": ["PIERRE SCHOOL DISTRICT 32-2"],
+            "kind": "government",
+            "amount": 17379592
+          },
+          {
+            "rank": 44,
+            "name": "CITY OF PIERRE",
+            "originalNames": ["CITY OF PIERRE"],
+            "kind": "government",
+            "amount": 17159127
+          },
+          {
+            "rank": 45,
+            "name": "TEA AREA SCHOOL DIST 41-5",
+            "originalNames": ["TEA AREA SCHOOL DIST 41-5"],
+            "kind": "government",
+            "amount": 17158125
+          },
+          {
+            "rank": 46,
+            "name": "HURON - CITY OF",
+            "originalNames": ["HURON - CITY OF"],
+            "kind": "government",
+            "amount": 16903279
+          },
+          {
+            "rank": 47,
+            "name": "MARTIN CONSTRUCTION INC",
+            "originalNames": ["MARTIN CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 16734023
+          },
+          {
+            "rank": 48,
+            "name": "REDMANE TECHNOLOGY LLC",
+            "originalNames": ["REDMANE TECHNOLOGY LLC"],
+            "kind": "organization",
+            "amount": 16616549
+          },
+          {
+            "rank": 49,
+            "name": "NELCO ARCHITECTURE INC",
+            "originalNames": ["NELCO ARCHITECTURE INC"],
+            "kind": "organization",
+            "amount": 16298950
+          },
+          {
+            "rank": 50,
+            "name": "OFTEDAL CONSTRUCTION INC",
+            "originalNames": ["OFTEDAL CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 16260016
+          },
+          {
+            "rank": 51,
+            "name": "FOOTHILLS CONTRACTING INC",
+            "originalNames": ["FOOTHILLS CONTRACTING INC"],
+            "kind": "organization",
+            "amount": 16166490
+          },
+          {
+            "rank": 52,
+            "name": "MEADE SCHOOL DISTRICT 46-1",
+            "originalNames": ["MEADE SCHOOL DISTRICT 46-1"],
+            "kind": "government",
+            "amount": 16002724
+          },
+          {
+            "rank": 53,
+            "name": "SIMON CONTRACTORS OF SD INC",
+            "originalNames": ["SIMON CONTRACTORS OF SD INC"],
+            "kind": "organization",
+            "amount": 15876166
+          },
+          {
+            "rank": 54,
+            "name": "K&H LLC",
+            "originalNames": ["K&H LLC"],
+            "kind": "organization",
+            "amount": 15650736
+          },
+          {
+            "rank": 55,
+            "name": "BLACK HILLS SPECIAL SERVICES",
+            "originalNames": ["BLACK HILLS SPECIAL SERVICES"],
+            "kind": "organization",
+            "amount": 15453988
+          },
+          {
+            "rank": 56,
+            "name": "ZANDSTRA CONSTRUCTION INC",
+            "originalNames": ["ZANDSTRA CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 14504497
+          },
+          {
+            "rank": 57,
+            "name": "CENTRAL SPECIALTIES INC",
+            "originalNames": ["CENTRAL SPECIALTIES INC"],
+            "kind": "organization",
+            "amount": 14466167
+          },
+          {
+            "rank": 58,
+            "name": "CITY OF DEADWOOD",
+            "originalNames": ["CITY OF DEADWOOD"],
+            "kind": "government",
+            "amount": 14106991
+          },
+          {
+            "rank": 59,
+            "name": "WEX HEALTH INC",
+            "originalNames": ["WEX HEALTH INC"],
+            "kind": "organization",
+            "amount": 13594901
+          },
+          {
+            "rank": 60,
+            "name": "SISSETON SCHOOL DISTRICT 54-2",
+            "originalNames": ["SISSETON SCHOOL DISTRICT 54-2"],
+            "kind": "government",
+            "amount": 13588958
+          },
+          {
+            "rank": 61,
+            "name": "CITY OF MADISON",
+            "originalNames": ["CITY OF MADISON"],
+            "kind": "government",
+            "amount": 13582423
+          },
+          {
+            "rank": 62,
+            "name": "FAST LP",
+            "originalNames": ["FAST LP"],
+            "kind": "organization",
+            "amount": 13400750
+          },
+          {
+            "rank": 63,
+            "name": "DAVISON REGIONAL RAILROAD AUTH",
+            "originalNames": ["DAVISON REGIONAL RAILROAD AUTH"],
+            "kind": "government",
+            "amount": 12600000
+          },
+          {
+            "rank": 64,
+            "name": "BOWES CONSTRUCTION INC",
+            "originalNames": ["BOWES CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 12110830
+          },
+          {
+            "rank": 65,
+            "name": "LENNOX CITY OF",
+            "originalNames": ["LENNOX CITY OF"],
+            "kind": "government",
+            "amount": 11860581
+          },
+          {
+            "rank": 66,
+            "name": "SPEARFISH SCHOOL DISTRICT 40-2",
+            "originalNames": ["SPEARFISH SCHOOL DISTRICT 40-2"],
+            "kind": "government",
+            "amount": 11366272
+          },
+          {
+            "rank": 67,
+            "name": "INTERSTATE OFFICE PRODUCTS INC",
+            "originalNames": ["INTERSTATE OFFICE PRODUCTS INC"],
+            "kind": "organization",
+            "amount": 11197335
+          },
+          {
+            "rank": 68,
+            "name": "CITY OF VERMILLION",
+            "originalNames": ["CITY OF VERMILLION"],
+            "kind": "government",
+            "amount": 10930938
+          },
+          {
+            "rank": 69,
+            "name": "COMPLETE CONCRETE INC",
+            "originalNames": ["COMPLETE CONCRETE INC"],
+            "kind": "organization",
+            "amount": 10817801
+          },
+          {
+            "rank": 70,
+            "name": "SIOUX FALLS REGIONAL AIRPORT",
+            "originalNames": ["SIOUX FALLS REGIONAL AIRPORT"],
+            "kind": "government",
+            "amount": 10620149
+          },
+          {
+            "rank": 71,
+            "name": "PERRETT CONSTRUCTION LTD",
+            "originalNames": ["PERRETT CONSTRUCTION LTD"],
+            "kind": "organization",
+            "amount": 10358164
+          },
+          {
+            "rank": 72,
+            "name": "MIDWEST CONTRACTING LLC",
+            "originalNames": ["MIDWEST CONTRACTING LLC"],
+            "kind": "organization",
+            "amount": 10229850
+          },
+          {
+            "rank": 73,
+            "name": "OGLALA SIOUX TRIBE",
+            "originalNames": ["OGLALA SIOUX TRIBE"],
+            "kind": "government",
+            "amount": 10180822
+          },
+          {
+            "rank": 74,
+            "name": "MINNEHAHA COUNTY AUDITOR",
+            "originalNames": ["MINNEHAHA COUNTY AUDITOR"],
+            "kind": "government",
+            "amount": 10052427
+          },
+          {
+            "rank": 75,
+            "name": "MY3TECH INC",
+            "originalNames": ["MY3TECH INC"],
+            "kind": "organization",
+            "amount": 9968836
+          },
+          {
+            "rank": 76,
+            "name": "ASPHALT PAVING & MATERIALS CO",
+            "originalNames": ["ASPHALT PAVING & MATERIALS CO"],
+            "kind": "organization",
+            "amount": 9892433
+          },
+          {
+            "rank": 77,
+            "name": "CITY OF BOX ELDER",
+            "originalNames": ["CITY OF BOX ELDER"],
+            "kind": "government",
+            "amount": 9764652
+          },
+          {
+            "rank": 78,
+            "name": "MITCHELL TECHNICAL COLLEGE",
+            "originalNames": ["MITCHELL TECHNICAL COLLEGE"],
+            "kind": "government",
+            "amount": 9660788
+          },
+          {
+            "rank": 79,
+            "name": "ASPHALT SURFACE TECHNOLOGIES",
+            "originalNames": ["ASPHALT SURFACE TECHNOLOGIES"],
+            "kind": "organization",
+            "amount": 9426215
+          },
+          {
+            "rank": 80,
+            "name": "BELLE FOURCHE SCHOOL DIST 9-1",
+            "originalNames": ["BELLE FOURCHE SCHOOL DIST 9-1"],
+            "kind": "government",
+            "amount": 9345273
+          },
+          {
+            "rank": 81,
+            "name": "NORTH SIOUX CITY--CITY OF",
+            "originalNames": ["NORTH SIOUX CITY--CITY OF"],
+            "kind": "government",
+            "amount": 9277789
+          },
+          {
+            "rank": 82,
+            "name": "ARAMARK SERVICES INC",
+            "originalNames": ["ARAMARK SERVICES INC"],
+            "kind": "organization",
+            "amount": 9167281
+          },
+          {
+            "rank": 83,
+            "name": "VERMILLION SCHOOL DIST 13-1",
+            "originalNames": ["VERMILLION SCHOOL DIST 13-1"],
+            "kind": "government",
+            "amount": 9066465
+          },
+          {
+            "rank": 84,
+            "name": "DELL MARKETING LP",
+            "originalNames": ["DELL MARKETING LP"],
+            "kind": "organization",
+            "amount": 8874718
+          },
+          {
+            "rank": 85,
+            "name": "CITY OF HARRISBURG",
+            "originalNames": ["CITY OF HARRISBURG"],
+            "kind": "government",
+            "amount": 8652299
+          },
+          {
+            "rank": 86,
+            "name": "PCI ROADS LLC",
+            "originalNames": ["PCI ROADS LLC"],
+            "kind": "organization",
+            "amount": 8545467
+          },
+          {
+            "rank": 87,
+            "name": "JENSEN CONSTRUCTION CO",
+            "originalNames": ["JENSEN CONSTRUCTION CO"],
+            "kind": "organization",
+            "amount": 8509769
+          },
+          {
+            "rank": 88,
+            "name": "LAMB MOTOR CO INC",
+            "originalNames": ["LAMB MOTOR CO INC"],
+            "kind": "organization",
+            "amount": 8358872
+          },
+          {
+            "rank": 89,
+            "name": "CHILDRENS CARE HOSP & SCHOOL",
+            "originalNames": ["CHILDRENS CARE HOSP & SCHOOL"],
+            "kind": "organization",
+            "amount": 8280846
+          },
+          {
+            "rank": 90,
+            "name": "BROOKINGS CITY OF",
+            "originalNames": ["BROOKINGS CITY OF"],
+            "kind": "government",
+            "amount": 8221018
+          },
+          {
+            "rank": 91,
+            "name": "WEST CENTRAL SCHOOL DIST 49-7",
+            "originalNames": ["WEST CENTRAL SCHOOL DIST 49-7"],
+            "kind": "government",
+            "amount": 8193468
+          },
+          {
+            "rank": 92,
+            "name": "WESTERN DAKOTA TECHNICAL COLLE",
+            "originalNames": ["WESTERN DAKOTA TECHNICAL COLLE"],
+            "kind": "government",
+            "amount": 8118238
+          },
+          {
+            "rank": 93,
+            "name": "LEWIS & CLARK BEHVRL HLTH SVCS",
+            "originalNames": ["LEWIS & CLARK BEHVRL HLTH SVCS"],
+            "kind": "organization",
+            "amount": 8098275
+          },
+          {
+            "rank": 94,
+            "name": "EAGLE BUTTE SCHOOL DISTRICT",
+            "originalNames": ["EAGLE BUTTE SCHOOL DISTRICT"],
+            "kind": "government",
+            "amount": 8054122
+          },
+          {
+            "rank": 95,
+            "name": "STURGIS CITY OF",
+            "originalNames": ["STURGIS CITY OF"],
+            "kind": "government",
+            "amount": 8044391
+          },
+          {
+            "rank": 96,
+            "name": "CITY OF BRANDON",
+            "originalNames": ["CITY OF BRANDON"],
+            "kind": "government",
+            "amount": 8007067
+          },
+          {
+            "rank": 97,
+            "name": "WAGNER COMMUNITY SCHOOL 11-4",
+            "originalNames": ["WAGNER COMMUNITY SCHOOL 11-4"],
+            "kind": "government",
+            "amount": 7871336
+          },
+          {
+            "rank": 98,
+            "name": "MCLAUGHLIN SCHOOL DIST 15-2",
+            "originalNames": ["MCLAUGHLIN SCHOOL DIST 15-2"],
+            "kind": "government",
+            "amount": 7844974
+          },
+          {
+            "rank": 99,
+            "name": "HDR ENGINEERING INC",
+            "originalNames": ["HDR ENGINEERING INC"],
+            "kind": "organization",
+            "amount": 7650826
+          },
+          {
+            "rank": 100,
+            "name": "PENNINGTON COUNTY TREASURER",
+            "originalNames": ["PENNINGTON COUNTY TREASURER"],
+            "kind": "government",
+            "amount": 7639712
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 71284336,
+          "payees": 4985
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 1837238651,
+        "total": 4302394530
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2024-07", "amount": 401923079 },
+          { "month": "2024-08", "amount": 463495001 },
+          { "month": "2024-09", "amount": 394311927 },
+          { "month": "2024-10", "amount": 424084903 },
+          { "month": "2024-11", "amount": 366584694 },
+          { "month": "2024-12", "amount": 322092713 },
+          { "month": "2025-01", "amount": 399378482 },
+          { "month": "2025-02", "amount": 282362009 },
+          { "month": "2025-03", "amount": 242128345 },
+          { "month": "2025-04", "amount": 292844149 },
+          { "month": "2025-05", "amount": 378345639 },
+          { "month": "2025-06", "amount": 334843589 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2025",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear2.csv: every row, column \"amt\" summed",
+          "note": "Every row's ap_payment_date falls in FY2025 (July 2024 to June 2025); file as published on 2026-12-12."
+        },
+        "byAgency": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2025",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear2.csv: every row, column \"amt\" summed by column \"agency\" (agency code; names from https://open.sd.gov/info_agencies.htm)"
+        },
+        "payees": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2025",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear2.csv: every row, column \"amt\" summed by column \"vendor_name\""
+        },
+        "monthly": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2025",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear2.csv: every row, column \"amt\" summed by the year and month of column \"ap_payment_date\""
+        }
+      },
+      "notes": [
+        "248,350 rows (invoices paid, one per paying agency) on 212,840 vouchers, paid between 2024-07-01 and 2025-06-27. Payment counts are rows: an invoice charged to several agencies counts once for each.",
+        "1,056 rows carry negative amounts (credits, $1.4 million in all); they are kept as recorded. The files mark no payment as canceled or voided."
+      ]
+    },
+    {
+      "fiscalYear": 2026,
+      "label": "State fiscal year 2026 (July 2025 to June 2026)",
+      "complete": true,
+      "precision": 1,
+      "total": 4042841988,
+      "paymentCount": 237330,
+      "byAgency": [
+        {
+          "id": "department-of-transportation",
+          "name": "Department of Transportation",
+          "originalNames": ["11"],
+          "amount": 1011958578,
+          "paymentCount": 40170
+        },
+        {
+          "id": "department-of-education",
+          "name": "Department of Education",
+          "originalNames": ["12"],
+          "amount": 983357304,
+          "paymentCount": 15618
+        },
+        {
+          "id": "department-of-revenue",
+          "name": "Department of Revenue",
+          "originalNames": ["02"],
+          "amount": 818153633,
+          "paymentCount": 12570
+        },
+        {
+          "id": "department-of-social-services",
+          "name": "Department of Social Services",
+          "originalNames": ["08"],
+          "amount": 228608068,
+          "paymentCount": 19287
+        },
+        {
+          "id": "department-of-agriculture-and-natural-resources",
+          "name": "Department of Agriculture and Natural Resources",
+          "originalNames": ["03"],
+          "amount": 209316361,
+          "paymentCount": 5012
+        },
+        {
+          "id": "department-of-corrections",
+          "name": "Department of Corrections",
+          "originalNames": ["18"],
+          "amount": 155919886,
+          "paymentCount": 16220
+        },
+        {
+          "id": "department-of-public-safety",
+          "name": "Department of Public Safety",
+          "originalNames": ["14"],
+          "amount": 93106184,
+          "paymentCount": 14062
+        },
+        {
+          "id": "bureau-of-human-resources-and-administration",
+          "name": "Bureau of Human Resources and Administration",
+          "originalNames": ["012"],
+          "amount": 89892081,
+          "paymentCount": 6056
+        },
+        {
+          "id": "department-of-health",
+          "name": "Department of Health",
+          "originalNames": ["09"],
+          "amount": 88240218,
+          "paymentCount": 8552
+        },
+        {
+          "id": "department-of-game-fish-and-parks",
+          "name": "Department of Game, Fish and Parks",
+          "originalNames": ["06"],
+          "amount": 66473658,
+          "paymentCount": 22650
+        },
+        {
+          "id": "governor-s-office",
+          "name": "Governor's Office",
+          "originalNames": ["010"],
+          "amount": 53592786,
+          "paymentCount": 1367
+        },
+        {
+          "id": "department-of-human-services",
+          "name": "Department of Human Services",
+          "originalNames": ["19"],
+          "amount": 47620540,
+          "paymentCount": 38102
+        },
+        {
+          "id": "bureau-of-information-and-technology",
+          "name": "Bureau of Information and Technology",
+          "originalNames": ["013"],
+          "amount": 35899378,
+          "paymentCount": 4421
+        },
+        {
+          "id": "department-of-tourism",
+          "name": "Department of Tourism",
+          "originalNames": ["04"],
+          "amount": 31932378,
+          "paymentCount": 2203
+        },
+        {
+          "id": "department-of-military",
+          "name": "Department of the Military",
+          "originalNames": ["16"],
+          "amount": 22654340,
+          "paymentCount": 6150
+        },
+        {
+          "id": "office-of-school-and-public-lands",
+          "name": "Office of School and Public Lands",
+          "originalNames": ["30"],
+          "amount": 19537601,
+          "paymentCount": 354
+        },
+        {
+          "id": "state-auditor",
+          "name": "State Auditor",
+          "originalNames": ["33"],
+          "amount": 16099529,
+          "paymentCount": 374
+        },
+        {
+          "id": "bureau-of-finance-and-management",
+          "name": "Bureau of Finance and Management",
+          "originalNames": ["011"],
+          "amount": 11929771,
+          "paymentCount": 539
+        },
+        {
+          "id": "office-of-attorney-general",
+          "name": "Office of the Attorney General",
+          "originalNames": ["29"],
+          "amount": 11921681,
+          "paymentCount": 3167
+        },
+        {
+          "id": "department-of-labor-and-regulation",
+          "name": "Department of Labor and Regulation",
+          "originalNames": ["10"],
+          "amount": 11086531,
+          "paymentCount": 4567
+        },
+        {
+          "id": "unified-judicial-system",
+          "name": "Unified Judicial System",
+          "originalNames": ["27"],
+          "amount": 9843668,
+          "paymentCount": 7573
+        },
+        {
+          "id": "department-of-veterans-affairs",
+          "name": "Department of Veterans Affairs",
+          "originalNames": ["17"],
+          "amount": 5243787,
+          "paymentCount": 3919
+        },
+        {
+          "id": "department-of-agriculture-and-natural-resources-agency-code-032",
+          "name": "Department of Agriculture and Natural Resources (agency code 032)",
+          "originalNames": ["032"],
+          "amount": 4552762,
+          "paymentCount": 766
+        },
+        {
+          "id": "department-of-revenue-agency-code-028",
+          "name": "Department of Revenue (agency code 028)",
+          "originalNames": ["028"],
+          "amount": 3957415,
+          "paymentCount": 839
+        },
+        {
+          "id": "south-dakota-retirement-system",
+          "name": "South Dakota Retirement System",
+          "originalNames": ["25"],
+          "amount": 3018618,
+          "paymentCount": 498
+        },
+        {
+          "id": "state-treasurer",
+          "name": "State Treasurer",
+          "originalNames": ["320"],
+          "amount": 2490157,
+          "paymentCount": 330
+        },
+        {
+          "id": "south-dakota-investment-council",
+          "name": "South Dakota Investment Council",
+          "originalNames": ["321"],
+          "amount": 2225849,
+          "paymentCount": 234
+        },
+        {
+          "id": "secretary-of-state",
+          "name": "Secretary of State",
+          "originalNames": ["31"],
+          "amount": 2064979,
+          "paymentCount": 759
+        },
+        {
+          "id": "legislative-research-council",
+          "name": "Legislative Research Council",
+          "originalNames": ["281"],
+          "amount": 1499899,
+          "paymentCount": 461
+        },
+        {
+          "id": "public-utilities-commission",
+          "name": "Public Utilities Commission",
+          "originalNames": ["26"],
+          "amount": 358379,
+          "paymentCount": 205
+        },
+        {
+          "id": "department-of-legislative-audit",
+          "name": "Department of Legislative Audit",
+          "originalNames": ["288"],
+          "amount": 225155,
+          "paymentCount": 195
+        },
+        {
+          "id": "department-of-tribal-relations",
+          "name": "Department of Tribal Relations",
+          "originalNames": ["07"],
+          "amount": 60814,
+          "paymentCount": 110
+        }
+      ],
+      "byCategory": {
+        "kind": "not_reported",
+        "note": "Not published: BFM's checkbook detail files have no account, object or expense code (only agency, payee, invoice and voucher numbers, dates and amounts), so what was bought cannot be mapped to the shared categories from the state's own codes."
+      },
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "CITY OF SIOUX FALLS",
+            "originalNames": ["CITY OF SIOUX FALLS"],
+            "kind": "government",
+            "amount": 229555243
+          },
+          {
+            "rank": 2,
+            "name": "SIOUX FALLS SCHOOL DISTRICT",
+            "originalNames": ["SIOUX FALLS SCHOOL DISTRICT"],
+            "kind": "government",
+            "amount": 168718733
+          },
+          {
+            "rank": 3,
+            "name": "RAPID CITY -- CITY OF",
+            "originalNames": ["RAPID CITY -- CITY OF", "RAPID CITY-CITY OF"],
+            "kind": "government",
+            "amount": 120482828
+          },
+          {
+            "rank": 4,
+            "name": "DELTA DENTAL PLAN OF SD",
+            "originalNames": ["DELTA DENTAL PLAN OF SD"],
+            "kind": "organization",
+            "amount": 72401808
+          },
+          {
+            "rank": 5,
+            "name": "T & R CONTRACTING INC",
+            "originalNames": ["T & R CONTRACTING INC"],
+            "kind": "organization",
+            "amount": 62758491
+          },
+          {
+            "rank": 6,
+            "name": "CENTRAL SPECIALTIES INC",
+            "originalNames": ["CENTRAL SPECIALTIES INC"],
+            "kind": "organization",
+            "amount": 61881185
+          },
+          {
+            "rank": 7,
+            "name": "RAPID CITY AREA SCHOOL DIST",
+            "originalNames": ["RAPID CITY AREA SCHOOL DIST"],
+            "kind": "government",
+            "amount": 57591714
+          },
+          {
+            "rank": 8,
+            "name": "CITY OF ABERDEEN",
+            "originalNames": ["CITY OF ABERDEEN"],
+            "kind": "government",
+            "amount": 53805443
+          },
+          {
+            "rank": 9,
+            "name": "MCGOUGH CONSTRUCTION CO LLC",
+            "originalNames": ["MCGOUGH CONSTRUCTION CO LLC"],
+            "kind": "organization",
+            "amount": 46160226
+          },
+          {
+            "rank": 10,
+            "name": "CITY OF WATERTOWN",
+            "originalNames": ["CITY OF WATERTOWN"],
+            "kind": "government",
+            "amount": 40586291
+          },
+          {
+            "rank": 11,
+            "name": "FLINTCO LLC",
+            "originalNames": ["FLINTCO LLC"],
+            "kind": "organization",
+            "amount": 38758504
+          },
+          {
+            "rank": 12,
+            "name": "BORDER STATES PAVING INC",
+            "originalNames": ["BORDER STATES PAVING INC"],
+            "kind": "organization",
+            "amount": 37251326
+          },
+          {
+            "rank": 13,
+            "name": "BITUMINOUS PAVING INC",
+            "originalNames": ["BITUMINOUS PAVING INC"],
+            "kind": "organization",
+            "amount": 36870075
+          },
+          {
+            "rank": 14,
+            "name": "HARRISBURG SCHOOL DISTRICT41-2",
+            "originalNames": ["HARRISBURG SCHOOL DISTRICT41-2"],
+            "kind": "government",
+            "amount": 36516871
+          },
+          {
+            "rank": 15,
+            "name": "WATERTOWN SCHOOL DISTRICT 14-4",
+            "originalNames": ["WATERTOWN SCHOOL DISTRICT 14-4"],
+            "kind": "government",
+            "amount": 35735910
+          },
+          {
+            "rank": 16,
+            "name": "LOISEAU CONSTRUCTION INC",
+            "originalNames": ["LOISEAU CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 34174609
+          },
+          {
+            "rank": 17,
+            "name": "OFTEDAL CONSTRUCTION INC",
+            "originalNames": ["OFTEDAL CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 31343218
+          },
+          {
+            "rank": 18,
+            "name": "ABERDEEN SCHOOL DISTRICT",
+            "originalNames": ["ABERDEEN SCHOOL DISTRICT"],
+            "kind": "government",
+            "amount": 30977905
+          },
+          {
+            "rank": 19,
+            "name": "HURON SCHOOL DISTRICT 2-2",
+            "originalNames": ["HURON SCHOOL DISTRICT 2-2"],
+            "kind": "government",
+            "amount": 30288613
+          },
+          {
+            "rank": 20,
+            "name": "YANKTON-CITY OF",
+            "originalNames": ["YANKTON-CITY OF"],
+            "kind": "government",
+            "amount": 29021312
+          },
+          {
+            "rank": 21,
+            "name": "SPENCER QUARRIES INC",
+            "originalNames": ["SPENCER QUARRIES INC"],
+            "kind": "organization",
+            "amount": 26825120
+          },
+          {
+            "rank": 22,
+            "name": "JOHN RILEY CONSTRUCTION INC",
+            "originalNames": ["JOHN RILEY CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 26734926
+          },
+          {
+            "rank": 23,
+            "name": "TODD COUNTY SCHOOL DIST 66-1",
+            "originalNames": ["TODD COUNTY SCHOOL DIST 66-1"],
+            "kind": "government",
+            "amount": 25760290
+          },
+          {
+            "rank": 24,
+            "name": "CITY OF PIERRE",
+            "originalNames": ["CITY OF PIERRE"],
+            "kind": "government",
+            "amount": 25159218
+          },
+          {
+            "rank": 25,
+            "name": "CITY OF MITCHELL",
+            "originalNames": ["CITY OF MITCHELL"],
+            "kind": "government",
+            "amount": 25075594
+          },
+          {
+            "rank": 26,
+            "name": "BROOKINGS SCHOOL DISTRICT 5-1",
+            "originalNames": ["BROOKINGS SCHOOL DISTRICT 5-1"],
+            "kind": "government",
+            "amount": 24913999
+          },
+          {
+            "rank": 27,
+            "name": "OGLALA LAKOTA COUNTY",
+            "originalNames": ["OGLALA LAKOTA COUNTY"],
+            "kind": "government",
+            "amount": 24497017
+          },
+          {
+            "rank": 28,
+            "name": "DOUGLAS SCHOOL DIST NO 51-1",
+            "originalNames": ["DOUGLAS SCHOOL DIST NO 51-1"],
+            "kind": "government",
+            "amount": 24456128
+          },
+          {
+            "rank": 29,
+            "name": "CITY OF BROOKINGS",
+            "originalNames": ["CITY OF BROOKINGS"],
+            "kind": "government",
+            "amount": 24397216
+          },
+          {
+            "rank": 30,
+            "name": "DUININCK INC",
+            "originalNames": ["DUININCK INC"],
+            "kind": "organization",
+            "amount": 24362936
+          },
+          {
+            "rank": 31,
+            "name": "MINNEHAHA COUNTY TREASURER",
+            "originalNames": ["MINNEHAHA COUNTY TREASURER"],
+            "kind": "government",
+            "amount": 24209339
+          },
+          {
+            "rank": 32,
+            "name": "SHARED RESOURCES INC",
+            "originalNames": ["SHARED RESOURCES INC"],
+            "kind": "organization",
+            "amount": 23917339
+          },
+          {
+            "rank": 33,
+            "name": "RAPID CITY PIERRE & EAST RR",
+            "originalNames": ["RAPID CITY PIERRE & EAST RR"],
+            "kind": "organization",
+            "amount": 23304591
+          },
+          {
+            "rank": 34,
+            "name": "SIOUX FALLS REGIONAL AIRPORT",
+            "originalNames": ["SIOUX FALLS REGIONAL AIRPORT"],
+            "kind": "government",
+            "amount": 21040235
+          },
+          {
+            "rank": 35,
+            "name": "CITY OF DEADWOOD",
+            "originalNames": ["CITY OF DEADWOOD"],
+            "kind": "government",
+            "amount": 20625250
+          },
+          {
+            "rank": 36,
+            "name": "CITY OF SPEARFISH",
+            "originalNames": ["CITY OF SPEARFISH"],
+            "kind": "government",
+            "amount": 19830022
+          },
+          {
+            "rank": 37,
+            "name": "RANDALL COMMUNITY WATER DIST",
+            "originalNames": ["RANDALL COMMUNITY WATER DIST"],
+            "kind": "government",
+            "amount": 18980770
+          },
+          {
+            "rank": 38,
+            "name": "YANKTON SCHOOL DISTRICT 63-3",
+            "originalNames": ["YANKTON SCHOOL DISTRICT 63-3"],
+            "kind": "government",
+            "amount": 18171269
+          },
+          {
+            "rank": 39,
+            "name": "TEA AREA SCHOOL DIST 41-5",
+            "originalNames": ["TEA AREA SCHOOL DIST 41-5"],
+            "kind": "government",
+            "amount": 17654607
+          },
+          {
+            "rank": 40,
+            "name": "MITCHELL SCHOOL DISTRICT 17-2",
+            "originalNames": ["MITCHELL SCHOOL DISTRICT 17-2"],
+            "kind": "government",
+            "amount": 17432089
+          },
+          {
+            "rank": 41,
+            "name": "PAUL REED CONSTRUCTION & SUPPL",
+            "originalNames": ["PAUL REED CONSTRUCTION & SUPPL"],
+            "kind": "organization",
+            "amount": 17379009
+          },
+          {
+            "rank": 42,
+            "name": "JOURNEY GROUP COMPANIES",
+            "originalNames": ["JOURNEY GROUP COMPANIES"],
+            "kind": "organization",
+            "amount": 16851188
+          },
+          {
+            "rank": 43,
+            "name": "SOUTHEAST TECHNICAL INSTITUTE",
+            "originalNames": ["SOUTHEAST TECHNICAL INSTITUTE"],
+            "kind": "government",
+            "amount": 16551794
+          },
+          {
+            "rank": 44,
+            "name": "PIERRE SCHOOL DISTRICT 32-2",
+            "originalNames": ["PIERRE SCHOOL DISTRICT 32-2"],
+            "kind": "government",
+            "amount": 16296959
+          },
+          {
+            "rank": 45,
+            "name": "GETTY ABSTRACT & TITLE CO",
+            "originalNames": ["GETTY ABSTRACT & TITLE CO"],
+            "kind": "organization",
+            "amount": 16250027
+          },
+          {
+            "rank": 46,
+            "name": "MEADE SCHOOL DISTRICT 46-1",
+            "originalNames": ["MEADE SCHOOL DISTRICT 46-1"],
+            "kind": "government",
+            "amount": 16168228
+          },
+          {
+            "rank": 47,
+            "name": "ANDERSON WESTERN INC",
+            "originalNames": ["ANDERSON WESTERN INC"],
+            "kind": "organization",
+            "amount": 15993128
+          },
+          {
+            "rank": 48,
+            "name": "MORRIS INC",
+            "originalNames": ["MORRIS INC"],
+            "kind": "organization",
+            "amount": 15156229
+          },
+          {
+            "rank": 49,
+            "name": "BX CIVIL & CONSTRUCTION",
+            "originalNames": ["BX CIVIL & CONSTRUCTION"],
+            "kind": "organization",
+            "amount": 15154695
+          },
+          {
+            "rank": 50,
+            "name": "M10 INC",
+            "originalNames": ["M10 INC"],
+            "kind": "organization",
+            "amount": 15067805
+          },
+          {
+            "rank": 51,
+            "name": "WEB WATER DEVELOPMENT ASSN INC",
+            "originalNames": ["WEB WATER DEVELOPMENT ASSN INC"],
+            "kind": "organization",
+            "amount": 14417433
+          },
+          {
+            "rank": 52,
+            "name": "MNI WASTE WATER COMPANY",
+            "originalNames": ["MNI WASTE WATER COMPANY"],
+            "kind": "organization",
+            "amount": 14089190
+          },
+          {
+            "rank": 53,
+            "name": "WEX HEALTH INC",
+            "originalNames": ["WEX HEALTH INC"],
+            "kind": "organization",
+            "amount": 13981081
+          },
+          {
+            "rank": 54,
+            "name": "HURON - CITY OF",
+            "originalNames": ["HURON - CITY OF"],
+            "kind": "government",
+            "amount": 13699550
+          },
+          {
+            "rank": 55,
+            "name": "HEAVY CONSTRUCTORS INC",
+            "originalNames": ["HEAVY CONSTRUCTORS INC"],
+            "kind": "organization",
+            "amount": 13677197
+          },
+          {
+            "rank": 56,
+            "name": "MIDWEST CONTRACTING LLC",
+            "originalNames": ["MIDWEST CONTRACTING LLC"],
+            "kind": "organization",
+            "amount": 13142192
+          },
+          {
+            "rank": 57,
+            "name": "REDMANE TECHNOLOGY LLC",
+            "originalNames": ["REDMANE TECHNOLOGY LLC"],
+            "kind": "organization",
+            "amount": 12453910
+          },
+          {
+            "rank": 58,
+            "name": "K&H LLC",
+            "originalNames": ["K&H LLC"],
+            "kind": "organization",
+            "amount": 12115541
+          },
+          {
+            "rank": 59,
+            "name": "BLACK HILLS SPECIAL SERVICES",
+            "originalNames": ["BLACK HILLS SPECIAL SERVICES"],
+            "kind": "organization",
+            "amount": 11364239
+          },
+          {
+            "rank": 60,
+            "name": "A&R CONSTRUCTION CO",
+            "originalNames": ["A&R CONSTRUCTION CO"],
+            "kind": "organization",
+            "amount": 11065599
+          },
+          {
+            "rank": 61,
+            "name": "FOOTHILLS CONTRACTING INC",
+            "originalNames": ["FOOTHILLS CONTRACTING INC"],
+            "kind": "organization",
+            "amount": 10928522
+          },
+          {
+            "rank": 62,
+            "name": "CITY OF BOX ELDER",
+            "originalNames": ["CITY OF BOX ELDER"],
+            "kind": "government",
+            "amount": 10580464
+          },
+          {
+            "rank": 63,
+            "name": "GENERAL EXCAVATING LLC",
+            "originalNames": ["GENERAL EXCAVATING LLC"],
+            "kind": "organization",
+            "amount": 10540790
+          },
+          {
+            "rank": 64,
+            "name": "HULSTEIN EXCAVATING INC",
+            "originalNames": ["HULSTEIN EXCAVATING INC"],
+            "kind": "organization",
+            "amount": 10302065
+          },
+          {
+            "rank": 65,
+            "name": "MITCHELL TECHNICAL COLLEGE",
+            "originalNames": ["MITCHELL TECHNICAL COLLEGE"],
+            "kind": "government",
+            "amount": 10125194
+          },
+          {
+            "rank": 66,
+            "name": "BOWES CONSTRUCTION INC",
+            "originalNames": ["BOWES CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 9977410
+          },
+          {
+            "rank": 67,
+            "name": "ASPHALT PAVING & MATERIALS CO",
+            "originalNames": ["ASPHALT PAVING & MATERIALS CO"],
+            "kind": "organization",
+            "amount": 9868802
+          },
+          {
+            "rank": 68,
+            "name": "REEDE CONSTRUCTION INC",
+            "originalNames": ["REEDE CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 9811958
+          },
+          {
+            "rank": 69,
+            "name": "SPEARFISH SCHOOL DISTRICT 40-2",
+            "originalNames": ["SPEARFISH SCHOOL DISTRICT 40-2"],
+            "kind": "government",
+            "amount": 9495528
+          },
+          {
+            "rank": 70,
+            "name": "NELCO ARCHITECTURE INC",
+            "originalNames": ["NELCO ARCHITECTURE INC"],
+            "kind": "organization",
+            "amount": 9474791
+          },
+          {
+            "rank": 71,
+            "name": "NORTH SIOUX CITY--CITY OF",
+            "originalNames": ["NORTH SIOUX CITY--CITY OF"],
+            "kind": "government",
+            "amount": 9433659
+          },
+          {
+            "rank": 72,
+            "name": "D&G CONCRETE CONSTRUCTION INC",
+            "originalNames": ["D&G CONCRETE CONSTRUCTION INC"],
+            "kind": "organization",
+            "amount": 9419659
+          },
+          {
+            "rank": 73,
+            "name": "WESTERN DAKOTA TECHNICAL COLLE",
+            "originalNames": ["WESTERN DAKOTA TECHNICAL COLLE"],
+            "kind": "government",
+            "amount": 9229321
+          },
+          {
+            "rank": 74,
+            "name": "DELL MARKETING LP",
+            "originalNames": ["DELL MARKETING LP"],
+            "kind": "organization",
+            "amount": 9189769
+          },
+          {
+            "rank": 75,
+            "name": "MINNEHAHA COUNTY AUDITOR",
+            "originalNames": ["MINNEHAHA COUNTY AUDITOR"],
+            "kind": "government",
+            "amount": 8933970
+          },
+          {
+            "rank": 76,
+            "name": "WEST CENTRAL SCHOOL DIST 49-7",
+            "originalNames": ["WEST CENTRAL SCHOOL DIST 49-7"],
+            "kind": "government",
+            "amount": 8882544
+          },
+          {
+            "rank": 77,
+            "name": "OGLALA SIOUX TRIBE",
+            "originalNames": ["OGLALA SIOUX TRIBE"],
+            "kind": "government",
+            "amount": 8853794
+          },
+          {
+            "rank": 78,
+            "name": "PUETZ DESIGN BUILD INC",
+            "originalNames": ["PUETZ DESIGN BUILD INC"],
+            "kind": "organization",
+            "amount": 8841542
+          },
+          {
+            "rank": 79,
+            "name": "VERMILLION SCHOOL DIST 13-1",
+            "originalNames": ["VERMILLION SCHOOL DIST 13-1"],
+            "kind": "government",
+            "amount": 8712225
+          },
+          {
+            "rank": 80,
+            "name": "CITY OF MADISON",
+            "originalNames": ["CITY OF MADISON"],
+            "kind": "government",
+            "amount": 8673926
+          },
+          {
+            "rank": 81,
+            "name": "LEWIS & CLARK BEHVRL HLTH SVCS",
+            "originalNames": ["LEWIS & CLARK BEHVRL HLTH SVCS"],
+            "kind": "organization",
+            "amount": 8617359
+          },
+          {
+            "rank": 82,
+            "name": "ARAMARK SERVICES INC",
+            "originalNames": ["ARAMARK SERVICES INC"],
+            "kind": "organization",
+            "amount": 8600143
+          },
+          {
+            "rank": 83,
+            "name": "BELLE FOURCHE SCHOOL DIST 9-1",
+            "originalNames": ["BELLE FOURCHE SCHOOL DIST 9-1"],
+            "kind": "government",
+            "amount": 8543309
+          },
+          {
+            "rank": 84,
+            "name": "AGE CORPORATION",
+            "originalNames": ["AGE CORPORATION"],
+            "kind": "organization",
+            "amount": 8492569
+          },
+          {
+            "rank": 85,
+            "name": "STURGIS CITY OF",
+            "originalNames": ["STURGIS CITY OF"],
+            "kind": "government",
+            "amount": 8385203
+          },
+          {
+            "rank": 86,
+            "name": "SF ONE STOP LLC",
+            "originalNames": ["SF ONE STOP LLC"],
+            "kind": "organization",
+            "amount": 8339407
+          },
+          {
+            "rank": 87,
+            "name": "SANTEL COMMUNICATIONS",
+            "originalNames": ["SANTEL COMMUNICATIONS"],
+            "kind": "organization",
+            "amount": 8322251
+          },
+          {
+            "rank": 88,
+            "name": "WAGNER COMMUNITY SCHOOL 11-4",
+            "originalNames": ["WAGNER COMMUNITY SCHOOL 11-4"],
+            "kind": "government",
+            "amount": 8241934
+          },
+          {
+            "rank": 89,
+            "name": "BEHAVIOR MANAGEMENT SYSTEMS",
+            "originalNames": ["BEHAVIOR MANAGEMENT SYSTEMS"],
+            "kind": "organization",
+            "amount": 7782540
+          },
+          {
+            "rank": 90,
+            "name": "JENSEN ROCK & SAND INC",
+            "originalNames": ["JENSEN ROCK & SAND INC"],
+            "kind": "organization",
+            "amount": 7595290
+          },
+          {
+            "rank": 91,
+            "name": "CITY OF BRANDON",
+            "originalNames": ["CITY OF BRANDON"],
+            "kind": "government",
+            "amount": 7499010
+          },
+          {
+            "rank": 92,
+            "name": "PENNINGTON COUNTY TREASURER",
+            "originalNames": ["PENNINGTON COUNTY TREASURER"],
+            "kind": "government",
+            "amount": 7277018
+          },
+          {
+            "rank": 93,
+            "name": "CITY OF PHILIP",
+            "originalNames": ["CITY OF PHILIP"],
+            "kind": "government",
+            "amount": 7176138
+          },
+          {
+            "rank": 94,
+            "name": "SISSETON SCHOOL DISTRICT 54-2",
+            "originalNames": ["SISSETON SCHOOL DISTRICT 54-2"],
+            "kind": "government",
+            "amount": 7136905
+          },
+          {
+            "rank": 95,
+            "name": "ROSEBUD SIOUX TRIBE",
+            "originalNames": ["ROSEBUD SIOUX TRIBE"],
+            "kind": "government",
+            "amount": 7066009
+          },
+          {
+            "rank": 96,
+            "name": "CITY OF VERMILLION",
+            "originalNames": ["CITY OF VERMILLION"],
+            "kind": "government",
+            "amount": 6990939
+          },
+          {
+            "rank": 97,
+            "name": "ISTATE TRUCK INC",
+            "originalNames": ["ISTATE TRUCK INC"],
+            "kind": "organization",
+            "amount": 6933569
+          },
+          {
+            "rank": 98,
+            "name": "GOLDEN WEST TELECOMM CO-OP INC",
+            "originalNames": ["GOLDEN WEST TELECOMM CO-OP INC"],
+            "kind": "organization",
+            "amount": 6894342
+          },
+          {
+            "rank": 99,
+            "name": "MUTH ELECTRIC INC",
+            "originalNames": ["MUTH ELECTRIC INC"],
+            "kind": "organization",
+            "amount": 6885831
+          },
+          {
+            "rank": 100,
+            "name": "HEALTHCARE SERVICES GROUP INC",
+            "originalNames": ["HEALTHCARE SERVICES GROUP INC"],
+            "kind": "organization",
+            "amount": 6761478
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 77320344,
+          "payees": 5601
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 1617601213,
+        "total": 4042841988
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2025-07", "amount": 420001500 },
+          { "month": "2025-08", "amount": 422592663 },
+          { "month": "2025-09", "amount": 367726912 },
+          { "month": "2025-10", "amount": 427691590 },
+          { "month": "2025-11", "amount": 280677613 },
+          { "month": "2025-12", "amount": 309755455 },
+          { "month": "2026-01", "amount": 351376277 },
+          { "month": "2026-02", "amount": 268232029 },
+          { "month": "2026-03", "amount": 260354511 },
+          { "month": "2026-04", "amount": 266137342 },
+          { "month": "2026-05", "amount": 331001871 },
+          { "month": "2026-06", "amount": 337294225 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2026",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear1.csv: every row, column \"amt\" summed",
+          "note": "Every row's ap_payment_date falls in FY2026 (July 2025 to June 2026); file as published on 2026-12-12."
+        },
+        "byAgency": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2026",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear1.csv: every row, column \"amt\" summed by column \"agency\" (agency code; names from https://open.sd.gov/info_agencies.htm)"
+        },
+        "payees": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2026",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear1.csv: every row, column \"amt\" summed by column \"vendor_name\""
+        },
+        "monthly": {
+          "sourceId": "sd-bfm-checkbook-detail-fy2026",
+          "query": "https://bfm.sd.gov/ledger/CheckbookDetailPriorYear1.csv: every row, column \"amt\" summed by the year and month of column \"ap_payment_date\""
+        }
+      },
+      "notes": [
+        "237,330 rows (invoices paid, one per paying agency) on 200,805 vouchers, paid between 2025-07-02 and 2026-06-26. Payment counts are rows: an invoice charged to several agencies counts once for each.",
+        "1,100 rows carry negative amounts (credits, $1.1 million in all); they are kept as recorded. The files mark no payment as canceled or voided."
+      ]
+    }
+  ],
+  "redactionLog": {
+    "rules": [
+      "Individuals are never named. A payee is counted under 'Payments to individuals (names not shown)' when the state marks it as a person (an entity type such as 'Individual - Sole Proprietor'), when the state withheld the name ('Undisclosed', 'Masked to protect Not Public Data'), or when the name reads as a person's (pipeline/checkbooks/lib/person.ts).",
+      "Organizations are named only as recorded payees, and only on positive evidence that they are organizations: a legal form or an institutional word in the name, the state's own entity type, or a reviewed list kept per state.",
+      "A top payee without that evidence is held back, counted with all other payees, and logged here as 'unverified_name_held'.",
+      "No salaries of individuals: payroll is not part of a checkbook, and any payment to a person, in any category, is only counted in the individuals total.",
+      "Bulk lines the state records without a payee are shown as not itemized, under the state's own label.",
+      "namesDigest is the sha256 of the withheld names (normalized, sorted, one per line), so an auditor holding the raw files can confirm the set without the names being published."
+    ],
+    "years": [
+      {
+        "fiscalYear": 2025,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 4985,
+            "amount": 71284336,
+            "rules": {
+              "credential_or_suffix": 81,
+              "estate_of_person": 1,
+              "given_name": 4610,
+              "honorific": 7,
+              "initial": 223,
+              "personal_trust": 20,
+              "practice_of_person": 41,
+              "trustee_of_person": 2
+            }
+          }
+        ],
+        "namesDigest": "2649793c0a9ab25eba4578455aca7bf088f410a67b6149238627143140e1c5d4"
+      },
+      {
+        "fiscalYear": 2026,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 5601,
+            "amount": 77320344,
+            "rules": {
+              "credential_or_suffix": 81,
+              "estate_of_person": 1,
+              "given_name": 5169,
+              "honorific": 9,
+              "initial": 277,
+              "personal_trust": 20,
+              "practice_of_person": 41,
+              "trustee_of_person": 3
+            }
+          }
+        ],
+        "namesDigest": "0f76da3141938df74a1811e96bc0379638f830b959c0d2f74f3da6a8e1351fca"
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2025,
+      "ours": 4302394530,
+      "theirs": 4302394530,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2025"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2025,
+      "ours": 4302394530,
+      "theirs": 4302394530,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2025"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2025,
+      "ours": 4302394530,
+      "theirs": 4302394530,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2025"
+    },
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2026,
+      "ours": 4042841988,
+      "theirs": 4042841988,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2026"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2026,
+      "ours": 4042841988,
+      "theirs": 4042841988,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2026"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2026,
+      "ours": 4042841988,
+      "theirs": 4042841988,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "sd-bfm-checkbook-detail-fy2026"
+    },
+    {
+      "check": "published_crosscheck",
+      "fiscalYear": 2026,
+      "ours": 4042841988,
+      "theirs": 4040895970,
+      "ratio": 1.0005,
+      "status": "explained",
+      "note": "BFM's interactive Open Checkbook reports $4,040,895,970 in 361,634 transactions for FY2026; the detail file sums to $1,946,018 more (0.048%). The app files payments by accounting period and expense category, the detail file by payment date, and its transactions are accounting lines (361,634 against 237,330 rows); BFM does not document the difference.",
+      "sourceId": "sd-bfm-open-checkbook"
+    },
+    {
+      "check": "state_ledger_ratio",
+      "fiscalYear": 2025,
+      "ours": 4302394530,
+      "theirs": 7004611000,
+      "ratio": 0.6142,
+      "status": "explained",
+      "note": "Ratio 0.61, within the expected range 0.45–0.8. Expected gap: the ACFR's governmental funds expenditures (modified accrual basis) count state payroll, payments made outside the accounts payable system (most of Medicaid) and debt service, which the checkbook does not hold; the checkbook, in turn, has no fund code, so any payments it holds from funds outside the governmental funds (enterprise, internal service and custodial funds) cannot be separated from the rest.",
+      "sourceId": "sd-bfm-acfr-fy2025"
+    }
+  ],
+  "notes": [
+    "South Dakota's checkbook detail lists payments to registered vendors from the state's central accounts payable system. Open SD says these are 82.5% of all contract and non-contract expenditures; payroll, most Medicaid spending, pension benefits and the agencies with their own financial systems (the Board of Regents' universities and four authorities) are not in it, so its totals are well below the state's spending.",
+    "Open SD publishes the detail only for the current fiscal year and the two before it, so this file starts at FY2025; FY2027 is in progress and left out. Fiscal years are July to June, by the payment date (ap_payment_date).",
+    "Agencies are recorded as codes. Names come from Open SD's list of agency codes; codes 028, 032 and 320 are not on that list. Their totals sit inside the Department of Revenue, the Department of Agriculture and Natural Resources and the State Treasurer in the Open Checkbook app's FY2026 department totals, so they are named for those departments with the code. Code 028's largest payees are lottery and gaming suppliers; code 032's are conservation and water development districts.",
+    "The largest payees are cities, counties and school districts: most of the Department of Revenue's payments ($0.80-0.82 billion a year) go to cities and counties, and most of the Department of Education's ($0.98-1.07 billion) to school districts.",
+    "The files record no payee type and never withhold a name, so people (written 'LAST, FIRST M') are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals.",
+    "The name detector errs toward privacy, so some organizations are counted among individuals. The largest is 'BRANDON VALLEY', the Brandon Valley School District 49-2, paid by the Department of Education ($30.1 million in FY2025 and $31.4 million in FY2026, about two-fifths of the individuals total); others are companies named for a person, such as construction firms, law offices and clinics.",
+    "BFM's interactive Open Checkbook (southdakota.spending.socrata.com) shows FY2026 and FY2027 by department, program and expense category, filed by accounting period; its expense categories are not in the detail files and cannot be joined to their rows, so this file does not use them."
+  ]
+}
