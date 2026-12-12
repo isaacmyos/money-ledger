@@ -1,0 +1,29 @@
+PASS focus ring on every tab stop of / (131 stops)
+FAIL focus ring on every tab stop of /mn/ (34 stops): A.go-deeper-link "Minnesota Money Ledger"
+PASS focus ring on every tab stop of /transparency/ (250 stops)
+PASS focus ring on every tab stop of /audit-findings/ (65 stops)
+PASS focus ring on every tab stop of /mn/audit-findings/ (36 stops)
+PASS focus ring on every tab stop of /compare/ (10 stops)
+PASS focus ring on every tab stop of /tx/austin/ (39 stops)
+PASS / map: Minnesota reachable by Tab: after 40 presses
+PASS / map: Enter opens Minnesota: http://localhost:4173/mn/
+PASS / map list opens with Enter: next focus INPUT ; after ArrowRight first rows: ["StateSpending per residentGroup","District of Columbia$29,573 per resident","Alaska$21,746 per resident$16,000 or mor"]
+PASS /transparency/ map: Minnesota reachable by Tab: after 32 presses
+PASS /transparency/ map: Enter opens Minnesota: http://localhost:4173/transparency/mn/
+PASS /transparency/ map list opens with Enter: next focus INPUT ; after ArrowRight first rows: ["StateScoreRankGroup","Washington93.3 of 100, very high1stVery ","New York93.1 of 100, very high2ndVery hi"]
+PASS compare: Compare button reachable after the selects: after 4 more presses
+PASS compare: pick two states and submit by keyboard: http://localhost:4173/compare/?s=mn&s=wi&s=&s=&scope=state_and_local h1="Minnesota and Wisconsin compared"
+PASS compare: focus after result renders: body (reader starts at top; result not announced unless live)
+PASS places filter by typing: ["Bridgeport, ConnecticutCity","Portland, MaineCity","Portland, OregonCity"] status="3 places found"
+PASS places filter: Enter with several matches: http://localhost:4173/places/?q=port
+PASS audit-findings: sort control reachable by Tab: after 13
+PASS popover: Enter opens, Escape closes, focus returns: opened=1 closed=0 focus=fig fig--hero fig--tap
+PASS drawer: Enter opens modal, focus inside, Escape closes: focus after: drawer-link cat-link
+PASS no-JS /: {"h1":"Where public money comes from, and where it goes","jsOnlyVisible":0,"tablesVisible":1,"chartsVisible":0,"bothDollarViews":0,"overflow":-15,"textLen":2792}
+PASS no-JS /mn/: {"h1":"Minnesota's state government spent $60.7 billion in fiscal 2024.","jsOnlyVisible":0,"tablesVisible":8,"chartsVisible":8,"bothDollarViews":8,"overflow":-15,"textLen":12098}
+PASS no-JS /compare/mn-wi/: {"h1":"Minnesota and Wisconsin compared","jsOnlyVisible":0,"tablesVisible":0,"chartsVisible":0,"bothDollarViews":0,"overflow":-15,"textLen":3588}
+PASS no-JS /transparency/: {"h1":"What each state publishes about its money","jsOnlyVisible":0,"tablesVisible":3,"chartsVisible":0,"bothDollarViews":0,"overflow":-15,"textLen":18411}
+PASS no-JS /mn/audit-findings/: {"h1":"What auditors found in Minnesota's federal programs","jsOnlyVisible":0,"tablesVisible":0,"chartsVisible":0,"bothDollarViews":0,"overflow":-15,"textLen":5486}
+PASS no-JS /federal/: {"h1":"The federal government spent $7.4 trillion in fiscal 2026.","jsOnlyVisible":0,"tablesVisible":9,"chartsVisible":8,"bothDollarViews":8,"overflow":-15,"textLen":12635}
+PASS no-JS compare picker result (?s=mn&s=wi): Compare Compare states Spending per resident, side by side, for the same year and the same governments. Common comparisons Neighboring states, and a few large states people often compare. Find a 
+PASS no-JS search ?q=austin: Places Every state and city The federal government, all 50 states and DC, and the largest city in each state plus every city of 500,000 people or more. Searc
