@@ -57,6 +57,10 @@ describe("layout components", () => {
     const list = linkList({ items: [{ label: "<b>", href: "/x/", meta: "$1" }], id: "places" });
     expect(list).toContain("&lt;b&gt;");
     expect(list).toContain('id="places"');
+    // Short labels (state names) take two columns even on a phone, and are dense on wide screens.
+    const short = linkList({ items: [{ label: "Iowa", href: "/ia/" }], short: true });
+    expect(short).toContain('class="links links--dense links--short"');
+    expect(uiCss()).toMatch(/\.links--short \{\s*columns: 2;/);
     const field = searchField({
       id: "q",
       label: "Search",

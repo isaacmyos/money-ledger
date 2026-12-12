@@ -165,7 +165,7 @@ ${section({
     label: "Comparisons",
   })}`,
 })}
-${section({ id: "all", title: "Every state", body: linkList({ items: [{ label: "Federal government", href: "/federal/" }, ...stateLinks], dense: true, label: "Every state" }) })}
+${section({ id: "all", title: "Every state", body: linkList({ items: [{ label: "Federal government", href: "/federal/" }, ...stateLinks], short: true, label: "Every state" }) })}
 ${section({ id: "about-site", title: "How to read this site", body: `<p class="section-intro">We show what governments reported to the Census Bureau, the Treasury and USAspending, and how we counted it. Missing figures say so; they are never shown as zero. <a href="/methods/">Read how we count</a>.</p>` })}`;
   return page({
     title: "Money Ledger",

@@ -70,6 +70,8 @@ export interface LinkListProps {
   id?: string | undefined;
   /** Several columns on wide screens, for long alphabetical lists. */
   dense?: boolean;
+  /** Labels short enough (state names) for two columns even on a phone; implies dense. */
+  short?: boolean;
   label?: string | undefined;
 }
 
@@ -82,7 +84,8 @@ export function linkList(p: LinkListProps): string {
     .join("");
   const id = p.id === undefined ? "" : ` id="${esc(p.id)}"`;
   const label = p.label === undefined ? "" : ` aria-label="${esc(p.label)}"`;
-  return `<ul class="${cx("links", p.dense === true && "links--dense")}"${id}${label}>${items}</ul>`;
+  const dense = p.dense === true || p.short === true;
+  return `<ul class="${cx("links", dense && "links--dense", p.short === true && "links--short")}"${id}${label}>${items}</ul>`;
 }
 
 export interface SearchFieldProps {
