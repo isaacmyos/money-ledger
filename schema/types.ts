@@ -70,9 +70,41 @@ export const REVENUE_SOURCES = [
 ] as const;
 export type RevenueSource = (typeof REVENUE_SOURCES)[number];
 
+/** Treasury's 19 budget functions (Monthly Treasury Statement, Table 9). Federal records only. */
+export const FEDERAL_FUNCTIONS = [
+  "national_defense",
+  "international_affairs",
+  "general_science_space_technology",
+  "energy",
+  "natural_resources_environment",
+  "agriculture",
+  "commerce_housing_credit",
+  "transportation",
+  "community_regional_development",
+  "education_training_employment_social_services",
+  "health",
+  "medicare",
+  "income_security",
+  "social_security",
+  "veterans_benefits_services",
+  "administration_of_justice",
+  "general_government",
+  "net_interest",
+  "undistributed_offsetting_receipts",
+] as const;
+export type FederalFunction = (typeof FEDERAL_FUNCTIONS)[number];
+
+/**
+ * What "debt" means in a record. Only records with the same kind are ever compared.
+ * - held_by_public: federal debt held by the public (excludes debt held by trust funds)
+ * - gross_outstanding: Census total debt outstanding, long- and short-term (states, cities)
+ * A record without debtKind is gross_outstanding.
+ */
+export type DebtKind = "held_by_public" | "gross_outstanding";
+
 /** Where a number came from. Stored once per field mapping, not per number. */
 export interface SourceRef {
-  sourceId: string; // key into data/sources.json, e.g. "census-aslgf-2024"
+  sourceId: string; // id of a Source in data/sources/<pipeline>.json, e.g. "census-aslgf-2024"
   items: string[]; // the source's own line or item codes summed into this field
   note?: string;
 }
@@ -83,8 +115,14 @@ export interface FinanceRecord {
   fiscalYear: number; // the year the fiscal year ends
   basis: "census_general" | "acfr_government_wide" | "treasury_mts"; // accounting basis, always shown
   revenue: { total: Amount; bySource: Record<RevenueSource, Amount> };
-  spending: { total: Amount; byFunction: Record<SpendingFunction, Amount> };
+  spending: {
+    total: Amount;
+    byFunction: Record<SpendingFunction, Amount>;
+    /** Federal records only: Treasury's own breakdown, which byFunction cannot hold faithfully. */
+    byFederalFunction?: Record<FederalFunction, Amount>;
+  };
   debtOutstanding: Amount;
+  debtKind?: DebtKind;
   receipts: Record<string, SourceRef>; // field path ("spending.byFunction.police") -> source
   notes: string[]; // plain-English caveats shown with the record
 }

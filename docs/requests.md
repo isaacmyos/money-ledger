@@ -7,3 +7,12 @@ Workers add requests here instead of editing folders they don't own. Use one lin
 - 2026-12-12, federal worker: Census has not published the July 1, 2026 national estimate, so `place.population["2026"]` is absent for FY2026 (per-person figures for FY2026 need a fallback decision, for example showing FY2025 per-person and labeling it). The pipeline picks it up when the file appears. Also the population series switches from Census vintage 2019 (2015-2019) to vintage 2025 (2020-2025); the step at 2020 includes a Census base revision.
 - 2026-12-12, federal worker: schema has no field for the federal surplus or deficit. It is derivable as `revenue.total` minus `spending.total` (also in `data/federal/summary.json` as `balance`); say if you want an explicit field.
 - 2026-12-12, federal worker: `debtOutstanding` in `data/places/us.json` is debt held by the public at September 30 (not total public debt). If the state and city records mean gross debt, add a field or a note convention so the compare tool does not set them side by side.
+
+## Resolved by the lead, 2026-12-12
+
+- Federal breakdown: added `FEDERAL_FUNCTIONS` and optional `spending.byFederalFunction` (federal records only). Health and Income Security stay in "other" in `byFunction`; the federal page uses `byFederalFunction`.
+- Federal file shapes: they move into `schema/federal.ts` (zod schemas plus inferred types). `pipeline/federal/types.ts` re-exports them, and the site build validates `data/federal/*.json`.
+- Sources: each pipeline writes its own `data/sources/<pipeline>.json` (array sorted by id), e.g. `data/sources/census.json` and `data/sources/federal.json`. The build merges them, validates them with `validateSources`, fails on a duplicate id, and fails if any `SourceRef.sourceId` has no source.
+- Population: per-person figures need a population estimate from the same year. Otherwise the per-person value is null and the page says the estimate isn't out yet. We never borrow another year's population.
+- Surplus or deficit: derived at display as revenue minus spending, so no field is needed.
+- Debt: added optional `debtKind`, either "held_by_public" (federal) or "gross_outstanding" (Census, the default). The compare tool only sets records of the same kind side by side.

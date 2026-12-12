@@ -51,3 +51,12 @@ Parallel workers stay inside the folders they own. To change something outside t
 - `npm run check`: types, lint and format check
 - `npm run e2e`: Playwright end-to-end, axe and screenshots (uses `/usr/bin/google-chrome` locally)
 - `npm run pipeline:census` / `npm run pipeline:federal`: refresh data
+
+## Conventions (decided 2026-12-12)
+
+- **Sources.** Every pipeline writes `data/sources/<pipeline>.json`. The build merges them and checks every `sourceId`.
+- **Per person.** Uses the same year's population only. Otherwise the value is null and labeled "estimate not yet published".
+- **Deficit.** Computed at display, never stored.
+- **Debt.** `debtKind` decides what is comparable. Federal debt is held by the public; states and cities use Census gross outstanding debt.
+- **Federal breakdown.** `spending.byFederalFunction` holds Treasury's 19 functions. `byFunction` holds only the lines that truly match state and local ones.
+- **Fetching.** Pipelines and agents fetch with scripts (Node fetch with `NODE_USE_ENV_PROXY=1`, or curl), never with page-by-page web tools. Official data APIs come first.

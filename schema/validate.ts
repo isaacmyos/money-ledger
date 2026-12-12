@@ -1,12 +1,14 @@
 // Runtime validation mirroring schema/types.ts. Keep the two in step.
 import { z } from "zod";
 import {
+  FEDERAL_FUNCTIONS,
   REVENUE_SOURCES,
   SCHEMA_VERSION,
   SERVICES,
   SPENDING_FUNCTIONS,
   type IndexEntry,
   type PlaceFile,
+  type Source,
 } from "./types.ts";
 
 const amount = z.discriminatedUnion("kind", [
@@ -48,8 +50,13 @@ const financeRecord = z.strictObject({
   fiscalYear: z.number().int(),
   basis: z.enum(["census_general", "acfr_government_wide", "treasury_mts"]),
   revenue: z.strictObject({ total: amount, bySource: keyedBy(REVENUE_SOURCES, amount) }),
-  spending: z.strictObject({ total: amount, byFunction: keyedBy(SPENDING_FUNCTIONS, amount) }),
+  spending: z.strictObject({
+    total: amount,
+    byFunction: keyedBy(SPENDING_FUNCTIONS, amount),
+    byFederalFunction: keyedBy(FEDERAL_FUNCTIONS, amount).optional(),
+  }),
   debtOutstanding: amount,
+  debtKind: z.enum(["held_by_public", "gross_outstanding"]).optional(),
   receipts: z.record(z.string(), sourceRef),
   notes: z.array(z.string()),
 });
@@ -80,6 +87,18 @@ const indexEntry = z.strictObject({
 
 const indexFile = z.array(indexEntry);
 
+const source = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  dataset: z.string().min(1),
+  url: z.string().url().startsWith("https://"),
+  coversYear: z.number().int(),
+  retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
+  terms: z.string().min(1),
+});
+const sourcesFile = z.array(source);
+
 export class ValidationError extends Error {
   constructor(what: string, issues: z.ZodError) {
     const lines = issues.issues.map((i) => `  ${i.path.join(".") || "(root)"}: ${i.message}`);
@@ -97,5 +116,16 @@ export function validatePlaceFile(input: unknown, label = "place file"): PlaceFi
 export function validateIndex(input: unknown, label = "index"): IndexEntry[] {
   const result = indexFile.safeParse(input);
   if (!result.success) throw new ValidationError(label, result.error);
+  return result.data;
+}
+
+export function validateSources(input: unknown, label = "sources"): Source[] {
+  const result = sourcesFile.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  const seen = new Set<string>();
+  for (const s of result.data) {
+    if (seen.has(s.id)) throw new Error(`${label}: duplicate source id ${s.id}`);
+    seen.add(s.id);
+  }
   return result.data;
 }
