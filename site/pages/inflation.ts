@@ -126,7 +126,10 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
     id: p.id,
     title: p.title,
     description: `${lead}Adjusted for inflation, in ${d.label}.${gap === null ? "" : ` ${gap}`}`,
-    points: p.points.map((pt) => ({ year: pt.year, amount: d.adjust(pt.amount, pt.year) })),
+    points: p.points.map((pt) => ({
+      year: pt.year,
+      amount: rounded(d.adjust(pt.amount, pt.year)),
+    })),
     valueLabel: `${p.valueLabel}, ${d.label}`,
     level: p.level ?? 3,
   });
@@ -234,6 +237,10 @@ function withDetail(
     },
   };
 }
+
+/** An adjusted amount in a chart and its table, to the dollar from $1,000 up (review M2). */
+const rounded = (a: Amount): Amount =>
+  a.kind === "value" ? { kind: "value", amount: wholeAbove(a.amount) } : a;
 
 /** An inflation-adjusted amount to the dollar: cents on an estimate that large are false precision. */
 export function wholeAbove(n: number, threshold = 1000): number {

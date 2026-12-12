@@ -317,6 +317,17 @@ describe("inflation", () => {
     expect(answer).toContain("the earlier figure is $10,048 in fiscal 2024 dollars");
   });
 
+  it("show adjusted figures to the dollar, without false cents on billions (review M2)", () => {
+    const adjusted = (path: string) =>
+      [...page(path).matchAll(/data-view="adjusted"[\s\S]*?<\/table>/g)].map((m) => m[0]).join("");
+    for (const path of ["federal", "mn"]) {
+      expect(adjusted(path)).not.toBe("");
+      expect(adjusted(path), path).not.toMatch(/\$\d{1,3}(,\d{3})+\.\d\d/);
+    }
+    // Actual dollars stay exact, as reported.
+    expect(page("federal")).toContain("$6,134,432,040,451");
+  });
+
   it("every change on every page says whether it is after or before inflation", () => {
     for (const p of pages) {
       for (const m of p.html.matchAll(/<p class="compare">([\s\S]*?)<\/p>/g)) {
