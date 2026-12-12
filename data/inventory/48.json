@@ -1,0 +1,141 @@
+{
+  "placeId": 48,
+  "name": "Texas",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://comptroller.texas.gov/transparency/revenue/",
+      "format": "Qlik dashboard (Payments to Payee view); per-search Excel export from the tool",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2018-FY2027 (about ten years); last data load 2026-12-10",
+      "update_frequency": "daily to weekly loads",
+      "notes": "Dashboard URL https://bivisual.cpa.texas.gov/CPA/opendocnotoolbar.htm?document=documents%5CTR_Master_UI.qvw returns 200, but data comes through the Qlik session, so a browser is needed. Fields: payee, agency, expenditure category, fund, comptroller object, payment month and date. The Comptroller's CPA Databases page also lists a login-only 'Search State Payments Issued' app (eSystems registration needed, so skip it). No bulk file or API found, and the open data portal has expenditure-by-county datasets rather than payee-level payments.",
+      "ids": ["data.texas.gov 2zpi-yjjs (State Expenditures By County 2024)", "data.texas.gov vuni-wtvk (appropriation numbers and titles)", "data.texas.gov gern-2bvs (comptroller object codes)", "data.texas.gov d57d-zxw6 (expenditure category codes)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.lbb.texas.gov/budget.aspx",
+      "format": "PDF General Appropriations Acts; Fiscal Size-Up PDFs and summary funding tables by article",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "GAA 2014-15 through 2026-27 linked on the page; archive back to 69th Legislature",
+      "update_frequency": "biennial",
+      "notes": "Example: https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2026_2027.pdf (206 on range request). Budget execution and LBB data tools were not checked. A builder would need to parse the PDFs.",
+      "ids": ["https://www.lbb.texas.gov/Documents/Publications/Fiscal_SizeUp/Fiscal_SizeUp.pdf"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.lbb.texas.gov/Legislative_Session.aspx",
+      "format": "PDF bill versions (introduced, House, Senate, conference); Legislative Appropriations Requests",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "89th Legislature (2025) posted; archives to 69th",
+      "update_frequency": "biennial; next session begins January 2027 (90th Legislature)",
+      "notes": "The LBB's recommended bill and agency requests normally come out in January of odd years. Nothing for 2028-29 is posted yet. The LBB site has a budget cycle diagram (https://www.lbb.texas.gov/Documents/Reference/2year.png).",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://hr.sao.texas.gov/WorkforceAnalysis/",
+      "format": "HTML report pages and PDFs (State Auditor's Office): FTE employees by agency, turnover, compensation and classification, salary schedules at https://hr.sao.texas.gov/CompensationSystem/SalarySchedules/",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown; reports by fiscal year",
+      "update_frequency": "annual",
+      "notes": "Aggregate headcount (FTE) and salary schedules exist. No official per-employee or by-title pay file found. The Comptroller's Employee Information System was retired on May 31, 2025. Third-party salary sites exist but are not official.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://comptroller.texas.gov/transparency/open-data/",
+      "format": "Agency-level datasets on data.texas.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "varies",
+      "update_frequency": "varies",
+      "notes": "No statewide grants register found. Agency datasets exist, e.g. Texas Commission on the Arts approved grants FY20-FY26. The Comptroller dashboard also covers payments to grantees.",
+      "ids": ["data.texas.gov kx98-5er6 (TCA All Approved Grants FY26)", "data.texas.gov pp37-5cwt (TCA FY25)"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://contracts.lbb.texas.gov",
+      "format": "LBB Contracts Database web search with linked contract documents; Comptroller statewide contract search at https://comptroller.texas.gov/purchasing/contracts/search.php",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "contracts above reporting thresholds (generally $50,000+); archive database also exists",
+      "update_frequency": "ongoing as agencies report",
+      "notes": "Search app returns 200; export options were not tested. DIR cooperative contract sales data is on the open data portal.",
+      "ids": ["data.texas.gov vipt-h4ye (DIR active cooperative contracts)", "data.texas.gov w64c-ndf7 (DIR contract sales FY2010-2025)", "data.texas.gov a743-wj72 (VSR data FY2026 to present)"]
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Texas has no state property tax. The Comptroller's Local Government Bond, Tax and Project Database (https://comptroller.texas.gov/transparency/local/hb103/) covers local levies.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.brb.texas.gov/",
+      "format": "Bond Review Board databases and publications; Socrata datasets",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "by fiscal year",
+      "update_frequency": "periodic (state debt dataset updated 2026-10-06, local 2026-12-10)",
+      "notes": "State and local debt outstanding by issuance by year.",
+      "ids": ["data.texas.gov f9ph-sura (Debt Outstanding By Issuance State By Year)", "data.texas.gov 3qmf-seku (Local By Year)"]
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://comptroller.texas.gov/transparency/revenue/",
+      "format": "Monthly Revenue Watch and XLSX downloads; Qlik revenue views; Socrata code tables",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "about ten years on the dashboard",
+      "update_frequency": "monthly",
+      "notes": "The page offers 'Download data (XLSX)' and a revenue history guide. Also 'Tax Exemptions and Incidence' reports.",
+      "ids": ["data.texas.gov xfck-ysny (Revenue Category Numbers and Titles)"]
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://sao.texas.gov/SAOReports/ReportNumber?id=26-555",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 (year ended 2025-08-31); auditor opinion 2026-02-20",
+      "update_frequency": "annual",
+      "notes": "Texas fiscal year ends Aug 31. The Comptroller posts the ACFR itself too.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.texas.gov/",
+      "format": "Socrata (catalog API works: /api/catalog/v1)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Comptroller index at https://comptroller.texas.gov/transparency/open-data/. Catalog search for payroll or state employees returned only superintendent salaries.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.lbb.texas.gov/budget.aspx",
+      "format": "HTML/PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "LBB also posts fiscal notes and HUB reports (Art IX key measures back to the 81st session); Comptroller TexStats dashboards.",
+      "ids": []
+    }
+  },
+  "summary": "Texas has a payee-level payments dashboard and PDF appropriations acts but no bulk checkbook or machine-readable budget, though data.texas.gov (Socrata) holds debt, code-table and some contract datasets."
+}

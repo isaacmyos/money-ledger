@@ -1,0 +1,141 @@
+{
+  "placeId": 49,
+  "name": "Utah",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://transparent.utah.gov/entities/vendor-payments-search",
+      "format": "React web app (State Auditor); CSV, Excel, HTML and JSON export of each search; BigQuery research dataset ut-sao-transparency-prod.transaction.transaction",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2009 onward across all entities (2009-2025 seen); state-only years not confirmed",
+      "update_frequency": "unknown; entities submit reports, so state-level data may lag",
+      "notes": "The app shell loads but results come from JS calls, so the export needs a browser or reverse-engineering the app's calls. A schema page documents the research BigQuery table: https://old.transparent.utah.gov/database_schema.php (contact the Auditor's office for access; not tested). Data is CC BY 4.0. Covers state and local entities, so filter to State of Utah.",
+      "ids": ["https://old.transparent.utah.gov/transaction_details.php", "https://old.transparent.utah.gov/ven.php", "https://old.transparent.utah.gov/database_schema.php"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://cobi.utah.gov/",
+      "format": "Legislature's Compendium of Budget Information (COBI) web app; Data Visualizer at https://le.utah.gov/CobiServlet/cobi/BudgetRD?key=budgetVisualizer",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY26-27 shown; earlier years in COBI archive",
+      "update_frequency": "annual",
+      "notes": "Line-item financials by agency with fund detail. Whether COBI offers a data export was not confirmed. The Governor's FY27 Power BI dashboard is also public (linked from the GOPB archive page).",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://gopb.utah.gov/current-recommended-budget/",
+      "format": "PDF (recommendations book and highlights); Power BI dashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY28 recommendations released 2026-12-02; archive back to 2000",
+      "update_frequency": "annual (the FY29 budget is to be released in December 2027)",
+      "notes": "Direct PDFs: https://gopb.utah.gov/wp-content/uploads/FY28-Governors-Budget-Recommendations.pdf and FY28-Governors-Budget-Highlights.pdf. Process timeline PDF: https://gopb.utah.gov/wp-content/uploads/2021/08/Budget-Timeline.pdf. The 2027 General Session (January to March) will act on it.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://old.transparent.utah.gov/job_title_search.php",
+      "format": "Web tools: Job Pay Search, Highest Paid Jobs, Most Common Jobs, Wage Trends, Compensation Downloader",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "Job-title aggregates exist without needing names. The Compensation Downloader is mentioned in the site menu; its output formats were not tested.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://transparent.utah.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No dedicated state grants register found; grants show in vendor payments. Governor's Office of Planning and Budget pages not searched in depth.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://purchasing.utah.gov/",
+      "format": "Statewide Contract Search (web)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current statewide contracts",
+      "update_frequency": "unknown",
+      "notes": "Agency-specific contracts not found in a public list.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://old.transparent.utah.gov/property.php",
+      "format": "Web tool",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "The State Tax Commission administers property tax rates and levies by taxing entity. A property tax page exists on Transparent Utah; the State Tax Commission's own data was not checked. The state levies a small statewide school property tax.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://treasurer.utah.gov/debt/",
+      "format": "PDF (Debt Affordability Study), bond official statements page",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "annual studies",
+      "update_frequency": "annual",
+      "notes": "Bond official statements: https://treasurer.utah.gov/for-investors/bond-official-statements/. Ratings are in the official statements.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://old.transparent.utah.gov/state_rvex.php",
+      "format": "Web tool (state revenue and expenditure)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "unknown",
+      "notes": "State Tax Commission also publishes collections reports (not opened).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://finance.utah.gov/state-agency-resources/reports/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 completed (State Auditor release 2025-12-30); FY24 at https://finance.utah.gov/wp-content/uploads/FY24-ACFR-Final.pdf",
+      "update_frequency": "annual",
+      "notes": "State Auditor release: https://storage.googleapis.com/wp-media-osa/7b96e744-news-release-osa-completes-2025-acfr.pdf",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://opendata.gis.utah.gov/",
+      "format": "ArcGIS Hub (geospatial)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The older general portal opendata.utah.gov is decommissioned. Transparent Utah serves the financial data. Its React bundle also loads static CSVs for higher-ed financials (e.g. /data/acfrs_higher_ed_totals.csv, /data/appr_summary.csv, /data/expenditure_by_institution_entity.csv).",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://gopb.utah.gov/results-management/grit-dashboard/",
+      "format": "Dashboard",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "GOPB GRIT performance dashboard and policy dashboards; Legislative Fiscal Analyst appropriation reports linked from GOPB.",
+      "ids": []
+    }
+  },
+  "summary": "Utah's Transparent Utah offers vendor-payment export and job-title pay tools plus a documented BigQuery dataset, the FY28 governor's budget was released 2026-12-02 as PDF, and the enacted budget is in the web-only COBI."
+}

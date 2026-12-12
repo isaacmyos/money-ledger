@@ -1,0 +1,141 @@
+{
+  "placeId": 53,
+  "name": "Washington",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/Spending/Checkbook",
+      "format": "Excel (.xlsx) per biennium, plus web checkbook",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2013-15 through 2025-27 biennia",
+      "update_frequency": "monthly (2025-27 file last modified 2026-11-19; data through October 2026)",
+      "notes": "Direct files: https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx (35 MB, HEAD returns 200) and VendorPayments2325.xlsx (55 MB). Other biennia likely follow the same pattern (not tested). Filterable by recipient, agency, category and month. Run by the Legislature's fiscal site.",
+      "ids": ["https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx", "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/",
+      "format": "Web budget data search (operating, capital, transportation), budget bill PDFs and project lists",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "per session",
+      "notes": "Data search pages: https://fiscal.wa.gov/Search/OperatingDataSearch.aspx (also Capital and Transportation). They load but the data and any download option did not appear in static HTML, so check in a browser. OFM (ofm.wa.gov) returned 403 to curl for all pages, including the ACFR PDF, so OFM budget documents are not reachable from the workspace.",
+      "ids": ["https://fiscal.wa.gov/statebudgets/operatingbudgetmain.aspx", "https://fiscal.wa.gov/statebudgets/AllBudgetsMain.aspx"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/BudgetBasics/BudgetProcess.aspx",
+      "format": "Web pages and PDFs; OFM budget site",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "biennial, with annual supplementals; the Governor's proposal comes in December before each session",
+      "notes": "The Governor's proposed 2027-29 budget was not seen (OFM is 403). The fiscal.wa.gov site says its budget sections cover proposed, current and prior budgets.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/Staffing/Salaries",
+      "format": "Web report; full download is sent by email request to leap@leg.wa.gov",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "2021-2025",
+      "update_frequency": "annual",
+      "notes": "Lists agency, position title and salary. The download link is a mailto, so the file is not directly fetchable. Documentation PDFs: /staffing/SalaryDataFAQ.pdf. Also a K-12 salaries page. Data.wa.gov has no statewide payroll dataset (only older 2010-2013 annual salary data).",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://data.wa.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants list found; agency-level datasets exist (e.g. DCYF child care stabilization grants kas3-3xup).",
+      "ids": ["kas3-3xup"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://data.wa.gov/dataset/Agency-Contracts-Fiscal-Year-2025/6fx9-ncas/data_preview",
+      "format": "Socrata datasets by fiscal year",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2014 through FY2025",
+      "update_frequency": "annual (all refreshed 2026-06-12)",
+      "notes": "Fields include agency, contract number, contractor, purpose, start/end dates, federal/state/other amounts and cost of contract. The view API returned a zero-length body from /api/views/<id>.json for one ID, but the catalog and columns worked. Statewide master contract sales: n8q6-4twj.",
+      "ids": ["6fx9-ncas (FY2025)", "s8d5-pj78 (FY2024)", "mz6y-pfem (FY2023)", "pwse-3zea (FY2022)", "buf8-6px9 (FY2021)", "3f3v-gugf (FY2018)", "xfwh-dmij (FY2017)", "jeuk-pueh (FY2014)", "n8q6-4twj (master contract sales)"]
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://dor.wa.gov/",
+      "format": "not checked",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Washington levies a state property tax for schools; Department of Revenue property tax statistics were not opened. A Tax Exemptions 2024 study (PDF and Excel) is at https://dor.wa.gov/about/statistics-reports/tax-incentives/tax-exemptions-2024.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/statebudgets/capitalbudgetmain.aspx",
+      "format": "Web and PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "biennial",
+      "notes": "Capital budget project lists on the fiscal site. The State Treasurer's debt reports and ratings were not checked.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/",
+      "format": "PDF/web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "The fiscal site has a revenue section and a 2026 Guide to Washington State Tax Structure PDF (https://fiscal.wa.gov/Revenue/2026GuideToWashingtonStateTaxStructure.pdf); the Economic and Revenue Forecast Council publishes collections reports (not opened).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://ofm.wa.gov/wp-content/uploads/FY-2025-Annual-Comprehensive-Financial-Report.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "FY2025; auditor report dated 2025-12-10",
+      "update_frequency": "annual",
+      "notes": "ofm.wa.gov returned 403 to curl. A browser worked in an earlier check.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.wa.gov/",
+      "format": "Socrata (catalog API works)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "About 2,191 items, much of it agency-specific.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://fiscal.wa.gov/",
+      "format": "Web",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Fiscal Information site also covers K-12 salaries and a budget document search; WaTech publishes monthly IT spend datasets on data.wa.gov.",
+      "ids": []
+    }
+  },
+  "summary": "Washington offers biennium vendor-payment Excel files and contract datasets that are directly fetchable, but its budget data pages are web-only and the OFM site blocks the workspace."
+}

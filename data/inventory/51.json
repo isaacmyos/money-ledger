@@ -1,0 +1,141 @@
+{
+  "placeId": 51,
+  "name": "Virginia",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.datapoint.apa.virginia.gov/dashboard.php?Page=Expenditures",
+      "format": "Auditor of Public Accounts Data Point web dashboard; per-view download button; historical FY2005-FY2016 expenditure ZIP files",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2017-FY2027 on dashboard; FY2005-FY2016 as ZIP downloads at https://www.datapoint.apa.virginia.gov/legacyindex.php",
+      "update_frequency": "unknown (no as-of date shown)",
+      "notes": "Drill-down branch > secretariat > agency > program > expense type > transaction with vendor and voucher number. Confidential items excluded. The legacy ZIPs are direct file links. Current years need the dashboard, so a builder needs a browser or has to reverse the dashboard calls.",
+      "ids": ["https://www.datapoint.apa.virginia.gov/legacyindex.php"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.lis.virginia.gov/",
+      "format": "Legislative Information System State Budget portal (HTML) with RESTful web services at https://budget.lis.virginia.gov/developers; PDFs",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "biennium selector back to 1996; 2026-2028 biennium current (2026 Special Session I listed)",
+      "update_frequency": "per session",
+      "notes": "Budget bill and amendments available via web service (endpoint paths are on the developers page, which lists Budget Bill and Budget Amendments services; not called). DPB posts the 2026-2028 initial enacted budget at https://dpb.virginia.gov/budget/budget.cfm.",
+      "ids": []
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://dpb.virginia.gov/budget/budget.cfm",
+      "format": "PDF executive budget document; LIS portal introduced bill",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2026-2028 biennium: Governor's proposed budget presented 2025-12-17 (per DPB page); amendments to it expected in December 2026",
+      "update_frequency": "annual in December, with the General Assembly session starting in January",
+      "notes": "Governor's December 2026 amendment package was not seen posted yet. DPB's PB Budgeting Application is at https://pb.virginia.gov.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://www.datapoint.apa.virginia.gov/salaries.php",
+      "format": "Web dashboard, per-employee",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "by fiscal year",
+      "update_frequency": "unknown",
+      "notes": "Employees listed by ID with agency, salary and bonuses; job titles not seen in entries checked. Agency-level totals and headcount should be derivable.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.datapoint.apa.virginia.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants list found; transfers to localities and organizations show in Data Point expenditures.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://eva.virginia.gov/",
+      "format": "eVA public contract searches (Commonwealth, DGS, VITA)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "ongoing",
+      "notes": "Searches were not run; export options unknown.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Virginia has no state property tax; localities levy it.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://www.datapoint.apa.virginia.gov/",
+      "format": "not confirmed",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Capital outlay is in the budget bill; Treasury (trs.virginia.gov) debt reports and ratings were not opened.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.datapoint.apa.virginia.gov/dashboard.php?Page=Revenue",
+      "format": "Web dashboard by secretariat and agency",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "unknown",
+      "notes": "The Department of Taxation also publishes monthly revenue reports (not opened).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.doa.virginia.gov/reports/ACFReport/2025/D_AuditorsReport.pdf",
+      "format": "PDF (Department of Accounts, ACFR section files)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025; auditor report dated 2025-12-15",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.virginia.gov/",
+      "format": "CKAN (API /api/3/action/package_search works)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Mostly local and federal datasets; a 'budget' query returned 209 items, mostly cities and federal agencies, none confirmed as the state checkbook.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.datapoint.apa.virginia.gov/",
+      "format": "Web dashboards",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Data Point also has college savings plan liabilities and local government data; Virginia Performs and HAC budget pages exist.",
+      "ids": []
+    }
+  },
+  "summary": "Virginia's Data Point dashboards cover expenditures, revenue and salaries and the LIS budget portal offers a web service API, but no bulk current-year checkbook file was found."
+}

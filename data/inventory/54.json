@@ -1,0 +1,141 @@
+{
+  "placeId": 54,
+  "name": "West Virginia",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
+      "format": "OpenGov Stories dashboard (State Auditor's WV Checkbook); 'Export Current View' download",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2014-15 through FY2026-27 (44.1 million rows)",
+      "update_frequency": "daily to monthly (shows 'Updated On 11 Dec, 2026')",
+      "notes": "Fields: fiscal year, vendor, department, posting amount, object, sub-object, fund. Some agencies keep books outside the state system. The OpenGov page returns the app shell (200), but the data loads through JS, so use a browser. The old wvcheckbook.gov and transparency.wv.gov hosts did not resolve from the workspace.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://budget.wv.gov/approved-budget",
+      "format": "PDF enrolled budget bills with veto letters",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2011 through FY2027 (e.g. https://budget.wv.gov/media/271/download?inline is the FY2027 bill, SB 250, 1.1 MB)",
+      "update_frequency": "annual",
+      "notes": "Appropriations by agency, fund and line in the bill PDFs; the Governor's Volume III Account Detail is the more structured detail. Legislative site wvlegislature.gov also hosts bills.",
+      "ids": ["https://budget.wv.gov/media/271/download?inline (FY2027)", "https://budget.wv.gov/media/46/download?inline (FY2026)", "https://budget.wv.gov/media/50/download?inline (FY2025)"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://budget.wv.gov/governors-recommended-budget-fy-2027",
+      "format": "PDF (Budget Bill, Volume I Budget Report, Volume II Operational Detail, Volume III Account Detail)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 posted; archives at https://budget.wv.gov/executive-budget/archives",
+      "update_frequency": "annual",
+      "notes": "FY2028 agency appropriation request instructions are posted at https://budget.wv.gov/state-agencies/appropriation-requests, so the process for the FY2028 budget has begun. The Governor's budget is normally presented in January with the session. Direct files: /media/3, /media/4, /media/6, /media/5 under /download?inline.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
+      "format": "OpenGov Total Compensation report (2024, 62,587 rows, updated 2026-02-12)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2024",
+      "update_frequency": "annual",
+      "notes": "Pay by employee name and department/agency with no job title column, so we can aggregate by agency only. Needs a browser.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No dedicated grants register found; grant payments appear in checkbook vendor payments.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "partial",
+      "url": "https://prd311.wvoasis.gov/PRDVSS1X1ERP/Advantage4",
+      "format": "wvOASIS Vendor Self Service public search, View Recent Purchase History",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "recent (57,473 lines when checked)",
+      "update_frequency": "ongoing",
+      "notes": "Date, vendor, description, commodity code, unit cost, contract amount. No login but a web app. Purchasing Division also posts statewide contracts (not opened).",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://tax.wv.gov/",
+      "format": "not checked",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Property taxes are levied by counties, schools and municipalities; the state Tax Division publishes levy rate tables (not opened).",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g",
+      "format": "OpenGov (Statement of Bonded Indebtedness, five-year trend)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "five-year trend",
+      "update_frequency": "annual",
+      "notes": "Debt-service schedules and ratings were not viewed; the State Treasurer's Office also posts debt information.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://budget.wv.gov/reports-charts/revenue-reports",
+      "format": "Monthly revenue reports (PDF) and revenue estimates",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly",
+      "notes": "Revenue estimates page: https://budget.wv.gov/revenue-estimates. The page's file links were not listed in static HTML.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://finance.wv.gov/media/37437/download",
+      "format": "PDF (7.8 MB)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025; auditor report dated 2025-12-19",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "partial",
+      "url": "https://wvgis.wvu.edu/data/data.php",
+      "format": "GIS data clearinghouse (WVU)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Geospatial only. data.wv.gov did not resolve. WV Checkbook on OpenGov is the financial portal.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://budget.wv.gov/",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "State Budget Office also posts expenditure schedule instructions and the state org chart.",
+      "ids": []
+    }
+  },
+  "summary": "West Virginia's checkbook and compensation data sit in an OpenGov dashboard that needs a browser, while budget bills and the Governor's budget volumes are directly downloadable PDFs."
+}

@@ -1,0 +1,141 @@
+{
+  "placeId": 50,
+  "name": "Vermont",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://data.vermont.gov/d/786x-sbp3",
+      "format": "Socrata dataset, CSV/JSON via API",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "quarter ending 2009-09-30 (FY2010) through quarter ending 2026-09-30 (SFY2027 partial)",
+      "update_frequency": "quarterly (last updated 2026-10-29)",
+      "notes": "Quarterly vendor payments from VISION, about 81% of spending; component units and enterprise funds, employee pay and confidential payments excluded. Fields: qtrending, govtunit, unitno, vno, vendor, city, state, description, objcode, amt, account, acctno, fund_description, fund. Full CSV at https://data.vermont.gov/api/views/786x-sbp3/rows.csv?accessType=DOWNLOAD (responds 200 and streams; not downloaded in full). Landing page https://spotlight.vermont.gov/checkbook-level-expenditures-compensation/vermont-vendor-payments.",
+      "ids": ["786x-sbp3 (combined)", "6h48-n97g (SFY 2027)", "46p3-uzzp (old vendor payment data)"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://ljfo.vermont.gov/subjects/appropriations-and-budget",
+      "format": "PDF reports from the Joint Fiscal Office; AFDETA budget detail in Excel and PDF from Finance and Management",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "JFO shows FY2025-FY2028 with a View Budgets by Department tool; archive at https://finance.vermont.gov/reports-and-publications/archive",
+      "update_frequency": "annual (plus mid-year Budget Adjustment)",
+      "notes": "The Excel AFDETA (appropriation detail by department, fund and line) is the best structured source. Page loads; JFO appropriations page failed a curl once (000) so retry. The Socrata portal only has a 2015 budget dataset (ta3d-fnef).",
+      "ids": ["https://finance.vermont.gov/sites/finance/files/documents/FY27%20Gov%20Rec%20AFDETA%201.22.26.pdf", "ta3d-fnef (2015 Budget Data)"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://finance.vermont.gov/budget/budget-recommendations",
+      "format": "PDF (summary, budget language, budget book, Capital Bill booklet, Unfunded Budget Pressures report); AFDETA in Excel",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2027 Governor's recommended budget (January 2026) and FY2027 Budget Adjustment; FY2028 not yet posted",
+      "update_frequency": "annual; the Governor's recommended budget comes out in January",
+      "notes": "The FY2028 recommendation is expected in January 2027. Public Budget Forum page: http://finance.vermont.gov/budget/public-forum. Revenue targets at https://spotlight.vermont.gov/revenue-results-and-targets.",
+      "ids": ["https://finance.vermont.gov/sites/finance/files/documents/FY2027%20Budget%20Summary%20FINAL.pdf"]
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://data.vermont.gov/d/jgqy-2smf",
+      "format": "Socrata datasets (CSV/JSON via API)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "current base salaries (as of 2026-11-25); total compensation FY2009-FY2026",
+      "update_frequency": "base salaries refreshed about monthly; total compensation annual/periodic",
+      "notes": "jgqy-2smf fields: name, job_title, department, reg_temp, salary, salary_type, data_as_of. Total compensation has job_title, department, agency, pay, overtime, benefits and total_compensation. Files include names, so we must aggregate by title or department and never show individuals. Headcount = row count.",
+      "ids": ["jgqy-2smf", "g7qe-dtz3 (FY2025-2026)", "2is8-zt8g (FY2020-2024)", "69uf-6qeu (FY2015-2019)", "dbyi-rak2 (FY2009-2014)"]
+    },
+    "grants": {
+      "exists": "yes",
+      "url": "https://data.vermont.gov/d/xifk-zskz",
+      "format": "Socrata dataset",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "through FY2025 (updated 2026-01-29)",
+      "update_frequency": "annual",
+      "notes": "Fields: granting_department, grant_number, grant_description, funding_source, cfda, start_date, end_date, fiscal_year_issued, award_amount, grantee_name and address. ARPA subaward datasets updated 2026-12-01.",
+      "ids": ["xifk-zskz", "v4au-zxb7 (ARPA subaward expenditures)", "tjqt-jdvd (ARPA subaward information)"]
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://spotlight.vermont.gov/node/211",
+      "format": "Searchable lists (FY2014 onward); PDF FY2011-13; older Socrata copies",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2014-FY2026",
+      "update_frequency": "annual",
+      "notes": "Contracts for Service by fiscal year. The Socrata copies on data.vermont.gov are stale (updated 2017 and 2024), so use the Spotlight page for current years.",
+      "ids": ["gxma-s4gw (2014 to present, last updated 2017)", "dz5q-8uqb (Executed Contracts for Service, 2024)"]
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://tax.vermont.gov/",
+      "format": "not checked",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Vermont sets a statewide education property tax with town-level rates; the Department of Taxes site was not probed. VCGI posts a town payment report (ud6m-kdia).",
+      "ids": ["ud6m-kdia (Town Payment Report)"]
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "http://www.vermonttreasurer.gov/content/debt",
+      "format": "Treasurer debt pages; Capital Bill booklet PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "annual",
+      "notes": "FY27 Capital Bill booklet: https://finance.vermont.gov/sites/finance/files/documents/FY26%20FY27%20Capital%20BAA%20Booklet.pdf. Debt link was not opened.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://spotlight.vermont.gov/revenue-results-and-targets",
+      "format": "HTML pages",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "monthly/quarterly",
+      "notes": "Revenue results versus targets; the Joint Fiscal Office also publishes consensus revenue forecasts. Contents not opened.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://legislature.vermont.gov/assets/Legislative-Reports/VERMONT_2025_ACFR_FINAL.pdf",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 (opinion about 2025-12-23)",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion per state release.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.vermont.gov/",
+      "format": "Socrata (catalog API at /api/catalog/v1 works)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Spotlight (https://spotlight.vermont.gov/) is the financial transparency front end.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://ljfo.vermont.gov/",
+      "format": "PDF/HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Joint Fiscal Office publishes tax expenditure reports (biennial), revenue forecasts and appropriation reports.",
+      "ids": []
+    }
+  },
+  "summary": "Vermont is the richest of this set: its Socrata portal has quarterly vendor payments, salaries with job titles, grants and contracts as downloadable datasets, and the budget detail comes as Excel AFDETA and PDFs."
+}

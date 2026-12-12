@@ -1,0 +1,141 @@
+{
+  "placeId": 55,
+  "name": "Wisconsin",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://openbook.wi.gov/Expenditures.aspx",
+      "format": "ASP.NET search app (OpenBook); Excel, CSV and XML export per result set via an ExportWebService page method",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "FY2008-FY2027; STAR system data since October 2015",
+      "update_frequency": "every two weeks (latest payments seen dated 2026-11-19)",
+      "notes": "Over 25 million entries by agency, category, vendor, object, fund. Aids to individuals, organizations and local assistance excluded by law, and UW and courts data may be limited. The pages load. Exports are per search with no statewide bulk file, so a builder would script exports agency by agency and year by year or use a browser.",
+      "ids": ["https://openbook.wi.gov/Expenditures.aspx"]
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
+      "format": "PDF (enacted budget Act 15, executive budget, veto message); Legislative Fiscal Bureau papers",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2025-27 current; past budgets at https://doa.wi.gov/Pages/StateFinances/PastBudgets.aspx",
+      "update_frequency": "biennial",
+      "notes": "OpenBook also links state expenditures by appropriation. The Legislative Fiscal Bureau site (legis.wisconsin.gov/lfb) did not load from the workspace. Some DOA SBO folders under doa.wi.gov/budget/ return 401.",
+      "ids": ["https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "2027-29 cycle: agency budget requests posted 2026-09-15 (page https://doa.wi.gov/Pages/2027-29-Biennial-Budget-Agency-Requests.aspx), agency requests and revenue estimates document dated 2026-11-20",
+      "update_frequency": "biennial",
+      "notes": "The Governor's 2027-29 executive budget is not yet posted; Wisconsin governors normally introduce it in February of odd years, followed by Joint Finance Committee hearings and passage by early summer. No dated timeline page was found.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "partial",
+      "url": "https://openbook.wi.gov/PayrollData.aspx",
+      "format": "OpenBook Employee Salary search (web, with the same Excel/CSV/XML export)",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "by year",
+      "update_frequency": "unknown",
+      "notes": "Results have a Title column, with filters for year, name, agency, employment type, county and salary range, but no title filter or aggregate. UW, legislative and judicial staff excluded. Export is per search.",
+      "ids": []
+    },
+    "grants": {
+      "exists": "partial",
+      "url": "https://openbook.wi.gov/Expenditures.aspx",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants list found. OpenBook excludes aids to organizations and local assistance by law, so grants are mostly missing there. Agency sites (e.g. DHS, DPI) post their own.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://openbook.wi.gov/Contracts.aspx",
+      "format": "OpenBook Contracts search (procurement contracts and purchase orders), same export",
+      "machine_readable": true,
+      "reachable_from_workspace": true,
+      "years": "by fiscal year",
+      "update_frequency": "unknown",
+      "notes": "Selectable by agency or vendor.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "partial",
+      "url": "https://www.revenue.wi.gov/",
+      "format": "not checked",
+      "machine_readable": false,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Wisconsin has no general state property levy (forestry only); the Department of Revenue publishes local net levy and rate statistics (not checked).",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "partial",
+      "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
+      "format": "PDF",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Capital budget is part of the biennial budget. The Capital Finance Office posts debt reports and ratings (not opened).",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "partial",
+      "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
+      "format": "PDF (agency requests and revenue estimates)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "DOA and Revenue publish general fund tax collection reports (not opened).",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf",
+      "format": "PDF (2 MB)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025; Legislative Audit Bureau report dated 2025-12-17",
+      "update_frequency": "annual",
+      "notes": "",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "no",
+      "url": "https://openbook.wi.gov/",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide general open data portal found. OpenBook has Expenditures, Contracts, Salary and Other Resources pages.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://openbook.wi.gov/OtherResources.aspx",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Links to procurement contracts and state expenditures by appropriation.",
+      "ids": []
+    }
+  },
+  "summary": "Wisconsin's OpenBook covers expenditures, contracts and salaries with per-search CSV export but no bulk file, while the 2027-29 agency budget requests are posted as PDFs and the governor's proposal is still to come."
+}

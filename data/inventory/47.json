@@ -1,0 +1,141 @@
+{
+  "placeId": 47,
+  "name": "Tennessee",
+  "kind": "state",
+  "checked": "2026-12-12",
+  "items": {
+    "checkbook": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/transparenttn/finances/checkbook.html",
+      "format": "Embedded Tableau dashboard (no CSV, bulk file or API offered)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2012-FY2027 (payments since Aug 2011); latest month seen Oct 2026",
+      "update_frequency": "monthly",
+      "notes": "Payments by fiscal year, month, agency, branch, expense type, vendor. Legally protected payments summarized by program. The wrapper page loads, but the data lives in the Tableau view, so a builder needs a browser to get at it.",
+      "ids": []
+    },
+    "budget_enacted": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/finance/fa/fa-budget-information/current-budget.html",
+      "format": "PDF budget document volumes (Vol 1 Budget, Vol 3 Expenditures by Object and Funding by Source); Interactive Budget Tableau dashboards; datasets said to be on data.tn.gov",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "Interactive budget from FY2012; PDF archive at https://www.tn.gov/finance/fa/fa-budget-information/budget-archive.html",
+      "update_frequency": "annual",
+      "notes": "Machine-readable budget, positions and debt datasets are described as being on the state open data portal (data.tn.gov), which returned 403 to curl, so the dataset IDs could not be listed. Builders should retry in a browser. PDFs (e.g. 2027BudgetDocumentVol1.pdf, 8.4 MB) download fine.",
+      "ids": ["https://www.tn.gov/content/dam/tn/finance/budget/documents/budget-archive/budget-documents/2027BudgetDocumentVol1.pdf", "https://www.tn.gov/content/dam/tn/finance/budget/documents/budget-archive/expenditure-and-revenue-detail/2027BudgetDocumentVol3.pdf"]
+    },
+    "budget_proposed": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/finance/fa/fa-budget-information/current-budget.html",
+      "format": "PDF (recommended budget, Administration Amendment, overviews and presentations)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2027 recommended budget and amendment posted; FY2028 not yet posted",
+      "update_frequency": "annual",
+      "notes": "The page for the current cycle holds the Governor's recommended FY2026-27 budget plus the spring Administration Amendment. The next (FY2028) recommended budget is normally delivered to the General Assembly in early 2027; no timeline page with hearing dates was found.",
+      "ids": []
+    },
+    "payroll": {
+      "exists": "yes",
+      "url": "https://salary.app.tn.gov/salary/",
+      "format": "Web search form (name, job title, agency); no download seen",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "current salaries",
+      "update_frequency": "unknown",
+      "notes": "Search page loads, but results come from a form, so aggregating by job title or agency needs scripted form submissions or a browser. Authorized position counts are on the Interactive Budget Authorized Positions dashboard (https://www.tn.gov/transparenttn/finances/interactive-budget0/authorized-positions.html).",
+      "ids": []
+    },
+    "grants": {
+      "exists": "unknown",
+      "url": "https://www.tn.gov/transparenttn.html",
+      "format": "unknown",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "No statewide grants-to-organizations list was found on Transparent Tennessee (transparenttn/finances/grants.html is a 404). Grants appear in the checkbook as payments.",
+      "ids": []
+    },
+    "contracts": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/generalservices/procurement/central-procurement-office--cpo-/contract-information/all-contracts-dashboard.html",
+      "format": "Dashboard (All Contracts Dashboard) plus Edison statewide contract search",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "active contracts",
+      "update_frequency": "unknown",
+      "notes": "Linked from https://www.tn.gov/transparenttn/contracts.html. Dashboard contents and export options were not opened.",
+      "ids": []
+    },
+    "property_tax": {
+      "exists": "no",
+      "url": "",
+      "format": "",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Tennessee does not levy a general state property tax (local only); not inventoried.",
+      "ids": []
+    },
+    "capital_debt": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/transparenttn/finances/interactive-budget0/debt.html",
+      "format": "Tableau dashboard of cumulative outstanding general obligation bonds",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "annual",
+      "notes": "Debt-service schedules, bond ratings and the capital budget were not separately reviewed. Capital items are in the budget documents. The Comptroller's Division of Bond Finance also posts official statements.",
+      "ids": []
+    },
+    "revenue_detail": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards.html",
+      "format": "Department of Revenue tax collections dashboards; F&A revenue reports",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "unknown",
+      "update_frequency": "monthly",
+      "notes": "Page loads; the dashboard downloads were not opened.",
+      "ids": []
+    },
+    "acfr": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/finance/news/2025/12/31/tennessee-2025-annual-comprehensive-financial-report.html",
+      "format": "PDF (release page links to it)",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "FY2025 (year ended 2025-06-30), published 2025-12-31; earlier years on F&A site",
+      "update_frequency": "annual",
+      "notes": "Unmodified opinion per the release.",
+      "ids": []
+    },
+    "open_data_portal": {
+      "exists": "yes",
+      "url": "https://data.tn.gov/",
+      "format": "Described as the state open data portal",
+      "machine_readable": true,
+      "reachable_from_workspace": false,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Returned 403 Forbidden from the workspace (also for /api/catalog/v1). Platform and dataset IDs are unconfirmed. A browser may get through.",
+      "ids": []
+    },
+    "other_notable": {
+      "exists": "yes",
+      "url": "https://www.tn.gov/transparenttn.html",
+      "format": "HTML",
+      "machine_readable": false,
+      "reachable_from_workspace": true,
+      "years": "",
+      "update_frequency": "",
+      "notes": "Transparent Tennessee hub also has a Government Performance dashboard, Rainy Day Fund and TennCare Reserves dashboards, and the Interactive Budget tool.",
+      "ids": []
+    }
+  },
+  "summary": "Tennessee publishes its checkbook, interactive budget and salary search only as Tableau dashboards and web forms, with budget PDFs reachable and the data.tn.gov open data portal returning 403 from the workspace."
+}
