@@ -33,6 +33,23 @@ function monthWords(key: string): string {
   return `${MONTHS[Number(m) - 1] ?? key} ${y}`;
 }
 
+/**
+ * How current the price index is: "Data through November 2026, last updated December 12, 2026."
+ * Last updated is the newest retrieval among the index's sources. The scheduled refresh can be
+ * paused (pipeline/prices/config.ts), so readers are always told how old the prices are.
+ */
+export function pricesUpdated(data: SiteData): string | null {
+  const cpi = data.cpi;
+  if (cpi === null) return null;
+  const updated = cpi.sourceIds
+    .map((id) => data.sources.get(id)?.retrieved)
+    .filter((d) => d !== undefined)
+    .sort()
+    .at(-1);
+  const through = `Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}`;
+  return updated === undefined ? `${through}.` : `${through}, last updated ${date(updated)}.`;
+}
+
 export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number): Deflator | null {
   const cpi = data.cpi;
   if (cpi === null) return null;
@@ -85,7 +102,7 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
         latestSource,
         `Consumer prices (CPI-U) used to adjust for inflation`,
         [],
-        `Each fiscal year's price level is the average CPI-U over its months. Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}, retrieved ${date(data.sources.get(latestSource)?.retrieved ?? "2000-01-01")}.${alsoFrom}${extra === undefined || extra === null ? "" : ` ${extra}`}`,
+        `Each fiscal year's price level is the average CPI-U over its months. ${pricesUpdated(data) ?? ""}${alsoFrom}${extra === undefined || extra === null ? "" : ` ${extra}`}`,
         "prices",
       ),
   };

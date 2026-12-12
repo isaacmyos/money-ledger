@@ -64,7 +64,7 @@ import {
 import { deepLinkFor } from "./deep-links.ts";
 import { extras } from "./extras-data.ts";
 import { findingsPath } from "./findings-words.ts";
-import { deflator, trendPair } from "./inflation.ts";
+import { deflator, pricesUpdated, trendPair } from "./inflation.ts";
 import { SCOPE_LABELS } from "./labels.ts";
 import { capitalFirst, possessive, possessiveName } from "./names.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
@@ -1014,7 +1014,9 @@ function coverageOf(c: Context): GapItem[] {
     {
       status: c.data.cpi === null ? "not_available" : "included",
       title: "Consumer prices (BLS CPI-U)",
-      body: "<p>Averaged over each fiscal year's months, to adjust for inflation.</p>",
+      body: `<p>Averaged over each fiscal year's months, to adjust for inflation.${
+        c.data.cpi === null ? "" : ` ${esc(pricesUpdated(c.data) ?? "")}`
+      }</p>`,
     },
     flows === undefined
       ? {

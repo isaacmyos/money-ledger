@@ -7,7 +7,7 @@
 | Group | When | Runs |
 | --- | --- | --- |
 | federal | 12th and 20th of each month, 07:17 (about the 8th business day after the Treasury MTS release, then a second pass) | `npm run pipeline:federal` |
-| prices | 17th of each month, 09:41 | `npm run pipeline:prices` (BLS CPI-U) |
+| prices | 17th of each month, 09:41 | `npm run pipeline:prices` (BLS CPI-U; paused, see below: it keeps the committed data, prints a `prices: SKIPPED` line and exits 0) |
 | flows | 3rd of each month, 06:23 | `npm run pipeline:flows` (USAspending) |
 | transparency | Mondays, 05:47 | `pipeline/transparency/fac.ts`, `score.ts`, and `pipeline/findings/run.ts` if it exists |
 | quarterly | 5th of January, April, July and October, 04:13 | census, cities, geo; each detects new releases and leaves the data unchanged when there are none |
@@ -55,7 +55,7 @@ Reviewed and not on the list (checked 2026-12-12):
 - **CKAN `/datastore/dump/`**: CKAN documents it under "Downloading Resources", as a file download, not as part of the Data API, and these portals disallow `/datastore/*` separately.
 - **Socrata `/api/views/`**: not in the SODA documentation, which documents `/resource/` and, for SODA 3.0, `/api/v3/views/` (that one needs an app token; add it only if a pipeline uses it). The Open Checkbook app's own `/api/totals.json` is not a documented API and stays refused.
 - **api.sf.gov**: no API documentation found, and our URLs there are PDF file downloads, which robots.txt governs.
-- **api.bls.gov `/publicAPI/`**: the documentation (www.bls.gov/developers/) answers our User-Agent with an Akamai 403, and data.bls.gov disallows all, so we couldn't confirm it from the publisher's own pages. Until someone reads those pages by hand and adds the entry, `npm run pipeline:prices` is refused.
+- **api.bls.gov `/publicAPI/`**: the documentation (www.bls.gov/developers/) answers our User-Agent with an Akamai 403, and data.bls.gov disallows all, so we couldn't confirm it from the publisher's own pages. No other allowed source serves the same values (checked 2026-12-12, honest User-Agent, robots.txt first): download.bls.gov and www.bls.gov answer even `/robots.txt` with an Akamai 403; FRED's robots.txt allows `fredgraph.csv`, but its Terms of Use license browser or app access for personal use and forbid storing or caching FRED content without written consent, and its API needs a key; www.treasurydirect.gov disallows all; Fiscal Data's TIPS and CPI Data has only TIPS reference CPI, which fills October 2025 with Treasury's fallback index instead of BLS's missing value. So the prices refresh is paused (`REFRESH_PAUSED` in `pipeline/prices/config.ts`): an online run makes no request, keeps `data/prices/cpi-u.json` as committed, prints `prices: SKIPPED, ...` (also in the job summary) and exits 0. The site's prices notes say when the data was last updated. `--offline` still rebuilds from a local cache.
 - **drive.google.com, capitol.texas.gov, app.fac.gov, kanview.ks.gov**: web pages and file downloads; robots.txt applies.
 - **HTML pages, forms and every other path on the allowlisted hosts.** The CKAN portals other than data.ok.gov answer HTML pages with a Cloudflare Turnstile 403.
 - **Anything behind a bot block.** A CloudFront, Akamai or Cloudflare 403 (or a challenge page), even on an allowlisted path, stops the run. We never route around one.

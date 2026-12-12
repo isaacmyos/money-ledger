@@ -3,7 +3,9 @@
 // data/prices/cpi-u.json plus data/sources/prices.json. Run: npm run pipeline:prices [-- --offline]
 // A cached response is reused while its sha256 matches the manifest; the current year's chunk is
 // fetched again when it is older than today, so new months arrive.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// While REFRESH_PAUSED (config.ts) is set, an online run makes no request: it keeps the committed
+// data, prints one status line and exits 0. --offline still rebuilds from the local cache.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -21,6 +23,7 @@ import {
   MANIFEST_PATH,
   OUTPUT_PATH,
   RAW_DIR,
+  REFRESH_PAUSED,
   SERIES,
   SERIES_PAGE,
   sourceId,
@@ -142,8 +145,41 @@ export function parseMonths(bytes: Buffer): Map<string, MonthValue> {
   return months;
 }
 
+/**
+ * The one line a paused refresh prints: why, and what the committed data covers and when it was
+ * last updated (the newest retrieval among its sources).
+ */
+export function pausedStatus(reason: string, file: CpiFile, sources: readonly Source[]): string {
+  const used = sources.filter((s) => file.sourceIds.includes(s.id));
+  const updated =
+    used
+      .map((s) => s.retrieved)
+      .sort()
+      .at(-1) ?? "unknown";
+  const first = file.months[0]?.month ?? "?";
+  const latest = file.months.at(-1)?.month ?? "?";
+  return (
+    `prices: SKIPPED, refresh paused: ${reason}. Kept ${OUTPUT_PATH} unchanged ` +
+    `(${file.series}, ${first} to ${latest}, last updated ${updated}). No request was made.`
+  );
+}
+
+/** Skip the refresh: keep the committed data, say so in the log and the job summary, exit 0. */
+async function skipPaused(reason: string): Promise<void> {
+  const file = validateCpi(JSON.parse(readFileSync(join(ROOT, OUTPUT_PATH), "utf8")), OUTPUT_PATH);
+  const sources = validateSources(
+    JSON.parse(readFileSync(join(ROOT, SOURCES_PATH), "utf8")),
+    SOURCES_PATH,
+  );
+  const line = pausedStatus(reason, file, sources);
+  console.log(line);
+  const summary = process.env.GITHUB_STEP_SUMMARY;
+  if (summary) appendFileSync(summary, `\n**${line}**\n`);
+}
+
 async function main(): Promise<void> {
   const offline = process.argv.includes("--offline");
+  if (!offline && REFRESH_PAUSED !== null) return skipPaused(REFRESH_PAUSED);
   const today = new Date().toISOString().slice(0, 10);
   const manifest = readManifest(join(ROOT, MANIFEST_PATH), WORKER);
   const lastYear = Number(today.slice(0, 4));
