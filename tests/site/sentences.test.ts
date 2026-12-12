@@ -314,8 +314,8 @@ describe("the data's own flags and notes, read by the page (docs/qa/handoff.md)"
   });
 
   it("points to a latest-year note on a large one-year change, and to the pass-through tax", () => {
-    expect(words(answer("ct/bridgeport"))).toContain("explains a large one-year change");
-    expect(words(answer("mn/minneapolis"))).not.toContain("explains a large one-year change");
+    expect(words(answer("ct/bridgeport"))).toContain("figures changes sharply in fiscal 2024");
+    expect(words(answer("mn/minneapolis"))).not.toContain("changes sharply");
     expect(words(page("mn"))).toMatch(
       /Corporate income taxesLikely includes the state's pass-through entity tax, from fiscal 2022/,
     );

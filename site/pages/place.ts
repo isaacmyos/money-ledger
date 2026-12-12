@@ -305,7 +305,7 @@ function jumpNotice(c: Context): string | undefined {
       seriesOf(n).some((s) => s !== "debt"),
   );
   if (!found) return undefined;
-  return `${icon("info", "icon")}<p>A note on ${esc(c.fy)} explains a large one-year change in one of Census's figures for this year. <a href="#about">Notes on ${esc(c.fy)}</a></p>`;
+  return `${icon("info", "icon")}<p>One of Census's figures changes sharply in ${esc(c.fy)}, and a note says what is known about why. <a href="#about">Notes on ${esc(c.fy)}</a></p>`;
 }
 
 function understatementNotice(c: Context): string | undefined {
@@ -953,17 +953,9 @@ export function contractsNote(byType: { contracts: number; total: number }): str
   return ` Contracts, which pay for work federal agencies buy here, are ${percent} of this, so the amount per resident isn't money residents receive.`;
 }
 
-/**
- * Display names for a few Assistance Listing titles that confuse out of context: 14.228's official
- * title ends "in Hawaii", which puzzles a reader in Arkansas or Texas.
- */
-const PROGRAM_NAMES: Readonly<Record<string, string>> = {
-  "14.228": "Community Development Block Grants for states and small cities",
-};
-
-/** A program's name as shown: the official title, trimmed, or its display name above. */
-export function programName(code: string, name: string): string {
-  return PROGRAM_NAMES[code] ?? name.replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
+/** A program's name as shown: its title (pipeline/flows names 14.228 plainly), trimmed. */
+export function programName(name: string): string {
+  return name.replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
 }
 
 /** A flows note that says a capital's state agencies are counted here (pipeline/flows). */
@@ -1192,7 +1184,7 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         : `The largest federal grant programs, ${period}.`,
     parts: [
       ...flows.grants.byProgram.rows.map((r) => ({
-        label: programName(r.code, r.name),
+        label: programName(r.name),
         amount: { kind: "value" as const, amount: r.amount },
         receipt: sourceRows(
           c.data,
