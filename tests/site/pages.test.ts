@@ -457,6 +457,6 @@ describe("design review, December 2026", () => {
   it("names every price download in the prices receipt, not only the latest", () => {
     const html = page("mn");
     expect(html).toContain("Earlier months come from the same series:");
-    expect(html).toContain("2011 to 2020");
+    expect(html).toContain("2009 to 2018");
   });
 });

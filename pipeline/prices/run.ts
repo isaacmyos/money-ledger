@@ -75,6 +75,8 @@ async function post(start: number, end: number): Promise<Buffer> {
   }
 }
 
+const rawPath = (start: number, end: number): string => `${RAW_DIR}/${SERIES}-${start}-${end}.json`;
+
 interface Fetched {
   start: number;
   end: number;
@@ -91,7 +93,7 @@ async function fetchChunk(
   offline: boolean,
 ): Promise<Fetched> {
   const label = `CPI-U ${SERIES}, ${start}-${end} (POST startyear=${start}, endyear=${end})`;
-  const path = `${RAW_DIR}/${SERIES}-${start}-${end}.json`;
+  const path = rawPath(start, end);
   const known = manifest.entries.find((e) => e.label === label);
   const current = end >= Number(today.slice(0, 4));
   if (known !== undefined && existsSync(join(ROOT, path))) {
@@ -147,6 +149,10 @@ async function main(): Promise<void> {
   const fetched: Fetched[] = [];
   for (const [start, end] of chunks(FIRST_YEAR, lastYear))
     fetched.push(await fetchChunk(manifest, start, end, today, offline));
+
+  // Chunk boundaries move when FIRST_YEAR does; keep only the downloads this run used.
+  const used = new Set(fetched.map((f) => rawPath(f.start, f.end)));
+  manifest.entries = manifest.entries.filter((e) => used.has(e.path));
 
   const all = new Map<string, MonthValue>();
   for (const f of fetched) for (const [m, v] of parseMonths(f.bytes)) all.set(m, v);

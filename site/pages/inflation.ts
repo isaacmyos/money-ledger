@@ -49,8 +49,8 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
   const base = fiscalYearIndex(cpi, baseYear, fy);
   if (base === null) return null;
   const latestSource = cpi.sourceIds.at(-1) ?? "";
-  // The index comes in more than one download (2011-2020, 2021 on); the chip opens the latest,
-  // so its receipt names the others, or an adjusted 2012 figure would cite a 2021-2026 table.
+  // The index comes in more than one download (2009-2018, 2019 on); the chip opens the latest,
+  // so its receipt names the others, or an adjusted 2012 figure would cite a 2019-2026 table.
   const earlier = cpi.sourceIds
     .slice(0, -1)
     .map((id) => data.sources.get(id))

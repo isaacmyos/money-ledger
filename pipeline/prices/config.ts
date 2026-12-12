@@ -11,8 +11,12 @@ export const SOURCES_PATH = "data/sources/prices.json";
 export const OUTPUT_PATH = "data/prices/cpi-u.json";
 export const TERMS = "Public domain (US government work)";
 
-/** January of the first year needed: fiscal 2012 starts as early as April 2011 (New York). */
-export const FIRST_YEAR = 2011;
+/**
+ * January of the first year fetched. The earliest record is fiscal 2011, which for cities with a
+ * September or August year end began in August 2010 (and for New York State in April 2010); 2009
+ * leaves a margin. tests/prices/coverage.test.ts checks every record year has a price level.
+ */
+export const FIRST_YEAR = 2009;
 /** The keyless v1 API returns at most 10 years per request. */
 export const YEARS_PER_REQUEST = 10;
 
