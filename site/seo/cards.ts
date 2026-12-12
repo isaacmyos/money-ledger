@@ -2,7 +2,7 @@
 // latest year, formatted by the one shared formatter. Pages without a card of their own (compare,
 // methods...) share the home card.
 import type { PlaceFile, PlaceKind, Scope } from "../../schema/types.ts";
-import { type SiteData } from "../pages/data.ts";
+import { placeLabel, type SiteData } from "../pages/data.ts";
 import { headline } from "../pages/place.ts";
 import { transparencyOf } from "../pages/transparency-data.ts";
 import { SITE_NAME } from "../ui/components/frame.ts";
@@ -27,14 +27,15 @@ export interface PageCard {
   card: Card;
 }
 
-function placeCard(file: PlaceFile): PageCard {
+/** A city's card names its state too ("Anchorage, Alaska"): a preview is seen out of context. */
+function placeCard(data: SiteData, file: PlaceFile): PageCard {
   const lead = headline(file, SCOPE_FOR[file.place.kind]);
   const words = SCOPE_WORDS[file.place.kind];
   const figure = lead?.perResident == null ? null : money(lead.perResident);
   return {
     key: file.place.slug.replace(/\//g, "-"),
     card: {
-      title: file.place.name,
+      title: placeLabel(data, file),
       figure,
       caption:
         lead === null || figure === null
@@ -46,7 +47,7 @@ function placeCard(file: PlaceFile): PageCard {
 
 /** Every distinct card on the site, and which one each page path uses. */
 export function cardsFor(data: SiteData, paths: readonly string[]): Map<string, PageCard> {
-  const bySlug = new Map(data.places.map((f) => [f.place.slug, placeCard(f)]));
+  const bySlug = new Map(data.places.map((f) => [f.place.slug, placeCard(data, f)]));
   const federal = data.places.find((f) => f.place.kind === "federal");
   const lead = federal === undefined ? null : headline(federal, "federal");
   const home: PageCard = {

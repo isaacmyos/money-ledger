@@ -37,6 +37,7 @@ import { icon } from "../ui/icons.ts";
 import {
   cities,
   hasFigures,
+  placeLabel,
   population,
   perResident,
   series,
@@ -793,8 +794,7 @@ function about(c: Context): string {
 }
 
 function cityContext(c: Context): string {
-  const state = c.data.places.find((p) => p.place.id === c.file.place.stateId);
-  return state === undefined ? c.name : `${c.name}, ${state.place.name}`;
+  return placeLabel(c.data, c.file);
 }
 
 function cityLinks(c: Context): string {
@@ -866,9 +866,14 @@ export function renderScope(data: SiteData, file: PlaceFile, scope: Scope): stri
     about(c),
   ].join("\n");
   const scopeWords = SCOPE_LABELS[scope].short.toLowerCase();
+  // A city's title and description name its state: "Portland" alone could be Maine or Oregon.
+  const label = placeLabel(data, file);
   return page({
-    title: scopesOf(file).length > 1 ? `${name}, ${scopeWords}` : name,
-    description: `Where ${name}'s public money comes from and where it goes: ${scopeWords} revenue, spending and debt, with every figure linked to its official source.`,
+    title: scopesOf(file).length > 1 ? `${name}, ${scopeWords}` : label,
+    description:
+      file.place.kind === "city"
+        ? `Where public money in ${label} comes from and where it goes: ${scopeWords} revenue, spending and debt, with every figure linked to its official source.`
+        : `Where ${name}'s public money comes from and where it goes: ${scopeWords} revenue, spending and debt, with every figure linked to its official source.`,
     body,
     current: "places",
     stamp: dataStamp({ through: c.fy, updated: data.updated, href: "/corrections/" }),

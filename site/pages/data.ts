@@ -62,6 +62,16 @@ export function population(file: PlaceFile, year: number): number | null {
   return file.place.population[String(year)] ?? null;
 }
 
+/**
+ * A place's name as a stranger needs it: a city with its state ("Anchorage, Alaska"), since many
+ * cities share a name (two Charlestons, two Portlands); a state or the nation as it is.
+ */
+export function placeLabel(data: Pick<SiteData, "places">, file: PlaceFile): string {
+  if (file.place.kind !== "city") return file.place.name;
+  const state = data.places.find((p) => p.place.id === file.place.stateId);
+  return state === undefined ? file.place.name : `${file.place.name}, ${state.place.name}`;
+}
+
 export const value = (amount: Amount): number | null =>
   amount.kind === "value" ? amount.amount : null;
 

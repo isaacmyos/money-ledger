@@ -86,6 +86,23 @@ describe("preview images", () => {
   });
 });
 
+describe("cities are named with their state", () => {
+  it("in the title, description, preview title and preview image text", async () => {
+    const { cardsFor } = await import("../../site/seo/cards.ts");
+    const page = html("ak/anchorage");
+    expect(page).toContain("<title>Anchorage, Alaska · Money Ledger</title>");
+    expect(meta(page, "name", "description")).toContain("Anchorage, Alaska");
+    expect(meta(page, "property", "og:title")).toContain("Anchorage, Alaska");
+    expect(cardsFor(data, ["ak/anchorage"]).get("ak/anchorage")?.card.title).toBe(
+      "Anchorage, Alaska",
+    );
+    // Two Charlestons and two Portlands stay apart.
+    const titles = cardsFor(data, ["sc/charleston", "wv/charleston"]);
+    expect(titles.get("sc/charleston")?.card.title).toBe("Charleston, South Carolina");
+    expect(titles.get("wv/charleston")?.card.title).toBe("Charleston, West Virginia");
+  });
+});
+
 describe("sitemap.xml and robots.txt", () => {
   const body = (name: string): string =>
     String(done.files.find((f) => f.path === name)?.body ?? "");
