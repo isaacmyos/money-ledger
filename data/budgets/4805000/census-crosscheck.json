@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4805000",
+  "comparisons": [
+    {
+      "fiscalYear": 2023,
+      "budget": {
+        "amount": 5001526000,
+        "snapshot": "fy2023-adopted",
+        "cycle": "fy2023",
+        "basis": "Net total requirements of all budgeted operating funds in the Approved Budget (as adopted by the City Council): the General Fund, reserve, enterprise (Austin Energy, Austin Water, Aviation and others), internal service, special revenue and debt retirement funds, less transfers made between budgeted operating funds, so each transferred dollar is counted once. Grants, the capital budget and funds outside the budget are not included."
+      },
+      "census": {
+        "amount": 3325474000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.504,
+      "differences": [
+        "Plan versus spending: the budget is set before the year; Census counts what was spent.",
+        "Utilities: Austin Energy (electric) and Austin Water are inside the budget's all-funds total and outside Census general expenditure, which reports utility spending separately. The FY 2022-23 Approved Budget prints total requirements of $1,585,703,603 for the Austin Energy Fund (printed page 401) and $684,571,245 for the Austin Water Operating Funds (printed page 408), before the deduction of transfers between funds.",
+        "Transfers and internal billing: the net total deducts transfers between budgeted operating funds, but internal service funds (support services, fleet, technology, employee benefits) still bill other funds for services that Census counts once, as the paying function's spending.",
+        "Debt service: the debt retirement funds budget principal and interest; Census general expenditure counts interest on general debt but not principal repayment.",
+        "Grants and capital: grant-funded operations and the capital improvement program are appropriated outside the operating budget, while Census general expenditure includes grant-funded spending and capital outlay.",
+        "Pensions: the City's retirement systems are not budgeted funds; Census reports their benefit payments as insurance-trust expenditure, outside general expenditure."
+      ]
+    }
+  ],
+  "unavailable": null
+}
