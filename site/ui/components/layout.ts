@@ -48,13 +48,13 @@ export interface ScopeSwitchProps {
  * JavaScript and every view can be linked to. Looks like a segmented control.
  */
 export function scopeSwitch(p: ScopeSwitchProps): string {
-  const items = p.options
+  const links = p.options
     .map(
       (o) =>
-        `<li><a class="${cx("switch-option", o.current && "is-current")}" href="${esc(o.href)}"${o.current ? ' aria-current="page"' : ""}>${esc(o.label)}</a></li>`,
+        `<a href="${esc(o.href)}"${o.current ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`,
     )
     .join("");
-  return `<nav class="switch" aria-label="${esc(p.label)}"><ul class="switch-options">${items}</ul><p class="switch-note">${p.note}</p></nav>`;
+  return `<div class="switch"><nav class="seg seg--links" aria-label="${esc(p.label)}">${links}</nav><p class="switch-note">${p.note}</p></div>`;
 }
 
 export interface LinkItem {

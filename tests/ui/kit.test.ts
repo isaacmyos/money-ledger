@@ -1,0 +1,151 @@
+// The redesign's components (site/ui/components/kit.ts): the segmented control's two kinds, bar
+// rows that draw no bar for a missing value, KPI tiles that keep their place when a value is
+// missing, and the CSP rule that none of them writes a style attribute.
+import { describe, expect, it } from "vitest";
+import type { Amount } from "../../schema/types.ts";
+import {
+  barRows,
+  card,
+  changePill,
+  gapList,
+  histogram,
+  kpis,
+  linkCard,
+  mixBar,
+  segButtons,
+  segLinks,
+  sparkline,
+} from "../../site/ui/components/kit.ts";
+import { compare, show } from "../../site/ui/format.ts";
+import { uiCss } from "../../site/ui/assets.ts";
+
+const v = (amount: number): Amount => ({ kind: "value", amount });
+const NR: Amount = { kind: "not_reported" };
+
+describe("segmented control", () => {
+  it("as buttons: one pressed, in a labeled group, hidden without JavaScript", () => {
+    const html = segButtons("Show the chart in", [
+      { value: "actual", label: "Dollars", pressed: false },
+      { value: "per-person", label: "Per person", pressed: true },
+    ]);
+    expect(html).toContain('class="seg js-only" role="group" aria-label="Show the chart in"');
+    expect(html).toContain('data-show="per-person" aria-pressed="true"');
+    expect(html).toContain('data-show="actual" aria-pressed="false"');
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+  });
+
+  it("as links: works without JavaScript, the current one marked aria-current", () => {
+    const html = segLinks("Which governments", [
+      { label: "State government", href: "/mn/", current: true },
+      { label: "State and local", href: "/mn/state-and-local/", current: false },
+    ]);
+    expect(html).toMatch(/^<nav class="seg seg--links" aria-label="Which governments">/);
+    expect(html).toContain('<a href="/mn/" aria-current="page">State government</a>');
+    expect(html).toContain('<a href="/mn/state-and-local/">State and local</a>');
+    expect(html).not.toContain("js-only");
+  });
+
+  it("slides its thumb by stylesheet rules, not inline variables", () => {
+    const css = uiCss();
+    expect(css).toContain(".seg:has(> :nth-child(3):last-child)");
+    expect(css).toContain(
+      '.seg:has(> :nth-child(2)[aria-pressed="true"], > :nth-child(2)[aria-current])',
+    );
+    expect(css).toContain("transform: translateX(calc(100% * var(--x)))");
+  });
+});
+
+describe("bar rows", () => {
+  const html = barRows([
+    { name: "Police", display: show(v(812)), exactLabel: "Police", bar: 0.5, perPerson: 812.4 },
+    { name: "Fire", display: show(NR), exactLabel: "Fire", bar: 0.2 },
+    { name: "Parks", display: show(v(90)), exactLabel: "Parks", bar: null },
+  ]);
+  const rows = html.split("<li").slice(1);
+
+  it("draw a bar for a value, sized as an SVG attribute", () => {
+    expect(rows[0]).toContain('<rect class="fill" width="50%"');
+    expect(rows[0]).toContain('data-per-person="812.4"');
+  });
+
+  it("draw no bar for a missing value, and say it is not reported", () => {
+    expect(rows[1]).toContain('class="row row--none"');
+    expect(rows[1]).not.toContain("row-track");
+    expect(rows[1]).toContain("Not reported");
+    expect(rows[1]).not.toMatch(/\$0\b/);
+  });
+
+  it("draw no bar when asked for none", () => {
+    expect(rows[2]).not.toContain("row-track");
+  });
+});
+
+describe("KPI tiles", () => {
+  const html = kpis("Key figures", [
+    {
+      display: show(v(10_477)),
+      label: "Spent per resident",
+      exactLabel: "Spending per resident",
+      change: compare(10_477, 10_045, "fiscal 2023", "per resident"),
+      accent: true,
+    },
+    {
+      display: show(NR),
+      label: "Debt outstanding",
+      exactLabel: "Debt",
+      whyHref: "/methods/#missing",
+    },
+  ]);
+
+  it("keep a missing value's tile, with its label and the missing state", () => {
+    expect(html.match(/class="kpi[ "]/g)).toHaveLength(2);
+    expect(html).toContain('data-n="2"');
+    const debt = html.split('<div class="kpi')[2] ?? "";
+    expect(debt).toContain("Debt outstanding");
+    expect(debt).toContain("fig--missing");
+    expect(debt).toContain("Not reported");
+  });
+
+  it("give the change as an arrow and words, never color alone", () => {
+    expect(html).toContain('▲ </span>4.3%<span class="sr"> more per resident than fiscal 2023');
+    expect(changePill(null)).toBe("");
+  });
+});
+
+describe("the rest of the kit", () => {
+  it("writes no style attribute anywhere", () => {
+    const all = [
+      card({ title: "T", body: "<p>b</p>", cap: "c", foot: "f" }),
+      linkCard({ href: "/x/", eyebrow: "E", big: "$1B", text: "t" }),
+      gapList([{ status: "not_found", title: "T", body: "b" }]),
+      sparkline([1, 2, null, 3]),
+      mixBar(
+        [
+          { label: "A", value: "1", amount: 1 },
+          { label: "B", value: "2", amount: 2 },
+        ],
+        "A and B",
+      ),
+      histogram("h", "Months", [
+        { label: "Jan", amount: 1, text: "$1" },
+        { label: "Feb", amount: null, text: "Not reported" },
+      ]),
+    ].join("");
+    expect(all).not.toMatch(/\sstyle=/);
+  });
+
+  it("leaves a missing month out of the histogram instead of drawing zero", () => {
+    const html = histogram("h", "Months", [
+      { label: "Jan", amount: 5, text: "$5" },
+      { label: "Feb", amount: null, text: "Not reported" },
+    ]);
+    expect(html.match(/<rect class="hist-bar"/g)).toHaveLength(1);
+    expect(html).toContain("<td>Not reported</td>");
+  });
+
+  it("marks an unmet criterion with the attention badge and its icon", () => {
+    const html = gapList([{ status: "not_found", title: "Budget as data", body: "x" }]);
+    expect(html).toContain('class="badge badge--not-found"><svg');
+    expect(html).toContain("Not found");
+  });
+});

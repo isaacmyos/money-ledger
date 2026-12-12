@@ -1,0 +1,1071 @@
+/*
+ * The redesign's components (components/kit.ts) and the MN look over the existing ones: cards,
+ * the segmented control, KPI tiles, bar rows, link and area cards, notes, the coverage list, jump
+ * chips, the as-of pill, sparklines, mix bars, histograms; chips, popovers, drawers and tables.
+ * Loaded after components.css, so its rules restyle the older classes. Reads only tokens.
+ */
+
+/* ---------- Figures: the display face, tabular ---------- */
+
+.fig {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.fig--hero-num {
+  font-size: var(--text-hero-num);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-hero);
+  line-height: 0.92;
+  color: var(--accent);
+}
+
+.fig--kpi {
+  font-size: var(--text-kpi);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+}
+
+.fig--hero-num.fig--missing,
+.fig--hero-num.fig--na,
+.fig--kpi.fig--missing,
+.fig--kpi.fig--na,
+.fig--kpi.fig--outside {
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-17);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
+.fig--hero-num.fig--missing {
+  font-size: var(--text-hero-title);
+}
+
+/* ---------- Cards, grids ---------- */
+
+.card {
+  --gap-color: var(--surface);
+  gap: var(--space-16);
+  padding: var(--pad-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.kcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.card-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding-top: var(--space-8);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.phead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+}
+
+.phead-text {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.card-h,
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
+}
+
+.card-title {
+  font-size: var(--text-17);
+  letter-spacing: var(--tracking-h3);
+}
+
+.cap {
+  max-width: 72ch;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+
+.stack {
+  display: grid;
+  gap: var(--gap-grid);
+  min-width: 0;
+}
+
+.g2,
+.g3 {
+  display: grid;
+  gap: var(--gap-grid);
+  min-width: 0;
+}
+
+.g2 > *,
+.g3 > * {
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .g2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .g3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Eyebrow, as-of pill, page head ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: 1.4;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* The data stamp is the as-of pill (Minneapolis). */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.stamp a {
+  color: var(--ink-2);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-12);
+  padding: clamp(22px, 4vw, 44px) 0 22px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-page-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 64ch;
+  color: var(--ink-2);
+  font-size: var(--text-17);
+  line-height: 1.55;
+}
+
+/* ---------- Segmented control (and the older .toggle, which takes its look) ---------- */
+
+.seg,
+.toggle {
+  --n: 2;
+  --x: 0;
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  isolation: isolate;
+}
+
+.seg:has(> :nth-child(3):last-child),
+.toggle:has(> :nth-child(3):last-child) {
+  --n: 3;
+}
+
+.seg:has(> :nth-child(4):last-child),
+.toggle:has(> :nth-child(4):last-child) {
+  --n: 4;
+}
+
+.seg:has(> :nth-child(2)[aria-pressed="true"], > :nth-child(2)[aria-current]),
+.toggle:has(> :nth-child(2)[aria-pressed="true"]) {
+  --x: 1;
+}
+
+.seg:has(> :nth-child(3)[aria-pressed="true"], > :nth-child(3)[aria-current]),
+.toggle:has(> :nth-child(3)[aria-pressed="true"]) {
+  --x: 2;
+}
+
+.seg:has(> :nth-child(4)[aria-pressed="true"], > :nth-child(4)[aria-current]),
+.toggle:has(> :nth-child(4)[aria-pressed="true"]) {
+  --x: 3;
+}
+
+/* The thumb: one element that slides, placed by the stylesheet. */
+.seg::before,
+.toggle::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  z-index: -1;
+  width: calc((100% - 8px) / var(--n));
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-thumb);
+  transform: translateX(calc(100% * var(--x)));
+  transition: transform var(--duration-thumb) var(--ease-thumb);
+}
+
+/* No thumb when nothing is pressed (a link control on a page that isn't one of its views). */
+.seg:not(:has(> [aria-pressed="true"], > [aria-current]))::before {
+  display: none;
+}
+
+.seg > button,
+.seg > a,
+.toggle > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  box-shadow: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.seg > button::before,
+.seg > a::before,
+.toggle > button::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+
+.seg > [aria-pressed="true"],
+.seg > [aria-current],
+.toggle > button[aria-pressed="true"] {
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.seg > :hover {
+  color: var(--ink);
+}
+
+/* Browsers without :has get a plain pressed fill instead of the thumb. */
+@supports not selector(:has(*)) {
+  .seg::before,
+  .toggle::before {
+    display: none;
+  }
+
+  .seg > [aria-pressed="true"],
+  .seg > [aria-current],
+  .toggle > button[aria-pressed="true"] {
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-thumb);
+  }
+}
+
+@media (max-width: 600px) {
+  .seg > button,
+  .seg > a {
+    padding: 0 12px;
+    font-size: var(--text-13);
+  }
+}
+
+/* The scope switch is a link control. */
+.switch .seg {
+  margin-bottom: var(--space-8);
+}
+
+/* ---------- KPI row ---------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-kpis);
+}
+
+.kpis[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kpis[data-n="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kpis[data-n="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.kpi--accent .fig--kpi:not(.fig--missing, .fig--na, .fig--outside) {
+  color: var(--accent);
+}
+
+.kpi-label {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: 1.4;
+}
+
+.kpi-sub {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.chg {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 1060px) {
+  .kpis[data-n="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .kpis[data-n="5"] > .kpi {
+    grid-column: span 2;
+  }
+
+  .kpis[data-n="5"] > .kpi:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .kpis,
+  .kpis[data-n="3"],
+  .kpis[data-n="5"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpis[data-n="5"] > .kpi,
+  .kpis[data-n="5"] > .kpi:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .kpis[data-n="5"] > .kpi:last-child,
+  .kpis[data-n="3"] > .kpi:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi {
+    padding: 14px;
+  }
+
+  .fig--kpi {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Bar rows (and the category lists, which take their look) ---------- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > .row:first-child {
+  border-top: 0;
+}
+
+.rows > .row--none {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.row-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--text-15);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+}
+
+.row-name small {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+}
+
+.row-link {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.row-link:hover {
+  color: var(--accent-text);
+}
+
+.row-val {
+  min-width: 4.8em;
+  text-align: right;
+}
+
+.row-val .fig {
+  font-size: var(--text-15);
+  font-weight: var(--weight-semibold);
+}
+
+.row-track,
+.cat-bar {
+  display: block;
+  overflow: visible;
+}
+
+.row-track .track,
+.cat-track {
+  fill: var(--track);
+}
+
+.row-track .fill,
+.cat-fill {
+  fill: var(--accent);
+}
+
+.row-track--quiet .fill,
+.cat--rest .cat-fill {
+  fill: var(--bar-neutral);
+}
+
+.row-track .mark {
+  fill: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .rows > .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+
+  .rows > .row .row-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---------- Link cards ---------- */
+
+.lk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+}
+
+.lk:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.lk b {
+  font-family: var(--font-display);
+  font-size: var(--text-big-link);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.05;
+}
+
+.lk-text {
+  color: var(--ink-2);
+  font-size: var(--text-15);
+  line-height: 1.5;
+}
+
+.lk-ext {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  align-self: center;
+}
+
+.lk--wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Area cards ---------- */
+
+.kids {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 104px;
+  height: 100%;
+  padding: 14px 16px 40px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.kid-name {
+  font-family: var(--font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+.kid-sub {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  line-height: 1.4;
+}
+
+.kid-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.kid-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.kid-fill {
+  fill: var(--accent);
+}
+
+.kid:hover,
+.kid:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.kid:hover .kid-sub,
+.kid:focus-visible .kid-sub {
+  color: var(--bg);
+}
+
+.kid:hover .kid-badge,
+.kid:focus-visible .kid-badge {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .kids {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kid {
+    min-height: 92px;
+  }
+}
+
+/* ---------- Note, coverage list, jump chips ---------- */
+
+.note {
+  display: grid;
+  gap: var(--space-8);
+  padding: 18px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-tile);
+  font-size: var(--text-15);
+  line-height: 1.55;
+}
+
+.note ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.note-title {
+  font-family: var(--font-display);
+  font-size: var(--text-17);
+  font-weight: var(--weight-semibold);
+}
+
+.gap {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gap-item {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: var(--space-16);
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gap-item:first-child {
+  border-top: 0;
+}
+
+.gap-title {
+  font-weight: var(--weight-semibold);
+}
+
+.gap-body {
+  display: grid;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 0.90625rem;
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  height: fit-content;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.badge .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.badge--included,
+.badge--found {
+  background: var(--accent-wash);
+  color: var(--accent-text);
+}
+
+.badge--not-found {
+  background: var(--attention-wash);
+  color: var(--attention);
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jump a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.jump a::before {
+  content: "";
+  position: absolute;
+  inset: -5px -1px;
+}
+
+.jump a:hover {
+  background: var(--chip);
+}
+
+@media (max-width: 600px) {
+  .gap-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+/* ---------- Sparkline, mix bar, histogram, big stats ---------- */
+
+.spark {
+  display: block;
+  color: var(--accent);
+}
+
+.spark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spark circle {
+  fill: currentColor;
+}
+
+.mix-bar {
+  display: block;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.mix-1 {
+  fill: var(--seg-2);
+  background: var(--seg-2);
+}
+
+.mix-2 {
+  fill: var(--seg-5);
+  background: var(--seg-5);
+}
+
+.mix-3 {
+  fill: var(--seg-rest);
+  background: var(--seg-rest);
+}
+
+.mix-4 {
+  fill: var(--seg-4);
+  background: var(--seg-4);
+}
+
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.leg li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-val {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.hist-title {
+  color: var(--ink-2);
+  font-size: 0.84375rem;
+  font-weight: var(--weight-medium);
+}
+
+.hist-plot svg {
+  display: block;
+}
+
+.hist-bar {
+  fill: var(--accent);
+}
+
+.hist-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.js .hist[data-view="table"] .hist-plot {
+  display: none;
+}
+
+.nstats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-kpis);
+  margin: 0;
+}
+
+.nstats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nstats dt {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+}
+
+.nstats dd {
+  margin: 0;
+}
+
+.nstats .fig {
+  font-size: var(--text-big-link);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+@media (max-width: 760px) {
+  .nstats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Chips, popovers, drawers: the MN shapes ---------- */
+
+.chip {
+  height: 30px;
+  border-color: var(--line);
+  background: var(--bg);
+  font-size: var(--text-small);
+}
+
+/* 30px chip, 44px target: the inset counts from inside the 1px border. */
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -8px -1px;
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.pop {
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+@media (min-width: 640px) {
+  .pop {
+    border-radius: var(--radius-panel);
+  }
+}
+
+.drawer-sheet {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--surface-raised);
+}
+
+.drawer-title {
+  font-family: var(--font-display);
+  font-size: var(--text-17);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- Tables: MN's look over the sort table ---------- */
+
+.tbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-8);
+}
+
+.tbar-count {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.st-table thead th {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.st-table th,
+.st-table td {
+  padding: 11px 8px;
+  border-color: var(--line);
+}
+
+.st-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 8.5em;
+  background: var(--surface);
+}
+
+.st-table .st-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.st-sort-options {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--chip);
+}
+
+.st-sort-options span {
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 760px) {
+  .hide-s {
+    display: none;
+  }
+}
+
+/* ---------- Notices inside a card: the note look ---------- */
+
+.card .notice {
+  border-radius: var(--radius-tile);
+}
+
+/* ---------- Motion off ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .seg::before,
+  .toggle::before,
+  .lk {
+    transition: none;
+  }
+}
+
+/* A missing big stat is said calmly, smaller than the number it stands in for. */
+.nstats .fig--missing,
+.nstats .fig--na {
+  font-family: var(--font-sans);
+  font-size: var(--text-17);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}

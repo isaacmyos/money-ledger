@@ -80,7 +80,9 @@ describe("layout components", () => {
   });
 
   it("ship the page layout styles with the rest", () => {
-    expect(uiCss()).toContain(".switch-option");
+    // The scope switch is a link .seg now (redesign §3.1); its note keeps the page layout rule.
+    expect(uiCss()).toContain(".switch-note");
+    expect(uiCss()).toContain(".switch .seg");
   });
 });
 

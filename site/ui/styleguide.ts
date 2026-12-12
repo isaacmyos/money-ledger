@@ -23,6 +23,27 @@ import { drawer, drawerLink } from "./components/drawer.ts";
 import { page } from "./components/frame.ts";
 import { glossaryTerm } from "./components/glossary.ts";
 import { goDeeper } from "./components/go-deeper.ts";
+import {
+  areaCard,
+  areaGrid,
+  barRows,
+  card as kcard,
+  eyebrow,
+  gapList,
+  grid,
+  histogram,
+  jump,
+  kpis,
+  linkCard,
+  mixBar,
+  note,
+  nstats,
+  pageHead,
+  segButtons,
+  segLinks,
+  sparkline,
+} from "./components/kit.ts";
+import { figure } from "./figure.ts";
 import { US_MAP_PLACES, usMap, type MapValue } from "./components/map.ts";
 import {
   emptyState,
@@ -279,6 +300,182 @@ function formatting(): string {
   return `<div class="chart-table sg-table"><table><thead><tr><th scope="col">Case</th><th scope="col">Input</th><th scope="col">Shown</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+/** Every redesign component (components/kit.ts) in its states: default, pressed or current,
+ *  missing, not applicable, outside the measure, and the quiet and linked variants. */
+function kitSection(receipt: string): string {
+  const rec = receipt;
+  const NA: Amount = { kind: "not_applicable" };
+  const OUT: Amount = { kind: "outside_basis" };
+  const tiles = kpis("Illustrative key figures, fiscal 2024", [
+    {
+      display: show(v(10_477)),
+      label: "Spent per resident",
+      exactLabel: "Spending per resident, fiscal 2024",
+      change: compare(10_477, 10_045, "fiscal 2023", "per resident"),
+      accent: true,
+    },
+    { display: show(v(63_000_000_000)), label: "Took in", exactLabel: "Revenue, fiscal 2024" },
+    {
+      display: show(NR),
+      label: "Debt outstanding",
+      exactLabel: "Debt, end of fiscal 2024",
+      whyHref: "/methods/#missing",
+      sub: "Census has no debt figure for this year",
+    },
+    { display: show(NA), label: "Liquor store employees", exactLabel: "Liquor stores" },
+  ]);
+  const rows = barRows([
+    {
+      name: "Public welfare, including Medicaid",
+      small: "$24.3B total · ▲ 6% vs fiscal 2023",
+      display: show(v(4_192)),
+      exactLabel: "Public welfare per resident",
+      receipt: undefined,
+      bar: 1,
+      perPerson: 4192.3,
+    },
+    {
+      name: "K–12 schools",
+      small: "$12.9B total",
+      display: show(v(2_224)),
+      exactLabel: "K–12 per resident",
+      bar: 0.53,
+      mark: 0.4,
+    },
+    {
+      name: "Highways and roads (a decrease, quiet)",
+      small: "▼ 3% vs fiscal 2023",
+      display: show(v(612)),
+      exactLabel: "Highways per resident",
+      bar: 0.15,
+      quiet: true,
+    },
+    {
+      name: "A row that links",
+      href: "#kit",
+      display: show(v(301)),
+      exactLabel: "Linked row",
+      bar: 0.07,
+    },
+    { name: "Police (not reported)", display: show(NR), exactLabel: "Police", bar: null },
+    { name: "Schools (doesn't apply)", display: show(NA), exactLabel: "Schools", bar: null },
+    {
+      name: "Water utility (outside the measure)",
+      display: show(OUT),
+      exactLabel: "Water",
+      bar: null,
+    },
+  ]);
+  const seg = segButtons("Show the chart in", [
+    { value: "actual", label: "Dollars", pressed: false },
+    { value: "adjusted", label: "After inflation", pressed: false },
+    { value: "per-person", label: "Per person", pressed: true },
+  ]);
+  const links = segLinks("Which governments", [
+    { label: "State government", href: "#kit", current: true },
+    { label: "State and local", href: "#kit", current: false },
+  ]);
+  const months = [
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+  ];
+  const hist = histogram(
+    "sg-hist",
+    "Paid by month, fiscal 2026",
+    months.map((m, i) => {
+      const amount = i === 4 ? null : 4_000_000_000 + ((i * 7919) % 11) * 180_000_000;
+      return { label: m, amount, text: amount === null ? "Not reported" : money(amount) };
+    }),
+    "The months add up to the year's total. November is missing in this sample, so it has no bar.",
+  );
+  return `<div class="sg-stack">
+${example("Page head with the as-of pill and a link control", pageHead({ above: dataStamp({ through: "fiscal 2024", updated: "2026-12-11", href: "/corrections/" }), title: "Where it goes", sub: "Fiscal 2024 spending by category, for Example State's state government.", control: links }), true)}
+${example("Eyebrow", eyebrow("State government spending · fiscal 2024 (July 2023 – June 2024)"))}
+${example("Segmented control, buttons (pressed: Per person)", seg)}
+${example("Segmented control, links (current: State government)", links)}
+${example("KPI row: value with change, plain, missing, doesn't apply", tiles, true)}
+${example("Card with a head control, bar rows and a footer", kcard({ id: "sg-card", title: "Where it goes", cap: "Fiscal 2024 spending by category, divided by everyone who lives here.", control: seg, body: rows, foot: `${rec}<a href="#kit">Every category →</a>` }), true)}
+${example("Link cards", grid(3, linkCard({ href: "#kit", eyebrow: "Federal money", big: "$24.8B", text: "obligated for work here in federal fiscal 2025" }), linkCard({ href: "#kit", eyebrow: "What auditors found", big: "25 findings", text: "in the fiscal 2025 single audit, 13 of them repeats" }), linkCard({ href: "#kit", eyebrow: "Go deeper", big: "Example Money Ledger", text: "Payments, payees and more on a sister site", external: true })), true)}
+${example("Area cards (hover and focus invert)", areaGrid([areaCard({ href: "#kit", name: "Example City", sub: "$2,529 per resident · fiscal 2023", bar: 0.8, badge: "12" }), areaCard({ href: "#kit", name: "Long Name Township of the Example Valley", sub: "$1,104 per resident · fiscal 2023 (Census estimate)", bar: 0.35 }), areaCard({ href: "#kit", name: "No figure yet", sub: "Not reported", bar: null })]), true)}
+${example("Note", note("<ul><li>Who was paid: Census counts spending, not payments.</li><li>Whether spending was proper: that's the auditors' job.</li></ul>", "What these numbers can't show"))}
+${example(
+  "Coverage list: every badge",
+  gapList([
+    { status: "included", title: "Census finances", body: "<p>Fiscal 2012 to 2024.</p>" },
+    {
+      status: "coming",
+      title: "State checkbook",
+      body: "<p>The pipeline covers this state; files arrive soon.</p>",
+    },
+    {
+      status: "not_available",
+      title: "Workforce",
+      body: "<p>Census doesn't publish it for this government.</p>",
+    },
+    {
+      status: "found",
+      title: "Checkbook online",
+      body: "<p>Searchable payments, updated monthly.</p>",
+    },
+    { status: "not_found", title: "Budget as data", body: "<p>Only PDF books were found.</p>" },
+  ]),
+  true,
+)}
+${example(
+  "Jump chips",
+  jump([
+    { label: "Grants by program", href: "#kit" },
+    { label: "Award types", href: "#kit" },
+    { label: "Notes", href: "#kit" },
+  ]),
+)}
+${example("Sparkline (the values sit in the cells beside it)", `<p>${sparkline([1, 1.2, 1.15, 1.4, null, 1.6, 1.9])}</p>`)}
+${example(
+  "Mix bar",
+  mixBar(
+    [
+      { label: "Full-time", value: "71,366", amount: 71_366 },
+      { label: "Part-time", value: "33,083", amount: 33_083 },
+    ],
+    "71,366 full-time and 33,083 part-time employees",
+  ),
+)}
+${example("Histogram with its table", hist, true)}
+${example(
+  "Big stats",
+  nstats([
+    {
+      value: figure({ display: show(v(104_449), "count"), label: "Employees", size: "large" }),
+      label: "Employees",
+    },
+    {
+      value: figure({ display: show(v(84_464), "count"), label: "FTE", size: "large" }),
+      label: "Full-time equivalent",
+    },
+    {
+      value: figure({ display: show(v(512_063_143)), label: "March payroll", size: "large" }),
+      label: "March payroll, one month",
+    },
+    {
+      value: figure({ display: show(NR), label: "Per 1,000", size: "large" }),
+      label: "Per 1,000 residents",
+    },
+  ]),
+  true,
+)}
+</div>`;
+}
+
 export function renderStyleguide(): string {
   const tokens = readTokens();
   const stamp = dataStamp({ through: "fiscal 2024", updated: "2026-12-11", href: "/corrections/" });
@@ -327,15 +524,17 @@ ${drawer({ id: "sg-drawer", title: "How we count spending", description: "Illust
 <p class="sg-lede">The tokens and components every page is built from, in every state they can be in.</p>
 <p class="sg-sample">${icon("info", "icon")}<span><strong>Sample values.</strong> Every number on this page is illustrative and every place is fictional. None of it is real data.</span></p>
 <nav class="sg-toc" aria-label="On this page"><ul>
-<li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#map">Map</a></li><li><a href="#lists">Lists</a></li><li><a href="#tables">Sort table</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
+<li><a href="#kit">Redesign kit</a></li><li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#map">Map</a></li><li><a href="#lists">Lists</a></li><li><a href="#tables">Sort table</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
 </ul></nav>
 </header>
 
+${section("kit", "Redesign kit", "The Minnesota sites' components, restated for this site's rules: cards with a head control, the sliding segmented control, KPI tiles, bar rows, link and area cards, notes, the coverage list, jump chips and small marks. Each shows its missing, not-applicable and outside-the-measure states.", kitSection(receipt))}
+
 ${section("first-screen", "First screen", "One sentence, one big number, one chart. Everything else waits below the fold or in a drawer.", example("Illustrative · answer header and trend chart", firstScreen, true))}
 
-${section("color", "Color", "Zinc neutrals and one money-green accent, shared with the Minnesota and Minneapolis sites. Green, because red and blue read as party colors; a darker green carries accent text under 24px. Orange is kept for errors and unmet criteria, and always comes with an icon and words. Each swatch shows the current theme; switch themes in the footer.", colors(tokens))}
+${section("color", "Color", "Zinc neutrals and one money-green accent, shared with the Minnesota and Minneapolis sites. Green, because red and blue read as party colors; a darker green carries accent text under 24px. Orange is kept for errors and unmet criteria, and always comes with an icon and words. Each swatch shows the current theme; switch themes with the buttons in the header.", colors(tokens))}
 
-${section("type", "Type", "One system font, nothing downloaded. A fixed scale on a 4px rhythm. Every figure uses tabular numbers so columns line up and nothing shifts as values change.", typeScale(tokens))}
+${section("type", "Type", "Inter for text and Inter Tight for titles and figures, served from this site. A fixed scale on a 4px rhythm. Every figure uses tabular numbers so columns line up and nothing shifts as values change.", typeScale(tokens))}
 
 ${section("space", "Space, shape and motion", "An 8-point grid. Tap targets are at least 44px. Motion is short, and switches off for reduced motion.", `${spaceScale(tokens)}${otherTokens(tokens)}`)}
 

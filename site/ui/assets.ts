@@ -8,7 +8,7 @@ const read = (name: string): string => readFileSync(new URL(name, import.meta.ur
 
 /** Font faces, tokens, then components, the frame and page layout, as one stylesheet. */
 export function uiCss(): string {
-  return `${fontFaces()}\n${read("./tokens.css")}\n${read("./components.css")}\n${read("./frame.css")}\n${read("./pages.css")}`;
+  return `${fontFaces()}\n${read("./tokens.css")}\n${read("./components.css")}\n${read("./frame.css")}\n${read("./kit.css")}\n${read("./pages.css")}`;
 }
 
 /** interactions.ts, with types removed and minified. */

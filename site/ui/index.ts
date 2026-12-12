@@ -19,6 +19,7 @@ export * from "./components/comparison-bar.ts";
 export * from "./components/drawer.ts";
 export * from "./components/frame.ts";
 export * from "./components/glossary.ts";
+export * from "./components/kit.ts";
 export * from "./components/go-deeper.ts";
 export * from "./components/map.ts";
 export * from "./components/notices.ts";
