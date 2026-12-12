@@ -430,6 +430,16 @@ describe("design review, December 2026", () => {
       ).toBe(true);
   });
 
+  it("says 'tied for' when a rank is shared, as the ranked table's '=' does", async () => {
+    const { rankWords } = await import("../../site/pages/transparency-words.ts");
+    expect(rankWords(5, [{ rank: 5 }, { rank: 5 }, { rank: 7 }])).toBe("tied for 5th");
+    expect(rankWords(7, [{ rank: 5 }, { rank: 5 }, { rank: 7 }])).toBe("7th");
+  });
+
+  it("defines single audit in the glossary", () => {
+    expect(page("glossary")).toContain('id="single-audit"');
+  });
+
   it("left-aligns the methods page's table of words", () => {
     expect(page("methods")).toContain('class="chart-table chart-table--text"');
   });

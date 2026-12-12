@@ -21,7 +21,7 @@ import {
   bandLabel,
   DRAFT_NOTE,
   NOT_CHECKED,
-  ordinal,
+  rankWords,
   pointsWords,
   receiptWords,
   scoreText,
@@ -31,13 +31,18 @@ import {
 
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
-function lede(name: string, p: PlaceScore, ranked: number): string {
+function lede(
+  name: string,
+  p: PlaceScore,
+  ranked: number,
+  all: readonly { rank: number | null }[],
+): string {
   const who = subject(name);
   const evidence = `We found evidence for ${p.known} of the 16 criteria.`;
   if (p.score === null) return `We couldn't confirm any criterion for ${who} yet.`;
   if (p.rank === null)
     return `${capital(who)} scores ${scoreText(p.score)} of 100 on what we could check. Not ranked yet: we checked ${p.known} of 16 criteria. Criteria we couldn't confirm are left out rather than counted against ${who}, so we rank a place once we've checked at least 14.`;
-  return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${ordinal(p.rank)} of ${ranked}. ${evidence}`;
+  return `${capital(who)} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, all)} of ${ranked}. ${evidence}`;
 }
 
 function summary(p: PlaceScore): string {
@@ -104,7 +109,7 @@ export function renderTransparencyState(
     ],
     label: "More",
   });
-  const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t.scores.rankedCount) })}
+  const body = `${pageIntro({ context: "Transparency", title: name, lede: lede(name, p, t.scores.rankedCount, t.scores.places) })}
 <p class="tr-draft">${esc(DRAFT_NOTE)}</p>
 ${summary(p)}
 ${groups}

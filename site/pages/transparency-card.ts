@@ -2,13 +2,15 @@
 // links to its evidence; a city page shows one line on its federal single audit.
 import { latestCityAudit } from "../../pipeline/transparency/audits.ts";
 import type { PlaceFile } from "../../schema/types.ts";
+import { glossaryTerm } from "../ui/components/glossary.ts";
 import { linkList } from "../ui/components/layout.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import type { SiteData } from "./data.ts";
+import { GLOSSARY } from "./labels.ts";
 import { transparencyOf } from "./transparency-data.ts";
 import { statePath } from "./transparency-parts.ts";
-import { bandLabel, ordinal, scoreText, subject } from "./transparency-words.ts";
+import { bandLabel, rankWords, scoreText, subject } from "./transparency-words.ts";
 
 function stateBlock(data: SiteData, file: PlaceFile): string {
   const t = transparencyOf(data);
@@ -19,7 +21,7 @@ function stateBlock(data: SiteData, file: PlaceFile): string {
   const line =
     p.rank === null
       ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far. ${bandLabel(p)}; unknowns are left out, not counted against it.`
-      : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${ordinal(p.rank)} of ${t.scores.rankedCount}.`;
+      : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, t.scores.places)} of ${t.scores.rankedCount}.`;
   return `<div class="block"><h3 class="block-title">Transparency</h3><p>${esc(line)}</p>${linkList(
     {
       items: [
@@ -42,8 +44,13 @@ function cityLine(data: SiteData, file: PlaceFile): string {
   const next = audit.nextAuditOverdueNotFiled
     ? " The next one is past its deadline and not yet filed."
     : "";
-  const text = `Federal single audit: the fiscal ${year} audit was accepted ${audit.days} days after the year ended, ${timing}.${next}`;
-  return `<div class="block"><h3 class="block-title">Transparency</h3><p class="block-note">${icon("info", "icon")}<span>${esc(text)} <a href="${esc(audit.url)}">Federal Audit Clearinghouse record</a> · <a href="/transparency/#cities">All cities</a></span></p></div>`;
+  const text = `the fiscal ${year} audit was accepted ${audit.days} days after the year ended, ${timing}.${next}`;
+  const single = GLOSSARY["single-audit"];
+  const what =
+    single === undefined
+      ? "Federal single audit"
+      : `Federal ${glossaryTerm({ term: single.term, definition: single.definition, href: "/glossary/#single-audit" })}`;
+  return `<div class="block"><h3 class="block-title">Transparency</h3><p class="block-note">${icon("info", "icon")}<span>${what}: ${esc(text)} <a href="${esc(audit.url)}">Federal Audit Clearinghouse record</a> · <a href="/transparency/#cities">All cities</a></span></p></div>`;
 }
 
 /** The block for a place page's side column; empty when there is nothing to show. */

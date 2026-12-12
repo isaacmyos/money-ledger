@@ -18,6 +18,12 @@ export function ordinal(n: number): string {
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
+/** "5th", or "tied for 5th" when another place has the same rank (the table shows "=5"). */
+export function rankWords(rank: number, all: readonly { rank: number | null }[]): string {
+  const shared = all.filter((p) => p.rank === rank).length > 1;
+  return `${shared ? "tied for " : ""}${ordinal(rank)}`;
+}
+
 /** "93.3" or "75" (no trailing ".0"). */
 export const scoreText = (score: number): string =>
   Number.isInteger(score) ? String(score) : score.toFixed(1);

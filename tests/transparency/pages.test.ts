@@ -85,8 +85,9 @@ describe("cards on place pages", () => {
 
   it("show a city's single audit in one line", () => {
     const html = site.get("mn/minneapolis") ?? "";
-    expect(text(html)).toMatch(
-      /Federal single audit: the fiscal \d{4} audit was accepted \d+ days/,
+    // "single audit" is a glossary term: a button whose definition popover sits right after it.
+    expect(html).toMatch(
+      /Federal <button type="button" class="term"[^>]*>single audit<\/button>[\s\S]*?: the fiscal \d{4} audit was accepted \d+ days/,
     );
   });
 });

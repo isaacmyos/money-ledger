@@ -228,6 +228,11 @@ export const GLOSSARY: Record<string, { term: string; definition: string }> = {
     definition:
       "Committed by a federal agency in a contract, grant or loan. It isn't the same as cash paid out in that year.",
   },
+  "single-audit": {
+    term: "single audit",
+    definition:
+      "The yearly audit of a government's federal awards, required once it spends a set amount of them in a year: $1 million for fiscal years starting in October 2024 or later, $750,000 before. It is due within nine months of the fiscal year's end and is filed with the Federal Audit Clearinghouse.",
+  },
   "fiscal-year": {
     term: "fiscal year",
     definition:
