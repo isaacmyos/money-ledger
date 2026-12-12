@@ -229,9 +229,7 @@ describe("Phoenix's stage alias (awaiting the budgets lead's approval)", () => {
   });
   it("names the Trial Budget's revenue column as proposed", () => {
     expect(
-      aliasStage(
-        "City Manager's Trial Budget, GF Revenue Category (millions): 2026-27 Estimate",
-      ),
+      aliasStage("City Manager's Trial Budget, GF Revenue Category (millions): 2026-27 Estimate"),
     ).toBe("proposed");
   });
   it("matches no bare estimate column, and no other document's", () => {
