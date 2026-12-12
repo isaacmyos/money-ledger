@@ -328,3 +328,5 @@ What it reads, from Volume I of each book (the Department of Finance publishes V
 **Lead ruling (Seattle FY2023 adopted from the 2024 book's restated figures):** accepted as a fallback, but only with a visible label: "Adopted 2023, as restated in the 2024 Proposed Budget". If the original 2023 Adopted book can be fetched, it replaces this. The same rule applies to any place where one book restates an earlier year: the original edition wins, and a restatement is labeled.
 
 **Lead clarification (vetoes, from Nebraska):** "Vetoes must be subtracted" means the recorded enacted figure must leave out sustained vetoes. If the source's enacted table already leaves them out (Nebraska LFO), don't subtract again. Instead, cite the source's statement and its veto table in the notes, as Nebraska does. Subtract only when the source prints pre-veto appropriations.
+
+**Lead ruling (San Diego "Draft Budget"):** confirmed. It's the Mayor's proposed budget under a new name, so the alias to proposed stands. A May Revision is a revised proposal. Record it as a second proposed snapshot, labeled "May Revision", if a later pass adds it.
