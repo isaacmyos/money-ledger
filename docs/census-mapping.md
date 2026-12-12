@@ -15,7 +15,7 @@ Fiscal years 2012 to 2024. 2024 is the latest Census year: its Individual Unit F
 | Population | 2012-2019 | 2010-2020 intercensal state estimates, `sc-est2020int-alldata6.csv` (summed over age, sex, race and origin) |
 | | 2020-2024 | Vintage 2025 state totals, `NST-EST2025-ALLDATA.csv` |
 
-Exact URLs are in `pipeline/census/years.ts`. Every downloaded file's URL, retrieval date and sha256 are in `data/raw-manifests/census.json`, and every cited source is in `data/sources/census.json`. The field-to-item table is written to `data/mappings/census-general.json`. Each item-based receipt points to it (`mapping: "census-general"`, `items: []`) and adds a note only for what is specific to the record: a real zero, or a rounding remainder. Every record has `receipts.population`. The pipeline no longer writes `data/index.json`; the site build derives it.
+Exact URLs are in `pipeline/census/years.ts`. Every downloaded file's URL, retrieval date and sha256 are in `data/raw-manifests/census.json`, and every cited source is in `data/sources/census.json`. The field-to-item table, with each field's explanatory note, is written to `data/mappings/census-general.json` (shape checked by `schema/mappings.ts`). Each item-based receipt points to it (`mapping: "census-general"`, `items: []`) and has its own note only when it adds something specific to the record: a real zero, or a rounding remainder. Every record has `receipts.population`. The pipeline no longer writes `data/index.json`; the site build derives it.
 
 Two file details matter:
 
