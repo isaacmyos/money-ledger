@@ -42,15 +42,41 @@ function picker(data: CompareData, picked: readonly string[], scope: CompareScop
   return `<details class="picker-fold js-only" id="picker"${picked.length === 0 ? " open" : ""}><summary>${picked.length === 0 ? "Choose states" : "Change states"}</summary>${form}</details>`;
 }
 
-function pairList(data: CompareData): string {
+function pairItems(data: CompareData, only?: (pair: readonly [string, string]) => boolean) {
   const names = new Map(data.places.map((p) => [p.slug, p.name]));
-  const pairs = commonPairs(new Set(names.keys()));
-  const items = pairs
+  return commonPairs(new Set(names.keys()))
+    .filter((pair) => only === undefined || only(pair))
     .map(([a, b]) => {
       const [first, second] = [names.get(a) ?? a, names.get(b) ?? b].sort();
       return { label: `${first} and ${second}`, href: comparePath([a, b]) };
     })
     .sort((x, y) => (x.label < y.label ? -1 : x.label > y.label ? 1 : 0));
+}
+
+/**
+ * Under a comparison, only the pairs that share a state with it, then the way to all of them: the
+ * full list of every neighboring pair is a page of its own, not a footnote to this one.
+ */
+function relatedPairs(data: CompareData, picked: readonly string[]): string {
+  const current = comparePath([...picked]);
+  const items = pairItems(
+    data,
+    ([a, b]) => (picked.includes(a) || picked.includes(b)) && comparePath([a, b]) !== current,
+  );
+  return section({
+    id: "common",
+    title: "More comparisons",
+    intro: "Each of these states beside its neighbors.",
+    body: linkList({
+      items: [...items, { label: "Every common comparison", href: "/compare/#common" }],
+      dense: true,
+      label: "More comparisons",
+    }),
+  });
+}
+
+function pairList(data: CompareData): string {
+  const items = pairItems(data);
   return section({
     id: "common",
     title: "Common comparisons",
@@ -73,7 +99,7 @@ function comparePage(
   const body = `${pageIntro({ context: "Compare", title, lede: "Spending per resident, side by side, for the same year and the same governments." })}
 ${picker(data, picked, scope)}
 <div id="compare-result" class="compare-result">${result}</div>
-${pairList(data)}`;
+${picked.length === 0 ? pairList(data) : relatedPairs(data, picked)}`;
   return page({ title, description, body, current: "compare", jsHref: COMPARE_JS_PATH });
 }
 

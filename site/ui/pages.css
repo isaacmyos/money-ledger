@@ -479,6 +479,16 @@
   gap: var(--space-48);
 }
 
+/* The scope note and the "which months" note introduce the totals: keep them with it, so the
+   first screen isn't a column of white space. */
+.compare-result > .switch {
+  padding-bottom: 0;
+}
+
+.compare-body > .block-note:first-child + .block {
+  margin-top: calc(-1 * var(--space-24));
+}
+
 /* A sentence that answers a question reads as prose: no hyphenation mid-word ("lo-cal"). Long
    place names still wrap anywhere rather than overflow. */
 .answer-sentence,

@@ -222,7 +222,8 @@ export function renderComparison(
         })
       : "";
 
-  const chipFor = (id: string | null, field: string) => {
+  // Each chip names what it sources, so three "Census 2024" chips never sit side by side unlabeled.
+  const chipFor = (id: string | null, field: string, what: string) => {
     const source = id === null ? undefined : data.sources[id];
     return source === undefined
       ? ""
@@ -230,21 +231,25 @@ export function renderComparison(
           source,
           ref: { sourceId: source.id, items: [] },
           field,
-          short: `Census ${source.coversYear}`,
+          short: `Census ${source.coversYear} · ${what}`,
         });
   };
-  const sourceIds = new Map<string, string>();
+  const sourceIds = new Map<string, { field: string; what: string }>();
   for (const y of records) {
-    if (y.totalSource !== null) sourceIds.set(y.totalSource, `Spending totals, ${label}`);
+    if (y.totalSource !== null)
+      sourceIds.set(y.totalSource, { field: `Spending totals, ${label}`, what: "totals" });
     if (y.functionSource !== null)
-      sourceIds.set(y.functionSource, `Spending by function, ${label}`);
+      sourceIds.set(y.functionSource, {
+        field: `Spending by function, ${label}`,
+        what: y.functionSource === y.totalSource ? "spending" : "by function",
+      });
   }
   const popIds = [
     ...new Set(records.map((y) => y.populationSource).filter((id): id is string => id !== null)),
   ];
   const sourceChips = [
-    ...[...sourceIds].map(([id, field]) => chipFor(id, field)),
-    ...popIds.map((id) => chipFor(id, `Population, July 1, ${shared.year}`)),
+    ...[...sourceIds].map(([id, { field, what }]) => chipFor(id, field, what)),
+    ...popIds.map((id) => chipFor(id, `Population, July 1, ${shared.year}`, "population")),
   ].join("");
 
   const periods = new Set(records.map((y) => y.period));
@@ -259,7 +264,7 @@ export function renderComparison(
 <div class="compare-body">
 <p class="block-note">${icon("info", "icon")}<span>${esc(when.replace(/\u00a0/g, " "))}</span></p>
 ${total}
-<section class="block" aria-labelledby="by-function-title"><header class="block-head"><h2 class="block-title" id="by-function-title">By function</h2><p class="block-sub">Largest first. Tap a number for its exact value and source.</p></header>
+<section class="block" aria-labelledby="by-function-title"><header class="block-head"><h2 class="block-title" id="by-function-title">By function</h2><p class="block-sub">Largest first. Each function has its own scale, so compare the bars within a function, not across functions. Tap a number for its exact value and source.</p></header>
 <div class="grid-2">${byFunction}</div>
 ${leftOut}
 </section>

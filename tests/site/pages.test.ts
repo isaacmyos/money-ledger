@@ -371,3 +371,28 @@ describe("inflation", () => {
     expect(text(page("federal"))).toContain("published no price index for October 2025");
   });
 });
+
+describe("design review, December 2026", () => {
+  it("names each compare chip by what it sources", () => {
+    const html = page("compare/mn-wi");
+    const chips = [
+      ...html.matchAll(/<button type="button" class="chip"[^>]*>[\s\S]*?<span>([^<]+)<\/span>/g),
+    ].map((m) => m[1]);
+    expect(chips.length).toBeGreaterThan(1);
+    expect(new Set(chips).size).toBe(chips.length);
+    expect(chips).toContain("Census 2024 · population");
+  });
+
+  it("lists only related pairs under a comparison, and every pair on the landing page", () => {
+    const pair = text(page("compare/mn-wi"));
+    expect(pair).toContain("Iowa and Minnesota");
+    expect(pair).not.toContain("Alabama and Florida");
+    expect(pair).toContain("Every common comparison");
+    expect(text(page("compare"))).toContain("Alabama and Florida");
+  });
+
+  it("says each function in a comparison has its own scale", () => {
+    expect(text(page("compare/mn-wi"))).toContain("Each function has its own scale");
+  });
+
+});
