@@ -21,8 +21,6 @@ import {
   SOURCE_ID,
   SOURCES_FILE,
   TERRITORY_FIPS,
-  HEIGHT,
-  WIDTH,
 } from "./config.ts";
 import { labelPoint } from "./labels.ts";
 import { projectAndSimplify, type Point, type ProjectedPolygon } from "./project.ts";
@@ -83,6 +81,38 @@ function pathOf(polygons: readonly ProjectedPolygon[]): string {
   return d;
 }
 
+const MARGIN = 8;
+const CHIP_REACH = 14; // half a callout chip's width, plus its outline
+
+/** The drawing's box: every projected point and every callout chip, plus a margin all round. */
+function boundsOf(
+  states: readonly GeoState[],
+  projected: ReadonlyMap<string, { polygons: ProjectedPolygon[] }>,
+): [number, number, number, number] {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const shape of projected.values())
+    for (const polygon of shape.polygons)
+      for (const ring of polygon)
+        for (const [x, y] of ring) {
+          xs.push(x);
+          ys.push(y);
+        }
+  for (const s of states) {
+    if (s.anchorX === undefined) continue;
+    xs.push(s.labelX - CHIP_REACH, s.labelX + CHIP_REACH);
+    ys.push(s.labelY - CHIP_REACH, s.labelY + CHIP_REACH);
+  }
+  const x0 = Math.floor(Math.min(...xs) - MARGIN);
+  const y0 = Math.floor(Math.min(...ys) - MARGIN);
+  return [
+    x0,
+    y0,
+    Math.ceil(Math.max(...xs) + MARGIN) - x0,
+    Math.ceil(Math.max(...ys) + MARGIN) - y0,
+  ];
+}
+
 async function main(): Promise<void> {
   const manifest = readManifest(MANIFEST_FILE, "geo");
   const raw = await fetchRaw(
@@ -141,10 +171,9 @@ async function main(): Promise<void> {
     })
     .sort((a, b) => a.fips.localeCompare(b.fips));
 
+  const viewBox = boundsOf(states, projected);
   const bytes = states.reduce((sum, s) => sum + s.d.length, 0);
-  console.log(
-    `${states.length} shapes, ${bytes} bytes of path data, viewBox 0 0 ${WIDTH} ${HEIGHT}`,
-  );
+  console.log(`${states.length} shapes, ${bytes} bytes of path data, viewBox ${viewBox.join(" ")}`);
 
   const source: Source = {
     id: SOURCE_ID,
@@ -157,7 +186,7 @@ async function main(): Promise<void> {
     sha256: raw.entry.sha256,
     terms: "Public domain (US government work)",
   };
-  await writeJsonIfChanged(OUT_FILE, { viewBox: [WIDTH, HEIGHT], sourceId: SOURCE_ID, states });
+  await writeJsonIfChanged(OUT_FILE, { viewBox, sourceId: SOURCE_ID, states });
   await writeJsonIfChanged(SOURCES_FILE, [source]);
   await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));
 }

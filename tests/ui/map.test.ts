@@ -119,3 +119,49 @@ describe("usMap", () => {
     }
   });
 });
+
+/** Every point of a path as written by pipeline/geo: "M" then relative "l" runs, closed by "z". */
+function pathBounds(d: string): { x0: number; y0: number; x1: number; y1: number } {
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  for (const ring of d.split("M").slice(1)) {
+    const [start = "", rest = ""] = ring.replace("z", "").split("l");
+    const [sx = 0, sy = 0] = (start.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+    const deltas = (rest.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+    let x = sx;
+    let y = sy;
+    const visit = (): void => {
+      box.x0 = Math.min(box.x0, x);
+      box.x1 = Math.max(box.x1, x);
+      box.y0 = Math.min(box.y0, y);
+      box.y1 = Math.max(box.y1, y);
+    };
+    visit();
+    for (let i = 0; i + 1 < deltas.length; i += 2) {
+      x += deltas[i] ?? 0;
+      y += deltas[i + 1] ?? 0;
+      visit();
+    }
+  }
+  return box;
+}
+
+describe("usMap geometry", () => {
+  it("keeps every path inside the viewBox", () => {
+    const html = render();
+    const [vx, vy, vw, vh] = (/viewBox="([^"]+)"/.exec(html)?.[1] ?? "").split(" ").map(Number) as [
+      number,
+      number,
+      number,
+      number,
+    ];
+    const paths = [...html.matchAll(/<path class="map-shape[^"]*" d="([^"]+)"/g)];
+    expect(paths).toHaveLength(51);
+    for (const [, d = ""] of paths) {
+      const b = pathBounds(d);
+      expect(b.x0).toBeGreaterThanOrEqual(vx);
+      expect(b.y0).toBeGreaterThanOrEqual(vy);
+      expect(b.x1).toBeLessThanOrEqual(vx + vw);
+      expect(b.y1).toBeLessThanOrEqual(vy + vh);
+    }
+  });
+});

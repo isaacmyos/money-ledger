@@ -96,6 +96,12 @@ async function main(): Promise<void> {
             .screenshot({ path: join(SITE, "sections", `${name}-${id}.png`) });
         }
 
+        // The map, closed and with its list open (the list comes first on a phone).
+        await page.locator("#map").screenshot({ path: join(OUT, `${name}-map.png`) });
+        await page.locator("#map .map-list-summary").click();
+        await page.locator("#map").screenshot({ path: join(OUT, `${name}-map-list.png`) });
+        await page.locator("#map .map-list-summary").click();
+
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - innerWidth,
         );

@@ -19,7 +19,8 @@ interface GeoState {
 }
 
 interface GeoFile {
-  viewBox: [number, number];
+  /** x, y, width, height of the drawing. */
+  viewBox: [number, number, number, number];
   states: GeoState[];
 }
 
@@ -157,7 +158,7 @@ function listHtml(p: UsMapProps): string {
 /** The map, its legend and the list of the same values. Throws if a state is missing. */
 export function usMap(p: UsMapProps): string {
   checked(p);
-  const [w, h] = geo.viewBox;
+  const box = geo.viewBox.join(" ");
   const hatchId = `${p.id}-nodata`;
   const hatch = `url(#${hatchId})`;
   const hasNoData = ALPHABETICAL.some((s) => (p.values[s.fips] as MapValue).bucket === null);
@@ -170,7 +171,7 @@ export function usMap(p: UsMapProps): string {
   return `<figure class="block map-figure" id="${esc(p.id)}">
 <figcaption class="block-head map-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}</figcaption>
 <div class="map-frame">
-<svg class="map-svg" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(summary)}">
+<svg class="map-svg" viewBox="${box}" role="group" aria-label="${esc(summary)}">
 <defs><pattern id="${esc(hatchId)}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="map-hatch-bg" width="6" height="6"/><line class="map-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
 ${links}
 </svg>
