@@ -15,7 +15,7 @@ Fiscal years 2012 to 2024. 2024 is the latest Census year: its Individual Unit F
 | Population | 2012-2019 | 2010-2020 intercensal state estimates, `sc-est2020int-alldata6.csv` (summed over age, sex, race and origin) |
 | | 2020-2024 | Vintage 2025 state totals, `NST-EST2025-ALLDATA.csv` |
 
-Exact URLs are in `pipeline/census/years.ts`. Every downloaded file's URL, retrieval date and sha256 are in `data/raw-manifests/census.json`, and every cited source is in `data/sources/census.json`.
+Exact URLs are in `pipeline/census/years.ts`. Every downloaded file's URL, retrieval date and sha256 are in `data/raw-manifests/census.json`, and every cited source is in `data/sources/census.json`. The field-to-item table is written to `data/mappings/census-general.json`. Each item-based receipt points to it (`mapping: "census-general"`, `items: []`) and adds a note only for what is specific to the record: a real zero, or a rounding remainder. Every record has `receipts.population`. The pipeline no longer writes `data/index.json`; the site build derives it.
 
 Two file details matter:
 
@@ -39,13 +39,13 @@ Consequences for the schema fields:
 
 | Field | In these records | Why |
 | --- | --- | --- |
-| `utility_revenue`, `insurance_trust_revenue` | `not_applicable` | Outside the general basis. The receipt lists the Census items reported (A91-A94; X and Y codes) so they can be found. |
-| `utilities`, `transit` | `not_applicable` | Census classes water, electric, gas and transit systems as utilities, outside general expenditure. |
-| `state_aid` | `not_applicable` | This is revenue only for local governments. In state-and-local totals Census removes it as an internal transfer. |
-| `local_aid` | value for `state_government`; `not_applicable` for `state_and_local` | Same reason. |
+| `utility_revenue`, `insurance_trust_revenue` | `outside_basis` | Outside the general basis. The mapping lists the Census items (A91-A94; X and Y codes) so they can be found. |
+| `utilities`, `transit` | `outside_basis` | Census classes water, electric, gas and transit systems as utilities, outside general expenditure. |
+| `state_aid` | `outside_basis` | This is revenue only for local governments. In state-and-local totals Census removes it as an internal transfer. |
+| `local_aid` | value for `state_government`; `outside_basis` for `state_and_local` | Census removes it as an internal transfer in the combined scope. |
 | `fire` | `not_applicable` for `state_government` | Census records fire protection only for local governments. State wildfire spending is in natural resources. |
 
-`not_applicable` here means "not part of this record's basis or scope", never "unknown". If the lead prefers a distinct kind for "outside basis", see `docs/requests.md`.
+`outside_basis` means "not counted in this measure". `not_applicable` means the government doesn't do it, and it is used only for state-level fire and for DC's state-government records.
 
 ## Missing, zero and not applicable
 
@@ -90,7 +90,7 @@ Outside the basis, and in no total: A90-A94 and E/F/G90-94 and I91-94 (liquor st
 ### Judgment calls
 
 - **Medicaid** is in `public_welfare`, as Census classes it. Vendor payments (E74 medical, E75 other, through 2021; from 2022 the item files no longer have separate vendor-payment codes, and welfare spending is reported under E77/E79) are counted with cash assistance, welfare institutions and state aid to counties for welfare (M79). State payments to the federal government for Medicare drug costs (the Part D "clawback", S67, through 2021) are also counted there. `health` is public health only, and `hospitals` is government-run hospitals.
-- **Utilities and transit** are outside general expenditure, so they are `not_applicable`. Through 2021, Census had separate codes for state aid to local water and transit utilities (M91, M94). That aid is general expenditure, and it goes to `other`, not `utilities` or `transit`, so the two fields mean the same thing in every year.
+- **Utilities and transit** are outside general expenditure, so they are `outside_basis`. Through 2021, Census had separate codes for state aid to local water and transit utilities (M91, M94). That aid is general expenditure, and it goes to `other`, not `utilities` or `transit`, so the two fields mean the same thing in every year.
 - **Sales tax** is general sales tax only. Fuel, tobacco, alcohol and other selective sales taxes are in `other_taxes`, because readers don't think of a gas tax as "sales tax".
 - **Higher education** includes J19 "scholarships and other subsidies", which is mostly state student aid. Census itself files J19 under "other education".
 - **"Other education"** (function 21: state education departments, vocational rehabilitation, special schools) is in `other`, not K-12. Census keeps it separate from elementary and secondary education, and it is a grab bag.
@@ -105,6 +105,13 @@ Outside the basis, and in no total: A90-A94 and E/F/G90-94 and I91-94 (liquor st
 - **Parts.** Categories are sums of rounded items. Census rounds every item and every published line to the thousand separately, so the items can miss the published total by a few thousand dollars. That remainder goes to `other_revenue` or `other`, and the receipt note states the amount. Over 2012-2024 it is zero in every state-government record. In state-and-local records it is non-zero in 469 of 2,652 remainder fields, at most $10,000.
 - **Checks.** The run compares 21,008 published lines with our item sums. Each must agree within the rounding bound (0.5 thousand per item summed, plus 0.5 for the line's own rounding). The lines are general revenue, general expenditure, debt, and 13 sub-lines: federal aid, taxes, property, general sales, individual and corporate income tax, current charges, miscellaneous revenue, K-12, hospitals, highways, police and interest. 19,611 agree exactly, and the rest are within rounding. Any larger gap fails the run.
 - **Tests.** `tests/census/reconciliation.test.ts` checks every committed record against `data/census/published-lines.json`: exact totals, parts summing to totals, sources present, and plausible per-person amounts that catch a 1,000x slip. When the raw files are cached it re-reads them (sha256-checked) and rebuilds every record from scratch.
+
+## Revisions
+
+We use Census's latest release that matches its item-level detail. Where a second release of the same year's totals exists, each record whose general revenue, general expenditure or debt differs by more than $1,000 carries a note beginning "Census revised this figure":
+
+- **2017-2021:** compared with the GS00LOCALFIN time series, which revised these years after the item files and workbooks came out. This affects 49-50 states per year in both scopes. For example, Indiana's 2020 state general revenue is $57.6 billion in GS00 versus the workbook figure we use.
+- **2023:** compared with Census's 2023 State Government Finances table (September 2025). Our figures come from the later GS00 release. This affects 46 state-government records; California's state general expenditure is $472.0 billion in the older table and $520.7 billion in ours.
 
 ## Fiscal years and population
 
