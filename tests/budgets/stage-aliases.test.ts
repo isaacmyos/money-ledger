@@ -149,6 +149,32 @@ describe("stage-label aliases", () => {
     expect(stageProblems("proposed", "Governor's Budget, Section C: 2025-2026")).toEqual([]);
   });
 
+  it("read Florida's columns by the edition printed at the top of the page", () => {
+    const gov = "FISCAL YEAR 2026-2027 GOVERNOR’S RECOMMENDED GENERAL APPROPRIATIONS ACT";
+    const enrolled = [
+      "ENROLLED HB 5001E, ENGROSSED 1 2026 LEGISLATURE",
+      "ENROLLED 2025 LEGISLATURE SB 2500, FIRST ENGROSSED",
+      "ENROLLED 2019 LEGISLATURE SB 2500, 2ND ENGROSSED",
+    ];
+    expect(aliasStage(`${gov}: GOV REC FY 2026-27 / ALL FUNDS`)).toBe("proposed");
+    const gov22 = "FISCAL YEAR 2021-2022 GOVERNOR’S RECOMMENDED GENERAL APPROPRIATIONS ACT";
+    expect(aliasStage(`${gov22}: GOV RECS FY 2021-22 / POSITIONS`)).toBe("proposed");
+    expect(aliasStage(`${gov}: TOTAL THIS GENERAL APPROPRIATION ACT`)).toBe("proposed");
+    expect(aliasStage(`${enrolled[0]}: CR/HB 5001E 2026 / GENERAL REVENUE`)).toBe("adopted");
+    expect(aliasStage(`${enrolled[1]}: CR/SB 2500 / ALL FUNDS`)).toBe("adopted");
+    expect(aliasStage(`${enrolled[2]}: CR/SB 2500 FY 2019-20 / GEN REVENUE`)).toBe("adopted");
+    expect(aliasStage(`${enrolled[0]}: TOTAL THIS GENERAL APPROPRIATION ACT`)).toBe("adopted");
+    expect(stageProblems("proposed", `${gov}: GOV REC FY 2026-27 / ALL FUNDS`)).toEqual([]);
+    expect(stageProblems("adopted", `${enrolled[0]}: CR/HB 5001E 2026 / ALL FUNDS`)).toEqual([]);
+    expect(
+      stageProblems("proposed", `${enrolled[0]}: CR/HB 5001E 2026 / ALL FUNDS`).join("\n"),
+    ).toMatch(/does not name the proposed stage/);
+    // The bare headers name no stage; an engrossed (not enrolled) bill is not the adopted edition.
+    expect(aliasStage("GOV REC FY 2026-27")).toBeNull();
+    expect(aliasStage("CR/HB 5001E 2026")).toBeNull();
+    expect(aliasStage("SB 2500 SECOND ENGROSSED: CR/SB 2500 FY 21-22 / ALL FUNDS")).toBeNull();
+  });
+
   it("name only their own stage", () => {
     expect(stageProblems("adopted", "Governor's Rec 2026").join("\n")).toMatch(
       /is not a adopted column/,
