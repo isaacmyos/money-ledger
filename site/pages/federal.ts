@@ -16,7 +16,12 @@ import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { buckets } from "./buckets.ts";
 import { federalFile, readerNotes, series, states, value, type SiteData } from "./data.ts";
-import { FEDERAL_FUNCTION_LABELS, FEDERAL_RECEIPT_LABELS, sentenceCase } from "./labels.ts";
+import {
+  FEDERAL_FUNCTION_LABELS,
+  FEDERAL_RECEIPT_LABELS,
+  federalFunctionLabel,
+  sentenceCase,
+} from "./labels.ts";
 import { realChange, realChangeOverMonths, trendPair } from "./inflation.ts";
 import { term } from "./place.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
@@ -307,7 +312,7 @@ function trends(data: SiteData, file: PlaceFile): string {
         "Debt held by the public",
         (r) => r.debtOutstanding,
       ),
-      `<p class="block-note">${icon("info", "icon")}<span>${term("debt-held-by-the-public")} at September 30 each year. It leaves out what the government owes its own trust funds.</span></p>`,
+      `<p class="block-note">${icon("info", "icon")}<span>The ${term("debt-held-by-the-public")} at September 30 each year. It leaves out what the government owes its own trust funds.</span></p>`,
     )}`,
   });
 }
@@ -362,7 +367,7 @@ function yearToDate(data: SiteData): string {
     parts: now.outlaysByFunction
       .filter((c) => c.amount >= 0)
       .map((c) => ({
-        label: sentenceCase(c.name),
+        label: federalFunctionLabel(c.name),
         amount: { kind: "value" as const, amount: c.amount },
         receipt:
           t9 === undefined

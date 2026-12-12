@@ -395,4 +395,20 @@ describe("design review, December 2026", () => {
     expect(text(page("compare/mn-wi"))).toContain("Each function has its own scale");
   });
 
+  it("uses one set of names for Treasury's functions on the federal page", async () => {
+    const { federalFunctionLabel } = await import("../../site/pages/labels.ts");
+    expect(federalFunctionLabel("Social Security")).toBe("Social Security");
+    expect(federalFunctionLabel("Net Interest")).toBe("Interest on the debt, net");
+    expect(federalFunctionLabel("Some New Line")).toBe("Some new line");
+    expect(text(page("federal"))).not.toContain("Social security");
+  });
+
+  it("explains a missing price month once, in the prices receipt, not in every chart", () => {
+    const html = page("federal");
+    const long = html.match(/so that fiscal year's prices average its other eleven months/g) ?? [];
+    const charts = html.match(/class="block chart-figure"/g) ?? [];
+    // In each prices receipt only (one per adjusted/actual pair), never in a chart's description.
+    expect(long.length).toBeLessThan(charts.length);
+    expect(html).not.toMatch(/<p class="block-sub">[^<]*other eleven months/);
+  });
 });

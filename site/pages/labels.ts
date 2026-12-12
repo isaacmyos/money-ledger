@@ -93,6 +93,43 @@ export const FEDERAL_FUNCTION_LABELS: Record<FederalFunction, string> = {
   undistributed_offsetting_receipts: "Offsetting receipts",
 };
 
+/** Treasury's own name for each budget function, as the Monthly Treasury Statement prints it. */
+const TREASURY_FUNCTION_NAMES: Record<FederalFunction, string> = {
+  national_defense: "National Defense",
+  international_affairs: "International Affairs",
+  general_science_space_technology: "General Science, Space, and Technology",
+  energy: "Energy",
+  natural_resources_environment: "Natural Resources and Environment",
+  agriculture: "Agriculture",
+  commerce_housing_credit: "Commerce and Housing Credit",
+  transportation: "Transportation",
+  community_regional_development: "Community and Regional Development",
+  education_training_employment_social_services:
+    "Education, Training, Employment, and Social Services",
+  health: "Health",
+  medicare: "Medicare",
+  income_security: "Income Security",
+  social_security: "Social Security",
+  veterans_benefits_services: "Veterans Benefits and Services",
+  administration_of_justice: "Administration of Justice",
+  general_government: "General Government",
+  net_interest: "Net Interest",
+  undistributed_offsetting_receipts: "Undistributed Offsetting Receipts",
+};
+
+const squash = (name: string) => name.toLowerCase().replace(/[^a-z]/g, "");
+
+/**
+ * A Treasury function line in the same plain words the rest of the page uses ("Social Security",
+ * "Interest on the debt, net"), so the year-to-date list and the annual list never disagree.
+ */
+export function federalFunctionLabel(treasuryName: string): string {
+  const key = (Object.keys(TREASURY_FUNCTION_NAMES) as FederalFunction[]).find(
+    (k) => squash(TREASURY_FUNCTION_NAMES[k]) === squash(treasuryName),
+  );
+  return key === undefined ? sentenceCase(treasuryName) : FEDERAL_FUNCTION_LABELS[key];
+}
+
 /** Treasury's receipt lines (Monthly Treasury Statement), in plain words, by line code. */
 export const FEDERAL_RECEIPT_LABELS: Record<string, string> = {
   "1.1": "Individual income taxes",

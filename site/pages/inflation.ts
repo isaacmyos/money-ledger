@@ -32,8 +32,10 @@ export interface Deflator {
   adjust: (amount: Amount, year: number) => Amount;
   /** Plain words about months BLS never published inside the years shown, or null. */
   gapNote: (years: readonly number[]) => string | null;
-  /** A receipt chip for the price index. */
-  chip: string;
+  /** The same in a few words, for under a chart title: "No October 2025 price index; see prices." */
+  gapShort: (years: readonly number[]) => string | null;
+  /** A receipt chip for the price index; an extra note (such as gapNote) goes in its receipt. */
+  chip: (extra?: string | null) => string;
 }
 
 function monthWords(key: string): string {
@@ -58,6 +60,12 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
         ? { kind: "not_reported" }
         : { kind: "value", amount: (amount.amount * base.value) / own.value };
     },
+    gapShort: (years) => {
+      const skipped = new Set(years.flatMap((y) => fiscalYearIndex(cpi, y, fy)?.skipped ?? []));
+      if (skipped.size === 0) return null;
+      const which = [...skipped].sort().map(monthWords).join(" and ");
+      return `BLS published no price index for ${which}; the prices source says how that year is adjusted.`;
+    },
     gapNote: (years) => {
       const skipped = new Set(years.flatMap((y) => fiscalYearIndex(cpi, y, fy)?.skipped ?? []));
       if (skipped.size === 0) return null;
@@ -72,14 +80,15 @@ export function deflator(data: SiteData, fy: FiscalYearShape, baseYear: number):
               .toLowerCase()})`
       }, so that fiscal year's prices average its other eleven months.`;
     },
-    chip: sourceChip(
-      data,
-      latestSource,
-      `Consumer prices (CPI-U) used to adjust for inflation`,
-      [],
-      `Each fiscal year's price level is the average CPI-U over its months. Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}, retrieved ${date(data.sources.get(latestSource)?.retrieved ?? "2000-01-01")}.`,
-      "prices",
-    ),
+    chip: (extra) =>
+      sourceChip(
+        data,
+        latestSource,
+        `Consumer prices (CPI-U) used to adjust for inflation`,
+        [],
+        `Each fiscal year's price level is the average CPI-U over its months. Data through ${monthWords(cpi.months.at(-1)?.month ?? "")}, retrieved ${date(data.sources.get(latestSource)?.retrieved ?? "2000-01-01")}.${extra === undefined || extra === null ? "" : ` ${extra}`}`,
+        "prices",
+      ),
   };
 }
 
@@ -121,7 +130,9 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
       level: p.level ?? 3,
     });
   }
-  const gap = d.gapNote(years);
+  // The full story of a month BLS never published lives in the prices receipt, once; under each
+  // chart title it is one short clause, so a page of charts doesn't repeat a paragraph.
+  const gap = d.gapShort(years);
   const adjusted = trendChart({
     id: p.id,
     title: p.title,
@@ -137,7 +148,7 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
     adjusted,
     actual,
     adjustedLabel: `In ${d.label}`,
-    note: d.chip,
+    note: d.chip(d.gapNote(years)),
   });
 }
 
