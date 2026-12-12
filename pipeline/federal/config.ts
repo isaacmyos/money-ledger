@@ -20,8 +20,6 @@ export const MTS_DATASET_PAGE =
 export const MSPD_DATASET_PAGE =
   "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/";
 
-export const CENSUS_2019_URL =
-  "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/national/totals/nst-est2019-alldata.csv";
 export const CENSUS_2025_URL =
   "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv";
 

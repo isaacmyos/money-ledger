@@ -14,8 +14,9 @@ import {
   mtsMonthSourceId,
   mtsSourceId,
 } from "./build.ts";
+import { parseIntercensalStateTotals } from "../lib/population.ts";
+import { POPULATION_FILES } from "../census/years.ts";
 import {
-  CENSUS_2019_URL,
   CENSUS_2025_URL,
   FEDERAL_DIR,
   FIRST_FISCAL_YEAR,
@@ -95,19 +96,25 @@ async function main(): Promise<void> {
   const records = [];
   const functionFiles: FunctionsFile[] = [];
   const summaryYears: SummaryYear[] = [];
-  const population = new Map<number, number>(
-    [
-      ...parseCensusNational(
-        (
-          await recordedGet(
-            ctx,
-            CENSUS_2019_URL,
-            "Census population estimates, vintage 2019, national",
-          )
-        ).body,
-      ),
-    ].filter(([year]) => year < 2020),
+  // 2015-2019: the 2010-2020 intercensal state estimates summed over the 50 states and DC, the
+  // series the state pages use. Like vintage 2025 it rests on the 2020 Census, so there is no step
+  // at 2020 (vintage 2019's national 2019 total was 0.6% lower).
+  const population = new Map<number, number>();
+  const intercensal = parseIntercensalStateTotals(
+    (
+      await recordedGet(
+        ctx,
+        POPULATION_FILES.intercensal.url,
+        "Census intercensal state estimates 2010-2020 (sc-est2020int-alldata6.csv)",
+      )
+    ).body,
   );
+  if (intercensal.size !== 51) throw new Error(`Intercensal file has ${intercensal.size} states`);
+  for (const byYear of intercensal.values()) {
+    for (const [year, count] of byYear) {
+      if (year < 2020) population.set(year, (population.get(year) ?? 0) + count);
+    }
+  }
   for (const [year, count] of parseCensusNational(
     (await recordedGet(ctx, CENSUS_2025_URL, "Census population estimates, vintage 2025, national"))
       .body,
@@ -115,11 +122,11 @@ async function main(): Promise<void> {
     if (year >= 2020) population.set(year, count);
   }
   addSource(
-    "census-popest-2019",
+    "census-popest-intercensal-2020",
     "US Census Bureau, Population Estimates Program",
-    "National totals, vintage 2019 (NST-EST2019-ALLDATA), July 1 estimates for 2015-2019",
-    CENSUS_2019_URL,
-    2019,
+    "State intercensal estimates 2010-2020 (sc-est2020int-alldata6.csv), July 1 estimates for 2015-2019, summed over the 50 states and DC",
+    POPULATION_FILES.intercensal.url,
+    2020,
   );
   addSource(
     "census-popest-2025",
@@ -198,7 +205,7 @@ async function main(): Promise<void> {
     notes: [
       "Outlays are net outlays, matching the official budget totals. Balance is receipts minus outlays, so a negative number is a deficit.",
       "Debt is held by the public at the stated date (Monthly Statement of the Public Debt); it excludes what the government owes its own trust funds.",
-      "Population is the Census Bureau's July 1 estimate within the fiscal year (July 1 falls inside October-September). The series switches from vintage 2019 to vintage 2025 at 2020, so the step between 2019 and 2020 includes a revision to the Census base. A year with no estimate yet is null.",
+      "Population is the Census Bureau's July 1 estimate within the fiscal year (July 1 falls inside October-September). 2015-2019 are the 2010-2020 intercensal estimates summed over the 50 states and DC, the same series as the state pages; 2020 on are vintage 2025. Both rest on the 2020 Census, so there is no step between 2019 and 2020. A year with no estimate yet is null.",
     ],
   };
 

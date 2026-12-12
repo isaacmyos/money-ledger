@@ -65,6 +65,19 @@ describe("federal place file", () => {
 });
 
 describe("net outlays reconcile to Treasury's reported total", () => {
+  it("uses the population series the states use, so 2015-2019 equal the sum of the states and DC (review M1)", () => {
+    const states = readdirSync(join(FEDERAL, "..", "places"))
+      .filter((name) => /^\d{2}\.json$/.test(name))
+      .map((name) => validatePlaceFile(read<unknown>(join(FEDERAL, "..", "places", name))));
+    expect(states).toHaveLength(51);
+    for (const year of [2015, 2016, 2017, 2018, 2019]) {
+      const total = sum(states.map((s) => s.place.population[String(year)] ?? NaN));
+      expect(placeFile.place.population[String(year)], String(year)).toBe(total);
+    }
+    // sc-est2020int-alldata6.csv, 50 states and DC, July 1, 2019.
+    expect(placeFile.place.population["2019"]).toBe(330_226_227);
+  });
+
   it("covers fiscal years 2015 onward", () => {
     expect(functionFiles[0]?.fiscalYear).toBe(2015);
     expect(functionFiles.length).toBeGreaterThanOrEqual(11);
