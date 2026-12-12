@@ -29,11 +29,13 @@ beforeAll(async () => {
 const page = (path: string): string => {
   const found = pages.find((p) => p.path === path);
   if (found === undefined) throw new Error(`No page at /${path}/`);
-  const isPlace = data.places.some(
-    (f) =>
-      f.place.kind !== "federal" &&
-      (f.place.slug === path || `${f.place.slug}/state-and-local` === path),
-  );
+  const isPlace =
+    path === "federal" ||
+    data.places.some(
+      (f) =>
+        f.place.kind !== "federal" &&
+        (f.place.slug === path || `${f.place.slug}/state-and-local` === path),
+    );
   return isPlace ? joinPlace(pages, path) : found.html;
 };
 
@@ -50,6 +52,9 @@ const TAB_KEYS = [
   "cities",
   "budget",
   "sources",
+  // The federal government's own tabs.
+  "this-year",
+  "states",
 ];
 
 /**

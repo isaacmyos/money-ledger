@@ -62,6 +62,9 @@ const TAB_KEYS = [
   "cities",
   "budget",
   "sources",
+  // The federal government's own tabs.
+  "this-year",
+  "states",
 ];
 
 /**

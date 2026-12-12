@@ -177,7 +177,7 @@ html:has(.tabs) {
   background: var(--chip);
 }
 
-.menu nav {
+.menu-panel {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -635,5 +635,22 @@ html:has(.tabs) {
   .foot-nav ul {
     grid-template-columns: repeat(2, auto);
     column-gap: var(--space-32);
+  }
+}
+
+/* The menu's own theme buttons show only where the header's are hidden. */
+.theme--menu {
+  display: none;
+  margin: 6px 4px 2px;
+  width: fit-content;
+}
+
+@media (max-width: 479px) {
+  .top--tabs .tools > .theme {
+    display: none;
+  }
+
+  html.js .top--tabs .theme--menu {
+    display: inline-flex;
   }
 }

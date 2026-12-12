@@ -204,6 +204,27 @@ test.describe("interaction", () => {
   });
 });
 
+test.describe("the federal tabs", () => {
+  test("split the federal page, with the deficit and per person said plainly", async ({ page }) => {
+    await page.goto("/federal/");
+    const tabs = await page.locator("nav.tabs a").allTextContents();
+    expect(tabs).toEqual(
+      expect.arrayContaining([
+        "Overview",
+        "Where it comes from",
+        "Where it goes",
+        "Deficit & debt",
+        "Money to states",
+        "Sources",
+      ]),
+    );
+    await expect(page.locator(".hero-detail")).toContainText(/per person/);
+    await page.getByRole("link", { name: "Deficit & debt", exact: true }).click();
+    await expect(page).toHaveURL(/\/federal\/debt\/$/);
+    await expect(page.locator("h1")).toHaveText("Deficit and debt");
+  });
+});
+
 test.describe("the tab bar on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

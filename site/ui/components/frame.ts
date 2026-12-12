@@ -58,13 +58,14 @@ export interface HeaderProps {
 
 export function siteHeader({ current, hasTabs = false }: HeaderProps = {}): string {
   const items = navItems(current);
-  const menu = hasTabs
-    ? `<details class="menu"><summary aria-label="Sections">${icon("menu")}</summary><nav aria-label="Sections"><ul>${items}</ul></nav></details>`
-    : "";
   const theme = THEMES.map(
     (t) =>
       `<button type="button" data-theme-set="${t.value}" aria-pressed="${t.value === "auto"}" aria-label="${t.label}">${icon(t.icon)}</button>`,
   ).join("");
+  // On a narrow phone with tabs, the theme buttons move into the menu so search keeps its room.
+  const menu = hasTabs
+    ? `<details class="menu"><summary aria-label="Sections">${icon("menu")}</summary><div class="menu-panel"><nav aria-label="Sections"><ul>${items}</ul></nav><div class="theme theme--menu js-only" role="group" aria-label="Color theme">${theme}</div></div></details>`
+    : "";
   return `<header class="${cx("top", hasTabs && "top--tabs")}">
 <div class="wrap bar">
 <a class="brand" href="/">${TILE}<span class="brand-name">${SITE_NAME}</span></a>

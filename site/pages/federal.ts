@@ -4,7 +4,8 @@
 import { FEDERAL_FUNCTIONS, type FinanceRecord, type PlaceFile } from "../../schema/types.ts";
 import type { Part } from "../ui/categories.ts";
 import { hero } from "../ui/components/hero.ts";
-import { changeInline } from "../ui/components/kit.ts";
+import { card, changeInline, grid, linkCard, pageHead, stack } from "../ui/components/kit.ts";
+import { tabBar } from "../ui/components/tabs.ts";
 import { figure } from "../ui/figure.ts";
 import { categoryList } from "../ui/components/category-list.ts";
 import { page } from "../ui/components/frame.ts";
@@ -273,7 +274,7 @@ function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | 
   return `<div class="cards">${year}${debtCard}</div>`;
 }
 
-function categories(data: SiteData, latest: FinanceRecord): string {
+function categories(data: SiteData, latest: FinanceRecord): { out: string; inn: string } {
   const label = fy(latest.fiscalYear);
   const { parts, negatives } = outlayParts(data, latest);
   const out = categoryList({
@@ -298,17 +299,15 @@ function categories(data: SiteData, latest: FinanceRecord): string {
           drawerId: "receipts-rest",
           context: `, ${label}`,
         });
-  return section({
-    id: "categories",
-    title: "By category",
-    intro: "Treasury's own categories. Tap a number for its exact value and source.",
-    body: columns(`${out}${negativeNote}`, inn),
-  });
+  return { out: `${out}${negativeNote}`, inn };
 }
 
-function trends(data: SiteData, file: PlaceFile): string {
+function trends(
+  data: SiteData,
+  file: PlaceFile,
+): { span: string; receipts: string; outlays: string; balance: string; debt: string } | null {
   const records = series(file, "federal");
-  if (records.length < 2) return "";
+  if (records.length < 2) return null;
   const first = records[0]?.fiscalYear;
   const last = records.at(-1)?.fiscalYear;
   const chart = (
@@ -342,23 +341,13 @@ function trends(data: SiteData, file: PlaceFile): string {
     }),
     valueLabel: "Surplus or deficit",
   });
-  return section({
-    id: "trend",
-    title: "How it has changed",
-    intro: `Federal fiscal ${first} to ${last}. Charts are adjusted for inflation, with each year's actual dollars one tap away.`,
-    body: `${columns(
-      chart("trend-receipts", "Receipts", "Receipts", (r) => r.revenue.total),
-      balance,
-    )}${columns(
-      chart(
-        "trend-debt",
-        "Debt held by the public",
-        "Debt held by the public",
-        (r) => r.debtOutstanding,
-      ),
-      `<p class="block-note">${icon("info", "icon")}<span>The ${term("debt-held-by-the-public")} at September 30 each year. It leaves out what the government owes its own trust funds.</span></p>`,
-    )}`,
-  });
+  return {
+    span: `Federal fiscal ${first} to ${last}. Charts are adjusted for inflation, with each year's actual dollars one tap away.`,
+    receipts: chart("trend-receipts", "Receipts", "Receipts", (r) => r.revenue.total),
+    outlays: chart("trend-outlays", "Net outlays", "Net outlays", (r) => r.spending.total),
+    balance,
+    debt: `${chart("trend-debt", "Debt held by the public", "Debt held by the public", (r) => r.debtOutstanding)}<p class="block-note">${icon("info", "icon")}<span>The ${term("debt-held-by-the-public")} at September 30 each year. It leaves out what the government owes its own trust funds.</span></p>`,
+  };
 }
 
 function yearToDate(data: SiteData): string {
@@ -492,44 +481,136 @@ function toStates(data: SiteData): string {
   });
 }
 
-export function renderFederal(data: SiteData): string {
+type FederalTab = "overview" | "revenue" | "spending" | "debt" | "this-year" | "states" | "sources";
+
+const FEDERAL_TABS: readonly { key: FederalTab; label: string; path: string }[] = [
+  { key: "overview", label: "Overview", path: "federal" },
+  { key: "revenue", label: "Where it comes from", path: "federal/revenue" },
+  { key: "spending", label: "Where it goes", path: "federal/spending" },
+  { key: "debt", label: "Deficit & debt", path: "federal/debt" },
+  { key: "this-year", label: "This year so far", path: "federal/this-year" },
+  { key: "states", label: "Money to states", path: "federal/states" },
+  { key: "sources", label: "Sources", path: "federal/sources" },
+];
+
+/**
+ * The federal government's pages, in the place tab frame (redesign §4.1, step 8): Overview,
+ * Where it comes from, Where it goes, Deficit & debt, This year so far, Money to states and
+ * Sources. A tab with no data (no year-to-date file, no flows) is left out.
+ */
+export function renderFederalPages(data: SiteData): { path: string; html: string }[] {
   const file = federalFile(data);
   if (file === undefined) throw new Error("No federal place file (data/places/us.json)");
   const records = series(file, "federal").filter((r) => r.spending.total.kind === "value");
   const latest = records.at(-1);
   if (latest === undefined) throw new Error("No federal record with spending");
   const previous = records.find((r) => r.fiscalYear === latest.fiscalYear - 1);
-  const body = [
-    firstScreen(data, file, latest, previous),
-    section({
-      id: "summary",
-      title: `${fy(latest.fiscalYear).replace(/^f/, "F")} at a glance`,
-      body: cards(data, latest, previous),
+  const { out, inn } = categories(data, latest);
+  const tr = trends(data, file);
+  const ytd = yearToDate(data);
+  const states = toStates(data);
+  const label = fy(latest.fiscalYear);
+  const bodies: Record<FederalTab, string> = {
+    overview: `${firstScreen(data, file, latest, previous)}${stack(
+      card({
+        id: "summary",
+        title: `${label.replace(/^f/, "F")} at a glance`,
+        body: cards(data, latest, previous),
+      }),
+      grid(
+        3,
+        ytd === ""
+          ? ""
+          : linkCard({
+              href: "/federal/this-year/",
+              eyebrow: "This year so far",
+              big: "Month by month",
+              text: "Receipts and outlays in the current fiscal year, against the same months a year earlier",
+            }),
+        states === ""
+          ? ""
+          : linkCard({
+              href: "/federal/states/",
+              eyebrow: "Money to states",
+              big: "50 states and DC",
+              text: "Federal grants per resident, on a map and as a list",
+            }),
+        linkCard({
+          href: "/federal/debt/",
+          eyebrow: "Deficit & debt",
+          big: money(value(latest.debtOutstanding) ?? 0),
+          text: "debt held by the public, and each year's surplus or deficit",
+        }),
+      ),
+    )}`,
+    revenue: `${pageHead({ title: "Where federal money comes from", sub: `${esc(label.replace(/^f/, "F"))} receipts by Treasury's categories.` })}${stack(
+      inn === "" ? "" : card({ id: "receipts", title: "Every source", body: inn }),
+      tr === null
+        ? ""
+        : card({
+            id: "how-receipts-changed",
+            title: "How receipts have changed",
+            cap: esc(tr.span),
+            body: tr.receipts,
+          }),
+    )}`,
+    spending: `${pageHead({ title: "Where federal money goes", sub: `${esc(label.replace(/^f/, "F"))} net outlays by Treasury's budget functions.` })}${stack(
+      card({ id: "outlays", title: "Every function", body: out }),
+      tr === null
+        ? ""
+        : card({
+            id: "how-outlays-changed",
+            title: "How spending has changed",
+            cap: esc(tr.span),
+            body: tr.outlays,
+          }),
+    )}`,
+    debt: `${pageHead({ title: "Deficit and debt", sub: "Each year's receipts minus net outlays, and the debt held by the public at the end of September." })}${stack(
+      tr === null
+        ? ""
+        : card({ id: "balance", title: "Surplus or deficit", cap: esc(tr.span), body: tr.balance }),
+      tr === null ? "" : card({ id: "debt", title: "Debt held by the public", body: tr.debt }),
+    )}`,
+    "this-year":
+      ytd === ""
+        ? ""
+        : `${pageHead({ title: "This year so far", sub: "Treasury's monthly figures for the fiscal year under way." })}${stack(ytd)}`,
+    states:
+      states === ""
+        ? ""
+        : `${pageHead({ title: "Money to states", sub: "Federal grants for work in each state, per resident, from USAspending." })}${stack(states)}`,
+    sources: `${pageHead({ title: "Sources", sub: "Treasury's Monthly Treasury Statement, Census population and USAspending, and every note on the figures." })}${stack(
+      card({
+        id: "about",
+        title: "About these numbers",
+        body: `<ul class="notes">${readerNotes(latest.notes)
+          .map((n) => `<li>${esc(n)}</li>`)
+          .join(
+            "",
+          )}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/#federal">How we count federal money</a> · <a href="/corrections/">Corrections</a> · <a href="/data/places/${esc(file.place.id)}.json">Download the federal data (JSON)</a></span></p>`,
+      }),
+    )}`,
+  };
+  const present = FEDERAL_TABS.filter((t) => bodies[t.key] !== "");
+  const stamp = dataStamp({ through: label, updated: data.updated, href: "/corrections/" });
+  return present.map((t) => ({
+    path: t.path,
+    html: page({
+      title: t.key === "overview" ? "Federal government" : `${t.label} · Federal government`,
+      description:
+        "What the federal government took in and spent, by Treasury's budget functions, with the deficit, debt held by the public, this year so far and federal money in each state.",
+      body: bodies[t.key],
+      current: "federal",
+      stamp,
+      tabs: tabBar(
+        "Federal government: sections",
+        present.map((x) => ({ label: x.label, href: `/${x.path}/`, current: x.key === t.key })),
+      ),
     }),
-    categories(data, latest),
-    trends(data, file),
-    yearToDate(data),
-    toStates(data),
-    section({
-      id: "about",
-      title: "About these numbers",
-      body: `<ul class="notes">${readerNotes(latest.notes)
-        .map((n) => `<li>${esc(n)}</li>`)
-        .join(
-          "",
-        )}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/#federal">How we count federal money</a> · <a href="/corrections/">Corrections</a></span></p>`,
-    }),
-  ].join("\n");
-  return page({
-    title: "Federal government",
-    description:
-      "What the federal government took in and spent, by Treasury's budget functions, with the deficit, debt held by the public, this year so far and federal money in each state.",
-    body,
-    current: "federal",
-    stamp: dataStamp({
-      through: fy(latest.fiscalYear),
-      updated: data.updated,
-      href: "/corrections/",
-    }),
-  });
+  }));
+}
+
+/** The federal Overview alone (kept for callers that render one page). */
+export function renderFederal(data: SiteData): string {
+  return renderFederalPages(data)[0]?.html ?? "";
 }

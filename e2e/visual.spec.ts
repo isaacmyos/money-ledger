@@ -143,13 +143,13 @@ async function checks(page: Page, path: string): Promise<string[]> {
   );
 }
 
-/** Minnesota's tabs, read from the built page so new tabs join the set on their own. */
-async function minnesotaTabs(page: Page): Promise<string[]> {
-  await page.goto("/mn/");
+/** A page's tabs, read from the built page so new tabs join the set on their own. */
+async function tabsOf(page: Page, path: string): Promise<string[]> {
+  await page.goto(path);
   const hrefs = await page
     .locator("nav.tabs a")
     .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
-  return hrefs.filter((h) => h.startsWith("/mn/") && h !== "/mn/");
+  return hrefs.filter((h) => h.startsWith(path) && h !== path);
 }
 
 test.describe.configure({ mode: "parallel" });
@@ -165,7 +165,7 @@ for (const width of WIDTHS) {
         if (m.type() === "error") errors.push(`${page.url()}: ${m.text()}`);
       });
       page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
-      const tabs = await minnesotaTabs(page);
+      const tabs = [...(await tabsOf(page, "/mn/")), ...(await tabsOf(page, "/federal/"))];
       const paths = [...new Set([...BASE_PAGES, ...tabs])];
       const problems: string[] = [];
       for (const path of paths) {

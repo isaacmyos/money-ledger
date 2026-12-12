@@ -3,7 +3,7 @@ import type { IndexEntry } from "../../schema/types.ts";
 import { compareData } from "./compare-data.ts";
 import { renderCompare } from "./compare.ts";
 import type { SiteData } from "./data.ts";
-import { renderFederal } from "./federal.ts";
+import { renderFederalPages } from "./federal.ts";
 import { findingsNationalPage } from "./findings-national.ts";
 import { findingsPages } from "./findings-place.ts";
 import { renderHome } from "./home.ts";
@@ -19,7 +19,7 @@ export function renderSite(data: SiteData, index: readonly IndexEntry[]): Render
     { path: "", html: renderHome(data, index) },
     { path: "places", html: renderPlaces(data) },
     ...data.places.filter((f) => f.place.kind !== "federal").flatMap((f) => renderPlace(data, f)),
-    ...(data.federal.summary === null ? [] : [{ path: "federal", html: renderFederal(data) }]),
+    ...(data.federal.summary === null ? [] : renderFederalPages(data)),
     ...renderCompare(data),
     ...findingsPages(data),
     ...findingsNationalPage(data),

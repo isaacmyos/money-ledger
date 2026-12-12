@@ -123,11 +123,19 @@ test.describe("header at 390px", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("keeps search, share and theme in the first row", async ({ page }) => {
-    await page.goto("/mn/");
+    await page.goto("/compare/");
     const row = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? -1;
     const search = await row(".top .search input");
     expect(Math.abs((await row(".top .share")) - search)).toBeLessThan(8);
-    expect(Math.abs((await row(".top .theme")) - search)).toBeLessThan(8);
+    expect(Math.abs((await row(".top .tools > .theme")) - search)).toBeLessThan(8);
+    // With a tab bar, the theme moves into the menu on a narrow phone, so search keeps its room.
+    await page.goto("/mn/");
+    await expect(page.locator(".top .tools > .theme")).toBeHidden();
+    expect((await page.locator(".top .search input").boundingBox())?.width ?? 0).toBeGreaterThan(
+      140,
+    );
+    await page.locator(".menu > summary").click();
+    await expect(page.locator(".theme--menu")).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

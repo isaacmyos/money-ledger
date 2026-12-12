@@ -1339,7 +1339,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
     intro: `Federal awards obligated for work in ${c.inName} in ${period}.`,
     body: `<div class="cards">${cityCard ?? ""}${all}${cityCard === null ? grantCard : ""}</div>
 ${caveats}
-${columns(`${programs}${programNotes}`, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/#states">Federal grants per resident in every state</a></span></p></div>`)}
+${columns(`${programs}${programNotes}`, `<div class="block">${sideBySide}<p>${drawerLink({ target: "flows-detail", content: `All award types and notes${icon("chevron", "icon cat-chevron")}`, className: "cat-link" })}</p><p class="block-note">${icon("info", "icon")}<span><a href="/federal/states/">Federal grants per resident in every state</a></span></p></div>`)}
 ${detail}`,
   });
 }
