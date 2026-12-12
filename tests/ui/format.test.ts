@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MINUS,
   change,
-  comparedWith,
+  compare,
   count,
   date,
   fiscalYear,
@@ -222,16 +222,25 @@ describe("dates", () => {
   });
 });
 
-describe("comparedWith", () => {
+describe("compare", () => {
   it("says more or less, never better or worse", () => {
-    expect(comparedWith(103.1, 100, "fiscal 2023")).toBe("3.1% more than fiscal 2023");
-    expect(comparedWith(97.6, 100, "the median state")).toBe("2.4% less than the median state");
+    expect(compare(103.1, 100, "fiscal 2023")).toEqual({
+      text: "3.1% more than fiscal 2023",
+      direction: "up",
+    });
+    expect(compare(97.6, 100, "the median state")).toEqual({
+      text: "2.4% less than the median state",
+      direction: "down",
+    });
   });
   it("calls tiny differences about the same", () => {
-    expect(comparedWith(100.4, 100, "fiscal 2023")).toBe("About the same as fiscal 2023");
+    expect(compare(100.4, 100, "fiscal 2023")).toEqual({
+      text: "About the same as fiscal 2023",
+      direction: "same",
+    });
   });
   it("gives no percentage against a zero baseline", () => {
-    expect(comparedWith(5, 0, "fiscal 2023")).toBeNull();
+    expect(compare(5, 0, "fiscal 2023")).toBeNull();
   });
 });
 

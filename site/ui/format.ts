@@ -57,7 +57,8 @@ function assertFinite(n: number, what: string): void {
 
 /** Half away from zero at `decimals` (0 or more) places, on the decimal string so 12.85 -> 12.9. */
 export function roundHalfUp(n: number, decimals: number): number {
-  if (!Number.isInteger(decimals) || decimals < 0) throw new RangeError(`Bad decimals: ${decimals}`);
+  if (!Number.isInteger(decimals) || decimals < 0)
+    throw new RangeError(`Bad decimals: ${decimals}`);
   const sign = n < 0 ? -1 : 1;
   const shifted = Math.round(Number(`${Math.abs(n)}e${decimals}`));
   return sign * Number(`${shifted}e-${decimals}`);
@@ -82,7 +83,8 @@ function trimZero(text: string): string {
 
 function shortMagnitude(abs: number, words: boolean): string {
   if (abs > 0 && abs < 0.005) return "<$0.01";
-  if (abs < 10 && !Number.isInteger(roundHalfUp(abs, 2))) return `$${digits(roundHalfUp(abs, 2), 2)}`;
+  if (abs < 10 && !Number.isInteger(roundHalfUp(abs, 2)))
+    return `$${digits(roundHalfUp(abs, 2), 2)}`;
   const whole = roundHalfUp(abs, 0);
   const index = UNITS.findIndex((u) => whole >= u.size);
   if (index === -1) return `$${digits(whole, 0)}`;
@@ -176,14 +178,19 @@ export interface FiscalYearShape {
 }
 
 function checkFiscalYear(year: number, fy: FiscalYearShape): void {
-  if (!Number.isInteger(year)) throw new RangeError(`Fiscal year must be a whole year, got ${year}`);
+  if (!Number.isInteger(year))
+    throw new RangeError(`Fiscal year must be a whole year, got ${year}`);
   const ok = (m: number) => Number.isInteger(m) && m >= 1 && m <= 12;
   if (!ok(fy.startMonth) || !ok(fy.endMonth)) {
-    throw new RangeError(`Fiscal year months must be 1 to 12, got ${fy.startMonth} to ${fy.endMonth}`);
+    throw new RangeError(
+      `Fiscal year months must be 1 to 12, got ${fy.startMonth} to ${fy.endMonth}`,
+    );
   }
   const expectedEnd = fy.startMonth === 1 ? 12 : fy.startMonth - 1;
   if (fy.endMonth !== expectedEnd) {
-    throw new RangeError(`A fiscal year starting in month ${fy.startMonth} must end in ${expectedEnd}`);
+    throw new RangeError(
+      `A fiscal year starting in month ${fy.startMonth} must end in ${expectedEnd}`,
+    );
   }
 }
 
@@ -223,20 +230,35 @@ export function date(iso: string, form: "long" | "short" = "long"): string {
   return `${name} ${Number(d)}, ${y}`;
 }
 
+export interface Comparison {
+  text: string;
+  direction: "up" | "down" | "same";
+}
+
 /**
  * Plain words comparing a figure with a baseline: "3.1% more than fiscal 2023",
  * "2.4% less than the median state", "About the same as fiscal 2023".
  * Neutral on purpose: more or less, never better or worse.
  * Returns null when there is no meaningful percentage (a zero or negative baseline).
  */
-export function comparedWith(current: number, baseline: number, baselineLabel: string): string | null {
+export function compare(
+  current: number,
+  baseline: number,
+  baselineLabel: string,
+): Comparison | null {
   assertFinite(current, "Current value");
   assertFinite(baseline, "Baseline");
   if (baseline <= 0) return null;
   const diff = (current - baseline) / baseline;
-  if (roundHalfUp(Math.abs(diff) * 100, 1) < 0.5) return `About the same as ${baselineLabel}`;
+  if (roundHalfUp(Math.abs(diff) * 100, 1) < 0.5) {
+    return { text: `About the same as ${baselineLabel}`, direction: "same" };
+  }
   const size = change(Math.abs(diff)).slice(1);
-  return `${size} ${diff > 0 ? "more" : "less"} than ${baselineLabel}`;
+  const up = diff > 0;
+  return {
+    text: `${size} ${up ? "more" : "less"} than ${baselineLabel}`,
+    direction: up ? "up" : "down",
+  };
 }
 
 function valueDisplay(n: number, format: ValueFormat): Display {
