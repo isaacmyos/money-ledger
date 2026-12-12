@@ -22,6 +22,7 @@ import { comparisonBar } from "./components/comparison-bar.ts";
 import { drawer, drawerLink } from "./components/drawer.ts";
 import { page } from "./components/frame.ts";
 import { glossaryTerm } from "./components/glossary.ts";
+import { US_MAP_PLACES, usMap, type MapValue } from "./components/map.ts";
 import {
   emptyState,
   errorState,
@@ -94,6 +95,23 @@ function series(last: number, growth: number, gaps: readonly number[] = []): Tre
     amount /= 1 + growth + ((year * 7) % 5) / 400 - 0.005;
   }
   return points;
+}
+
+/** Sample values for the map: a fixed spread over five groups, with three places having no data. */
+function sampleMap(): Record<string, MapValue> {
+  const noData = new Set(["WY", "SD", "DC"]);
+  const values: Record<string, MapValue> = {};
+  for (const place of US_MAP_PLACES) {
+    const n = Number(place.fips);
+    const bucket = noData.has(place.abbr) ? null : (n * 7 + (n >> 2)) % 5;
+    const dollars = 3_000 + (bucket ?? 0) * 2_000 + ((n * 37) % 1_900);
+    values[place.fips] = {
+      bucket,
+      label: bucket === null ? "no data in this sample" : `${money(dollars)} per resident`,
+      href: "#map",
+    };
+  }
+  return values;
 }
 
 /** Pulls `--name: value;` pairs out of tokens.css, so the guide always shows the real tokens. */
@@ -279,7 +297,7 @@ ${drawer({ id: "sg-drawer", title: "How we count spending", description: "Illust
 <p class="sg-lede">The tokens and components every page is built from, in every state they can be in.</p>
 <p class="sg-sample">${icon("info", "icon")}<span><strong>Sample values.</strong> Every number on this page is illustrative and every place is fictional. None of it is real data.</span></p>
 <nav class="sg-toc" aria-label="On this page"><ul>
-<li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#lists">Lists</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
+<li><a href="#first-screen">First screen</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and motion</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#cards">Stat cards</a></li><li><a href="#charts">Charts</a></li><li><a href="#map">Map</a></li><li><a href="#lists">Lists</a></li><li><a href="#states">States</a></li><li><a href="#detail">Detail</a></li>
 </ul></nav>
 </header>
 
@@ -363,6 +381,35 @@ ${example(
   true,
 )}
 </div>`,
+)}
+
+${section(
+  "map",
+  "Map",
+  "All 50 states and DC, drawn at build time. Every state is a link with a spoken name that includes its value. Small Northeast states and DC get a labeled chip and leader line. Missing is a hatch, never the lightest color. The same values are in a list, which comes first on a phone.",
+  example(
+    "Illustrative · sample values, not real data",
+    usMap({
+      id: "sg-map",
+      title: "Spending per resident",
+      description:
+        "Sample values for a made-up measure, fiscal 2024. None of these numbers are real.",
+      values: sampleMap(),
+      legend: {
+        title: "Illustrative spending per resident, in five groups",
+        buckets: [
+          "Under $5,000",
+          "$5,000 to $6,999",
+          "$7,000 to $8,999",
+          "$9,000 to $10,999",
+          "$11,000 or more",
+        ],
+        noData: "No data in this sample",
+      },
+      valueLabel: "Spending per resident",
+    }),
+    true,
+  ),
 )}
 
 ${section("lists", "Lists", "Top six plus everything else. The rest opens in a drawer with exact figures.", example("Illustrative · category list", categoryList({ title: "Where the money goes", description: "Fiscal 2024 spending by category.", parts: SPENDING, drawerId: "sg-rest", context: ", fiscal 2024" }), true))}
