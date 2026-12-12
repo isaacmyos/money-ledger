@@ -129,6 +129,23 @@ export interface FinanceRecord {
   debtKind?: DebtKind;
   receipts: Record<string, SourceRef>; // field path ("spending.byFunction.police") -> source
   notes: string[]; // plain-English caveats shown with the record
+  /** City records: how much of the record Census estimated (imputed) for want of a survey response. */
+  imputedShare?: ImputedShare;
+}
+
+/**
+ * How much of a record Census estimated (Census item flag I) because it had no survey response
+ * from the government for those items. A page should say so up front when `mostlyEstimated`.
+ */
+export interface ImputedShare {
+  imputedItems: number;
+  totalItems: number;
+  /** imputedItems / totalItems, 0 to 1, to 4 decimal places. */
+  itemShare: number;
+  /** Share of the record's general revenue and general spending dollars in estimated items, 0 to 1. */
+  dollarShare: number;
+  /** Half or more of the items, or of the dollars, are Census's estimate. */
+  mostlyEstimated: boolean;
 }
 
 export type ServiceStatus = "direct" | "separate_body" | "not_provided" | "unknown";

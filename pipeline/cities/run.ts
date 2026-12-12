@@ -38,6 +38,7 @@ import {
   unitZipUrl,
   WORKER,
 } from "./config.ts";
+import { imputedShare } from "./estimated.ts";
 import { COUNTY_LEVEL_GOVERNMENTS } from "./governments.ts";
 import { identityProblems } from "./identity.ts";
 import { checkCityFile } from "./invariants.ts";
@@ -450,10 +451,10 @@ async function main() {
       }
       const former = FORMER_CITY_SCHOOL_SYSTEMS[c.id];
       if (former?.surveyYears.includes(y)) notes.push(former.note);
-      const imputed = [...found.items.values()].filter((i) => i.flag === "I").length;
-      if (imputed > 0) {
+      const estimate = imputedShare(found.items);
+      if (estimate.imputedItems > 0) {
         notes.push(
-          `Census estimated ${imputed} of the ${found.items.size} items in this record because the city did not report them.`,
+          `Census estimated ${estimate.imputedItems} of the ${estimate.totalItems} items in this record; it had no survey response from the city for them.`,
         );
       }
       // The survey year before, for the missing-value rule (lib/missing.ts).
@@ -466,7 +467,7 @@ async function main() {
           items: prior.items,
         });
       }
-      return buildCityRecord({
+      const built = buildCityRecord({
         placeId: c.id,
         surveyYear: y,
         fiscalYear: fy,
@@ -478,6 +479,7 @@ async function main() {
         adjacent,
         notes,
       });
+      return { ...built, imputedShare: estimate };
     });
 
     // Notes from the anomaly review (census/data-notes.ts, docs/data-anomalies.md).

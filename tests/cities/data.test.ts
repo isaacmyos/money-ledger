@@ -184,6 +184,36 @@ describe("city records", () => {
   });
 });
 
+describe("how much Census estimated (site review I1, B2)", () => {
+  it("is on every city record, with counts that match its note", () => {
+    for (const f of files.values())
+      for (const r of f.records) {
+        const e = r.imputedShare;
+        expect(e, `${f.place.name} ${r.fiscalYear}`).toBeDefined();
+        expect(e!.imputedItems).toBeLessThanOrEqual(e!.totalItems);
+        expect(e!.itemShare).toBe(Math.round((e!.imputedItems / e!.totalItems) * 10_000) / 10_000);
+        expect(e!.mostlyEstimated).toBe(e!.itemShare >= 0.5 || e!.dollarShare >= 0.5);
+        const note = r.notes.find(
+          (n) => n.startsWith("Census estimated ") && n.includes(" items "),
+        );
+        if (e!.imputedItems === 0) expect(note).toBeUndefined();
+        else
+          expect(note).toBe(
+            `Census estimated ${e!.imputedItems} of the ${e!.totalItems} items in this record; it had no survey response from the city for them.`,
+          );
+      }
+  });
+
+  it("flags the records Census estimated entirely or mostly", () => {
+    const flagged = (id: string, year: number) =>
+      file(id).records.find((r) => r.fiscalYear === year)!.imputedShare!.mostlyEstimated;
+    expect(flagged("4967000", 2024)).toBe(true); // Salt Lake City: 50 of 50 items
+    expect(flagged("4805000", 2023)).toBe(true); // Austin: 70 of 73
+    expect(flagged("4805000", 2022)).toBe(false); // Austin reported survey 2023
+    expect(flagged("2743000", 2023)).toBe(false); // Minneapolis
+  });
+});
+
 describe("the series", () => {
   it("has one record for every survey year 2012-2024 for all 64 cities, none missing", () => {
     expect(SERIES_YEARS).toEqual([

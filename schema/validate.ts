@@ -68,6 +68,19 @@ const financeRecord = z.strictObject({
   debtKind: z.enum(["held_by_public", "gross_outstanding"]).optional(),
   receipts: z.record(z.string(), sourceRef),
   notes: z.array(z.string()),
+  imputedShare: z
+    .strictObject({
+      imputedItems: z.number().int().nonnegative(),
+      totalItems: z.number().int().positive(),
+      itemShare: z.number().min(0).max(1),
+      dollarShare: z.number().min(0).max(1),
+      mostlyEstimated: z.boolean(),
+    })
+    .refine((e) => e.imputedItems <= e.totalItems, { message: "more imputed items than items" })
+    .refine((e) => e.mostlyEstimated === (e.itemShare >= 0.5 || e.dollarShare >= 0.5), {
+      message: "mostlyEstimated must follow the shares",
+    })
+    .optional(),
 });
 
 const serviceStatus = z.enum(["direct", "separate_body", "not_provided", "unknown"]);

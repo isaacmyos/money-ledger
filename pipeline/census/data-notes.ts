@@ -150,11 +150,11 @@ function movedByPurpose(kind: "state" | "city", base: SeriesEntry): [SpendingFun
 // -$1.04 billion a year) and jumps when the city reports again.
 export function estimatedDebtNote(repaidDollars: number | null): string {
   return repaidDollars === null
-    ? "Census estimated this year's debt because the city did not report it, so the change from the year before may come from the estimate rather than from the city's borrowing or repayment."
-    : `Census estimated this year's debt because the city did not report it: the estimate starts from the debt at the end of the year before and subtracts ${billions(repaidDollars)} of debt repaid, with no new borrowing. Estimated debt therefore falls in every estimated year and can jump when the city reports again; the change isn't the city's own borrowing or repayment.`;
+    ? "Census estimated this year's debt, for want of a survey response from the city, so the change from the year before may come from the estimate rather than from the city's borrowing or repayment."
+    : `Census estimated this year's debt, for want of a survey response from the city: the estimate starts from the debt at the end of the year before and subtracts ${billions(repaidDollars)} of debt repaid, with no new borrowing. Estimated debt therefore falls in every estimated year and can jump when the city reports again; the change isn't the city's own borrowing or repayment.`;
 }
 export const AFTER_ESTIMATED_DEBT_NOTE =
-  "Debt changes from the year before partly because the year before was a Census estimate (the city did not report its debt that year).";
+  "Debt changes from the year before partly because the year before was a Census estimate (it had no survey response from the city for its debt that year).";
 
 const isEstimatedDebt = (e: SeriesEntry | undefined) => e?.items.get("49U")?.flag === "I";
 
