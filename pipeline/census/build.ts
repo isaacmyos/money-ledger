@@ -161,13 +161,12 @@ function scopeNotes(data: YearData, fips: string, scope: CensusScope): string[] 
         ? `${data.year.year} was a Census of Governments year: local figures cover every local government.`
         : `Local government figures for ${data.year.year} are Census estimates from a sample of local governments.`,
     );
+    // DC is the one exception to the local rule: Census puts it on the state schedule, so its
+    // year is the one shown (checked against DC's ACFR tax schedules, docs/census-mapping.md).
     notes.push(
-      "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
-    );
-  }
-  if (fips === DC_FIPS) {
-    notes.push(
-      "Census reports all District of Columbia finances as local government. Under its rule for local governments, this year covers the District's fiscal year ending September 30 of the prior calendar year.",
+      fips === DC_FIPS
+        ? `Census reports the District's finances as local government but on the state schedule: this is the District's fiscal year ending September 30, ${data.year.year}.`
+        : "Census labels this the fiscal year that ends in the year shown for the state; local governments' fiscal years ending July 1 of the prior year through June 30 are included.",
     );
   }
   return notes;

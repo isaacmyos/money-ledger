@@ -110,6 +110,21 @@ describe("Census state place files", () => {
     });
   });
 
+  it("label DC's year as its own fiscal year ending that September (review finding B2)", () => {
+    // DC's ACFR, Exhibit S-1E, fiscal 2024 income and franchise taxes: $4,271,954 thousand, equal
+    // to Census's 2024 T40 + T41. So Census's "2024" is DC's fiscal year ending Sept. 30, 2024.
+    const dc = record(DC_FIPS, 2024, "state_and_local");
+    const tax = (a: FinanceRecord["revenue"]["total"]) => (a.kind === "value" ? a.amount : NaN);
+    expect(
+      tax(dc.revenue.bySource.individual_income_tax) +
+        tax(dc.revenue.bySource.corporate_income_tax),
+    ).toBe(4_271_954_000);
+    expect(dc.notes).toContain(
+      "Census reports the District's finances as local government but on the state schedule: this is the District's fiscal year ending September 30, 2024.",
+    );
+    expect(dc.notes.join(" ")).not.toMatch(/prior calendar year|July 1 of the prior year/);
+  });
+
   it("cite only sources that exist, with a sha256 for every downloaded file", () => {
     const ids = new Set(sources.map((s) => s.id));
     for (const file of places.values()) {
