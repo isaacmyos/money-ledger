@@ -27,7 +27,6 @@ import { perHundredBar } from "../ui/components/per-hundred.ts";
 import {
   fiscalYear,
   money,
-  percent,
   show,
   showPerPerson,
   type Comparison,
@@ -504,31 +503,28 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
           exact: `${money(each, { style: "exact" })} per person: ${money(amount, { style: "exact" })} ÷ ${people.value.toLocaleString("en-US")} people`,
           spoken: `${money(each, { words: true })} per person`,
         };
-  const direct = flows.byType.direct_payments;
-  const directShare = flows.byType.total > 0 ? direct / flows.byType.total : 0;
+  // Direct payments (Social Security, Medicare) are left out of place totals: USAspending records
+  // Medicare where claims are processed, not where beneficiaries live (review B1).
   const all = statCard({
-    title: "All federal awards",
-    note:
-      directShare >= 0.5
-        ? `<p class="block-note">${icon("info", "icon")}<span>${esc(percent(directShare))} of this is direct payments, such as Social Security and Medicare, counted where they are paid.</span></p>`
-        : undefined,
+    title: "Federal awards",
+    note: `<p class="block-note">${icon("info", "icon")}<span>Grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because they are recorded where they are processed, not where people live.</span></p>`,
     figures: [
       {
         label: "Total obligated",
         display: show({ kind: "value", amount: flows.byType.total }),
-        exactLabel: `All federal awards for ${c.name}, ${period}`,
+        exactLabel: `Federal awards (excluding direct payments) for ${c.name}, ${period}`,
       },
       {
         label: "Per resident",
         display: perPersonDisplay(flows.byType.total, flows.perPerson.total),
-        exactLabel: `All federal awards per resident, ${period}`,
+        exactLabel: `Federal awards (excluding direct payments) per resident, ${period}`,
       },
     ],
     receipt: chips(
       sourceChip(
         c.data,
         geo,
-        `All federal awards for ${c.name}, ${period}`,
+        `Federal awards (excluding direct payments) for ${c.name}, ${period}`,
         [],
         undefined,
         "awards",
@@ -659,7 +655,6 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   });
   const types: [string, number][] = [
     ["Grants", flows.byType.grants],
-    ["Direct payments, such as Social Security and Medicare", flows.byType.direct_payments],
     ["Contracts", flows.byType.contracts],
     ["Loans (federal subsidy cost)", flows.byType.loans],
     ["Other financial assistance", flows.byType.other_financial_assistance],

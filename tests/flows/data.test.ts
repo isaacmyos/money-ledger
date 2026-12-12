@@ -55,7 +55,6 @@ describe("flows national file", () => {
       Math.abs(national.byType[type].find((row) => row.kind === "unattributed")!.amount) /
       Math.abs(national.nationalTotals[type]);
     expect(share("grants")).toBeLessThan(0.01);
-    expect(share("direct_payments")).toBeLessThan(0.001);
     expect(share("contracts")).toBeLessThan(0.001);
   });
 });
@@ -138,6 +137,35 @@ describe("flows state files", () => {
       if (file.grants.total > 0 && localGovernmentShare !== null) {
         expect(localGovernmentShare).toBeCloseTo(rows.local_government / file.grants.total, 3);
       }
+    }
+  });
+});
+
+describe("flows plausibility (review B1)", () => {
+  it("leaves direct payments out of every place and keeps only their national total", () => {
+    expect(national.nationalTotals.direct_payments).toBeGreaterThan(0);
+    expect(Object.keys(national.byType)).not.toContain("direct_payments");
+    for (const file of placeFiles)
+      expect(Object.keys(file.byType)).not.toContain("direct_payments");
+  });
+
+  it("keeps every state's federal awards per resident within 4x the median", () => {
+    // Medicare paid where claims are processed once put North Dakota at 16x the median. Defense
+    // contracts in Virginia and grants in Alaska reach 3.3x; DC is exempt, with its own note,
+    // because national organizations there (Amtrak) receive awards for the whole country.
+    const perResident = states.map((f) => ({
+      name: f.name,
+      id: f.placeId,
+      value: f.perPerson.total!,
+    }));
+    const sorted = perResident.map((p) => p.value).sort((a, b) => a - b);
+    const median = (sorted[25]! + sorted[25]!) / 2;
+    for (const p of perResident) {
+      if (p.id === "11") {
+        expect(states.find((f) => f.placeId === "11")!.notes.join(" ")).toContain("Amtrak");
+        continue;
+      }
+      expect(p.value, p.name).toBeLessThan(4 * median);
     }
   });
 });

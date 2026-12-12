@@ -1,6 +1,8 @@
 // Pure builders: raw USAspending numbers (in cents) in, validated flow files out.
 import {
+  ALL_AWARD_TYPES,
   FLOW_TYPES,
+  type AwardType,
   RECIPIENT_GROUPS,
   type FlowType,
   type FlowsNationalFile,
@@ -27,7 +29,7 @@ export interface StateRef {
 
 export interface NationalInputs {
   /** USAspending's own total for the filters, with no place filter, per type, in cents. */
-  nationalCents: Record<FlowType, number>;
+  nationalCents: Record<AwardType, number>;
   /** Place-of-performance rows per type, in cents, keyed by state or territory code. */
   geographyCents: Record<FlowType, Map<string, number>>;
   /** Place-of-performance rows outside the USA per type: sum of all foreign countries. */
@@ -45,7 +47,9 @@ export function buildNational(
   for (const [code, name] of Object.entries(TERRITORIES))
     known.set(code, { id: code, name, kind: "territory" });
 
-  const nationalTotals = {} as Record<FlowType, number>;
+  const nationalTotals = Object.fromEntries(
+    ALL_AWARD_TYPES.map((type) => [type, centsToDollars(input.nationalCents[type])]),
+  ) as Record<AwardType, number>;
   const byType = {} as FlowsNationalFile["byType"];
   for (const type of FLOW_TYPES) {
     const geography = input.geographyCents[type];
@@ -85,7 +89,6 @@ export function buildNational(
       parts.map((part) => part.cents),
       centsToDollars(national),
     );
-    nationalTotals[type] = centsToDollars(national);
     byType[type] = parts.map((part, i) => ({
       id: part.id,
       name: part.name,
@@ -172,7 +175,6 @@ export function buildPlace(
     byType: { ...input.typeDollars, total },
     perPerson: {
       grants: person(input.typeDollars.grants),
-      direct_payments: person(input.typeDollars.direct_payments),
       loans: person(input.typeDollars.loans),
       contracts: person(input.typeDollars.contracts),
       other_financial_assistance: person(input.typeDollars.other_financial_assistance),

@@ -4,7 +4,9 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {
+  ALL_AWARD_TYPES,
   FLOW_TYPES,
+  type AwardType,
   type FlowType,
   validateFlowsNationalFile,
   validateFlowsPlaceFile,
@@ -29,16 +31,33 @@ import {
   FLOWS_DIR,
   GEOGRAPHY_URL,
   MANIFEST_FILE,
+  FAC_SEARCH_PAGE,
   PERIOD,
+  RECIPIENT_PAGE,
+  RECIPIENT_URL,
+  SEARCH_PAGE,
   ROOT,
   SOURCES_FILE,
   TERMS,
   TOP_PROGRAMS,
 } from "./config.ts";
 import { type FlowsContext, recordedRequest } from "./fetcher.ts";
+import { STATES } from "../census/states.ts";
 import { type PlaceRef, readPlaces } from "./places.ts";
+import {
+  FAC_FILE,
+  type FacUeis,
+  normalizeName,
+  readFacUeis,
+  splitByRecipient,
+  STATE_CAPITALS,
+} from "./recipients.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
 
+const CITY_SOURCE_IDS = {
+  profiles: "usaspending-recipient-profiles",
+  fac: "fac-single-audit-city-ueis",
+};
 const SOURCE_IDS = {
   geography: `usaspending-geography-fy${FISCAL_YEAR}`,
   category: `usaspending-category-fy${FISCAL_YEAR}`,
@@ -53,10 +72,15 @@ const NOTES = [
   "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
   "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
   "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
-  "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+  "Federal awards here are grants, contracts, loans and other financial assistance. Direct payments (Social Security, Medicare and other benefits) are left out of every state and city: USAspending records Medicare Parts A, B and D where the claims contractor or plan is, not where beneficiaries live (North Dakota would show about $117,000 per resident). They appear only in the national total.",
   "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
   "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
 ];
+
+const DC_FIPS = "11";
+/** Review I6: national organizations based in DC make its per-resident figures incomparable. */
+const DC_NOTE =
+  "Washington, DC is home to national organizations whose federal awards serve the whole country (the largest is Amtrak's federal grant), so the District's per-resident figures are not comparable with states'.";
 
 const today = (): string => new Date().toISOString().slice(0, 10);
 
@@ -80,6 +104,15 @@ async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
  * missed; see the city note).
  */
 const AWARD_CITY_NAMES: Record<string, string> = { "3651000": "New York" };
+
+/** Other ways recipient names write a city ("NYC CONSUMER AFFAIRS DEPT"). */
+const CITY_ABBREVIATIONS: Record<string, string[]> = {
+  "0667000": ["SAN FRAN"],
+  "2938000": ["KCMO"],
+  "3651000": ["NYC"],
+  "4260000": ["PHILA"],
+  "4967000": ["SALT LAKE"],
+};
 
 const awardCity = (place: PlaceRef): string =>
   AWARD_CITY_NAMES[place.id] ?? place.name.replace(/ (city|town|village|CDP)$/, "");
@@ -148,19 +181,21 @@ async function main(): Promise<void> {
   );
   const populationByState = parseVintageStateTotals(populationText);
 
-  const nationalCents = {} as Record<FlowType, number>;
+  const nationalCents = {} as Record<AwardType, number>;
   const geographyCents = {} as Record<FlowType, Map<string, number>>;
   const foreignCents = {} as Record<FlowType, number>;
-  for (const type of FLOW_TYPES) {
-    const codes = AWARD_TYPE_CODES[type];
+  for (const type of ALL_AWARD_TYPES) {
     const agencies = await category(
       ctx,
       "awarding_agency",
-      filtersFor(codes),
+      filtersFor(AWARD_TYPE_CODES[type]),
       { limit: 100, all: true },
       `${type} nationwide FY${FISCAL_YEAR}, no place filter`,
     );
     nationalCents[type] = sumOf(agencies.map((row) => row.cents));
+  }
+  for (const type of FLOW_TYPES) {
+    const codes = AWARD_TYPE_CODES[type];
     geographyCents[type] = await geography(
       ctx,
       filtersFor(codes),
@@ -226,7 +261,11 @@ async function main(): Promise<void> {
       publicHigherEducationCents: tagCents.get(PUBLIC_HIGHER_ED_TAG)!.get(state.stateCode) ?? 0,
     };
     const file = validateFlowsPlaceFile(
-      buildPlace(input, Object.values(SOURCE_IDS), NOTES),
+      buildPlace(
+        input,
+        Object.values(SOURCE_IDS),
+        state.id === DC_FIPS ? [...NOTES, DC_NOTE] : NOTES,
+      ),
       state.name,
     );
     await writeJsonIfChanged(`${FLOWS_DIR}/${state.id}.json`, file);
@@ -234,17 +273,18 @@ async function main(): Promise<void> {
   await writeJsonIfChanged(`${FLOWS_DIR}/national.json`, national);
 
   const cities = readPlaces("city");
+  const fac = readFacUeis();
   if (cities.length === 0) {
     console.log("No city places in data/places yet; skipping city flows (see docs/requests.md).");
   } else {
-    await buildCities(ctx, cities);
+    await buildCities(ctx, cities, fac);
   }
 
-  await writeOutputs(ctx.manifest);
+  await writeOutputs(ctx.manifest, cities.length > 0 ? fac : null);
 }
 
-async function buildCities(ctx: FlowsContext, cities: PlaceRef[]): Promise<void> {
-  await pool(cities, 4, async (city) => {
+async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis): Promise<void> {
+  await pool(cities, 2, async (city) => {
     const typeCents = {} as Record<FlowType, number>;
     for (const type of FLOW_TYPES) {
       const rows = await category(
@@ -297,13 +337,57 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[]): Promise<void>
       recipientCents,
       publicHigherEducationCents: sumOf([...phe.values()]),
     };
+    const audit = fac.byCity.get(`${city.stateCode}|${city.name}`) ??
+      fac.byCity.get(`${city.stateCode}|${awardCity(city)}`) ?? { ueis: [], names: [] };
+    const stateName = STATES.find((s) => s.postal === city.stateCode)?.name;
+    if (!stateName) throw new Error(`${city.name}: unknown state ${city.stateCode}`);
+    const totalDollars = sumOf(Object.values(typeDollars));
+    const split = await splitByRecipient(
+      ctx,
+      city,
+      location(city),
+      audit,
+      stateName,
+      [normalizeName(awardCity(city)), ...(CITY_ABBREVIATIONS[city.id] ?? [])],
+      sumOf(FLOW_TYPES.map((type) => typeCents[type])),
+      totalDollars,
+    );
+    console.log(
+      `[flows] ${city.name}: city government ${centsToDollars(sumOf(split.cityRecipients.map((r) => r.cents)))} from ${split.cityRecipients.length} recipients (${split.cityRecipients.filter((r) => r.matchedBy === "name").length} by name), ${split.family.length} UEIs under ${split.cityGovernmentUeis.join(", ")}${split.skipped.length ? `; left out ${split.skipped.join("; ")}` : ""}`,
+    );
     const notes = [
       ...NOTES,
       "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.",
+      "The headline is federal money obligated to the city government itself: recipients in the SAM family of the UEI on the city's own single audit (Federal Audit Clearinghouse), or named as the city government or one of its departments. Each is listed with how it matched. Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
+      ...(STATE_CAPITALS.has(city.id)
+        ? [
+            `${city.name} is the state capital. State agencies based here receive federal money for programs across the whole state; it is shown under state government, not the city government.`,
+          ]
+        : []),
     ];
+    const file = {
+      ...buildPlace(
+        input,
+        [...Object.values(SOURCE_IDS), ...Object.values(CITY_SOURCE_IDS)],
+        notes,
+      ),
+      byRecipient: {
+        rows: split.dollars,
+        total: totalDollars,
+        cityGovernmentUeis: split.cityGovernmentUeis,
+        cityGovernmentNames: split.names,
+        cityGovernmentRecipients: split.cityRecipients.map((r) => ({
+          name: r.name,
+          uei: r.uei,
+          amount: centsToDollars(r.cents),
+          matchedBy: r.matchedBy,
+        })),
+      },
+      headline: split.dollars.city_government,
+    };
     await writeJsonIfChanged(
       `${FLOWS_DIR}/${city.id}.json`,
-      validateFlowsPlaceFile(buildPlace(input, Object.values(SOURCE_IDS), notes), city.name),
+      validateFlowsPlaceFile(file, city.name),
     );
   });
 }
@@ -316,7 +400,7 @@ function familyHash(manifest: Manifest, prefix: string): string {
   return sha256Hex(lines.join("\n"));
 }
 
-async function writeOutputs(manifest: Manifest): Promise<void> {
+async function writeOutputs(manifest: Manifest, fac: FacUeis | null): Promise<void> {
   const census = manifest.entries.find((entry) => entry.url === CENSUS_POPULATION_URL)!;
   const retrieved = (prefix: string): string =>
     manifest.entries
@@ -328,8 +412,8 @@ async function writeOutputs(manifest: Manifest): Promise<void> {
     {
       id: SOURCE_IDS.category,
       name: "USAspending.gov (US Department of the Treasury), Spending by Category",
-      dataset: `Prime award obligations by awarding agency and Assistance Listing (CFDA), place of performance, FY${FISCAL_YEAR}; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json`,
-      url: CATEGORY_URL,
+      dataset: `Prime award obligations by awarding agency, Assistance Listing (CFDA) and recipient, place of performance, FY${FISCAL_YEAR}. The link opens Award Search; set the same filters (time period ${PERIOD.start} to ${PERIOD.end}, award type, place of performance) to see the figures. Read through the API (POST ${CATEGORY_URL}<category>/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
+      url: SEARCH_PAGE,
       coversYear: FISCAL_YEAR,
       retrieved: retrieved(CATEGORY_URL),
       sha256: familyHash(manifest, CATEGORY_URL),
@@ -338,8 +422,8 @@ async function writeOutputs(manifest: Manifest): Promise<void> {
     {
       id: SOURCE_IDS.geography,
       name: "USAspending.gov (US Department of the Treasury), Spending by Geography",
-      dataset: `Prime award obligations by state, by award type and recipient type, place of performance, FY${FISCAL_YEAR}; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json`,
-      url: GEOGRAPHY_URL,
+      dataset: `Prime award obligations by state, by award type and recipient type, place of performance, FY${FISCAL_YEAR}. The link opens Award Search (map view); set the same filters to see the figures. Read through the API (POST ${GEOGRAPHY_URL}; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
+      url: SEARCH_PAGE,
       coversYear: FISCAL_YEAR,
       retrieved: retrieved(GEOGRAPHY_URL),
       sha256: familyHash(manifest, GEOGRAPHY_URL),
@@ -355,7 +439,32 @@ async function writeOutputs(manifest: Manifest): Promise<void> {
       sha256: census.sha256,
       terms: TERMS,
     },
-  ].sort((a, b) => a.id.localeCompare(b.id));
+  ];
+  if (fac) {
+    sources.push(
+      {
+        id: CITY_SOURCE_IDS.profiles,
+        name: "USAspending.gov (US Department of the Treasury), Recipient Profiles",
+        dataset: `Recipient profiles: each UEI's parent UEI in SAM, and the UEIs registered under a parent, used to find a city government's departments. The link opens the recipient search; search a UEI to see its profile. Read through the API (${RECIPIENT_URL}); sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json`,
+        url: RECIPIENT_PAGE,
+        coversYear: FISCAL_YEAR,
+        retrieved: retrieved(RECIPIENT_URL),
+        sha256: familyHash(manifest, RECIPIENT_URL),
+        terms: TERMS,
+      },
+      {
+        id: CITY_SOURCE_IDS.fac,
+        name: "Federal Audit Clearinghouse (US General Services Administration), single audits",
+        dataset: `The UEI and auditee name of each city government's own single audit, as collected in ${FAC_FILE} (each entry links its audit report). The link opens the FAC search; search the UEI to see the audit. sha256 is of that file`,
+        url: FAC_SEARCH_PAGE,
+        coversYear: FISCAL_YEAR,
+        retrieved: fac.retrieved,
+        sha256: fac.sha256,
+        terms: TERMS,
+      },
+    );
+  }
+  sources.sort((a, b) => a.id.localeCompare(b.id));
   await writeJsonIfChanged(SOURCES_FILE, sources);
   mkdirSync(dirname(MANIFEST_FILE), { recursive: true });
   await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));

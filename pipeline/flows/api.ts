@@ -1,12 +1,13 @@
 // Typed wrappers over the three USAspending endpoints the pipeline uses.
 import { z } from "zod";
-import { CATEGORY_URL, GEOGRAPHY_URL, PERIOD } from "./config.ts";
+import { CATEGORY_URL, GEOGRAPHY_URL, PERIOD, RECIPIENT_URL } from "./config.ts";
 import { type FlowsContext, recordedRequest } from "./fetcher.ts";
 
 export interface Filters {
   time_period: { start_date: string; end_date: string }[];
   award_type_codes: string[];
   recipient_type_names?: string[];
+  recipient_search_text?: string[];
   place_of_performance_scope?: "foreign";
   place_of_performance_locations?: { country: "USA"; state: string; city?: string }[];
 }
@@ -89,4 +90,99 @@ export async function category(
     }
     if (!options.all || !parsed.page_metadata.hasNext) return rows;
   }
+}
+
+const recipientResponse = z.object({
+  results: z.array(
+    z.object({
+      recipient_id: z.string().nullable(),
+      name: z.string().nullable(),
+      uei: z.string().nullable(),
+      amount: z.number(),
+    }),
+  ),
+  page_metadata: z.object({ hasNext: z.boolean() }),
+});
+
+export interface RecipientRow {
+  recipientId: string | null;
+  uei: string | null;
+  name: string;
+  cents: number;
+}
+
+/** Every recipient row (all pages) of spending_by_category/recipient for the filters. */
+export async function recipients(
+  ctx: FlowsContext,
+  filters: Filters,
+  label: string,
+): Promise<RecipientRow[]> {
+  const rows: RecipientRow[] = [];
+  for (let page = 1; ; page++) {
+    const body = { filters, limit: 100, page };
+    const text = await recordedRequest(ctx, `${CATEGORY_URL}recipient/`, body, label);
+    const parsed = recipientResponse.parse(JSON.parse(text));
+    for (const r of parsed.results) {
+      rows.push({
+        recipientId: r.recipient_id,
+        uei: r.uei,
+        name: r.name ?? "(unnamed)",
+        cents: toCents(r.amount),
+      });
+    }
+    if (!parsed.page_metadata.hasNext) return rows;
+  }
+}
+
+const profileResponse = z.object({
+  uei: z.string().nullable(),
+  parent_uei: z.string().nullable(),
+});
+
+/** A recipient's own UEI and its parent's UEI in SAM's hierarchy, from its USAspending profile. */
+export async function recipientParent(
+  ctx: FlowsContext,
+  recipientId: string,
+  label: string,
+): Promise<{ uei: string | null; parentUei: string | null }> {
+  const text = await recordedRequest(ctx, `${RECIPIENT_URL}${recipientId}/`, null, label);
+  const parsed = profileResponse.parse(JSON.parse(text));
+  return { uei: parsed.uei, parentUei: parsed.parent_uei };
+}
+
+const recipientSearchResponse = z.object({
+  results: z.array(
+    z.object({
+      id: z.string(),
+      uei: z.string().nullable(),
+      recipient_level: z.string(),
+    }),
+  ),
+});
+
+/** USAspending's recipient IDs for a UEI, by level (P parent, C child, R recipient). */
+export async function recipientIds(
+  ctx: FlowsContext,
+  uei: string,
+  label: string,
+): Promise<{ id: string; level: string }[]> {
+  const body = { keyword: uei, award_type: "all", limit: 10 };
+  const text = await recordedRequest(ctx, RECIPIENT_URL, body, label);
+  return recipientSearchResponse
+    .parse(JSON.parse(text))
+    .results.filter((r) => r.uei === uei)
+    .map((r) => ({ id: r.id, level: r.recipient_level }));
+}
+
+const childrenResponse = z.array(z.object({ uei: z.string().nullable() }));
+
+/** UEIs registered under a parent UEI in SAM's hierarchy (every year USAspending knows). */
+export async function childUeis(ctx: FlowsContext, parentUei: string, label: string) {
+  const text = await recordedRequest(
+    ctx,
+    `${RECIPIENT_URL}children/${parentUei}/?year=all`,
+    null,
+    label,
+  );
+  return childrenResponse.parse(JSON.parse(text)).flatMap((r) => (r.uei ? [r.uei] : []));
 }

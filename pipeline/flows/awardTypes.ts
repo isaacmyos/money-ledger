@@ -1,7 +1,7 @@
-import type { FlowType } from "../../schema/flows.ts";
+import type { AwardType } from "../../schema/flows.ts";
 
 /** USAspending award type codes behind each flow type. Contracts are definitive contracts and purchase orders; IDVs carry no dollars of their own (their orders do). */
-export const AWARD_TYPE_CODES: Record<FlowType, string[]> = {
+export const AWARD_TYPE_CODES: Record<AwardType, string[]> = {
   grants: ["02", "03", "04", "05"], // block, formula, project and cooperative agreement grants
   direct_payments: ["06", "10"], // direct payments for specified use; direct payments with unrestricted use
   loans: ["07", "08"], // direct loans; guaranteed or insured loans

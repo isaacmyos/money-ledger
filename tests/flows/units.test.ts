@@ -5,7 +5,6 @@ import { apportionTo, centsToDollars } from "../../pipeline/flows/rounding.ts";
 
 const zeroTypes = {
   grants: 100,
-  direct_payments: 0,
   loans: -5,
   contracts: 20,
   other_financial_assistance: 0,
@@ -84,14 +83,12 @@ describe("buildNational", () => {
         },
         geographyCents: {
           grants: t.geo,
-          direct_payments: t.geo,
           loans: t.geo,
           contracts: t.geo,
           other_financial_assistance: t.geo,
         },
         foreignCents: {
           grants: t.foreign,
-          direct_payments: t.foreign,
           loans: t.foreign,
           contracts: t.foreign,
           other_financial_assistance: t.foreign,
@@ -102,5 +99,8 @@ describe("buildNational", () => {
     const rows = file.byType.grants;
     expect(rows.find((r) => r.kind === "unattributed")?.amount).toBe(100);
     expect(rows.reduce((a, r) => a + r.amount, 0)).toBe(5300);
+    // Direct payments keep a national total but no place rows.
+    expect(file.nationalTotals.direct_payments).toBe(5300);
+    expect(Object.keys(file.byType)).not.toContain("direct_payments");
   });
 });

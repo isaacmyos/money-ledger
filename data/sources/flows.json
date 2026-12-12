@@ -10,23 +10,43 @@
     "terms": "Public domain (US government work)"
   },
   {
-    "id": "usaspending-category-fy2025",
-    "name": "USAspending.gov (US Department of the Treasury), Spending by Category",
-    "dataset": "Prime award obligations by awarding agency and Assistance Listing (CFDA), place of performance, FY2025; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json",
-    "url": "https://api.usaspending.gov/api/v2/search/spending_by_category/",
+    "id": "fac-single-audit-city-ueis",
+    "name": "Federal Audit Clearinghouse (US General Services Administration), single audits",
+    "dataset": "The UEI and auditee name of each city government's own single audit, as collected in data/transparency/fac-single-audit.json (each entry links its audit report). The link opens the FAC search; search the UEI to see the audit. sha256 is of that file",
+    "url": "https://app.fac.gov/dissemination/search/",
     "coversYear": 2025,
     "retrieved": "2026-12-12",
-    "sha256": "bfcefee57bd32cd758f28c71b835873442c5538338b42812da268aff69afc30d",
+    "sha256": "d7a49bc116eeb17125c84dd83b51cc041856cfe0c3482da9c99d51f4a437c9fd",
+    "terms": "Public domain (US government work)"
+  },
+  {
+    "id": "usaspending-category-fy2025",
+    "name": "USAspending.gov (US Department of the Treasury), Spending by Category",
+    "dataset": "Prime award obligations by awarding agency, Assistance Listing (CFDA) and recipient, place of performance, FY2025. The link opens Award Search; set the same filters (time period 2024-10-01 to 2025-09-30, award type, place of performance) to see the figures. Read through the API (POST https://api.usaspending.gov/api/v2/search/spending_by_category/<category>/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there",
+    "url": "https://www.usaspending.gov/search",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "a70c0a5fc326ed8bcb08e2d55c0d9cf18d174cb6862319fe33da7d3dd3384b98",
     "terms": "Public domain (US government work)"
   },
   {
     "id": "usaspending-geography-fy2025",
     "name": "USAspending.gov (US Department of the Treasury), Spending by Geography",
-    "dataset": "Prime award obligations by state, by award type and recipient type, place of performance, FY2025; sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json",
-    "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+    "dataset": "Prime award obligations by state, by award type and recipient type, place of performance, FY2025. The link opens Award Search (map view); set the same filters to see the figures. Read through the API (POST https://api.usaspending.gov/api/v2/search/spending_by_geography/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there",
+    "url": "https://www.usaspending.gov/search",
     "coversYear": 2025,
     "retrieved": "2026-12-12",
-    "sha256": "00c860b70a88289b05d156affd90ba22d7a9e484423a2132c110a8940fb4aeb6",
+    "sha256": "57a65480ee4c9a0d0a0d3cd0304382ad3d05790045bbd5766bdbcfd760608c93",
+    "terms": "Public domain (US government work)"
+  },
+  {
+    "id": "usaspending-recipient-profiles",
+    "name": "USAspending.gov (US Department of the Treasury), Recipient Profiles",
+    "dataset": "Recipient profiles: each UEI's parent UEI in SAM, and the UEIs registered under a parent, used to find a city government's departments. The link opens the recipient search; search a UEI to see its profile. Read through the API (https://api.usaspending.gov/api/v2/recipient/); sha256 is of the sorted list of every response's URL and sha256 in data/raw-manifests/flows.json",
+    "url": "https://www.usaspending.gov/recipient",
+    "coversYear": 2025,
+    "retrieved": "2026-12-12",
+    "sha256": "08ca22b6cf9721d49b7962dfdc1a5b35f287450d6f57280e41f3314f01162b81",
     "terms": "Public domain (US government work)"
   }
 ]

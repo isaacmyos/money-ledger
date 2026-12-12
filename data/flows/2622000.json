@@ -8,19 +8,17 @@
   "population": { "year": 2025, "value": 649095 },
   "byType": {
     "grants": 825913249,
-    "direct_payments": 207362645,
     "loans": -309306602,
     "contracts": 848491609,
     "other_financial_assistance": 182425,
-    "total": 1572643326
+    "total": 1365280681
   },
   "perPerson": {
     "grants": 1272.41,
-    "direct_payments": 319.46,
     "loans": -476.52,
     "contracts": 1307.19,
     "other_financial_assistance": 0.28,
-    "total": 2422.82
+    "total": 2103.36
   },
   "grants": {
     "total": 825913249,
@@ -112,16 +110,53 @@
   "sourceIds": [
     "usaspending-geography-fy2025",
     "usaspending-category-fy2025",
-    "census-popest-2025-state"
+    "census-popest-2025-state",
+    "usaspending-recipient-profiles",
+    "fac-single-audit-city-ueis"
   ],
   "notes": [
     "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
     "Place is the primary place of performance recorded on the award. For grants it is usually where the recipient is located or the program operates, not where residents live or where the money is finally spent.",
     "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
     "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
-    "Direct payments include benefits such as Social Security and Medicare that USAspending assigns to a state; some benefit payments are recorded with no state and appear in the national file as unattributed.",
+    "Federal awards here are grants, contracts, loans and other financial assistance. Direct payments (Social Security, Medicare and other benefits) are left out of every state and city: USAspending records Medicare Parts A, B and D where the claims contractor or plan is, not where beneficiaries live (North Dakota would show about $117,000 per resident). They appear only in the national total.",
     "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
     "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
-    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed."
-  ]
+    "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.",
+    "The headline is federal money obligated to the city government itself: recipients in the SAM family of the UEI on the city's own single audit (Federal Audit Clearinghouse), or named as the city government or one of its departments. Each is listed with how it matched. Money to other public bodies, state agencies and everyone else located in the city is shown as context."
+  ],
+  "byRecipient": {
+    "rows": {
+      "city_government": 463811887,
+      "other_local_public": 65362774,
+      "state_government": 5174833,
+      "everyone_else": 830931187
+    },
+    "total": 1365280681,
+    "cityGovernmentUeis": ["GS94M2VMNMJ3"],
+    "cityGovernmentNames": ["CITY OF DETROIT", "DETROIT CITY OF"],
+    "cityGovernmentRecipients": [
+      { "name": "CITY OF DETROIT", "uei": "GS94M2VMNMJ3", "amount": 451505187, "matchedBy": "uei" },
+      {
+        "name": "CITY OF DETROIT-HEALTH DEPARTMENT",
+        "uei": "Y4Q5E7DM4GC5",
+        "amount": 11456727,
+        "matchedBy": "uei"
+      },
+      {
+        "name": "CITY OF DETROIT FIRE DEPT",
+        "uei": "JJF6KSWURYX7",
+        "amount": 766913,
+        "matchedBy": "uei"
+      },
+      {
+        "name": "CITY OF DETROIT WATER & SEWERAGE",
+        "uei": "JMBRMBB9KSC5",
+        "amount": 83059,
+        "matchedBy": "uei"
+      },
+      { "name": "DETROIT, CITY OF", "uei": "HW91D5KJL727", "amount": 0, "matchedBy": "uei" }
+    ]
+  },
+  "headline": 463811887
 }

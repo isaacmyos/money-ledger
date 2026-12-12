@@ -3,14 +3,20 @@
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
 
-export const FLOW_TYPES = [
-  "grants",
-  "direct_payments",
-  "loans",
-  "contracts",
-  "other_financial_assistance",
-] as const;
+/**
+ * Award types counted for a place: their place of performance is where the work or program is.
+ * Direct payments are not among them: USAspending records Medicare Parts A, B and D where the
+ * claims contractor or plan is, not where beneficiaries live (North Dakota would show $123,000
+ * per resident), so they appear only in the national total.
+ */
+export const FLOW_TYPES = ["grants", "loans", "contracts", "other_financial_assistance"] as const;
 export type FlowType = (typeof FLOW_TYPES)[number];
+
+/** Award types kept only in the national total, never attributed to a place. */
+export const NATIONAL_ONLY_TYPES = ["direct_payments"] as const;
+export type NationalOnlyType = (typeof NATIONAL_ONLY_TYPES)[number];
+export const ALL_AWARD_TYPES = [...FLOW_TYPES, ...NATIONAL_ONLY_TYPES] as const;
+export type AwardType = (typeof ALL_AWARD_TYPES)[number];
 
 export const RECIPIENT_GROUPS = [
   "state_government",
@@ -46,27 +52,71 @@ const recipients = z.strictObject({
   memoPublicHigherEducation: dollars,
 });
 
-export const flowsPlaceFile = z.strictObject({
-  schemaVersion: z.literal(1),
-  placeId: z.string().min(1),
-  placeKind: z.enum(["state", "city"]),
-  name: z.string().min(1),
-  fiscalYear: z.number().int(),
-  period: z.strictObject({ start: isoDate, end: isoDate }),
-  population: z
-    .strictObject({ year: z.number().int(), value: z.number().int().positive() })
-    .nullable(),
-  byType: z.strictObject({ ...keyedBy(FLOW_TYPES, dollars).shape, total: dollars }),
-  perPerson: z.strictObject({ ...keyedBy(FLOW_TYPES, perPerson).shape, total: perPerson }),
-  grants: z.strictObject({
-    total: dollars,
-    byAgency: ranked,
-    byProgram: ranked,
-    byRecipientType: recipients,
-  }),
-  sourceIds: z.array(z.string().min(1)).min(1),
-  notes: z.array(z.string()),
+/** Who received a city's federal money (all award types), so a city is never credited with
+ *  money that went to state agencies, school districts or universities located in it. */
+export const RECIPIENT_SPLIT = [
+  "city_government", // the city government and its departments
+  "other_local_public", // school districts, counties, housing and transit authorities, tribes
+  "state_government", // state agencies located in the city
+  "everyone_else", // universities, nonprofits, businesses, individuals
+] as const;
+export type RecipientSplit = (typeof RECIPIENT_SPLIT)[number];
+
+const byRecipient = z.strictObject({
+  rows: keyedBy(RECIPIENT_SPLIT, dollars),
+  /** Equals byType.total. */
+  total: dollars,
+  /** The city government's own UEIs (from its single audit); departments are the recipients
+   *  whose SAM parent is one of these. */
+  cityGovernmentUeis: z.array(z.string().regex(/^[A-Z0-9]{12}$/)).min(1),
+  /** The government's legal names (from the audit) matched against recipient names. */
+  cityGovernmentNames: z.array(z.string().min(1)).min(1),
+  /** Every recipient counted in city_government, whole dollars each (the row is apportioned). */
+  cityGovernmentRecipients: z.array(
+    z.strictObject({
+      name: z.string().min(1),
+      uei: z.string().nullable(),
+      amount: dollars,
+      matchedBy: z.enum(["uei", "name"]),
+    }),
+  ),
 });
+
+export const flowsPlaceFile = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    placeId: z.string().min(1),
+    placeKind: z.enum(["state", "city"]),
+    name: z.string().min(1),
+    fiscalYear: z.number().int(),
+    period: z.strictObject({ start: isoDate, end: isoDate }),
+    population: z
+      .strictObject({ year: z.number().int(), value: z.number().int().positive() })
+      .nullable(),
+    byType: z.strictObject({ ...keyedBy(FLOW_TYPES, dollars).shape, total: dollars }),
+    perPerson: z.strictObject({ ...keyedBy(FLOW_TYPES, perPerson).shape, total: perPerson }),
+    grants: z.strictObject({
+      total: dollars,
+      byAgency: ranked,
+      byProgram: ranked,
+      byRecipientType: recipients,
+    }),
+    sourceIds: z.array(z.string().min(1)).min(1),
+    notes: z.array(z.string()),
+    /** City files only. */
+    byRecipient: byRecipient.optional(),
+    /** City files only: the amount to lead with, equal to byRecipient.rows.city_government. */
+    headline: dollars.optional(),
+  })
+  .refine(
+    (f) =>
+      f.placeKind === "city"
+        ? f.byRecipient !== undefined &&
+          f.headline === f.byRecipient.rows.city_government &&
+          f.byRecipient.total === f.byType.total
+        : f.byRecipient === undefined && f.headline === undefined,
+    { message: "city files need byRecipient and a headline equal to the city government row" },
+  );
 
 const nationalRow = z.strictObject({
   id: z.string().min(1), // state FIPS, territory code, "foreign" or "unattributed"
@@ -79,8 +129,9 @@ export const flowsNationalFile = z.strictObject({
   schemaVersion: z.literal(1),
   fiscalYear: z.number().int(),
   period: z.strictObject({ start: isoDate, end: isoDate }),
-  /** Every row of every type adds up to `nationalTotals`, which USAspending reports with no place filter. */
-  nationalTotals: keyedBy(FLOW_TYPES, dollars),
+  /** USAspending's own totals with no place filter. Rows of every place type add up to them;
+   *  direct payments have a total only (see NATIONAL_ONLY_TYPES). */
+  nationalTotals: keyedBy(ALL_AWARD_TYPES, dollars),
   byType: keyedBy(FLOW_TYPES, z.array(nationalRow)),
   sourceIds: z.array(z.string().min(1)).min(1),
   yearChoice: z.string().min(1),

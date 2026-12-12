@@ -420,7 +420,10 @@ function toStates(data: SiteData): string {
     values,
     legend: { title: `Grants per resident, ${period}`, buckets: groups.labels },
     valueLabel: "Grants per resident",
-    secondary: { label: "All federal awards per resident", values: allAwards },
+    secondary: {
+      label: "Federal awards per resident (excluding direct payments)",
+      values: allAwards,
+    },
     level: 3,
   });
   const geo = flows[0]?.flows.sourceIds.find((id) => id.includes("geography")) ?? "";
@@ -434,7 +437,7 @@ function toStates(data: SiteData): string {
 <li>Place is where the work is done or the program runs, not where residents live.</li>
 <li>Money a state passes on to cities, schools and people appears as going to the state; that pass-through isn't visible here.</li>
 <li>The District of Columbia is a city and a state at once, so federal grants that elsewhere go to a state and to a city both go to it.</li>
-<li>The list also shows all federal awards per resident: grants plus direct payments such as Social Security and Medicare, contracts and loans.</li>
+<li>The list also shows federal awards per resident: grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because USAspending records Medicare where claims are processed, not where beneficiaries live; they appear only in the national total.</li>
 </ul>
 <div class="row">${sourceChip(data, geo, `Federal awards by state, ${period}`)}</div>`,
   });
