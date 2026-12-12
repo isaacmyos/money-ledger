@@ -30,3 +30,9 @@ Unknown is recorded as `unknown`, never guessed.
 | 16 | Tax expenditure report with cost estimates (Volcker) | yes/no | |
 
 Evidence files: `data/transparency/<state id>.json` with fields `{ criterion, value, url, checked, note }`.
+
+## Evidence precedence (lead, 2026-12-12)
+
+1. A direct check of the government's own site in the current year.
+2. National datasets with a recent measurement date (for example the Federal Audit Clearinghouse).
+3. Older third-party assessments, such as the Volcker Alliance's 2021 edition (FY2019). These fill gaps only. They are shown as "last assessed FY2019 (Volcker Alliance)" and count for half weight in the ranking until a direct check replaces them.
