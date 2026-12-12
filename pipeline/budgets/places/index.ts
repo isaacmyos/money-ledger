@@ -32,6 +32,7 @@ import { WISCONSIN } from "../wi/55.ts";
 import { AUSTIN } from "../austin/4805000.ts";
 import { SEATTLE } from "../seattle/5363000.ts";
 import { DALLAS } from "../dallas/4819000.ts";
+import { NASHVILLE_DAVIDSON } from "../nashville/4752004.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -65,4 +66,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   AUSTIN,
   SEATTLE,
   DALLAS,
+  NASHVILLE_DAVIDSON,
 ];
