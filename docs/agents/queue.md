@@ -9,7 +9,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 
 | placeId | Place | Budget | Budget source | Checkbook | Checkbook source |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Alabama | todo | pdf/web | todo | pdf/web |
+| 01 | Alabama | done | pdf/web | todo | pdf/web |
 | 02 | Alaska | todo | pdf/web (blocked) | todo | MR |
 | 04 | Arizona | done | pdf/web | done | MR |
 | 05 | Arkansas | todo | — | todo | MR |
@@ -21,19 +21,19 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 12 | Florida | done | pdf/web | todo | pdf/web |
 | 13 | Georgia | done | pdf/web | todo | pdf/web |
 | 15 | Hawaii | done | MR | todo | — (blocked) |
-| 16 | Idaho | todo | pdf/web | todo | pdf/web |
+| 16 | Idaho | done | pdf/web | todo | pdf/web |
 | 17 | Illinois | done | MR | todo | pdf/web |
 | 18 | Indiana | done | MR | todo | pdf/web |
-| 19 | Iowa | todo | pdf/web | todo | MR |
+| 19 | Iowa | done | pdf/web | todo | MR |
 | 20 | Kansas | todo | pdf/web | todo | MR (blocked) |
-| 21 | Kentucky | todo | pdf/web | todo | MR |
-| 22 | Louisiana | todo | pdf/web | todo | pdf/web |
+| 21 | Kentucky | done | pdf/web | todo | MR |
+| 22 | Louisiana | done | pdf/web | todo | pdf/web |
 | 23 | Maine | todo | pdf/web | todo | MR (blocked) |
 | 24 | Maryland | done | MR | done | MR |
 | 25 | Massachusetts | done | MR | done | MR |
 | 26 | Michigan | done | pdf/web | todo | pdf/web |
 | 27 | Minnesota | done | pdf/web (blocked) | done | pdf/web |
-| 28 | Mississippi | todo | — | todo | pdf/web |
+| 28 | Mississippi | done | — | todo | pdf/web |
 | 29 | Missouri | todo | pdf/web | done | MR |
 | 30 | Montana | todo | — | todo | pdf/web |
 | 31 | Nebraska | done | MR | todo | pdf/web |
@@ -48,34 +48,34 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 40 | Oklahoma | todo | — | done | MR |
 | 41 | Oregon | todo | pdf/web | done | MR |
 | 42 | Pennsylvania | done | pdf/web | todo | pdf/web |
-| 44 | Rhode Island | todo | pdf/web | todo | MR |
-| 45 | South Carolina | todo | pdf/web | todo | — |
+| 44 | Rhode Island | done | pdf/web | todo | MR |
+| 45 | South Carolina | done | pdf/web | todo | — |
 | 46 | South Dakota | todo | pdf/web | done | MR |
 | 47 | Tennessee | done | pdf/web | todo | pdf/web |
 | 48 | Texas | done | pdf/web | todo | pdf/web |
-| 49 | Utah | todo | pdf/web | todo | MR (blocked) |
+| 49 | Utah | done | pdf/web | todo | MR (blocked) |
 | 50 | Vermont | todo | MR | done | MR |
 | 51 | Virginia | done | MR | todo | MR |
 | 53 | Washington | done | pdf/web | done | MR |
-| 54 | West Virginia | todo | pdf/web | todo | pdf/web |
+| 54 | West Virginia | done | pdf/web | todo | pdf/web |
 | 55 | Wisconsin | done | pdf/web | todo | MR |
 | 56 | Wyoming | todo | pdf/web | todo | MR |
-| 0137000 | Huntsville | todo | pdf/web | todo | — |
+| 0137000 | Huntsville | todo | pdf/web (blocked) | todo | — |
 | 0203000 | Anchorage | todo | pdf/web (blocked) | todo | — |
 | 0446000 | Mesa | todo | MR | done | MR |
-| 0455000 | Phoenix | todo | pdf/web | todo | MR |
+| 0455000 | Phoenix | done | pdf/web | done | MR |
 | 0477000 | Tucson | todo | — (blocked) | todo | — (blocked) |
 | 0541000 | Little Rock | todo | pdf/web | todo | — |
-| 0627000 | Fresno | todo | pdf/web | todo | — |
+| 0627000 | Fresno | done | pdf/web | todo | — |
 | 0644000 | Los Angeles | done | MR | todo | MR |
 | 0664000 | Sacramento | done | MR | todo | MR |
 | 0666000 | San Diego | done | MR | todo | MR (blocked) |
 | 0667000 | San Francisco | done | MR | todo | MR |
 | 0668000 | San Jose | todo | — (blocked) | todo | — (blocked) |
-| 0820000 | Denver | todo | pdf/web | done | MR |
+| 0820000 | Denver | done | pdf/web | done | MR |
 | 0908000 | Bridgeport | todo | pdf/web | todo | — |
 | 1077580 | Wilmington | todo | — (blocked) | todo | — (blocked) |
-| 1235000 | Jacksonville | todo | pdf/web | todo | — |
+| 1235000 | Jacksonville | done | pdf/web | todo | — |
 | 1304000 | Atlanta | todo | — (blocked) | todo | — (blocked) |
 | 1517000 | Honolulu (City and County) | done | MR | todo | — |
 | 1608830 | Boise | todo | pdf/web | todo | — |
