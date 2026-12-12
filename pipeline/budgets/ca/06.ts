@@ -20,6 +20,11 @@
 // the Governor's Budget and the Budget Act editions; only the schedule's title names the stage.
 // Column labels here are the schedule title and the column header together, as both are printed:
 // "SCHEDULE 9 AT 2026 BUDGET ACT: Estimated 2026-27 / Budget Total" (docs/budgets-requests.md).
+// A snapshot's stage comes from the edition (editionStage in ./schedules.ts), never a header.
+//
+// All-funds spending is DOF's Budget Total of state funds plus federal funds, both printed for
+// every department in Schedule 9. The May Revision data has no federal funds, so its all-funds
+// figures are the Budget Total only, on their own basis, with a note saying so.
 import type {
   BudgetCite,
   BudgetEvent,
@@ -38,6 +43,7 @@ import {
   readSchedule4,
   readSchedule8,
   readSchedule9,
+  editionStage,
   requireHeader,
   SCH4_POSITIONS,
   SCH8,
@@ -122,6 +128,7 @@ function documents(fy: number): DocumentSpec[] {
 }
 
 const KEY = {
+  allFunds: "state-and-federal-funds",
   total: "budget-total",
   general: "general-fund",
   revenue: "revenues-transfers-loans",
@@ -130,8 +137,8 @@ const KEY = {
 } as const;
 
 const BASIS = {
-  total:
-    "DOF's Budget Total (Schedule 9, Comparative Statement of Expenditures): the General Fund, special funds and selected bond funds, which Schedule 1 calls the expenditure total. Federal funds, which Schedule 9 prints in their own column, are not in it, nor are other non-governmental cost funds and reimbursements",
+  allFunds:
+    "State and federal funds: DOF's Budget Total (the General Fund, special funds and selected bond funds, which Schedule 1 calls the expenditure total) plus federal funds, both from Schedule 9, Comparative Statement of Expenditures. Other non-governmental cost funds and reimbursements are not in it",
   general:
     "General Fund expenditures (Schedule 1, General Budget Summary; Schedule 9 prints the same General Fund total)",
   revenue:
@@ -244,6 +251,13 @@ function scheduleSnapshot(
       : new RegExp(`^SCHEDULE \\d+ AT ${fy - 1} BUDGET ACT$`);
   for (const s of [s1, s4, s8, s9])
     if (!expected.test(s.title)) throw new Error(`${s.doc}: unexpected title "${s.title}"`);
+  // The stage is the edition's, read from the schedule titles; column headers never decide it.
+  const stage = editionStage(s9.title);
+  for (const s of [s1, s4, s8])
+    if (editionStage(s.title) !== stage)
+      throw new Error(`${s.doc}: another edition than ${s9.doc}`);
+  if (stage !== (edition === "gov" ? "proposed" : "adopted"))
+    throw new Error(`${s9.doc}: the ${edition} documents are the ${stage} edition`);
   requireHeader(ctx, s9.doc, new RegExp(`Estimated ${year}\\s*$`, "m"));
   requireHeader(ctx, s8.doc, new RegExp(`Estimated ${year}\\s*$`, "m"));
   requireHeader(ctx, s4.doc, /Actuals? Estimated Proposed Actuals? Estimated Proposed/);
@@ -261,13 +275,13 @@ function scheduleSnapshot(
   const col8 = (sub: string) => column(s8, est, sub);
   const exp = "Comparative Statement of Expenditures";
   const rev = "Comparative Statement of Revenues";
-  const all = { measure: "spending", scope: "all_funds", basisKey: KEY.total } as const;
+  const all = { measure: "spending", scope: "all_funds", basisKey: KEY.allFunds } as const;
   const gf = { measure: "spending", scope: "general_fund", basisKey: KEY.general } as const;
   const allRev = { measure: "revenue", scope: "all_funds", basisKey: KEY.revenue } as const;
   const gfRev = { measure: "revenue", scope: "general_fund", basisKey: KEY.general } as const;
   const t9 = (
     id: string,
-    kind: typeof all | typeof gf,
+    kind: typeof gf,
     dimension: BudgetTable["dimension"],
     title: string,
     rows: ScheduleRow[],
@@ -306,13 +320,56 @@ function scheduleSnapshot(
       columnLabel: col8(sub),
     });
 
-  // Spending by fund: the grand total row's General Fund, special funds and bond funds columns.
+  // All funds: DOF's Budget Total (state funds) plus federal funds, both printed on every row of
+  // Schedule 9. The schedule prints no sum of the two, so each all-funds figure adds them.
+  const stateAndFederal = (row: ScheduleRow, title: string): BudgetValue => ({
+    amount:
+      dollars(row.figures[SCH9.budgetTotal] as string) +
+      dollars(row.figures[SCH9.federalFunds] as string),
+    receipt: {
+      ...cite(s9, row, title, col9("Budget Total + Federal Funds")),
+      derived: {
+        method: `${stage} all-funds figure = Budget Total plus Federal Funds, both printed on this row of ${s9.title}`,
+        inputs: [
+          cite(s9, row, title, col9("Budget Total")),
+          cite(s9, row, title, col9("Federal Funds")),
+        ],
+      },
+    },
+  });
+  const allFundsTable = (
+    id: string,
+    dimension: BudgetTable["dimension"],
+    what: string,
+    rows: ScheduleRow[],
+  ): BudgetTable => {
+    const title = `${exp} (${what}, state and federal funds)`;
+    return {
+      id,
+      ...all,
+      dimension,
+      precision: THOUSANDS,
+      title,
+      total: stateAndFederal(sch9.grandTotal, title),
+      lines: rows
+        .map((row) => ({
+          ...nameOf(row.label),
+          original: row.label,
+          ...stateAndFederal(row, title),
+        }))
+        .filter((l) => l.amount !== 0),
+    };
+  };
+
+  // Spending by fund: the grand total row's General Fund, special funds, bond funds and federal
+  // funds columns, each printed.
   const byFundTitle = `${exp} (grand total by fund)`;
   const fundLines: BudgetLine[] = (
     [
       [SCH9.generalFund, "General Fund"],
       [SCH9.specialFunds, "Special Funds"],
       [SCH9.bondFunds, "Selected Bond Funds"],
+      [SCH9.federalFunds, "Federal Funds"],
     ] as const
   ).map(([c, name]) => ({
     ...normalizeLabel(name),
@@ -326,41 +383,24 @@ function scheduleSnapshot(
     dimension: "fund",
     precision: THOUSANDS,
     title: byFundTitle,
-    total: {
-      amount: dollars(sch9.grandTotal.figures[SCH9.budgetTotal] as string),
-      receipt: cite(s9, sch9.grandTotal, byFundTitle, col9("Budget Total")),
-    },
+    total: stateAndFederal(sch9.grandTotal, byFundTitle),
     lines: fundLines.filter((l) => l.amount !== 0),
   };
 
   const tables: BudgetTable[] = [
-    t9(
+    allFundsTable(
       "spending-all-funds-by-department",
-      all,
       "department",
       "department totals",
       sch9.departments,
-      SCH9.budgetTotal,
-      "Budget Total",
     ),
-    t9(
-      "spending-all-funds-by-agency",
-      all,
-      "department",
-      "agency totals",
-      sch9.agencies,
-      SCH9.budgetTotal,
-      "Budget Total",
-    ),
+    allFundsTable("spending-all-funds-by-agency", "department", "agency totals", sch9.agencies),
     byFund,
-    t9(
+    allFundsTable(
       "spending-all-funds-by-category",
-      all,
       "category",
       "grand total by category",
       sch9.categories,
-      SCH9.budgetTotal,
-      "Budget Total",
     ),
     t9(
       "spending-general-fund-by-department",
@@ -446,12 +486,14 @@ function scheduleSnapshot(
     receipt: cite(s1, row, "General Budget Summary", column(s1, year, sub)),
   });
   const first = (id: string) => tables.find((t) => t.id === id) as BudgetTable;
+  // Schedule 1's expenditure total is Schedule 9's Budget Total; refuse the edition if they differ.
+  if (
+    scheduleFigure(sch1.expenditures.figures[4] as string) !==
+    scheduleFigure(sch9.grandTotal.figures[SCH9.budgetTotal] as string)
+  )
+    throw new Error(`${s1.doc}: expenditure total differs from Schedule 9's Budget Total`);
   const totals: BudgetTotal[] = [
-    {
-      ...all,
-      basis: BASIS.total,
-      value: s1Value(sch1.expenditures, 4, "Expenditure Totals"),
-    },
+    totalOf(byFund, BASIS.allFunds),
     { ...gf, basis: BASIS.general, value: s1Value(sch1.expenditures, 1, "General Fund") },
     totalOf(first("revenue-all-funds-by-source"), BASIS.revenue),
     {
@@ -468,7 +510,6 @@ function scheduleSnapshot(
     },
     totalOf(first("positions-all-funds-by-agency"), BASIS.positions),
   ];
-  const stage = edition === "gov" ? "proposed" : "adopted";
   const snapshot: BudgetSnapshot = {
     id: `fy${fy}-${stage}`,
     fiscalYear: fy,
@@ -480,7 +521,7 @@ function scheduleSnapshot(
     tables,
     notes: [
       LABEL_NOTE(fy),
-      "Spending is DOF's Budget Total of state funds (General Fund, special funds and selected bond funds). Schedule 9 prints federal funds in a separate column; they are not added here.",
+      "All-funds spending is DOF's Budget Total of state funds (General Fund, special funds and selected bond funds) plus federal funds, both printed in Schedule 9 for every department; Schedule 9 prints no sum of the two, so each all-funds figure adds them. Other non-governmental cost funds and reimbursements are not in either.",
       'Department totals are DOF\'s "Totals" rows for each organization code ("0110-Senate"); agency totals are its "TOTALS" rows for each agency, which include statewide items such as debt service and employee compensation under General Government.',
       ...(fy >= 2027 ? [UC_NOTE] : []),
     ],
@@ -698,12 +739,13 @@ function mayRevisionSnapshot(
     id: `fy${fy}-proposed-may-revision`,
     fiscalYear: fy,
     stage: "proposed",
-    stageLabel: "May Revision to the Governor's Budget",
+    stageLabel: "May Revision",
     role: "budget_year",
     columnLabel: mayLabel(FUNDS.total),
     totals: [totalOf(allAgencies, BASIS.mrTotal), totalOf(gfAgencies, BASIS.mrGeneral)],
     tables: [allAgencies, gfAgencies, byFund],
     notes: [
+      `California's Budget Total excludes federal funds ($${(printed(SCH9.federalFunds) * THOUSANDS).toLocaleString("en-US")} in the January Governor's Budget, Schedule 9). eBudget's May Revision data gives no federal funds by agency, so the May Revision's all-funds figures are state funds only and are not on the same basis as the Governor's Budget and enacted all-funds figures, which add federal funds.`,
       "The May Revision is the Governor's revised proposal, released in May after the April tax receipts; it is a proposal, not the enacted budget.",
       "DOF publishes no summary schedules with the May Revision. Each figure is eBudget's January (Governor's Budget) figure for the agency plus the May Revision's change, the sum eBudget's May Revision Budget Detail page shows; the January figures equal the Governor's Budget Schedule 9 totals for every fund.",
       "Only spending by agency and by fund is recorded for the May Revision: eBudget gives no revenue detail by source for it, and its January position counts by agency do not equal Schedule 4's, so positions are not recorded either.",
@@ -767,12 +809,13 @@ const censusDifferences: string[] = [];
 
 function noteCensusDifferences(sch9: Schedule9): void {
   const federal = dollars(sch9.grandTotal.figures[SCH9.federalFunds] as string);
+  const state = dollars(sch9.grandTotal.figures[SCH9.budgetTotal] as string);
   censusDifferences.length = 0;
   censusDifferences.push(
-    `Federal funds: the Budget Total counts state funds only. Schedule 9 at the ${CENSUS_YEAR - 1} Budget Act prints federal funds of $${federal.toLocaleString("en-US")} for ${label(CENSUS_YEAR)} in a separate column; Census general expenditure includes spending paid for with federal money (Medi-Cal, school and transportation aid).`,
-    "Other non-governmental cost funds (such as University of California and California State University revenues outside state funds) and reimbursements are outside the Budget Total; Census counts the universities' spending.",
+    `Both count federal money: the budget figure is DOF's Budget Total of state funds ($${state.toLocaleString("en-US")}) plus the federal funds Schedule 9 at the ${CENSUS_YEAR - 1} Budget Act prints beside it ($${federal.toLocaleString("en-US")}).`,
+    "Other non-governmental cost funds (such as University of California and California State University revenues outside state funds) and reimbursements are outside the budget figure; Census counts the universities' spending.",
     "Plan versus spending: the Budget Act figure is the plan when the budget was enacted in June 2023; Census counts what was spent in fiscal 2024, after later amendments to the budget.",
-    "Bond funds: only selected bond funds are in the Budget Total; Census counts capital outlay from every source. Unemployment insurance and other insurance trust spending is outside Census general expenditure.",
+    "Bond funds: only selected bond funds are in the budget figure; Census counts capital outlay from every source. Unemployment insurance and other insurance trust spending is outside Census general expenditure.",
   );
 }
 

@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import {
+  editionStage,
   readSchedule1,
   readSchedule4,
   readSchedule8,
@@ -221,6 +222,14 @@ describe("Schedule 4 and Schedule 1 readers", () => {
       "Legislative 1/",
     ]);
     expect(s.grandTotal.figures[2]).toBe("18.1");
+  });
+
+  it("takes the stage from the edition in the title, and refuses any other title", () => {
+    expect(editionStage("SCHEDULE 9 AT 2026-27 GOVERNOR'S BUDGET")).toBe("proposed");
+    expect(editionStage("SCHEDULE 9 AT 2026 BUDGET ACT")).toBe("adopted");
+    expect(editionStage("SCHEDULE 4 AT 2021 BUDGET ACT")).not.toBe("proposed");
+    expect(() => editionStage("SCHEDULE 9 AT 2026-27 MAY REVISION")).toThrow(/not a Governor/);
+    expect(() => editionStage("Estimated 2026-27")).toThrow(/not a Governor/);
   });
 
   it("reads one year's revenues and expenditures from Schedule 1, and the schedule's title", () => {

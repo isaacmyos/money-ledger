@@ -445,6 +445,17 @@ export function scheduleTitle(ctx: PlaceContext, doc: string): string {
     .replace(/ \d\/$/, "");
 }
 
+/**
+ * The stage a schedule's edition is, from its title: "AT 2026-27 GOVERNOR'S BUDGET" is the
+ * proposal, "AT 2026 BUDGET ACT" the enacted budget. Column headers ("Estimated 2026-27") are the
+ * same in both editions and never decide the stage.
+ */
+export function editionStage(title: string): "proposed" | "adopted" {
+  if (/^SCHEDULE \d+[A-Z]? AT (19|20)\d{2}-\d{2} GOVERNOR'S BUDGET$/.test(title)) return "proposed";
+  if (/^SCHEDULE \d+[A-Z]? AT (19|20)\d{2} BUDGET ACT$/.test(title)) return "adopted";
+  throw new Error(`not a Governor's Budget or Budget Act schedule: "${title}"`);
+}
+
 /** Throws unless page 1 of the schedule prints `header` (a column header the place file relies on). */
 export function requireHeader(ctx: PlaceContext, doc: string, header: RegExp): void {
   if (!header.test(ctx.pageText(doc, 1).replace(/[ \t]+/g, " ")))

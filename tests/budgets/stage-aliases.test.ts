@@ -89,6 +89,51 @@ describe("stage-label aliases", () => {
     expect(aliasStage("Reappropriations Recommended 2026-27")).toBeNull();
   });
 
+  it("read California's schedule columns by the edition in their title, never by the header", () => {
+    const enacted = "SCHEDULE 9 AT 2026 BUDGET ACT: Estimated 2026-27 / Budget Total";
+    const governor = "SCHEDULE 9 AT 2026-27 GOVERNOR'S BUDGET: Estimated 2026-27 / Budget Total";
+    expect(aliasStage(governor)).toBe("proposed");
+    expect(aliasStage(enacted)).toBe("adopted");
+    expect(aliasStage("SCHEDULE 4 AT 2026 BUDGET ACT: Proposed 2026-27* / Positions")).toBe(
+      "adopted",
+    );
+    expect(aliasStage("SCHEDULE 9 AT 2026 BUDGET ACT: Estimated 2026-27 / Federal Funds")).toBe(
+      "adopted",
+    );
+    expect(stageProblems("proposed", governor)).toEqual([]);
+    expect(stageProblems("adopted", enacted)).toEqual([]);
+    // The header alone, the same in both editions, names no stage and stays refused.
+    expect(aliasStage("Estimated 2026-27")).toBeNull();
+    expect(stageProblems("adopted", "Estimated 2026-27").join("\n")).toMatch(
+      /not a proposed or adopted budget/,
+    );
+    expect(aliasStage("SCHEDULE 9 AT 2026 BUDGET ACT: Actual 2024-25 / Budget Total")).toBeNull();
+  });
+
+  it("never read an enacted California edition as proposed", () => {
+    for (const column of [
+      "SCHEDULE 9 AT 2026 BUDGET ACT: Estimated 2026-27 / Budget Total",
+      "SCHEDULE 8 AT 2026 BUDGET ACT: Estimated 2026-27 / General Fund",
+      "SCHEDULE 4 AT 2026 BUDGET ACT: Proposed 2026-27* / Positions",
+      "SCHEDULE 1 AT 2026 BUDGET ACT: 2026-27 / Expenditure Totals",
+    ]) {
+      expect(aliasStage(column)).toBe("adopted");
+      expect(stageProblems("proposed", column).join("\n")).toMatch(
+        /does not name the proposed stage/,
+      );
+    }
+  });
+
+  it("read California's May Revision as proposed, and only the May Revision", () => {
+    expect(aliasStage("May Revision Total State Fund*")).toBe("proposed");
+    expect(aliasStage("May Revision Total General Fund*")).toBe("proposed");
+    expect(stageProblems("proposed", "May Revision Total State Fund*")).toEqual([]);
+    expect(stageProblems("adopted", "May Revision Total State Fund*").join("\n")).toMatch(
+      /does not name the adopted stage/,
+    );
+    expect(aliasStage("Revised Budget 2026-27")).toBeNull();
+  });
+
   it("name only their own stage", () => {
     expect(stageProblems("adopted", "Governor's Rec 2026").join("\n")).toMatch(
       /is not a adopted column/,

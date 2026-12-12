@@ -76,6 +76,8 @@ Asked:
 
 After approval: add the aliases to `lib/stage-aliases.ts`, register `CALIFORNIA` from `../ca/06.ts` in `places/index.ts`, and run `npx tsx pipeline/budgets/run.ts --place 06`. The Census cross-check (FY 2024) is the 2023 Budget Act's Budget Total, $310,803,865,000, against Census general expenditure of $518,966,193,000, a ratio of 0.599; the differences list the federal funds Schedule 9 prints outside the Budget Total ($143,881,708,000).
 
+**RESOLVED 2026-12-12.** The lead approved (1) to (4). The three aliases are in `pipeline/budgets/lib/stage-aliases.ts`, with tests in `tests/budgets/stage-aliases.test.ts` (including that a Budget Act column can't be read as proposed); the place file takes each snapshot's stage from the schedule edition (`editionStage`), never from a header, and labels the May Revision "May Revision". At the lead's request, all-funds spending now adds Schedule 9's federal funds column to DOF's Budget Total, for every department, agency, category and the grand total (federal funds also appear as a fund); the FY 2024 Census ratio is 0.876. The May Revision data has no federal funds, so its all-funds figures stay on the state-funds basis with a visible note giving the excluded January federal funds. California is registered and its data generated: six cycles, 70 checks each, all passing.
+
 5. **For information:** eBudget's pages are a JavaScript app, but its PDFs and its JSON data (`/api/<budget|publication>/<p|m|e>/<year>/...`) answer curl from the workspace; nothing needed Chrome. The Budget Summary's "Summary Charts" are images, so they are not read.
 
 ## Connecticut (09), 2026-12-12
