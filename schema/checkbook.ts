@@ -10,6 +10,9 @@ import { ValidationError } from "./validate.ts";
 
 export const CHECKBOOK_SCHEMA_VERSION = 1;
 
+/** Widest allowed `coverage.censusRatioBand` (max minus min): a wider band says nothing. */
+export const CENSUS_BAND_MAX_WIDTH = 0.5;
+
 /**
  * The shared "what they bought" categories, modeled on the Minnesota site's spending categories.
  * Every state maps its own object or expense codes onto these, and keeps its own category beside.
@@ -283,6 +286,21 @@ export const checkbookFileSchema = z
       lastYear: fiscalYear,
       latestCompleteYear: fiscalYear,
       missingYears: z.array(missingYear),
+      /** What the checkbook includes and what it leaves out, in plain English: shown on the site
+       *  beside the figures. Neutral words; every item comes from the state's own documentation. */
+      scope: z.strictObject({
+        includes: z.array(z.string().min(1)).min(1),
+        excludes: z.array(z.string().min(1)).min(1),
+      }),
+      /** The checkbook-to-Census ratio this file expects every year, and why. The shared test checks
+       *  every census_ratio year against it and refuses a band wider than CENSUS_BAND_MAX_WIDTH. */
+      censusRatioBand: z.strictObject({
+        min: z.number().positive(),
+        max: z.number().positive(),
+        /** Why the checkbook sits in this band (what Census counts that it does not, and the
+         *  reverse); the same reasoning as the notes of the file's census_ratio checks. */
+        justification: z.string().min(1),
+      }),
     }),
     years: z.array(checkbookYear).min(1),
     redactionLog: z.strictObject({
@@ -300,6 +318,8 @@ export const checkbookFileSchema = z
     for (const y of years)
       if (!logged.has(y))
         ctx.addIssue({ code: "custom", message: `redaction log lacks fiscal year ${y}` });
+    if (f.coverage.censusRatioBand.min >= f.coverage.censusRatioBand.max)
+      ctx.addIssue({ code: "custom", message: "censusRatioBand: min must be below max" });
     if (f.reconciliation.some((r) => r.status === "fail"))
       ctx.addIssue({ code: "custom", message: "a reconciliation check failed" });
   });

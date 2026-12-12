@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  CENSUS_BAND_MAX_WIDTH,
   CHECKBOOK_CATEGORIES,
   INDIVIDUALS_LABEL,
   validateCheckbookFile,
@@ -16,9 +17,18 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data", "checkbooks");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
-const files: CheckbookFile[] = readdirSync(DIR)
+// A file that fails validation (for example one still being written by another agent) fails its
+// own "validates" test below instead of stopping every other file's tests.
+const loaded = readdirSync(DIR)
   .filter((f) => /^(\d{2}|\d{7})\.json$/.test(f))
-  .map((f) => validateCheckbookFile(read(join(DIR, f)), f));
+  .map((f) => {
+    try {
+      return { name: f, file: validateCheckbookFile(read(join(DIR, f)), f), error: null };
+    } catch (e) {
+      return { name: f, file: null, error: e as Error };
+    }
+  });
+const files: CheckbookFile[] = loaded.flatMap((l) => (l.file ? [l.file] : []));
 const sourcesByFile = new Map(
   readdirSync(join(ROOT, "data", "sources"))
     .filter((f) => f.endsWith(".json"))
@@ -42,11 +52,14 @@ function testFileFor(f: CheckbookFile): string {
 // Census general expenditure for cities is published to fiscal 2023, so a city whose checkbook
 // starts in 2022 can have only two comparable years; states have Census through the latest year.
 const MIN_CENSUS_YEARS = { state: 5, city: 2 } as const;
-// A city's payroll is paid outside its checkbook (and its utilities and pensions are not Census
-// "general" expenditure), so its ratio sits lower than a state's; the upper bound is the same.
-const CENSUS_RATIO_LOW = { state: 0.85, city: 0.5 } as const;
+// Each file declares the Census ratio it expects (coverage.censusRatioBand) and why; a checkbook
+// that leaves out payroll or whole agencies sits lower than a full one, and says so there.
 
 describe("checkbook files", () => {
+  it.each(loaded.map((l) => [l.name, l.error] as const))("%s validates", (_name, error) => {
+    if (error) throw error;
+  });
+
   it("exist for the pilot states, each with its own test file (a city's named for its code)", () => {
     expect(files.map((f) => f.state)).toEqual(expect.arrayContaining(["CT", "MN"]));
     for (const f of files)
@@ -106,14 +119,23 @@ describe("checkbook files", () => {
         expect(checks.every((c) => c.status === "pass")).toBe(true);
       });
 
-      it("compares every complete year that Census covers, with no unexplained gap", () => {
+      it("declares what it includes and excludes, and a justified, narrow Census ratio band", () => {
+        const { scope, censusRatioBand: band } = file.coverage;
+        expect(scope.includes.length).toBeGreaterThan(0);
+        expect(scope.excludes.length).toBeGreaterThan(0);
+        expect(band.justification.trim().length, "band justification").toBeGreaterThanOrEqual(40);
+        expect(band.max - band.min, "band width").toBeLessThanOrEqual(CENSUS_BAND_MAX_WIDTH + 1e-9);
+      });
+
+      it("compares every complete year that Census covers, inside its declared band", () => {
         const census = file.reconciliation.filter((r) => r.check === "census_ratio");
         const kind = isCity(file) ? "city" : "state";
+        const { min, max } = file.coverage.censusRatioBand;
         expect(census.length).toBeGreaterThanOrEqual(MIN_CENSUS_YEARS[kind]);
         for (const c of census) {
           expect(c.status).toBe("explained");
-          expect(c.ratio).toBeGreaterThan(CENSUS_RATIO_LOW[kind]);
-          expect(c.ratio).toBeLessThan(1.5);
+          expect(c.ratio, `FY${c.fiscalYear} ratio`).toBeGreaterThanOrEqual(min);
+          expect(c.ratio, `FY${c.fiscalYear} ratio`).toBeLessThanOrEqual(max);
         }
       });
 

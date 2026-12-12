@@ -9,7 +9,26 @@
     "firstYear": 2008,
     "lastYear": 2026,
     "latestCompleteYear": 2026,
-    "missingYears": []
+    "missingYears": [],
+    "scope": {
+      "includes": [
+        "Each payee's total for the year from each executive agency, in the Department of Budget and Management's State of Maryland Payments Data, only for payees paid $25,000 or more in the fiscal year.",
+        "State aid to the bodies listed below as not in the data, and their capital projects paid by the state.",
+        "Medicaid, paid by the health department to managed care organizations, hospitals and other providers.",
+        "Debt principal, the state's contributions to the State Retirement and Pension System, and payments between state agencies."
+      ],
+      "excludes": [
+        "Every payee paid less than $25,000 in a fiscal year.",
+        "State payroll, which is paid outside the data.",
+        "The University System of Maryland, Morgan State University, St. Mary's College of Maryland, the Judiciary and the Legislature, which pay from their own systems.",
+        "Pension checks to retirees, which the retirement system pays from its own trust fund."
+      ]
+    },
+    "censusRatioBand": {
+      "min": 0.55,
+      "max": 0.9,
+      "justification": "This checkbook is narrower than most: it leaves out the University System of Maryland, Morgan State University, St. Mary's College, the Judiciary and the Legislature (which Census counts; the universities alone spend several billion dollars a year), state payroll, and every payee paid less than $25,000 in a year. It includes debt principal, the state's pension contributions and payments between state agencies, which Census general expenditure leaves out. Observed FY2012-FY2024: 0.66-0.74. This is the band set in pipeline/checkbooks/md/run.ts."
+    }
   },
   "years": [
     {

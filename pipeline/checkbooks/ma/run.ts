@@ -202,6 +202,26 @@ async function main(): Promise<void> {
       lastYear: MA.lastYear,
       latestCompleteYear: MA.lastYear,
       missingYears: [],
+      scope: {
+        includes: [
+          "Spending lines in the Comptroller's CTHRU Statewide Spending dataset, summed by budget fiscal year, including the closing periods.",
+          "Payroll, recorded as department summary lines (never by employee).",
+          "Summary trust payments of the University of Massachusetts, the state universities, the community colleges and the Group Insurance Commission, and unemployment benefits, shown as not itemized.",
+          "Pension benefits (recorded as monthly summary lines), debt principal, lottery prizes and money moved between state accounts.",
+          "Spending from campus accounts ('Cash with campus') from FY2015, growing to about $3 billion a year by FY2025.",
+        ],
+        excludes: [
+          "Cash assistance paid by the Department of Transitional Assistance (TAFDC, EAEDC, state supplement), which does not appear in CTHRU's lines.",
+          "Spending the MBTA and other authorities record in their own books: only the state's payments to them are in CTHRU.",
+          "Names of people: payments to them are counted together as payments to individuals.",
+        ],
+      },
+      censusRatioBand: {
+        min: 0.95,
+        max: 1.45,
+        justification:
+          "CTHRU includes payroll, as Census does, but also pension benefits (about $7 billion a year by FY2025), unemployment trust payments, debt principal, lottery prizes and money moved between state accounts, which Census general expenditure leaves out; Census counts spending that the MBTA and other authorities record in their own books. Observed FY2012-FY2024: 0.99-1.30, plus FY2021 at 1.42 (unemployment benefit lines of $22.0 billion with the pandemic programs, against $3.8 billion in FY2019). The run's own band in pipeline/checkbooks/ma/run.ts is 0.9-1.4 with FY2021 an explained year; this band is moved up to 0.95-1.45 so that FY2021 sits inside it.",
+      },
     },
     years,
     redactionLog: { rules: PRIVACY_RULES, years: redactions },

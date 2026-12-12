@@ -291,6 +291,25 @@ async function main(): Promise<void> {
       lastYear: MN.lastYear,
       latestCompleteYear: MN.lastYear,
       missingYears: [],
+      scope: {
+        includes: [
+          "Payments in Minnesota Management and Budget's Open Checkbook (State Payments), as exported on 2026-12-02 and published by the Minnesota Money Ledger.",
+          "Agency sub-system payments, Medicaid claims (MMIS) and pension benefits (PERA, MSRS, TRA), each recorded as one line, shown as not itemized.",
+          "Debt principal, loans and money moved between state funds.",
+        ],
+        excludes: [
+          "State payroll, which is paid outside the checkbook.",
+          "Monthly totals, which the export does not have.",
+          "Categories and payees for FY2015 to FY2018 (totals and agencies only).",
+          "Names of payees MMB masks as not public data and payees the Minnesota site judged to be private individuals: they are counted together as payments to individuals.",
+        ],
+      },
+      censusRatioBand: {
+        min: 0.9,
+        max: 1.3,
+        justification:
+          "Census general expenditure counts state payroll (paid outside the checkbook), and leaves out pension benefits (PERA, MSRS and TRA payments, over $4 billion a year in this checkbook), debt principal, loans and money moved between state funds, which the checkbook includes. Observed FY2015-FY2024: 1.04-1.12. This is the band set in pipeline/checkbooks/mn/run.ts.",
+      },
     },
     years,
     redactionLog: { rules: PRIVACY_RULES, years: redactions },

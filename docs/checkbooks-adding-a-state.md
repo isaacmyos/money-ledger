@@ -77,6 +77,11 @@ Then look at the redaction log: a year with no `person_like_name` or no `state_f
 
 Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: for each year, `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`; then `ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, fips), band)`, and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data; then `writeOutputs`.
 
+Declare coverage in the file (required; the schema refuses a file without it). In `coverage`, next to the years:
+
+- `scope.includes` and `scope.excludes`: plain-English lists, shown on the site, of what the checkbook holds and what it leaves out (payroll, agencies or universities that pay from their own systems, a payee-size threshold such as Maryland's $25,000, years the source does not publish, bulk lines). Take every item from the source's own documentation or your notes; do not guess.
+- `censusRatioBand`: `{ min, max, justification }`, the checkbook-to-Census ratio you expect every year. The shared test checks each year's `census_ratio` against it, fails when `max - min` is over 0.5, and fails when the justification is missing or under 40 characters. A full checkbook sits near 0.9-1.4; a partial one (no payroll, no university system, a payee threshold) sits lower, and that is fine if the band says so and the justification says why. Do not widen the band to make a year pass; a year outside it needs its cause found.
+
 Setting the band:
 
 1. Write the explanation first: what the comparator counts that the checkbook doesn't (payroll, units with their own books), and the reverse (pension benefits, debt principal, loans, transfers, trust funds).
@@ -96,7 +101,7 @@ Add `tests/checkbooks/<st>.test.ts` (`ct.test.ts` and `mn.test.ts` are the model
 - [ ] The independent total: `source_total` passes every year (or, without one, a published total for at least three years).
 - [ ] Raw recompute, skipped when `data/raw/checkbooks/<st>/` is absent: re-read the cached files with your own small summing code (not the pipeline's) and match each year's total; check cached files against the manifest's sha256.
 
-The shared tests then cover the file automatically (`data.test.ts`: schema, sources, no person-like names in payee rows, redaction log every year, sums, Census ratios, unmapped share; `schema.test.ts`; `privacy.test.ts`; `person.test.ts`). If the state uses a new name pattern for people, add cases to `person.test.ts` through the lead.
+The shared tests then cover the file automatically (`data.test.ts`: schema, sources, coverage declaration, no person-like names in payee rows, redaction log every year, sums, Census ratios against the declared band, unmapped share; `schema.test.ts`; `privacy.test.ts`; `person.test.ts`). If the state uses a new name pattern for people, add cases to `person.test.ts` through the lead.
 
 ### 9. Check and commit
 
@@ -121,6 +126,7 @@ git diff --cached --stat   # nothing outside the list above; no data/raw/
 - [ ] Categories: rules ordered, grant accounts split by program and payee type, unmapped ≤ 0.1% every year, 30 largest codes checked by hand.
 - [ ] Privacy: redaction labels, bulk labels, entity types, `cleanName`; `--review` names checked and reviewed lists filled; redaction log plausible every year.
 - [ ] No payee name other than listed organizations in any committed file.
+- [ ] `coverage.scope` (includes and excludes) and `coverage.censusRatioBand` (at most 0.5 wide, with its justification) declared, from the state's own documentation.
 - [ ] Reconciliation: all sums pass; `source_total` passes; Census band written with its explanation; state ledger or ACFR compared where published; no failed checks.
 - [ ] Receipts: every section of every year has a source id and a reproducing query or file selection; sources validate.
 - [ ] `tests/checkbooks/<st>.test.ts` with coverage, 15+ category cases, the independent total and the raw recompute.

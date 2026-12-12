@@ -38,7 +38,26 @@
         "fiscalYear": 2021,
         "reason": "Only contract payments are published for this year, rolled up by vendor and contract number. The Payments dataset (s4vu-giwb) holds no direct vouchers (debt service, pension contributions, utilities, settlements, refunds) dated before 2022, about half of what the City paid in 2022-2025, so a total for this year would not be comparable."
       }
-    ]
+    ],
+    "scope": {
+      "includes": [
+        "Payments in the City's Payments dataset, by the year of the check date (the City's fiscal year is the calendar year), from 2022: contract payments and direct vouchers.",
+        "Direct vouchers: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases.",
+        "Payroll deductions the City forwards (deferred compensation, credit unions, union dues) and its contributions to the four City pension funds.",
+        "The airports and the water and sewer enterprise funds."
+      ],
+      "excludes": [
+        "City payroll, which is paid outside the Payments dataset.",
+        "2015 to 2021: the dataset holds no direct vouchers before 2022, about half of what the City paid in 2022-2025, so a total for those years would not be comparable.",
+        "A department for direct vouchers, which the dataset does not record.",
+        "Names of people paid refunds, settlements and reimbursements: they are counted only as payments to individuals."
+      ]
+    },
+    "censusRatioBand": {
+      "min": 0.5,
+      "max": 0.9,
+      "justification": "Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes. Observed 2022-2023: 0.65-0.67. This is the band set in pipeline/checkbooks/chicago/run.ts."
+    }
   },
   "years": [
     {

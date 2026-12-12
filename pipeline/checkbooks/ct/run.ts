@@ -195,6 +195,26 @@ async function main(): Promise<void> {
       lastYear: CT.lastYear,
       latestCompleteYear: CT.lastYear,
       missingYears: CT_MISSING_YEARS,
+      scope: {
+        includes: [
+          "Payments in the Comptroller's Open Expenditures ledger from FY2020, summed by fiscal year; canceled payments are left out.",
+          "Medicaid claims, recorded as payments from the Department of Social Services to itself (about $9 billion a year), not by provider.",
+          "Pension payments, recorded as one payment a month to the Teachers' Retirement Board and the Comptroller's retirement payroll, not by retiree.",
+          "Debt principal, loans and transfers between state accounts.",
+        ],
+        excludes: [
+          "State payroll, which is paid outside the checkbook.",
+          "Spending that UConn and other units record in their own books.",
+          "FY2015 to FY2019, which the Comptroller does not publish as payment records.",
+          "Names of people and of payees the Comptroller withholds: they are counted together as payments to individuals.",
+        ],
+      },
+      censusRatioBand: {
+        min: 0.9,
+        max: 1.4,
+        justification:
+          "Census general expenditure counts state payroll (paid outside the checkbook) and spending UConn and other units record in their own books, and leaves out pension benefits (about $2.5 billion a year in this checkbook), debt principal, loans and money moved between state accounts and trust funds, which the checkbook includes. Observed FY2020-FY2024: 1.06-1.22. This is the band set in pipeline/checkbooks/ct/run.ts.",
+      },
     },
     years,
     redactionLog: { rules: PRIVACY_RULES, years: redactions },
