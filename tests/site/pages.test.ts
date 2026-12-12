@@ -239,6 +239,27 @@ describe("inflation", () => {
     expect(html).toContain("BLS 2026 · prices");
   });
 
+  it("headline changes are after inflation, like the chart, with actual dollars on tap (review I1)", () => {
+    // Minnesota's state government, per resident: $10,476.89 in fiscal 2024 against $9,726.88 in
+    // fiscal 2023, which is $10,047.72 in fiscal 2024 dollars (the chart's table): +4.3%, not +7.7%.
+    const answer = text(
+      page("mn").split('<header class="answer">')[1]?.split("</header>")[0] ?? "",
+    ).replace(/\u00a0/g, " ");
+    expect(answer).toContain("4.3% more than fiscal 2023, after inflation");
+    expect(answer).toContain(
+      "In actual dollars, 7.7% more than fiscal 2023: $9,726.88 then, $10,476.89 now.",
+    );
+    expect(answer).toContain("the earlier figure is $10,048 in fiscal 2024 dollars");
+  });
+
+  it("every change on every page says whether it is after or before inflation", () => {
+    for (const p of pages) {
+      for (const m of p.html.matchAll(/<p class="compare">([\s\S]*?)<\/p>/g)) {
+        expect(text(m[1] ?? ""), `/${p.path}/`).toMatch(/(after|before) inflation/);
+      }
+    }
+  });
+
   it("say which month BLS never published when a year shown includes it", () => {
     expect(text(page("federal"))).toContain("published no price index for October 2025");
   });

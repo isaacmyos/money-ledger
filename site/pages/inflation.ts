@@ -5,7 +5,7 @@ import { fiscalYearIndex, type FiscalYearShape } from "../../pipeline/prices/sch
 import type { Amount } from "../../schema/types.ts";
 import { dollarsToggle } from "../ui/components/dollars-toggle.ts";
 import { trendChart, type TrendPoint } from "../ui/components/trend-chart.ts";
-import { date, fiscalYear } from "../ui/format.ts";
+import { compare, date, fiscalYear, money, type Comparison } from "../ui/format.ts";
 import type { HeadingLevel } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
 import { sourceChip } from "./receipts.ts";
@@ -136,4 +136,106 @@ export function trendPair(data: SiteData, p: TrendPairProps): string {
     adjustedLabel: `In ${d.label}`,
     note: d.chip,
   });
+}
+
+export interface Dated {
+  year: number;
+  amount: number;
+}
+
+/**
+ * A change from one fiscal year to the next on the same basis as the charts: the earlier amount in
+ * the later year's dollars. "4.3% more than fiscal 2023, after inflation", with the change in
+ * actual dollars on tap. Without prices for both years it compares actual dollars and says so.
+ */
+export function realChange(
+  data: SiteData,
+  fy: FiscalYearShape,
+  now: Dated,
+  before: Dated,
+  baselineLabel: string,
+): Comparison | null {
+  const nominal = compare(now.amount, before.amount, baselineLabel);
+  const d = deflator(data, fy, now.year);
+  const adjusted = d?.adjust({ kind: "value", amount: before.amount }, before.year);
+  if (d === null || adjusted?.kind !== "value") {
+    return nominal === null ? null : { ...nominal, text: `${nominal.text}, before inflation` };
+  }
+  return withDetail(compare(now.amount, adjusted.amount, baselineLabel), nominal, {
+    baselineLabel,
+    now: now.amount,
+    before: before.amount,
+    adjusted: adjusted.amount,
+    dollars: d.label,
+  });
+}
+
+/**
+ * The same for part of a year, such as the first two months of a federal fiscal year against the
+ * same months a year earlier: prices are the average CPI-U over the months both years have.
+ */
+export function realChangeOverMonths(
+  data: SiteData,
+  months: readonly { now: string; before: string }[],
+  now: number,
+  before: number,
+  baselineLabel: string,
+): Comparison | null {
+  const nominal = compare(now, before, baselineLabel);
+  const byMonth = new Map((data.cpi?.months ?? []).map((m) => [m.month, m.value]));
+  const pairs = months.flatMap((m) => {
+    const a = byMonth.get(m.now);
+    const b = byMonth.get(m.before);
+    return typeof a === "number" && typeof b === "number" ? [[a, b] as const] : [];
+  });
+  if (pairs.length === 0) {
+    return nominal === null ? null : { ...nominal, text: `${nominal.text}, before inflation` };
+  }
+  const ratio = pairs.reduce((s, [a]) => s + a, 0) / pairs.reduce((s, [, b]) => s + b, 0);
+  const adjusted = before * ratio;
+  const partial =
+    pairs.length < months.length
+      ? " BLS didn't publish a price index for every one of these months, so prices compare only the months it published in both years."
+      : "";
+  return withDetail(compare(now, adjusted, baselineLabel), nominal, {
+    baselineLabel,
+    now,
+    before,
+    adjusted,
+    dollars: "this year's prices for the same months",
+    after: partial,
+  });
+}
+
+function withDetail(
+  real: Comparison | null,
+  nominal: Comparison | null,
+  p: {
+    baselineLabel: string;
+    now: number;
+    before: number;
+    adjusted: number;
+    dollars: string;
+    after?: string;
+  },
+): Comparison | null {
+  if (real === null) return null;
+  const exact = (n: number) => money(n, { style: "exact" });
+  const actual =
+    nominal === null
+      ? "In actual dollars"
+      : `In actual dollars, ${nominal.text.charAt(0).toLowerCase()}${nominal.text.slice(1)}`;
+  return {
+    ...real,
+    text: `${real.text}, after inflation`,
+    detail: {
+      label: `Change from ${p.baselineLabel}`,
+      text: `${actual}: ${exact(p.before)} then, ${exact(p.now)} now. Adjusted for inflation, the earlier figure is ${exact(wholeAbove(p.adjusted))} in ${p.dollars}.${p.after ?? ""}`,
+    },
+  };
+}
+
+/** An inflation-adjusted amount to the dollar: cents on an estimate that large are false precision. */
+export function wholeAbove(n: number, threshold = 1000): number {
+  return Math.abs(n) >= threshold ? Math.round(n) : n;
 }

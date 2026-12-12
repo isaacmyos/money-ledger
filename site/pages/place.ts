@@ -25,12 +25,12 @@ import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
 import {
-  compare,
   fiscalYear,
   money,
   percent,
   show,
   showPerPerson,
+  type Comparison,
   type Display,
 } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
@@ -54,7 +54,7 @@ import {
   SERVICE_LABELS,
   SPENDING_LABELS,
 } from "./labels.ts";
-import { trendPair } from "./inflation.ts";
+import { realChange, trendPair } from "./inflation.ts";
 import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 
@@ -221,12 +221,21 @@ function perResidentValue(
   return value(perResident(c.file, record.fiscalYear, pick(record)));
 }
 
+/** The change from the year before, after inflation, as the charts show it (inflation.ts). */
 function changeFrom(
+  c: Context,
   current: number | null,
   previous: number | null,
   label: string,
-): ReturnType<typeof compare> {
-  return current === null || previous === null ? null : compare(current, previous, label);
+): Comparison | null {
+  if (current === null || previous === null || c.previous === undefined) return null;
+  return realChange(
+    c.data,
+    c.file.place.fiscalYear,
+    { year: c.latest.fiscalYear, amount: current },
+    { year: c.previous.fiscalYear, amount: previous },
+    label,
+  );
 }
 
 function scopeNote(c: Context): string {
@@ -297,7 +306,7 @@ function firstScreen(c: Context): string {
     display: showPerPerson(total, population(c.file, c.latest.fiscalYear)),
     label: `Spending per resident, ${c.fy}`,
     unit: "spent per resident",
-    comparison: changeFrom(perNow, perBefore, prevLabel),
+    comparison: changeFrom(c, perNow, perBefore, prevLabel),
     stamp,
     whyHref: "/methods/#missing",
   });
@@ -361,7 +370,7 @@ function totalsCard(c: Context, kind: "spending" | "revenue"): string {
       {
         label: `Total, ${c.fy}`,
         display: show(now),
-        comparison: changeFrom(value(now), before, prevLabel),
+        comparison: changeFrom(c, value(now), before, prevLabel),
         exactLabel: `${title}, ${c.fy}`,
       },
       {
@@ -393,7 +402,7 @@ function trend(c: Context): string {
   return section({
     id: "trend",
     title: "How it has changed",
-    intro: `Fiscal ${first} to ${c.latest.fiscalYear}. Charts are adjusted for inflation; the cards show each year's actual dollars.`,
+    intro: `Fiscal ${first} to ${c.latest.fiscalYear}. Charts and changes are adjusted for inflation; the cards' totals are each year's actual dollars, and the change in actual dollars is a tap away.`,
     body: `<div class="cards">${totalsCard(c, "spending")}${totalsCard(c, "revenue")}</div>${columns(chart("spending"), chart("revenue"))}`,
   });
 }
@@ -417,7 +426,7 @@ function debt(c: Context): string {
       {
         label: `End of ${c.fy}`,
         display: show(now),
-        comparison: changeFrom(value(now), before, `the end of ${prevLabel}`),
+        comparison: changeFrom(c, value(now), before, `the end of ${prevLabel}`),
         exactLabel: `Debt outstanding, end of ${c.fy}`,
       },
       {

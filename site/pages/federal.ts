@@ -11,13 +11,13 @@ import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
-import { compare, date, fiscalYear, money, show, type Display } from "../ui/format.ts";
+import { date, fiscalYear, money, show, type Display } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { buckets } from "./buckets.ts";
 import { federalFile, readerNotes, series, states, value, type SiteData } from "./data.ts";
 import { FEDERAL_FUNCTION_LABELS, FEDERAL_RECEIPT_LABELS, sentenceCase } from "./labels.ts";
-import { trendPair } from "./inflation.ts";
+import { realChange, realChangeOverMonths, trendPair } from "./inflation.ts";
 import { term } from "./place.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
 
@@ -39,6 +39,10 @@ const MONTHS = [
 ];
 
 const valueDisplay = (n: number): Display => show({ kind: "value", amount: n });
+
+/** "2026-10" for October of federal fiscal 2027, which starts in October 2026. */
+const calendarMonth = (fiscalYear: number, month: number): string =>
+  `${month >= FY.startMonth ? fiscalYear - 1 : fiscalYear}-${String(month).padStart(2, "0")}`;
 
 /** Treasury's function lines, with the negative ones (money flowing back) apart. */
 function outlayParts(
@@ -103,7 +107,13 @@ function firstScreen(
     comparison:
       out === null || before === null || previous === undefined
         ? null
-        : compare(out, before, fy(previous.fiscalYear)),
+        : realChange(
+            data,
+            FY,
+            { year: latest.fiscalYear, amount: out },
+            { year: previous.fiscalYear, amount: before },
+            fy(previous.fiscalYear),
+          ),
     stamp: `${chips(chip(data, latest, "spending.total", `Net outlays, ${label}`, "outlays"), chip(data, latest, "revenue.total", `Receipts, ${label}`, "receipts"))}${dataStamp({ through: fy(latest.fiscalYear), updated: data.updated, href: "/corrections/" })}`,
   });
   const note = `<div class="switch"><p class="switch-note">Figures are Treasury's ${term("net-outlays")} and receipts for each federal ${term("fiscal-year")}, which runs October to September.</p></div>`;
@@ -132,8 +142,16 @@ function firstScreen(
 function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | undefined): string {
   const label = fy(latest.fiscalYear);
   const prevLabel = previous === undefined ? "" : fy(previous.fiscalYear);
-  const change = (now: number | null, before: number | null) =>
-    now === null || before === null ? null : compare(now, before, prevLabel);
+  const change = (now: number | null, before: number | null, baseline = prevLabel) =>
+    now === null || before === null || previous === undefined
+      ? null
+      : realChange(
+          data,
+          FY,
+          { year: latest.fiscalYear, amount: now },
+          { year: previous.fiscalYear, amount: before },
+          baseline,
+        );
   const inn = value(latest.revenue.total);
   const out = value(latest.spending.total);
   const innBefore = previous === undefined ? null : value(previous.revenue.total);
@@ -170,7 +188,7 @@ function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | 
               comparison:
                 balanceBefore === null || Math.sign(balanceBefore) !== Math.sign(balance)
                   ? null
-                  : compare(Math.abs(balance), Math.abs(balanceBefore), prevLabel),
+                  : change(Math.abs(balance), Math.abs(balanceBefore)),
               exactLabel: `${gapTitle}, ${label}: receipts minus net outlays`,
             },
           ]),
@@ -196,8 +214,7 @@ function cards(data: SiteData, latest: FinanceRecord, previous: FinanceRecord | 
       {
         label: `On ${asOf}`,
         display: show(latest.debtOutstanding),
-        comparison:
-          debt === null || debtBefore === null ? null : compare(debt, debtBefore, "a year earlier"),
+        comparison: change(debt, debtBefore, "a year earlier"),
         exactLabel: `Debt held by the public, ${asOf}`,
       },
     ],
@@ -316,7 +333,16 @@ function yearToDate(data: SiteData): string {
           comparison:
             before === undefined || Math.sign(before) !== Math.sign(n)
               ? null
-              : compare(Math.abs(n), Math.abs(before), vs),
+              : realChangeOverMonths(
+                  data,
+                  now.months.map((m) => ({
+                    now: calendarMonth(now.fiscalYear, m.month),
+                    before: calendarMonth(now.fiscalYear - 1, m.month),
+                  })),
+                  Math.abs(n),
+                  Math.abs(before),
+                  vs,
+                ),
           exactLabel: `${title}, ${through}`,
         },
       ],

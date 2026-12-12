@@ -240,6 +240,8 @@ export function date(iso: string, form: "long" | "short" = "long"): string {
 export interface Comparison {
   text: string;
   direction: "up" | "down" | "same";
+  /** Shown on tap, like an exact figure: for a change after inflation, the change in actual dollars. */
+  detail?: { label: string; text: string } | undefined;
 }
 
 /**
