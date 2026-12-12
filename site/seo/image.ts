@@ -29,7 +29,7 @@ export interface Card {
 }
 
 // Colors from site/ui/tokens.css, light scheme.
-const C = { bg: "#ffffff", surface: "#f5f5f7", ink: "#1d1d1f", ink2: "#6e6e73", accent: "#0b6e63" };
+const C = { bg: "#ffffff", surface: "#fbfbfc", ink: "#0b0b0f", ink2: "#62626d", accent: "#0c8a54" };
 
 /** Names shrink so the longest (for example "District of Columbia") stays inside the card. */
 const fontSizeFor = (text: string, max: number, width: number): number =>

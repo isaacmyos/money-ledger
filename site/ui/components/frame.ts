@@ -101,7 +101,7 @@ export function page(p: PageProps): string {
 <meta name="description" content="${esc(p.description)}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${esc(p.cssHref ?? UI_CSS_PATH)}">
 <script src="${esc(p.jsHref ?? UI_JS_PATH)}"></script>

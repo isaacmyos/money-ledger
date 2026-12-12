@@ -2,26 +2,34 @@
  * Design tokens: every color, size, space, radius and duration the site uses.
  * Components read only these. Colors are written once with light-dark(), so each token holds its
  * light and dark value side by side, and the theme follows the device unless the reader picks one.
+ * Values follow the Minnesota and Minneapolis Money Ledger sites (docs/redesign-2026-12.md §2),
+ * with their contrast misses fixed; tests/ui/tokens-contrast.test.ts checks every pair.
  */
 
 :root {
   color-scheme: light dark;
 
-  /* Type. Apple and Windows system faces first; Inter where it's installed (Linux); then
-     whatever the platform's UI face is. Nothing is downloaded. */
+  /* Type. Inter for text and Inter Tight for figures and titles, served from this site
+     (site/static/fonts), with the platform's UI face behind them. */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui,
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+    Inter, "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text",
+    "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Inter Tight", "Inter Tight Fallback", Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* A fixed scale. Sizes in rem so the reader's own text size setting is respected;
      line heights land on the 4px grid. */
   --text-12: 0.75rem;
   --leading-12: 1rem;
+  --text-13: 0.8125rem;
   --text-14: 0.875rem;
   --leading-14: 1.25rem;
+  --text-15: 0.9375rem;
   --text-16: 1rem;
   --leading-16: 1.5rem;
+  --text-17: 1.0625rem;
   --text-20: 1.25rem;
   --leading-20: 1.75rem;
   --text-28: 1.75rem;
@@ -31,14 +39,26 @@
   --text-56: 3.5rem;
   --leading-56: 3.75rem;
 
+  /* The redesign's roles (§2.5). */
+  --text-small: 0.78125rem; /* 12.5px: change pills, tags, legends */
+  --text-nav: 0.90625rem; /* 14.5px: nav and tabs */
+  --text-hero-num: clamp(3.625rem, 8vw, 7rem);
+  --text-page-title: clamp(2rem, 4.6vw, 3.375rem);
+  --text-hero-title: clamp(1.375rem, 2.4vw, 1.875rem);
+  --text-h2: clamp(1.3125rem, 2.2vw, 1.625rem);
+  --text-kpi: clamp(1.625rem, 2.6vw, 2.125rem);
+  --text-big-link: clamp(1.75rem, 3vw, 2.25rem);
+
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  /* Large text is set slightly tighter, as optical sizing would. */
-  --tracking-display: -0.025em;
-  --tracking-title: -0.012em;
+  /* Large text is set tighter, as MN's display face is. */
+  --tracking-hero: -0.05em;
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
+  --tracking-h3: -0.01em;
 
   /* Space: an 8-point grid, with 4 and 12 for tight pairs. */
   --space-4: 4px;
@@ -54,80 +74,102 @@
   --radius-4: 4px;
   --radius-8: 8px;
   --radius-12: 12px;
+  --radius-16: 16px;
   --radius-20: 20px;
   --radius-full: 999px;
+  --radius-card: 24px;
+  --radius-tile: 20px;
+  --radius-panel: 18px;
 
   /* Layout */
   --tap: 44px;
   --measure: 40rem;
-  --page-max: 72rem;
-  --gutter: 16px;
+  --page-max: 1240px;
+  --gutter: max(4vw, 16px);
+  --gap-grid: 18px;
+  --gap-kpis: 12px;
+  --pad-card: clamp(18px, 2.6vw, 30px);
+  --pad-hero: clamp(22px, 3.4vw, 40px);
+  --page-top: clamp(18px, 3vw, 34px);
+  --head-h: 64px;
+  --tabs-h: 48px;
 
   /* Motion. Short and quiet; all of it switches off for reduced motion below. */
   --duration-fast: 120ms;
   --duration: 200ms;
   --duration-slow: 320ms;
+  --duration-thumb: 450ms;
+  --duration-draw: 1100ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-thumb: cubic-bezier(0.3, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.4, 0.1, 0.2, 1);
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* Neutrals */
-  --bg: light-dark(#ffffff, #000000);
-  --surface: light-dark(#f5f5f7, #1c1c1e);
-  --surface-raised: light-dark(#ffffff, #2c2c2e);
-  --ink: light-dark(#1d1d1f, #f5f5f7);
-  --ink-2: light-dark(#6e6e73, #a1a1a6);
-  --line: light-dark(#d2d2d7, #38383a);
-  --line-strong: light-dark(#86868b, #636366);
-  --grid: light-dark(#e8e8ed, #2c2c2e);
-  --skeleton: light-dark(#e8e8ed, #2c2c2e);
+  /* Neutrals: MN's zinc. */
+  --bg: light-dark(#ffffff, #09090b);
+  --surface: light-dark(#fbfbfc, #111114);
+  --surface-raised: light-dark(#ffffff, #09090b);
+  --chip: light-dark(#f3f3f5, #18181c);
+  --ink: light-dark(#0b0b0f, #f4f4f5);
+  --ink-2: light-dark(#62626d, #a1a1aa);
+  /* Non-text only: icons beside a label, a chart's hover rule. Never text. */
+  --ink-3: light-dark(#9a9aa6, #71717a);
+  --line: light-dark(#ebebef, #222228);
+  /* Borders that identify a control (inputs, selects) and the chart baseline: 3:1 or more. */
+  --line-strong: light-dark(#80808b, #6b6b76);
+  --track: light-dark(#ececf0, #202026);
+  --grid: var(--line);
+  --skeleton: var(--track);
   --scrim: light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
 
-  /* The one accent: a teal, because red and blue read as party colors in the US. */
-  --accent: light-dark(#0b6e63, #5cd6c2);
-  --accent-ink: light-dark(#ffffff, #00201c);
-  --accent-wash: light-dark(#e6f3f1, #0f2b27);
+  /* The one accent: MN's money green. Not a US party color. --accent is for marks and for text
+     24px and larger; --accent-text is the darker green for smaller text (6.31:1 on white). */
+  --accent: light-dark(#0c8a54, #34d399);
+  --accent-text: light-dark(#0a6e44, #34d399);
+  --accent-ink: light-dark(#ffffff, #09090b);
+  --accent-wash: light-dark(#e9f3ec, #142b21);
 
-  /* Attention: errors and unmet criteria only, never spending. Orange against the teal stays
-     distinct for red-green colorblind readers, and it always comes with an icon and words. */
+  /* Attention: errors, caveats and unmet criteria only, never spending. Orange against the green
+     stays distinct for red-green colorblind readers, and it always comes with an icon and words. */
   --attention: light-dark(#b35100, #ffa94d);
   --attention-wash: light-dark(#fdf1e7, #2e1f0f);
 
   /* Charts. The other places in a comparison are neutral; the place in question is the accent. */
   --bar-neutral: light-dark(#86868b, #636366);
 
-  /* "Of every $100": one teal ramp, largest part strongest, with "Everything else" in gray.
-     Checked for monotone lightness and clear steps in both themes. Every light step and the gray
-     are at least 3:1 on white (WCAG 1.4.11, review M21), with about 1.35:1 between steps. */
-  --seg-1: light-dark(#062e28, #c2f0e6);
-  --seg-2: light-dark(#0a453d, #8eddcf);
-  --seg-3: light-dark(#0d5c51, #5cc6b3);
-  --seg-4: light-dark(#107365, #36a897);
-  --seg-5: light-dark(#148c7a, #22887a);
-  --seg-6: light-dark(#18a691, #176b60);
-  --seg-rest: light-dark(#86868b, #636366);
+  /* "Of every $100": one green ramp, largest part strongest, with "Everything else" in gray.
+     Derived in OKLCH at MN's hue and solved to 3:1 or more on the card for every light step,
+     with about 1.35:1 between neighbors (§2.3). */
+  --seg-1: light-dark(#012d18, #a3f8d0);
+  --seg-2: light-dark(#034528, #84d9b2);
+  --seg-3: light-dark(#025e37, #67bb96);
+  --seg-4: light-dark(#017445, #4da27d);
+  --seg-5: light-dark(#248958, #338a66);
+  --seg-6: light-dark(#41a16e, #137351);
+  --seg-rest: light-dark(#86868b, #6b6b76);
 
-  /* Maps: a sequential teal ramp, lowest group to highest, so more always reads as stronger:
-     darker on white in light mode, brighter on black in dark mode. Neighboring steps are at
-     least 1.4:1 apart, and the lowest dark step is 3:1 against black (review I8). 3:1 between
-     every neighbor isn't possible with five steps between black and white (it would need 81:1),
-     so every map also has a legend in words and the same values as a list.
+  /* Maps: a sequential green ramp, lowest group to highest, so more always reads as stronger.
+     Neighboring steps are at least 1.4:1 apart, and the lowest dark step is 3:1 against the page.
+     Every map also has a legend in words and the same values as a list.
      --map-ink-N is the label color that stays readable (4.5:1 or better) on --map-N. */
-  --map-1: light-dark(#81e0d0, #196457);
-  --map-2: light-dark(#2fbda6, #1f7d6e);
-  --map-3: light-dark(#269986, #2aa692);
-  --map-4: light-dark(#1c7163, #45d1b9);
-  --map-5: light-dark(#134d44, #c5f0e9);
-  --map-ink-1: light-dark(#1d1d1f, #f5f5f7);
-  --map-ink-2: light-dark(#1d1d1f, #f5f5f7);
-  --map-ink-3: light-dark(#1d1d1f, #00201c);
-  --map-ink-4: light-dark(#ffffff, #00201c);
-  --map-ink-5: light-dark(#ffffff, #00201c);
+  --map-1: light-dark(#97dfb3, #1f6d4f);
+  --map-2: light-dark(#5bbb86, #418b6c);
+  --map-3: light-dark(#49986c, #5ea886);
+  --map-4: light-dark(#36704f, #81cba9);
+  --map-5: light-dark(#244c35, #abf6d2);
+  --map-ink-1: light-dark(#0b0b0f, #f4f4f5);
+  --map-ink-2: light-dark(#0b0b0f, #09090b);
+  --map-ink-3: light-dark(#0b0b0f, #09090b);
+  --map-ink-4: light-dark(#ffffff, #09090b);
+  --map-ink-5: light-dark(#ffffff, #09090b);
 
-  /* Elevation, for popovers and drawers only. Dark mode adds a hairline ring instead of
+  /* Elevation, for popovers, menus and drawers. Dark mode adds a hairline ring instead of
      relying on a shadow nobody can see. */
   --shadow-color: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
   --ring-color: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
-  --shadow-raised: 0 0 0 1px var(--ring-color), 0 12px 32px var(--shadow-color);
+  --shadow-raised: 0 0 0 1px var(--ring-color), 0 18px 40px var(--shadow-color);
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--line);
 
   /* What separates touching marks: the color of whatever they sit on. Cards override it. */
   --gap-color: var(--bg);
@@ -141,9 +183,15 @@
   color-scheme: dark;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 600px) {
   :root {
-    --gutter: 32px;
+    --radius-card: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --head-h: 56px;
   }
 }
 
@@ -152,5 +200,7 @@
     --duration-fast: 0ms;
     --duration: 0ms;
     --duration-slow: 0ms;
+    --duration-thumb: 0ms;
+    --duration-draw: 0ms;
   }
 }

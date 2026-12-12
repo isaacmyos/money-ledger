@@ -31,7 +31,8 @@ const steps = [1, 2, 3, 4, 5];
 describe("map ramp", () => {
   for (const [mode, side, bg] of [
     ["light", 0, "#ffffff"],
-    ["dark", 1, "#000000"],
+    // The dark page is MN's #09090b (redesign §2.1), no longer black.
+    ["dark", 1, "#09090b"],
   ] as const) {
     it(`keeps neighboring steps apart and labels readable (${mode})`, () => {
       const ramp = steps.map((n) => pair(`map-${n}`)[side]);
@@ -51,13 +52,13 @@ describe("map ramp", () => {
     });
   }
 
-  it("keeps the lowest dark step visible on black", () => {
-    expect(ratio(pair("map-1")[1], "#000000")).toBeGreaterThanOrEqual(3);
+  it("keeps the lowest dark step visible on the dark page", () => {
+    expect(ratio(pair("map-1")[1], "#09090b")).toBeGreaterThanOrEqual(3);
   });
 });
 
 describe("bars", () => {
-  it("are at least 3:1 on white in light mode", () => {
+  it("are at least 3:1 on the light card", () => {
     for (const name of [
       "bar-neutral",
       "seg-rest",
@@ -68,6 +69,6 @@ describe("bars", () => {
       "seg-5",
       "seg-6",
     ])
-      expect(ratio(pair(name)[0], "#ffffff"), name).toBeGreaterThanOrEqual(3);
+      expect(ratio(pair(name)[0], "#fbfbfc"), name).toBeGreaterThanOrEqual(3);
   });
 });

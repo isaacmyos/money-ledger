@@ -333,7 +333,7 @@ ${drawer({ id: "sg-drawer", title: "How we count spending", description: "Illust
 
 ${section("first-screen", "First screen", "One sentence, one big number, one chart. Everything else waits below the fold or in a drawer.", example("Illustrative · answer header and trend chart", firstScreen, true))}
 
-${section("color", "Color", "Neutrals and one teal accent. Teal, because red and blue read as party colors. Orange is kept for errors and unmet criteria, and always comes with an icon and words. Each swatch shows the current theme; switch themes in the footer.", colors(tokens))}
+${section("color", "Color", "Zinc neutrals and one money-green accent, shared with the Minnesota and Minneapolis sites. Green, because red and blue read as party colors; a darker green carries accent text under 24px. Orange is kept for errors and unmet criteria, and always comes with an icon and words. Each swatch shows the current theme; switch themes in the footer.", colors(tokens))}
 
 ${section("type", "Type", "One system font, nothing downloaded. A fixed scale on a 4px rhythm. Every figure uses tabular numbers so columns line up and nothing shifts as values change.", typeScale(tokens))}
 
