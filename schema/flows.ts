@@ -80,6 +80,11 @@ const byRecipient = z.strictObject({
       matchedBy: z.enum(["uei", "name"]),
     }),
   ),
+  /** The city is its state's capital: state agencies based there run statewide programs. */
+  stateCapital: z.boolean(),
+  /** state_government / total, to 4 places; negative where state agencies' obligations net to
+   *  less than zero (deobligations); null when the total is not positive. */
+  stateGovernmentShare: z.number().max(1).nullable(),
 });
 
 export const flowsPlaceFile = z

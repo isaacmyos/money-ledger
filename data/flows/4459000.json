@@ -64,7 +64,7 @@
         { "code": "47.049", "name": "Mathematical and Physical Sciences", "amount": 16706665 },
         { "code": "93.837", "name": "Cardiovascular Diseases Research", "amount": 15048118 },
         { "code": "93.242", "name": "Mental Health Research Grants", "amount": 14524881 },
-        { "code": "14.267", "name": "Continuum of Care Program ", "amount": 13898334 },
+        { "code": "14.267", "name": "Continuum of Care Program", "amount": 13898334 },
         {
           "code": "84.126",
           "name": "Rehabilitation Services Vocational Rehabilitation Grants to States",
@@ -116,11 +116,11 @@
     }
   },
   "sourceIds": [
-    "usaspending-geography-fy2025",
     "usaspending-category-fy2025",
-    "census-popest-2025-state",
     "usaspending-recipient-profiles",
-    "fac-single-audit-city-ueis"
+    "fac-single-audit-city-ueis",
+    "usaspending-geography-cities-fy2025",
+    "cities-census-popest-sub-est2025"
   ],
   "notes": [
     "Amounts are federal obligations (new commitments recorded in the fiscal year, including modifications and deobligations), not outlays, and not money received in that year.",
@@ -128,11 +128,11 @@
     "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
     "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
     "Federal awards here are grants, contracts, loans and other financial assistance. Direct payments (Social Security, Medicare and other benefits) are left out of every state and city: USAspending records Medicare Parts A, B and D where the claims contractor or plan is, not where beneficiaries live, so per-resident figures that counted them would be far too high where a contractor is based and too low elsewhere. They appear only in the national total.",
-    "Other financial assistance includes insurance (USAspending award type 09), such as flood and crop insurance claims paid to people and businesses. Like direct payments, these can be recorded where they are processed rather than where the insured are, but they are a small part of every state's total, so they are kept.",
+    "Other financial assistance includes insurance, such as flood and crop insurance claims paid to people and businesses. Like direct payments, these can be recorded where they are processed rather than where the insured are, but they are a small part of every place's total, so they are kept.",
     "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
-    "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+    "Per-resident figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
     "City figures use the place-of-performance city name recorded on awards, matched by name within the state; awards recorded with a different spelling or only a county are missed.",
-    "The headline is federal money obligated to the city government itself: recipients in the SAM family of the UEI on the city's own single audit (Federal Audit Clearinghouse), or named as the city government or one of its departments. Each is listed with how it matched. Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
+    "The headline is federal money obligated to the city government itself: recipients registered under the same federal ID (UEI) as the city's own single audit in the Federal Audit Clearinghouse, or named as the city government or one of its departments. Each recipient counted, and how it matched, is listed in this file in the repository (data/flows). Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
     "Providence is the state capital. State agencies based here receive federal money for programs across the whole state; it is shown under state government, not the city government."
   ],
   "byRecipient": {
@@ -170,7 +170,9 @@
         "amount": 179952,
         "matchedBy": "uei"
       }
-    ]
+    ],
+    "stateCapital": true,
+    "stateGovernmentShare": 0.3579
   },
   "headline": 18287090
 }

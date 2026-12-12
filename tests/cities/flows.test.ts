@@ -40,9 +40,30 @@ const flows = list.cities.map((c) => ({
   file: validateFlowsPlaceFile(read(`flows/${c.id}.json`), c.name),
   state: validateFlowsPlaceFile(read(`flows/${c.id.slice(0, 2)}.json`), c.state),
 }));
-const sourceIds = new Set(validateSources(read("sources/flows.json")).map((s) => s.id));
+// A city's population source is the cities pipeline's (QA cities-a I7), so its id is there.
+const sourceIds = new Set(
+  [
+    ...validateSources(read("sources/flows.json")),
+    ...validateSources(read("sources/cities.json")),
+  ].map((s) => s.id),
+);
 
 describe("city flows", () => {
+  it("cites the city's own population source and says how much state agencies hold", () => {
+    for (const { city, file } of flows) {
+      expect(file.sourceIds, city.name).toContain("cities-census-popest-sub-est2025");
+      expect(
+        file.sourceIds.some((id) => id.startsWith("census-popest")),
+        city.name,
+      ).toBe(false);
+      const r = file.byRecipient!;
+      expect(r.stateGovernmentShare).toBeCloseTo(r.rows.state_government / r.total, 4);
+    }
+    const raleigh = flows.find(({ city }) => city.name === "Raleigh")!.file.byRecipient!;
+    expect(raleigh.stateCapital).toBe(true);
+    expect(raleigh.stateGovernmentShare).toBeGreaterThan(0.9);
+  });
+
   it("has one file for each of the 64 cities", () => {
     expect(flows).toHaveLength(64);
     for (const { city, file } of flows) {

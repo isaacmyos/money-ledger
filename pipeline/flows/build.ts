@@ -1,4 +1,5 @@
 // Pure builders: raw USAspending numbers (in cents) in, validated flow files out.
+import { alnDisplayTitle } from "../lib/aln.ts";
 import {
   ALL_AWARD_TYPES,
   FLOW_TYPES,
@@ -127,7 +128,13 @@ const ranked = (rows: CategoryRow[], top: number, totalCents: number, totalDolla
   const otherCents = totalCents - sumOf(sorted.map((row) => row.cents));
   const dollars = apportionTo([...sorted.map((row) => row.cents), otherCents], totalDollars);
   return {
-    rows: sorted.map((row, i) => ({ code: row.code, name: row.name, amount: dollars[i]! })),
+    // Program names arrive with trailing spaces ("Continuum of Care Program "), and one official
+    // title ends "in Hawaii" on every page (QA states-b, cities-a P3): lib/aln.ts.
+    rows: sorted.map((row, i) => ({
+      code: row.code,
+      name: alnDisplayTitle(row.code, row.name),
+      amount: dollars[i]!,
+    })),
     other: dollars[sorted.length]!,
     total: totalDollars,
   };

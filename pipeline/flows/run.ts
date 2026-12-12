@@ -57,6 +57,10 @@ import { centsToDollars, sumOf } from "./rounding.ts";
 const CITY_SOURCE_IDS = {
   profiles: "usaspending-recipient-profiles",
   fac: "fac-single-audit-city-ueis",
+  geography: `usaspending-geography-cities-fy${FISCAL_YEAR}`,
+  // A city's per-resident figures divide by its own population (the place or the counties it
+  // serves), from the cities pipeline's source, not the state totals file (QA cities-a I7).
+  census: "cities-census-popest-sub-est2025",
 };
 const SOURCE_IDS = {
   geography: `usaspending-geography-fy${FISCAL_YEAR}`,
@@ -73,11 +77,18 @@ const NOTES = [
   "Grants to a state government that it passes on to local governments, schools or people appear as state government here; USAspending's prime award data does not show those pass-through payments (they appear only as subawards, which are incomplete).",
   "Loans are shown as obligations, which for loans means the federal subsidy cost (it can be small or negative), not the face value of the loans.",
   "Federal awards here are grants, contracts, loans and other financial assistance. Direct payments (Social Security, Medicare and other benefits) are left out of every state and city: USAspending records Medicare Parts A, B and D where the claims contractor or plan is, not where beneficiaries live, so per-resident figures that counted them would be far too high where a contractor is based and too low elsewhere. They appear only in the national total.",
-  // Review round 2, R2-M9: type 09 (insurance) is kept, so the note says what it holds.
-  "Other financial assistance includes insurance (USAspending award type 09), such as flood and crop insurance claims paid to people and businesses. Like direct payments, these can be recorded where they are processed rather than where the insured are, but they are a small part of every state's total, so they are kept.",
+  // Review round 2, R2-M9: insurance is kept, so the note says what it holds (QA states-a 13:
+  // without USAspending's type number).
+  "Other financial assistance includes insurance, such as flood and crop insurance claims paid to people and businesses. Like direct payments, these can be recorded where they are processed rather than where the insured are, but they are a small part of every place's total, so they are kept.",
   "Recipient types come from USAspending's business-category tags on the recipient. Public universities are tagged as higher education, not government.",
-  "Per-person figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
+  "Per-resident figures divide by the Census Bureau's July 1, 2025 resident population estimate, the same year as the fiscal year's closing months.",
 ];
+
+/** Notes for one state where a program is recorded in it but pays for work elsewhere. */
+const STATE_NOTES: Readonly<Record<string, string>> = {
+  // QA states-c 18: Interior's program 15.875 is the 5th-largest "in Virginia".
+  "51": "USAspending records $451 million of Interior grants under Economic, Social, and Political Development of the Territories (Assistance Listing 15.875) with Virginia as the place of performance. The program pays for development in the US territories and the freely associated states, so this money is recorded here, not spent here.",
+};
 
 /** Review I6: national organizations based in DC make its per-resident figures incomparable. */
 const DC_NOTE =
@@ -292,11 +303,11 @@ async function main(): Promise<void> {
       publicHigherEducationCents: tagCents.get(PUBLIC_HIGHER_ED_TAG)!.get(state.stateCode) ?? 0,
     };
     const file = validateFlowsPlaceFile(
-      buildPlace(
-        input,
-        Object.values(SOURCE_IDS),
-        state.id === DC_FIPS ? [...NOTES, DC_NOTE] : NOTES,
-      ),
+      buildPlace(input, Object.values(SOURCE_IDS), [
+        ...NOTES,
+        ...(state.id === DC_FIPS ? [DC_NOTE] : []),
+        ...(STATE_NOTES[state.id] ? [STATE_NOTES[state.id]!] : []),
+      ]),
       state.name,
     );
     await writeJsonIfChanged(`${FLOWS_DIR}/${state.id}.json`, file);
@@ -390,7 +401,7 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
     const notes = [
       ...NOTES,
       CITY_COUNTIES[city.id] ? COUNTY_MATCH_NOTE(city) : NAME_MATCH_NOTE,
-      "The headline is federal money obligated to the city government itself: recipients in the SAM family of the UEI on the city's own single audit (Federal Audit Clearinghouse), or named as the city government or one of its departments. Each is listed with how it matched. Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
+      "The headline is federal money obligated to the city government itself: recipients registered under the same federal ID (UEI) as the city's own single audit in the Federal Audit Clearinghouse, or named as the city government or one of its departments. Each recipient counted, and how it matched, is listed in this file in the repository (data/flows). Money to other public bodies, state agencies and everyone else located in the city is shown as context.",
       ...(STATE_CAPITALS.has(city.id)
         ? [
             `${city.name} is the state capital. State agencies based here receive federal money for programs across the whole state; it is shown under state government, not the city government.`,
@@ -398,11 +409,7 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
         : []),
     ];
     const file = {
-      ...buildPlace(
-        input,
-        [...Object.values(SOURCE_IDS), ...Object.values(CITY_SOURCE_IDS)],
-        notes,
-      ),
+      ...buildPlace(input, [SOURCE_IDS.category, ...Object.values(CITY_SOURCE_IDS)], notes),
       byRecipient: {
         rows: split.dollars,
         total: totalDollars,
@@ -414,6 +421,12 @@ async function buildCities(ctx: FlowsContext, cities: PlaceRef[], fac: FacUeis):
           amount: centsToDollars(r.cents),
           matchedBy: r.matchedBy,
         })),
+        // QA cities-a I8, cities-b: in a capital most of the money is state agencies'.
+        stateCapital: STATE_CAPITALS.has(city.id),
+        stateGovernmentShare:
+          totalDollars > 0
+            ? Math.round((split.dollars.state_government / totalDollars) * 1e4) / 1e4
+            : null,
       },
       headline: split.dollars.city_government,
     };
@@ -455,6 +468,16 @@ async function writeOutputs(manifest: Manifest, fac: FacUeis | null): Promise<vo
       id: SOURCE_IDS.geography,
       name: "USAspending.gov (US Department of the Treasury), Spending by Geography",
       dataset: `Prime award obligations by state, by award type and recipient type, place of performance, FY${FISCAL_YEAR}. The link opens Award Search (map view); set the same filters to see the figures. Read through the API (POST ${GEOGRAPHY_URL}; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
+      url: SEARCH_PAGE,
+      coversYear: FISCAL_YEAR,
+      retrieved: retrieved(GEOGRAPHY_URL),
+      sha256: familyHash(manifest, GEOGRAPHY_URL),
+      terms: TERMS,
+    },
+    {
+      id: CITY_SOURCE_IDS.geography,
+      name: "USAspending.gov (US Department of the Treasury), Spending by Geography",
+      dataset: `Prime award obligations by city (place of performance), by award type and recipient type, FY${FISCAL_YEAR}. The link opens Award Search; set the same filters to see the figures. Read through the API (POST ${GEOGRAPHY_URL} and ${CATEGORY_URL}recipient/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
       url: SEARCH_PAGE,
       coversYear: FISCAL_YEAR,
       retrieved: retrieved(GEOGRAPHY_URL),

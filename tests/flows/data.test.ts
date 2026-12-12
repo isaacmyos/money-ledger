@@ -172,7 +172,9 @@ describe("flows plausibility (review B1)", () => {
 
 describe("flows sources and receipts", () => {
   it("has a source for every id the files cite, each with a sha256", () => {
-    const ids = new Set(sources.map((source) => source.id));
+    // City files cite the cities pipeline's population source (QA cities-a I7).
+    const cities = validateSources(read(join(DATA, "sources", "cities.json")));
+    const ids = new Set([...sources, ...cities].map((source) => source.id));
     for (const file of [national, ...placeFiles]) {
       for (const id of file.sourceIds) expect(ids.has(id), id).toBe(true);
     }
