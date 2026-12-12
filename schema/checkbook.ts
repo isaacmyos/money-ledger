@@ -271,7 +271,8 @@ const missingYear = z.strictObject({ fiscalYear, reason: z.string().min(1) });
 export const checkbookFileSchema = z
   .strictObject({
     schemaVersion: z.literal(CHECKBOOK_SCHEMA_VERSION),
-    placeId: z.string().regex(/^\d{2}$/),
+    /** A state's two-digit FIPS code, or a city's seven-digit Census place id. */
+    placeId: z.string().regex(/^(\d{2}|\d{7})$/),
     state: z.string().regex(/^[A-Z]{2}$/),
     name: z.string().min(1),
     fiscalYearStartMonth: z.number().int().min(1).max(12),

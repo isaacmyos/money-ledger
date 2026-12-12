@@ -31,6 +31,8 @@ export interface CategoryInput {
 export interface YearInput {
   fiscalYear: number;
   startMonth: number;
+  /** Whose fiscal year the label names; "State" when omitted. */
+  kind?: "State" | "City";
   complete: boolean;
   /** 1 for exact sources; otherwise the rounding step the source published (100000 = $0.1M). */
   precision: number;
@@ -195,7 +197,7 @@ export function assembleYear(input: YearInput): {
       : Math.round(input.totalCents / 100 / input.precision) * input.precision;
   const year: CheckbookYear = {
     fiscalYear: input.fiscalYear,
-    label: fiscalYearLabel(input.fiscalYear, input.startMonth),
+    label: fiscalYearLabel(input.fiscalYear, input.startMonth, input.kind),
     complete: input.complete,
     precision: input.precision,
     total,

@@ -299,7 +299,7 @@ async function main(): Promise<void> {
       "MMB's checkbook is a dashboard behind bot protection with no bulk file or API, so these figures come from the Minnesota Money Ledger's export of it (2026-12-02). Monthly totals are not available.",
       "Categories and payees start in FY2019; FY2015 to FY2018 have totals and agencies only.",
       "Some agencies pay through their own systems, which report to the checkbook as one line ('Payments from Agency Sub-systems'); Medicaid claims (MMIS) and pension benefits (PERA, MSRS, TRA) are also sent as one line each. These are shown as not itemized.",
-      "Payees MMB masks as not public data are counted with payments to individuals.",
+      "Payees MMB masks as not public data are counted with payments to individuals, as is the Minnesota site's own combined row of payees it judged to be private individuals (one row in its file, so the count of withheld payees is a floor).",
     ],
   };
   await writeOutputs(MN.st, file, sources(d), options.manifest);

@@ -5,21 +5,24 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CHECKBOOK_CATEGORIES, INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
+import {
+  CHECKBOOK_CATEGORIES,
+  INDIVIDUALS_LABEL,
+  validateCheckbookFile,
+} from "../../schema/checkbook.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-map.ts";
 import { csvFileRecords } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { sha256OfFile } from "../../pipeline/checkbooks/lib/stream-download.ts";
 import { CHI_CATEGORY_RULES } from "../../pipeline/checkbooks/chicago/categories.ts";
-import { validateCityCheckbookFile } from "../../pipeline/checkbooks/chicago/city-file.ts";
 import { CHI, CHI_ACFR, chiCleanName } from "../../pipeline/checkbooks/chicago/config.ts";
 import { contractType, type ContractInfo } from "../../pipeline/checkbooks/chicago/fetch.ts";
 import { resolveDepartment, voucherDepartment } from "../../pipeline/checkbooks/chicago/run.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
-const chi = validateCityCheckbookFile(read(join(ROOT, "data", "checkbooks", "1714000.json")));
+const chi = validateCheckbookFile(read(join(ROOT, "data", "checkbooks", "1714000.json")));
 const allSourceIds = new Set(
   readdirSync(join(ROOT, "data", "sources"))
     .filter((f) => f.endsWith(".json"))

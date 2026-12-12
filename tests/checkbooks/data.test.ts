@@ -17,95 +17,117 @@ const DIR = join(ROOT, "data", "checkbooks");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 
 const files: CheckbookFile[] = readdirSync(DIR)
-  .filter((f) => /^\d{2}\.json$/.test(f))
+  .filter((f) => /^(\d{2}|\d{7})\.json$/.test(f))
   .map((f) => validateCheckbookFile(read(join(DIR, f)), f));
-const allSourceIds = new Set(
+const sourcesByFile = new Map(
   readdirSync(join(ROOT, "data", "sources"))
     .filter((f) => f.endsWith(".json"))
-    .flatMap((f) => validateSources(read(join(ROOT, "data", "sources", f)), f).map((s) => s.id)),
+    .map((f) => [f, validateSources(read(join(ROOT, "data", "sources", f)), f)] as const),
 );
+const allSourceIds = new Set([...sourcesByFile.values()].flatMap((l) => l.map((s) => s.id)));
+
+const isCity = (f: CheckbookFile) => f.placeId.length === 7;
+
+/** A state's test file is named for its postal code; a city's for its code (data/sources/checkbooks-<code>.json). */
+function testFileFor(f: CheckbookFile): string {
+  if (!isCity(f)) return `${f.state.toLowerCase()}.test.ts`;
+  const id = f.years[0]!.receipts.total.sourceId;
+  for (const [name, list] of sourcesByFile) {
+    const m = /^checkbooks-(.+)\.json$/.exec(name);
+    if (m && list.some((s) => s.id === id)) return `${m[1]}.test.ts`;
+  }
+  throw new Error(`No checkbooks-<code> sources file holds ${id} (place ${f.placeId})`);
+}
+
+// Census general expenditure for cities is published to fiscal 2023, so a city whose checkbook
+// starts in 2022 can have only two comparable years; states have Census through the latest year.
+const MIN_CENSUS_YEARS = { state: 5, city: 2 } as const;
+// A city's payroll is paid outside its checkbook (and its utilities and pensions are not Census
+// "general" expenditure), so its ratio sits lower than a state's; the upper bound is the same.
+const CENSUS_RATIO_LOW = { state: 0.85, city: 0.5 } as const;
 
 describe("checkbook files", () => {
-  it("exist for the pilot states, each with its own test file", () => {
+  it("exist for the pilot states, each with its own test file (a city's named for its code)", () => {
     expect(files.map((f) => f.state)).toEqual(expect.arrayContaining(["CT", "MN"]));
     for (const f of files)
-      expect(
-        existsSync(join(ROOT, "tests", "checkbooks", `${f.state.toLowerCase()}.test.ts`)),
-        f.state,
-      ).toBe(true);
+      expect(existsSync(join(ROOT, "tests", "checkbooks", testFileFor(f))), f.placeId).toBe(true);
   });
 
-  describe.each(files.map((f) => [f.state, f] as const))("%s", (_st, file) => {
-    it("is named for its place and covers its stated years in order", () => {
-      const years = file.years.map((y) => y.fiscalYear);
-      expect(years[0]).toBe(file.coverage.firstYear);
-      expect(years.at(-1)).toBe(file.coverage.lastYear);
-      expect(years).toEqual(years.map((_, i) => file.coverage.firstYear + i));
-      expect(file.years.every((y) => y.complete)).toBe(true);
-    });
+  describe.each(files.map((f) => [isCity(f) ? f.placeId : f.state, f] as const))(
+    "%s",
+    (_id, file) => {
+      it("is named for its place and covers its stated years in order", () => {
+        const years = file.years.map((y) => y.fiscalYear);
+        expect(years[0]).toBe(file.coverage.firstYear);
+        expect(years.at(-1)).toBe(file.coverage.lastYear);
+        expect(years).toEqual(years.map((_, i) => file.coverage.firstYear + i));
+        expect(file.years.every((y) => y.complete)).toBe(true);
+      });
 
-    it("points every receipt and check at a published source", () => {
-      for (const y of file.years)
-        for (const r of Object.values(y.receipts))
-          if (r) expect(allSourceIds, r.sourceId).toContain(r.sourceId);
-      for (const r of file.reconciliation) expect(allSourceIds, r.sourceId).toContain(r.sourceId);
-    });
+      it("points every receipt and check at a published source", () => {
+        for (const y of file.years)
+          for (const r of Object.values(y.receipts))
+            if (r) expect(allSourceIds, r.sourceId).toContain(r.sourceId);
+        for (const r of file.reconciliation) expect(allSourceIds, r.sourceId).toContain(r.sourceId);
+      });
 
-    it("names no one: every listed payee is an organization by its name or the state's records", () => {
-      for (const y of file.years) {
-        if (!("rows" in y.payees)) continue;
-        expect(y.payees.individuals.label).toBe(INDIVIDUALS_LABEL);
-        for (const r of y.payees.rows) {
-          expect(classifyName(r.name).kind, r.name).not.toBe("person");
-          for (const n of r.originalNames) expect(classifyName(n).kind, n).not.toBe("person");
+      it("names no one: every listed payee is an organization by its name or the state's records", () => {
+        for (const y of file.years) {
+          if (!("rows" in y.payees)) continue;
+          expect(y.payees.individuals.label).toBe(INDIVIDUALS_LABEL);
+          for (const r of y.payees.rows) {
+            expect(classifyName(r.name).kind, r.name).not.toBe("person");
+            for (const n of r.originalNames) expect(classifyName(n).kind, n).not.toBe("person");
+          }
         }
-      }
-    });
+      });
 
-    it("logs withheld payees for every year", () => {
-      expect(file.redactionLog.years.map((y) => y.fiscalYear)).toEqual(
-        file.years.map((y) => y.fiscalYear),
-      );
-      for (const y of file.years) {
-        if (!("rows" in y.payees)) continue;
-        const log = file.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-        const people = log.byReason
-          .filter((r) => r.reason !== "unverified_name_held")
-          .reduce((s, r) => s + r.amount, 0);
-        expect(Math.abs(people - y.payees.individuals.amount)).toBeLessThanOrEqual(
-          log.byReason.length,
+      it("logs withheld payees for every year", () => {
+        expect(file.redactionLog.years.map((y) => y.fiscalYear)).toEqual(
+          file.years.map((y) => y.fiscalYear),
         );
-      }
-    });
+        for (const y of file.years) {
+          if (!("rows" in y.payees)) continue;
+          const log = file.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+          const people = log.byReason
+            .filter((r) => r.reason !== "unverified_name_held")
+            .reduce((s, r) => s + r.amount, 0);
+          expect(Math.abs(people - y.payees.individuals.amount)).toBeLessThanOrEqual(
+            log.byReason.length,
+          );
+        }
+      });
 
-    it("adds up: categories, agencies, payees and months against each year's total", () => {
-      const checks = file.reconciliation.filter((r) =>
-        ["category_sum", "agency_sum", "payee_sum", "monthly_sum"].includes(r.check),
-      );
-      expect(checks.length).toBeGreaterThanOrEqual(file.years.length * 2);
-      expect(checks.every((c) => c.status === "pass")).toBe(true);
-    });
+      it("adds up: categories, agencies, payees and months against each year's total", () => {
+        const checks = file.reconciliation.filter((r) =>
+          ["category_sum", "agency_sum", "payee_sum", "monthly_sum"].includes(r.check),
+        );
+        expect(checks.length).toBeGreaterThanOrEqual(file.years.length * 2);
+        expect(checks.every((c) => c.status === "pass")).toBe(true);
+      });
 
-    it("compares every complete year that Census covers, with no unexplained gap", () => {
-      const census = file.reconciliation.filter((r) => r.check === "census_ratio");
-      expect(census.length).toBeGreaterThanOrEqual(5);
-      for (const c of census) {
-        expect(c.status).toBe("explained");
-        expect(c.ratio).toBeGreaterThan(0.85);
-        expect(c.ratio).toBeLessThan(1.5);
-      }
-    });
+      it("compares every complete year that Census covers, with no unexplained gap", () => {
+        const census = file.reconciliation.filter((r) => r.check === "census_ratio");
+        const kind = isCity(file) ? "city" : "state";
+        expect(census.length).toBeGreaterThanOrEqual(MIN_CENSUS_YEARS[kind]);
+        for (const c of census) {
+          expect(c.status).toBe("explained");
+          expect(c.ratio).toBeGreaterThan(CENSUS_RATIO_LOW[kind]);
+          expect(c.ratio).toBeLessThan(1.5);
+        }
+      });
 
-    it("keeps the categories it maps, and few unmapped dollars", () => {
-      for (const y of file.years) {
-        if (!Array.isArray(y.byCategory)) continue;
-        expect(y.byCategory.map((c) => c.category)).toEqual([...CHECKBOOK_CATEGORIES]);
-        const unmapped = y.byCategory
-          .flatMap((c) => c.stateCategories)
-          .filter((s) => s.rule === "unmapped")
-          .reduce((s, c) => s + Math.abs(c.amount), 0);
-        expect(unmapped).toBeLessThanOrEqual(y.total * 0.001);
-      }
-    });
-  });
+      it("keeps the categories it maps, and few unmapped dollars", () => {
+        for (const y of file.years) {
+          if (!Array.isArray(y.byCategory)) continue;
+          expect(y.byCategory.map((c) => c.category)).toEqual([...CHECKBOOK_CATEGORIES]);
+          const unmapped = y.byCategory
+            .flatMap((c) => c.stateCategories)
+            .filter((s) => s.rule === "unmapped")
+            .reduce((s, c) => s + Math.abs(c.amount), 0);
+          expect(unmapped).toBeLessThanOrEqual(y.total * 0.001);
+        }
+      });
+    },
+  );
 });

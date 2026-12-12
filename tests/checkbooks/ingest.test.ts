@@ -182,6 +182,10 @@ describe("money and names", () => {
       "State fiscal year 2025 (October 2024 to September 2025)",
     );
     expect(fiscalYearLabel(2025, 1)).toBe("State fiscal year 2025 (January to December 2025)");
+    expect(fiscalYearLabel(2025, 1, "City")).toBe(
+      "City fiscal year 2025 (January to December 2025)",
+    );
+    expect(fiscalYearLabel(2025, 7, "City")).toBe("City fiscal year 2025 (July 2024 to June 2025)");
     expect(fiscalPeriodMonth(2025, 1, 7)).toBe("2024-07");
     expect(fiscalPeriodMonth(2025, 6, 7)).toBe("2024-12");
     expect(fiscalPeriodMonth(2025, 7, 7)).toBe("2025-01");

@@ -121,11 +121,18 @@ export function readableAgencyName(raw: string, acronyms: ReadonlySet<string> = 
     .replace(/'S\b/g, "'s");
 }
 
-/** "State fiscal year 2025 (July 2024 to June 2025)" for a fiscal year that starts in `startMonth`. */
-export function fiscalYearLabel(year: number, startMonth: number): string {
-  if (startMonth === 1) return `State fiscal year ${year} (January to December ${year})`;
+/**
+ * "State fiscal year 2025 (July 2024 to June 2025)" for a fiscal year that starts in `startMonth`;
+ * `kind` "City" says "City fiscal year" instead.
+ */
+export function fiscalYearLabel(
+  year: number,
+  startMonth: number,
+  kind: "State" | "City" = "State",
+): string {
+  if (startMonth === 1) return `${kind} fiscal year ${year} (January to December ${year})`;
   const endMonth = MONTHS[(startMonth + 10) % 12]!;
-  return `State fiscal year ${year} (${MONTHS[startMonth - 1]} ${year - 1} to ${endMonth} ${year})`;
+  return `${kind} fiscal year ${year} (${MONTHS[startMonth - 1]} ${year - 1} to ${endMonth} ${year})`;
 }
 
 /** Calendar month ("2024-07") of period `period` (1 = first month) of fiscal year `year`. */

@@ -3,26 +3,23 @@
 // latest complete fiscal year, summed on the server, with the Contracts dataset (rsxa-ify5) for each
 // contract's department and type and the budget ordinances for department numbers, and writes
 // data/checkbooks/1714000.json. Field meanings and their checks are in config.ts.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validatePlaceFile } from "../../../schema/validate.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
+import { censusStateSpending } from "../lib/census.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions } from "../lib/output.ts";
+import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { CHI_CATEGORY_RULES, DV, NOT_LISTED } from "./categories.ts";
-import { writeCityOutputs } from "./city-file.ts";
 import {
   CHI,
   CHI_ACFR,
@@ -58,10 +55,6 @@ export const agencyName = (raw: string): string =>
   raw === NO_DEPARTMENT
     ? NO_DEPARTMENT
     : (CHI_AGENCY_NAMES[raw.trim().toUpperCase()] ?? readableAgencyName(raw));
-
-export function yearLabel(fy: number): string {
-  return `City fiscal year ${fy} (January to December ${fy})`;
-}
 
 /** The department number in a voucher number ("PV27..." → "27"), or "" when it has none. */
 export function voucherDepartment(prefix: string): string {
@@ -107,20 +100,6 @@ export function payeeKind(name: string): string {
   if (cls.bucket === "candidate")
     return cls.kind === "government" ? "government" : cls.verified ? "organization" : "unknown";
   return "unknown";
-}
-
-/** Census general expenditure of the city government, from our own place file. */
-function censusCitySpending(): Map<number, { amount: number; sourceId: string }> {
-  const path = join(REPO_ROOT, "data", "places", `${CHI.placeId}.json`);
-  const file = validatePlaceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  const out = new Map<number, { amount: number; sourceId: string }>();
-  for (const r of file.records) {
-    if (r.scope !== "city_government" || r.spending.total.kind !== "value") continue;
-    const sourceId = r.receipts["spending.total"]?.sourceId;
-    if (!sourceId) throw new Error(`${path}: FY${r.fiscalYear} spending.total has no receipt`);
-    out.set(r.fiscalYear, { amount: r.spending.total.amount, sourceId });
-  }
-  return out;
 }
 
 interface Built {
@@ -228,6 +207,7 @@ function buildYear(
   const { year, redaction } = assembleYear({
     fiscalYear: fy,
     startMonth: CHI.fiscalYearStartMonth,
+    kind: "City",
     complete: fy <= CHI.lastYear,
     precision: 1,
     totalCents,
@@ -254,7 +234,7 @@ function buildYear(
     },
     notes,
   });
-  return { year: { ...year, label: yearLabel(fy) }, redaction, sourceCents, departmentFrom };
+  return { year, redaction, sourceCents, departmentFrom };
 }
 
 async function main(): Promise<void> {
@@ -339,13 +319,18 @@ async function main(): Promise<void> {
   }
 
   reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusCitySpending(), {
-      low: 0.5,
-      high: 0.9,
-      maxDrift: 0.1,
-      explanation:
-        "Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
-    }),
+    ...ratioChecks(
+      "census_ratio",
+      years,
+      censusStateSpending(REPO_ROOT, CHI.placeId, "city_government"),
+      {
+        low: 0.5,
+        high: 0.9,
+        maxDrift: 0.1,
+        explanation:
+          "Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
+      },
+    ),
     ...ratioChecks("state_ledger_ratio", years, acfr, {
       low: 0.65,
       high: 1.0,
@@ -380,7 +365,7 @@ async function main(): Promise<void> {
       "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for.",
     ],
   };
-  await writeCityOutputs(CHI.code, file, sources, options.manifest);
+  await writeOutputs(CHI.code, file, sources, options.manifest);
   const failed = reconciliation.filter((r) => r.status === "fail");
   console.log(
     `Wrote data/checkbooks/${CHI.placeId}.json: ${years.length} years, ${failed.length} failed checks`,

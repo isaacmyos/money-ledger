@@ -56,7 +56,14 @@ export const MN_CATEGORY_MAP: Readonly<Record<string, CheckbookCategory>> = {
 
 export const MN_PRIVACY: PrivacyConfig = {
   // MMB masks payees whose identity is not public data; its FAQ also calls them "Confidential".
-  redactedLabels: ["Masked to protect Not Public Data", "Confidential"],
+  // The Minnesota site (commit 4acc9af, 2026-12-12) folds payees that read as private individuals
+  // into one row per list, "Payments to individuals (names not shown)": already an aggregate of
+  // people, so it counts with them and is never listed as an organization.
+  redactedLabels: [
+    "Masked to protect Not Public Data",
+    "Confidential",
+    "Payments to individuals (names not shown)",
+  ],
   // Lines MMB records without a payee: agency payment systems, Medicaid claims (MMIS) and pension
   // benefit runs (PERA, MSRS, TRA), each sent as one line instead of by payee.
   bulkLabels: [
