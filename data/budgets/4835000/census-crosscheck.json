@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4835000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 6783314531,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Adopted expenditures of the General, Enterprise and Special Revenue Funds (the funds the budget ordinance adopts) in the Finance Department's Budget dataset, counted gross: a transfer between these funds is counted in the fund that budgets it and again in the fund that spends it (no interfund eliminations, so the total is larger than the budget book's citywide total). Internal Service and Service Chargeback Funds are not included."
+      },
+      "census": {
+        "amount": 6413726000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.058,
+      "differences": [
+        "Plan versus spending: the adopted budget is set in June before the year; Census counts what was spent.",
+        "Transfers between funds: the Budget dataset counts each fund's budget gross, so a transfer (the General Fund's transfers for debt service and to the drainage fund, transfers between utility funds) is counted in the fund that transfers and again in the fund that spends; Census counts each dollar once. The FY 2024 adopted book's citywide total, net of interfund eliminations, is $6,183 million against this $6,783 million.",
+        "Utilities: the Combined Utility System (water and sewer) is in the budget and outside Census general expenditure (utility expenditure).",
+        "Debt principal: the debt service funds' principal payments are in the budget; Census expenditure leaves out debt retirement.",
+        "Capital: the Capital Improvement Plan is adopted apart from the operating budget and is largely paid from bond proceeds, which Census general expenditure counts as capital outlay; the operating budget holds only pay-as-you-go transfers.",
+        "Internal Service and Service Chargeback Funds are not in this total (the dataset holds them; the ordinance does not adopt them)."
+      ]
+    }
+  ],
+  "unavailable": null
+}

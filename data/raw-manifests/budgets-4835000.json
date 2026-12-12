@@ -1,0 +1,565 @@
+{
+  "worker": "budgets-4835000",
+  "entries": [
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22395b6c04-69ec-4eb2-95a7-26b092ea42e9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202021%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2021, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "730527ba615cd6c25021bf1458e421b61c2a52e10d1e66e1efa1e66dcf923807",
+      "bytes": 1935
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22395b6c04-69ec-4eb2-95a7-26b092ea42e9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202021%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2021, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "638bbbfb28c81daf099f809b7577af2d5c12904bac26cb5977616282d583e90c",
+      "bytes": 2130
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%223bd45adf-c390-4f12-94af-61ae0db7d04b%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202022%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2022, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "4b0daf1abe63d49f612958cf95701305aa16baf0cb880b608969555e7714916f",
+      "bytes": 1993
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%223bd45adf-c390-4f12-94af-61ae0db7d04b%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202022%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2022, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "e9da45b9105262c9001e739eb47177238eee987bde05b89c923721830430eb94",
+      "bytes": 2188
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224902d954-dd7a-466b-af6c-e35ea88ee5cd%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202020%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2020, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "ffb80ec2e2f14d48f7f239eed8f69a3dbda608cee569740299ea4e64b7186410",
+      "bytes": 1999
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224902d954-dd7a-466b-af6c-e35ea88ee5cd%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202020%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2020, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "38af3eaa0c853a067437f97f19da97075678ab6c588845f006010efae4cab974",
+      "bytes": 2195
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224d2ef99b-b1fa-4779-8b08-2aa4b4f89189%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202024%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2024, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "d56ae525dd4d7bcefbb22c1d01ca9fde7b396e2355c30d7154d5a46cba49ef8d",
+      "bytes": 1937
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224d2ef99b-b1fa-4779-8b08-2aa4b4f89189%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202024%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2024, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "7af2c4439194a41ebadc90d231bb177c5d26a5def0a0ef04eb24bc085717dd2e",
+      "bytes": 2134
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2019, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "70b9f880a849cc209c8eb16e62cf347521ac1ebe229b6e41a7c1d662144bc53f",
+      "bytes": 2000
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2019, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "71f7a3c2e8071c0348202e65410f79abf7e27f435bf9122bf3441f1498e4acd3",
+      "bytes": 2196
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22ca555c64-5d76-4099-842f-0b31c59358a9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202025%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2025, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "5788befbda9bb9402c18e6f28dcbf5e346639e8e365e98621c21e46d83aa446a",
+      "bytes": 1938
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22ca555c64-5d76-4099-842f-0b31c59358a9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202025%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2025, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "35c06a8125537b21c438f727a6d5e250e7c511fd609bc389a3263c66197b7688",
+      "bytes": 2135
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22cf7498c0-efcc-47fc-a943-71433cb7b650%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202023%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2023, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "56d329789a8776023aa22c51901b214f702cb91679b175203e44336768c017ab",
+      "bytes": 1934
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22cf7498c0-efcc-47fc-a943-71433cb7b650%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202023%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2023, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "4e09b3b4a867e307d3f0a615ca5c8a9751297f2eb723d0be6dd0ccc589aae317",
+      "bytes": 2133
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22fff32f0e-69eb-4f65-8873-440af4dfb6b4%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202018%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2018, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-general-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "98748603afab02f3e6b31c183515de71dd097a799821018d99bf8bf8c4e3c803",
+      "bytes": 1999
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22fff32f0e-69eb-4f65-8873-440af4dfb6b4%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202018%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2018, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-department.json",
+      "retrieved": "2026-12-12",
+      "sha256": "13db68ba0cd9e41619d4c1403d73ac84a606dcc22865d1fdf65f24e53f6ea9fc",
+      "bytes": 2195
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22395b6c04-69ec-4eb2-95a7-26b092ea42e9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202021%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2021, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "648ed90535907f4635316d169b6379c646b3b92146dd43e3fc025f0080563d94",
+      "bytes": 2711
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%223bd45adf-c390-4f12-94af-61ae0db7d04b%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202022%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2022, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "83c2ee90260cff42e12e51d7ec30e743cc5a041e472a742d2e9804e9c03a3db6",
+      "bytes": 2712
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224902d954-dd7a-466b-af6c-e35ea88ee5cd%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202020%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2020, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "de4ce39b0cfb7a47b8ed62ab32e0ed8fc1eda943854a1365c4c2249f78a98b21",
+      "bytes": 2596
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224d2ef99b-b1fa-4779-8b08-2aa4b4f89189%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202024%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2024, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "37346e7dcaa824c58ba1135aa6c0269654a2583c2a2417aec485233e03935655",
+      "bytes": 2861
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2019, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "8141fcccfd934c3d56a936abe63faac1d4df7c1cb43b6857c05bf50d163abf6b",
+      "bytes": 2594
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22ca555c64-5d76-4099-842f-0b31c59358a9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202025%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2025, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "3be475f6f903118266d238711ecf751758a283561b7ec65c2a59033045284dbd",
+      "bytes": 2870
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22cf7498c0-efcc-47fc-a943-71433cb7b650%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202023%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2023, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "91377a7771e82fec2055536e3357e2b19b4fcf9b16f822074d130108318f2d62",
+      "bytes": 2796
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22fff32f0e-69eb-4f65-8873-440af4dfb6b4%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202018%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2018, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-fund.json",
+      "retrieved": "2026-12-12",
+      "sha256": "c2e62653d53a6dd7254de2d2d2780c8f90099bf01b7d27ee7908928639a5298f",
+      "bytes": 2592
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22395b6c04-69ec-4eb2-95a7-26b092ea42e9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202021%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2021, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "655e019e6ef53019bd51a46bb1a1673abf0158b3a20796ab1ed00ac2cda80aa8",
+      "bytes": 1527
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22395b6c04-69ec-4eb2-95a7-26b092ea42e9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202021%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2021, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "7a7a78f7a8f6fc82378ac100b3dda9fe4e49134ebf40762b938c4089c1507774",
+      "bytes": 1593
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%223bd45adf-c390-4f12-94af-61ae0db7d04b%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202022%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2022, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "6a8af01a68e0463a8e3e2972042c91df3b8215b1762b0eaa4cbe9546f42601b6",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%223bd45adf-c390-4f12-94af-61ae0db7d04b%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202022%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2022, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "1dc2fe2b9f231bc885080705bd13140ff98cec5f4d274edc9f7e8c08ada5715d",
+      "bytes": 1593
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224902d954-dd7a-466b-af6c-e35ea88ee5cd%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202020%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2020, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "da7bbb9f063dbc00cdf62243d5d8b431b32bf0d1833140d1cf4edd7001225472",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224902d954-dd7a-466b-af6c-e35ea88ee5cd%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202020%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2020, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "2607d9983391f8c394cf352bbb0e19c2e51be236448412e8b79fd338d745be4c",
+      "bytes": 1595
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224d2ef99b-b1fa-4779-8b08-2aa4b4f89189%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202024%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2024, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "00b0c186f44df2448078e5687f6f6287a9731b4963eed4886632582a93c97705",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%224d2ef99b-b1fa-4779-8b08-2aa4b4f89189%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202024%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2024, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "6f288b35fec54c96121076c051bf0a83dd4f08895e4439da7231154916be31a6",
+      "bytes": 1594
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2019, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "91138cd386ba66be1d8457c2d91b5aa76a8569a2e502b796aff64f5ed839cf0f",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2019, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "50450004e0c82e5e34a060d1082cf9d6794fab7ede72504078b263f8d079b248",
+      "bytes": 1595
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22ca555c64-5d76-4099-842f-0b31c59358a9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202025%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2025, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "7007361f23235424f04a4ba98ae58d5589875aa477219d5c5f1c9483c0058c72",
+      "bytes": 1529
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22ca555c64-5d76-4099-842f-0b31c59358a9%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202025%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2025, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "c8de05b0e310d354d308df53939311ad39946e71deff17c9250a69f5bf2c993b",
+      "bytes": 1596
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22cf7498c0-efcc-47fc-a943-71433cb7b650%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202023%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2023, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "e060df1d33f7d7921733355ce1eb0b1c5f3f11ea41d7ab0631ec2f3b50760d28",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22cf7498c0-efcc-47fc-a943-71433cb7b650%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202023%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2023, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "c77c66f00e799a5abe2c69a5e1febed7c82509af91f6fd94324a62550895496e",
+      "bytes": 1594
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22fff32f0e-69eb-4f65-8873-440af4dfb6b4%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202018%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2018, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-general-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "0d7c8c901c4f88e50dccea39f4b176dd78ee1741bcfb52dca50cc906ed89bffc",
+      "bytes": 1528
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%22fff32f0e-69eb-4f65-8873-440af4dfb6b4%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202018%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "label": "Budget 2018, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-source.json",
+      "retrieved": "2026-12-12",
+      "sha256": "669e6c1cf86b1bd3a157f103574330a13619a970c7c81336f7019c280a7de873",
+      "bytes": 1595
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=395b6c04-69ec-4eb2-95a7-26b092ea42e9&limit=0",
+      "label": "Budget 2021: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2021-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "7c0ee73aef0622437d8e764c67cc42ea670b010c3a606f763292ebe029a1ddf7",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=3bd45adf-c390-4f12-94af-61ae0db7d04b&limit=0",
+      "label": "Budget 2022: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2022-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "864da1e1c3f662bce8171f597d9b981b571f8ab96a0fc9b1c25129e8597f0c53",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=4902d954-dd7a-466b-af6c-e35ea88ee5cd&limit=0",
+      "label": "Budget 2020: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2020-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "c1c0650416f66dea02d6a5f0efa051f0c9c895c65e4a0b7fe3d16771fcc1b5f5",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=4d2ef99b-b1fa-4779-8b08-2aa4b4f89189&limit=0",
+      "label": "Budget 2024: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2024-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "5920c2511d9468e03c2993bb9eb57aaa972134c0a61c9a4129240ec760cc13d2",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=64bfb56c-cfb5-4c96-bebd-d317f08f809e&limit=0",
+      "label": "Budget 2019: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2019-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "79f842890cb068c12b0df461fb315c96e6a8139c79ab2a5e1bef4bdedf329b7e",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=ca555c64-5d76-4099-842f-0b31c59358a9&limit=0",
+      "label": "Budget 2025: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2025-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "c6954116a23e245f5919f8f1393240ef8030053cbc06d55ec789ec39b310a16f",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=cf7498c0-efcc-47fc-a943-71433cb7b650&limit=0",
+      "label": "Budget 2023: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2023-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "d2aa6dd5e65028ae32190c5d27c9a220190d10c4b5e05f0d00cd14ab3c2a575e",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search?resource_id=fff32f0e-69eb-4f65-8873-440af4dfb6b4&limit=0",
+      "label": "Budget 2018: field definitions (data.houstontx.gov datastore)",
+      "path": "data/raw/budgets/4835000/fy2018-budget-dataset-fields.json",
+      "retrieved": "2026-12-12",
+      "sha256": "eacb08938ebc6aad4188b2733f42028409d20286bb08e704d32608631fe26187",
+      "bytes": 4518
+    },
+    {
+      "url": "https://data.houstontx.gov/api/3/action/package_show?id=3a5606c7-5258-40bb-bcf8-448292427e5b",
+      "label": "Budget (dataset record on data.houstontx.gov: resources and their names)",
+      "path": "data/raw/budgets/4835000/budget-dataset-package.json",
+      "retrieved": "2026-12-12",
+      "sha256": "8736fdab3fa2ae86eceb8a747da309618f909d58362bb495d86856a153764930",
+      "bytes": 18154
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/finance/2026/I_CES.pdf",
+      "label": "FY2027 Adopted Budget: Citywide Expenditure Summary",
+      "path": "data/raw/budgets/4835000/fy2027-adopted-ces.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "a4f9e879fd0858ff8cbb32b294582996ead66b98eb6f2c8aff893bbe739385d0",
+      "bytes": 327587
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/finance/2026/I_CPS.pdf",
+      "label": "FY2027 Adopted Budget: Citywide Personnel Summary",
+      "path": "data/raw/budgets/4835000/fy2027-adopted-cps.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "cfb448213336f1ecece3a2b4fd709cff3259f8c69c1c0d965dc2024b2f8f128f",
+      "bytes": 332089
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/finance/2026/I_CRS.pdf",
+      "label": "FY2027 Adopted Budget: Citywide Revenue Summary",
+      "path": "data/raw/budgets/4835000/fy2027-adopted-crs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "1be5cc8ebb9acd0e7bdf425e0aa7b41b4c05def18423402427f12e38cacceac4",
+      "bytes": 229259
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/finance/2026/II_GFS.pdf",
+      "label": "FY2027 Adopted Budget: General Fund Summary",
+      "path": "data/raw/budgets/4835000/fy2027-adopted-gfs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "60c2b1629ecea1308a81789d6c59d1c7e1914b470931e3101dc042a20c0bb601",
+      "bytes": 728608
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/finance/2026/XII_BO_0.pdf",
+      "label": "FY2027 Adopted Budget: FY27 Budget Ordinance",
+      "path": "data/raw/budgets/4835000/fy2027-budget-ordinance.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "26c172776dc9f9ddc2d2cb3562ddc92d06f0b5172044377bae1237cb2a31aa1a",
+      "bytes": 1294634
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/22budadopt/XV_BO.pdf",
+      "label": "FY2022 Adopted Budget: FY2022 Budget Ordinance",
+      "path": "data/raw/budgets/4835000/fy2022-budget-ordinance.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "3e3b09853dd2a3aea2f209e102c74d2542cd3a9cf0ce0ce6c03840c0f2d675b6",
+      "bytes": 426570
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/24budadopt/XII_BO.pdf",
+      "label": "FY2024 Adopted Budget: FY2024 Budget Ordinance",
+      "path": "data/raw/budgets/4835000/fy2024-budget-ordinance.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "d636dc6f9d8e53fd6eb71e9649636d6c5e4ee86d999e530f0a91e1b44fc2bb5e",
+      "bytes": 1087395
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/25budadopt/XII_BO.pdf",
+      "label": "FY2025 Adopted Budget: FY2025 Budget Ordinance",
+      "path": "data/raw/budgets/4835000/fy2025-budget-ordinance.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "22d00b5d9c7e20872d9abbd968f1629e4a8f6de4e44fee42ef9f958f18c8656f",
+      "bytes": 533582
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budadopt/I_CES.pdf",
+      "label": "FY2026 Adopted Budget: Citywide Expenditure Summary",
+      "path": "data/raw/budgets/4835000/fy2026-adopted-ces.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "3cf03b35777e1bfe7018e01e2f202d37340ef5e624aed3ef7649cabf998a0c98",
+      "bytes": 241922
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budadopt/I_CPS.pdf",
+      "label": "FY2026 Adopted Budget: Citywide Personnel Summary",
+      "path": "data/raw/budgets/4835000/fy2026-adopted-cps.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "d2ca99998e33962149ebe148f315ccc9b00bdbeb3615e0d588c63b2ee710590e",
+      "bytes": 637199
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budadopt/I_CRS.pdf",
+      "label": "FY2026 Adopted Budget: Citywide Revenue Summary",
+      "path": "data/raw/budgets/4835000/fy2026-adopted-crs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "77dc0285d68c4f0c22a1805f88341431be007b82a4b10ab11f64c04fa0fb4002",
+      "bytes": 244655
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budadopt/II_GFS.pdf",
+      "label": "FY2026 Adopted Budget: General Fund Summary",
+      "path": "data/raw/budgets/4835000/fy2026-adopted-gfs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "68c7f4ae22c06fb57f045e82a64bbe1c6cfc435f612bef387c666d6dec786797",
+      "bytes": 411330
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budadopt/XII_BO.pdf",
+      "label": "FY2026 Adopted Budget: FY2026 Budget Ordinance",
+      "path": "data/raw/budgets/4835000/fy2026-budget-ordinance.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "cabf11395ed06950321999c34a947a6d5287eb5f376b9fd44079106a128e94e6",
+      "bytes": 805565
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budprop/I_CES.pdf",
+      "label": "FY2026 Proposed Budget: Citywide Expenditure Summary",
+      "path": "data/raw/budgets/4835000/fy2026-proposed-ces.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "9255b4766da8c8d9d52e5c8f5686022741b7343e0f7d760c8125b84bd99b399d",
+      "bytes": 210824
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budprop/I_CPS.pdf",
+      "label": "FY2026 Proposed Budget: Citywide Personnel Summary",
+      "path": "data/raw/budgets/4835000/fy2026-proposed-cps.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "3270bf58b72a03c7948c77e40294e2fcd23d32cb74dea46c21f31ab221446b26",
+      "bytes": 217811
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budprop/I_CRS.pdf",
+      "label": "FY2026 Proposed Budget: Citywide Revenue Summary",
+      "path": "data/raw/budgets/4835000/fy2026-proposed-crs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "bd69fdcc80e0b20737765039b3a747e2f9d197affa1dfeaff875e58a1c043630",
+      "bytes": 209494
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/26budprop/II_GFS.pdf",
+      "label": "FY2026 Proposed Budget: General Fund Summary",
+      "path": "data/raw/budgets/4835000/fy2026-proposed-gfs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "ed000f6b87a3e63360bd788d9ebe026213949f3ed43b17a7a7123203620ef703",
+      "bytes": 217366
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/27budprop/I_CES.pdf",
+      "label": "FY2027 Proposed Budget: Citywide Expenditure Summary",
+      "path": "data/raw/budgets/4835000/fy2027-proposed-ces.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "c39ac4a7a23be896dcfb215b4aa4202a9f991efbbb12ad2d4e75d2f7bb61eec8",
+      "bytes": 210162
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/27budprop/I_CPS.pdf",
+      "label": "FY2027 Proposed Budget: Citywide Personnel Summary",
+      "path": "data/raw/budgets/4835000/fy2027-proposed-cps.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "efc78ccfeb9b6e538a5d4a341169165e1583a7bb56e56d9b6674ae5bd825ef26",
+      "bytes": 313828
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/27budprop/I_CRS.pdf",
+      "label": "FY2027 Proposed Budget: Citywide Revenue Summary",
+      "path": "data/raw/budgets/4835000/fy2027-proposed-crs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "2735db55ef56ff73ebda1839d261f9643aaac185a637191bbfbd7c2c2cc18d21",
+      "bytes": 305728
+    },
+    {
+      "url": "https://www.houstontx.gov/sites/default/files/migrated/budget/27budprop/II_GFS.pdf",
+      "label": "FY2027 Proposed Budget: General Fund Summary",
+      "path": "data/raw/budgets/4835000/fy2027-proposed-gfs.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "ccd3deae9d589855dae9c33fee9c69a836520c97529d477f14175cfa76be4823",
+      "bytes": 313711
+    }
+  ]
+}

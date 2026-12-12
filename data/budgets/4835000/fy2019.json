@@ -1,0 +1,2106 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4835000",
+  "placeName": "Houston",
+  "cycle": "fy2019",
+  "cycleLabel": "Fiscal year 2019 (July 1, 2018 to June 30, 2019)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2019-budget-dataset-department",
+      "title": "Budget 2019, Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "publisher": "City of Houston Finance Department",
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "format": "json",
+      "sha256": "71f7a3c2e8071c0348202e65410f79abf7e27f435bf9122bf3441f1498e4acd3",
+      "bytes": 2196,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-4835000-fy2019-budget-dataset-department"
+    },
+    {
+      "id": "fy2019-budget-dataset-fund",
+      "title": "Budget 2019, Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "publisher": "City of Houston Finance Department",
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Fund%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22Fund%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "format": "json",
+      "sha256": "8141fcccfd934c3d56a936abe63faac1d4df7c1cb43b6857c05bf50d163abf6b",
+      "bytes": 2594,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-4835000-fy2019-budget-dataset-fund"
+    },
+    {
+      "id": "fy2019-budget-dataset-general-department",
+      "title": "Budget 2019, Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "publisher": "City of Houston Finance Department",
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22Department%20Name%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Expenditures'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22Department%20Name%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "format": "json",
+      "sha256": "70b9f880a849cc209c8eb16e62cf347521ac1ebe229b6e41a7c1d662144bc53f",
+      "bytes": 2000,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-4835000-fy2019-budget-dataset-general-department"
+    },
+    {
+      "id": "fy2019-budget-dataset-source",
+      "title": "Budget 2019, Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total (data.houstontx.gov datastore query)",
+      "publisher": "City of Houston Finance Department",
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20Type%22%20IN%20('General%20Funds'%2C%20'Enterprise%20Funds'%2C%20'Special%20Revenue%20Funds')%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "format": "json",
+      "sha256": "50450004e0c82e5e34a060d1082cf9d6794fab7ede72504078b263f8d079b248",
+      "bytes": 1595,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-4835000-fy2019-budget-dataset-source"
+    },
+    {
+      "id": "fy2019-budget-dataset-general-source",
+      "title": "Budget 2019, Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total (data.houstontx.gov datastore query)",
+      "publisher": "City of Houston Finance Department",
+      "url": "https://data.houstontx.gov/api/3/action/datastore_search_sql?sql=SELECT%20%22GL%20Category%22%20AS%20label%2C%20sum(%22Adopted%22)%20AS%20amount%20FROM%20%2264bfb56c-cfb5-4c96-bebd-d317f08f809e%22%20WHERE%20%22Fiscal%20Year%22%20%3D%202019%20AND%20%22Revenue%20or%20Expenditure%22%20%3D%20'Revenues'%20AND%20%22Fund%20ID%22%20%3D%20'1000'%20GROUP%20BY%20ROLLUP%20(%22GL%20Category%22)%20ORDER%20BY%201%20NULLS%20LAST",
+      "format": "json",
+      "sha256": "91138cd386ba66be1d8457c2d91b5aa76a8569a2e502b796aff64f5ed839cf0f",
+      "bytes": 1528,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-4835000-fy2019-budget-dataset-general-source"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2019-adopted",
+      "fiscalYear": 2019,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "Budget 2019 (data.houstontx.gov): Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "budget-funds-adopted-gross",
+          "basis": "Adopted expenditures of the General, Enterprise and Special Revenue Funds (the funds the budget ordinance adopts) in the Finance Department's Budget dataset, counted gross: a transfer between these funds is counted in the fund that budgets it and again in the fund that spends it (no interfund eliminations, so the total is larger than the budget book's citywide total). Internal Service and Service Chargeback Funds are not included.",
+          "value": {
+            "amount": 5394625443,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-department",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-expenditures-and-other-uses",
+          "basis": "General Fund (fund 1000) Total Expenditures and Other Uses: department budgets, General Government, and the General Fund's transfers for debt service and pay-as-you-go capital (the transfer of captured revenue to the Dedicated Drainage and Street Renewal Fund and the transfer to the Public Improvement Bond debt service fund). The Budget dataset's Adopted expenditures of fund 1000 are the same total.",
+          "value": {
+            "amount": 2479414133,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-general-department",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "budget-funds-revenues-gross",
+          "basis": "Adopted revenues of the General, Enterprise and Special Revenue Funds in the Finance Department's Budget dataset, counted gross (no interfund eliminations), including the GL category Other Resources (transfers from other funds, sale of capital assets). Internal Service and Service Chargeback Funds are not included. Budgeted revenue, not collections.",
+          "value": {
+            "amount": 5198619942,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-source",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenues-and-other-resources",
+          "basis": "General Fund (fund 1000) adopted revenues in the Finance Department's Budget dataset, including the GL category Other Resources (sale of capital assets, transfers from other funds): the General Fund Summary's Total Revenue and Other Sources plus its Total Other Resources. Budgeted revenue, not collections.",
+          "value": {
+            "amount": 2394797475,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-general-source",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budget-funds-adopted-gross",
+          "precision": 1,
+          "title": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+          "total": {
+            "amount": 5394625443,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-department",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "admn-and-regulatory-affairs",
+              "name": "Admn. and Regulatory Affairs",
+              "original": "Admn. & Regulatory Affairs",
+              "amount": 64242632,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Admn. & Regulatory Affairs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "business-opportunity",
+              "name": "Business Opportunity",
+              "original": "Business Opportunity",
+              "amount": 4972893,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Business Opportunity",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-controllers-office",
+              "name": "City Controller's Office",
+              "original": "City Controller's Office",
+              "amount": 8577980,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "City Controller's Office",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 10329519,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "City Council",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-secretary",
+              "name": "City Secretary",
+              "original": "City Secretary",
+              "amount": 929400,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "City Secretary",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "citywide-general-government",
+              "name": "Citywide General Government",
+              "original": "Citywide General Government",
+              "amount": 215298886,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Citywide General Government",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "convention-and-entertainment",
+              "name": "Convention and Entertainment",
+              "original": "Convention and Entertainment",
+              "amount": 102530472,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Convention and Entertainment",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "dept-of-neighborhoods-don",
+              "name": "Dept of Neighborhoods (DON)",
+              "original": "Dept of Neighborhoods (DON)",
+              "amount": 11255702,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Dept of Neighborhoods (DON)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 18726047,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Finance",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-debt-services",
+              "name": "General Debt Services",
+              "original": "General Debt Services",
+              "amount": 392745000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "General Debt Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-services-department",
+              "name": "General Services Department",
+              "original": "General Services Department",
+              "amount": 62284154,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "General Services Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-devp",
+              "name": "Housing and Community Devp.",
+              "original": "Housing and Community Devp.",
+              "amount": 502952,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Housing and Community Devp.",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-airport-system-has",
+              "name": "Houston Airport System (HAS)",
+              "original": "Houston Airport System (HAS)",
+              "amount": 527403911,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Airport System (HAS)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-emergency-center-hec",
+              "name": "Houston Emergency Center (HEC)",
+              "original": "Houston Emergency Center (HEC)",
+              "amount": 38194213,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Emergency Center (HEC)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-fire-department-hfd",
+              "name": "Houston Fire Department (HFD)",
+              "original": "Houston Fire Department (HFD)",
+              "amount": 503459709,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Fire Department (HFD)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-health-department",
+              "name": "Houston Health Department",
+              "original": "Houston Health Department",
+              "amount": 98980781,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Health Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-information-tech-svcs",
+              "name": "Houston Information Tech Svcs",
+              "original": "Houston Information Tech Svcs",
+              "amount": 17619784,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Information Tech Svcs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-police-department-hpd",
+              "name": "Houston Police Department-HPD",
+              "original": "Houston Police Department-HPD",
+              "amount": 906354602,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Police Department-HPD",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-public-works-hpw",
+              "name": "Houston Public Works - HPW",
+              "original": "Houston Public Works - HPW",
+              "amount": 2097080244,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Public Works - HPW",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "human-resources-dept",
+              "name": "Human Resources Dept.",
+              "original": "Human Resources Dept.",
+              "amount": 2720150,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Human Resources Dept.",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "legal-department",
+              "name": "Legal Department",
+              "original": "Legal Department",
+              "amount": 15999495,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Legal Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 41435700,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Library",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 31613582,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Mayor's Office",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipal-courts-department",
+              "name": "Municipal Courts Department",
+              "original": "Municipal Courts Department",
+              "amount": 33035347,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Municipal Courts Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 90322022,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Parks & Recreation",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "Planning & Development",
+              "amount": 12470610,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Planning & Development",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-management",
+              "name": "Solid Waste Management",
+              "original": "Solid Waste Management",
+              "amount": 85539656,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Solid Waste Management",
+                "column": "Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "budget-funds-adopted-gross",
+          "precision": 1,
+          "title": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+          "total": {
+            "amount": 5394625443,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-fund",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "assetforfeituretreas",
+              "name": "AssetForfeitureTreas",
+              "original": "AssetForfeitureTreas",
+              "amount": 10600000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "AssetForfeitureTreas",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "auto-dealers",
+              "name": "Auto Dealers",
+              "original": "Auto Dealers",
+              "amount": 9472040,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Auto Dealers",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "barc-special-revenue",
+              "name": "BARC Special Revenue",
+              "original": "BARC Special Revenue",
+              "amount": 13154295,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "BARC Special Revenue",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "bayou-greenway-2020",
+              "name": "Bayou Greenway 2020",
+              "original": "Bayou Greenway 2020",
+              "amount": 1347227,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Bayou Greenway 2020",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "building-inspection",
+              "name": "Building Inspection",
+              "original": "Building Inspection",
+              "amount": 91470800,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Building Inspection",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "c-and-e-facilityrev",
+              "name": "C and E FacilityRev",
+              "original": "C&E FacilityRev",
+              "amount": 102530472,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "C&E FacilityRev",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "child-safety-fund",
+              "name": "Child Safety Fund",
+              "original": "Child Safety Fund",
+              "amount": 3405000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Child Safety Fund",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "combinedutilsystgen",
+              "name": "CombinedUtilSystGen",
+              "original": "CombinedUtilSystGen",
+              "amount": 224276300,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "CombinedUtilSystGen",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "combinedutilsystoper",
+              "name": "CombinedUtilSystOper",
+              "original": "CombinedUtilSystOper",
+              "amount": 494495600,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "CombinedUtilSystOper",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "contractor-respon-fd",
+              "name": "Contractor Respon Fd",
+              "original": "Contractor Respon Fd",
+              "amount": 1325238,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Contractor Respon Fd",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "ddsrf-drainage-charge",
+              "name": "DDSRF-Drainage Charge",
+              "original": "DDSRF-Drainage Charge",
+              "amount": 227970300,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "DDSRF-Drainage Charge",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "essent-pub-hlth-svcs",
+              "name": "Essent Pub Hlth Svcs",
+              "original": "Essent Pub Hlth Svcs",
+              "amount": 28981901,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Essent Pub Hlth Svcs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "forensic-transition",
+              "name": "Forensic Transition",
+              "original": "Forensic Transition",
+              "amount": 2655914,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Forensic Transition",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 2479414133,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "General Fund",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "has-aifcapitaloutlay",
+              "name": "HAS-AIFCapitalOutlay",
+              "original": "HAS-AIFCapitalOutlay",
+              "amount": 8245307,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "HAS-AIFCapitalOutlay",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "has-revenue",
+              "name": "HAS-Revenue",
+              "original": "HAS-Revenue",
+              "amount": 519158604,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "HAS-Revenue",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "health-special",
+              "name": "Health Special",
+              "original": "Health Special",
+              "amount": 5756881,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Health Special",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "historic-preservatio",
+              "name": "Historic Preservatio",
+              "original": "Historic Preservatio",
+              "amount": 386845,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Historic Preservatio",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houstonemergencyctr",
+              "name": "HoustonEmergencyCtr",
+              "original": "HoustonEmergencyCtr",
+              "amount": 28431855,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "HoustonEmergencyCtr",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-transtar",
+              "name": "Houston Transtar",
+              "original": "Houston Transtar",
+              "amount": 3169100,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Houston Transtar",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "laboratory-svcs",
+              "name": "Laboratory Svcs",
+              "original": "Laboratory Svcs",
+              "amount": 569400,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Laboratory Svcs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "local-truancy-prevention-and-diversion-fund",
+              "name": "Local Truancy Prevention and Diversion Fund",
+              "original": "Local Truancy Prevention & Diversion Fund",
+              "amount": 1519747,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Local Truancy Prevention & Diversion Fund",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "m-r-r-fund",
+              "name": "M.R.R Fund",
+              "original": "M.R.R Fund",
+              "amount": 21071957,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "M.R.R Fund",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipalcrtsecurity",
+              "name": "MunicipalCrtSecurity",
+              "original": "MunicipalCrtSecurity",
+              "amount": 659693,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "MunicipalCrtSecurity",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipalcrttech",
+              "name": "MunicipalCrtTech",
+              "original": "MunicipalCrtTech",
+              "amount": 863649,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "MunicipalCrtTech",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "parkhouston-srf",
+              "name": "ParkHouston SRF",
+              "original": "ParkHouston SRF",
+              "amount": 21948972,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "ParkHouston SRF",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "parks-golf-special",
+              "name": "Parks Golf Special",
+              "original": "Parks Golf Special",
+              "amount": 5402236,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Parks Golf Special",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "park-special-rev",
+              "name": "Park Special Rev.",
+              "original": "Park Special Rev.",
+              "amount": 5558973,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Park Special Rev.",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "p-and-dd-spec-revenue",
+              "name": "P and Dd Spec Revenue",
+              "original": "P&DD SPEC REVENUE",
+              "amount": 8033091,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "P&DD SPEC REVENUE",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "police-special-svcs",
+              "name": "Police Special Svcs",
+              "original": "Police Special Svcs",
+              "amount": 8960015,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Police Special Svcs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "recycling-revenue",
+              "name": "Recycling Revenue",
+              "original": "Recycling Revenue",
+              "amount": 5282603,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Recycling Revenue",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "special-waste",
+              "name": "Special Waste",
+              "original": "Special Waste",
+              "amount": 5946765,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Special Waste",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "state-cable-tv",
+              "name": "State Cable TV",
+              "original": "State Cable TV",
+              "amount": 4170619,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "State Cable TV",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "stormwater-fund",
+              "name": "Stormwater Fund",
+              "original": "Stormwater Fund",
+              "amount": 67816200,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Stormwater Fund",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "swimming-pool-safety",
+              "name": "Swimming Pool Safety",
+              "original": "Swimming Pool Safety",
+              "amount": 1684517,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Swimming Pool Safety",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "tourism-promotion-srf",
+              "name": "Tourism Promotion SRF",
+              "original": "Tourism Promotion SRF",
+              "amount": 20231594,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Tourism Promotion SRF",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "wtr-and-swrsystoperating",
+              "name": "Wtr and SwrSystOperating",
+              "original": "Wtr&SwrSystOperating",
+              "amount": 958657600,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-fund",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Wtr&SwrSystOperating",
+                "column": "Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-expenditures-and-other-uses",
+          "precision": 1,
+          "title": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+          "total": {
+            "amount": 2479414133,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-general-department",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "admn-and-regulatory-affairs",
+              "name": "Admn. and Regulatory Affairs",
+              "original": "Admn. & Regulatory Affairs",
+              "amount": 29139365,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Admn. & Regulatory Affairs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "business-opportunity",
+              "name": "Business Opportunity",
+              "original": "Business Opportunity",
+              "amount": 3647655,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Business Opportunity",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-controllers-office",
+              "name": "City Controller's Office",
+              "original": "City Controller's Office",
+              "amount": 8577980,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "City Controller's Office",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 10329519,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "City Council",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "city-secretary",
+              "name": "City Secretary",
+              "original": "City Secretary",
+              "amount": 929400,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "City Secretary",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "citywide-general-government",
+              "name": "Citywide General Government",
+              "original": "Citywide General Government",
+              "amount": 215298886,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Citywide General Government",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "dept-of-neighborhoods-don",
+              "name": "Dept of Neighborhoods (DON)",
+              "original": "Dept of Neighborhoods (DON)",
+              "amount": 11255702,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Dept of Neighborhoods (DON)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 18726047,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Finance",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-debt-services",
+              "name": "General Debt Services",
+              "original": "General Debt Services",
+              "amount": 392745000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "General Debt Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-services-department",
+              "name": "General Services Department",
+              "original": "General Services Department",
+              "amount": 43058351,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "General Services Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "housing-and-community-devp",
+              "name": "Housing and Community Devp.",
+              "original": "Housing and Community Devp.",
+              "amount": 502952,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Housing and Community Devp.",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-emergency-center-hec",
+              "name": "Houston Emergency Center (HEC)",
+              "original": "Houston Emergency Center (HEC)",
+              "amount": 9762358,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Emergency Center (HEC)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-fire-department-hfd",
+              "name": "Houston Fire Department (HFD)",
+              "original": "Houston Fire Department (HFD)",
+              "amount": 503459709,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Fire Department (HFD)",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-health-department",
+              "name": "Houston Health Department",
+              "original": "Houston Health Department",
+              "amount": 56041317,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Health Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-information-tech-svcs",
+              "name": "Houston Information Tech Svcs",
+              "original": "Houston Information Tech Svcs",
+              "amount": 17619784,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Information Tech Svcs",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-police-department-hpd",
+              "name": "Houston Police Department-HPD",
+              "original": "Houston Police Department-HPD",
+              "amount": 871261633,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Police Department-HPD",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "houston-public-works-hpw",
+              "name": "Houston Public Works - HPW",
+              "original": "Houston Public Works - HPW",
+              "amount": 29224344,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Houston Public Works - HPW",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "human-resources-dept",
+              "name": "Human Resources Dept.",
+              "original": "Human Resources Dept.",
+              "amount": 2720150,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Human Resources Dept.",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "legal-department",
+              "name": "Legal Department",
+              "original": "Legal Department",
+              "amount": 15999495,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Legal Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 41268100,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Library",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 7211369,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Mayor's Office",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipal-courts-department",
+              "name": "Municipal Courts Department",
+              "original": "Municipal Courts Department",
+              "amount": 29992258,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Municipal Courts Department",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 76167432,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Parks & Recreation",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "planning-and-development",
+              "name": "Planning and Development",
+              "original": "Planning & Development",
+              "amount": 4218274,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Planning & Development",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-management",
+              "name": "Solid Waste Management",
+              "original": "Solid Waste Management",
+              "amount": 80257053,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-department",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Solid Waste Management",
+                "column": "Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-all-funds-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "budget-funds-revenues-gross",
+          "precision": 1,
+          "title": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+          "total": {
+            "amount": 5198619942,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-source",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 1847647683,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Charges for Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "direct-interfund-services",
+              "name": "Direct Interfund Services",
+              "original": "Direct Interfund Services",
+              "amount": 61437426,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Direct Interfund Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "electric-franchise",
+              "name": "Electric Franchise",
+              "original": "Electric Franchise",
+              "amount": 100840676,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Electric Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "gas-franchise",
+              "name": "Gas Franchise",
+              "original": "Gas Franchise",
+              "amount": 12324130,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Gas Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "General Property Taxes",
+              "amount": 1200812545,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "General Property Taxes",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "indirect-interfund-services",
+              "name": "Indirect Interfund Services",
+              "original": "Indirect Interfund Services",
+              "amount": 35046644,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Indirect Interfund Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "industrial-assessment",
+              "name": "Industrial Assessment",
+              "original": "Industrial Assessment",
+              "amount": 19463053,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Industrial Assessment",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 29196061,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Interest",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 142000335,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Intergovernmental",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 113441587,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Licenses and Permits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "miscellaneous-other",
+              "name": "Miscellaneous/Other",
+              "original": "Miscellaneous/Other",
+              "amount": 84526287,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Miscellaneous/Other",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipal-courts-fines-and-forfeits",
+              "name": "Municipal Courts Fines and Forfeits",
+              "original": "Municipal Courts Fines and Forfeits",
+              "amount": 23552368,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Municipal Courts Fines and Forfeits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-fines-and-forfeits",
+              "name": "Other Fines and Forfeits",
+              "original": "Other Fines and Forfeits",
+              "amount": 14447399,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Other Fines and Forfeits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-franchise",
+              "name": "Other Franchise",
+              "original": "Other Franchise",
+              "amount": 31218442,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Other Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-resources",
+              "name": "Other Resources",
+              "original": "Other Resources",
+              "amount": 681574944,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Other Resources",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-tax",
+              "name": "Other Tax",
+              "original": "Other Tax",
+              "amount": 106703362,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Other Tax",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 657700000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Sales Taxes",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "telephone-franchise",
+              "name": "Telephone Franchise",
+              "original": "Telephone Franchise",
+              "amount": 36687000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total",
+                "row": "Telephone Franchise",
+                "column": "Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenues-and-other-resources",
+          "precision": 1,
+          "title": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+          "total": {
+            "amount": 2394797475,
+            "receipt": {
+              "doc": "fy2019-budget-dataset-general-source",
+              "page": null,
+              "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+              "row": "ROLLUP total (all rows of the query)",
+              "column": "Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 55197885,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Charges for Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "direct-interfund-services",
+              "name": "Direct Interfund Services",
+              "original": "Direct Interfund Services",
+              "amount": 58505026,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Direct Interfund Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "electric-franchise",
+              "name": "Electric Franchise",
+              "original": "Electric Franchise",
+              "amount": 100840676,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Electric Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "gas-franchise",
+              "name": "Gas Franchise",
+              "original": "Gas Franchise",
+              "amount": 12324130,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Gas Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "general-property-taxes",
+              "name": "General Property Taxes",
+              "original": "General Property Taxes",
+              "amount": 1200812545,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "General Property Taxes",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "indirect-interfund-services",
+              "name": "Indirect Interfund Services",
+              "original": "Indirect Interfund Services",
+              "amount": 29245944,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Indirect Interfund Services",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "industrial-assessment",
+              "name": "Industrial Assessment",
+              "original": "Industrial Assessment",
+              "amount": 19463053,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Industrial Assessment",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 6011000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Interest",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "intergovernmental",
+              "name": "Intergovernmental",
+              "original": "Intergovernmental",
+              "amount": 66152478,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Intergovernmental",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 32858867,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Licenses and Permits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "miscellaneous-other",
+              "name": "Miscellaneous/Other",
+              "original": "Miscellaneous/Other",
+              "amount": 21124086,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Miscellaneous/Other",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "municipal-courts-fines-and-forfeits",
+              "name": "Municipal Courts Fines and Forfeits",
+              "original": "Municipal Courts Fines and Forfeits",
+              "amount": 21591068,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Municipal Courts Fines and Forfeits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-fines-and-forfeits",
+              "name": "Other Fines and Forfeits",
+              "original": "Other Fines and Forfeits",
+              "amount": 3977542,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Other Fines and Forfeits",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-franchise",
+              "name": "Other Franchise",
+              "original": "Other Franchise",
+              "amount": 26675642,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Other Franchise",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-resources",
+              "name": "Other Resources",
+              "original": "Other Resources",
+              "amount": 27927171,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Other Resources",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "other-tax",
+              "name": "Other Tax",
+              "original": "Other Tax",
+              "amount": 17703362,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Other Tax",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "sales-taxes",
+              "name": "Sales Taxes",
+              "original": "Sales Taxes",
+              "amount": 657700000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Sales Taxes",
+                "column": "Adopted"
+              }
+            },
+            {
+              "key": "telephone-franchise",
+              "name": "Telephone Franchise",
+              "original": "Telephone Franchise",
+              "amount": 36687000,
+              "receipt": {
+                "doc": "fy2019-budget-dataset-general-source",
+                "page": null,
+                "pageLabel": "data.houstontx.gov datastore query: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "table": "Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total",
+                "row": "Telephone Franchise",
+                "column": "Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the Finance Department's Budget dataset on data.houstontx.gov (resource \"Budget 2019\"), whose Adopted column the dataset defines as the Annual Operating Budget City Council passes in June. The dataset has one row per fund, department and GL account and prints no totals: each table is a sum the portal's datastore computes (datastore_search_sql), and its total is the same query's ROLLUP row.",
+        "The budget book of this year is published as scanned pages, so its tables are not read. The dataset's adopted General Fund expenditures equal the books' General Fund Total Expenditures and Other Uses; its all-funds figures are gross of transfers between funds, unlike the book's citywide summaries, which are net of interfund eliminations.",
+        "No proposed budget and no FTEs are recorded for this year: the dataset holds the adopted budget only and no positions.",
+        "Department and fund names are as the dataset spells them, which differs from the books (\"Houston Police Department-HPD\", \"Wtr&SwrSystOperating\")."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2019-adopted-spending-all-funds-by-department",
+      "description": "fy2019-adopted: the 27 lines of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" add up to its stated total of 5,394,625,443 (within the book's rounding, 14)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-adopted-spending-all-funds-by-department",
+      "description": "fy2019-adopted: the total of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-adopted-spending-all-funds-by-fund",
+      "description": "fy2019-adopted: the 37 lines of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" add up to its stated total of 5,394,625,443 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-adopted-spending-all-funds-by-fund",
+      "description": "fy2019-adopted: the total of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Fund Name, expenditure rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-adopted-spending-general-fund-by-department",
+      "description": "fy2019-adopted: the 25 lines of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total\" add up to its stated total of 2,479,414,133 (within the book's rounding, 13)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-adopted-spending-general-fund-by-department",
+      "description": "fy2019-adopted: the total of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by Department Name, expenditure rows of the General Fund (Fund ID 1000), with the ROLLUP total\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-adopted-revenue-all-funds-by-source",
+      "description": "fy2019-adopted: the 18 lines of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" add up to its stated total of 5,198,619,942 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-adopted-revenue-all-funds-by-source",
+      "description": "fy2019-adopted: the total of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General, Enterprise and Special Revenue Funds, with the ROLLUP total\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2019-adopted-revenue-general-fund-by-source",
+      "description": "fy2019-adopted: the 18 lines of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total\" add up to its stated total of 2,394,797,475 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2019-adopted-revenue-general-fund-by-source",
+      "description": "fy2019-adopted: the total of \"Budget 2019 (Finance Department Budget dataset), Adopted: sum of Adopted by GL Category, revenue rows of the General Fund (Fund ID 1000), with the ROLLUP total\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2019-adopted-spending",
+      "description": "fy2019-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2019-adopted-revenue",
+      "description": "fy2019-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2019-adopted",
+      "description": "fy2019-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2019-adopted",
+      "description": "fy2019-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Adopted budget only, from the Finance Department's Budget dataset: the proposed and adopted books of this year are published as scanned pages without a readable text layer.",
+    "No dates are recorded: the budget ordinance printed in this year's adopted book is a scan."
+  ]
+}
