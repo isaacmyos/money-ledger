@@ -9,6 +9,7 @@
 //
 // Every item code that appears in a file for a state or state-and-local total must be listed in
 // exactly one place below (a field, LIQUOR_STORE_ITEMS or NON_FLOW_ITEMS), or the build fails.
+import type { MappingFile } from "../../schema/mappings.ts";
 import type { RevenueSource, SpendingFunction } from "../../schema/types.ts";
 
 export type CensusScope = "state_government" | "state_and_local";
@@ -156,13 +157,14 @@ export const SPENDING_MAPPING: Record<SpendingFunction, FieldMapping> = {
 /** Id of the mapping table written to data/mappings/<id>.json and cited by receipts. */
 export const MAPPING_ID = "census-general";
 
-/** Field path -> item codes, the table receipts point to instead of repeating item lists. */
-export function mappingTable(): Record<string, string[]> {
-  const table: Record<string, string[]> = {};
-  for (const [key, m] of Object.entries(REVENUE_MAPPING))
-    table[`revenue.bySource.${key}`] = [...m.items];
-  for (const [key, m] of Object.entries(SPENDING_MAPPING))
-    table[`spending.byFunction.${key}`] = [...m.items];
+/** Field path -> item codes and note: the table receipts point to instead of repeating both. */
+export function mappingTable(): MappingFile {
+  const table: MappingFile = {};
+  const add = (path: string, m: FieldMapping) => {
+    table[path] = { items: [...m.items], ...(m.note ? { note: m.note } : {}) };
+  };
+  for (const [key, m] of Object.entries(REVENUE_MAPPING)) add(`revenue.bySource.${key}`, m);
+  for (const [key, m] of Object.entries(SPENDING_MAPPING)) add(`spending.byFunction.${key}`, m);
   return table;
 }
 

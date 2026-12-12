@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PlaceFile, Source } from "../../schema/types.ts";
 import { SCHEMA_VERSION } from "../../schema/types.ts";
+import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { fetchRaw, type FetchOptions } from "../lib/download.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
@@ -139,7 +140,10 @@ async function main() {
   validateSources(sources, "census sources");
   await writeJsonIfChanged(join(REPO, "data/sources/census.json"), sources);
   await writeJsonIfChanged(join(REPO, "data/census/published-lines.json"), extract);
-  await writeJsonIfChanged(join(REPO, `data/mappings/${MAPPING_ID}.json`), mappingTable());
+  await writeJsonIfChanged(
+    join(REPO, `data/mappings/${MAPPING_ID}.json`),
+    validateMapping(mappingTable(), MAPPING_ID),
+  );
   await writeJsonIfChanged(MANIFEST_PATH, sortedManifest(manifest));
   log(`wrote ${places.size} place files for ${CENSUS_YEARS[0]!.year}-${LATEST_YEAR}`);
 }

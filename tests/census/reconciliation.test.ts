@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FinanceRecord, PlaceFile, Source } from "../../schema/types.ts";
+import { validateMapping } from "../../schema/mappings.ts";
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { buildRecord, failedChecks, type Check } from "../../pipeline/census/build.ts";
 import { checkRecordInvariants } from "../../pipeline/census/invariants.ts";
@@ -125,7 +126,7 @@ describe("Census state place files", () => {
   });
 
   it("point receipts only to mapping entries that exist", () => {
-    const table = readJson<Record<string, string[]>>(`data/mappings/${MAPPING_ID}.json`);
+    const table = validateMapping(readJson(`data/mappings/${MAPPING_ID}.json`), MAPPING_ID);
     expect(table).toEqual(mappingTable());
     let resolved = 0;
     for (const file of places.values()) {
@@ -133,7 +134,10 @@ describe("Census state place files", () => {
         for (const [path, ref] of Object.entries(r.receipts)) {
           if (ref.mapping === undefined) continue;
           expect(ref.mapping, `${r.placeId} ${r.fiscalYear} ${path}`).toBe(MAPPING_ID);
-          expect(table[path], `${r.placeId} ${r.fiscalYear} ${path}`).toBeDefined();
+          const entry = table[path];
+          expect(entry, `${r.placeId} ${r.fiscalYear} ${path}`).toBeDefined();
+          // A record keeps its own note only when it says something the mapping doesn't.
+          if (ref.note !== undefined) expect(ref.note).not.toBe(entry!.note);
           resolved++;
         }
       }

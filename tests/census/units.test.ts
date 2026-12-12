@@ -2,7 +2,8 @@ import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildRecord, failedChecks, type YearData } from "../../pipeline/census/build.ts";
 import { checkRecordInvariants } from "../../pipeline/census/invariants.ts";
-import { REVENUE_MAPPING, SPENDING_MAPPING } from "../../pipeline/census/mapping.ts";
+import { mappingTable, REVENUE_MAPPING, SPENDING_MAPPING } from "../../pipeline/census/mapping.ts";
+import { validateMapping } from "../../schema/mappings.ts";
 import { fipsFromCensusAlphaCode, STATES } from "../../pipeline/census/states.ts";
 import { parseStateType, type ItemTable } from "../../pipeline/census/statetype.ts";
 import { parseGs00, type PublishedTable } from "../../pipeline/census/summary.ts";
@@ -283,6 +284,13 @@ describe("record builder", () => {
 });
 
 describe("mapping", () => {
+  it("writes a table that validates, with an entry and note per field", () => {
+    const table = validateMapping(mappingTable());
+    expect(table["revenue.bySource.property_tax"]).toEqual({ items: ["T01"] });
+    expect(table["revenue.bySource.sales_tax"]!.note).toMatch(/General sales/);
+    expect(() => validateMapping({ "revenue.bySource.x": { items: [] } })).toThrow();
+  });
+
   it("lists every item code in exactly one field", () => {
     const all = [...Object.values(REVENUE_MAPPING), ...Object.values(SPENDING_MAPPING)].flatMap(
       (m) => m.items,

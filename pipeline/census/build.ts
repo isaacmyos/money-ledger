@@ -215,22 +215,18 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   record.notes.push(...scopeNotes(data, fips, scope));
   const checks: Check[] = [];
   // Receipts point to the shared mapping table (data/mappings/census-general.json) for the
-  // field's item codes instead of repeating them; notes carry what is specific to this record.
-  const unitsRef = (
-    codes: readonly string[],
-    note: string | undefined,
-    inBasis: boolean,
-  ): SourceRef => {
+  // field's item codes and explanation; a receipt's own note says only what is specific to this
+  // record (a real zero, or a rounding remainder).
+  const unitsRef = (codes: readonly string[], inBasis: boolean): SourceRef => {
     const none =
       inBasis && !codes.some((code) => items.has(code))
         ? "Census reports none of this field's items for this place and year, so the amount is 0."
         : undefined;
-    const text = [note, none].filter(Boolean).join(" ");
     return {
       sourceId: data.unitsSourceId,
       items: [],
       mapping: MAPPING_ID,
-      ...(text ? { note: text } : {}),
+      ...(none ? { note: none } : {}),
     };
   };
   const summaryRef = (used: PublishedLine[], note?: string): SourceRef => ({
@@ -285,14 +281,14 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
       const treatment = fieldTreatment(m, scope);
       if (treatment !== "in_basis") {
         target[key] = treatment === "outside_basis" ? OUTSIDE_BASIS : NOT_APPLICABLE;
-        record.receipts[path] = unitsRef(m.items, m.note, false);
+        record.receipts[path] = unitsRef(m.items, false);
         continue;
       }
       const s = sumItems(items, m.items);
       parts.set(key, s.total);
       sum += s.total;
       count += s.count;
-      record.receipts[path] = unitsRef(m.items, m.note, true);
+      record.receipts[path] = unitsRef(m.items, true);
     }
     if (total === null) {
       // Without a published total there is nothing to reconcile, so the parts stay unreported too.
