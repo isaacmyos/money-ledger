@@ -28,7 +28,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 20 | Kansas | todo | pdf/web | todo | MR (blocked) |
 | 21 | Kentucky | todo | pdf/web | todo | MR |
 | 22 | Louisiana | todo | pdf/web | todo | pdf/web |
-| 23 | Maine | todo | pdf/web | todo | MR |
+| 23 | Maine | todo | pdf/web | todo | MR (blocked) |
 | 24 | Maryland | done | MR | done | MR |
 | 25 | Massachusetts | done | MR | done | MR |
 | 26 | Michigan | done | pdf/web | todo | pdf/web |
@@ -37,7 +37,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 29 | Missouri | todo | pdf/web | done | MR |
 | 30 | Montana | todo | — | todo | pdf/web |
 | 31 | Nebraska | done | MR | todo | pdf/web |
-| 32 | Nevada | todo | MR | todo | MR |
+| 32 | Nevada | done | MR | todo | MR |
 | 33 | New Hampshire | todo | MR (blocked) | todo | MR (blocked) |
 | 34 | New Jersey | done | MR | done | MR |
 | 35 | New Mexico | todo | MR | done | MR |
@@ -51,7 +51,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 44 | Rhode Island | todo | pdf/web | todo | MR |
 | 45 | South Carolina | todo | pdf/web | todo | — |
 | 46 | South Dakota | todo | pdf/web | done | MR |
-| 47 | Tennessee | todo | pdf/web | todo | pdf/web |
+| 47 | Tennessee | done | pdf/web | todo | pdf/web |
 | 48 | Texas | done | pdf/web | todo | pdf/web |
 | 49 | Utah | todo | pdf/web | todo | MR (blocked) |
 | 50 | Vermont | todo | MR | done | MR |
@@ -77,7 +77,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 1077580 | Wilmington | todo | — (blocked) | todo | — (blocked) |
 | 1235000 | Jacksonville | todo | pdf/web | todo | — |
 | 1304000 | Atlanta | todo | — (blocked) | todo | — (blocked) |
-| 1517000 | Honolulu (City and County) | todo | MR | todo | — |
+| 1517000 | Honolulu (City and County) | done | MR | todo | — |
 | 1608830 | Boise | todo | pdf/web | todo | — |
 | 1714000 | Chicago | done | MR | done | MR |
 | 1836000 | Indianapolis (consolidated city-county) | todo | pdf/web | todo | — |

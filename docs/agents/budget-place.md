@@ -31,6 +31,8 @@ Record the budget's revenue tables even when they're headed "Estimate", "Estimat
 ## Check robots.txt first
 Before any download, fetch the host's robots.txt. If it disallows the paths you need for all agents or for ours, stop, record the place as blocked in your report, and don't use Chrome to get around it.
 
+If a host answers the workspace with a bot block (a CloudFront, Akamai or Cloudflare 403), treat the source as blocked: don't switch to Chrome to get the same pages. Record it and move on.
+
 ## Accuracy is the product
 Every number needs a receipt: URL, sha256 and page. Every arithmetic check must pass, or the place is blocked with an explanation. Never estimate a number. Never mix proposed and adopted figures.
 

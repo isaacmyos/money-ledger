@@ -9,14 +9,16 @@
       "url": "https://opencheckbook.maine.gov/index.html",
       "format": "Open Checkbook search (Excel export per view) plus yearly Excel vendor files on Controller Data Share page",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "Open Checkbook FY2009-FY2027 (data through 10/30/2026); Excel vendor files FY2015-FY2025",
       "update_frequency": "Monthly (last updated 2026-11-12)",
       "notes": "Data Share files are vendor-by-department-by-object annual totals, not individual payments. Verified fy2025_Vendor_data.xlsx (4.8 MB, one sheet per department code, columns: DEPT CODE, FY, FUND, DEPT NAME, NAME, ALIAS, ADDRESS1/2, CITY, ST, ZIP, OBJ, OBJECT NAME, AMOUNT); includes some individuals' names, so drop them. Payment-level detail only through the search UI.",
       "file_urls": [
         "https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/fy2025_Vendor_data.xlsx",
         "https://www.maine.gov/osc/administration/data-share (index of all years)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "www.maine.gov answers the workspace with a CloudFront 403 bot block; the safety system refused the Chrome route. Not retried (lead 2026-12-12)."
     },
     "budget_enacted": {
       "exists": "yes",
