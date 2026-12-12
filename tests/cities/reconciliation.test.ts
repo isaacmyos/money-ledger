@@ -68,7 +68,10 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
         const r = file.records[0]!;
         expect(r.revenue.total, c.name).toEqual(dollars(sum(isGeneralRevenueItem)));
         expect(r.spending.total, c.name).toEqual(dollars(sum(isGeneralExpenditureItem)));
-        expect(r.debtOutstanding, c.name).toEqual(dollars(sum((x) => DEBT_ITEMS.includes(x))));
+        const debt = sum((x) => DEBT_ITEMS.includes(x));
+        // Not reported (the missing-value rule) only where Census has no debt items at all.
+        if (r.debtOutstanding.kind === "not_reported") expect(debt, c.name).toBe(0);
+        else expect(r.debtOutstanding, c.name).toEqual(dollars(debt));
         const fields: (readonly [Amount, CityField])[] = [
           ...REVENUE_SOURCES.map((k) => [r.revenue.bySource[k], REVENUE_FIELDS[k]] as const),
           ...SPENDING_FUNCTIONS.map((k) => [r.spending.byFunction[k], SPENDING_FIELDS[k]] as const),
@@ -77,7 +80,8 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
           const raw = sum((x) => field.items.includes(x));
           if (amount.kind === "value") expect(amount.amount).toBe(raw * 1000);
           // Anything not shown as a value must have nothing to show.
-          else if (amount.kind === "not_applicable") expect(raw).toBe(0);
+          else if (amount.kind === "not_applicable" || amount.kind === "not_reported")
+            expect(raw).toBe(0);
           else expect(field.outsideBasis).toBe(true);
         }
       }

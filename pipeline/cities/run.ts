@@ -12,6 +12,7 @@ import { SCHEMA_VERSION, type PlaceFile, type Source } from "../../schema/types.
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { MAPPING_ID } from "../census/mapping.ts";
 import { STATES } from "../census/states.ts";
+import { CENSUS_YEARS } from "../census/years.ts";
 import { fetchRaw, type FetchOptions, type RawFile } from "../lib/download.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
@@ -38,7 +39,7 @@ import { isGeneralExpenditureItem, isGeneralRevenueItem, DEBT_ITEMS } from "./ma
 import { parseSubEst, populationIn, type PopRow } from "./popest.ts";
 import { parseMunicipalLines, publishedTotals, type PublishedTotals } from "./published.ts";
 import { listOf, titleCase } from "./names.ts";
-import { buildCityRecord } from "./record.ts";
+import { buildCityRecord, type AdjacentItems } from "./record.ts";
 import { buildResponsibilities } from "./responsibilities.ts";
 import { CITY_SCHOOL_SYSTEMS, checkSchoolTable, parseDependentSystems } from "./schools.ts";
 import { selectCities, type CityChoice } from "./select.ts";
@@ -204,6 +205,34 @@ async function main() {
     );
   }
 
+  // 2b. The survey year before each city's, for the missing-value rule (lib/missing.ts): the same
+  // government, found by its Census ID or, failing that, by its place code.
+  const before = new Map<string, { year: number; unit: Government }>();
+  const wantedIn = new Map<number, Set<string>>();
+  for (const c of cities) {
+    const { year, unit } = unitOf.get(c.id)!;
+    const y = year - 1;
+    if (!CENSUS_YEARS.some((cy) => cy.year === y)) continue;
+    if (!years.has(y)) years.set(y, await loadYear(options, y));
+    const directory = years.get(y)!.directory;
+    const same = directory.get(unit.id) ?? findUnit(c, directory);
+    if (same === undefined) continue;
+    before.set(c.id, { year: y, unit: same });
+    wantedIn.set(y, (wantedIn.get(y) ?? new Set()).add(same.id));
+  }
+  const adjacentItems = new Map<number, UnitItems>();
+  for (const [y, wanted] of wantedIn) {
+    adjacentItems.set(y, parseUnitItems(years.get(y)!.dataText, y, wanted));
+    if (!sources.some((s) => s.id === SOURCE_IDS.units(y))) {
+      addSource(
+        SOURCE_IDS.units(y),
+        `${y} Individual Unit File: Fin_PID_${y}.txt (directory) and the item file for each government, in thousands of dollars (used to tell a field the city didn't report from a real zero)`,
+        years.get(y)!.zip,
+        y,
+      );
+    }
+  }
+
   // 3. Cities that are also their county's government need an explicit population decision.
   const problems: string[] = [];
   for (const c of cities) {
@@ -322,6 +351,19 @@ async function main() {
         `Census estimated ${imputed} of the ${cityItems.size} items in this record because the city did not report them.`,
       );
     }
+    const prior = before.get(c.id);
+    const adjacent: AdjacentItems[] = (prior === undefined ? [] : [prior]).flatMap((a) => {
+      const its = adjacentItems.get(a.year)?.get(a.unit.id);
+      const aEnd = a.unit.fiscalYearEnd ?? end;
+      return its === undefined
+        ? []
+        : [
+            {
+              label: `Census survey ${a.year} (fiscal year ending ${MONTHS[aEnd.month - 1]} ${aEnd.day}, ${fiscalYearEnding(a.year, aEnd.month)})`,
+              items: its,
+            },
+          ];
+    });
     const record = buildCityRecord({
       placeId: c.id,
       surveyYear: year,
@@ -334,7 +376,9 @@ async function main() {
         sourceId: SOURCE_IDS.popest,
         column: `POPESTIMATE${fiscalYear}`,
         area,
+        count: population[String(fiscalYear)] ?? null,
       },
+      adjacent,
       notes,
     });
 

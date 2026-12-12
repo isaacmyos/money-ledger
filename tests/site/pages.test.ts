@@ -104,6 +104,13 @@ describe("missing is never zero", () => {
     expect(renderPlace(data, dc).map((p) => p.path)).toEqual(["dc"]);
   });
 
+  it("Columbus's debt, which Census's 2024 record leaves out, reads as not reported, not $0", () => {
+    const all = text(page("oh/columbus"));
+    const debt = all.slice(all.indexOf("Debt outstanding"));
+    expect(debt).toContain("Census has no debt figure for this year.");
+    expect(debt.slice(0, debt.indexOf("Census has no debt figure"))).not.toMatch(DOLLAR_ZERO);
+  });
+
   it("an unreported year says so instead of showing $0", () => {
     const mn = data.places.find((p) => p.place.slug === "mn") as PlaceFile;
     const blank = (r: FinanceRecord): FinanceRecord => {

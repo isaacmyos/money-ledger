@@ -13,6 +13,7 @@ import {
   type CensusScope,
   type FieldMapping,
 } from "./mapping.ts";
+import { isMissingNote } from "../lib/missing.ts";
 
 function partsProblems(
   label: string,
@@ -20,8 +21,12 @@ function partsProblems(
   parts: [string, Amount][],
   mapping: Record<string, FieldMapping>,
   scope: CensusScope,
+  noteOf: (key: string) => string | undefined,
 ): string[] {
   const problems: string[] = [];
+  // Not reported inside a reported total only by the missing-value rule, which says why.
+  const ruled = (key: string, amount: Amount) =>
+    amount.kind === "not_reported" && isMissingNote(noteOf(key));
   for (const [key, amount] of parts) {
     const m = mapping[key]!;
     const treatment = fieldTreatment(m, scope);
@@ -30,7 +35,7 @@ function partsProblems(
       if (treatment !== "in_basis" && amount.kind !== treatment) {
         problems.push(`${label}.${key} should be ${treatment}`);
       }
-      if (treatment === "in_basis" && amount.kind !== "value") {
+      if (treatment === "in_basis" && amount.kind !== "value" && !ruled(key, amount)) {
         problems.push(`${label}.${key} is ${amount.kind} but is part of the basis`);
       }
     } else if (amount.kind !== total.kind) {
@@ -44,9 +49,9 @@ function partsProblems(
     const sum = parts.reduce((s, [, a]) => s + (a.kind === "value" ? a.amount : 0), 0);
     if (sum !== total.amount)
       problems.push(`${label} parts sum to ${sum}, total is ${total.amount}`);
-    const unreported = parts.filter(([, a]) => a.kind === "not_reported").map(([k]) => k);
-    if (unreported.length > 0)
-      problems.push(`${label} has a total but unreported parts: ${unreported}`);
+    const unreported = parts.filter(([k, a]) => a.kind === "not_reported" && !ruled(k, a));
+    const keys = unreported.map(([k]) => k);
+    if (keys.length > 0) problems.push(`${label} has a total but unreported parts: ${keys}`);
   }
   return problems;
 }
@@ -63,6 +68,7 @@ export function checkRecordInvariants(record: FinanceRecord): string[] {
       REVENUE_SOURCES.map((k) => [k, record.revenue.bySource[k]]),
       REVENUE_MAPPING,
       record.scope,
+      (k) => record.receipts[`revenue.bySource.${k}`]?.note,
     ),
     ...partsProblems(
       "spending",
@@ -70,6 +76,7 @@ export function checkRecordInvariants(record: FinanceRecord): string[] {
       SPENDING_FUNCTIONS.map((k) => [k, record.spending.byFunction[k]]),
       SPENDING_MAPPING,
       record.scope,
+      (k) => record.receipts[`spending.byFunction.${k}`]?.note,
     ),
   ];
   if (record.basis !== "census_general") problems.push("basis must be census_general");

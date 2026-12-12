@@ -2,8 +2,9 @@
 //
 // Every number is a sum of the city's own items, so the parts add up to the totals exactly: no
 // remainder is needed. Census lists only non-zero items, so a field with no items is a real zero,
-// except where the city doesn't provide the service at all (not_applicable) or the field is
-// outside Census general revenue and expenditure (outside_basis).
+// except where the city doesn't provide the service at all (not_applicable), the field is outside
+// Census general revenue and expenditure (outside_basis), or the city plainly didn't report it
+// (not_reported, by the shared rule in pipeline/lib/missing.ts).
 import {
   REVENUE_SOURCES,
   SPENDING_FUNCTIONS,
@@ -14,6 +15,7 @@ import {
   type SourceRef,
   type SpendingFunction,
 } from "../../schema/types.ts";
+import { missingNote, type AdjacentYear } from "../lib/missing.ts";
 import { thousandsToDollars } from "../lib/money.ts";
 import {
   DEBT_ITEMS,
@@ -35,8 +37,16 @@ export interface RecordInputs {
   responsibilities: Responsibilities;
   unitsSourceId: string;
   mappingId: string;
-  population: { sourceId: string; column: string; area: string };
+  population: { sourceId: string; column: string; area: string; count: number | null };
+  /** The same government's items in the survey year before, where Census has them. */
+  adjacent: readonly AdjacentItems[];
   notes: string[];
+}
+
+export interface AdjacentItems {
+  /** "Census survey 2023 (fiscal 2022)" */
+  label: string;
+  items: Map<string, UnitItem>;
 }
 
 const value = (thousands: number): Amount => ({
@@ -53,6 +63,27 @@ const sum = (items: Map<string, UnitItem>, codes: Iterable<string>) => {
 export const BASIS_NOTE =
   "Census general revenue and general expenditure of the city government. Utility (water, electric, gas, transit), liquor store and insurance trust (pension and similar) funds are outside these totals and marked as not counted in this measure.";
 
+const DEBT_NOTE = "Long-term and short-term debt outstanding at the end of the fiscal year.";
+
+const totalOf = (items: Map<string, UnitItem>, keep: (code: string) => boolean) =>
+  sum(
+    items,
+    [...items.keys()].filter((c) => keep(c)),
+  );
+
+/** The same field in the year before, in dollars, against the total it belongs to. */
+function adjacentYears(
+  input: RecordInputs,
+  codes: readonly string[],
+  base: (code: string) => boolean,
+): AdjacentYear[] {
+  return input.adjacent.map((a) => ({
+    label: a.label,
+    amount: thousandsToDollars(sum(a.items, codes)),
+    base: thousandsToDollars(totalOf(a.items, base)),
+  }));
+}
+
 export function buildCityRecord(input: RecordInputs): FinanceRecord {
   const { items } = input;
   const unknown = [...items.keys()].filter((c) => !KNOWN_ITEMS.has(c)).sort();
@@ -63,8 +94,8 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
   }
   const present = (codes: Iterable<string>) => [...codes].filter((c) => items.has(c)).sort();
   const receipts: Record<string, SourceRef> = {};
-  const fieldRef = (field: CityField, extra?: string): SourceRef => {
-    const note = [field.note, extra].filter(Boolean).join(" ");
+  const fieldRef = (field: CityField, extra?: string, lead?: string): SourceRef => {
+    const note = [lead, field.note, extra].filter(Boolean).join(" ");
     return {
       sourceId: input.unitsSourceId,
       items: [],
@@ -77,6 +108,8 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
     keys: readonly K[],
     fields: Record<K, CityField>,
     prefix: string,
+    base: (code: string) => boolean,
+    words: (key: K) => string,
   ): Record<K, Amount> => {
     const out = {} as Record<K, Amount>;
     for (const key of keys) {
@@ -86,6 +119,20 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
       if (field.outsideBasis) {
         out[key] = { kind: "outside_basis" };
         receipts[path] = fieldRef(field);
+        continue;
+      }
+      // Checked before "doesn't provide it": a city that spent on a service last year and has no
+      // items for it now most likely didn't report, rather than stopped.
+      const missing = missingNote({
+        what: words(key),
+        hasItems: found.length > 0,
+        isDebt: false,
+        population: input.population.count,
+        adjacent: adjacentYears(input, field.items, base),
+      });
+      if (missing !== null) {
+        out[key] = { kind: "not_reported" };
+        receipts[path] = fieldRef(field, undefined, missing);
         continue;
       }
       const service = FUNCTION_SERVICE[key as SpendingFunction];
@@ -108,12 +155,31 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
     return out;
   };
 
-  const bySource = fill(REVENUE_SOURCES, REVENUE_FIELDS, "revenue.bySource");
-  const byFunction = fill(SPENDING_FUNCTIONS, SPENDING_FIELDS, "spending.byFunction");
+  const bySource = fill(
+    REVENUE_SOURCES,
+    REVENUE_FIELDS,
+    "revenue.bySource",
+    isGeneralRevenueItem,
+    (k) => k.replace(/_/g, " "),
+  );
+  const byFunction = fill(
+    SPENDING_FUNCTIONS,
+    SPENDING_FIELDS,
+    "spending.byFunction",
+    isGeneralExpenditureItem,
+    (k) => `${k.replace(/_/g, " ")} spending`,
+  );
 
   const revenueItems = present([...items.keys()].filter(isGeneralRevenueItem));
   const spendingItems = present([...items.keys()].filter(isGeneralExpenditureItem));
   const debtItems = present(DEBT_ITEMS);
+  const debtMissing = missingNote({
+    what: "debt outstanding",
+    hasItems: debtItems.length > 0,
+    isDebt: true,
+    population: input.population.count,
+    adjacent: adjacentYears(input, DEBT_ITEMS, isGeneralRevenueItem),
+  });
   receipts["revenue.total"] = {
     sourceId: input.unitsSourceId,
     items: revenueItems,
@@ -129,8 +195,9 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
     items: debtItems.length > 0 ? debtItems : [...DEBT_ITEMS],
     note:
       debtItems.length > 0
-        ? "Long-term and short-term debt outstanding at the end of the fiscal year."
-        : "No debt items appear in the city's Census record, which Census counts as zero.",
+        ? DEBT_NOTE
+        : (debtMissing ??
+          "No debt items appear in the city's Census record, which Census counts as zero."),
   };
   receipts.population = {
     sourceId: input.population.sourceId,
@@ -145,7 +212,7 @@ export function buildCityRecord(input: RecordInputs): FinanceRecord {
     basis: "census_general",
     revenue: { total: value(sum(items, revenueItems)), bySource },
     spending: { total: value(sum(items, spendingItems)), byFunction },
-    debtOutstanding: value(sum(items, debtItems)),
+    debtOutstanding: debtMissing === null ? value(sum(items, debtItems)) : { kind: "not_reported" },
     debtKind: "gross_outstanding",
     receipts,
     notes: [BASIS_NOTE, ...input.notes],

@@ -16,8 +16,27 @@ How `pipeline/cities/` builds `data/places/<id>.json` for 64 cities, `data/citie
 - **Fiscal year:** Census's survey year 2024 covers fiscal years ending July 1, 2023 through June 30, 2024. Each record's `fiscalYear` is the year the city's fiscal year actually ends: 2024 for June-year cities, 2023 for the 25 cities whose fiscal year ends between July and December (Minneapolis, Chicago, Dallas and others). The directory's own "fiscal year ending" field carries the survey year, not the real one (Minneapolis reads 12/31/24 in the 2024 file), and Minneapolis's 2024 Census sales and franchise taxes equal its 2023 ACFR to the thousand, which confirms the rule. Each record's first note states the exact end date.
 - **Basis:** `census_general`, scope `city_government`. The mapping is the state pipeline's (`pipeline/census/mapping.ts`), unchanged; it includes L89 (payments to the state government, which only local governments report) in "other". Receipts for fields point to `data/mappings/census-general.json`.
 - **Totals** are computed with Census's letter rules (general revenue: T, B, C, D, U and current charges; general expenditure: direct general spending plus payments to other governments), independently of the field lists, so a code left out of every field, or put in two, breaks the sum. Parts add up to totals exactly; no remainder is needed because every figure is a sum of the same items.
-- **Missing, zero, not applicable, outside basis:** Census lists only non-zero items, so a field with none is a real zero (Minneapolis's income tax). A spending function for a service the city doesn't provide itself, with no items, is `not_applicable`. Utility, transit and insurance trust fields are `outside_basis`.
+- **Missing, zero, not applicable, outside basis:** Census lists only non-zero items, so a field with none is usually a real zero (Minneapolis's income tax). The exception is a field the city plainly didn't report, which is `not_reported` by the rule below. A spending function for a service the city doesn't provide itself, with no items and nothing the year before, is `not_applicable`. Utility, transit and insurance trust fields are `outside_basis`.
 - **Population:** same year as the record, from the same vintage 2025 file.
+
+## Missing is never zero: fields a government didn't report
+
+A field with none of its items is a real zero only if the government could plausibly have had none. The rule is in `pipeline/lib/missing.ts`, and the cities pipeline (`pipeline/cities/record.ts`) and the state pipeline (`pipeline/census/missing.ts`) both use it. A field with no items this year is `not_reported`, and its receipt note says why, when either:
+
+- **The year before:** the same government's same field held at least 1% of its total in the previous survey year: general revenue for revenue fields and debt, and general expenditure for spending fields. A figure that size doesn't drop to nothing in one year. Cities compare with the 2023 Individual Unit File, and states with their own previous year.
+- **Size, for debt only:** the government serves 100,000 people or more. Every state and large city has some debt outstanding.
+
+Only the year before counts, not the year after. A field that first appears the next year is usually new or newly classified, so the zero before it is real. Oregon is the example: Census coded its new corporate activity tax as a business license tax (T22, $1.23 billion) in 2021 and as a gross receipts tax (T09) from 2022, so Oregon's 2021 general sales tax really is zero. Checking the year after as well would have marked it.
+
+Every case the rule changes (December 2026 data):
+
+| Government | Field | Before | Now | Why |
+| --- | --- | --- | --- | --- |
+| Columbus, OH (survey 2024, fiscal year ending December 31, 2023) | debt outstanding | $0 | not reported | No debt items at all (44T, 49U, 64V, and no 19U, 29U or 39U either), after $5,332,245 thousand in survey 2023. Columbus serves 919,569 people, so the size rule applies too. |
+| Mesa, AZ (survey 2024, fiscal year ending June 30, 2024) | federal aid | $0 | not reported | No B items, after $45,157 thousand (B89) in survey 2023, 4.9% of that year's general revenue. |
+| Minneapolis, MN (survey 2024, fiscal year ending December 31, 2023) | housing and community development | not applicable ("the city does not provide this service itself") | not reported | No E50, F50 or G50 items, after $48,767 thousand (F50, construction) in survey 2023, 4.2% of that year's general expenditure. Saying the city doesn't provide the service went further than the data. |
+
+The state records have no cases: no state or state-and-local record has a field that vanished after holding 1% or more of its total, and every state reports debt. Below the 1% line the zeros stay, for example Omaha's federal aid ($116 thousand in survey 2023, 0.01% of revenue), Denver's hospitals ($27,229 thousand, 0.57% of spending) and Ohio's 2014 corporate income tax ($262 million in 2013, 0.44%: Ohio replaced its corporate franchise tax with the commercial activity tax). `tests/cities/missing.test.ts` checks the rule and pins this list.
 
 ## Judgment calls for review
 

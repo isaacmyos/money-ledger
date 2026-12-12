@@ -1,6 +1,7 @@
 // The page for one state (or city), in one scope. The first screen answers three questions in
 // plain words: where the money comes from, where it goes and how it has changed. Below: every
 // category, the trend, debt and federal money, each figure with its source one tap away.
+import { isMissingNote } from "../../pipeline/lib/missing.ts";
 import type { FlowsPlaceFile } from "../../schema/flows.ts";
 import {
   REVENUE_SOURCES,
@@ -397,6 +398,14 @@ function trend(c: Context): string {
   });
 }
 
+/** Why a figure is not reported, in words, when the missing-value rule set it (lib/missing.ts). */
+function missingNoteHtml(record: FinanceRecord, path: string, lead: string): string | undefined {
+  const note = record.receipts[path]?.note;
+  if (!isMissingNote(note) || note === undefined) return undefined;
+  const why = note.replace(/^Not reported:\s*/, "");
+  return `<p class="block-note">${icon("info", "icon")}<span>${esc(`${lead} ${why.charAt(0).toUpperCase()}${why.slice(1)}`)}</span></p>`;
+}
+
 function debt(c: Context): string {
   const now = c.latest.debtOutstanding;
   if (now.kind === "not_applicable") return "";
@@ -418,6 +427,7 @@ function debt(c: Context): string {
       },
     ],
     receipt: chip(c.data, c.latest, "debtOutstanding", `Debt outstanding, end of ${c.fy}`),
+    note: missingNoteHtml(c.latest, "debtOutstanding", "Census has no debt figure for this year."),
     whyHref: "/methods/#missing",
   });
   const chart =

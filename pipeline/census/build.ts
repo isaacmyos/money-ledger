@@ -67,6 +67,8 @@ export interface BuiltRecord {
   checks: Check[];
   /** Published totals used, in thousands (null when not reported). */
   totals: { generalRevenue: number | null; generalExpenditure: number | null; debt: number | null };
+  /** Receipt paths of in-basis fields with none of their items, for the missing-value rule. */
+  itemless: string[];
 }
 
 const value = (thousands: number): Amount => ({
@@ -191,7 +193,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     record.notes.push(
       "The District of Columbia has no separate state government. Census reports all District finances as local government; see the state-and-local record.",
     );
-    return { record, checks: [], totals: none };
+    return { record, checks: [], totals: none, itemless: [] };
   }
 
   const items = data.items.get(itemKey(fips, scope));
@@ -202,7 +204,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     record.notes.push(
       `Census has no ${scope.replace(/_/g, " ")} figures for this place in ${year}.`,
     );
-    return { record, checks: [], totals: none };
+    return { record, checks: [], totals: none, itemless: [] };
   }
 
   const unknown = [...items.keys()].filter((code) => !KNOWN_ITEMS.has(code));
@@ -213,6 +215,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   const record = emptyRecord(fips, scope, year, NOT_REPORTED);
   record.notes.push(...scopeNotes(data, fips, scope));
   const checks: Check[] = [];
+  const itemless: string[] = [];
   // Receipts point to the shared mapping table (data/mappings/census-general.json) for the
   // field's item codes and explanation; a receipt's own note says only what is specific to this
   // record (a real zero, or a rounding remainder).
@@ -287,6 +290,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
       parts.set(key, s.total);
       sum += s.total;
       count += s.count;
+      if (s.count === 0) itemless.push(path);
       record.receipts[path] = unitsRef(m.items, true);
     }
     if (total === null) {
@@ -332,6 +336,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     record.debtOutstanding = value(debt);
     const s = sumItems(items, DEBT_ITEMS);
     check("Debt outstanding", s.total, debt, s.count);
+    if (s.count === 0) itemless.push("debtOutstanding");
   }
 
   for (const line of CROSS_CHECKS) {
@@ -345,7 +350,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
   const revision = data.otherRelease && revisionNote(data.otherRelease, fips, scope, totals);
   if (revision) record.notes.push(revision);
 
-  return { record, checks, totals };
+  return { record, checks, totals, itemless };
 }
 
 /** Checks whose gap is larger than rounding can explain. */

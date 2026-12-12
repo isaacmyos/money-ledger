@@ -30,7 +30,7 @@
           "individual_income_tax": { "kind": "value", "amount": 0 },
           "corporate_income_tax": { "kind": "value", "amount": 0 },
           "other_taxes": { "kind": "value", "amount": 42585000 },
-          "federal_aid": { "kind": "value", "amount": 0 },
+          "federal_aid": { "kind": "not_reported" },
           "state_aid": { "kind": "value", "amount": 132156000 },
           "local_aid": { "kind": "value", "amount": 0 },
           "charges_fees": { "kind": "value", "amount": 260485000 },
@@ -96,7 +96,7 @@
           "sourceId": "cities-census-aslgf-units-2024",
           "items": [],
           "mapping": "census-general",
-          "note": "Aid paid directly by the federal government to the city. None of this field's items appear in the city's Census record, which Census counts as zero."
+          "note": "Not reported: this year's Census record has none of the items for federal aid, but the same government reported $45,157,000 in Census survey 2023 (fiscal year ending June 30, 2023). A figure that size doesn't usually drop to nothing in a year, so we show it as not reported rather than zero. Aid paid directly by the federal government to the city."
         },
         "revenue.bySource.state_aid": {
           "sourceId": "cities-census-aslgf-units-2024",

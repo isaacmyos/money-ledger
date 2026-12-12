@@ -7,6 +7,7 @@ import {
   type Amount,
   type PlaceFile,
 } from "../../schema/types.ts";
+import { isMissingNote } from "../lib/missing.ts";
 import { FUNCTION_SERVICE, REVENUE_FIELDS, SPENDING_FIELDS, type CityField } from "./mapping.ts";
 
 function parts<K extends string>(
@@ -16,6 +17,7 @@ function parts<K extends string>(
   keys: readonly K[],
   fields: Record<K, CityField>,
   notApplicableAllowed: (key: K) => boolean,
+  noteOf: (key: K) => string | undefined,
 ): string[] {
   const problems: string[] = [];
   if (total.kind !== "value") return [`${label} total is ${total.kind}`];
@@ -24,7 +26,9 @@ function parts<K extends string>(
     const a = amounts[key];
     const outside = fields[key].outsideBasis;
     if (outside !== (a.kind === "outside_basis")) problems.push(`${label}.${key} is ${a.kind}`);
-    if (a.kind === "not_reported") problems.push(`${label}.${key} is not_reported`);
+    // Not reported only by the missing-value rule, which says why on the receipt.
+    if (a.kind === "not_reported" && !isMissingNote(noteOf(key)))
+      problems.push(`${label}.${key} is not_reported without a reason`);
     if (a.kind === "not_applicable" && !notApplicableAllowed(key))
       problems.push(`${label}.${key} is not_applicable for a service the city runs`);
     if (a.kind === "value") {
@@ -63,6 +67,7 @@ export function checkCityFile(file: PlaceFile): string[] {
         REVENUE_SOURCES,
         REVENUE_FIELDS,
         () => false,
+        (k) => r.receipts[`revenue.bySource.${k}`]?.note,
       ),
       ...parts(
         "spending",
@@ -74,9 +79,15 @@ export function checkCityFile(file: PlaceFile): string[] {
           const service = FUNCTION_SERVICE[key];
           return service !== undefined && resp?.services[service] !== "direct";
         },
+        (k) => r.receipts[`spending.byFunction.${k}`]?.note,
       ),
     );
-    if (r.debtOutstanding.kind !== "value") problems.push("debt is not a value");
+    const debt = r.debtOutstanding.kind;
+    if (
+      debt !== "value" &&
+      !(debt === "not_reported" && isMissingNote(r.receipts.debtOutstanding?.note))
+    )
+      problems.push(`debt is ${debt}`);
     const paths = [
       "revenue.total",
       "spending.total",

@@ -17,6 +17,7 @@ import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
 import { buildRecord, failedChecks, type Check, type YearData } from "./build.ts";
 import { checkRecordInvariants } from "./invariants.ts";
+import { applyMissingRule, type Built, type MissingChange } from "./missing.ts";
 import { gs00Loader, loadOtherRelease, loadPopulation, loadYear, rawPath, TERMS } from "./load.ts";
 import { MAPPING_ID, mappingTable, type CensusScope } from "./mapping.ts";
 import { type PublishedExtract, publishedExtractEntry } from "./published.ts";
@@ -95,6 +96,7 @@ async function main() {
 
   const checks: Check[] = [];
   const extract: PublishedExtract = {};
+  const builtBySeries = new Map<string, Built[]>();
   for (const y of CENSUS_YEARS) {
     log(`building ${y.year}`);
     const pop = population.get(y.year);
@@ -112,10 +114,21 @@ async function main() {
         const built = buildRecord(data, s.fips, scope);
         file.records.push(built.record);
         checks.push(...built.checks);
+        const key = `${s.fips} ${scope}`;
+        builtBySeries.set(key, [...(builtBySeries.get(key) ?? []), built]);
         publishedExtractEntry(extract, data, s.fips, scope, built.totals);
       }
     }
   }
+
+  // Missing is never zero: fields a government plainly didn't report (lib/missing.ts).
+  const changed: MissingChange[] = [];
+  for (const [key, built] of builtBySeries) {
+    const file = places.get(key.split(" ")[0]!)!;
+    changed.push(...applyMissingRule(built, file.place.population, (y) => `Census's ${y} figures`));
+  }
+  for (const c of changed) log(`not reported: ${c.year} ${c.placeId} ${c.scope} ${c.path}`);
+  log(`${changed.length} fields not reported rather than zero`);
 
   const failed = failedChecks(checks);
   const problems = [...places.values()].flatMap((p) => p.records.flatMap(checkRecordInvariants));

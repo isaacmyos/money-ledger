@@ -62,7 +62,7 @@
           "other": { "kind": "value", "amount": 229685000 }
         }
       },
-      "debtOutstanding": { "kind": "value", "amount": 0 },
+      "debtOutstanding": { "kind": "not_reported" },
       "debtKind": "gross_outstanding",
       "receipts": {
         "revenue.bySource.property_tax": {
@@ -292,7 +292,7 @@
         "debtOutstanding": {
           "sourceId": "cities-census-aslgf-units-2024",
           "items": ["44T", "49U", "64V"],
-          "note": "No debt items appear in the city's Census record, which Census counts as zero."
+          "note": "Not reported: this year's Census record has none of the items for debt outstanding, but the same government reported $5,332,245,000 in Census survey 2023 (fiscal year ending December 31, 2022). A figure that size doesn't usually drop to nothing in a year, so we show it as not reported rather than zero."
         },
         "population": {
           "sourceId": "cities-census-popest-sub-est2025",
