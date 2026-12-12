@@ -1,0 +1,2542 @@
+{
+  "schemaVersion": 1,
+  "placeId": "13",
+  "placeName": "Georgia",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "gbr-fy2027",
+      "title": "The Governor's Budget Report: Amended Fiscal Year 2026 and Fiscal Year 2027",
+      "publisher": "Georgia Governor's Office of Planning and Budget",
+      "url": "https://opb.georgia.gov/document/governors-budget-reports-current-year/afy-2026-fy-2027-governors-budget-report/download",
+      "format": "pdf",
+      "sha256": "f680b8a4d663ed41fd804d78fb579f28980d8ed4711472f16200051275619d8b",
+      "bytes": 9504493,
+      "retrieved": "2026-12-12",
+      "pages": 406,
+      "sourceId": "budgets-13-gbr-fy2027"
+    },
+    {
+      "id": "act-fy2027",
+      "title": "HB 974 FY 2027 Appropriations Bill (the General Appropriations Act as passed, with the Governor's veto and disregard statement)",
+      "publisher": "Georgia Governor's Office of Planning and Budget",
+      "url": "https://opb.georgia.gov/document/appropriations-bills-current-year/hb-974-fy-2027-appropriations-bill/download",
+      "format": "pdf",
+      "sha256": "97a139643fec7ce2ce15bfb208399a583a566f46be474d5a7a2f411657bb65f4",
+      "bytes": 6057772,
+      "retrieved": "2026-12-12",
+      "pages": 171,
+      "sourceId": "budgets-13-act-fy2027"
+    },
+    {
+      "id": "release-2026-01-15",
+      "title": "Gov. Kemp Delivers 2026 State of the State Address",
+      "publisher": "Office of the Governor of Georgia",
+      "url": "https://gov.georgia.gov/press-releases/2026-01-15/gov-kemp-delivers-2026-state-state-address",
+      "format": "html",
+      "sha256": "064cb2b21f4a4c70fa7dee7ef7adf3a96a2c1be071c4e49bb6e27b3b58a8653c",
+      "bytes": 106335,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-13-release-2026-01-15"
+    },
+    {
+      "id": "release-2026-05-12",
+      "title": "Gov. Kemp Signs FY27 Budget",
+      "publisher": "Office of the Governor of Georgia",
+      "url": "https://gov.georgia.gov/press-releases/2026-05-12/gov-kemp-signs-fy27-budget",
+      "format": "html",
+      "sha256": "0555017a93d6274e4fa51fba782e67247d5bcc94ab2943ce1a85899708e080b1",
+      "bytes": 114221,
+      "retrieved": "2026-12-12",
+      "pages": null,
+      "sourceId": "budgets-13-release-2026-05-12"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-01-15",
+      "label": "The Governor presents his Amended FY 2026 and FY 2027 budget proposals, which OPB posts",
+      "status": "held",
+      "receipt": {
+        "doc": "release-2026-01-15",
+        "page": null,
+        "pageLabel": "press release",
+        "table": "Gov. Kemp Delivers 2026 State of the State Address",
+        "row": null,
+        "column": null,
+        "quote": "Amended Fiscal Year 2026 and Fiscal Year 2027 budget proposals"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2026-05-12",
+      "label": "The Governor signs the FY 2027 General Appropriations Act (HB 974)",
+      "status": "held",
+      "receipt": {
+        "doc": "release-2026-05-12",
+        "page": null,
+        "pageLabel": "press release",
+        "table": "Gov. Kemp Signs FY27 Budget",
+        "row": null,
+        "column": null,
+        "quote": "today signed the state budget for Fiscal Year 2027"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2026-07-01",
+      "label": "Fiscal year 2027 begins; HB 974 appropriates for it",
+      "status": "held",
+      "receipt": {
+        "doc": "act-fy2027",
+        "page": 16,
+        "pageLabel": "printed page 1",
+        "table": "Part I",
+        "row": null,
+        "column": null,
+        "quote": "appropriated for the State Fiscal Year beginning July 1, 2026, and ending June 30, 2027"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Governor's recommendation (The Governor's Budget Report)",
+      "role": "budget_year",
+      "columnLabel": "The Governor's Budget Report, FY 2027 recommendation: FY 2027 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "total-funds",
+          "basis": "Total funds: every appropriated fund source (state funds, federal funds, agency funds and intra-state government transfers). Intra-state government transfers (chiefly agencies' payments for employee health insurance) are counted again in the agency that receives them",
+          "value": {
+            "amount": 76481637557,
+            "receipt": {
+              "doc": "gbr-fy2027",
+              "page": 36,
+              "pageLabel": "printed page 28",
+              "table": "Expenditures and Appropriations: Total Funds",
+              "row": "TOTAL FUNDS APPROPRIATIONS",
+              "column": "FY 2027 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "state-general-funds",
+          "basis": "State general funds: the state general fund appropriations, without lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust funds (which Georgia counts as other state funds)",
+          "value": {
+            "amount": 32947014704,
+            "receipt": {
+              "doc": "gbr-fy2027",
+              "page": 28,
+              "pageLabel": "printed page 20",
+              "table": "Summary of Appropriations",
+              "row": "TOTAL STATE GENERAL FUNDS APPROPRIATIONS",
+              "column": "FY 2027"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "departments-total-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "total-funds",
+          "precision": 1,
+          "title": "Expenditures and Appropriations: Total Funds",
+          "total": {
+            "amount": 76481637557,
+            "receipt": {
+              "doc": "gbr-fy2027",
+              "page": 36,
+              "pageLabel": "printed page 28",
+              "table": "Expenditures and Appropriations: Total Funds",
+              "row": "TOTAL FUNDS APPROPRIATIONS",
+              "column": "FY 2027 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "georgia-senate",
+              "name": "Georgia Senate",
+              "original": "Georgia Senate",
+              "amount": 18265468,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia Senate",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "georgia-house-of-representatives",
+              "name": "Georgia House of Representatives",
+              "original": "Georgia House of Representatives",
+              "amount": 29964595,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia House of Representatives",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 23364111,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "General Assembly",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-audits-and-accounts",
+              "name": "Department of Audits and Accounts",
+              "original": "Department of Audits and Accounts",
+              "amount": 49891207,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Audits and Accounts",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "court-of-appeals",
+              "name": "Court of Appeals",
+              "original": "Court of Appeals",
+              "amount": 29834895,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Court of Appeals",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "judicial-council",
+              "name": "Judicial Council",
+              "original": "Judicial Council",
+              "amount": 32855795,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Judicial Council",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "juvenile-courts",
+              "name": "Juvenile Courts",
+              "original": "Juvenile Courts",
+              "amount": 10371299,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Juvenile Courts",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "prosecuting-attorneys",
+              "name": "Prosecuting Attorneys",
+              "original": "Prosecuting Attorneys",
+              "amount": 161198562,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Prosecuting Attorneys",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "superior-courts",
+              "name": "Superior Courts",
+              "original": "Superior Courts",
+              "amount": 123334468,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Superior Courts",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "supreme-court",
+              "name": "Supreme Court",
+              "original": "Supreme Court",
+              "amount": 22732682,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Supreme Court",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "state-accounting-office",
+              "name": "State Accounting Office",
+              "original": "State Accounting Office",
+              "amount": 38496385,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "State Accounting Office",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-administrative-services",
+              "name": "Department of Administrative Services",
+              "original": "Department of Administrative Services",
+              "amount": 308405503,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Administrative Services",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Department of Agriculture",
+              "amount": 80200347,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Agriculture",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-banking-and-finance",
+              "name": "Department of Banking and Finance",
+              "original": "Department of Banking and Finance",
+              "amount": 15300398,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Banking and Finance",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-behavioral-health-and-developmental-disabilities",
+              "name": "Department of Behavioral Health and Developmental Disabilities",
+              "original": "Department of Behavioral Health and Developmental Disabilities",
+              "amount": 2366573113,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Behavioral Health and Developmental Disabilities",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-community-affairs",
+              "name": "Department of Community Affairs",
+              "original": "Department of Community Affairs",
+              "amount": 307441384,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Community Affairs",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-community-health",
+              "name": "Department of Community Health",
+              "original": "Department of Community Health",
+              "amount": 25532179622,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Community Health",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Department of Corrections",
+              "amount": 1778839635,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Corrections",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-community-supervision",
+              "name": "Department of Community Supervision",
+              "original": "Department of Community Supervision",
+              "amount": 225135283,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Community Supervision",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-defense",
+              "name": "Department of Defense",
+              "original": "Department of Defense",
+              "amount": 111204859,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Defense",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-driver-services",
+              "name": "Department of Driver Services",
+              "original": "Department of Driver Services",
+              "amount": 88202758,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Driver Services",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "bright-from-the-start-georgia-department-of-early-care-and-learning",
+              "name": "Bright from the Start: Georgia Department of Early Care and Learning",
+              "original": "Bright from the Start: Georgia Department of Early Care and Learning",
+              "amount": 1265787788,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Bright from the Start: Georgia Department of Early Care and Learning",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-economic-development",
+              "name": "Department of Economic Development",
+              "original": "Department of Economic Development",
+              "amount": 38115158,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Economic Development",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Department of Education",
+              "amount": 16740249068,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Education",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "employees-retirement-system-of-georgia",
+              "name": "Employees' Retirement System of Georgia",
+              "original": "Employees' Retirement System of Georgia",
+              "amount": 102416410,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Employees' Retirement System of Georgia",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "state-forestry-commission",
+              "name": "State Forestry Commission",
+              "original": "State Forestry Commission",
+              "amount": 69004923,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "State Forestry Commission",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Office of the Governor",
+              "amount": 99394050,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Office of the Governor",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Department of Human Services",
+              "amount": 2526800163,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Human Services",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "commissioner-of-insurance",
+              "name": "Commissioner of Insurance",
+              "original": "Commissioner of Insurance",
+              "amount": 1431866625,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Commissioner of Insurance",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "georgia-bureau-of-investigation",
+              "name": "Georgia Bureau of Investigation",
+              "original": "Georgia Bureau of Investigation",
+              "amount": 341378070,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia Bureau of Investigation",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-juvenile-justice",
+              "name": "Department of Juvenile Justice",
+              "original": "Department of Juvenile Justice",
+              "amount": 387447558,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Juvenile Justice",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Department of Labor",
+              "amount": 99590675,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Labor",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-law",
+              "name": "Department of Law",
+              "original": "Department of Law",
+              "amount": 130666343,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Law",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-natural-resources",
+              "name": "Department of Natural Resources",
+              "original": "Department of Natural Resources",
+              "amount": 356695872,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Natural Resources",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "state-board-of-pardons-and-paroles",
+              "name": "State Board of Pardons and Paroles",
+              "original": "State Board of Pardons and Paroles",
+              "amount": 20449234,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "State Board of Pardons and Paroles",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "state-properties-commission",
+              "name": "State Properties Commission",
+              "original": "State Properties Commission",
+              "amount": 2600000,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "State Properties Commission",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "georgia-public-defender-council",
+              "name": "Georgia Public Defender Council",
+              "original": "Georgia Public Defender Council",
+              "amount": 137961532,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia Public Defender Council",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-public-health",
+              "name": "Department of Public Health",
+              "original": "Department of Public Health",
+              "amount": 927535052,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Public Health",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Department of Public Safety",
+              "amount": 309239025,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Public Safety",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 13808374,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Public Service Commission",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "board-of-regents-of-the-university-system-of-georgia",
+              "name": "Board of Regents of the University System of Georgia",
+              "original": "Board of Regents of the University System of Georgia",
+              "amount": 11089706706,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Board of Regents of the University System of Georgia",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Department of Revenue",
+              "amount": 223893169,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Revenue",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 52814018,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 27",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Secretary of State",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "georgia-student-finance-commission",
+              "name": "Georgia Student Finance Commission",
+              "original": "Georgia Student Finance Commission",
+              "amount": 1493965723,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia Student Finance Commission",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "teachers-retirement-system",
+              "name": "Teachers Retirement System",
+              "original": "Teachers Retirement System",
+              "amount": 62118673,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Teachers Retirement System",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "technical-college-system-of-georgia",
+              "name": "Technical College System of Georgia",
+              "original": "Technical College System of Georgia",
+              "amount": 1327778400,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Technical College System of Georgia",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Department of Transportation",
+              "amount": 4637572019,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Transportation",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "department-of-veterans-service",
+              "name": "Department of Veterans Service",
+              "original": "Department of Veterans Service",
+              "amount": 61008056,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Department of Veterans Service",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "state-board-of-workers-compensation",
+              "name": "State Board of Workers' Compensation",
+              "original": "State Board of Workers' Compensation",
+              "amount": 21119490,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "State Board of Workers' Compensation",
+                "column": "FY 2027 Budget"
+              }
+            },
+            {
+              "key": "georgia-general-obligation-debt-sinking-fund",
+              "name": "Georgia General Obligation Debt Sinking Fund",
+              "original": "Georgia General Obligation Debt Sinking Fund",
+              "amount": 1156863014,
+              "receipt": {
+                "doc": "gbr-fy2027",
+                "page": 36,
+                "pageLabel": "printed page 28",
+                "table": "Expenditures and Appropriations: Total Funds",
+                "row": "Georgia General Obligation Debt Sinking Fund",
+                "column": "FY 2027 Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The budget year's column of the report (the Governor's recommendation for FY 2027). The report's Amended FY 2026 columns, and its revenue tables (printed as estimates), are not read."
+      ]
+    },
+    {
+      "id": "fy2027-adopted",
+      "fiscalYear": 2027,
+      "stage": "adopted",
+      "stageLabel": "General Appropriations Act (as passed)",
+      "role": "budget_year",
+      "columnLabel": "HB 974, FY 2027 appropriations as passed: FY2027",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "total-funds",
+          "basis": "Total funds: every appropriated fund source (state funds, federal funds, agency funds and intra-state government transfers). Intra-state government transfers (chiefly agencies' payments for employee health insurance) are counted again in the agency that receives them",
+          "value": {
+            "amount": 76575401050,
+            "receipt": {
+              "doc": "act-fy2027",
+              "page": 16,
+              "pageLabel": "printed page 1",
+              "table": "Part I",
+              "row": "Total Funds",
+              "column": "FY2027"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "state-general-funds",
+          "basis": "State general funds: the state general fund appropriations, without lottery proceeds, motor fuel funds, tobacco settlement funds, provider fees and trust funds (which Georgia counts as other state funds)",
+          "value": {
+            "amount": 32947014704,
+            "receipt": {
+              "doc": "act-fy2027",
+              "page": 16,
+              "pageLabel": "printed page 1",
+              "table": "Part I",
+              "row": "State General Funds",
+              "column": "FY2027"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "departments-total-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "total-funds",
+          "precision": 1,
+          "title": "HB 974: Total Funds of each section",
+          "total": {
+            "amount": 76575401050,
+            "receipt": {
+              "doc": "act-fy2027",
+              "page": 16,
+              "pageLabel": "printed page 1",
+              "table": "Part I",
+              "row": "Total Funds",
+              "column": "FY2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "georgia-senate",
+              "name": "Georgia Senate",
+              "original": "Georgia Senate",
+              "amount": 20900914,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 18,
+                "pageLabel": "printed page 3",
+                "table": "Section 1: Georgia Senate",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-house-of-representatives",
+              "name": "Georgia House of Representatives",
+              "original": "Georgia House of Representatives",
+              "amount": 29346056,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 18,
+                "pageLabel": "printed page 3",
+                "table": "Section 2: Georgia House of Representatives",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Georgia General Assembly Joint Offices",
+              "amount": 23678433,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 4",
+                "table": "Section 3: Georgia General Assembly Joint Offices",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-audits-and-accounts",
+              "name": "Department of Audits and Accounts",
+              "original": "Audits and Accounts, Department of",
+              "amount": 50042226,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 20,
+                "pageLabel": "printed page 5",
+                "table": "Section 4: Audits and Accounts, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "court-of-appeals",
+              "name": "Court of Appeals",
+              "original": "Appeals, Court of",
+              "amount": 28741932,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 6",
+                "table": "Section 5: Appeals, Court of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "judicial-council",
+              "name": "Judicial Council",
+              "original": "Judicial Council",
+              "amount": 33384976,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 22,
+                "pageLabel": "printed page 7",
+                "table": "Section 6: Judicial Council",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "juvenile-courts",
+              "name": "Juvenile Courts",
+              "original": "Juvenile Courts",
+              "amount": 10331498,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 25,
+                "pageLabel": "printed page 10",
+                "table": "Section 7: Juvenile Courts",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "prosecuting-attorneys",
+              "name": "Prosecuting Attorneys",
+              "original": "Prosecuting Attorneys",
+              "amount": 145558109,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 26,
+                "pageLabel": "printed page 11",
+                "table": "Section 8: Prosecuting Attorneys",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "superior-courts",
+              "name": "Superior Courts",
+              "original": "Superior Courts",
+              "amount": 114958872,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 28,
+                "pageLabel": "printed page 13",
+                "table": "Section 9: Superior Courts",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "supreme-court",
+              "name": "Supreme Court",
+              "original": "Supreme Court",
+              "amount": 22013278,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 29,
+                "pageLabel": "printed page 14",
+                "table": "Section 10: Supreme Court",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-accounting-office",
+              "name": "State Accounting Office",
+              "original": "Accounting Office, State",
+              "amount": 38602323,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 30,
+                "pageLabel": "printed page 15",
+                "table": "Section 11: Accounting Office, State",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-administrative-services",
+              "name": "Department of Administrative Services",
+              "original": "Administrative Services, Department of",
+              "amount": 308451959,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 32,
+                "pageLabel": "printed page 17",
+                "table": "Section 12: Administrative Services, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Agriculture, Department of",
+              "amount": 84663757,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 20",
+                "table": "Section 13: Agriculture, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-banking-and-finance",
+              "name": "Department of Banking and Finance",
+              "original": "Banking and Finance, Department of",
+              "amount": 15560356,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 38,
+                "pageLabel": "printed page 23",
+                "table": "Section 14: Banking and Finance, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-behavioral-health-and-developmental-disabilities",
+              "name": "Department of Behavioral Health and Developmental Disabilities",
+              "original": "Behavioral Health and Developmental Disabilities, Department of",
+              "amount": 2382865256,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 39,
+                "pageLabel": "printed page 24",
+                "table": "Section 15: Behavioral Health and Developmental Disabilities, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-affairs",
+              "name": "Department of Community Affairs",
+              "original": "Community Affairs, Department of",
+              "amount": 308161341,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 45,
+                "pageLabel": "printed page 30",
+                "table": "Section 16: Community Affairs, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-health",
+              "name": "Department of Community Health",
+              "original": "Community Health, Department of",
+              "amount": 25681033621,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 48,
+                "pageLabel": "printed page 33",
+                "table": "Section 17: Community Health, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-supervision",
+              "name": "Department of Community Supervision",
+              "original": "Community Supervision, Department of",
+              "amount": 228450605,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 57,
+                "pageLabel": "printed page 42",
+                "table": "Section 18: Community Supervision, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections, Department of",
+              "amount": 1745523999,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 59,
+                "pageLabel": "printed page 44",
+                "table": "Section 19: Corrections, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-defense",
+              "name": "Department of Defense",
+              "original": "Defense, Department of",
+              "amount": 111316624,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 63,
+                "pageLabel": "printed page 48",
+                "table": "Section 20: Defense, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-driver-services",
+              "name": "Department of Driver Services",
+              "original": "Driver Services, Department of",
+              "amount": 88998200,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 64,
+                "pageLabel": "printed page 49",
+                "table": "Section 21: Driver Services, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "bright-from-the-start-georgia-department-of-early-care-and-learning",
+              "name": "Bright from the Start: Georgia Department of Early Care and Learning",
+              "original": "Early Care and Learning, Bright from the Start: Department of",
+              "amount": 1279208002,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 66,
+                "pageLabel": "printed page 51",
+                "table": "Section 22: Early Care and Learning, Bright from the Start: Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-economic-development",
+              "name": "Department of Economic Development",
+              "original": "Economic Development, Department of",
+              "amount": 38885233,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 67,
+                "pageLabel": "printed page 52",
+                "table": "Section 23: Economic Development, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Education, Department of",
+              "amount": 16688224672,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 71,
+                "pageLabel": "printed page 56",
+                "table": "Section 24: Education, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "employees-retirement-system-of-georgia",
+              "name": "Employees' Retirement System of Georgia",
+              "original": "Employees' Retirement System of Georgia",
+              "amount": 102416410,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 80,
+                "pageLabel": "printed page 65",
+                "table": "Section 25: Employees' Retirement System of Georgia",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-forestry-commission",
+              "name": "State Forestry Commission",
+              "original": "Forestry Commission, State",
+              "amount": 71844413,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 82,
+                "pageLabel": "printed page 67",
+                "table": "Section 26: Forestry Commission, State",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Governor, Office of the",
+              "amount": 101896014,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 84,
+                "pageLabel": "printed page 69",
+                "table": "Section 27: Governor, Office of the",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services, Department of",
+              "amount": 2575795477,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 89,
+                "pageLabel": "printed page 74",
+                "table": "Section 28: Human Services, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "commissioner-of-insurance",
+              "name": "Commissioner of Insurance",
+              "original": "Insurance, Office of the Commissioner of",
+              "amount": 1382175881,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 98,
+                "pageLabel": "printed page 83",
+                "table": "Section 29: Insurance, Office of the Commissioner of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-bureau-of-investigation",
+              "name": "Georgia Bureau of Investigation",
+              "original": "Investigation, Georgia Bureau of",
+              "amount": 374879485,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 100,
+                "pageLabel": "printed page 85",
+                "table": "Section 30: Investigation, Georgia Bureau of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-juvenile-justice",
+              "name": "Department of Juvenile Justice",
+              "original": "Juvenile Justice, Department of",
+              "amount": 394175149,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 103,
+                "pageLabel": "printed page 88",
+                "table": "Section 31: Juvenile Justice, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Labor, Department of",
+              "amount": 98933359,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 105,
+                "pageLabel": "printed page 90",
+                "table": "Section 32: Labor, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-law",
+              "name": "Department of Law",
+              "original": "Law, Department of",
+              "amount": 131430975,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 106,
+                "pageLabel": "printed page 91",
+                "table": "Section 33: Law, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-natural-resources",
+              "name": "Department of Natural Resources",
+              "original": "Natural Resources, Department of",
+              "amount": 367167835,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 107,
+                "pageLabel": "printed page 92",
+                "table": "Section 34: Natural Resources, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-board-of-pardons-and-paroles",
+              "name": "State Board of Pardons and Paroles",
+              "original": "Pardons and Paroles, State Board of",
+              "amount": 20774173,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 111,
+                "pageLabel": "printed page 96",
+                "table": "Section 35: Pardons and Paroles, State Board of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-properties-commission",
+              "name": "State Properties Commission",
+              "original": "State Properties Commission",
+              "amount": 2600000,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 112,
+                "pageLabel": "printed page 97",
+                "table": "Section 36: State Properties Commission",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-public-defender-council",
+              "name": "Georgia Public Defender Council",
+              "original": "Public Defender Council, Georgia",
+              "amount": 136740476,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 112,
+                "pageLabel": "printed page 97",
+                "table": "Section 37: Public Defender Council, Georgia",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-public-health",
+              "name": "Department of Public Health",
+              "original": "Public Health, Department of",
+              "amount": 933138294,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 114,
+                "pageLabel": "printed page 99",
+                "table": "Section 38: Public Health, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety, Department of",
+              "amount": 314727211,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 120,
+                "pageLabel": "printed page 105",
+                "table": "Section 39: Public Safety, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 14344660,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 125,
+                "pageLabel": "printed page 110",
+                "table": "Section 40: Public Service Commission",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "board-of-regents-of-the-university-system-of-georgia",
+              "name": "Board of Regents of the University System of Georgia",
+              "original": "Regents, University System of Georgia Board of",
+              "amount": 11075474608,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 126,
+                "pageLabel": "printed page 111",
+                "table": "Section 41: Regents, University System of Georgia Board of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue, Department of",
+              "amount": 226897538,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 135,
+                "pageLabel": "printed page 120",
+                "table": "Section 42: Revenue, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 54082211,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 138,
+                "pageLabel": "printed page 123",
+                "table": "Section 43: Secretary of State",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-student-finance-commission",
+              "name": "Georgia Student Finance Commission",
+              "original": "Student Finance Commission, Georgia",
+              "amount": 1434289674,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 142,
+                "pageLabel": "printed page 127",
+                "table": "Section 44: Student Finance Commission, Georgia",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "teachers-retirement-system",
+              "name": "Teachers Retirement System",
+              "original": "Teachers Retirement System",
+              "amount": 62118673,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 146,
+                "pageLabel": "printed page 131",
+                "table": "Section 45: Teachers Retirement System",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "technical-college-system-of-georgia",
+              "name": "Technical College System of Georgia",
+              "original": "Technical College System of Georgia",
+              "amount": 1345233189,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 147,
+                "pageLabel": "printed page 132",
+                "table": "Section 46: Technical College System of Georgia",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation, Department of",
+              "amount": 4648598643,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 150,
+                "pageLabel": "printed page 135",
+                "table": "Section 47: Transportation, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-veterans-service",
+              "name": "Department of Veterans Service",
+              "original": "Veterans Service, Department of",
+              "amount": 68012558,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 155,
+                "pageLabel": "printed page 140",
+                "table": "Section 48: Veterans Service, Department of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-board-of-workers-compensation",
+              "name": "State Board of Workers' Compensation",
+              "original": "Workers' Compensation, State Board of",
+              "amount": 21400523,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 157,
+                "pageLabel": "printed page 142",
+                "table": "Section 49: Workers' Compensation, State Board of",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-general-obligation-debt-sinking-fund",
+              "name": "Georgia General Obligation Debt Sinking Fund",
+              "original": "Georgia General Obligation Debt Sinking Fund",
+              "amount": 1137351379,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 158,
+                "pageLabel": "printed page 143",
+                "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
+                "row": "Total Funds",
+                "column": "FY2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "departments-state-general-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "state-general-funds",
+          "precision": 1,
+          "title": "HB 974: State General Funds of each section",
+          "total": {
+            "amount": 32947014704,
+            "receipt": {
+              "doc": "act-fy2027",
+              "page": 16,
+              "pageLabel": "printed page 1",
+              "table": "Part I",
+              "row": "State General Funds",
+              "column": "FY2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "georgia-senate",
+              "name": "Georgia Senate",
+              "original": "Georgia Senate",
+              "amount": 20900914,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 18,
+                "pageLabel": "printed page 3",
+                "table": "Section 1: Georgia Senate",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-house-of-representatives",
+              "name": "Georgia House of Representatives",
+              "original": "Georgia House of Representatives",
+              "amount": 29346056,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 18,
+                "pageLabel": "printed page 3",
+                "table": "Section 2: Georgia House of Representatives",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "Georgia General Assembly Joint Offices",
+              "amount": 23678433,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 4",
+                "table": "Section 3: Georgia General Assembly Joint Offices",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-audits-and-accounts",
+              "name": "Department of Audits and Accounts",
+              "original": "Audits and Accounts, Department of",
+              "amount": 49982226,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 20,
+                "pageLabel": "printed page 5",
+                "table": "Section 4: Audits and Accounts, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "court-of-appeals",
+              "name": "Court of Appeals",
+              "original": "Appeals, Court of",
+              "amount": 28591932,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 6",
+                "table": "Section 5: Appeals, Court of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "judicial-council",
+              "name": "Judicial Council",
+              "original": "Judicial Council",
+              "amount": 28918289,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 22,
+                "pageLabel": "printed page 7",
+                "table": "Section 6: Judicial Council",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "juvenile-courts",
+              "name": "Juvenile Courts",
+              "original": "Juvenile Courts",
+              "amount": 10264012,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 25,
+                "pageLabel": "printed page 10",
+                "table": "Section 7: Juvenile Courts",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "prosecuting-attorneys",
+              "name": "Prosecuting Attorneys",
+              "original": "Prosecuting Attorneys",
+              "amount": 142917582,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 26,
+                "pageLabel": "printed page 11",
+                "table": "Section 8: Prosecuting Attorneys",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "superior-courts",
+              "name": "Superior Courts",
+              "original": "Superior Courts",
+              "amount": 114876122,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 28,
+                "pageLabel": "printed page 13",
+                "table": "Section 9: Superior Courts",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "supreme-court",
+              "name": "Supreme Court",
+              "original": "Supreme Court",
+              "amount": 20153455,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 29,
+                "pageLabel": "printed page 14",
+                "table": "Section 10: Supreme Court",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-accounting-office",
+              "name": "State Accounting Office",
+              "original": "Accounting Office, State",
+              "amount": 8427503,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 30,
+                "pageLabel": "printed page 15",
+                "table": "Section 11: Accounting Office, State",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-administrative-services",
+              "name": "Department of Administrative Services",
+              "original": "Administrative Services, Department of",
+              "amount": 20628368,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 32,
+                "pageLabel": "printed page 17",
+                "table": "Section 12: Administrative Services, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-agriculture",
+              "name": "Department of Agriculture",
+              "original": "Agriculture, Department of",
+              "amount": 70489329,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 35,
+                "pageLabel": "printed page 20",
+                "table": "Section 13: Agriculture, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-banking-and-finance",
+              "name": "Department of Banking and Finance",
+              "original": "Banking and Finance, Department of",
+              "amount": 15560356,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 38,
+                "pageLabel": "printed page 23",
+                "table": "Section 14: Banking and Finance, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-behavioral-health-and-developmental-disabilities",
+              "name": "Department of Behavioral Health and Developmental Disabilities",
+              "original": "Behavioral Health and Developmental Disabilities, Department of",
+              "amount": 1686673895,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 40,
+                "pageLabel": "printed page 25",
+                "table": "Section 15: Behavioral Health and Developmental Disabilities, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-affairs",
+              "name": "Department of Community Affairs",
+              "original": "Community Affairs, Department of",
+              "amount": 58124064,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 45,
+                "pageLabel": "printed page 30",
+                "table": "Section 16: Community Affairs, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-health",
+              "name": "Department of Community Health",
+              "original": "Community Health, Department of",
+              "amount": 5040612486,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 48,
+                "pageLabel": "printed page 33",
+                "table": "Section 17: Community Health, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-community-supervision",
+              "name": "Department of Community Supervision",
+              "original": "Community Supervision, Department of",
+              "amount": 226685890,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 57,
+                "pageLabel": "printed page 42",
+                "table": "Section 18: Community Supervision, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-corrections",
+              "name": "Department of Corrections",
+              "original": "Corrections, Department of",
+              "amount": 1720112489,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 59,
+                "pageLabel": "printed page 44",
+                "table": "Section 19: Corrections, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-defense",
+              "name": "Department of Defense",
+              "original": "Defense, Department of",
+              "amount": 11951619,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 63,
+                "pageLabel": "printed page 48",
+                "table": "Section 20: Defense, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-driver-services",
+              "name": "Department of Driver Services",
+              "original": "Driver Services, Department of",
+              "amount": 86154079,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 64,
+                "pageLabel": "printed page 49",
+                "table": "Section 21: Driver Services, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "bright-from-the-start-georgia-department-of-early-care-and-learning",
+              "name": "Bright from the Start: Georgia Department of Early Care and Learning",
+              "original": "Early Care and Learning, Bright from the Start: Department of",
+              "amount": 77508972,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 66,
+                "pageLabel": "printed page 51",
+                "table": "Section 22: Early Care and Learning, Bright from the Start: Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-economic-development",
+              "name": "Department of Economic Development",
+              "original": "Economic Development, Department of",
+              "amount": 37959043,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 67,
+                "pageLabel": "printed page 52",
+                "table": "Section 23: Economic Development, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-education",
+              "name": "Department of Education",
+              "original": "Education, Department of",
+              "amount": 14182486173,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 71,
+                "pageLabel": "printed page 56",
+                "table": "Section 24: Education, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "employees-retirement-system-of-georgia",
+              "name": "Employees' Retirement System of Georgia",
+              "original": "Employees' Retirement System of Georgia",
+              "amount": 64997668,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 81,
+                "pageLabel": "printed page 66",
+                "table": "Section 25: Employees' Retirement System of Georgia",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-forestry-commission",
+              "name": "State Forestry Commission",
+              "original": "Forestry Commission, State",
+              "amount": 55378473,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 82,
+                "pageLabel": "printed page 67",
+                "table": "Section 26: Forestry Commission, State",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "office-of-the-governor",
+              "name": "Office of the Governor",
+              "original": "Governor, Office of the",
+              "amount": 69623246,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 84,
+                "pageLabel": "printed page 69",
+                "table": "Section 27: Governor, Office of the",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-human-services",
+              "name": "Department of Human Services",
+              "original": "Human Services, Department of",
+              "amount": 1164470306,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 89,
+                "pageLabel": "printed page 74",
+                "table": "Section 28: Human Services, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "commissioner-of-insurance",
+              "name": "Commissioner of Insurance",
+              "original": "Insurance, Office of the Commissioner of",
+              "amount": 118808742,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 98,
+                "pageLabel": "printed page 83",
+                "table": "Section 29: Insurance, Office of the Commissioner of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-bureau-of-investigation",
+              "name": "Georgia Bureau of Investigation",
+              "original": "Investigation, Georgia Bureau of",
+              "amount": 271924349,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 100,
+                "pageLabel": "printed page 85",
+                "table": "Section 30: Investigation, Georgia Bureau of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-juvenile-justice",
+              "name": "Department of Juvenile Justice",
+              "original": "Juvenile Justice, Department of",
+              "amount": 386555596,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 103,
+                "pageLabel": "printed page 88",
+                "table": "Section 31: Juvenile Justice, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-labor",
+              "name": "Department of Labor",
+              "original": "Labor, Department of",
+              "amount": 11696679,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 105,
+                "pageLabel": "printed page 90",
+                "table": "Section 32: Labor, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-law",
+              "name": "Department of Law",
+              "original": "Law, Department of",
+              "amount": 47624603,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 107,
+                "pageLabel": "printed page 92",
+                "table": "Section 33: Law, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-natural-resources",
+              "name": "Department of Natural Resources",
+              "original": "Natural Resources, Department of",
+              "amount": 166426296,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 107,
+                "pageLabel": "printed page 92",
+                "table": "Section 34: Natural Resources, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-board-of-pardons-and-paroles",
+              "name": "State Board of Pardons and Paroles",
+              "original": "Pardons and Paroles, State Board of",
+              "amount": 20774173,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 111,
+                "pageLabel": "printed page 96",
+                "table": "Section 35: Pardons and Paroles, State Board of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-public-defender-council",
+              "name": "Georgia Public Defender Council",
+              "original": "Public Defender Council, Georgia",
+              "amount": 91900476,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 113,
+                "pageLabel": "printed page 98",
+                "table": "Section 37: Public Defender Council, Georgia",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-public-health",
+              "name": "Department of Public Health",
+              "original": "Public Health, Department of",
+              "amount": 396206873,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 114,
+                "pageLabel": "printed page 99",
+                "table": "Section 38: Public Health, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-public-safety",
+              "name": "Department of Public Safety",
+              "original": "Public Safety, Department of",
+              "amount": 254159397,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 120,
+                "pageLabel": "printed page 105",
+                "table": "Section 39: Public Safety, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "public-service-commission",
+              "name": "Public Service Commission",
+              "original": "Public Service Commission",
+              "amount": 13113560,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 125,
+                "pageLabel": "printed page 110",
+                "table": "Section 40: Public Service Commission",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "board-of-regents-of-the-university-system-of-georgia",
+              "name": "Board of Regents of the University System of Georgia",
+              "original": "Regents, University System of Georgia Board of",
+              "amount": 3856339958,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 126,
+                "pageLabel": "printed page 111",
+                "table": "Section 41: Regents, University System of Georgia Board of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-revenue",
+              "name": "Department of Revenue",
+              "original": "Revenue, Department of",
+              "amount": 220517389,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 135,
+                "pageLabel": "printed page 120",
+                "table": "Section 42: Revenue, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "secretary-of-state",
+              "name": "Secretary of State",
+              "original": "Secretary of State",
+              "amount": 35328484,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 138,
+                "pageLabel": "printed page 123",
+                "table": "Section 43: Secretary of State",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-student-finance-commission",
+              "name": "Georgia Student Finance Commission",
+              "original": "Student Finance Commission, Georgia",
+              "amount": 284298286,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 142,
+                "pageLabel": "printed page 127",
+                "table": "Section 44: Student Finance Commission, Georgia",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "teachers-retirement-system",
+              "name": "Teachers Retirement System",
+              "original": "Teachers Retirement System",
+              "amount": 26000,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 146,
+                "pageLabel": "printed page 131",
+                "table": "Section 45: Teachers Retirement System",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "technical-college-system-of-georgia",
+              "name": "Technical College System of Georgia",
+              "original": "Technical College System of Georgia",
+              "amount": 564137184,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 147,
+                "pageLabel": "printed page 132",
+                "table": "Section 46: Technical College System of Georgia",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-transportation",
+              "name": "Department of Transportation",
+              "original": "Transportation, Department of",
+              "amount": 49231989,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 150,
+                "pageLabel": "printed page 135",
+                "table": "Section 47: Transportation, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "department-of-veterans-service",
+              "name": "Department of Veterans Service",
+              "original": "Veterans Service, Department of",
+              "amount": 40336821,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 156,
+                "pageLabel": "printed page 141",
+                "table": "Section 48: Veterans Service, Department of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-board-of-workers-compensation",
+              "name": "State Board of Workers' Compensation",
+              "original": "Workers' Compensation, State Board of",
+              "amount": 21026691,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 157,
+                "pageLabel": "printed page 142",
+                "table": "Section 49: Workers' Compensation, State Board of",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "georgia-general-obligation-debt-sinking-fund",
+              "name": "Georgia General Obligation Debt Sinking Fund",
+              "original": "Georgia General Obligation Debt Sinking Fund",
+              "amount": 1029108178,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 158,
+                "pageLabel": "printed page 143",
+                "table": "Section 51: Georgia General Obligation Debt Sinking Fund",
+                "row": "State General Funds",
+                "column": "FY2027"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fund-sources",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "total-funds",
+          "precision": 1,
+          "title": "Part I: fund sources of the appropriations",
+          "total": {
+            "amount": 76575401050,
+            "receipt": {
+              "doc": "act-fy2027",
+              "page": 16,
+              "pageLabel": "printed page 1",
+              "table": "Part I",
+              "row": "Total Funds",
+              "column": "FY2027"
+            }
+          },
+          "lines": [
+            {
+              "key": "federal-funds-and-grants",
+              "name": "Federal Funds and Grants",
+              "original": "Federal Funds and Grants",
+              "amount": 24681124333,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 16,
+                "pageLabel": "printed page 1",
+                "table": "Part I",
+                "row": "Federal Funds and Grants",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "federal-recovery-funds",
+              "name": "Federal Recovery Funds",
+              "original": "Federal Recovery Funds",
+              "amount": 12007384,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 16,
+                "pageLabel": "printed page 1",
+                "table": "Part I",
+                "row": "Federal Recovery Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 7588188509,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 16,
+                "pageLabel": "printed page 1",
+                "table": "Part I",
+                "row": "Other Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "state-funds",
+              "name": "State Funds",
+              "original": "State Funds",
+              "amount": 38499917737,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 16,
+                "pageLabel": "printed page 1",
+                "table": "Part I",
+                "row": "State Funds",
+                "column": "FY2027"
+              }
+            },
+            {
+              "key": "intra-state-government-transfers",
+              "name": "Intra-State Government Transfers",
+              "original": "Intra-State Government Transfers",
+              "amount": 5794163087,
+              "receipt": {
+                "doc": "act-fy2027",
+                "page": 17,
+                "pageLabel": "printed page 2",
+                "table": "Part I",
+                "row": "Intra-State Government Transfers",
+                "column": "FY2027"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The figures are HB 974 as passed by the General Assembly. The Governor's line-item vetoes and disregard instructions, printed in his statement at the front of OPB's copy, are not subtracted.",
+        "No Amended FY 2027 act had been enacted when this was read; if one is, it is a later appropriation and is not recorded as the adopted budget."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-departments-total-funds",
+      "description": "fy2027-proposed: the 50 lines of \"Expenditures and Appropriations: Total Funds\" add up to its stated total of 76,481,637,557 (within the book's rounding, 25.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-departments-total-funds",
+      "description": "fy2027-proposed: the total of \"Expenditures and Appropriations: Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-departments-total-funds",
+      "description": "fy2027-adopted: the 50 lines of \"HB 974: Total Funds of each section\" add up to its stated total of 76,575,401,050 (within the book's rounding, 25.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-departments-total-funds",
+      "description": "fy2027-adopted: the total of \"HB 974: Total Funds of each section\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-departments-state-general-funds",
+      "description": "fy2027-adopted: the 49 lines of \"HB 974: State General Funds of each section\" add up to its stated total of 32,947,014,704 (within the book's rounding, 25)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-departments-state-general-funds",
+      "description": "fy2027-adopted: the total of \"HB 974: State General Funds of each section\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fund-sources",
+      "description": "fy2027-adopted: the 5 lines of \"Part I: fund sources of the appropriations\" add up to its stated total of 76,575,401,050 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fund-sources",
+      "description": "fy2027-adopted: the total of \"Part I: fund sources of the appropriations\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-adopted",
+      "description": "fy2027-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-adopted",
+      "description": "fy2027-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Georgia's budget is annual. The Governor's Budget Report proposes the year's General budget together with an Amended budget for the year then under way; only the General budget for this fiscal year is recorded at each stage.",
+    "Revenue is not recorded. The Governor's Budget Report prints revenue as estimates of state funds only (state general fund receipts, lottery and tobacco settlement funds), which are neither all funds nor the state general funds appropriated, and its tables by tax head the budget years' columns \"Estimated\"; the act appropriates by fund source (recorded as a fund table) rather than adopting revenue. Positions are not printed statewide in either document."
+  ]
+}
