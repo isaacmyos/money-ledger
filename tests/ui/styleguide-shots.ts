@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { uiCss, uiJs } from "../../site/ui/assets.ts";
 import { renderStyleguide } from "../../site/ui/styleguide.ts";
+import { PRODUCTION_HEADERS } from "../../e2e/headers.ts";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const OUT = join(ROOT, "docs", "screenshots", "styleguide");
@@ -39,11 +40,10 @@ function serve(): Promise<{ url: string; close: () => void }> {
     readFile(file).then(
       (body) => {
         const ext = file.split(".").pop() ?? "";
-        // The production Content-Security-Policy, so a violation shows up here first.
+        // The production headers, so a Content-Security-Policy violation shows up here first.
         res.writeHead(200, {
+          ...PRODUCTION_HEADERS,
           "content-type": TYPES[ext] ?? "application/octet-stream",
-          "content-security-policy":
-            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:",
         });
         res.end(body);
       },

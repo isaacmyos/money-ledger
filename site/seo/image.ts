@@ -10,7 +10,8 @@ import { SITE_NAME } from "../ui/components/frame.ts";
 import { SOCIAL_IMAGE } from "./config.ts";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
-const FONT_DIR = join(ROOT, "site", "static", "fonts");
+// Only the preview images use Inter; pages use system fonts, so the files stay out of dist/.
+const FONT_DIR = join(ROOT, "site", "seo", "fonts");
 // node_modules is already gitignored, and a clean install clears the cache with it.
 const CACHE_DIR = join(ROOT, "node_modules", ".cache", "money-ledger", "images");
 const FONTS = ["Inter-400.ttf", "Inter-600.ttf", "Inter-700.ttf"].map((f) => join(FONT_DIR, f));

@@ -29,6 +29,7 @@ import {
 } from "./findings-words.ts";
 import { FINDINGS_CSS_PATH } from "./findings-parts.ts";
 import { sourceChip } from "./receipts.ts";
+import { REPO_URL } from "../repo.ts";
 
 /** Audits with more findings than this fold into one row per program. */
 export const OPEN_UP_TO = 12;
@@ -63,7 +64,7 @@ function item(audit: Audit, f: Finding): string {
   const tags = findingTags(f)
     .map(
       (t) =>
-        `<li class="${cx("af-tag", t.kind === "flag" && "af-tag--flag")}">${esc(t.label)}</li>`,
+        `<li class="${cx("af-tag", t.kind === "flag" && "af-tag--flag")}">${t.glossary === undefined ? esc(t.label) : `<a href="/glossary/#${esc(t.glossary)}">${esc(t.label)}</a>`}</li>`,
     )
     .join("");
   const reqs =
@@ -181,7 +182,7 @@ function more(place: PlaceFile): string {
         { label: "What auditors found in every state and city", href: `/${NATIONAL_PATH}/` },
         {
           label: "How we gather the findings",
-          href: "https://github.com/isaacmyos/money-ledger/blob/main/docs/findings-method.md",
+          href: `${REPO_URL}/blob/main/docs/findings-method.md`,
         },
       ],
       label: "More",

@@ -388,6 +388,17 @@ describe("components", () => {
     expect(html).toContain("Everything else");
     expect(html).toContain("4 smaller categories");
   });
+  it("don't call a catch-all larger than the rows shown smaller (review M4)", () => {
+    const html = perHundredBar({
+      title: "Of every $100",
+      parts: [
+        ...parts(7),
+        { label: "Other", amount: { kind: "value", amount: 99_000_000 }, catchAll: true },
+      ],
+    });
+    expect(html).toContain("2 categories, including “Other”");
+    expect(html).not.toContain("smaller");
+  });
   it("open everything else in a drawer with exact figures", () => {
     const html = categoryList({ title: "Where", parts: parts(9), drawerId: "rest" });
     expect(html).toContain('href="#rest" data-drawer="rest"');

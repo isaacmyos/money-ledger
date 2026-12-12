@@ -121,8 +121,8 @@ describe("per person", () => {
     expect(d).toEqual({
       kind: "value",
       text: "$4,512",
-      exact: "$4,512.20 per person: $25,123,456,789 ÷ 5,567,890 people",
-      spoken: "$4,512 per person",
+      exact: "$4,512.20 per resident: $25,123,456,789 ÷ 5,567,890 residents",
+      spoken: "$4,512 per resident",
     });
   });
   it("keeps missing data missing", () => {

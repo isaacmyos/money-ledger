@@ -3,7 +3,7 @@
 // transparency.css.
 import { readFileSync } from "node:fs";
 import type { PlaceFile } from "../../schema/types.ts";
-import { REPORT_URL } from "../seo/config.ts";
+import { REPORT_URL } from "../repo.ts";
 import { esc, num } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { states, type SiteData } from "./data.ts";

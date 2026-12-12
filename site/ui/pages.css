@@ -615,6 +615,13 @@ a.chip {
   min-width: 0;
 }
 
+.dollars-label {
+  color: var(--ink-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-medium);
+}
+
 .dollars-head {
   display: flex;
   flex-wrap: wrap;
@@ -628,6 +635,7 @@ a.chip {
   min-width: 0;
 }
 
+html:not(.js) .dollars-actual,
 .js .dollars[data-view="adjusted"] .dollars-actual,
 .js .dollars[data-view="actual"] .dollars-adjusted {
   display: none;

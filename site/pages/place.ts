@@ -594,8 +594,8 @@ function flowsSection(c: Context, flows: FlowsPlaceFile): string {
       : {
           kind: "value",
           text: money(each),
-          exact: `${money(each, { style: "exact" })} per person: ${money(amount, { style: "exact" })} ÷ ${people.value.toLocaleString("en-US")} people`,
-          spoken: `${money(each, { words: true })} per person`,
+          exact: `${money(each, { style: "exact" })} per resident: ${money(amount, { style: "exact" })} ÷ ${people.value.toLocaleString("en-US")} residents`,
+          spoken: `${money(each, { words: true })} per resident`,
         };
   // Direct payments (Social Security, Medicare) are left out of place totals: USAspending records
   // Medicare where claims are processed, not where beneficiaries live (review B1).
@@ -967,7 +967,7 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
 export function headline(
   file: PlaceFile,
   scope: Scope,
-): { year: number; perResident: number | null } | null {
+): { year: number; perResident: number | null; estimated: boolean } | null {
   const latest = series(file, scope)
     .filter((r) => r.spending.total.kind === "value")
     .at(-1);
@@ -975,5 +975,6 @@ export function headline(
   return {
     year: latest.fiscalYear,
     perResident: value(perResident(file, latest.fiscalYear, latest.spending.total)),
+    estimated: estimated(latest),
   };
 }

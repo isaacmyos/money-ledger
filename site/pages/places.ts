@@ -37,6 +37,7 @@ export function renderPlaces(data: SiteData): string {
   })}
 ${searchField({ id: "places-search", label: "Search", placeholder: hasCities ? "Type a state or city" : "Type a state", action: "/places/", filters: "places" })}
 <p class="sr" id="places-status" aria-live="polite"></p>
+<noscript><p class="block-note">Search filters this list when JavaScript is on. Without it, every place is listed below, in name order.</p></noscript>
 ${section({
   id: "list",
   title: "All places",

@@ -1,5 +1,5 @@
-// Where the site lives, where its code lives, and whether search engines may index it. Each is
-// decided here, once.
+// Where the site lives and whether search engines may index it. Both are decided here, once.
+// Where the code lives is in site/repo.ts.
 
 /** The canonical base for every URL we write into a page, the sitemap and link previews. */
 export const SITE_URL = (process.env["SITE_URL"] ?? "https://money-ledger.vercel.app").replace(
@@ -13,11 +13,11 @@ export const SITE_URL = (process.env["SITE_URL"] ?? "https://money-ledger.vercel
  */
 export const LAUNCHED = false;
 
-/** The public repository: method documents, the data files and the issue tracker. */
-export const REPO_URL = "https://github.com/isaacmyos/money-ledger";
-
-/** Where anyone reports a wrong number or a broken page: the repository's public issue list. */
-export const REPORT_URL = `${REPO_URL}/issues`;
+/**
+ * Pages that are built but never listed or indexed, even after launch: the style guide is the
+ * design system's living reference, with demo figures, not a page for readers (review M15).
+ */
+export const UNLISTED_PATHS: ReadonlySet<string> = new Set(["styleguide"]);
 
 export const SOCIAL_IMAGE = { width: 1200, height: 630 } as const;
 

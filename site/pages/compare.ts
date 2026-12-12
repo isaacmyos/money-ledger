@@ -98,9 +98,16 @@ function comparePage(
 ): string {
   const body = `${pageIntro({ context: "Compare", title, lede: "Spending per resident, side by side, for the same year and the same governments." })}
 ${picker(data, picked, scope)}
+<noscript><p class="block-note">Picking any states needs JavaScript. Every common pair has its own page${picked.length === 0 ? " below" : ", listed below"}.</p></noscript>
 <div id="compare-result" class="compare-result">${result}</div>
 ${picked.length === 0 ? pairList(data) : relatedPairs(data, picked)}`;
-  return page({ title, description, body, current: "compare", jsHref: COMPARE_JS_PATH });
+  // A pair has a page per scope; the state-government one says so in its tab title, so the two
+  // never share a title in a browser tab, a bookmark or a search result (review M2).
+  const tabTitle =
+    picked.length > 0 && scope === "state_government"
+      ? `${title}, ${SCOPE_LABELS[scope].short.toLowerCase()}`
+      : title;
+  return page({ title: tabTitle, description, body, current: "compare", jsHref: COMPARE_JS_PATH });
 }
 
 export function renderCompare(site: SiteData): RenderedPage[] {

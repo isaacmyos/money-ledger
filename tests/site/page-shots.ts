@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "@playwright/test";
+import { PRODUCTION_HEADERS } from "../../e2e/headers.ts";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const OUT = join(ROOT, "docs", "screenshots", "pages");
@@ -67,9 +68,8 @@ function serve(): Promise<{ url: string; close: () => void }> {
       .then(
         ({ file, body }) => {
           res.writeHead(200, {
+            ...PRODUCTION_HEADERS,
             "content-type": TYPES[extname(file)] ?? "application/octet-stream",
-            "content-security-policy":
-              "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'",
           });
           res.end(body);
         },

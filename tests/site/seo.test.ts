@@ -86,6 +86,23 @@ describe("preview images", () => {
   });
 });
 
+describe("each scope has its own card (review M3)", () => {
+  it("shows the figure its own page leads with", async () => {
+    const { cardsFor } = await import("../../site/seo/cards.ts");
+    const { headline } = await import("../../site/pages/place.ts");
+    const { money } = await import("../../site/ui/format.ts");
+    const mn = data.places.find((f) => f.place.slug === "mn");
+    if (mn === undefined) throw new Error("no Minnesota");
+    const cards = cardsFor(data, ["mn", "mn/state-and-local"]);
+    const own = headline(mn, "state_government")?.perResident ?? null;
+    const both = headline(mn, "state_and_local")?.perResident ?? null;
+    expect(cards.get("mn")?.card.figure).toBe(own === null ? null : money(own));
+    expect(cards.get("mn")?.card.caption).toMatch(/^State government spending per resident/);
+    expect(cards.get("mn/state-and-local")?.card.figure).toBe(both === null ? null : money(both));
+    expect(cards.get("mn")?.key).not.toBe(cards.get("mn/state-and-local")?.key);
+  });
+});
+
 describe("cities are named with their state", () => {
   it("in the title, description, preview title and preview image text", async () => {
     const { cardsFor } = await import("../../site/seo/cards.ts");
@@ -127,6 +144,21 @@ describe("sitemap.xml and robots.txt", () => {
     const robots = body("robots.txt");
     if (LAUNCHED) expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
     else expect(robots).toBe("User-agent: *\nDisallow: /\n");
+  });
+});
+
+describe("the style guide (review M15)", () => {
+  it("is never in the sitemap, and is never indexed", async () => {
+    const extra = await finishSite(
+      [...rendered.slice(0, 1), { path: "styleguide", html: rendered[0]?.html ?? "" }],
+      data,
+      join(ROOT, "site", "static"),
+    );
+    const xml = String(extra.files.find((f) => f.path === "sitemap.xml")?.body ?? "");
+    expect(xml).not.toContain("/styleguide/");
+    expect(extra.pages.find((p) => p.path === "styleguide")?.html).toContain(
+      '<meta name="robots" content="noindex, nofollow">',
+    );
   });
 });
 

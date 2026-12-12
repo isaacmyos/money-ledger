@@ -29,12 +29,11 @@ export function perHundredBar(p: PerHundredProps): string {
     note: "",
   }));
   if (split.restShare !== null) {
-    const n = split.rest.length;
     items.push({
       label: "Everything else",
       share: split.restShare,
       tone: "seg-rest",
-      note: `${n} smaller categor${n === 1 ? "y" : "ies"}`,
+      note: split.restNote,
     });
   }
   const whole = dollarsOfHundred(items.map((i) => i.share));

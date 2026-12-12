@@ -306,6 +306,12 @@
   font-weight: var(--weight-medium);
 }
 
+/* A tag names a glossary entry: the link keeps the tag's look, with the underline as the cue. */
+.af-tag a {
+  color: inherit;
+  text-decoration-color: var(--line-strong);
+}
+
 .af-tag--flag {
   border-color: var(--line);
   background: none;

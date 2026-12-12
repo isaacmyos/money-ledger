@@ -33,6 +33,9 @@ export interface Split {
   top: Slice[];
   /** The categories folded into "Everything else", largest first. Empty when nothing was folded. */
   rest: Slice[];
+  /** Words under "Everything else": "3 smaller categories", or, when the source's own catch-all
+   *  is in it (it can be larger than rows shown), "3 categories, including “Other”". */
+  restNote: string;
   /** Sum of `rest`; null when nothing was folded. */
   restAmount: number | null;
   restShare: number | null;
@@ -97,9 +100,20 @@ export function splitTop(parts: readonly Part[], topCount = TOP_COUNT): Split {
     ...(definition === undefined ? {} : { definition }),
   });
   const restAmount = rest.length === 0 ? null : rest.reduce((sum, s) => sum + s.amount, 0);
+  const n = rest.length;
+  const kinds = `categor${n === 1 ? "y" : "ies"}`;
+  const other = rest.find((s) => s.catchAll);
+  // A catch-all can be larger than the rows shown, so "smaller" would be wrong (review M4).
+  const restNote =
+    other === undefined
+      ? `${n} smaller ${kinds}`
+      : n === 1
+        ? other.label
+        : `${n} ${kinds}, including “${other.label.split(":")[0] ?? other.label}”`;
   return {
     top: top.map(strip),
     rest: rest.map(strip),
+    restNote,
     restAmount,
     restShare: restAmount === null || total === 0 ? null : restAmount / total,
     total,

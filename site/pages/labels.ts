@@ -162,20 +162,6 @@ export const SCOPE_LABELS: Record<Scope, { short: string; who: (name: string) =>
   federal: { short: "Federal government", who: () => "The federal government" },
 };
 
-/** Who runs what: the service behind each spending function, for comparisons. */
-export const SERVICE_OF: Partial<Record<SpendingFunction, Service>> = {
-  k12_education: "k12_schools",
-  higher_education: "higher_education",
-  hospitals: "hospitals",
-  police: "police",
-  fire: "fire",
-  corrections: "corrections",
-  transit: "transit",
-  sewerage_solid_waste: "sewer",
-  housing_community_development: "housing",
-  public_welfare: "public_welfare",
-};
-
 export const SERVICE_LABELS: Record<Service, string> = {
   k12_schools: "K–12 schools",
   higher_education: "Colleges and universities",

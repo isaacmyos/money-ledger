@@ -6,6 +6,7 @@ import { date } from "../format.ts";
 import { esc, stableId } from "../html.ts";
 import { icon } from "../icons.ts";
 import { popover } from "../popover.ts";
+import { noteHtml } from "../words.ts";
 
 export interface ReceiptProps {
   source: Source;
@@ -31,7 +32,7 @@ export function receiptBody(source: Source, ref: SourceRef): string {
       ? "Not recorded yet"
       : `<span class="mono" title="${esc(source.sha256)}">${esc(source.sha256.slice(0, 12))}</span>`;
   const rows = [
-    row("Table", esc(source.dataset)),
+    row("Table", noteHtml(source.dataset, { urls: false })),
     row("Covers", esc(String(source.coversYear))),
     ref.items.length === 0
       ? ""
@@ -40,7 +41,10 @@ export function receiptBody(source: Source, ref: SourceRef): string {
     row("Fingerprint", fingerprint),
     row("Reuse", esc(source.terms)),
   ].join("");
-  const note = ref.note === undefined ? "" : `<span class="pop-text">${esc(ref.note)}</span>`;
+  const note =
+    ref.note === undefined
+      ? ""
+      : `<span class="pop-text">${noteHtml(ref.note, { urls: false })}</span>`;
   return `<span class="pop-title">${esc(source.name)}</span>
 <span class="pop-rows">${rows}</span>${note}
 <a class="pop-link" href="${esc(source.url)}">Open the source${icon("external")}</a>`;

@@ -285,7 +285,7 @@ export function renderStyleguide(): string {
   const perResident = showPerPerson(v(TOTAL), POPULATION);
   const sentence = `${STATE}'s government spent ${money(TOTAL, { words: true })} in ${fiscalYear(2024, JULY)}.`;
   const firstScreen = `<div class="sg-frame">
-${answerHeader({ context: `${STATE} · State government`, sentence, display: perResident, label: "Spending per resident, fiscal 2024", unit: "per resident", comparison: compare(TOTAL / POPULATION, LAST_YEAR / 5_690_000, "fiscal 2023"), stamp })}
+${answerHeader({ context: `${STATE} · State government`, sentence, display: perResident, label: "Spending per resident, fiscal 2024", unit: "per resident", comparison: compare(TOTAL / POPULATION, LAST_YEAR / 5_690_000, "fiscal 2023"), stamp, level: 2 })}
 ${trendChart({ id: "sg-first-trend", title: "Spending over time", description: "Total spending each fiscal year, after inflation, in 2024 dollars.", points: series(TOTAL, 0.03), valueLabel: "Spending" })}
 </div>`;
 

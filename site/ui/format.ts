@@ -43,7 +43,8 @@ const UNITS: readonly Unit[] = [
   { size: 1e6, letter: "M", word: "million" },
 ];
 
-const MONTHS = [
+/** Month names, January first: the one list every page and component uses. */
+export const MONTHS = [
   "January",
   "February",
   "March",
@@ -314,19 +315,20 @@ export function show(amount: Amount, format: ValueFormat = "money"): Display {
 }
 
 /**
- * A per-person figure. The exact text shows the formula, because derived numbers show their work:
- * "$4,512.37 per person: $25,123,456,789 ÷ 5,567,890 people".
+ * A per-resident figure. The exact text shows the formula, because derived numbers show their
+ * work: "$4,512.37 per resident: $25,123,456,789 ÷ 5,567,890 residents". "Per resident" is the
+ * site's one term for it (review M8).
  */
 export function showPerPerson(total: Amount, population: number | null | undefined): Display {
   if (total.kind !== "value") return show(total);
   if (population === null || population === undefined) return { kind: "not_reported" };
   const each = perPerson(total.amount, population);
-  const formula = `${money(total.amount, { style: "exact" })} ÷ ${count(population)} people`;
+  const formula = `${money(total.amount, { style: "exact" })} ÷ ${count(population)} residents`;
   return {
     kind: "value",
     text: money(each),
-    exact: `${money(each, { style: "exact" })} per person: ${formula}`,
-    spoken: `${money(each, { words: true })} per person`,
+    exact: `${money(each, { style: "exact" })} per resident: ${formula}`,
+    spoken: `${money(each, { words: true })} per resident`,
   };
 }
 

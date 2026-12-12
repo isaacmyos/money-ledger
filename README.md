@@ -60,4 +60,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [docs/PROJECT.md](docs/PROJECT.md) and 
 
 ## License
 
-Code: MIT, see [LICENSE](LICENSE). Data: works of the US government are in the public domain, and the sources above record their terms. The exceptions are the Volcker Alliance report (copyrighted by its publisher; we cite it and restate results in our own words) and the D.C. Code (recorded as public domain as a government edict; check the Council's terms before reusing it). The Inter typeface in `site/static/fonts/` is under the SIL Open Font License 1.1 (see `OFL.txt` there).
+Code: MIT, see [LICENSE](LICENSE). Data: works of the US government are in the public domain, and the sources above record their terms. The exceptions are the Volcker Alliance report (copyrighted by its publisher; we cite it and restate results in our own words) and the D.C. Code (recorded as public domain as a government edict; check the Council's terms before reusing it). The Inter typeface in `site/seo/fonts/`, used only to draw link-preview images, is under the SIL Open Font License 1.1 (see `OFL.txt` there).

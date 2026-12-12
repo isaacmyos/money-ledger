@@ -57,8 +57,7 @@ ${bar(scale(s.amount))}
   const rows = split.top.map(row);
   let restDrawer = "";
   if (split.restAmount !== null && split.restShare !== null) {
-    const n = split.rest.length;
-    const content = `<span class="cat-name">Everything else${icon("chevron", "icon cat-chevron")}<span class="cat-note">${n} smaller categor${n === 1 ? "y" : "ies"}</span></span>
+    const content = `<span class="cat-name">Everything else${icon("chevron", "icon cat-chevron")}<span class="cat-note">${esc(split.restNote)}</span></span>
 <span class="cat-figures"><span class="fig fig--small">${esc(money(split.restAmount))}</span><span class="cat-share">${percent(split.restShare)}</span></span>
 ${bar(scale(split.restAmount))}`;
     rows.push(
@@ -73,7 +72,7 @@ ${bar(scale(split.restAmount))}`;
     restDrawer = drawer({
       id: p.drawerId,
       title: "Everything else",
-      description: `${n} smaller categories, together ${money(split.restAmount)}${context}`,
+      description: `${split.restNote}, together ${money(split.restAmount)}${context}`,
       body: `<ol class="detail-list">${detail}</ol>`,
     });
   }

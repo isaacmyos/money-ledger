@@ -1,6 +1,7 @@
 // The plain-English pages: methods, corrections, glossary, about and data downloads.
 // Short on purpose; each links to the full notes in the repository.
 import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
+import { REPO_URL, REPORT_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose } from "../ui/components/layout.ts";
 import { emptyState } from "../ui/components/notices.ts";
@@ -106,14 +107,14 @@ ${mappingTable(data)}
 function corrections(data: SiteData): string {
   const body = `${pageIntro({ context: "Corrections", title: "Corrections and updates", lede: "When we get something wrong, we fix it and say so here." })}
 ${dataStamp({ through: "the latest published year", updated: data.updated })}
-${emptyState({ title: "No corrections yet", body: "Nothing published on this site has needed correcting so far. Every correction will be listed here with its date, what changed and why.", level: 2 })}
+${emptyState({ title: "No corrections since launch yet", body: "Corrections are logged here from launch, each with its date, what changed and why. Fixes made in review before launch are in the project's review log.", action: { href: `${REPO_URL}/tree/main/docs/review`, label: "Read the review log" }, level: 2 })}
 ${prose(`
 <h2 id="updates">Data updates</h2>
 <p>The data was last refreshed on ${esc(date(data.updated))}. Census publishes state and local finances about two years after each fiscal year; the Treasury reports federal figures every month.</p>
 <h2 id="revisions">Revisions by the source</h2>
 <p>When Census or the Treasury revises a figure, it isn't our correction, but we still say so: the record carries a note, and <a href="/methods/#revisions">How we count</a> explains which release we use.</p>
 <h2 id="report">Report a problem</h2>
-<p>If a number looks wrong, tap it to see its source, and check the source's own figure. If they differ, please tell us which page and which number.</p>
+<p>If a number looks wrong, tap it to see its source, and check the source's own figure. If they differ, please tell us which page and which number, and link the source's figure if you can: <a href="${REPORT_URL}">report it on the public issue list</a>. Anyone can read the reports and our replies there.</p>
 `)}`;
   return page({
     title: "Corrections",
@@ -143,7 +144,9 @@ function about(): string {
 ${prose(`
 <p>We show what governments reported and what official sources published. We don't grade spending as good or bad, total up our own "waste" or "savings", or take sides.</p>
 <p>Every number links to its source. Comparisons are per resident, for the same year and the same governments, and only count services both places run.</p>
-<p>The site is open source. <a href="/methods/">How we count</a> explains the sources and choices; <a href="/corrections/">Corrections</a> lists every fix.</p>
+<p>The site is <a href="${REPO_URL}">open source</a>. <a href="/methods/">How we count</a> explains the sources and choices; <a href="/corrections/">Corrections</a> lists every fix.</p>
+<h2 id="contact">Report a problem or get in touch</h2>
+<p>Found a wrong number, a broken page or something unclear? <a href="${REPORT_URL}">Open an issue on the public issue list</a> with the page and, for a number, the source you compared it with. We reply there, and corrections are listed on <a href="/corrections/">Corrections</a>.</p>
 `)}`;
   return page({
     title: "About",
@@ -160,7 +163,7 @@ ${prose(`
 <li><a href="/data/index.json">Every place, with spending per resident</a> (JSON)</li>
 <li><a href="/compare/data.json">Spending by function per state, the last three years</a> (JSON)</li>
 </ul>
-<p>The full place files, sources and mapping tables are in the project's repository, with the scripts that rebuild them from the official files. Census, Treasury and USAspending data are public domain US government works.</p>
+<p>The full place files, sources and mapping tables are in the <a href="${REPO_URL}/tree/main/data">project's repository</a>, with the scripts that rebuild them from the official files. Census, Treasury and USAspending data are public domain US government works.</p>
 `)}`;
   return page({ title: "Data downloads", description: "Download the data behind the site.", body });
 }

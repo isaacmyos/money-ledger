@@ -555,3 +555,72 @@ describe("federal awards wording (review I5, M5)", () => {
     expect(text(page("al/huntsville"))).toMatch(/\$0 of\s+federal aid paid directly/);
   });
 });
+
+describe("review round 2, minor items", () => {
+  it("points the phone search icon at a field that exists (M1)", () => {
+    expect(page("mn")).toContain('href="/places/#places-search"');
+    expect(page("places")).toContain('id="places-search"');
+  });
+
+  it("gives each compare scope its own tab title (M2)", () => {
+    const titles = pages
+      .filter((p) => p.path.startsWith("compare/"))
+      .map((p) => /<title>([^<]*)<\/title>/.exec(p.html)?.[1] ?? "");
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("has one channel for reporting an error, on Corrections, About and every footer (I7)", () => {
+    const report = 'href="https://github.com/isaacmyos/money-ledger/issues"';
+    for (const path of ["corrections", "about", "mn", ""])
+      expect(page(path), path).toContain(report);
+    expect(page("about")).toContain('id="contact"');
+  });
+
+  it("doesn't claim nothing was ever corrected, and links the review log (M14)", () => {
+    expect(text(page("corrections"))).not.toMatch(/has needed correcting so far/);
+    expect(page("corrections")).toContain("/tree/main/docs/review");
+  });
+
+  it("says Montana's audit covers two years, in its row and under the total (M11)", () => {
+    const html = text(page("audit-findings"));
+    expect(html).toMatch(/one audit of two years/);
+    expect(html).toMatch(/Montana's latest audit covers two fiscal years/);
+  });
+
+  it("marks no main section as current on the national findings page (M12)", () => {
+    const nav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(page("audit-findings"))?.[0] ?? "";
+    expect(nav).not.toContain('aria-current="page"');
+  });
+
+  it("tells readers without JavaScript what to do, and shows each chart once (M13)", () => {
+    expect(page("compare")).toContain("<noscript>");
+    expect(page("places")).toContain("<noscript>");
+    expect(page("mn")).toMatch(/<noscript><p class="dollars-label">/);
+  });
+
+  it("gives the home map its source chips and explains its groups (I11, M22)", () => {
+    const html = page("");
+    const map = html.slice(
+      html.indexOf('id="home-map"'),
+      html.indexOf("</figcaption>", html.indexOf('id="home-map"')),
+    );
+    expect(map.match(/class="chip"/g)?.length).toBe(2);
+    expect(text(map)).toMatch(/about a fifth of the states/);
+  });
+
+  it("links the data page to the repository and finding tags to the glossary (M7)", () => {
+    expect(page("data")).toContain(
+      'href="https://github.com/isaacmyos/money-ledger/tree/main/data"',
+    );
+    const findings = pages.find(
+      (p) => p.path.endsWith("audit-findings") && p.html.includes(">Material weakness<"),
+    );
+    expect(findings?.html).toContain(
+      '<a href="/glossary/#material-weakness">Material weakness</a>',
+    );
+  });
+
+  it("writes per resident, never per person, in exact figures (M8)", () => {
+    expect(text(page("mn"))).not.toMatch(/per person/);
+  });
+});

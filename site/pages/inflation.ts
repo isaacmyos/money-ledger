@@ -5,25 +5,10 @@ import { fiscalYearIndex, type FiscalYearShape } from "../../pipeline/prices/sch
 import type { Amount } from "../../schema/types.ts";
 import { dollarsToggle } from "../ui/components/dollars-toggle.ts";
 import { trendChart, type TrendPoint } from "../ui/components/trend-chart.ts";
-import { compare, date, fiscalYear, money, type Comparison } from "../ui/format.ts";
+import { compare, date, fiscalYear, money, type Comparison, MONTHS } from "../ui/format.ts";
 import type { HeadingLevel } from "../ui/html.ts";
 import type { SiteData } from "./data.ts";
 import { sourceChip } from "./receipts.ts";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 export interface Deflator {
   baseYear: number;

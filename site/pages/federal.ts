@@ -11,7 +11,7 @@ import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
-import { date, fiscalYear, money, show, type Display } from "../ui/format.ts";
+import { date, fiscalYear, money, show, type Display, MONTHS } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { buckets } from "./buckets.ts";
@@ -28,21 +28,6 @@ import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts"
 
 const FY = { startMonth: 10, endMonth: 9 };
 const fy = (year: number) => fiscalYear(year, FY);
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
 const valueDisplay = (n: number): Display => show({ kind: "value", amount: n });
 
 /** "2026-10" for October of federal fiscal 2027, which starts in October 2026. */

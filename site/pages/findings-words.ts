@@ -3,22 +3,7 @@
 // and every findings page says the same thing the same way. Findings are the auditor's statements,
 // so the words report what the audit says and never judge it.
 import type { Audit, AuditCounts, Finding, PlaceFindings } from "../../schema/findings.ts";
-import { NBSP } from "../ui/format.ts";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
+import { NBSP, MONTHS } from "../ui/format.ts";
 
 /** The finding types a reader can filter by, in the order they are listed. */
 export const FILTERS = [
@@ -190,15 +175,24 @@ export interface Tag {
   label: string;
   /** "type" for what kind of problem it is; "flag" for repeat and questioned costs. */
   kind: "type" | "flag";
+  /** The glossary entry that explains it (review M7). */
+  glossary?: string;
 }
 
 /** The labels on one finding: its types first, then the repeat and questioned-costs flags. */
 export function findingTags(f: Finding): Tag[] {
   const t = f.types;
   const tags: Tag[] = [];
-  if (t.materialWeakness) tags.push({ label: "Material weakness", kind: "type" });
-  if (t.significantDeficiency) tags.push({ label: "Significant deficiency", kind: "type" });
-  if (t.modifiedOpinion) tags.push({ label: "Modified opinion", kind: "type" });
+  if (t.materialWeakness)
+    tags.push({ label: "Material weakness", kind: "type", glossary: "material-weakness" });
+  if (t.significantDeficiency)
+    tags.push({
+      label: "Significant deficiency",
+      kind: "type",
+      glossary: "significant-deficiency",
+    });
+  if (t.modifiedOpinion)
+    tags.push({ label: "Modified opinion", kind: "type", glossary: "modified-opinion" });
   if (tags.length === 0 && (t.otherMatters || t.otherFindings))
     tags.push({ label: "Other matter", kind: "type" });
   if (t.repeatFinding) {
@@ -206,9 +200,11 @@ export function findingTags(f: Finding): Tag[] {
     tags.push({
       label: prior.length > 0 && prior.length <= 2 ? `Repeat of ${prior.join(", ")}` : "Repeat",
       kind: "flag",
+      glossary: "repeat-finding",
     });
   }
-  if (t.questionedCosts) tags.push({ label: "Questioned costs", kind: "flag" });
+  if (t.questionedCosts)
+    tags.push({ label: "Questioned costs", kind: "flag", glossary: "questioned-costs" });
   return tags;
 }
 

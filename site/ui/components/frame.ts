@@ -1,5 +1,6 @@
 // The page frame: skip link, header with the five sections and search, the main column, and the
 // footer. Styles and the one script are external files, as the Content-Security-Policy requires.
+import { REPORT_URL } from "../../repo.ts";
 import { cx, esc } from "../html.ts";
 import { icon } from "../icons.ts";
 
@@ -24,6 +25,7 @@ const FOOTER_LINKS = [
   { label: "Corrections", href: "/corrections/" },
   { label: "Data downloads", href: "/data/" },
   { label: "Glossary", href: "/glossary/" },
+  { label: "Report a problem", href: REPORT_URL },
 ] as const;
 
 // Three ledger lines, longest first: the "of every $100" bar, folded into a mark.
@@ -43,7 +45,7 @@ export function siteHeader(current?: NavKey): string {
 ${icon("search", "icon search-icon")}
 <input id="site-search" name="q" type="search" placeholder="Search states and cities" autocomplete="off" enterkeyhint="search">
 </form>
-<a class="search-link" href="/places/#search">${icon("search")}<span class="sr">Search states and cities</span></a>
+<a class="search-link" href="/places/#places-search">${icon("search")}<span class="sr">Search states and cities</span></a>
 </div>
 </header>`;
 }

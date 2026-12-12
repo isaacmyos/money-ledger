@@ -36,16 +36,15 @@ function rows(data: SiteData, entries: readonly Entry[]): SortRow[] {
     if (place === undefined) return [];
     const where = state(data, place);
     const latest = e.latest;
-    const sub =
+    const period =
       latest === null
+        ? null
+        : auditPeriod({ fiscalYearStart: start(data, e), fiscalYearEnd: latest.fiscalYearEnd });
+    // An audit of two years (Montana's) says so in its own row, where its counts are read (M11).
+    const sub =
+      period === null
         ? where
-        : [
-            where,
-            capital(
-              auditPeriod({ fiscalYearStart: start(data, e), fiscalYearEnd: latest.fiscalYearEnd })
-                .short,
-            ),
-          ]
+        : [where, `${capital(period.short)}${period.twoYears ? ", one audit of two years" : ""}`]
             .filter((s) => s !== "")
             .join(" · ");
     const href =
@@ -113,8 +112,22 @@ function table(data: SiteData, kind: "state" | "city", summary: FindingsSummary)
   });
 }
 
-function totals(summary: FindingsSummary): string {
+/** The places whose latest audit covers two fiscal years, by name. */
+function twoYearAudits(data: SiteData, summary: FindingsSummary): string[] {
+  const byId = new Map(data.places.map((p) => [p.place.id, p.place.name]));
+  return summary.places
+    .filter(
+      (e) =>
+        e.latest !== null &&
+        auditPeriod({ fiscalYearStart: start(data, e), fiscalYearEnd: e.latest.fiscalYearEnd })
+          .twoYears,
+    )
+    .map((e) => byId.get(e.placeId) ?? e.placeId);
+}
+
+function totals(data: SiteData, summary: FindingsSummary): string {
   const t = summary.totals.latestAudits;
+  const twoYears = twoYearAudits(data, summary);
   const stat = (label: string, n: number) =>
     `<div class="stat"><p class="stat-label">${esc(label)}</p>${figure({
       display: show({ kind: "value", amount: n }, "count"),
@@ -124,7 +137,7 @@ function totals(summary: FindingsSummary): string {
   return `<div class="card af-card">
 <p class="af-kicker">The latest audit of each of ${summary.totals.placesWithAudits} governments</p>
 <div class="stats af-stats">${stat("Findings", t.findings)}${stat("Material weaknesses", t.materialWeaknesses)}${stat("Repeat findings", t.repeatFindings)}</div>
-<p class="af-detail">The audits covered ${esc(money(t.totalFederalExpended, { words: true }))} of federal spending.</p>
+<p class="af-detail">The audits covered ${esc(money(t.totalFederalExpended, { words: true }))} of federal spending.${twoYears.length === 0 ? "" : ` ${esc(twoYears.join(" and "))}'s latest audit covers two fiscal years, and its findings count in these totals.`}</p>
 </div>`;
 }
 
@@ -152,7 +165,7 @@ export function renderFindingsNational(data: SiteData, summary: FindingsSummary)
   const cityAudits = summary.places.filter((p) => p.placeKind === "city" && p.latest !== null);
   const clean = cityAudits.filter((p) => p.latest?.counts.findings === 0).length;
   const body = `${intro()}
-<div class="columns"><div class="column">${totals(summary)}</div><div class="column">${readWithCare()}</div></div>
+<div class="columns"><div class="column">${totals(data, summary)}</div><div class="column">${readWithCare()}</div></div>
 ${section({
   id: "states",
   title: "States and DC",
@@ -170,7 +183,6 @@ ${chip === "" ? "" : `<div class="row">${chip}</div>`}`;
     description:
       "What the latest single audit of each state's and city's federal programs reported: findings, material weaknesses and repeat findings, each linked to the auditor's report.",
     body,
-    current: "transparency",
     cssHref: FINDINGS_CSS_PATH,
     stamp: dataStamp({ through: "the latest audits", updated: data.updated }),
   });

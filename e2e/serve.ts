@@ -2,22 +2,12 @@
 // read from vercel.json rather than restated, so a Content-Security-Policy violation fails e2e
 // first. ML_DIST picks the folder and ML_PORT the port (playwright.config.ts sets both per run).
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { PRODUCTION_HEADERS as production } from "./headers.ts";
 
 const root = process.env["ML_DIST"] ?? join(process.cwd(), "dist");
 const port = Number(process.env["ML_PORT"] ?? 4173);
-
-interface VercelConfig {
-  headers: { source: string; headers: { key: string; value: string }[] }[];
-}
-const vercel = JSON.parse(
-  readFileSync(new URL("../vercel.json", import.meta.url), "utf8"),
-) as VercelConfig;
-const production = Object.fromEntries(
-  vercel.headers.flatMap((h) => h.headers).map((h) => [h.key.toLowerCase(), h.value]),
-);
 
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

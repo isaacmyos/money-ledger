@@ -11,7 +11,7 @@ import {
   SCORE_BANDS,
   type PlaceScore,
 } from "../../pipeline/transparency/scores-schema.ts";
-import { REPO_URL } from "../seo/config.ts";
+import { REPO_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose, section } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";

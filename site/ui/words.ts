@@ -2,7 +2,7 @@
 // one fiscal-year form, one date form, en dashes, no doubled "City City" from Census's names, and
 // links in place of raw web addresses and repository paths (reviews I6, M7 and M8). Auditors'
 // quoted words never pass through here: they are shown as written.
-import { REPO_URL } from "../seo/config.ts";
+import { REPO_URL } from "../repo.ts";
 import { date } from "./format.ts";
 import { esc } from "./html.ts";
 
@@ -41,15 +41,20 @@ function host(url: string): string {
   }
 }
 
-/** A note as HTML: escaped, in plain words, with addresses and repository paths as links. */
-export function noteHtml(text: string): string {
+/**
+ * A note as HTML: escaped, in plain words, with addresses and repository paths as links. Receipts
+ * pass urls: false, since theirs are API endpoints a reader can't open; the source's own page is
+ * the receipt's link.
+ */
+export function noteHtml(text: string, options: { urls?: boolean } = {}): string {
   let out = "";
   let last = 0;
   for (const m of text.matchAll(LINKABLE)) {
     const at = m.index;
     out += esc(plainWords(text.slice(last, at)));
     const [whole, url, path] = m;
-    if (url !== undefined) out += `<a href="${esc(url)}">${esc(host(url))}</a>`;
+    if (url !== undefined)
+      out += options.urls === false ? esc(url) : `<a href="${esc(url)}">${esc(host(url))}</a>`;
     else if (path !== undefined)
       out += `<a href="${esc(`${REPO_URL}/blob/main/${path}`)}">${esc(path)}</a>`;
     last = at + whole.length;

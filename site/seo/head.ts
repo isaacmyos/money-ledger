@@ -3,7 +3,7 @@
 // one source for them.
 import { esc } from "../ui/html.ts";
 import { SITE_NAME } from "../ui/components/frame.ts";
-import { LAUNCHED, SITE_URL, SOCIAL_IMAGE, pageUrl } from "./config.ts";
+import { LAUNCHED, SITE_URL, SOCIAL_IMAGE, UNLISTED_PATHS, pageUrl } from "./config.ts";
 
 export interface HeadInput {
   path: string;
@@ -43,7 +43,9 @@ export function withHead({ path, html, image, imageAlt }: HeadInput): string {
   const missing = path === "404";
   const tags = [
     ...(missing ? [] : [`<link rel="canonical" href="${esc(url)}">`]),
-    ...(LAUNCHED && !missing ? [] : ['<meta name="robots" content="noindex, nofollow">']),
+    ...(LAUNCHED && !missing && !UNLISTED_PATHS.has(path)
+      ? []
+      : ['<meta name="robots" content="noindex, nofollow">']),
     ICONS,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,

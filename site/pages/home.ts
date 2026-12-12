@@ -11,7 +11,7 @@ import { buckets } from "./buckets.ts";
 import { cities, federalFile, series, states, value, type SiteData } from "./data.ts";
 import { comparePath } from "./neighbors.ts";
 import { headline } from "./place.ts";
-import { chip, sourceChip } from "./receipts.ts";
+import { chip, chips, sourceChip } from "./receipts.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
@@ -109,6 +109,24 @@ function map(data: SiteData): string {
   );
   if (known.length === 0) return "";
   const groups = buckets(known, 5);
+  // The map's receipts, as the totals above it have: one Census table and one population table
+  // serve all 51 values (review I11).
+  const sample = list
+    .flatMap((s) => series(s, "state_and_local").filter((r) => r.fiscalYear === year))
+    .find((r) => r.spending.total.kind === "value");
+  const receipt =
+    sample === undefined
+      ? ""
+      : chips(
+          chip(
+            data,
+            sample,
+            "spending.total",
+            `State and local spending, fiscal ${year}`,
+            "spending",
+          ),
+          chip(data, sample, "population", `Population, July 1, ${year}`, "population"),
+        );
   const values: Record<string, MapValue> = {};
   for (const p of US_MAP_PLACES) {
     const h = heads.find((x) => x.file.place.id === p.fips);
@@ -128,7 +146,8 @@ function map(data: SiteData): string {
       id: "home-map",
       title: `State and local spending per resident, fiscal ${year}`,
       description:
-        "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently.",
+        "Census general spending by each state government and every local government in it, counted once, divided by the state's population. Counting both levels is the fair way to compare states, because states split services between levels differently. Each color holds about a fifth of the states, with breaks rounded to round numbers, so the ranges differ in width.",
+      receipt,
       values,
       legend: {
         title: `State and local spending per resident, fiscal ${year}`,

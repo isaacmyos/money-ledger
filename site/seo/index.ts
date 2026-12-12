@@ -5,6 +5,7 @@ import type { SiteData } from "../pages/data.ts";
 import { cardsFor, type PageCard } from "./cards.ts";
 import { iconFiles, manifestJson, robotsTxt, sitemapXml, type OutFile } from "./files.ts";
 import { withHead } from "./head.ts";
+import { UNLISTED_PATHS } from "./config.ts";
 import { cardPng } from "./image.ts";
 import { renderNotFound } from "./not-found.ts";
 
@@ -57,7 +58,7 @@ export async function finishSite(
     {
       path: "sitemap.xml",
       body: sitemapXml(
-        rendered.map((p) => p.path),
+        rendered.map((p) => p.path).filter((path) => !UNLISTED_PATHS.has(path)),
         data.updated,
       ),
     },
