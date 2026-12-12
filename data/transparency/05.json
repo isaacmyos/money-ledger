@@ -8,17 +8,18 @@
   },
   {
     "criterion": 2,
-    "value": "partial",
-    "url": "https://transparency.arkansas.gov/faqs.php",
+    "value": "yes",
+    "url": "https://transparency.arkansas.gov/expenditures.php",
     "checked": "2026-12-12",
-    "note": "The FAQ says information can be downloaded to an Excel spreadsheet or a comma-separated text file from each page; no bulk file or API was seen."
+    "note": "The Expenditures page has a 'Download full expenditures data' button that offers the fiscal year's expenditures as CSV or Excel; the FAQ also describes downloads from each page. The file itself wasn't opened (the site's bot check blocked our script)."
   },
   {
     "criterion": 3,
     "value": 1,
     "url": "https://transparency.arkansas.gov/expenditures.php?tab=agencydetails",
     "checked": "2026-12-12",
-    "note": "The expenditures Agency Details page for FY2027 reads 'Data updated on 12/11/2026', one day before the check date."
+    "note": "The expenditures Agency Details page for FY2027 reads 'Data updated on 12/11/2026', one day before the check date.",
+    "flags": ["updated-stamp"]
   },
   {
     "criterion": 4,
@@ -78,7 +79,7 @@
   },
   {
     "criterion": 12,
-    "value": "yes",
+    "value": "partial",
     "url": "https://geodata.gis.arkansas.gov/",
     "checked": "2026-12-12",
     "note": "The state's GIS Division runs a public data hub with datasets in categories such as boundaries, health, society, transportation and water; it is geospatial-focused, and data.arkansas.gov returned a certificate error in Chrome."
