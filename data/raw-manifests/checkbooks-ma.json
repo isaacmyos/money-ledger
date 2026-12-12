@@ -1,0 +1,557 @@
+{
+  "worker": "checkbooks-ma",
+  "entries": [
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202010%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2010/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e8201b31f36eb17d5c80aa6671b1ae4965e9173408b9d1dfff22185fc5a42ba8",
+      "bytes": 8082
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202011%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2011/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7f4fea09ffc14f2e3db1a30eab17e91f9780e62fd481af8418e9d31fc8917bd4",
+      "bytes": 7528
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202012%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2012/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8feb9e4c86e4a760f16841a6f3d3bc8ed08e4a05618464b799e06b78a5c4ce8f",
+      "bytes": 7388
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202013%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2013/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "31c3695d225a6f563a3607720cf4077b13ea648e764050564f956c8993ea97a9",
+      "bytes": 7001
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202014%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2014/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8d979abffdccc2c90fd517763048e5a6e4366e569992934a6984a14d5112ed16",
+      "bytes": 6791
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202015%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2015/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "c8620e59692fb9b9efbe00b9ff281272985c682a2a5ec2e03e7407b42ca57b92",
+      "bytes": 7725
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202016%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2016/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d4f0ef8e4dcbcba455c87f6f9cdd9db74497aa7c2d85138d656f163498cd440c",
+      "bytes": 6894
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202017%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2017/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2a09108407cbb33a18bbc4319e84f784815b40404ebe71fe832ef0e51facfcbc",
+      "bytes": 6891
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202018%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2018/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "094b770046f6496e4e63d5b6da0f86c5ca7a0b37f1152666345f6f59b7f5d1f6",
+      "bytes": 5684
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202019%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2019/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7b566698768a9fd4caed057f92a4db4d297120a2370da41242bc20076d89d8f1",
+      "bytes": 5610
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202020%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fcb9c9bc8a66f272b4d42f2ede5527a796895dca467756aa17ffeacc6a923812",
+      "bytes": 5800
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202021%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f1a4368210dc44756e9e3d82fee0bcbb077e89f3b6ddc060970454cde2774489",
+      "bytes": 5691
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202022%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "0ab8b2a17481eebff30e7e09b96a3387c823037acfa043f867be460acd379eb6",
+      "bytes": 6567
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202023%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e5c3a5b02eeab988aaf818b66dcdfb350628f48a781bbdc8598b6fa279951a78",
+      "bytes": 6957
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202024%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1e6aaf49016aa37a6dba250795b42ee11b448a9c843686d9a6ad147af9b65a6e",
+      "bytes": 7017
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202025%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8e7a2c400b64363f1ae8991869701f151d6c9fe3dc240dc014957fdfa9e568e2",
+      "bytes": 7244
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20date_trunc_ym(date)%20AS%20pay_month%2C%20fiscal_period%20AS%20period_num%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202026%20GROUP%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20ORDER%20BY%20date_trunc_ym(date)%2C%20fiscal_period%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/ma/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1fcb9480496b6958555e501f06f68ef79f00a002c0cee86e584c2eb6c05c3bfb",
+      "bytes": 6209
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202010%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2010/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "388dc2b94afa63f439219cf82aee816fb1037f56110548c8b5f4cf9fc7a80e82",
+      "bytes": 5517627
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202011%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2011/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "6e210ce27c45b57a1ddf3c42d01835c78a2cb26d39d0f8d1847d2797849e8ef5",
+      "bytes": 5638631
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202012%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2012/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "9c8e7665393cf50b278b83cfceb3b4561263a395cb7aec44eb160e8869b72216",
+      "bytes": 5668037
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202013%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2013/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f239199a51aec6e784e36befd10db790504d334853b7c589fa2abf54a0e02ed5",
+      "bytes": 5678422
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202014%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2014/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b1131ed29c43f400729c056f7a6b20958eb15d67783b0680243e64ac465ba256",
+      "bytes": 5717542
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202015%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2015/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "32ee9d14f2cec2a139674c4f5bf48550808a0109a16302ccf1faff0bf4af023e",
+      "bytes": 5814819
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202016%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2016/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "dbe13c45bedcc1725f8de8f91e8ff1e3a57552b87308b4b3956c53817481b884",
+      "bytes": 5646988
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202017%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2017/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "122cc880b1c68695b7a847f2d0adb7d19c0267401624908668f8db763fcb6474",
+      "bytes": 5582855
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202018%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2018/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d1ec528ea26da2419009ad3554d864f35164ce7d72fe8a36b8a4d5d744f7fc26",
+      "bytes": 5560170
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202019%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2019/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2ba32c0984d4c252d3e3a9f4d045529f59e39f48a9dd9445236901dfe434b91b",
+      "bytes": 5763974
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202020%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "40c0755da1bb0f1c32c3e716b6c7242e6f1b1f0dbd6d7462fa388b3b0a709011",
+      "bytes": 5448062
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202021%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "88304c1ee5612a90570fec0b9d02749a632d08a4319eccf22d9c642ae8da90ab",
+      "bytes": 4820362
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202022%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f0c27f97ff34fcb7e66840f708d7712984926faa6e93ab3e39afae761a305df1",
+      "bytes": 5338872
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202023%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "dc5b7f076e4d856c8584323679179fcbf7913b77bfa60240de641b57e8c34769",
+      "bytes": 5406101
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202024%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "c2c86d4df56c0ed12e5d7e74e0f14997ec4bdeb657a37306150104c6ee80e021",
+      "bytes": 5448387
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202025%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "574b0151633b122a9450c090771407b95673737b8b06d89d5dbe7f046f5286d2",
+      "bytes": 5534520
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20department%20AS%20agency_name%2C%20appropriation_type%20AS%20approp_type%2C%20appropriation_name%20AS%20program_name%2C%20object_class%20AS%20obj_class%2C%20object_code%20AS%20obj_label%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202026%20GROUP%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20ORDER%20BY%20department%2C%20appropriation_type%2C%20appropriation_name%2C%20object_class%2C%20object_code%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/ma/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d6e6eac1a32d2adfa354712b7ab7bc314aa2bd45d5d7f528c72b3c27aab675b8",
+      "bytes": 4983081
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202010%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2010/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "2fbf5fa67c8cbf46ffa4159f02759d300d89271374c6547a6d16b48818551cfa",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202011%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2011/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7712e348ee94ae6361c6293ce762620b5071818c341eee267a93bc25c9ea2275",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202012%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2012/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f8823f39cc2a71da963d47ca771bba1231bf7860c6ab86373ff2a197266a1e83",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202013%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2013/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "8ba32fc0d982de1eae0f96d99f332d5d1d1bbec84af5a3311f8da3a3759821d3",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202014%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2014/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "f6d9fc2e0eced9b2d6873a3459c4553094754bc346cfe9cbd4d5032d823a8592",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202015%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2015/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3b916230569be7463dbcec26a285ca49a2de07b0de18a0b95c2cab8d11121f69",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202016%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2016/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "dd47dd47b955791b836330579551c2e814b31738d26110590871bd47b42d61da",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202017%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2017/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "16ff8247aa41bcd9ea4f9dff15ba6d7c4f2b23c90d438bad358d05e25e502ef0",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202018%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2018/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "1511579e14cfef6acb9dee227850874bd172f6121a3e3b8df74268c76b363dff",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202019%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2019/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e0f2eb170197a132a64e3e03cf35b9696412a4225c63f3e536fdab6e4d3468c9",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202020%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2020/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7da2d36dc77f04aeee0aa4812aec2f2e211733d78dad9f21ff99ec5de899a611",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202021%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2021/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "48e7f26342781e50c579082d92aee7110d6b688587be5d3b626ec424e0533bed",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202022%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2022/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "d92d370b2c9cc5d1f0a87ad37598a172b065863fff211172eda03fd4f9b4c4ee",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202023%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2023/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "fd0a7155221505ee8785f62793b8e57a4edee15316902c49b4c5ae6f7ccb9adf",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202024%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2024/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b7f71bc26a6817fc0647c8b82d8f59a38bcec8c95c151020320f0ed989eef82b",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202025%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2025/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b03bec3deb71680df65da1e242f8ad5e21856acdbddc089e9b2976e9717d276a",
+      "bytes": 141
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20payment_method%20AS%20method_text%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202026%20GROUP%20BY%20payment_method%20ORDER%20BY%20payment_method%20LIMIT%2050000%20OFFSET%200",
+      "label": "status, page 1",
+      "path": "data/raw/checkbooks/ma/fy2026/status-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "271bf4fb98be072b0f10391b7c9185f7857c228e36c793fdb632eddf34d3ac13",
+      "bytes": 142
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202010%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2010/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "345bfa766d883f1e1fd782e0ddfdff071d6af0c22a31a7e45119deceadec5aba",
+      "bytes": 1441912
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202011%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2011/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "67a521a98b42192391d722a464f8d6563f2d8e5bee6c87ac0f032bd4a75c212d",
+      "bytes": 1418167
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202012%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2012/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "7da41434c29ec5e32535ba8ebae50b637edd4dd7f7444459d4817ed10d836aac",
+      "bytes": 1418342
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202013%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2013/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "26e60ff4cbbd1b6a71f90e907e5a67d6c7e36ffa9a2937c71bd6cdffcb9822ec",
+      "bytes": 1395050
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202014%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2014/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "5519dfe7331fefdef3058a326fe9b935dfbd755b13a96a339ec9aacd6c8472dc",
+      "bytes": 1401538
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202015%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2015/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "b0c8f264ffdc8011956f48215208934e15eed03b576ef126e1bf68c74f4c30cd",
+      "bytes": 1388853
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202016%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2016/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "28738c29dc3883bedc5cd31e723e8d5298e39a833530e47a5d415ad334e5d61a",
+      "bytes": 1357067
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202017%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2017/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "ababa8c793ca4820b182a04a3e990a26e0ec6030de270f38a77cb862929b6bd3",
+      "bytes": 1292907
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202018%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2018/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "26fa31415143f00969813044a303faa970ff026e31de1cbd6a615e766673edbe",
+      "bytes": 1268647
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202019%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2019/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "35a1ccb62e5020ca828d58e56b9061e676a55c215dae84a0695847e8e6383ff3",
+      "bytes": 1286365
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202020%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "330411bb18d9fa5878329dc4ca798373f291ce8f8db952e4524a26ae3b92a357",
+      "bytes": 1226872
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202021%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "ec0f7db694b08f08d4cac96ec33f2ab41daeda0ae9e48e5d75f7d8a4d004982a",
+      "bytes": 1190161
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202022%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "79445a4a217a098f9bf862dfb5cb546ffac0f1b27f9a97b9c1f7fb157ba8b9fb",
+      "bytes": 1185473
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202023%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "39c292fc5be39023f9099076fd72f15a243478f7d39c69c1459b2cbbc504ed0e",
+      "bytes": 1315958
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202024%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "06f933427bbd1fb41677846d8a7d22b273371568ba577da78d532cb77bcbb868",
+      "bytes": 1299058
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202025%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "3f3784b1d4ba6336c1044a44d9577f204d7634773c36b34eacd030d2edd6c56e",
+      "bytes": 1280846
+    },
+    {
+      "url": "https://cthru.data.socrata.com/resource/pegc-naaa.csv?$query=SELECT%20vendor%20AS%20payee_name%2C%20sum(amount)%20AS%20total_amount%2C%20count(*)%20AS%20payments%20WHERE%20budget_fiscal_year%20%3D%202026%20GROUP%20BY%20vendor%20ORDER%20BY%20vendor%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/ma/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-12",
+      "sha256": "e3bf4253cae690c587f21365a309b36a9c5bde4f5a3367c4b4ff322387c4ca21",
+      "bytes": 1223277
+    },
+    {
+      "url": "https://www.macomptroller.org/wp-content/uploads/acfr_fy-2025.pdf",
+      "label": "ACFR FY2025",
+      "path": "data/raw/checkbooks/ma/acfr/acfr_fy-2025.pdf",
+      "retrieved": "2026-12-12",
+      "sha256": "bd2a14c78fe4a7a373af39f079b90bfc06bb6a6a8b6f4978e3ba5fea7a6e6909",
+      "bytes": 23776798
+    }
+  ]
+}
