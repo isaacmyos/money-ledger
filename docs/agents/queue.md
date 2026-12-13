@@ -16,8 +16,8 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 06 | California | done | MR | done | MR |
 | 08 | Colorado | done | pdf/web | todo | MR |
 | 09 | Connecticut | done | MR | done | MR |
-| 10 | Delaware | todo | MR | done | MR |
-| 11 | District of Columbia | todo | pdf/web | todo | MR |
+| 10 | Delaware | done | MR | done | MR |
+| 11 | District of Columbia | done | pdf/web | todo | MR |
 | 12 | Florida | done | pdf/web | todo | pdf/web |
 | 13 | Georgia | done | pdf/web | todo | pdf/web |
 | 15 | Hawaii | done | MR | todo | — (blocked) |
@@ -25,7 +25,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 17 | Illinois | done | MR | todo | pdf/web |
 | 18 | Indiana | done | MR | todo | pdf/web |
 | 19 | Iowa | done | pdf/web | todo | MR |
-| 20 | Kansas | todo | pdf/web | todo | MR (blocked) |
+| 20 | Kansas | done | pdf/web | todo | MR (blocked) |
 | 21 | Kentucky | done | pdf/web | todo | MR |
 | 22 | Louisiana | done | pdf/web | todo | pdf/web |
 | 23 | Maine | todo | pdf/web | todo | MR (blocked) |
@@ -35,7 +35,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 27 | Minnesota | done | pdf/web (blocked) | done | pdf/web |
 | 28 | Mississippi | done | — | todo | pdf/web |
 | 29 | Missouri | todo | pdf/web | done | MR |
-| 30 | Montana | todo | — | todo | pdf/web |
+| 30 | Montana | done | — | todo | pdf/web |
 | 31 | Nebraska | done | MR | todo | pdf/web |
 | 32 | Nevada | done | MR | todo | MR |
 | 33 | New Hampshire | todo | MR (blocked) | todo | MR (blocked) |
@@ -65,7 +65,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 0446000 | Mesa | todo | MR | done | MR |
 | 0455000 | Phoenix | done | pdf/web | done | MR |
 | 0477000 | Tucson | todo | — (blocked) | todo | — (blocked) |
-| 0541000 | Little Rock | todo | pdf/web | todo | — |
+| 0541000 | Little Rock | done | pdf/web | todo | — |
 | 0627000 | Fresno | done | pdf/web | todo | — |
 | 0644000 | Los Angeles | done | MR | todo | MR |
 | 0664000 | Sacramento | done | MR | todo | MR |
@@ -73,7 +73,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 0667000 | San Francisco | done | MR | todo | MR |
 | 0668000 | San Jose | todo | — (blocked) | todo | — (blocked) |
 | 0820000 | Denver | done | pdf/web | done | MR |
-| 0908000 | Bridgeport | todo | pdf/web | todo | — |
+| 0908000 | Bridgeport | done | pdf/web | todo | — |
 | 1077580 | Wilmington | todo | — (blocked) | todo | — (blocked) |
 | 1235000 | Jacksonville | done | pdf/web | todo | — |
 | 1304000 | Atlanta | todo | — (blocked) | todo | — (blocked) |
@@ -86,8 +86,8 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 2148003 | Louisville (Louisville/Jefferson County Metro) | todo | — (blocked) | todo | MR |
 | 2255000 | New Orleans LA | todo | pdf/web | todo | — |
 | 2360545 | Portland ME | todo | — (blocked) | todo | — (blocked) |
-| 2404000 | Baltimore MD | todo | MR | todo | MR |
-| 2507000 | Boston MA | todo | MR | done | MR |
+| 2404000 | Baltimore MD | done | MR | todo | MR |
+| 2507000 | Boston MA | done | MR | done | MR |
 | 2622000 | Detroit MI | todo | pdf/web (blocked) | todo | MR |
 | 2743000 | Minneapolis MN | done | pdf/web (blocked) | todo | — |
 | 2836000 | Jackson MS | todo | pdf/web | todo | — |
@@ -99,13 +99,13 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 3451000 | Newark | todo | — (blocked) | todo | — |
 | 3502000 | Albuquerque | todo | pdf/web | todo | MR |
 | 3651000 | New York City | done | MR | todo | MR (blocked) |
-| 3712000 | Charlotte | todo | MR | todo | — |
+| 3712000 | Charlotte | done | MR | todo | — |
 | 3755000 | Raleigh | todo | MR | todo | — (blocked) |
 | 3825700 | Fargo | todo | pdf/web | todo | — |
 | 3918000 | Columbus | todo | — (blocked) | todo | — (blocked) |
 | 4055000 | Oklahoma City | todo | — (blocked) | todo | — (blocked) |
 | 4159000 | Portland | todo | pdf/web | todo | — |
-| 4260000 | Philadelphia | todo | MR | todo | MR |
+| 4260000 | Philadelphia | done | MR | todo | MR |
 | 4459000 | Providence | todo | MR | todo | MR |
 | 4513330 | Charleston | todo | pdf/web | todo | MR |
 | 4659020 | Sioux Falls SD | todo | — (blocked) | todo | — (blocked) |
