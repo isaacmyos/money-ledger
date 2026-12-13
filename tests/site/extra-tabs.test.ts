@@ -171,8 +171,13 @@ describe("Budget, biennium-only (Wyoming, North Dakota, Oregon)", () => {
       // Every tile says it is a two-year total.
       const subs = [...raw.matchAll(/<p class="kpi-sub">([^<]*)<\/p>/g)].map((m) => m[1]);
       expect(subs.length, f.place.slug).toBeGreaterThan(0);
-      for (const sub of subs)
+      // The one exception: a biennium the Legislature hasn't adopted yet shows the honest "Not
+      // adopted yet" tile, as fiscal-year places do.
+      const adoptedYet = cycle.biennium.snapshots.some((s) => s.stage === "adopted");
+      for (const sub of subs) {
+        if (!adoptedYet && sub?.startsWith("Not adopted yet")) continue;
         expect(sub).toBe(`${span}, two-year total`.replace(/^\w/, (m) => m.toUpperCase()));
+      }
       // No figure is labeled with one fiscal year, and nothing is per year.
       expect(raw, f.place.slug).not.toMatch(
         /(Spending|Revenue|Adopted|Proposed)[^"<]*, fiscal \d{4}/,
