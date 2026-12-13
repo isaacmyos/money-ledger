@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2404000",
+  "placeName": "Baltimore",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2025-adopted-summary",
+      "title": "Fiscal 2025 Summary of the Adopted Budget",
+      "publisher": "City of Baltimore, Department of Finance, Bureau of the Budget and Management Research",
+      "url": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2024-10/FY2025%20Summary%20of%20the%20Adopted%20Budget.pdf",
+      "format": "pdf",
+      "sha256": "c9c268ef5415c3fc5da1d4062d053f7072aa6c155ca702c31caf28ecad964737",
+      "bytes": 36424559,
+      "retrieved": "2026-12-12",
+      "pages": 332,
+      "sourceId": "budgets-2404000-fy2025-adopted-summary"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget (as restated in the Fiscal 2025 Summary of the Adopted Budget)",
+      "role": "prior_year_restated",
+      "columnLabel": "Fiscal 2025 Summary of the Adopted Budget: Fiscal 2024 (the prior year's adopted budget)",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "the operating appropriation (all operating funds, without internal service funds) plus the capital budget (PAYGO, grants, general obligation and revenue bonds and other capital sources): the book's headline total",
+          "value": {
+            "amount": 4359078651,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 25,
+              "pageLabel": "printed page 19",
+              "table": "Revenues and Expenditures: operating and capital plan",
+              "row": "Total",
+              "column": "Fiscal 2024"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-appropriation",
+          "basis": "the operating appropriation of all operating funds (General, enterprise, grant and special purpose funds), without internal service funds or General Fund PAYGO capital",
+          "value": {
+            "amount": 3527331651,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 27,
+              "pageLabel": "printed page 21",
+              "table": "Operating Funds (operating budget by fund)",
+              "row": "Grand Total",
+              "column": "FY24"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-appropriation",
+          "basis": "the General Fund's operating appropriation (the General row of the Operating Funds table)",
+          "value": {
+            "amount": 2169922725,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 27,
+              "pageLabel": "printed page 21",
+              "table": "Operating Funds (operating budget by fund)",
+              "row": "General",
+              "column": "FY24"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "permanent-full-time",
+          "basis": "permanent full-time positions funded in the budget, counted one each (part-time and contractual positions are not included)",
+          "value": {
+            "amount": 14180,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 230,
+              "pageLabel": "printed page 224",
+              "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+              "row": "Total",
+              "column": "FY24"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "permanent-full-time",
+          "basis": "permanent full-time positions funded by the General Fund (the General row)",
+          "value": {
+            "amount": 9918,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 230,
+              "pageLabel": "printed page 224",
+              "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+              "row": "General",
+              "column": "FY24"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Revenues and Expenditures: operating and capital plan",
+          "total": {
+            "amount": 4359078651,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 25,
+              "pageLabel": "printed page 19",
+              "table": "Revenues and Expenditures: operating and capital plan",
+              "row": "Total",
+              "column": "Fiscal 2024"
+            }
+          },
+          "lines": [
+            {
+              "key": "operating-plan",
+              "name": "Operating Plan",
+              "original": "Operating Plan",
+              "amount": 3527331651,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 25,
+                "pageLabel": "printed page 19",
+                "table": "Revenues and Expenditures: operating and capital plan",
+                "row": "Operating Plan",
+                "column": "Fiscal 2024"
+              }
+            },
+            {
+              "key": "capital-plan",
+              "name": "Capital Plan",
+              "original": "Capital Plan",
+              "amount": 831747000,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 25,
+                "pageLabel": "printed page 19",
+                "table": "Revenues and Expenditures: operating and capital plan",
+                "row": "Capital Plan",
+                "column": "Fiscal 2024"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating-appropriation",
+          "precision": 1,
+          "title": "Operating Funds (operating budget by fund)",
+          "total": {
+            "amount": 3527331651,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 27,
+              "pageLabel": "printed page 21",
+              "table": "Operating Funds (operating budget by fund)",
+              "row": "Grand Total",
+              "column": "FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 2169922725,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "General",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "parking-management",
+              "name": "Parking Management",
+              "original": "Parking Management",
+              "amount": 28022898,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Parking Management",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 296331305,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Federal",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 232176378,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "State",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 199357797,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Special Revenue",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "special-grant",
+              "name": "Special Grant",
+              "original": "Special Grant",
+              "amount": 11293199,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Special Grant",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "conduit-enterprise",
+              "name": "Conduit Enterprise",
+              "original": "Conduit Enterprise",
+              "amount": 8293160,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Conduit Enterprise",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "wastewater-utility",
+              "name": "Wastewater Utility",
+              "original": "Wastewater Utility",
+              "amount": 314803781,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Wastewater Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "water-utility",
+              "name": "Water Utility",
+              "original": "Water Utility",
+              "amount": 218285454,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Water Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "stormwater-utility",
+              "name": "Stormwater Utility",
+              "original": "Stormwater Utility",
+              "amount": 29514916,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Stormwater Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "parking-enterprise",
+              "name": "Parking Enterprise",
+              "original": "Parking Enterprise",
+              "amount": 19330038,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 27,
+                "pageLabel": "printed page 21",
+                "table": "Operating Funds (operating budget by fund)",
+                "row": "Parking Enterprise",
+                "column": "FY24"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-fund",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "permanent-full-time",
+          "precision": 0.01,
+          "title": "Permanent Full-Time Positions by Fiscal Year and Fund",
+          "total": {
+            "amount": 14180,
+            "receipt": {
+              "doc": "fy2025-adopted-summary",
+              "page": 230,
+              "pageLabel": "printed page 224",
+              "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+              "row": "Total",
+              "column": "FY24"
+            }
+          },
+          "lines": [
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 9918,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "General",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "internal-service",
+              "name": "Internal Service",
+              "original": "Internal Service",
+              "amount": 452,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Internal Service",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "conduit-enterprise",
+              "name": "Conduit Enterprise",
+              "original": "Conduit Enterprise",
+              "amount": 67,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Conduit Enterprise",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "wastewater-utility",
+              "name": "Wastewater Utility",
+              "original": "Wastewater Utility",
+              "amount": 919,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Wastewater Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "water-utility",
+              "name": "Water Utility",
+              "original": "Water Utility",
+              "amount": 981,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Water Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "stormwater-utility",
+              "name": "Stormwater Utility",
+              "original": "Stormwater Utility",
+              "amount": 148,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Stormwater Utility",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "parking-management",
+              "name": "Parking Management",
+              "original": "Parking Management",
+              "amount": 162,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Parking Management",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "federal",
+              "name": "Federal",
+              "original": "Federal",
+              "amount": 648,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Federal",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "state",
+              "name": "State",
+              "original": "State",
+              "amount": 583,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "State",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 297,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Special Revenue",
+                "column": "FY24"
+              }
+            },
+            {
+              "key": "special-grant",
+              "name": "Special Grant",
+              "original": "Special Grant",
+              "amount": 5,
+              "receipt": {
+                "doc": "fy2025-adopted-summary",
+                "page": 230,
+                "pageLabel": "printed page 224",
+                "table": "Permanent Full-Time Positions by Fiscal Year and Fund",
+                "row": "Special Grant",
+                "column": "FY24"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Restated from the Fiscal 2025 Summary of the Adopted Budget, whose Fiscal 2024 columns are the Fiscal 2024 adopted budget (its text: \"a decrease of $149.4 million or 3.43% below the Fiscal 2024 Adopted Budget\"). The Fiscal 2024 books themselves are linked only under www.baltimorecity.gov/media/, which robots.txt disallows for all agents, so they were not requested.",
+        "Positions are permanent full-time positions, each counted as one, as the book prints them."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-operating-and-capital",
+      "description": "fy2024-adopted: the 2 lines of \"Revenues and Expenditures: operating and capital plan\" add up to its stated total of 4,359,078,651 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-operating-and-capital",
+      "description": "fy2024-adopted: the total of \"Revenues and Expenditures: operating and capital plan\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-operating-by-fund",
+      "description": "fy2024-adopted: the 11 lines of \"Operating Funds (operating budget by fund)\" add up to its stated total of 3,527,331,651 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-operating-by-fund",
+      "description": "fy2024-adopted: the total of \"Operating Funds (operating budget by fund)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-positions-by-fund",
+      "description": "fy2024-adopted: the 11 lines of \"Permanent Full-Time Positions by Fiscal Year and Fund\" add up to its stated total of 14,180 (within the book's rounding, 0.06)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-positions-by-fund",
+      "description": "fy2024-adopted: the total of \"Permanent Full-Time Positions by Fiscal Year and Fund\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-positions",
+      "description": "fy2024-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "391272ebac6b261f5a331cc9979ccef0ac7209eda2f080a8ee24babdb967edd8"
+    }
+  ],
+  "notes": [
+    "Only the adopted budget, as the Fiscal 2025 adopted book restates it. The Fiscal 2024 Preliminary Budget, Executive Summary and Summary of the Adopted Budget are linked only under www.baltimorecity.gov/media/document/, which the host's robots.txt disallows for all agents."
+  ]
+}
