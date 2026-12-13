@@ -1,0 +1,2933 @@
+{
+  "schemaVersion": 1,
+  "placeId": "29",
+  "placeName": "Missouri",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal Year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "mo-totals-fy2023",
+      "title": "Fiscal Year 2023 Totals by Department",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2024/05/Fiscal_Year_2023_Totals_by_Department.pdf",
+      "format": "pdf",
+      "sha256": "0dd149ce454c2294b7d9cd9ebb63ae3ae1167e76545c2ec802179709c4d0e846",
+      "bytes": 68051,
+      "retrieved": "2026-12-13",
+      "pages": 5,
+      "sourceId": "budgets-29-mo-totals-fy2023"
+    },
+    {
+      "id": "mo-budget-summary-fy2023",
+      "title": "The Missouri Budget, Fiscal Year 2023: Budget Summary of the Governor's Executive Budget",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2024/03/budget-summary-fy23.pdf",
+      "format": "pdf",
+      "sha256": "d4d8eb2796963cee009d9192d02875e1cbb50252970f6f0ab0dbc8c8ba8864ba",
+      "bytes": 2930623,
+      "retrieved": "2026-12-13",
+      "pages": 19,
+      "sourceId": "budgets-29-mo-budget-summary-fy2023"
+    },
+    {
+      "id": "mo-appropriation-bills-fy2023",
+      "title": "Appropriation Bills (Fiscal Year 2023)",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/budget-information/fy2023/appropriation-bills",
+      "format": "html",
+      "sha256": "dc0370363835da23ab95428dd73096ef24f3d154168c945924bd8bfe7158a7bd",
+      "bytes": 51383,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-29-mo-appropriation-bills-fy2023"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fiscal_year_start",
+      "date": "2022-07-01",
+      "label": "Fiscal Year 2023 begins; the operating appropriation bills take effect",
+      "status": "held",
+      "receipt": {
+        "doc": "mo-appropriation-bills-fy2023",
+        "page": null,
+        "pageLabel": "appropriation bills page",
+        "table": "House Bill effective dates",
+        "row": null,
+        "column": null,
+        "quote": "House Bills 1 - 13 and House Bills 17 - 20, July 1, 2022 through June 30, 2023"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Governor's Executive Budget (recommended)",
+      "role": "budget_year",
+      "columnLabel": "FY 2023 Governor's Recommendation",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 47325577834,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 15",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 46719254685,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 14,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 12274124145,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 15",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 12057491525,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 14,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions the Governor's recommended operating budget funds, by department, as the Budget FTE Summary prints them (its last total row)",
+          "value": {
+            "amount": 53895.89,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 18,
+              "pageLabel": "printed page 18",
+              "table": "Fiscal Year 2023 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions funded from General Revenue",
+          "value": {
+            "amount": 26744.81,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 18,
+              "pageLabel": "printed page 18",
+              "table": "Fiscal Year 2023 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-collections",
+          "basis": "Budgeted revenue estimate: General Revenue collections by source for the budget year, before refunds, as the Governor's Budget Summary prints them: the revenue estimate the recommendation rests on (the Consensus Revenue Estimate the Governor's budget office and the House Budget and Senate Appropriations chairs agree in December). An estimate, not collections",
+          "value": {
+            "amount": 13048600000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 9,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-net",
+          "basis": "Budgeted revenue estimate: net General Revenue collections for the budget year (collections less refunds), as the Governor's Budget Summary prints them. An estimate, not collections",
+          "value": {
+            "amount": 11418600000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 9,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Net General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Budget Summary",
+          "total": {
+            "amount": 46719254685,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 14,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 10000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Debt: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 10502247831,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 1461933765,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Higher Education and Workforce Development: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 577139986,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3536616453,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 773749878,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1675008682,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 42964240,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 638783451,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 179943372,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 793080377,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 68810449,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 300074644,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 844893065,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 861216877,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 3393970366,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 2908050029,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 14327300193,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 239119171,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 261245310,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 61108487,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 41272164,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 113143711,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Real Estate: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 3117572184,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "American Rescue Plan Act: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Budget Summary",
+          "total": {
+            "amount": 12057491525,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 14,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 10000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Debt: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 3631072653,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 1040678032,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Higher Education and Workforce Development: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 76210483,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 94424070,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 259562336,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1120214376,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 7246870,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 33331231,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 12,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 88536473,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 1125630,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 2713201,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 89199507,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 778079674,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 1232928025,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 537958132,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2550201128,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 106557618,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 230621878,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 56475561,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 40890042,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 79454605,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Budget Summary",
+          "total": {
+            "amount": 46719254685,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 14,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 12057491525,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 23418994567,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 11242768593,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Budget Summary",
+          "total": {
+            "amount": 47325577834,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 15",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 46719254685,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 606323149,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Budget Summary",
+          "total": {
+            "amount": 12274124145,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 15",
+              "table": "Fiscal Year 2023 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 12057491525,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 14,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 216632620,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2023 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2023 Budget FTE Summary",
+          "total": {
+            "amount": 53895.89,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 18,
+              "pageLabel": "printed page 18",
+              "table": "Fiscal Year 2023 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1799.33,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 406.85,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Higher Education and Workforce Development: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 1322.05,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 5608.87,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 1916.72,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 468.76,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1701.65,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 1790.81,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 168.01,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 764.22,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 795.12,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 5081.95,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10491.73,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 7223.95,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 1802.25,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 6630.55,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 983.02,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3484.55,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 684.13,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 691.17,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 80.2,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "American Rescue Plan Act: Total",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2023 Budget FTE Summary",
+          "total": {
+            "amount": 26744.81,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 18,
+              "pageLabel": "printed page 18",
+              "table": "Fiscal Year 2023 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2023 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 816.72,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 46.03,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Higher Education and Workforce Development: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 850.02,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 734.21,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 93.77,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 126.85,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 77.6,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 16,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 22.22,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 500.82,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10194.85,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 4946.57,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 632.93,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2407.29,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 17,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 622.08,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3284.8,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 682.13,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 689.92,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 18,
+                "pageLabel": "printed page 18",
+                "table": "Fiscal Year 2023 Budget FTE Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2023 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-revenue-collections",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+          "total": {
+            "amount": 13048600000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2023",
+              "page": 9,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 8933600000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Individual Income Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax",
+              "amount": 2829800000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Sales and Use Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "corporate-income-franchise-tax",
+              "name": "Corporate Income/Franchise Tax",
+              "original": "Corporate Income/Franchise Tax",
+              "amount": 702700000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Corporate Income/Franchise Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "county-foreign-insurance-tax",
+              "name": "County Foreign Insurance Tax",
+              "original": "County Foreign Insurance Tax",
+              "amount": 308000000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "County Foreign Insurance Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "liquor-tax",
+              "name": "Liquor Tax",
+              "original": "Liquor Tax",
+              "amount": 34300000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Liquor Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 7700000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Beer Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "interest-on-deposits-and-investments",
+              "name": "Interest on Deposits and Investments",
+              "original": "Interest on Deposits and Investments",
+              "amount": 12000000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Interest on Deposits and Investments",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 7700000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Federal Reimbursements",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            },
+            {
+              "key": "all-other-sources",
+              "name": "All Other Sources",
+              "original": "All Other Sources",
+              "amount": 212800000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2023",
+                "page": 9,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "All Other Sources",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2023"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's recommended budget for Fiscal Year 2023 (July 1, 2022 to June 30, 2023), as the Office of Administration's Budget Summary of the Executive Budget prints it. Supplemental appropriations recommended for the current year (House Bill 14 or 15) are printed beside it and not read.",
+        "Operating spending is the Total Operating Budget; with new capital improvements it is the Grand Total (47,325,577,834 dollars). The Governor's later amendments to the recommendation are published separately and not read.",
+        "Revenue is the budgeted revenue estimate the recommendation rests on, General Revenue only (net of refunds: 11,418,600,000 dollars); federal and other funds' revenue is not printed."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Appropriation bills as signed, after the Governor's vetoes",
+      "role": "budget_year",
+      "columnLabel": "FY 2023 After Veto Recommendation Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 48398701721,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 47495040237,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 12969384634,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 12452252014,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Totals by Department",
+          "total": {
+            "amount": 47495040237,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 10000,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Debt: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 10387217704,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1518798419,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Higher Ed and Workforce Development: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 575436094,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Revenue: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3487883576,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Transportation: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 915002231,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Office of Administration: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 2255010330,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 48208914,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Agriculture: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 927519204,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Natural Resources: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 193916796,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Conservation: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 699300967,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Economic Development: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 71859529,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 348368065,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 946632734,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Safety: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 925740777,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Corrections: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 3423779593,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Mental Health: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 2945421667,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 14295734122,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Social Services: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 255295085,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Elected Officials: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 266168598,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Judiciary: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 61855399,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Defender: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 42514771,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "General Assembly: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 116193478,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Real Estate: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Recovery Plan Act",
+              "amount": 2787172184,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "American Recovery Plan Act: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Totals by Department",
+          "total": {
+            "amount": 12452252014,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 10000,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Debt: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 3894591553,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1077895976,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Higher Ed and Workforce Development: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 76267595,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 107863690,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 375442676,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1387818365,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 12487054,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 58273408,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 101945308,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 4125854,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 2813434,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 104402424,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 788855604,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 1128699763,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 529607522,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2261871564,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 122606371,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 235522596,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 57211223,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 42132649,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 81807385,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Totals by Department",
+          "total": {
+            "amount": 47495040237,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 12452252014,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 23574743695,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 11468044528,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Totals by Department",
+          "total": {
+            "amount": 48398701721,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 47495040237,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 903661484,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Capital Improvements: Total",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2023 Totals by Department",
+          "total": {
+            "amount": 12969384634,
+            "receipt": {
+              "doc": "mo-totals-fy2023",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2023 Totals by Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2023 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 12452252014,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 517132620,
+              "receipt": {
+                "doc": "mo-totals-fy2023",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2023 Totals by Department",
+                "row": "Capital Improvements: General Revenue",
+                "column": "FY 2023 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The appropriation bills for Fiscal Year 2023 (July 1, 2022 to June 30, 2023) as truly agreed and finally passed, less the Governor's line-item vetoes, as the Office of Administration's Fiscal Year 2023 Totals by Department prints them in its After Veto column.",
+        "Vetoes: the After Veto column already leaves out every item the Governor vetoed or reduced, so nothing is subtracted. The same table's General Assembly Passed column totals 48,138,042,218 dollars for the operating budget (General Revenue 12,961,566,495); the operating vetoes come to 643,001,981 dollars. No override of these bills was attempted in the 2022 veto session (the House's bill histories record none). OA's Fiscal Year 2024 Totals by Department prints a different \"FY 2023 Final Budget\" (operating total 39,040,030,226 dollars), and the FY 2024 Budget Summary prints FY 2023 appropriations of 47,127,074,237 dollars, General Revenue 367,966,000 dollars below this column; neither says why, so the After Veto column, the bills as signed, is kept.",
+        "Supplemental appropriations for the year (passed in the next session) amend the adopted budget and are not recorded; nor are reappropriations of earlier years' authority."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-spending-by-department",
+      "description": "fy2023-proposed: the 24 lines of \"Fiscal Year 2023 Budget Summary\" add up to its stated total of 46,719,254,685 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-by-department",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-revenue-by-department",
+      "description": "fy2023-proposed: the 22 lines of \"Fiscal Year 2023 Budget Summary\" add up to its stated total of 12,057,491,525 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-revenue-by-department",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-spending-by-fund-source",
+      "description": "fy2023-proposed: the 3 lines of \"Fiscal Year 2023 Budget Summary\" add up to its stated total of 46,719,254,685 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-spending-by-fund-source",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-operating-and-capital",
+      "description": "fy2023-proposed: the 2 lines of \"Fiscal Year 2023 Budget Summary\" add up to its stated total of 47,325,577,834 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-operating-and-capital",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-revenue-operating-and-capital",
+      "description": "fy2023-proposed: the 2 lines of \"Fiscal Year 2023 Budget Summary\" add up to its stated total of 12,274,124,145 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-revenue-operating-and-capital",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-positions-by-department",
+      "description": "fy2023-proposed: the 21 lines of \"Fiscal Year 2023 Budget FTE Summary\" add up to its stated total of 53,895.89 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-positions-by-department",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget FTE Summary\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-revenue-positions-by-department",
+      "description": "fy2023-proposed: the 18 lines of \"Fiscal Year 2023 Budget FTE Summary\" add up to its stated total of 26,744.81 (within the book's rounding, 0.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-revenue-positions-by-department",
+      "description": "fy2023-proposed: the total of \"Fiscal Year 2023 Budget FTE Summary\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-revenue-by-source",
+      "description": "fy2023-proposed: the 9 lines of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" add up to its stated total of 13,048,600,000 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-revenue-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-positions",
+      "description": "fy2023-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-by-department",
+      "description": "fy2023-adopted: the 24 lines of \"Fiscal Year 2023 Totals by Department\" add up to its stated total of 47,495,040,237 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-department",
+      "description": "fy2023-adopted: the total of \"Fiscal Year 2023 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-revenue-by-department",
+      "description": "fy2023-adopted: the 22 lines of \"Fiscal Year 2023 Totals by Department\" add up to its stated total of 12,452,252,014 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-revenue-by-department",
+      "description": "fy2023-adopted: the total of \"Fiscal Year 2023 Totals by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-by-fund-source",
+      "description": "fy2023-adopted: the 3 lines of \"Fiscal Year 2023 Totals by Department\" add up to its stated total of 47,495,040,237 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-fund-source",
+      "description": "fy2023-adopted: the total of \"Fiscal Year 2023 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-operating-and-capital",
+      "description": "fy2023-adopted: the 2 lines of \"Fiscal Year 2023 Totals by Department\" add up to its stated total of 48,398,701,721 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-operating-and-capital",
+      "description": "fy2023-adopted: the total of \"Fiscal Year 2023 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-revenue-operating-and-capital",
+      "description": "fy2023-adopted: the 2 lines of \"Fiscal Year 2023 Totals by Department\" add up to its stated total of 12,969,384,634 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-revenue-operating-and-capital",
+      "description": "fy2023-adopted: the total of \"Fiscal Year 2023 Totals by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Stages come from the document: the Governor's Budget Summary is the proposal, the Office of Administration's Totals by Department after the Governor signs the bills is the enacted budget. Their column headers are recorded as printed.",
+    "Missouri's Governor presents the budget in January, with the Consensus Revenue Estimate agreed in December; the General Assembly passes the appropriation bills in early May; the Governor signs them, with line-item vetoes, by June 30, and the veto session in September may override vetoes.",
+    "Dates of the proposal, passage and signing are not recorded for this year: the Governor's press releases from before 2025 are no longer on governor.mo.gov, the House's bill pages are refused by its robots.txt, and the signed letters are scanned images."
+  ]
+}

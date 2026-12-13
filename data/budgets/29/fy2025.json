@@ -1,0 +1,2990 @@
+{
+  "schemaVersion": 1,
+  "placeId": "29",
+  "placeName": "Missouri",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal Year 2025 (July 1, 2024 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "mo-totals-fy2025",
+      "title": "FY25 Totals By Department",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2025/09/FY%2025%20Totals%20for%20Web.pdf",
+      "format": "pdf",
+      "sha256": "a95f68c5a804310ae7b04433ddc7fb7cfdb3f42375c8596d7bc80c341a172f96",
+      "bytes": 71251,
+      "retrieved": "2026-12-13",
+      "pages": 6,
+      "sourceId": "budgets-29-mo-totals-fy2025"
+    },
+    {
+      "id": "mo-budget-summary-fy2025",
+      "title": "The Missouri Budget, Fiscal Year 2025: Budget Summary of the Governor's Executive Budget (updated 3/4/24)",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2024/03/budget-summary-fy25.pdf",
+      "format": "pdf",
+      "sha256": "8b8a542a7c0cb19daf9f85b000a3084bdc115efa3bc8635d3b78bb18a7aef377",
+      "bytes": 3071560,
+      "retrieved": "2026-12-13",
+      "pages": 17,
+      "sourceId": "budgets-29-mo-budget-summary-fy2025"
+    },
+    {
+      "id": "mo-appropriation-bills-fy2025",
+      "title": "Appropriation Bills Fiscal Year 2025",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/budget-information/fy2025/appropriation-bills",
+      "format": "html",
+      "sha256": "9f02a6ac148fb12dc56824a33df81f02ced21663414080975b9b6705344de366",
+      "bytes": 51515,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-29-mo-appropriation-bills-fy2025"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fiscal_year_start",
+      "date": "2024-07-01",
+      "label": "Fiscal Year 2025 begins; the operating appropriation bills take effect",
+      "status": "held",
+      "receipt": {
+        "doc": "mo-appropriation-bills-fy2025",
+        "page": null,
+        "pageLabel": "appropriation bills page",
+        "table": "House Bill effective dates",
+        "row": null,
+        "column": null,
+        "quote": "House Bills 2002 - 2013 and House Bills 2017 - 2020, July 1, 2024 through June 30, 2025"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-proposed",
+      "fiscalYear": 2025,
+      "stage": "proposed",
+      "stageLabel": "Governor's Executive Budget (recommended)",
+      "role": "budget_year",
+      "columnLabel": "FY 2025 Governor's Recommendation",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 52717658962,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 51819603984,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 15015881289,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 14715052351,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions the Governor's recommended operating budget funds, by department, as the Budget FTE Summary prints them (its last total row)",
+          "value": {
+            "amount": 54079.31,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Fiscal Year 2025 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions funded from General Revenue",
+          "value": {
+            "amount": 26959.61,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Fiscal Year 2025 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-collections",
+          "basis": "Budgeted revenue estimate: General Revenue collections by source for the budget year, before refunds, as the Governor's Budget Summary prints them: the revenue estimate the recommendation rests on (the Consensus Revenue Estimate the Governor's budget office and the House Budget and Senate Appropriations chairs agree in December). An estimate, not collections",
+          "value": {
+            "amount": 14878200000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 7,
+              "pageLabel": "PDF page 7",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-net",
+          "basis": "Budgeted revenue estimate: net General Revenue collections for the budget year (collections less refunds), as the Governor's Budget Summary prints them. An estimate, not collections",
+          "value": {
+            "amount": 13162100000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 7,
+              "pageLabel": "PDF page 7",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Net General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2025 Budget Summary",
+          "total": {
+            "amount": 51819603984,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 9523043658,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1459244081,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Higher Ed and Workforce Development: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 909525187,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 4319565775,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 696918843,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1623935157,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 61683607,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1165945103,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 212452336,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 2190471486,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 75975054,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 381740413,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 1261171186,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 52973500,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "National Guard: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 968166458,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 4173168939,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 2711971843,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 15815274673,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 276990986,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 294910492,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 76363938,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 47727828,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 140129168,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Real Estate: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 3380254273,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "American Rescue Plan Act: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2025 Budget Summary",
+          "total": {
+            "amount": 14715052351,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 4269528441,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1278950485,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Higher Ed and Workforce Development: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 75418764,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 342046245,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 397300365,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 946128301,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 14647171,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 10,
+                "pageLabel": "PDF page 10",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 72797918,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 130774293,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 1250258,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 3505108,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 134900730,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 9092570,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "National Guard: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 879958245,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 11,
+                "pageLabel": "PDF page 11",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 1526124476,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 595505494,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2851572835,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 130734031,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 260706066,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 62584900,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 47333548,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 101549790,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 12,
+                "pageLabel": "PDF page 12",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 582642317,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "American Rescue Plan Act: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2025 Budget Summary",
+          "total": {
+            "amount": 51819603984,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 14715052351,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 25742964014,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 11361587619,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2025 Budget Summary",
+          "total": {
+            "amount": 52717658962,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 51819603984,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 898054978,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2025 Budget Summary",
+          "total": {
+            "amount": 15015881289,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 13,
+              "pageLabel": "PDF page 13",
+              "table": "Fiscal Year 2025 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 14715052351,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 300828938,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 13,
+                "pageLabel": "PDF page 13",
+                "table": "Fiscal Year 2025 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2025 Budget FTE Summary",
+          "total": {
+            "amount": 54079.31,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Fiscal Year 2025 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1812,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 399.5,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Higher Ed and Workforce Development: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 1310.05,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 5403.87,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 1949.46,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 483.76,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1714.65,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 1786.81,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 204.16,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 761.22,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 788.63,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 4599.8,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 513.05,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "National Guard: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10342.73,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 7224.45,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 1958.25,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Health: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 6820.55,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 960.02,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3508.05,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 696.13,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 691.17,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 151,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 17,
+                "pageLabel": "PDF page 17",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "American Rescue Plan Act: Total",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2025 Budget FTE Summary",
+          "total": {
+            "amount": 26959.61,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 17,
+              "pageLabel": "PDF page 17",
+              "table": "Fiscal Year 2025 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2025 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 826.39,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 59.78,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Higher Ed and Workforce Development: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 842.02,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 781.1,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 100.77,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 191.2,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 14,
+                "pageLabel": "PDF page 14",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 106.6,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 16,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 22.22,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 444.21,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 81.61,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "National Guard: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10047.85,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 4952.57,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 15,
+                "pageLabel": "PDF page 15",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 659.43,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Health: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2544.43,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 591.08,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3308.3,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 694.13,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 689.92,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 16,
+                "pageLabel": "PDF page 16",
+                "table": "Fiscal Year 2025 Budget FTE Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2025 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-revenue-collections",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+          "total": {
+            "amount": 14878200000,
+            "receipt": {
+              "doc": "mo-budget-summary-fy2025",
+              "page": 7,
+              "pageLabel": "PDF page 7",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 9633600000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Individual Income Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax",
+              "amount": 3200900000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Sales and Use Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "corporate-income-franchise-tax",
+              "name": "Corporate Income/Franchise Tax",
+              "original": "Corporate Income/Franchise Tax",
+              "amount": 1055500000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Corporate Income/Franchise Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "county-foreign-insurance-tax",
+              "name": "County Foreign Insurance Tax",
+              "original": "County Foreign Insurance Tax",
+              "amount": 360100000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "County Foreign Insurance Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "liquor-tax",
+              "name": "Liquor Tax",
+              "original": "Liquor Tax",
+              "amount": 38400000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Liquor Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 7100000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Beer Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "interest-on-deposits-and-investments",
+              "name": "Interest on Deposits and Investments",
+              "original": "Interest on Deposits and Investments",
+              "amount": 310800000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Interest on Deposits and Investments",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 10900000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Federal Reimbursements",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            },
+            {
+              "key": "all-other-sources",
+              "name": "All Other Sources",
+              "original": "All Other Sources",
+              "amount": 260900000,
+              "receipt": {
+                "doc": "mo-budget-summary-fy2025",
+                "page": 7,
+                "pageLabel": "PDF page 7",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "All Other Sources",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2025"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's recommended budget for Fiscal Year 2025 (July 1, 2024 to June 30, 2025), as the Office of Administration's Budget Summary of the Executive Budget prints it. Supplemental appropriations recommended for the current year (House Bill 14 or 15) are printed beside it and not read.",
+        "Operating spending is the Total Operating Budget; with new capital improvements it is the Grand Total (52,717,658,962 dollars). The Governor's later amendments to the recommendation are published separately and not read.",
+        "Revenue is the budgeted revenue estimate the recommendation rests on, General Revenue only (net of refunds: 13,162,100,000 dollars); federal and other funds' revenue is not printed.",
+        "OA's posted Budget Summary is marked \"Updated 3/4/24 to correct totals\" on its budget summary pages; that edition is read."
+      ]
+    },
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Appropriation bills as signed, after the Governor's vetoes",
+      "role": "budget_year",
+      "columnLabel": "FY 2025 After Veto Recommendation Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 51170058316,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 6,
+              "pageLabel": "printed page 6",
+              "table": "FY25 Totals By Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 50467678830,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "FY25 Totals By Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 15076204614,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 6,
+              "pageLabel": "printed page 6",
+              "table": "FY25 Totals By Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 14948248625,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "FY25 Totals By Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "FY25 Totals By Department",
+          "total": {
+            "amount": 50467678830,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "FY25 Totals By Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 8735579213,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1444269834,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Higher Ed and Workforce Development: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 909825187,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Revenue: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 4700927488,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Transportation: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 873619681,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Office of Administration: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1623757173,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 70470503,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Agriculture: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 971027165,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Natural Resources: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 214789816,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Conservation: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 2213920566,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Economic Development: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 80835106,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 381740413,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 1267179968,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Public Safety: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 56018500,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "National Guard: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 971686185,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Corrections: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 4039276127,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Mental Health: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 2484421164,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 15246941357,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Social Services: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 310970986,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Elected Officials: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 297236163,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Judiciary: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 76363938,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Public Defender: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 47679870,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "General Assembly: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 139684996,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Real Estate: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 3309457431,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "American Rescue Plan Act: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "FY25 Totals By Department",
+          "total": {
+            "amount": 14948248625,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "FY25 Totals By Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 3992986991,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1280038294,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Higher Ed and Workforce Development: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 75718764,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 580596245,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 586133170,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "FY25 Totals By Department",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 945990839,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 28214225,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 80695261,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 153264274,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "FY25 Totals By Department",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 6250258,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 3505108,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 135621084,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "national-guard",
+              "name": "National Guard",
+              "original": "National Guard",
+              "amount": 12137570,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "National Guard: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 884958245,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "FY25 Totals By Department",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 1585697119,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 597179177,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2778130983,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 149464031,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 261531737,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 62584900,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "FY25 Totals By Department",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 47285590,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 101161943,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "american-rescue-plan-act",
+              "name": "American Rescue Plan Act",
+              "original": "American Rescue Plan Act",
+              "amount": 599102817,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "American Rescue Plan Act: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "FY25 Totals By Department",
+          "total": {
+            "amount": 50467678830,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "FY25 Totals By Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 14948248625,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 24033697397,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 11485732808,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "FY25 Totals By Department",
+          "total": {
+            "amount": 51170058316,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 6,
+              "pageLabel": "printed page 6",
+              "table": "FY25 Totals By Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 50467678830,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 702379486,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Capital Improvements: Total",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "FY25 Totals By Department",
+          "total": {
+            "amount": 15076204614,
+            "receipt": {
+              "doc": "mo-totals-fy2025",
+              "page": 6,
+              "pageLabel": "printed page 6",
+              "table": "FY25 Totals By Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2025 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 14948248625,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 127955989,
+              "receipt": {
+                "doc": "mo-totals-fy2025",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "FY25 Totals By Department",
+                "row": "Capital Improvements: General Revenue",
+                "column": "FY 2025 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The appropriation bills for Fiscal Year 2025 (July 1, 2024 to June 30, 2025) as truly agreed and finally passed, less the Governor's line-item vetoes, as the Office of Administration's FY25 Totals By Department prints them in its After Veto column.",
+        "Vetoes: the After Veto column already leaves out every item the Governor vetoed or reduced, so nothing is subtracted. The same table's General Assembly Passed column totals 50,958,905,463 dollars for the operating budget (General Revenue 15,175,459,667); the operating vetoes come to 491,226,633 dollars. In the veto session of September 11, 2024 the House failed to override an item of House Bill 2010; no veto was overridden. OA's Fiscal Year 2026 Totals by Department restates the year's operating budget (\"FY 2025 Final Budget\") at the same total, 50,467,678,830 dollars.",
+        "Supplemental appropriations for the year (passed in the next session) amend the adopted budget and are not recorded; nor are reappropriations of earlier years' authority."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-proposed-spending-by-department",
+      "description": "fy2025-proposed: the 24 lines of \"Fiscal Year 2025 Budget Summary\" add up to its stated total of 51,819,603,984 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-by-department",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-general-revenue-by-department",
+      "description": "fy2025-proposed: the 23 lines of \"Fiscal Year 2025 Budget Summary\" add up to its stated total of 14,715,052,351 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-general-revenue-by-department",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-spending-by-fund-source",
+      "description": "fy2025-proposed: the 3 lines of \"Fiscal Year 2025 Budget Summary\" add up to its stated total of 51,819,603,984 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-spending-by-fund-source",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-operating-and-capital",
+      "description": "fy2025-proposed: the 2 lines of \"Fiscal Year 2025 Budget Summary\" add up to its stated total of 52,717,658,962 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-operating-and-capital",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-general-revenue-operating-and-capital",
+      "description": "fy2025-proposed: the 2 lines of \"Fiscal Year 2025 Budget Summary\" add up to its stated total of 15,015,881,289 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-general-revenue-operating-and-capital",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-positions-by-department",
+      "description": "fy2025-proposed: the 22 lines of \"Fiscal Year 2025 Budget FTE Summary\" add up to its stated total of 54,079.31 (within the book's rounding, 0.12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-positions-by-department",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget FTE Summary\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-general-revenue-positions-by-department",
+      "description": "fy2025-proposed: the 19 lines of \"Fiscal Year 2025 Budget FTE Summary\" add up to its stated total of 26,959.61 (within the book's rounding, 0.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-general-revenue-positions-by-department",
+      "description": "fy2025-proposed: the total of \"Fiscal Year 2025 Budget FTE Summary\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-general-revenue-by-source",
+      "description": "fy2025-proposed: the 9 lines of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" add up to its stated total of 14,878,200,000 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-general-revenue-by-source",
+      "description": "fy2025-proposed: the total of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-spending",
+      "description": "fy2025-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-positions",
+      "description": "fy2025-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-proposed",
+      "description": "fy2025-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-proposed",
+      "description": "fy2025-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-by-department",
+      "description": "fy2025-adopted: the 24 lines of \"FY25 Totals By Department\" add up to its stated total of 50,467,678,830 (within the book's rounding, 12.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-by-department",
+      "description": "fy2025-adopted: the total of \"FY25 Totals By Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-general-revenue-by-department",
+      "description": "fy2025-adopted: the 23 lines of \"FY25 Totals By Department\" add up to its stated total of 14,948,248,625 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-general-revenue-by-department",
+      "description": "fy2025-adopted: the total of \"FY25 Totals By Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-by-fund-source",
+      "description": "fy2025-adopted: the 3 lines of \"FY25 Totals By Department\" add up to its stated total of 50,467,678,830 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-by-fund-source",
+      "description": "fy2025-adopted: the total of \"FY25 Totals By Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-operating-and-capital",
+      "description": "fy2025-adopted: the 2 lines of \"FY25 Totals By Department\" add up to its stated total of 51,170,058,316 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-operating-and-capital",
+      "description": "fy2025-adopted: the total of \"FY25 Totals By Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-general-revenue-operating-and-capital",
+      "description": "fy2025-adopted: the 2 lines of \"FY25 Totals By Department\" add up to its stated total of 15,076,204,614 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-general-revenue-operating-and-capital",
+      "description": "fy2025-adopted: the total of \"FY25 Totals By Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Stages come from the document: the Governor's Budget Summary is the proposal, the Office of Administration's Totals by Department after the Governor signs the bills is the enacted budget. Their column headers are recorded as printed.",
+    "Missouri's Governor presents the budget in January, with the Consensus Revenue Estimate agreed in December; the General Assembly passes the appropriation bills in early May; the Governor signs them, with line-item vetoes, by June 30, and the veto session in September may override vetoes.",
+    "Dates of the proposal, passage and signing are not recorded for this year: the Governor's press releases from before 2025 are no longer on governor.mo.gov, the House's bill pages are refused by its robots.txt, and the signed letters are scanned images."
+  ]
+}

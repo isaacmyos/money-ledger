@@ -1,0 +1,2891 @@
+{
+  "schemaVersion": 1,
+  "placeId": "29",
+  "placeName": "Missouri",
+  "cycle": "fy2022",
+  "cycleLabel": "Fiscal Year 2022 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "mo-totals-fy2022",
+      "title": "Fiscal Year 2022 Totals by Department",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2024/06/totals-by-department-fy2022.pdf",
+      "format": "pdf",
+      "sha256": "065c1fa2ed761c17e8f185e70ef310228cce2ce6f4fb6a5dd0f7dfd6db2ae8f0",
+      "bytes": 108031,
+      "retrieved": "2026-12-13",
+      "pages": 5,
+      "sourceId": "budgets-29-mo-totals-fy2022"
+    },
+    {
+      "id": "mo-executive-budget-fy2022",
+      "title": "The Missouri Budget, Fiscal Year 2022: Governor's Executive Budget",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/sites/g/files/zuston231/files/media/pdf/2024/03/executive-budget-fy22_1.pdf",
+      "format": "pdf",
+      "sha256": "e41f41e168d19a7a14af0dc93b7a2536e1e390a68676813448ed6066f59c9917",
+      "bytes": 8565101,
+      "retrieved": "2026-12-13",
+      "pages": 301,
+      "sourceId": "budgets-29-mo-executive-budget-fy2022"
+    },
+    {
+      "id": "mo-appropriation-bills-fy2022",
+      "title": "Appropriation Bills (FY 2022)",
+      "publisher": "State of Missouri, Office of Administration, Division of Budget and Planning",
+      "url": "https://budplan.oa.mo.gov/budget-information/fy2022/appropriation-bills",
+      "format": "html",
+      "sha256": "13a031afd19ccb672b2d2b4b1236932f85948e080fdfd59cedacdfd74ac57f39",
+      "bytes": 51320,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-29-mo-appropriation-bills-fy2022"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fiscal_year_start",
+      "date": "2021-07-01",
+      "label": "Fiscal Year 2022 begins; the operating appropriation bills take effect",
+      "status": "held",
+      "receipt": {
+        "doc": "mo-appropriation-bills-fy2022",
+        "page": null,
+        "pageLabel": "appropriation bills page",
+        "table": "House Bill effective dates",
+        "row": null,
+        "column": null,
+        "quote": "House Bills 1 - 13 and House Bills 17 - 19, July 1, 2021 through June 30, 2022"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2022-proposed",
+      "fiscalYear": 2022,
+      "stage": "proposed",
+      "stageLabel": "Governor's Executive Budget (recommended)",
+      "role": "budget_year",
+      "columnLabel": "FY 2022 Governor's Recommendation",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 34669772807,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 53,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 34128012498,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 52,
+              "pageLabel": "printed page 13",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 10786761616,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 53,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 10591095061,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 52,
+              "pageLabel": "printed page 13",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions the Governor's recommended operating budget funds, by department, as the Budget FTE Summary prints them (its last total row)",
+          "value": {
+            "amount": 53368.31,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 56,
+              "pageLabel": "printed page 17",
+              "table": "Fiscal Year 2022 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "budget-fte",
+          "basis": "Full-time-equivalent positions funded from General Revenue",
+          "value": {
+            "amount": 26456.23,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 56,
+              "pageLabel": "printed page 17",
+              "table": "Fiscal Year 2022 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-collections",
+          "basis": "Budgeted revenue estimate: General Revenue collections by source for the budget year, before refunds, as the Governor's Budget Summary prints them: the revenue estimate the recommendation rests on (the Consensus Revenue Estimate the Governor's budget office and the House Budget and Senate Appropriations chairs agree in December). An estimate, not collections",
+          "value": {
+            "amount": 11132200000,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 47,
+              "pageLabel": "printed page 8",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-revenue-net",
+          "basis": "Budgeted revenue estimate: net General Revenue collections for the budget year (collections less refunds), as the Governor's Budget Summary prints them. An estimate, not collections",
+          "value": {
+            "amount": 9784500000,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 47,
+              "pageLabel": "printed page 8",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Net General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Budget Summary",
+          "total": {
+            "amount": 34128012498,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 52,
+              "pageLabel": "printed page 13",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 12407250,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Debt: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 6718990586,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 1350811191,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Higher Education and Workforce Development: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 510443259,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3206821206,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 556040916,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1198491796,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 41072986,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 624155404,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 171992573,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 257174102,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 66137754,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 237575838,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 776980750,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 801994554,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 2715984489,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 1851419871,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 12411641082,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 189404914,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 229420853,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 53819036,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 39316682,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 105915406,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Real Estate: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Budget Summary",
+          "total": {
+            "amount": 10591095061,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 52,
+              "pageLabel": "printed page 13",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 11303325,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Debt: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 3599725032,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 964578646,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Higher Education and Workforce Development: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 61803505,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 94986350,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 343821920,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 716163170,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 6419135,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 35774483,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 50,
+                "pageLabel": "printed page 11",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 72624388,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 1055737,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 2391391,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 77499277,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 720541244,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 992635910,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 396510343,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2054886178,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 51,
+                "pageLabel": "printed page 12",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 71311958,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 202151665,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 50456677,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 38940693,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 75514034,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Budget Summary",
+          "total": {
+            "amount": 34128012498,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 52,
+              "pageLabel": "printed page 13",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 10591095061,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 12965412767,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 10571504670,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Budget Summary",
+          "total": {
+            "amount": 34669772807,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 53,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Grand Total: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 34128012498,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 541760309,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 53,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Budget Summary",
+          "total": {
+            "amount": 10786761616,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 53,
+              "pageLabel": "printed page 14",
+              "table": "Fiscal Year 2022 Budget Summary",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 10591095061,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 52,
+                "pageLabel": "printed page 13",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "capital-improvements-one-time-projects",
+              "name": "Capital Improvements - One-Time Projects*",
+              "original": "Capital Improvements - One-Time Projects*",
+              "amount": 195666555,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 53,
+                "pageLabel": "printed page 14",
+                "table": "Fiscal Year 2022 Budget Summary",
+                "row": "Capital Improvements - One-Time Projects*: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2022 Budget FTE Summary",
+          "total": {
+            "amount": 53368.31,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 56,
+              "pageLabel": "printed page 17",
+              "table": "Fiscal Year 2022 Budget FTE Summary",
+              "row": "Total Budget: Total",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 1770.33,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 409.85,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Higher Education and Workforce Development: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 1260.05,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Revenue: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 5501.87,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Transportation: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 1908.72,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Office of Administration: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 468.76,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Agriculture: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 1696.65,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Natural Resources: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 1790.81,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Conservation: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 159.01,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Economic Development: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 769.08,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 801.12,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 5098.95,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Public Safety: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10588.73,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Corrections: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 7165.9,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Mental Health: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 1725,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 6505.11,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Social Services: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 979.02,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Elected Officials: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3447.05,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Judiciary: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 631.13,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Public Defender: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 691.17,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "General Assembly: Total",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "budget-fte",
+          "precision": 0.01,
+          "title": "Fiscal Year 2022 Budget FTE Summary",
+          "total": {
+            "amount": 26456.23,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 56,
+              "pageLabel": "printed page 17",
+              "table": "Fiscal Year 2022 Budget FTE Summary",
+              "row": "Total Budget: General Revenue",
+              "column": "FY 2022 Governor's Recommendation"
+            }
+          },
+          "lines": [
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 818.46,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Education and Workforce Development",
+              "amount": 44.03,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Higher Education and Workforce Development: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 812.02,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 725.21,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 92.77,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 126.85,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 54,
+                "pageLabel": "printed page 15",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 77.6,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 16,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 22.22,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 496.57,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 10257.85,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 4846.07,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 605.88,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 2329.27,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 55,
+                "pageLabel": "printed page 16",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 622.08,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 3244.3,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 629.13,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 689.92,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 56,
+                "pageLabel": "printed page 17",
+                "table": "Fiscal Year 2022 Budget FTE Summary",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2022 Governor's Recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-revenue-collections",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+          "total": {
+            "amount": 11132200000,
+            "receipt": {
+              "doc": "mo-executive-budget-fy2022",
+              "page": 47,
+              "pageLabel": "printed page 8",
+              "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+              "row": "Total General Revenue Collections",
+              "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+            }
+          },
+          "lines": [
+            {
+              "key": "individual-income-tax",
+              "name": "Individual Income Tax",
+              "original": "Individual Income Tax",
+              "amount": 7766700000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Individual Income Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "sales-and-use-tax",
+              "name": "Sales and Use Tax",
+              "original": "Sales and Use Tax",
+              "amount": 2285100000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Sales and Use Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "corporate-income-franchise-tax",
+              "name": "Corporate Income/Franchise Tax",
+              "original": "Corporate Income/Franchise Tax",
+              "amount": 551600000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Corporate Income/Franchise Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "county-foreign-insurance-tax",
+              "name": "County Foreign Insurance Tax",
+              "original": "County Foreign Insurance Tax",
+              "amount": 297900000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "County Foreign Insurance Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "liquor-tax",
+              "name": "Liquor Tax",
+              "original": "Liquor Tax",
+              "amount": 30800000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Liquor Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "beer-tax",
+              "name": "Beer Tax",
+              "original": "Beer Tax",
+              "amount": 7400000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Beer Tax",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "interest-on-deposits-and-investments",
+              "name": "Interest on Deposits and Investments",
+              "original": "Interest on Deposits and Investments",
+              "amount": 7000000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Interest on Deposits and Investments",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "federal-reimbursements",
+              "name": "Federal Reimbursements",
+              "original": "Federal Reimbursements",
+              "amount": 6600000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "Federal Reimbursements",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            },
+            {
+              "key": "all-other-sources",
+              "name": "All Other Sources",
+              "original": "All Other Sources",
+              "amount": 179100000,
+              "receipt": {
+                "doc": "mo-executive-budget-fy2022",
+                "page": 47,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (General Revenue Collections and Estimates)",
+                "row": "All Other Sources",
+                "column": "General Revenue Collections and Estimates: Revenue Estimate FY 2022"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Governor's recommended budget for Fiscal Year 2022 (July 1, 2021 to June 30, 2022), as the Office of Administration's Executive Budget book prints it in its budget summary. Supplemental appropriations recommended for the current year (House Bill 14 or 15) are printed beside it and not read.",
+        "Operating spending is the Total Operating Budget; with new capital improvements it is the Grand Total (34,669,772,807 dollars). The Governor's later amendments to the recommendation are published separately and not read.",
+        "Revenue is the budgeted revenue estimate the recommendation rests on, General Revenue only (net of refunds: 9,784,500,000 dollars); federal and other funds' revenue is not printed."
+      ]
+    },
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "Appropriation bills as signed, after the Governor's vetoes",
+      "role": "budget_year",
+      "columnLabel": "FY 2022 After Veto Recommendation Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating appropriations plus new capital improvement appropriations, all funds (\"Grand Total\"). Reappropriations of earlier years' capital authority are counted in the year first appropriated, not again",
+          "value": {
+            "amount": 35557602513,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from all funds (General Revenue, federal funds and other state funds) in the operating appropriation bills, House Bills 1 to 13 and the federal relief bill (House Bill 20) where there is one, as the Office of Administration totals them (\"Total Operating Budget\"). Transfers between funds are counted where the bills appropriate them, so some money is counted twice; tax refunds, reappropriations of earlier years' authority and capital improvements are not included, nor are supplemental appropriations passed in the next session",
+          "value": {
+            "amount": 34962573041,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating-and-capital",
+          "basis": "Operating plus new capital improvement appropriations from General Revenue (\"Grand Total\", General Revenue)",
+          "value": {
+            "amount": 10528185495,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "operating",
+          "basis": "Operating appropriations from General Revenue, the State's general fund, in the same bills (\"Total Operating Budget\", General Revenue)",
+          "value": {
+            "amount": 10427854946,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Totals by Department",
+          "total": {
+            "amount": 34962573041,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 12407250,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Debt: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 7485023088,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Elementary and Secondary Education: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 1414318042,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Higher Ed and Workforce Development: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 512145844,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Revenue: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 3141501775,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Transportation: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 1018912468,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Office of Administration: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 1256546730,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Employee Benefits: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 62407302,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Agriculture: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 619720399,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Natural Resources: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "conservation",
+              "name": "Conservation",
+              "original": "Conservation",
+              "amount": 172752997,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Conservation: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 732241197,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Economic Development: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 66070566,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Commerce and Insurance: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 298462638,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Labor and Industrial Relations: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 963008776,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Safety: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 822908725,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Corrections: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 2784081081,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Mental Health: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 2350315291,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Health and Senior Services: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 10602325922,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Social Services: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 198145061,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Elected Officials: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 246573439,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Judiciary: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 56802815,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Defender: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 39536229,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "General Assembly: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 106365406,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Real Estate: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Totals by Department",
+          "total": {
+            "amount": 10427854946,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Total Operating Budget: General Revenue",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-debt",
+              "name": "Public Debt",
+              "original": "Public Debt",
+              "amount": 11303325,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Debt: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elementary-and-secondary-education",
+              "name": "Elementary and Secondary Education",
+              "original": "Elementary and Secondary Education",
+              "amount": 3609098782,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Elementary and Secondary Education: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "higher-education-and-workforce-development",
+              "name": "Higher Education and Workforce Development",
+              "original": "Higher Ed and Workforce Development",
+              "amount": 984336341,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Higher Ed and Workforce Development: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "original": "Revenue",
+              "amount": 64248965,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Revenue: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 95986350,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Transportation: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "office-of-administration",
+              "name": "Office of Administration",
+              "original": "Office of Administration",
+              "amount": 338235516,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 1,
+                "pageLabel": "printed page 1",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Office of Administration: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 723661704,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Employee Benefits: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "agriculture",
+              "name": "Agriculture",
+              "original": "Agriculture",
+              "amount": 7720117,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Agriculture: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "natural-resources",
+              "name": "Natural Resources",
+              "original": "Natural Resources",
+              "amount": 31352183,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Natural Resources: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 71826113,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 2,
+                "pageLabel": "printed page 2",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Economic Development: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "commerce-and-insurance",
+              "name": "Commerce and Insurance",
+              "original": "Commerce and Insurance",
+              "amount": 1053589,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Commerce and Insurance: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "labor-and-industrial-relations",
+              "name": "Labor and Industrial Relations",
+              "original": "Labor and Industrial Relations",
+              "amount": 2388761,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Labor and Industrial Relations: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 87943467,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Safety: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "corrections",
+              "name": "Corrections",
+              "original": "Corrections",
+              "amount": 738722369,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Corrections: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "mental-health",
+              "name": "Mental Health",
+              "original": "Mental Health",
+              "amount": 959722635,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 3,
+                "pageLabel": "printed page 3",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Mental Health: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "health-and-senior-services",
+              "name": "Health and Senior Services",
+              "original": "Health and Senior Services",
+              "amount": 411858534,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Health and Senior Services: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "social-services",
+              "name": "Social Services",
+              "original": "Social Services",
+              "amount": 1827710426,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Social Services: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "elected-officials",
+              "name": "Elected Officials",
+              "original": "Elected Officials",
+              "amount": 75800608,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Elected Officials: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "judiciary",
+              "name": "Judiciary",
+              "original": "Judiciary",
+              "amount": 216781681,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Judiciary: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 53429206,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 4,
+                "pageLabel": "printed page 4",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Public Defender: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "general-assembly",
+              "name": "General Assembly",
+              "original": "General Assembly",
+              "amount": 39160240,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "General Assembly: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "real-estate",
+              "name": "Real Estate",
+              "original": "Real Estate",
+              "amount": 75514034,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Real Estate: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-by-fund-source",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "operating",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Totals by Department",
+          "total": {
+            "amount": 34962573041,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Total Operating Budget: Total",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-revenue",
+              "name": "General Revenue",
+              "original": "General Revenue",
+              "amount": 10427854946,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "federal-funds",
+              "name": "Federal Funds",
+              "original": "Federal Funds",
+              "amount": 14184101561,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Total Operating Budget: Federal Funds",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "other-funds",
+              "name": "Other Funds",
+              "original": "Other Funds",
+              "amount": 10350616534,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Total Operating Budget: Other Funds1",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "operating-and-capital",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Totals by Department",
+          "total": {
+            "amount": 35557602513,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Grand Total: Total",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 34962573041,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Total Operating Budget: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 595029472,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Capital Improvements: Total",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-revenue-operating-and-capital",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "operating-and-capital",
+          "precision": 1,
+          "title": "Fiscal Year 2022 Totals by Department",
+          "total": {
+            "amount": 10528185495,
+            "receipt": {
+              "doc": "mo-totals-fy2022",
+              "page": 5,
+              "pageLabel": "printed page 5",
+              "table": "Fiscal Year 2022 Totals by Department",
+              "row": "Grand Total: General Revenue",
+              "column": "FY 2022 After Veto Recommendation Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "total-operating-budget",
+              "name": "Total Operating Budget",
+              "original": "Total Operating Budget",
+              "amount": 10427854946,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Total Operating Budget: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 100330549,
+              "receipt": {
+                "doc": "mo-totals-fy2022",
+                "page": 5,
+                "pageLabel": "printed page 5",
+                "table": "Fiscal Year 2022 Totals by Department",
+                "row": "Capital Improvements: General Revenue",
+                "column": "FY 2022 After Veto Recommendation Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The appropriation bills for Fiscal Year 2022 (July 1, 2021 to June 30, 2022) as truly agreed and finally passed, less the Governor's line-item vetoes, as the Office of Administration's Fiscal Year 2022 Totals by Department prints them in its After Veto column.",
+        "Vetoes: the After Veto column already leaves out every item the Governor vetoed or reduced, so nothing is subtracted. The same table's General Assembly Passed column totals 35,067,347,147 dollars for the operating budget (General Revenue 10,449,686,004); the operating vetoes come to 104,774,106 dollars. In the veto session of September 15, 2021 the House voted to override items of House Bills 4, 11, 12 and 19, but in the Senate the motions on House Bills 4 and 12 failed and none was made on House Bills 11 and 19 (Senate Journal, Veto Session, September 15, 2021), so the vetoes stood. OA's Fiscal Year 2023 Totals by Department restates the year's operating budget (\"FY 2022 Final Budget\") at the same total, 34,962,573,041 dollars.",
+        "Supplemental appropriations for the year (passed in the next session) amend the adopted budget and are not recorded; nor are reappropriations of earlier years' authority."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-proposed-spending-by-department",
+      "description": "fy2022-proposed: the 23 lines of \"Fiscal Year 2022 Budget Summary\" add up to its stated total of 34,128,012,498 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-by-department",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-revenue-by-department",
+      "description": "fy2022-proposed: the 22 lines of \"Fiscal Year 2022 Budget Summary\" add up to its stated total of 10,591,095,061 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-revenue-by-department",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-spending-by-fund-source",
+      "description": "fy2022-proposed: the 3 lines of \"Fiscal Year 2022 Budget Summary\" add up to its stated total of 34,128,012,498 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-by-fund-source",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-operating-and-capital",
+      "description": "fy2022-proposed: the 2 lines of \"Fiscal Year 2022 Budget Summary\" add up to its stated total of 34,669,772,807 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-operating-and-capital",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget Summary\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-revenue-operating-and-capital",
+      "description": "fy2022-proposed: the 2 lines of \"Fiscal Year 2022 Budget Summary\" add up to its stated total of 10,786,761,616 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-revenue-operating-and-capital",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget Summary\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-positions-by-department",
+      "description": "fy2022-proposed: the 20 lines of \"Fiscal Year 2022 Budget FTE Summary\" add up to its stated total of 53,368.31 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-positions-by-department",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget FTE Summary\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-revenue-positions-by-department",
+      "description": "fy2022-proposed: the 18 lines of \"Fiscal Year 2022 Budget FTE Summary\" add up to its stated total of 26,456.23 (within the book's rounding, 0.1)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-revenue-positions-by-department",
+      "description": "fy2022-proposed: the total of \"Fiscal Year 2022 Budget FTE Summary\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-revenue-by-source",
+      "description": "fy2022-proposed: the 9 lines of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" add up to its stated total of 11,132,200,000 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-revenue-by-source",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (General Revenue Collections and Estimates)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-proposed-spending",
+      "description": "fy2022-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-proposed-positions",
+      "description": "fy2022-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-proposed",
+      "description": "fy2022-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-proposed",
+      "description": "fy2022-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-by-department",
+      "description": "fy2022-adopted: the 23 lines of \"Fiscal Year 2022 Totals by Department\" add up to its stated total of 34,962,573,041 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-department",
+      "description": "fy2022-adopted: the total of \"Fiscal Year 2022 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-revenue-by-department",
+      "description": "fy2022-adopted: the 22 lines of \"Fiscal Year 2022 Totals by Department\" add up to its stated total of 10,427,854,946 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-revenue-by-department",
+      "description": "fy2022-adopted: the total of \"Fiscal Year 2022 Totals by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-by-fund-source",
+      "description": "fy2022-adopted: the 3 lines of \"Fiscal Year 2022 Totals by Department\" add up to its stated total of 34,962,573,041 (within the book's rounding, 2)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-by-fund-source",
+      "description": "fy2022-adopted: the total of \"Fiscal Year 2022 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-operating-and-capital",
+      "description": "fy2022-adopted: the 2 lines of \"Fiscal Year 2022 Totals by Department\" add up to its stated total of 35,557,602,513 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-operating-and-capital",
+      "description": "fy2022-adopted: the total of \"Fiscal Year 2022 Totals by Department\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-general-revenue-operating-and-capital",
+      "description": "fy2022-adopted: the 2 lines of \"Fiscal Year 2022 Totals by Department\" add up to its stated total of 10,528,185,495 (within the book's rounding, 1.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-general-revenue-operating-and-capital",
+      "description": "fy2022-adopted: the total of \"Fiscal Year 2022 Totals by Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-spending",
+      "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Stages come from the document: the Governor's Budget Summary is the proposal, the Office of Administration's Totals by Department after the Governor signs the bills is the enacted budget. Their column headers are recorded as printed.",
+    "Missouri's Governor presents the budget in January, with the Consensus Revenue Estimate agreed in December; the General Assembly passes the appropriation bills in early May; the Governor signs them, with line-item vetoes, by June 30, and the veto session in September may override vetoes.",
+    "Dates of the proposal, passage and signing are not recorded for this year: the Governor's press releases from before 2025 are no longer on governor.mo.gov, the House's bill pages are refused by its robots.txt, and the signed letters are scanned images."
+  ]
+}
