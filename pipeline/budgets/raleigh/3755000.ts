@@ -194,8 +194,7 @@ function snapshot(ctx: PlaceContext, fy: number): BudgetSnapshot {
     const spec: Query = QUERIES[q];
     if (!spec.group) throw new Error(`${q} is not a grouped query`);
     const c = cite(q);
-    const title =
-      fields.measure === "revenue" ? `Budgeted revenue estimate (${c.table})` : c.table;
+    const title = fields.measure === "revenue" ? `Budgeted revenue estimate (${c.table})` : c.table;
     return arcgisTable(ctx, {
       id,
       ...fields,
@@ -246,12 +245,11 @@ function snapshot(ctx: PlaceContext, fy: number): BudgetSnapshot {
       scope: "all_funds",
       dimension: "category",
     }),
-    table(
-      "spending-general-fund-by-department",
-      "expense-gf-by-department",
-      "expense-gf-total",
-      { ...spending, scope: "general_fund", dimension: "department" },
-    ),
+    table("spending-general-fund-by-department", "expense-gf-by-department", "expense-gf-total", {
+      ...spending,
+      scope: "general_fund",
+      dimension: "department",
+    }),
     table("revenue-all-funds-by-fund", "revenue-by-fund", "revenue-total", {
       ...revenue,
       scope: "all_funds",
@@ -271,17 +269,18 @@ function snapshot(ctx: PlaceContext, fy: number): BudgetSnapshot {
 
   const notes = [
     "Read from the City of Raleigh's Adopted Expense Budget and Adopted Revenue Budget datasets on its open data site; each figure is a sum the City's ArcGIS server computes over the dataset's rows (the datasets print no totals). The City's budget book for the year could not be read (raleighnc.gov answers this workspace with a Cloudflare challenge).",
-    "Department, fund and account names are as the datasets store them, cut at 30 characters (\"Community Dev Block Grant (Cdb\").",
+    'Department, fund and account names are as the datasets store them, cut at 30 characters ("Community Dev Block Grant (Cdb").',
     fy >= 2018
       ? "Revenue by source is by the dataset's Account_Type (its revenue categories)."
-      : "Revenue by source is by account (Account_Description): for FY 2012 to FY 2017 the dataset files nearly every revenue row under the Account_Type \"DNU Unknown Breakdown\".",
+      : 'Revenue by source is by account (Account_Description): for FY 2012 to FY 2017 the dataset files nearly every revenue row under the Account_Type "DNU Unknown Breakdown".',
   ];
 
   return {
     id: `fy${fy}-adopted`,
     fiscalYear: fy,
     stage: "adopted",
-    stageLabel: "Adopted budget (City of Raleigh open data: Adopted Expense Budget and Adopted Revenue Budget)",
+    stageLabel:
+      "Adopted budget (City of Raleigh open data: Adopted Expense Budget and Adopted Revenue Budget)",
     role: "budget_year",
     columnLabel: `Adopted Expense Budget, Budget_Year ${fy}`,
     totals: [

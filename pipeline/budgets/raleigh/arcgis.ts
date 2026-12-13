@@ -58,7 +58,11 @@ type Attributes = Record<string, unknown>;
 
 /** The rows of a statistics query for one budget year. */
 export function rowsFor(ctx: PlaceContext, doc: string, fiscalYear: number): Attributes[] {
-  const json = ctx.json(doc) as { features?: unknown; exceededTransferLimit?: unknown; error?: unknown };
+  const json = ctx.json(doc) as {
+    features?: unknown;
+    exceededTransferLimit?: unknown;
+    error?: unknown;
+  };
   if (!json || typeof json !== "object" || !Array.isArray(json.features))
     throw new Error(`${doc} is not an ArcGIS query response`);
   if (json.error !== undefined) throw new Error(`${doc} is an ArcGIS error response`);
@@ -89,7 +93,9 @@ export interface ArcgisCite {
 export function arcgisSum(ctx: PlaceContext, at: ArcgisCite, fiscalYear: number): BudgetValue {
   const list = rowsFor(ctx, at.doc, fiscalYear);
   if (list.length !== 1)
-    throw new Error(`${at.doc}: expected one row for Budget_Year ${fiscalYear}, got ${list.length}`);
+    throw new Error(
+      `${at.doc}: expected one row for Budget_Year ${fiscalYear}, got ${list.length}`,
+    );
   const receipt: BudgetCite = {
     doc: at.doc,
     page: null,

@@ -19,7 +19,11 @@ const DOCS: Record<string, unknown> = {
       feature({ Budget_Year: 2018, Fund_Description: "General Fund", amount: 490607875 }),
       feature({ Budget_Year: 2019, Fund_Description: "General Fund", amount: 509116788 }),
       feature({ Budget_Year: 2019, Fund_Description: "Housing Bond Fund", amount: 0 }),
-      feature({ Budget_Year: 2019, Fund_Description: "Public Utilities Fund", amount: 235472453.00000003 }),
+      feature({
+        Budget_Year: 2019,
+        Fund_Description: "Public Utilities Fund",
+        amount: 235472453.00000003,
+      }),
     ],
   },
   total: {
@@ -30,7 +34,10 @@ const DOCS: Record<string, unknown> = {
   },
   short: { features: [feature({ Budget_Year: 2019, amount: 744589240 })] },
   twice: {
-    features: [feature({ Budget_Year: 2019, amount: 1 }), feature({ Budget_Year: 2019, amount: 2 })],
+    features: [
+      feature({ Budget_Year: 2019, amount: 1 }),
+      feature({ Budget_Year: 2019, amount: 2 }),
+    ],
   },
   truncated: { features: [], exceededTransferLimit: true },
   unlabeled: { features: [feature({ Budget_Year: 2019, amount: 5 })] },
@@ -71,7 +78,9 @@ describe("Raleigh ArcGIS reader", () => {
     );
     expect(
       arcgisUrl({ service: "Adopted_Revenue_Budget", where: "Fund_Description = 'General Fund'" }),
-    ).toContain("where=Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&");
+    ).toContain(
+      "where=Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&",
+    );
   });
 
   it("reads one year's lines and its total from the sum query, leaving out zero rows", () => {
@@ -87,7 +96,11 @@ describe("Raleigh ArcGIS reader", () => {
       column: "Adopted Expense Budget: Budget_Amount, Budget_Year 2019",
     });
     expect(table.total.amount).toBe(744589241);
-    expect(table.total.receipt).toMatchObject({ doc: "total", row: "Budget_Year 2019", page: null });
+    expect(table.total.receipt).toMatchObject({
+      doc: "total",
+      row: "Budget_Year 2019",
+      page: null,
+    });
   });
 
   it("keeps the sum query's total as served even when the lines disagree (the sum check catches it)", () => {
