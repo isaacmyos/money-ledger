@@ -40,7 +40,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 32 | Nevada | done | MR | todo | MR |
 | 33 | New Hampshire | todo | MR (blocked) | todo | MR (blocked) |
 | 34 | New Jersey | done | MR | done | MR |
-| 35 | New Mexico | todo | MR | done | MR |
+| 35 | New Mexico | done | MR | done | MR |
 | 36 | New York | done | MR | done | MR |
 | 37 | North Carolina | done | MR | todo | MR |
 | 38 | North Dakota | todo | MR | done | MR |
@@ -54,7 +54,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 47 | Tennessee | done | pdf/web | todo | pdf/web |
 | 48 | Texas | done | pdf/web | todo | pdf/web |
 | 49 | Utah | done | pdf/web | todo | MR (blocked) |
-| 50 | Vermont | todo | MR | done | MR |
+| 50 | Vermont | done | MR | done | MR |
 | 51 | Virginia | done | MR | todo | MR |
 | 53 | Washington | done | pdf/web | done | MR |
 | 54 | West Virginia | done | pdf/web | todo | pdf/web |
@@ -91,7 +91,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 2622000 | Detroit MI | todo | pdf/web (blocked) | todo | MR |
 | 2743000 | Minneapolis MN | done | pdf/web (blocked) | todo | — |
 | 2836000 | Jackson MS | todo | pdf/web | todo | — |
-| 2938000 | Kansas City MO | todo | MR | todo | MR |
+| 2938000 | Kansas City MO | done | MR | todo | MR |
 | 3006550 | Billings | todo | pdf/web | todo | — |
 | 3137000 | Omaha | todo | — (blocked) | todo | — (blocked) |
 | 3240000 | Las Vegas | todo | MR | todo | MR |
@@ -100,7 +100,7 @@ exactly, one place per run. A source marked (blocked) needs the user's Chrome: l
 | 3502000 | Albuquerque | todo | pdf/web | todo | MR |
 | 3651000 | New York City | done | MR | todo | MR (blocked) |
 | 3712000 | Charlotte | done | MR | todo | — |
-| 3755000 | Raleigh | todo | MR | todo | — (blocked) |
+| 3755000 | Raleigh | done | MR | todo | — (blocked) |
 | 3825700 | Fargo | todo | pdf/web | todo | — |
 | 3918000 | Columbus | todo | — (blocked) | todo | — (blocked) |
 | 4055000 | Oklahoma City | todo | — (blocked) | todo | — (blocked) |
