@@ -61,6 +61,7 @@ import { KANSAS } from "../ks/20.ts";
 import { MONTANA } from "../mt/30.ts";
 import { BOSTON } from "../boston/2507000.ts";
 import { BALTIMORE } from "../baltimore/2404000.ts";
+import { PHILADELPHIA } from "../philadelphia/4260000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -123,4 +124,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   MONTANA,
   BOSTON,
   BALTIMORE,
+  PHILADELPHIA,
 ];
