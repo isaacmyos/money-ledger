@@ -702,3 +702,20 @@ What it reads, from the Strategy and Budget Department's books (City Manager's P
   - The bill page's signing date stands, with the session law's date in the note.
 - **Philadelphia:** the "Original Budget" alias is approved as a restatement of the adopted budget in the next year's book, per the restated-figures ruling. The adopted snapshots must carry a visible label saying the figures are as printed in the next year's Proposed Budget's "Original Budget" column.
 - **Charlotte:** the shared `pdf_numbers` change is declined for now; the risk to every place is too high for one city's tables. The tables stay out with notes.
+
+## North Dakota (38), 2026-12-13
+
+North Dakota is blocked: its budget sources print only biennial figures, so no cycle can have the fiscal-year snapshots the schema and the worker brief require. Nothing was halved, nothing is registered in `places/index.ts`, and no place file, data or manifest was written.
+
+North Dakota appropriates for the biennium as a whole (July 1 of an odd year to June 30 two years later; the appropriation bills appropriate "for the biennium"). Every source read prints biennial columns only:
+
+- **Proposed:** OMB's 2025-27 Executive Recommendation ("2025-27-armstrong-executive-state-budget.pdf", sha256 52fb9f5f...), PDF page 11, "Comparison of 2023-25 Legislative Base and 2025-27 Executive Recommendation": General Fund and Total Funds by agency for the biennium. The 2027-29 Executive Budget Summary is laid out the same way.
+- **Adopted:** OMB's "Legislative Appropriations 2025-2027 Biennium" (appropbook2025-27.pdf, sha256 bb81a41f...): totals by biennium ($20.27 billion, $6.25 billion General Fund, PDF page 7), "Total Funds Budget 2023-25 and 2025-27" (PDF page 15) and FTE by biennium. The Legislative Council's Final Budget Status Report as of July 15, 2025 (sum.pdf, approps.pdf, rev.pdf on ndlegis.gov/fiscal/69-2025): columns "2025-27 Base Budget", "Legislative Changes", "2025-27 Current Budget Status", all biennial, by department and bill.
+- **Budgeted revenue estimates:** the legislative General Fund revenue forecast (rev.pdf, the forecast motions LC 25.9421.02000, OMB's "Comparison of General Fund Revenue by Major Source") is by biennium. The Legislative Council's monthly revenue updates compare actuals with the forecast by month and biennium to date, never by fiscal year.
+- The only fiscal-year figures in these books are assumptions behind the totals (oil price and production for FY 2026 and FY 2027, per-student payment rates, monthly inmate projections), not appropriations or revenue.
+
+Vetoes (the lead's clarification): the Legislative Council's 2025-27 State Budget Actions report (July 2025) describes the Governor's line-item and section vetoes (for example the $150,000 Native American homelessness liaison grant), and OMB's appropriation book notes the same veto; whether its totals are net of them was not settled, since no cycle could be built.
+
+Fetch route: curl from the workspace with the honest User-Agent. robots.txt on www.omb.nd.gov and ndlegis.gov is Drupal's default (no crawl delay, no file-type rules, `/search/` and admin paths disallowed); no disallowed path was requested. No bot block was met, and nothing used Chrome.
+
+Asked, a ruling only: should a state whose sources print only biennial figures be recorded as biennium-only cycles (the `biennium` table with no fiscal-year snapshots, which the schema now refuses because `snapshots` needs at least one entry), or stay out? Until then North Dakota stays out.
