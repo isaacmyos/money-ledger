@@ -2,16 +2,25 @@
 // year (data/places/<placeId>.json). The two never match: a budget book counts appropriations,
 // including transfers between funds, internal service funds and utilities, while Census counts
 // spending after the year, on its general basis, without transfers. The comparison is kept as a
-// sense check of scale, with the place's own list of differences; it never blocks a place.
+// sense check of scale, with the place's own list of differences; it never blocks a place. A
+// biennium-only cycle has no fiscal-year figure, so it is never compared; a place whose every cycle
+// is biennium-only records why the cross-check is unavailable.
 import { existsSync, readFileSync } from "node:fs";
 import type {
   BudgetCensusComparison,
   BudgetCensusCrosscheck,
   BudgetCycleFile,
 } from "../../../schema/budgets.ts";
-import { BUDGETS_SCHEMA_VERSION } from "../../../schema/budgets.ts";
+import { BUDGETS_SCHEMA_VERSION, isBienniumOnly } from "../../../schema/budgets.ts";
 import { validatePlaceFile } from "../../../schema/validate.ts";
 import type { PlaceBudgetSpec } from "./place.ts";
+
+/**
+ * Why a place whose every cycle is biennium-only has no comparison: Census reports one fiscal
+ * year, the state prints only two-year figures, and a two-year figure is never halved.
+ */
+export const BIENNIUM_ONLY_UNAVAILABLE =
+  "This state budgets for two years at a time and prints no single-year figure, while Census reports one fiscal year at a time; a two-year total is never halved or split, so there is no budget figure to set beside Census's.";
 
 const CENSUS_BASIS =
   "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted";
@@ -28,6 +37,10 @@ export function censusCrosscheck(
   for (const want of spec.census.comparisons) {
     if (!place) throw new Error(`No Census place file at ${placePath}`);
     const cycle = cycles.find((c) => c.cycle === want.cycle);
+    if (cycle !== undefined && isBienniumOnly(cycle))
+      throw new Error(
+        `Census comparison: ${want.cycle} is biennium-only; Census is per fiscal year and a two-year figure is never compared with it`,
+      );
     const snapshot = cycle?.snapshots.find((s) => s.id === want.snapshot);
     if (!snapshot || snapshot.stage !== "adopted")
       throw new Error(`Census comparison: no adopted snapshot ${want.cycle}/${want.snapshot}`);
@@ -56,10 +69,17 @@ export function censusCrosscheck(
       differences: want.differences,
     });
   }
+  // Every cycle biennium-only: the cross-check is skipped, with the place's reason or the general one.
+  const twoYearOnly = cycles.length > 0 && cycles.every(isBienniumOnly);
   return {
     schemaVersion: BUDGETS_SCHEMA_VERSION,
     placeId: spec.placeId,
     comparisons,
-    unavailable: comparisons.length === 0 ? spec.census.unavailable : null,
+    unavailable:
+      comparisons.length > 0
+        ? null
+        : twoYearOnly
+          ? (spec.census.unavailable ?? BIENNIUM_ONLY_UNAVAILABLE)
+          : spec.census.unavailable,
   };
 }

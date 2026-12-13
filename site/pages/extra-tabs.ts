@@ -9,6 +9,9 @@
 // individual is ever named (checkbook payees are organizations, people are one total).
 import {
   BUDGET_STAGES,
+  isBienniumOnly,
+  type BudgetBiennium,
+  type BudgetBienniumSnapshot,
   type BudgetCycleFile,
   type BudgetReceipt,
   type BudgetSnapshot,
@@ -46,6 +49,7 @@ import {
   stack,
   type BarRow,
   type GapItem,
+  type Kpi,
 } from "../ui/components/kit.ts";
 import { sortTable } from "../ui/components/sort-table.ts";
 import { trendChart } from "../ui/components/trend-chart.ts";
@@ -571,11 +575,14 @@ const SCOPE_WORDS = {
   non_general_fund: "other funds",
 } as const;
 
-function totalOf(s: BudgetSnapshot, measure: string, scope: string) {
+/** A year's snapshot or a biennium's: what the totals and tables are read from. */
+type AnySnapshot = Pick<BudgetSnapshot, "totals" | "tables">;
+
+function totalOf(s: AnySnapshot, measure: string, scope: string) {
   return s.totals.find((t) => t.measure === measure && t.scope === scope);
 }
 
-function tableOf(s: BudgetSnapshot, measure: string, dimension: string): BudgetTable | undefined {
+function tableOf(s: AnySnapshot, measure: string, dimension: string): BudgetTable | undefined {
   return (
     s.tables.find(
       (t) => t.measure === measure && t.scope === "all_funds" && t.dimension === dimension,
@@ -601,10 +608,33 @@ function budgetYear(cycle: BudgetCycleFile): number {
   return Math.min(...(main.length > 0 ? main : cycle.snapshots).map((s) => s.fiscalYear));
 }
 
+/** The timeline, with each step's quote on its receipt. */
+function budgetTimeline(data: SiteData, cycle: BudgetCycleFile): string {
+  return cycle.events.length === 0
+    ? ""
+    : card({
+        id: "timeline",
+        title: "Timeline",
+        cap: "Each step as the government's own documents date it. Held means the source says it happened; scheduled means it was announced ahead.",
+        body: `<ol class="tl">${[...cycle.events]
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .map((e) => {
+            const when =
+              e.date.length === 7
+                ? `${MONTHS[Number(e.date.slice(5)) - 1]} ${e.date.slice(0, 4)}`
+                : date(e.date);
+            const rec = budgetRows(data, cycle, { ...e.receipt });
+            return `<li class="tl-step tl-step--${e.status}"><span class="tl-date">${esc(when)}</span><span class="tl-label">${esc(e.label)}</span><span class="badge ${e.status === "held" ? "badge--included" : ""}">${e.status === "held" ? "Held" : "Scheduled"}</span>${rec === undefined ? "" : figure({ display: { kind: "value", text: "Source", exact: `“${e.receipt.quote}”`, spoken: "source" }, label: e.label, size: "small", receipt: rec })}</li>`;
+          })
+          .join("")}</ol>`,
+      });
+}
+
 export function budgetTab(c: Context): string {
   const cycles = extras(c.data, c.file).budgets;
   const cycle = cycles.at(-1);
   if (cycle === undefined) return "";
+  if (isBienniumOnly(cycle)) return bienniumBudgetTab(c, cycles, cycle);
   const data = c.data;
   const fy = budgetYear(cycle);
   const snaps = cycle.snapshots
@@ -657,26 +687,7 @@ export function budgetTab(c: Context): string {
     tile("Positions", lead, "positions", "all_funds"),
   ]);
 
-  // The timeline, with each step's quote on its receipt.
-  const timeline =
-    cycle.events.length === 0
-      ? ""
-      : card({
-          id: "timeline",
-          title: "Timeline",
-          cap: "Each step as the government's own documents date it. Held means the source says it happened; scheduled means it was announced ahead.",
-          body: `<ol class="tl">${[...cycle.events]
-            .sort((a, b) => a.date.localeCompare(b.date))
-            .map((e) => {
-              const when =
-                e.date.length === 7
-                  ? `${MONTHS[Number(e.date.slice(5)) - 1]} ${e.date.slice(0, 4)}`
-                  : date(e.date);
-              const rec = budgetRows(data, cycle, { ...e.receipt });
-              return `<li class="tl-step tl-step--${e.status}"><span class="tl-date">${esc(when)}</span><span class="tl-label">${esc(e.label)}</span><span class="badge ${e.status === "held" ? "badge--included" : ""}">${e.status === "held" ? "Held" : "Scheduled"}</span>${rec === undefined ? "" : figure({ display: { kind: "value", text: "Source", exact: `“${e.receipt.quote}”`, spoken: "source" }, label: e.label, size: "small", receipt: rec })}</li>`;
-            })
-            .join("")}</ol>`,
-        });
+  const timeline = budgetTimeline(data, cycle);
 
   // Proposed versus adopted: every total the book prints, side by side, on the same basis only.
   const rowsPV = (["spending", "revenue", "positions"] as const).flatMap((m) =>
@@ -818,6 +829,215 @@ export function budgetTab(c: Context): string {
     plan,
     books(cycle),
   )}`;
+}
+
+/** A biennium's label as the page writes it: "2026-28" is "2026–28". */
+const bienniumWords = (label: string): string => label.replace("-", "–");
+
+/**
+ * The Budget tab of a cycle with no fiscal-year figures: the state budgets for two years at a time
+ * and prints no single-year figure (Wyoming, North Dakota, Oregon). Every amount is the biennium's
+ * two-year total, labeled so wherever it appears; none is split, halved or shown as a year's.
+ */
+function bienniumBudgetTab(
+  c: Context,
+  cycles: readonly BudgetCycleFile[],
+  cycle: BudgetCycleFile & { biennium: BudgetBiennium },
+): string {
+  const data = c.data;
+  const b = cycle.biennium;
+  const span = `${bienniumWords(b.label)} biennium`;
+  const twoYear = `${span}, two-year total`;
+  const snaps = [...b.snapshots].sort(
+    (x, y) => BUDGET_STAGES.indexOf(x.stage) - BUDGET_STAGES.indexOf(y.stage),
+  );
+  const adopted = snaps.find((s) => s.stage === "adopted");
+  const proposed = [...snaps].reverse().find((s) => s.stage === "proposed");
+  const lead = adopted ?? proposed ?? snaps[0];
+  if (lead === undefined) return "";
+  const both = adopted !== undefined && proposed !== undefined;
+  const isCity = c.file.place.kind === "city";
+  const who = isCity ? capitalize(`the ${c.govNoun}`) : c.name;
+  const vote = cycle.events.find((e) => e.kind === "adopted" && e.status === "scheduled");
+
+  // The two-year totals: spending at each stage, all funds and the general fund, where printed.
+  const tiles: Kpi[] = (["all_funds", "general_fund"] as const).flatMap((scope) =>
+    (["proposed", "adopted"] as const).flatMap((stage): Kpi[] => {
+      const s = stage === "adopted" ? adopted : proposed;
+      const t = s === undefined ? undefined : totalOf(s, "spending", scope);
+      if (s === undefined || t === undefined) return [];
+      const label = `${capitalize(stage)}, ${SCOPE_WORDS[scope]}`;
+      return [
+        {
+          display: amountDisplay("spending", t.value.amount),
+          label,
+          exactLabel: `${label}, ${twoYear}`,
+          receipt: budgetRows(data, cycle, t.value.receipt),
+          sub: esc(capitalize(twoYear)),
+          accent: s === lead && scope === "all_funds",
+        },
+      ];
+    }),
+  );
+  if (adopted === undefined)
+    tiles.push({
+      display: { kind: "not_reported" } as Display,
+      label: "Adopted",
+      exactLabel: `Adopted, ${twoYear}`,
+      receipt: undefined,
+      sub: `Not adopted yet${vote === undefined ? "" : `: ${esc(vote.label.toLowerCase())} scheduled for ${esc(date(vote.date))}`}`,
+      accent: false,
+      pending: "Not yet",
+    });
+  const kpiRow = kpis(`Budget, ${span}, two-year totals`, tiles);
+
+  const twoYears = note(
+    `<p>${esc(who)} budgets for two years at a time: its budget appropriates for the ${esc(span)} as a whole and prints no single-year figure. Every amount on this page is a two-year total for the ${esc(span)}; none is split, halved or shown as one year's.</p>`,
+    "Two-year totals only",
+  );
+
+  // Proposed versus adopted: every two-year total the books print, side by side, on the same basis only.
+  const rowsPV = (["spending", "revenue"] as const).flatMap((m) =>
+    (["all_funds", "general_fund", "non_general_fund"] as const).flatMap((sc) => {
+      const cells = snaps.map((s) => totalOf(s, m, sc));
+      if (cells.every((t) => t === undefined)) return [];
+      const a = adopted === undefined ? undefined : totalOf(adopted, m, sc);
+      const p = proposed === undefined ? undefined : totalOf(proposed, m, sc);
+      const diff =
+        a !== undefined && p !== undefined && a.basisKey === p.basisKey
+          ? a.value.amount - p.value.amount
+          : null;
+      return [
+        `<tr><th scope="row">${esc(MEASURE_WORDS[m])}, ${esc(SCOPE_WORDS[sc])}</th>${cells
+          .map((t) =>
+            t === undefined
+              ? `<td class="st-num"><span class="muted">Not printed</span></td>`
+              : `<td class="st-num">${tappable(amountDisplay(m, t.value.amount), `${MEASURE_WORDS[m]}, ${SCOPE_WORDS[sc]}, ${twoYear}`, budgetRows(data, cycle, t.value.receipt))}</td>`,
+          )
+          .join(
+            "",
+          )}${both ? `<td class="st-num">${diff === null ? `<span class="muted">—</span>` : esc(`${diff >= 0 ? "+" : "−"}${money(Math.abs(diff))}`)}</td>` : ""}</tr>`,
+      ];
+    }),
+  );
+  const versus = card({
+    id: "proposed-adopted",
+    title: adopted === undefined ? "Proposed" : "Proposed versus adopted",
+    cap: `The ${esc(span)}: two-year totals, as each version of the budget prints them. A difference is shown only between figures on the same basis.${adopted === undefined ? " The adopted budget isn't recorded yet." : ""}`,
+    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="Proposed and adopted two-year totals"><table class="st-table"><caption class="sr">Proposed and adopted two-year totals, ${esc(span)}</caption><thead><tr><th scope="col">Two-year total</th>${snaps.map((s) => `<th scope="col" class="st-num">${esc(s.stageLabel)}</th>`).join("")}${both ? `<th scope="col" class="st-num">Adopted minus proposed</th>` : ""}</tr></thead><tbody>${rowsPV.join("")}</tbody></table></div>`,
+  });
+
+  // Each table of the leading version (by agency, by fund, by source), with the proposal beside.
+  const DIMENSION_TITLES: Record<BudgetTable["dimension"], string> = {
+    department: isCity ? "Departments" : "Agencies",
+    fund: "By fund",
+    source: "Revenue",
+    category: "By category",
+  };
+  const breakdowns = lead.tables
+    .filter((t) => t.measure === "spending" || t.measure === "revenue")
+    .map((t) => {
+      const other =
+        lead === adopted && proposed !== undefined
+          ? proposed.tables.find(
+              (x) =>
+                x.measure === t.measure && x.dimension === t.dimension && x.basisKey === t.basisKey,
+            )
+          : undefined;
+      const lines = [...t.lines].sort((x, y) => y.amount - x.amount);
+      const max = Math.max(0, ...lines.map((l) => l.amount));
+      const rows: BarRow[] = lines.map((l) => {
+        const p = other?.lines.find((x) => x.key === l.key);
+        const d = p === undefined ? null : l.amount - p.amount;
+        return {
+          name: esc(l.name),
+          small: `${esc(percent(t.total.amount > 0 ? l.amount / t.total.amount : 0))} of the total${d === null || d === 0 ? "" : ` · ${d > 0 ? "+" : "−"}${esc(money(Math.abs(d)))} from the proposal`}${l.original !== l.name && l.original.toLowerCase() !== l.name.toLowerCase() ? ` · printed as “${esc(l.original)}”` : ""}`,
+          display: show(v(l.amount)),
+          exactLabel: `${l.name}, ${lead.stageLabel}, ${twoYear}`,
+          receipt: budgetRows(data, cycle, l.receipt),
+          bar: max > 0 && l.amount > 0 ? l.amount / max : null,
+          quiet: l.amount < 0,
+        };
+      });
+      const title =
+        t.measure === "revenue" && t.dimension !== "source"
+          ? `Revenue, ${DIMENSION_TITLES[t.dimension].toLowerCase()}`
+          : DIMENSION_TITLES[t.dimension];
+      return card({
+        id: `budget-${t.measure}-${t.dimension}`,
+        title,
+        cap: `${esc(t.title)}, ${esc(lead.stageLabel)}, ${esc(twoYear)}: ${esc(money(t.total.amount))} (${esc(SCOPE_WORDS[t.scope])}).`,
+        body: barRows(rows, undefined, {
+          rows: 12,
+          noun: t.dimension === "source" ? "sources" : t.dimension === "fund" ? "funds" : "rows",
+        }),
+      });
+    });
+
+  // Every biennium on file: the two-year spending each book prints, all funds where it does.
+  const onFile = cycles.filter(isBienniumOnly);
+  const history =
+    onFile.length < 2
+      ? ""
+      : (() => {
+          const rows = [...onFile].reverse().map((cy) => {
+            const cell = (stage: "proposed" | "adopted") => {
+              const s = [...cy.biennium.snapshots].reverse().find((x) => x.stage === stage);
+              const all = s === undefined ? undefined : totalOf(s, "spending", "all_funds");
+              const t =
+                all ?? (s === undefined ? undefined : totalOf(s, "spending", "general_fund"));
+              return s === undefined || t === undefined
+                ? `<span class="muted">Not recorded</span>`
+                : `${tappable(show(v(t.value.amount)), `Spending, ${all === undefined ? "general fund" : "all funds"}, ${s.stageLabel}, ${bienniumWords(cy.biennium.label)} biennium, two-year total`, budgetRows(data, cy, t.value.receipt))}${all === undefined ? `<span class="st-sub">general fund</span>` : ""}`;
+            };
+            return `<tr><th scope="row">${esc(bienniumWords(cy.biennium.label))} biennium</th><td class="st-num">${cell("proposed")}</td><td class="st-num">${cell("adopted")}</td></tr>`;
+          });
+          return card({
+            id: "history",
+            title: "Every biennium on file",
+            cap: "Two-year spending totals as each book prints them: all funds where the book prints them, otherwise the general fund, as marked. None is split into years.",
+            body: `<div class="st-wrap" tabindex="0" role="region" aria-label="Budgets by biennium"><table class="st-table"><caption class="sr">Budgets by biennium, two-year totals</caption><thead><tr><th scope="col">Biennium</th><th scope="col" class="st-num">Proposed</th><th scope="col" class="st-num">Adopted</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`,
+          });
+        })();
+
+  // Notes: the cycle's, then each version's (a note every version carries is said once).
+  const stageNotes = (s: BudgetBienniumSnapshot) =>
+    s.notes.filter((n) => !snaps.every((o) => o.notes.includes(n)));
+  const shared = lead.notes.filter((n) => snaps.every((o) => o.notes.includes(n)));
+  const noteItems = [
+    ...cycle.notes,
+    ...shared,
+    ...snaps.flatMap((s) =>
+      stageNotes(s).map(
+        // "Proposed: the General Fund only", keeping an acronym's capitals ("LSO's ...").
+        (n) =>
+          `${capitalize(s.stage)}: ${/^[A-Z][a-z]/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n}`,
+      ),
+    ),
+  ];
+  const notes =
+    noteItems.length === 0
+      ? ""
+      : card({
+          id: "budget-notes",
+          title: "About these figures",
+          body: `<ul class="notes">${noteItems.map((n) => `<li>${noteHtml(n)}</li>`).join("")}</ul>`,
+        });
+
+  const cross = extras(c.data, c.file).crosscheck;
+  const plan = foldedNote({
+    title: "Budgets and the Census figures",
+    summary:
+      "<p>A budget is a plan, set before the years it covers; Census counts what was spent, one fiscal year at a time. The two are never added or divided on this site, and their totals differ by design.</p>",
+    more: "Why there is no comparison",
+    details: `<p>${esc(cross?.unavailable ?? "Census reports one fiscal year at a time, and a two-year total is never halved or split, so there is no budget figure to set beside Census's.")}</p>`,
+  });
+
+  return `${pageHead({
+    above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>${esc(cycle.cycleLabel)}</span></p>`,
+    title: "Budget",
+    sub: `What ${esc(isCity ? `the ${c.govNoun}` : `${c.name}'s state government`)} proposed and adopted for the ${esc(span)}, read from its own budget books. ${esc(who)} budgets for two years at a time and prints no single-year figure, so every amount here is a two-year total.`,
+  })}${stack(kpiRow, twoYears, budgetTimeline(data, cycle), versus, ...breakdowns, history, notes, plan, books(cycle))}`;
 }
 
 /**
@@ -1296,7 +1516,9 @@ export function extraLinkCards(
       }),
     );
   const cycle = x.budgets.at(-1);
-  if (cycle !== undefined) {
+  // A biennium-only cycle has no fiscal-year figure for this card: it is left out (the Budget tab
+  // and the Overview's notes still link to the two-year totals).
+  if (cycle !== undefined && !isBienniumOnly(cycle)) {
     const fy = budgetYear(cycle);
     const snaps = cycle.snapshots.filter((s) => s.fiscalYear === fy);
     const adopted = snaps.find((s) => s.stage === "adopted");

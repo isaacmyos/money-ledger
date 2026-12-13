@@ -2,6 +2,8 @@
 // LSO's bill summary with the Governor's vetoes shown in place, the Fiscal Profile's columns and
 // the bill digest. No raw files needed.
 import { describe, expect, it } from "vitest";
+import { aliasStage, STAGE_ALIASES } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { ALIASES } from "../../pipeline/budgets/wy/aliases.ts";
 import {
   digestAction,
   readFundSummary,
@@ -120,5 +122,38 @@ describe("Wyoming bill digest", () => {
       quote: "3/6/2026 Governor Signed and Line Item Vetoed",
     });
     expect(digestAction(text, /^H 3rd Reading/)).toBeNull();
+  });
+});
+
+describe("Wyoming's approved \"Gov's Rec\" alias (proposed)", () => {
+  it("reads the Fiscal Profile's Governor's recommendation columns as proposed", () => {
+    expect(ALIASES).toHaveLength(1);
+    expect(ALIASES[0]?.stage).toBe("proposed");
+    expect(ALIASES[0]?.approved).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(STAGE_ALIASES).toContain(ALIASES[0]);
+    for (const header of [
+      "BY 27-28 Gov's Rec Oct. CREG Status",
+      "BY 25-26 Gov.'s Rec. Oct. CREG Status",
+      "BY 23-24 Gov.'s Rec. Oct. CREG Status",
+    ])
+      expect(aliasStage(header), header).toBe("proposed");
+  });
+
+  it("matches no adopted column, nor the January rebalancing or the session status", () => {
+    const pattern = ALIASES[0]?.pattern ?? /$^/;
+    for (const header of [
+      // The adopted columns: LSO's bill summary headings, as 56.ts records them.
+      "This act contains the following appropriations, including appropriations contingent upon the enactment of other legislation",
+      "This bill contains the following appropriations",
+      // The enacted budget in LSO's later profiles, and the columns beside the recommendation.
+      "BY 27-28 2026 Session Status",
+      "BY 27-28 Gov's Rec Jan. CREG Status",
+      "BY 25-26 Gov.'s Rec. Jan. CREG Status",
+      "BY 25-26 Oct. CREG Status",
+      // Only the whole header.
+      "Total BY 27-28 Gov's Rec Oct. CREG Status",
+    ])
+      expect(pattern.test(header), header).toBe(false);
+    expect(aliasStage("This bill contains the following appropriations")).toBeNull();
   });
 });

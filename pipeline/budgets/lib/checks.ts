@@ -2,6 +2,7 @@
 // problem blocks the place: the pipeline stops with the list, and the tests run the same checks
 // on the committed files. docs/budgets-method.md lists them in plain English.
 import {
+  isBienniumOnly,
   isPositionsMeasure,
   snapshotReceipts,
   type BudgetBienniumSnapshot,
@@ -172,14 +173,21 @@ function stageLabels(file: CycleInput, s: SnapshotLike): CheckOutcome {
 function distinctStages(file: CycleInput): CheckOutcome {
   const problems: string[] = [];
   const key = (r: BudgetReceipt) => `${r.doc}|${r.page}|${r.table}|${r.row}|${r.column}`;
+  const compare = (p: SnapshotLike, a: SnapshotLike) => {
+    for (const pt of p.totals)
+      for (const at of a.totals)
+        if (!pt.value.receipt.derived && key(pt.value.receipt) === key(at.value.receipt))
+          problems.push(`${p.id} and ${a.id} cite the same printed figure`);
+  };
   for (const p of file.snapshots.filter((s) => s.stage === "proposed"))
     for (const a of file.snapshots.filter(
       (s) => s.stage === "adopted" && s.fiscalYear === p.fiscalYear,
     ))
-      for (const pt of p.totals)
-        for (const at of a.totals)
-          if (!pt.value.receipt.derived && key(pt.value.receipt) === key(at.value.receipt))
-            problems.push(`${p.id} and ${a.id} cite the same printed figure`);
+      compare(p, a);
+  // The biennium's two-year figures: its proposal and its adoption are as distinct as a year's.
+  const two = file.biennium?.snapshots ?? [];
+  for (const p of two.filter((s) => s.stage === "proposed"))
+    for (const a of two.filter((s) => s.stage === "adopted")) compare(p, a);
   return {
     id: "proposed-adopted-distinct",
     description: "No printed figure is used as both a proposed and an adopted figure",
@@ -278,9 +286,35 @@ function bienniumCoversYears(file: CycleInput, b: BudgetBienniumSnapshot): Check
   ];
 }
 
+/**
+ * A cycle with no fiscal-year snapshots (Wyoming, North Dakota, Oregon budget only for the
+ * biennium): it must be biennial, and every one of its biennium's snapshots must carry a spending
+ * total, so the cycle says what was proposed or adopted for the two years. Nothing is ever split
+ * into a fiscal year. Run on such cycles only, so the checks of every other cycle are unchanged.
+ */
+function bienniumOnly(file: CycleInput): CheckOutcome[] {
+  if (!isBienniumOnly(file)) return [];
+  const problems: string[] = [];
+  if (file.cadence !== "biennial")
+    problems.push(`${file.cycle}: a cycle with no fiscal-year snapshots must be biennial`);
+  const snapshots = file.biennium.snapshots;
+  if (snapshots.length === 0)
+    problems.push(`${file.cycle}: no fiscal-year snapshots and no biennium snapshots`);
+  for (const b of snapshots)
+    if (!b.totals.some((t) => t.measure === "spending"))
+      problems.push(`${b.id}: a biennium-only cycle's snapshot has no spending total`);
+  return [
+    {
+      id: "biennium-only",
+      description: `${file.cycle}: the state budgets for the ${file.biennium.label} biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year`,
+      problems,
+    },
+  ];
+}
+
 /** Every check for one cycle. A cycle may be written only when every outcome has no problems. */
 export function checkCycle(file: CycleInput): CheckOutcome[] {
-  const out: CheckOutcome[] = [];
+  const out: CheckOutcome[] = [...bienniumOnly(file)];
   for (const s of [...file.snapshots, ...(file.biennium?.snapshots ?? [])]) {
     for (const t of s.tables) out.push(sumCheck(s, t), tableTotalCheck(s, t));
     out.push(...generalWithinAll(s), stageLabels(file, s), wholeDollars(s));

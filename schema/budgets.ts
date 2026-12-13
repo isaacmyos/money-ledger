@@ -1,5 +1,6 @@
 // Shape of the budget files in data/budgets/<placeId>/<cycle>.json: what a government proposed and
-// adopted for a fiscal year, read from its own budget book, with a receipt (book URL, sha256, page
+// adopted for a fiscal year (or, where a state budgets only for two years at a time, for the
+// biennium as a whole), read from its own budget book, with a receipt (book URL, sha256, page
 // and table) for every number. The pipeline (pipeline/budgets/) writes only files that validate here
 // and pass the arithmetic checks; docs/budgets-method.md explains the figures and
 // docs/budgets-adding-a-place.md is the recipe for adding a place.
@@ -244,6 +245,10 @@ export interface BudgetCycleFile {
   cadence: "annual" | "biennial";
   documents: BudgetDocument[];
   events: BudgetEvent[];
+  /**
+   * The fiscal years' figures: at least one, except in a biennium-only cycle (a biennial cycle
+   * whose `biennium` has a spending total and whose state prints no fiscal-year figure).
+   */
   snapshots: BudgetSnapshot[];
   /** Two-year figures of a biennial cycle, where the book appropriates for the biennium as a whole. */
   biennium?: BudgetBiennium;
@@ -391,6 +396,32 @@ const biennium = z.strictObject({
   snapshots: z.array(bienniumSnapshot).min(1),
 });
 
+/**
+ * Whether a cycle may have no fiscal-year snapshots: only a biennial cycle whose `biennium` table
+ * has at least one stage with a spending total. Such a state appropriates for the two years as a
+ * whole and prints no fiscal-year figure (Wyoming, North Dakota, Oregon); its figures are never
+ * halved or assigned to a year.
+ */
+function bienniumOnlyAllowed(file: {
+  cadence: string;
+  biennium?: { snapshots: { totals: { measure: string }[] }[] } | undefined;
+}): boolean {
+  return (
+    file.cadence === "biennial" &&
+    (file.biennium?.snapshots ?? []).some((s) => s.totals.some((t) => t.measure === "spending"))
+  );
+}
+
+/**
+ * A biennium-only cycle: no fiscal-year snapshots, every figure a two-year total in its `biennium`.
+ * Nothing on the site or in the checks may show or compare a fiscal-year figure for it.
+ */
+export function isBienniumOnly<T extends Pick<BudgetCycleFile, "snapshots" | "biennium">>(
+  file: T,
+): file is T & { biennium: BudgetBiennium } {
+  return file.snapshots.length === 0 && file.biennium !== undefined;
+}
+
 const cycleFile = z
   .strictObject({
     schemaVersion: z.literal(BUDGETS_SCHEMA_VERSION),
@@ -402,12 +433,21 @@ const cycleFile = z
     cadence: z.enum(["annual", "biennial"]),
     documents: z.array(document).min(1),
     events: z.array(event),
-    snapshots: z.array(snapshot).min(1),
+    // At least one fiscal-year snapshot, except in a biennium-only cycle (see isBienniumOnly and
+    // the refinement below).
+    snapshots: z.array(snapshot),
     biennium: biennium.optional(),
     checks: z.array(check).min(1),
     notes: z.array(z.string().min(1)),
   })
   .superRefine((file, ctx) => {
+    if (file.snapshots.length === 0 && !bienniumOnlyAllowed(file))
+      ctx.addIssue({
+        code: "custom",
+        path: ["snapshots"],
+        message:
+          "snapshots: a cycle needs at least one fiscal-year snapshot; only a biennial cycle whose biennium table has a spending total may have none",
+      });
     const docs = new Set(file.documents.map((d) => d.id));
     const unknown = (where: string, doc: string) =>
       ctx.addIssue({ code: "custom", message: `${where}: unknown document "${doc}"` });

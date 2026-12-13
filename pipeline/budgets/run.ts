@@ -39,7 +39,7 @@ async function runPlace(spec: PlaceBudgetSpec, offline: boolean, today: string):
   const files = assembleCycles(spec, docs, ctx, plumber);
   for (const file of files)
     log(
-      `  ${file.cycle}: ${file.snapshots.length} snapshot(s), ${file.checks.length} checks passed`,
+      `  ${file.cycle}: ${file.snapshots.length} snapshot(s)${file.biennium ? `, ${file.biennium.snapshots.length} two-year snapshot(s)` : ""}, ${file.checks.length} checks passed`,
     );
 
   const outDir = join(ROOT, "data", "budgets", spec.placeId);

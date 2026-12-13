@@ -4,6 +4,7 @@
 // carry a publisher's license, and make the Overview's cards and notes follow the data.
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { isBienniumOnly } from "../../schema/budgets.ts";
 import { INDIVIDUALS_LABEL } from "../../schema/checkbook.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { loadSiteData } from "../../site/load.ts";
@@ -152,6 +153,45 @@ describe("Budget", () => {
   });
 });
 
+describe("Budget, biennium-only (Wyoming, North Dakota, Oregon)", () => {
+  it("shows two-year totals labeled as such, says why, and never a fiscal-year figure", () => {
+    let seen = 0;
+    for (const f of places()) {
+      const cycle = extras(data, f).budgets.at(-1);
+      if (cycle === undefined || !isBienniumOnly(cycle)) continue;
+      seen++;
+      const raw = pages.get(`${f.place.slug}/budget`) ?? "";
+      const html = text(raw);
+      const span = `${cycle.biennium.label.replace("-", "–")} biennium`;
+      expect(html, f.place.slug).toContain(text(cycle.cycleLabel));
+      expect(html, f.place.slug).toContain(
+        "budgets for two years at a time and prints no single-year figure",
+      );
+      expect(raw, f.place.slug).toContain(`aria-label="Budget, ${span}, two-year totals"`);
+      // Every tile says it is a two-year total.
+      const subs = [...raw.matchAll(/<p class="kpi-sub">([^<]*)<\/p>/g)].map((m) => m[1]);
+      expect(subs.length, f.place.slug).toBeGreaterThan(0);
+      for (const sub of subs)
+        expect(sub).toBe(`${span}, two-year total`.replace(/^\w/, (m) => m.toUpperCase()));
+      // No figure is labeled with one fiscal year, and nothing is per year.
+      expect(raw, f.place.slug).not.toMatch(
+        /(Spending|Revenue|Adopted|Proposed)[^"<]*, fiscal \d{4}/,
+      );
+      expect(html, f.place.slug).not.toMatch(/per year|a year\b|annual(ly)? (total|figure)/i);
+      // The two-year spending totals the data holds are on the page, as printed.
+      for (const s of cycle.biennium.snapshots)
+        for (const t of s.totals.filter((x) => x.measure === "spending"))
+          expect(raw, `${f.place.slug} ${s.id}`).toContain(money(t.value.amount));
+      expect(html).toContain("A budget is a plan");
+      expect(html).toContain("never added or divided");
+      expect(html).toContain("Timeline");
+      expect(html).toContain("The books");
+    }
+    // Wyoming at least.
+    expect(seen).toBeGreaterThanOrEqual(1);
+  });
+});
+
 describe("the Overview follows the data (lead's note)", () => {
   it("drops 'Who was paid' and links Agencies & payees where there is a checkbook", () => {
     for (const f of places()) {
@@ -161,10 +201,17 @@ describe("the Overview follows the data (lead's note)", () => {
         expect(text(html), f.place.slug).not.toContain("Who was paid: Census counts spending");
         expect(html, f.place.slug).toContain(`href="/${f.place.slug}/agencies/"`);
       } else expect(text(html), f.place.slug).toContain("Who was paid: Census counts spending");
-      if (x.budgets.length > 0)
+      const latest = x.budgets.at(-1);
+      if (latest !== undefined && !isBienniumOnly(latest))
         expect(html, f.place.slug).toMatch(
           /class="eyebrow">[^<]*<span class="dot"[^>]*><\/span>Budget|<\/span>Budget</,
         );
+      // A biennium-only budget has no fiscal-year figure for the card: no card, and the note
+      // still links the two-year budget.
+      if (latest !== undefined && isBienniumOnly(latest)) {
+        expect(html, f.place.slug).not.toMatch(/<\/span>Budget<\/span><b>/);
+        expect(text(html), f.place.slug).toContain("the latest two-year budget is on Budget");
+      }
     }
   });
 });

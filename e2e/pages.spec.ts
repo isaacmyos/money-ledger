@@ -19,6 +19,8 @@ const PAGES = {
   "minnesota workforce": "/mn/workforce/",
   "minnesota pensions and debt": "/mn/debt/",
   "minneapolis budget": "/mn/minneapolis/budget/",
+  // A biennium-only budget: two-year totals, no fiscal-year figure.
+  "wyoming budget": "/wy/budget/",
   california: "/ca/",
   dc: "/dc/",
   federal: "/federal/",

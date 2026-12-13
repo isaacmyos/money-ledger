@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  isBienniumOnly,
   snapshotReceipts,
   validateBudgetCrosscheck,
   validateBudgetCycle,
@@ -111,14 +112,46 @@ describe("budget data", () => {
         }
       });
 
+      it("has fiscal-year snapshots, or is biennium-only under the rule, with no year figure made up", () => {
+        // A cycle with no fiscal-year snapshots is allowed only when it is biennial and every stage
+        // of its biennium has a spending total: the state prints no fiscal-year figure, and none is
+        // halved or assigned to a year. The check that says so is recorded with it.
+        for (const file of files) {
+          if (!isBienniumOnly(file)) {
+            expect(file.snapshots.length, file.cycle).toBeGreaterThan(0);
+            continue;
+          }
+          expect(file.cadence, file.cycle).toBe("biennial");
+          expect(file.biennium.snapshots.length, file.cycle).toBeGreaterThan(0);
+          for (const b of file.biennium.snapshots) {
+            expect(
+              b.totals.some((t) => t.measure === "spending"),
+              b.id,
+            ).toBe(true);
+            expect(Object.keys(b), b.id).not.toContain("fiscalYear");
+          }
+          expect(
+            file.checks.some((c) => c.id === "biennium-only"),
+            file.cycle,
+          ).toBe(true);
+        }
+      });
+
       it("compares with Census where it can, or says why not", () => {
         const check = validateBudgetCrosscheck(
           readJson(join(BUDGETS, placeId, "census-crosscheck.json")),
         );
         expect(check.comparisons.length > 0 || check.unavailable !== null).toBe(true);
+        // Census is per fiscal year: a place that budgets only for two-year bienniums is never
+        // compared, and says why.
+        if (files.every(isBienniumOnly)) {
+          expect(check.comparisons).toEqual([]);
+          expect(check.unavailable).not.toBeNull();
+        }
         const placePath = join(DATA, "places", `${placeId}.json`);
         for (const c of check.comparisons) {
           const file = files.find((f) => f.cycle === c.budget.cycle);
+          expect(file === undefined || isBienniumOnly(file), c.budget.cycle).toBe(false);
           const snapshot = file?.snapshots.find((s) => s.id === c.budget.snapshot);
           expect(snapshot?.stage).toBe("adopted");
           const total = snapshot?.totals.find(

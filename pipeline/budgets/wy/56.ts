@@ -35,12 +35,11 @@
 // first day).
 //
 // Not recorded, and why:
-// - Fiscal-year snapshots: there are no fiscal-year figures (see above). The schema requires at
-//   least one fiscal-year snapshot with a spending total, so the place waits for a ruling
-//   (docs/budgets-requests.md, Wyoming).
-// - The proposed snapshots wait for the stage alias asked for in docs/budgets-requests.md
-//   (`GOV_REC_ALIAS_APPROVED`): the profile's column header "Gov.'s Rec." names the Governor's
-//   recommendation in LSO's shorthand, which the general stage words do not read.
+// - Fiscal-year snapshots: there are no fiscal-year figures (see above). Each cycle is
+//   biennium-only (`snapshots` empty, every figure in `biennium`), which the schema allows for a
+//   biennial cycle whose biennium has a spending total; the Census cross-check is unavailable.
+// - (The proposed snapshots read the profile's "Gov.'s Rec." columns through the alias in
+//   wy/aliases.ts, approved by the lead: LSO's shorthand, which the general stage words do not read.)
 // - All-funds and agency figures for the proposal: the Governor's book is not readable (Google
 //   Drive), and LSO's Budget Bill Status Report (2026 only) prints agencies but no statewide total.
 // - The enacted budgeted revenue estimate: LSO's later Fiscal Profiles head the enacted budget's
@@ -54,8 +53,8 @@ import { lineOf, quotedEvent } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { digestAction, readFundSummary, readProfileFigure } from "./readers.ts";
 
-/** Set once the lead approves the alias for LSO's "Gov.'s Rec." columns (docs/budgets-requests.md). */
-export const GOV_REC_ALIAS_APPROVED = false;
+/** The lead approved the alias for LSO's "Gov.'s Rec." columns (wy/aliases.ts; docs/budgets-requests.md). */
+export const GOV_REC_ALIAS_APPROVED = true;
 
 const TERMS =
   "Public record of the State of Wyoming (Legislative Service Office); no license stated, reused as a public record with attribution";
@@ -436,7 +435,7 @@ function cycle(ctx: PlaceContext, s: Session): CycleDraft {
     snapshots: [],
     biennium: { label: label(s), snapshots },
     notes: [
-      "Wyoming appropriates for the biennium as a whole, not by fiscal year, so every figure here is a two-year figure (the biennium table); there are no fiscal-year snapshots.",
+      "Wyoming appropriates for the biennium as a whole, not by fiscal year, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
       "Proposed figures are the General Fund only (LSO's Fiscal Profile of the Governor's recommendation); adopted figures are the whole act by source of funds (LSO's bill summary). The two General Fund figures are on different bases (the profile's recommendation line leaves out transfers and other bills; the act's General Fund total is the act's own), so their difference is not the Legislature's change.",
       ...s.notes,
     ],

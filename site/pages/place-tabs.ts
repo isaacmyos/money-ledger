@@ -11,6 +11,7 @@ import type {
   Scope,
   SpendingFunction,
 } from "../../schema/types.ts";
+import { isBienniumOnly } from "../../schema/budgets.ts";
 import { splitTop, wholePercent, type Part, type Slice } from "../ui/categories.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
@@ -549,7 +550,7 @@ function cantShow(c: Context): string {
     `<li>Whether spending was proper. That's the auditors' job: see <a href="/${esc(findingsPath(c.file.place.slug))}/">Audits</a>.</li>`,
     x.budgets.length === 0
       ? "<li>This year: Census publishes about two years after a fiscal year ends.</li>"
-      : `<li>This year: Census publishes about two years after a fiscal year ends, so the plan for this year is on <a href="${tabHref(c, "budget")}">Budget</a>, from the government's own books.</li>`,
+      : `<li>This year: Census publishes about two years after a fiscal year ends, so the ${x.budgets.every(isBienniumOnly) ? "latest two-year budget" : "plan for this year"} is on <a href="${tabHref(c, "budget")}">Budget</a>, from the government's own books.</li>`,
     x.workforceFor(c.scope) === null
       ? ""
       : `<li>Who does the work: employees and their March pay are on <a href="${tabHref(c, "workforce")}">Workforce</a>, a different measure from spending.</li>`,
