@@ -71,6 +71,7 @@ import { VERMONT } from "../vt/50.ts";
 import { LAS_VEGAS } from "../lasvegas/3240000.ts";
 import { MAINE } from "../me/23.ts";
 import { PROVIDENCE } from "../providence/4459000.ts";
+import { SALT_LAKE_CITY } from "../saltlakecity/4967000.ts";
 import { SOUTH_DAKOTA } from "../sd/46.ts";
 import { MISSOURI } from "../mo/29.ts";
 import { WYOMING } from "../wy/56.ts";
@@ -150,6 +151,7 @@ export const PLACES: PlaceBudgetSpec[] = [
   LAS_VEGAS,
   MAINE,
   PROVIDENCE,
+  SALT_LAKE_CITY,
   SOUTH_DAKOTA,
   MISSOURI,
   WYOMING,
