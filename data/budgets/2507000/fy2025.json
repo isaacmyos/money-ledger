@@ -1,0 +1,1622 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2507000",
+  "placeName": "Boston",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (July 1, 2024 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2025-adopted-operating-budget",
+      "title": "City of Boston Fiscal Year 2025 Adopted Budget, Volume I: Operating Budget",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://content.boston.gov/sites/default/files/file/2024/10/2-Volume%201%20-%20Operating%20Budget.pdf",
+      "format": "pdf",
+      "sha256": "9f67ad59231c187ea8f5ef35d75db0f49f19ba49b07ba714953929b3fe4d858b",
+      "bytes": 513368,
+      "retrieved": "2026-12-12",
+      "pages": 42,
+      "sourceId": "budgets-2507000-fy2025-adopted-operating-budget"
+    },
+    {
+      "id": "fy2025-adopted-revenue-estimates",
+      "title": "City of Boston Fiscal Year 2025 Adopted Budget, Volume I: Revenue Estimates and Analysis",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://content.boston.gov/sites/default/files/file/2024/10/3-Volume%201%20-%20Revenue%20Estimates%20and%20Analysis.pdf",
+      "format": "pdf",
+      "sha256": "1e2e6fd7528eca2621ef02febdb8072e6bf0ff15b97038eb6195be04b6602e97",
+      "bytes": 278396,
+      "retrieved": "2026-12-12",
+      "pages": 16,
+      "sourceId": "budgets-2507000-fy2025-adopted-revenue-estimates"
+    },
+    {
+      "id": "fy2025-adopted-executive-summary",
+      "title": "City of Boston Fiscal Year 2025 Adopted Budget, Volume I: Executive Summary",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://content.boston.gov/sites/default/files/file/2024/10/1A-Volume%201%20-%20Executive%20Summary.pdf",
+      "format": "pdf",
+      "sha256": "91859bbbe0c659631bd8785ae1694f378543ffa1ae926f4874676c5512874436",
+      "bytes": 244197,
+      "retrieved": "2026-12-12",
+      "pages": 8,
+      "sourceId": "budgets-2507000-fy2025-adopted-executive-summary"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2024-04-10",
+      "label": "Mayor submits the FY 2025 operating budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-adopted-executive-summary",
+        "page": 2,
+        "pageLabel": "Executive Summary chapter, printed page 14",
+        "table": "New City Council Budget Approval Powers",
+        "row": null,
+        "column": null,
+        "quote": "weeks following the April 10, 2024."
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2024-06-05",
+      "label": "City Council adopts the FY 2025 budget with amendments",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-adopted-executive-summary",
+        "page": 2,
+        "pageLabel": "Executive Summary chapter, printed page 14",
+        "table": "New City Council Budget Approval Powers",
+        "row": null,
+        "column": null,
+        "quote": "June 5, 2024 - the City Council adopted"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2024-06-26",
+      "label": "City Council override votes on the Mayor's June 12 amendments; budget final ($3.8 million in changes within the Mayor's total)",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-adopted-executive-summary",
+        "page": 2,
+        "pageLabel": "Executive Summary chapter, printed page 14",
+        "table": "New City Council Budget Approval Powers",
+        "row": null,
+        "column": null,
+        "quote": "June 26, 2024 the City Council"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2024-07-01",
+      "label": "FY 2025 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2025-adopted-executive-summary",
+        "page": 2,
+        "pageLabel": "Executive Summary chapter, printed page 14",
+        "table": "New City Council Budget Approval Powers",
+        "row": null,
+        "column": null,
+        "quote": "July 1, 2024 - the FY25 annual"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "Fiscal Year 2025 Adopted Budget: FY25 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating-budget",
+          "basis": "The City's general fund operating budget: appropriations (City departments and central appropriations, the Boston Public Health Commission, the Boston Public Schools, the collective bargaining reserve and other post-employment benefits) plus fixed costs (pensions, debt service, charter school tuition and other state assessments, the MBTA assessment, the Suffolk County Sheriff and the reserve). The book says the City's entire operating budget is funded through the general fund; external (grant) funds and the capital budget are outside this figure.",
+          "value": {
+            "amount": 4636900000,
+            "receipt": {
+              "doc": "fy2025-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY25 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-departmental-appropriations",
+          "basis": "General fund appropriations by cabinet and department, as the book's department table prints them: City departments (with central appropriations such as health insurance, Medicare and the execution of courts listed as departments), the Boston Public Health Commission and the Boston Public Schools. The collective bargaining reserve, other post-employment benefits and the fixed costs (pensions, debt service, state assessments) are not in it, so its total is less than the operating budget.",
+          "value": {
+            "amount": 3400344464,
+            "receipt": {
+              "doc": "fy2025-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 31",
+              "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+              "row": "Grand Total",
+              "column": "FY25 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the general fund: recurring revenue (property tax net of the overlay reserve for abatements, excises, fines, payments in lieu of taxes, interest on investments, Chapter 121A payments, departmental revenue, licenses and permits, penalties and interest, available funds and state aid) plus non-recurring revenue (budgetary fund balance and, in FY 2022 and FY 2023, federal American Rescue Plan revenue replacement). An estimate, not actual collections.",
+          "value": {
+            "amount": 4636924670,
+            "receipt": {
+              "doc": "fy2025-adopted-revenue-estimates",
+              "page": 16,
+              "pageLabel": "Revenue Estimates and Analysis chapter, printed page 78",
+              "table": "Budgeted revenue estimate (Revenue Detail)",
+              "row": "GRAND TOTAL",
+              "column": "FY25 Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-operating-budget",
+          "precision": 100000,
+          "title": "Budget Summary (Table 1): Expenditures",
+          "total": {
+            "amount": 4636900000,
+            "receipt": {
+              "doc": "fy2025-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY25 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-appropriations",
+              "name": "City Appropriations",
+              "original": "City Appropriations (2)",
+              "amount": 1739100000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "City Appropriations (2)",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "boston-public-health-commission",
+              "name": "Boston Public Health Commission",
+              "original": "Boston Public Health Commission (2)",
+              "amount": 140100000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston Public Health Commission (2)",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "boston-school-department",
+              "name": "Boston School Department",
+              "original": "Boston School Department (2)",
+              "amount": 1526600000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston School Department (2)",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "reserve-for-collective-bargaining",
+              "name": "Reserve for Collective Bargaining",
+              "original": "Reserve for Collective Bargaining",
+              "amount": 96800000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Reserve for Collective Bargaining",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "other-post-employment-benefits",
+              "name": "Other Post-Employment Benefits",
+              "original": "Other Post-Employment Benefits",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other Post-Employment Benefits",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "pensions",
+              "name": "Pensions",
+              "original": "Pensions",
+              "amount": 422500000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Pensions",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 276400000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Debt Service",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "charter-school-tuition",
+              "name": "Charter School Tuition",
+              "original": "Charter School Tuition",
+              "amount": 287300000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Charter School Tuition",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "mbta",
+              "name": "Mbta",
+              "original": "MBTA",
+              "amount": 97300000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "MBTA",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "other-state-assessments",
+              "name": "Other State Assessments",
+              "original": "Other State Assessments",
+              "amount": 7500000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other State Assessments",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "suffolk-county-sheriff-dept",
+              "name": "Suffolk County Sheriff Dept",
+              "original": "Suffolk County Sheriff Dept",
+              "amount": 2900000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Suffolk County Sheriff Dept",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "reserve",
+              "name": "Reserve",
+              "original": "Reserve",
+              "amount": 400000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Reserve",
+                "column": "FY25 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-departmental-appropriations",
+          "precision": 1,
+          "title": "Table 5 - General Fund Appropriations by Cabinet & Department",
+          "total": {
+            "amount": 3400344464,
+            "receipt": {
+              "doc": "fy2025-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 31",
+              "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+              "row": "Grand Total",
+              "column": "FY25 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 6845470,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Mayor's Office",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "election-department",
+              "name": "Election Department",
+              "original": "Election Department",
+              "amount": 6436727,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Election Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "intergovernmental-relations",
+              "name": "Intergovernmental Relations",
+              "original": "Intergovernmental Relations",
+              "amount": 1311406,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Intergovernmental Relations",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 11149062,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Law Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-equity",
+              "name": "Office of Equity",
+              "original": "Office of Equity",
+              "amount": 3290579,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Equity",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-language-and-communications-access",
+              "name": "Office of Language and Communications Access",
+              "original": "Office of Language & Communications Access",
+              "amount": 2169498,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Language & Communications Access",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "human-rights-commission",
+              "name": "Human Rights Commission",
+              "original": "Human Right Commission",
+              "amount": 464879,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Human Right Commission",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-for-immigrant-advancement",
+              "name": "Office for Immigrant Advancement",
+              "original": "Office for Immigrant Advancement",
+              "amount": 3689550,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office for Immigrant Advancement",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "womens-advancement",
+              "name": "Women's Advancement",
+              "original": "Women's Advancement",
+              "amount": 742925,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Women's Advancement",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "black-male-advancement",
+              "name": "Black Male Advancement",
+              "original": "Black Male Advancement",
+              "amount": 2093249,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Black Male Advancement",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "fair-housing-and-equity",
+              "name": "Fair Housing and Equity",
+              "original": "Fair Housing & Equity",
+              "amount": 767000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Fair Housing & Equity",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "lgbtq-advancement",
+              "name": "LGBTQ+ Advancement",
+              "original": "LGBTQ+ Advancement",
+              "amount": 782203,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "LGBTQ+ Advancement",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "commission-for-persons-w-disabilities",
+              "name": "Commission For Persons W/Disabilities",
+              "original": "Commission For Persons W/Disabilities",
+              "amount": 893403,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Commission For Persons W/Disabilities",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-police-accountability-and-transparency",
+              "name": "Office of Police Accountability and Transparency",
+              "original": "Office of Police Accountability & Transparency",
+              "amount": 1481276,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Police Accountability & Transparency",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "property-management-department",
+              "name": "Property Management Department",
+              "original": "Property Management Department",
+              "amount": 28371215,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Property Management Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "public-facilities-department",
+              "name": "Public Facilities Department",
+              "original": "Public Facilities Department",
+              "amount": 10567250,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Public Facilities Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "inspectional-services-department",
+              "name": "Inspectional Services Department",
+              "original": "Inspectional Services Department",
+              "amount": 24052311,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Inspectional Services Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "neighborhood-services",
+              "name": "Neighborhood Services",
+              "original": "Neighborhood Services",
+              "amount": 5529847,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Neighborhood Services",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-arts-and-culture",
+              "name": "Office of Arts and Culture",
+              "original": "Office of Arts & Culture",
+              "amount": 4521712,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Arts & Culture",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-economic-opportunity-and-inclusion",
+              "name": "Office of Economic Opportunity and Inclusion",
+              "original": "Office of Economic Opportunity & Inclusion",
+              "amount": 7130212,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Economic Opportunity & Inclusion",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "consumer-affairs-and-licensing",
+              "name": "Consumer Affairs and Licensing",
+              "original": "Consumer Affairs & Licensing",
+              "amount": 2008827,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Consumer Affairs & Licensing",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "supplier-diversity",
+              "name": "Supplier Diversity",
+              "original": "Supplier Diversity",
+              "amount": 2336539,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Supplier Diversity",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-tourism",
+              "name": "Office of Tourism",
+              "original": "Office of Tourism",
+              "amount": 1879434,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Tourism",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "labor-compliance-and-worker-protections",
+              "name": "Labor Compliance and Worker Protections",
+              "original": "Labor Compliance and Worker Protections",
+              "amount": 1957657,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Labor Compliance and Worker Protections",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-workforce-development",
+              "name": "Office of Workforce Development",
+              "original": "Office of Workforce Development",
+              "amount": 7525543,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Workforce Development",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "youth-employment-and-opportunity",
+              "name": "Youth Employment and Opportunity",
+              "original": "Youth Employment and Opportunity",
+              "amount": 22630310,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Youth Employment and Opportunity",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "boston-public-schools",
+              "name": "Boston Public Schools",
+              "original": "Boston Public Schools",
+              "amount": 1526629446,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Public Schools",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "environment-department",
+              "name": "Environment Department",
+              "original": "Environment Department",
+              "amount": 5150484,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Environment Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department",
+              "name": "Parks and Recreation Department",
+              "original": "Parks & Recreation Department",
+              "amount": 35428610,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Parks & Recreation Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-historic-preservation",
+              "name": "Office of Historic Preservation",
+              "original": "Office of Historic Preservation",
+              "amount": 1538983,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Historic Preservation",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-food-justice",
+              "name": "Office of Food Justice",
+              "original": "Office of Food Justice",
+              "amount": 1396037,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Food Justice",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-finance",
+              "name": "Office of Finance",
+              "original": "Office of Finance",
+              "amount": 1613544,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Finance",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "assessing-department",
+              "name": "Assessing Department",
+              "original": "Assessing Department",
+              "amount": 8307668,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Assessing Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "auditing-department",
+              "name": "Auditing Department",
+              "original": "Auditing Department",
+              "amount": 3886273,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Auditing Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "budget-management",
+              "name": "Budget Management",
+              "original": "Budget Management",
+              "amount": 3622481,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Budget Management",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-participatory-budgeting",
+              "name": "Office of Participatory Budgeting",
+              "original": "Office of Participatory Budgeting",
+              "amount": 2132323,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Participatory Budgeting",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "execution-of-courts",
+              "name": "Execution of Courts",
+              "original": "Execution of Courts",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Execution of Courts",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "pensions-and-annuities",
+              "name": "Pensions and Annuities",
+              "original": "Pensions & Annuities",
+              "amount": 4005000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Pensions & Annuities",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "procurement",
+              "name": "Procurement",
+              "original": "Procurement",
+              "amount": 3564614,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Procurement",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "treasury-department",
+              "name": "Treasury Department",
+              "original": "Treasury Department",
+              "amount": 5759716,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Treasury Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-people-operations",
+              "name": "Office of People Operations",
+              "original": "Office of People Operations",
+              "amount": 1228000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of People Operations",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 234083420,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Health Insurance",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 8750820,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Human Resources",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "medicare",
+              "name": "Medicare",
+              "original": "Medicare",
+              "amount": 14603637,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Medicare",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-labor-relations",
+              "name": "Office of Labor Relations",
+              "original": "Office of Labor Relations",
+              "amount": 1971023,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Labor Relations",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "registry-division",
+              "name": "Registry Division",
+              "original": "Registry Division",
+              "amount": 1634812,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Registry Division",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "unemployment-compensation",
+              "name": "Unemployment Compensation",
+              "original": "Unemployment Compensation",
+              "amount": 350000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Unemployment Compensation",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "workers-compensation-fund",
+              "name": "Workers' Compensation Fund",
+              "original": "Workers' Compensation Fund",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Workers' Compensation Fund",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-human-services",
+              "name": "Office of Human Services",
+              "original": "Office of Human Services",
+              "amount": 10130356,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Human Services",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "boston-center-for-youth-and-families",
+              "name": "Boston Center for Youth and Families",
+              "original": "Boston Center for Youth & Families",
+              "amount": 30564545,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Center for Youth & Families",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "age-strong",
+              "name": "Age Strong",
+              "original": "Age Strong",
+              "amount": 8070604,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Age Strong",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "library-department",
+              "name": "Library Department",
+              "original": "Library Department",
+              "amount": 49096305,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Library Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "boston-vets",
+              "name": "Boston VETS",
+              "original": "Boston VETS",
+              "amount": 4835689,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Boston VETS",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "public-health-commission",
+              "name": "Public Health Commission",
+              "original": "Public Health Commission",
+              "amount": 140078762,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Public Health Commission",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "mayors-office-of-housing",
+              "name": "Mayor's Office of Housing",
+              "original": "Mayor's Office of Housing",
+              "amount": 55146041,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Mayor's Office of Housing",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation and Technology",
+              "amount": 53237727,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Department of Innovation and Technology",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 1672773,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Emergency Management",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 306569810,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Fire Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "Police Department",
+              "amount": 474307787,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Police Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "planning",
+              "name": "Planning",
+              "original": "Planning",
+              "amount": 32679279,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Planning",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "central-fleet-management",
+              "name": "Central Fleet Management",
+              "original": "Central Fleet Management",
+              "amount": 3345423,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Central Fleet Management",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "office-of-streets",
+              "name": "Office of Streets",
+              "original": "Office of Streets",
+              "amount": 4498737,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Streets",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "public-works-department",
+              "name": "Public Works Department",
+              "original": "Public Works Department",
+              "amount": 118181749,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Public Works Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "snow-and-winter-management",
+              "name": "Snow and Winter Management",
+              "original": "Snow & Winter Management",
+              "amount": 22468938,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Snow & Winter Management",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "transportation-department",
+              "name": "Transportation Department",
+              "original": "Transportation Department",
+              "amount": 44473832,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Transportation Department",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1703467,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "City Clerk",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 8466080,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "City Council",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "finance-commission",
+              "name": "Finance Commission",
+              "original": "Finance Commission",
+              "amount": 531582,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "Table 5 - General Fund Appropriations by Cabinet & Department",
+                "row": "Finance Commission",
+                "column": "FY25 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+          "total": {
+            "amount": 4636900000,
+            "receipt": {
+              "doc": "fy2025-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+              "row": "Total Revenues",
+              "column": "FY25 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "Property Tax",
+              "amount": 3328400000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "property-tax-overlay",
+              "name": "Property Tax Overlay",
+              "original": "Property Tax Overlay",
+              "amount": -33000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax Overlay",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "excises",
+              "name": "Excises",
+              "original": "Excises",
+              "amount": 282600000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Excises",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Fines",
+              "amount": 58300000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Fines",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "payments-in-lieu-of-taxes",
+              "name": "Payments in Lieu of Taxes",
+              "original": "Payments in Lieu of Taxes",
+              "amount": 57100000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Payments in Lieu of Taxes",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "intergovernmental-revenue",
+              "name": "Intergovernmental Revenue",
+              "original": "Intergovernmental Revenue",
+              "amount": 42400000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Intergovernmental Revenue",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "interest-on-investments",
+              "name": "Interest On Investments",
+              "original": "Interest On Investments",
+              "amount": 100000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Interest On Investments",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "urban-redev-chapter-121a",
+              "name": "Urban Redev Chapter 121A",
+              "original": "Urban Redev Chapter 121A",
+              "amount": 39500000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Urban Redev Chapter 121A",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "department-revenue",
+              "name": "Department Revenue",
+              "original": "Department Revenue",
+              "amount": 83600000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Department Revenue",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 81900000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Licenses & Permits",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "penalties-and-interest",
+              "name": "Penalties and Interest",
+              "original": "Penalties & Interest",
+              "amount": 9900000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Penalties & Interest",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "available-funds",
+              "name": "Available Funds",
+              "original": "Available Funds",
+              "amount": 31000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Available Funds",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "state-aid",
+              "name": "State Aid",
+              "original": "State Aid",
+              "amount": 515200000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "State Aid",
+                "column": "FY25 Budget"
+              }
+            },
+            {
+              "key": "budgetary-fund-balance",
+              "name": "Budgetary Fund Balance",
+              "original": "Budgetary Fund Balance",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2025-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Budgetary Fund Balance",
+                "column": "FY25 Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Budget Summary prints no unit; its figures are in millions (the chapter describes the budget in billions, and the Revenue Estimates chapter prints the revenue total in whole dollars). Figures are read as millions (to the printed tenth of a million).",
+        "The general fund is the City's whole operating budget (the book: the City's entire budget is funded through the general fund). External (grant) funds, about half a billion dollars a year, and the capital budget are budgeted outside it and are not recorded here.",
+        "The revenue total is the Revenue Detail table's grand total in whole dollars (Revenue Estimates and Analysis chapter, printed page 78); the Budget Summary's revenue lines, in millions, add up to it within their rounding."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-adopted-spending-general-fund-by-category",
+      "description": "fy2025-adopted: the 12 lines of \"Budget Summary (Table 1): Expenditures\" add up to its stated total of 4,636,900,000 (within the book's rounding, 650,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-general-fund-by-category",
+      "description": "fy2025-adopted: the total of \"Budget Summary (Table 1): Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the 68 lines of \"Table 5 - General Fund Appropriations by Cabinet & Department\" add up to its stated total of 3,400,344,464 (within the book's rounding, 34.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-spending-general-fund-by-department",
+      "description": "fy2025-adopted: the total of \"Table 5 - General Fund Appropriations by Cabinet & Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the 14 lines of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" add up to its stated total of 4,636,900,000 (within the book's rounding, 750,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-revenue-general-fund-by-source",
+      "description": "fy2025-adopted: the total of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Boston's budget is the general fund operating budget. The adopted figures are the Budget Summary's categories (the whole operating budget) and the department table (departmental appropriations, a narrower basis); positions and an all-funds total are not recorded (see the place file).",
+    "No proposed snapshot: the Mayor's recommended budget for this year is no longer posted in a readable form (see the place file)."
+  ]
+}

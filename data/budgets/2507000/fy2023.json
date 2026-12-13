@@ -1,0 +1,1553 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2507000",
+  "placeName": "Boston",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-adopted-operating-budget",
+      "title": "City of Boston Fiscal Year 2023 Adopted Budget, Volume I: Operating Budget (chapter file marked revised February 14, 2023)",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://content.boston.gov/sites/default/files/file/2023/03/2-Volume%201%20-%20Operating%20Budget%20REVISED%202.14.23_0.pdf",
+      "format": "pdf",
+      "sha256": "2421e82b1ac62c7aa81f36b4d782e8bb5b013e9bfa4819bcaa5a1cc922a08d90",
+      "bytes": 787772,
+      "retrieved": "2026-12-12",
+      "pages": 40,
+      "sourceId": "budgets-2507000-fy2023-adopted-operating-budget"
+    },
+    {
+      "id": "fy2023-adopted-executive-summary",
+      "title": "City of Boston Fiscal Year 2023 Adopted Budget, Volume I: Executive Summary",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://www.boston.gov/sites/default/files/file/2022/10/1A-Volume%201%20-%20Executive%20Summary.pdf",
+      "format": "pdf",
+      "sha256": "bd571b95522fecc4361c752345aeb895b0fd7c5fc63eb956ef30ccece767d081",
+      "bytes": 195472,
+      "retrieved": "2026-12-12",
+      "pages": 8,
+      "sourceId": "budgets-2507000-fy2023-adopted-executive-summary"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2022-04",
+      "label": "Mayor submits the FY 2023 recommended budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-adopted-executive-summary",
+        "page": 4,
+        "pageLabel": "Executive Summary chapter, printed page 16",
+        "table": "The FY23 Budget",
+        "row": null,
+        "column": null,
+        "quote": "increased $6.8 million from the April 2022"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2022-06",
+      "label": "FY 2023 budget adopted",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-adopted-executive-summary",
+        "page": 4,
+        "pageLabel": "Executive Summary chapter, printed page 16",
+        "table": "The FY23 Budget",
+        "row": null,
+        "column": null,
+        "quote": "submission to the final adoption in June 2022."
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "Fiscal Year 2023 Adopted Budget: FY23 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating-budget",
+          "basis": "The City's general fund operating budget: appropriations (City departments and central appropriations, the Boston Public Health Commission, the Boston Public Schools, the collective bargaining reserve and other post-employment benefits) plus fixed costs (pensions, debt service, charter school tuition and other state assessments, the MBTA assessment, the Suffolk County Sheriff and the reserve). The book says the City's entire operating budget is funded through the general fund; external (grant) funds and the capital budget are outside this figure.",
+          "value": {
+            "amount": 3993800000,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY23 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-departmental-appropriations",
+          "basis": "General fund appropriations by cabinet and department, as the book's department table prints them: City departments (with central appropriations such as health insurance, Medicare and the execution of courts listed as departments), the Boston Public Health Commission and the Boston Public Schools. The collective bargaining reserve, other post-employment benefits and the fixed costs (pensions, debt service, state assessments) are not in it, so its total is less than the operating budget.",
+          "value": {
+            "amount": 2934382745,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 31",
+              "table": "General Fund Appropriations by Cabinet & Department",
+              "row": "Gra nd Total",
+              "column": "FY23 Budget"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the general fund: recurring revenue (property tax net of the overlay reserve for abatements, excises, fines, payments in lieu of taxes, interest on investments, Chapter 121A payments, departmental revenue, licenses and permits, penalties and interest, available funds and state aid) plus non-recurring revenue (budgetary fund balance and, in FY 2022 and FY 2023, federal American Rescue Plan revenue replacement). An estimate, not actual collections.",
+          "value": {
+            "amount": 3993800000,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+              "row": "Total Revenues",
+              "column": "FY23 Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-operating-budget",
+          "precision": 100000,
+          "title": "Budget Summary (Table 1): Expenditures",
+          "total": {
+            "amount": 3993800000,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY23 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-appropriations",
+              "name": "City Appropriations",
+              "original": "City Appropriations (2)",
+              "amount": 1486100000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "City Appropriations (2)",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "boston-public-health-commission",
+              "name": "Boston Public Health Commission",
+              "original": "Boston Public Health Commission (2)",
+              "amount": 117900000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston Public Health Commission (2)",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "boston-school-department",
+              "name": "Boston School Department",
+              "original": "Boston School Department (2)",
+              "amount": 1334800000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston School Department (2)",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "reserve-for-collective-bargaining",
+              "name": "Reserve for Collective Bargaining",
+              "original": "Reserve for Collective Bargaining",
+              "amount": 75400000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Reserve for Collective Bargaining",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "other-post-employment-benefits",
+              "name": "Other Post-Employment Benefits",
+              "original": "Other Post-Employment Benefits",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other Post-Employment Benefits",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "pensions",
+              "name": "Pensions",
+              "original": "Pensions",
+              "amount": 353900000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Pensions",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 219000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Debt Service",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "charter-school-tuition",
+              "name": "Charter School Tuition",
+              "original": "Charter School Tuition",
+              "amount": 264500000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Charter School Tuition",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "mbta",
+              "name": "Mbta",
+              "original": "MBTA",
+              "amount": 93600000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "MBTA",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "other-state-assessments",
+              "name": "Other State Assessments",
+              "original": "Other State Assessments",
+              "amount": 5600000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other State Assessments",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "suffolk-county-sheriff-dept",
+              "name": "Suffolk County Sheriff Dept",
+              "original": "Suffolk County Sheriff Dept",
+              "amount": 2900000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Suffolk County Sheriff Dept",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "reserve",
+              "name": "Reserve",
+              "original": "Reserve",
+              "amount": 100000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Reserve",
+                "column": "FY23 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-departmental-appropriations",
+          "precision": 1,
+          "title": "General Fund Appropriations by Cabinet & Department",
+          "total": {
+            "amount": 2934382745,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 31",
+              "table": "General Fund Appropriations by Cabinet & Department",
+              "row": "Gra nd Total",
+              "column": "FY23 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 6148111,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Mayor's Office",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "election-department",
+              "name": "Election Department",
+              "original": "Election Department",
+              "amount": 6814489,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Election Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "intergovernmental-relations",
+              "name": "Intergovernmental Relations",
+              "original": "Intergovernmental Relations",
+              "amount": 1550366,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Intergovernmental Relations",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 9773361,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Law Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-equity",
+              "name": "Office of Equity",
+              "original": "Office of Equity",
+              "amount": 1370674,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Equity",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-resilience-and-racial-equity",
+              "name": "Office of Resilience and Racial Equity",
+              "original": "Office of Resilience & Racial Equity",
+              "amount": 1126881,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Resilience & Racial Equity",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-language-and-communications-access",
+              "name": "Office of Language and Communications Access",
+              "original": "Office of Language & Communications Access",
+              "amount": 1848666,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Language & Communications Access",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "human-rights-commission",
+              "name": "Human Rights Commission",
+              "original": "Human Rights Commission",
+              "amount": 631046,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Human Rights Commission",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-for-immigrant-advancement",
+              "name": "Office for Immigrant Advancement",
+              "original": "Office for Immigrant Advancement",
+              "amount": 3109355,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office for Immigrant Advancement",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "womens-advancement",
+              "name": "Women's Advancement",
+              "original": "Women's Advancement",
+              "amount": 475785,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Women's Advancement",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "black-male-advancement",
+              "name": "Black Male Advancement",
+              "original": "Black Male Advancement",
+              "amount": 1803768,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Black Male Advancement",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "fair-housing-and-equity",
+              "name": "Fair Housing and Equity",
+              "original": "Fair Housing & Equity",
+              "amount": 533246,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Fair Housing & Equity",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "lgbtq-advancement",
+              "name": "LGBTQ+ Advancement",
+              "original": "LGBTQ+ Advancement",
+              "amount": 445000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "LGBTQ+ Advancement",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "commission-for-persons-w-disabilities",
+              "name": "Commission For Persons W/Disabilities",
+              "original": "Commission For Persons W/Disabilities",
+              "amount": 688083,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Commission For Persons W/Disabilities",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-police-accountability-and-transparency",
+              "name": "Office of Police Accountability and Transparency",
+              "original": "Office of Police Accountability & Transparency",
+              "amount": 1488543,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Police Accountability & Transparency",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "property-management-department",
+              "name": "Property Management Department",
+              "original": "Property Management Department",
+              "amount": 19636506,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Property Management Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "public-facilities-department",
+              "name": "Public Facilities Department",
+              "original": "Public Facilities Department",
+              "amount": 8822217,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Facilities Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "inspectional-services-department",
+              "name": "Inspectional Services Department",
+              "original": "Inspectional Services Department",
+              "amount": 22886076,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Inspectional Services Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "neighborhood-services",
+              "name": "Neighborhood Services",
+              "original": "Neighborhood Services",
+              "amount": 4658837,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Neighborhood Services",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-arts-and-culture",
+              "name": "Office of Arts and Culture",
+              "original": "Office of Arts & Culture",
+              "amount": 4077753,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Arts & Culture",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-economic-opportunity-and-inclusion",
+              "name": "Office of Economic Opportunity and Inclusion",
+              "original": "Office of Economic Opportunity & Inclusion",
+              "amount": 5973308,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Economic Opportunity & Inclusion",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "consumer-affairs-and-licensing",
+              "name": "Consumer Affairs and Licensing",
+              "original": "Consumer Affairs & Licensing",
+              "amount": 1804748,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Consumer Affairs & Licensing",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-tourism-sports-and-entertainment",
+              "name": "Office of Tourism, Sports and Entertainment",
+              "original": "Office of Tourism, Sports & Entertainment",
+              "amount": 1581953,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Tourism, Sports & Entertainment",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "dept-of-supplier-and-workforce-diversity",
+              "name": "Dept of Supplier and Workforce Diversity",
+              "original": "Dept of Supplier & Workforce Diversity",
+              "amount": 3478519,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Dept of Supplier & Workforce Diversity",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "boston-public-schools",
+              "name": "Boston Public Schools",
+              "original": "Boston Public Schools",
+              "amount": 1334845508,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Public Schools",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "environment-department",
+              "name": "Environment Department",
+              "original": "Environment Department",
+              "amount": 3806589,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Environment Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department",
+              "name": "Parks and Recreation Department",
+              "original": "Parks & Recreation Department",
+              "amount": 31246106,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Parks & Recreation Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-historic-preservation",
+              "name": "Office of Historic Preservation",
+              "original": "Office of Historic Preservation",
+              "amount": 1296332,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Historic Preservation",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-food-justice",
+              "name": "Office of Food Justice",
+              "original": "Office of Food Justice",
+              "amount": 1358360,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Food Justice",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-finance",
+              "name": "Office of Finance",
+              "original": "Office of Finance",
+              "amount": 2648553,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Finance",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "assessing-department",
+              "name": "Assessing Department",
+              "original": "Assessing Department",
+              "amount": 8223350,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Assessing Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "auditing-department",
+              "name": "Auditing Department",
+              "original": "Auditing Department",
+              "amount": 3255490,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Auditing Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "budget-management",
+              "name": "Budget Management",
+              "original": "Budget Management",
+              "amount": 3355257,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Budget Management",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-participatory-budgeting",
+              "name": "Office of Participatory Budgeting",
+              "original": "Office of Participatory Budgeting",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Participatory Budgeting",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "execution-of-courts",
+              "name": "Execution of Courts",
+              "original": "Execution of Courts",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Execution of Courts",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "pensions-and-annuities",
+              "name": "Pensions and Annuities",
+              "original": "Pensions & Annuities",
+              "amount": 3900000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Pensions & Annuities",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "procurement",
+              "name": "Procurement",
+              "original": "Procurement",
+              "amount": 2082595,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Procurement",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "treasury-department",
+              "name": "Treasury Department",
+              "original": "Treasury Department",
+              "amount": 5109508,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Treasury Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-people-operations",
+              "name": "Office of People Operations",
+              "original": "Office of People Operations",
+              "amount": 496108,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of People Operations",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 217310394,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Health Insurance",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 7632684,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Human Resources",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "medicare",
+              "name": "Medicare",
+              "original": "Medicare",
+              "amount": 12635794,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Medicare",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-labor-relations",
+              "name": "Office of Labor Relations",
+              "original": "Office of Labor Relations",
+              "amount": 1961167,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Labor Relations",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "registry-division",
+              "name": "Registry Division",
+              "original": "Registry Division",
+              "amount": 1181182,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Registry Division",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "unemployment-compensation",
+              "name": "Unemployment Compensation",
+              "original": "Unemployment Compensation",
+              "amount": 350000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Unemployment Compensation",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "workers-compensation-fund",
+              "name": "Workers' Compensation Fund",
+              "original": "Workers' Compensation Fund",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Workers' Compensation Fund",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-human-services",
+              "name": "Office of Human Services",
+              "original": "Office of Human Services",
+              "amount": 5786120,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Human Services",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "boston-center-for-youth-and-families",
+              "name": "Boston Center for Youth and Families",
+              "original": "Boston Center for Youth & Families",
+              "amount": 29794893,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Center for Youth & Families",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "age-strong",
+              "name": "Age Strong",
+              "original": "Age Strong",
+              "amount": 6002116,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Age Strong",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "library-department",
+              "name": "Library Department",
+              "original": "Library Department",
+              "amount": 43274246,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Library Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "youth-engagement-and-employment",
+              "name": "Youth Engagement and Employment",
+              "original": "Youth Engagement & Employment",
+              "amount": 4696769,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Youth Engagement & Employment",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "boston-vets",
+              "name": "Boston VETS",
+              "original": "Boston VETS",
+              "amount": 17714930,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston VETS",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "public-health-commission",
+              "name": "Public Health Commission",
+              "original": "Public Health Commission",
+              "amount": 117884077,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Health Commission",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "mayors-office-of-housing",
+              "name": "Mayor's Office of Housing",
+              "original": "Mayor's Office of Housing",
+              "amount": 44283794,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Mayor's Office of Housing",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation and Technology",
+              "amount": 41944647,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Department of Innovation and Technology",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 1287566,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Emergency Management",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 276902588,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Fire Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "Police Department",
+              "amount": 395094796,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Police Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "central-fleet-management",
+              "name": "Central Fleet Management",
+              "original": "Central Fleet Management",
+              "amount": 3323080,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Central Fleet Management",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "office-of-streets",
+              "name": "Office of Streets",
+              "original": "Office of Streets",
+              "amount": 2601091,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Streets",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "public-works-department",
+              "name": "Public Works Department",
+              "original": "Public Works Department",
+              "amount": 105955548,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Works Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "snow-and-winter-management",
+              "name": "Snow and Winter Management",
+              "original": "Snow & Winter Management",
+              "amount": 23530814,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Snow & Winter Management",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "transportation-department",
+              "name": "Transportation Department",
+              "original": "Transportation Department",
+              "amount": 42094528,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Transportation Department",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1779332,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "City Clerk",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 7688900,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "City Council",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "finance-commission",
+              "name": "Finance Commission",
+              "original": "Finance Commission",
+              "amount": 320641,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 31",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Finance Commission",
+                "column": "FY23 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 100000,
+          "title": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+          "total": {
+            "amount": 3993800000,
+            "receipt": {
+              "doc": "fy2023-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 22",
+              "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+              "row": "Total Revenues",
+              "column": "FY23 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "Property Tax",
+              "amount": 2953900000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "property-tax-overlay",
+              "name": "Property Tax Overlay",
+              "original": "Property Tax Overlay",
+              "amount": -10000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax Overlay",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "excises",
+              "name": "Excises",
+              "original": "Excises",
+              "amount": 157400000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Excises",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Fines",
+              "amount": 58000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Fines",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "interest-on-investments",
+              "name": "Interest On Investments",
+              "original": "Interest On Investments",
+              "amount": 51100000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Interest On Investments",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "payments-in-lieu-of-taxes",
+              "name": "Payments in Lieu of Taxes",
+              "original": "Payments in Lieu of Taxes",
+              "amount": 3000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Payments in Lieu of Taxes",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "urban-redev-chapter-121a",
+              "name": "Urban Redev Chapter 121A",
+              "original": "Urban Redev Chapter 121A",
+              "amount": 25400000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Urban Redev Chapter 121A",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "department-revenue",
+              "name": "Department Revenue",
+              "original": "Department Revenue",
+              "amount": 67000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Department Revenue",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 66000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Licenses & Permits",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "penalties-and-interest",
+              "name": "Penalties and Interest",
+              "original": "Penalties & Interest",
+              "amount": 9000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Penalties & Interest",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "available-funds",
+              "name": "Available Funds",
+              "original": "Available Funds",
+              "amount": 31000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Available Funds",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "state-aid",
+              "name": "State Aid",
+              "original": "State Aid",
+              "amount": 502100000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "State Aid",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "budgetary-fund-balance",
+              "name": "Budgetary Fund Balance",
+              "original": "Budgetary Fund Balance",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Budgetary Fund Balance",
+                "column": "FY23 Budget"
+              }
+            },
+            {
+              "key": "american-rescue-plan",
+              "name": "American Rescue Plan",
+              "original": "American Rescue Plan",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2023-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 22",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "American Rescue Plan",
+                "column": "FY23 Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Budget Summary prints no unit; its figures are in millions (the chapter describes the budget in billions, and the Revenue Estimates chapter prints the revenue total in whole dollars). Figures are read as millions (to the printed tenth of a million).",
+        "The general fund is the City's whole operating budget (the book: the City's entire budget is funded through the general fund). External (grant) funds, about half a billion dollars a year, and the capital budget are budgeted outside it and are not recorded here.",
+        "In this book's FY23 Budget column \"Interest On Investments\" prints 51.1 and \"Payments in Lieu of Taxes\" 3.0; the FY 2024 book restates the FY 2023 budget as 3.0 and 51.1, so the two figures appear to be transposed here. They are recorded as this book prints them; their sum is unaffected. The revenue total is the Budget Summary's, because the Revenue Detail table's last page heads the budget-year column \"FY22 Budget\".",
+        "The Operating Budget chapter read is the file the Budget Office posts for the FY 2023 adopted budget, \"2-Volume 1 - Operating Budget REVISED 2.14.23\"."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-adopted-spending-general-fund-by-category",
+      "description": "fy2023-adopted: the 12 lines of \"Budget Summary (Table 1): Expenditures\" add up to its stated total of 3,993,800,000 (within the book's rounding, 650,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-general-fund-by-category",
+      "description": "fy2023-adopted: the total of \"Budget Summary (Table 1): Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-general-fund-by-department",
+      "description": "fy2023-adopted: the 66 lines of \"General Fund Appropriations by Cabinet & Department\" add up to its stated total of 2,934,382,745 (within the book's rounding, 33.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-general-fund-by-department",
+      "description": "fy2023-adopted: the total of \"General Fund Appropriations by Cabinet & Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-general-fund-by-source",
+      "description": "fy2023-adopted: the 14 lines of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" add up to its stated total of 3,993,800,000 (within the book's rounding, 750,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-general-fund-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Boston's budget is the general fund operating budget. The adopted figures are the Budget Summary's categories (the whole operating budget) and the department table (departmental appropriations, a narrower basis); positions and an all-funds total are not recorded (see the place file).",
+    "No proposed snapshot: the Mayor's recommended budget for this year is no longer posted in a readable form (see the place file)."
+  ]
+}

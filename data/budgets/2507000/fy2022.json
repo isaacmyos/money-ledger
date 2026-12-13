@@ -1,0 +1,1438 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2507000",
+  "placeName": "Boston",
+  "cycle": "fy2022",
+  "cycleLabel": "Fiscal year 2022 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-adopted-operating-budget",
+      "title": "City of Boston Fiscal Year 2022 Adopted Budget, Volume I: Operating Budget",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://www.boston.gov/sites/default/files/file/2021/10/2-Volume%201%20-%20Operating%20Budget_0.pdf",
+      "format": "pdf",
+      "sha256": "4f96dd94ffd69b4dc8094686cefd2bb6df4b97cdfa087a619a3aff160658174e",
+      "bytes": 728017,
+      "retrieved": "2026-12-12",
+      "pages": 38,
+      "sourceId": "budgets-2507000-fy2022-adopted-operating-budget"
+    },
+    {
+      "id": "fy2022-adopted-revenue-estimates",
+      "title": "City of Boston Fiscal Year 2022 Adopted Budget, Volume I: Revenue Estimates and Analysis",
+      "publisher": "City of Boston, Office of Budget Management",
+      "url": "https://www.boston.gov/sites/default/files/file/2021/10/3-Volume%201%20-%20Revenue%20Estimates%20and%20Analysis_0.pdf",
+      "format": "pdf",
+      "sha256": "226321d8712b070276ba47d8818c15d6f387dbabff6362e1530756ef5fc3085e",
+      "bytes": 608459,
+      "retrieved": "2026-12-12",
+      "pages": 16,
+      "sourceId": "budgets-2507000-fy2022-adopted-revenue-estimates"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "Fiscal Year 2022 Adopted Budget: FY22 Budget",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-operating-budget",
+          "basis": "The City's general fund operating budget: appropriations (City departments and central appropriations, the Boston Public Health Commission, the Boston Public Schools, the collective bargaining reserve and other post-employment benefits) plus fixed costs (pensions, debt service, charter school tuition and other state assessments, the MBTA assessment, the Suffolk County Sheriff and the reserve). The book says the City's entire operating budget is funded through the general fund; external (grant) funds and the capital budget are outside this figure.",
+          "value": {
+            "amount": 3765000000,
+            "receipt": {
+              "doc": "fy2022-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 18",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY22 Budget"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-departmental-appropriations",
+          "basis": "General fund appropriations by cabinet and department, as the book's department table prints them: City departments (with central appropriations such as health insurance, Medicare and the execution of courts listed as departments), the Boston Public Health Commission and the Boston Public Schools. The collective bargaining reserve, other post-employment benefits and the fixed costs (pensions, debt service, state assessments) are not in it, so its total is less than the operating budget.",
+          "value": {
+            "amount": 2832229737,
+            "receipt": {
+              "doc": "fy2022-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 27",
+              "table": "General Fund Appropriations by Cabinet & Department",
+              "row": "Grand Total",
+              "column": "FY22 Appropriation"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the general fund: recurring revenue (property tax net of the overlay reserve for abatements, excises, fines, payments in lieu of taxes, interest on investments, Chapter 121A payments, departmental revenue, licenses and permits, penalties and interest, available funds and state aid) plus non-recurring revenue (budgetary fund balance and, in FY 2022 and FY 2023, federal American Rescue Plan revenue replacement). An estimate, not actual collections.",
+          "value": {
+            "amount": 3765000516,
+            "receipt": {
+              "doc": "fy2022-adopted-revenue-estimates",
+              "page": 15,
+              "pageLabel": "Revenue Estimates and Analysis chapter, printed page 69",
+              "table": "Budgeted revenue estimate (Revenue Detail)",
+              "row": "GRAND TOTAL",
+              "column": "FY22 Budget"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-general-fund-by-category",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "general-fund-operating-budget",
+          "precision": 10000,
+          "title": "Budget Summary (Table 1): Expenditures",
+          "total": {
+            "amount": 3765000000,
+            "receipt": {
+              "doc": "fy2022-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 18",
+              "table": "Budget Summary (Table 1): Expenditures",
+              "row": "Total Expenditures",
+              "column": "FY22 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-appropriations",
+              "name": "City Appropriations",
+              "original": "City Appropriations (2)",
+              "amount": 1431280000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "City Appropriations (2)",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "boston-public-health-commission",
+              "name": "Boston Public Health Commission",
+              "original": "Boston Public Health Commission (2)",
+              "amount": 110700000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston Public Health Commission (2)",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "boston-school-department",
+              "name": "Boston School Department",
+              "original": "Boston School Department (2)",
+              "amount": 1294720000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Boston School Department (2)",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "reserve-for-collective-bargaining",
+              "name": "Reserve for Collective Bargaining",
+              "original": "Reserve for Collective Bargaining",
+              "amount": 10000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Reserve for Collective Bargaining",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "other-post-employment-benefits",
+              "name": "Other Post-Employment Benefits",
+              "original": "Other Post-Employment Benefits",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other Post-Employment Benefits",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "pensions",
+              "name": "Pensions",
+              "original": "Pensions",
+              "amount": 323610000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Pensions",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 205620000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Debt Service",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "charter-school-tuition",
+              "name": "Charter School Tuition",
+              "original": "Charter School Tuition",
+              "amount": 246650000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Charter School Tuition",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "mbta",
+              "name": "Mbta",
+              "original": "MBTA",
+              "amount": 94120000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "MBTA",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "other-state-assessments",
+              "name": "Other State Assessments",
+              "original": "Other State Assessments",
+              "amount": 5420000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Other State Assessments",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "suffolk-county-sheriff-dept",
+              "name": "Suffolk County Sheriff Dept",
+              "original": "Suffolk County Sheriff Dept",
+              "amount": 2900000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budget Summary (Table 1): Expenditures",
+                "row": "Suffolk County Sheriff Dept",
+                "column": "FY22 Budget"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-departmental-appropriations",
+          "precision": 1,
+          "title": "General Fund Appropriations by Cabinet & Department",
+          "total": {
+            "amount": 2832229737,
+            "receipt": {
+              "doc": "fy2022-adopted-operating-budget",
+              "page": 11,
+              "pageLabel": "Operating Budget chapter, printed page 27",
+              "table": "General Fund Appropriations by Cabinet & Department",
+              "row": "Grand Total",
+              "column": "FY22 Appropriation"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor's Office",
+              "amount": 4880619,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Mayor's Office",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "election-department",
+              "name": "Election Department",
+              "original": "Election Department",
+              "amount": 6275434,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Election Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "intergovernmental-relations",
+              "name": "Intergovernmental Relations",
+              "original": "Intergovernmental Relations",
+              "amount": 1406700,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Intergovernmental Relations",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "law-department",
+              "name": "Law Department",
+              "original": "Law Department",
+              "amount": 8233602,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Law Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-equity",
+              "name": "Office of Equity",
+              "original": "Office of Equity",
+              "amount": 4335242,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Equity",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-diversity",
+              "name": "Office of Diversity",
+              "original": "Office of Diversity",
+              "amount": 354667,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Diversity",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-resilience-and-racial-equity",
+              "name": "Office of Resilience and Racial Equity",
+              "original": "Office of Resilience & Racial Equity",
+              "amount": 1651392,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Resilience & Racial Equity",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-language-and-communications-access",
+              "name": "Office of Language and Communications Access",
+              "original": "Office of Language & Communications Access",
+              "amount": 1169967,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Language & Communications Access",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "human-rights-commission",
+              "name": "Human Rights Commission",
+              "original": "Human Rights Commission",
+              "amount": 602852,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Human Rights Commission",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-for-immigrant-advancement",
+              "name": "Office for Immigrant Advancement",
+              "original": "Office for Immigrant Advancement",
+              "amount": 1704718,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office for Immigrant Advancement",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "womens-advancement",
+              "name": "Women's Advancement",
+              "original": "Women's Advancement",
+              "amount": 869497,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Women's Advancement",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-police-accountability-and-transparency",
+              "name": "Office of Police Accountability and Transparency",
+              "original": "Office of Police Accountability & Transparency",
+              "amount": 1300500,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Police Accountability & Transparency",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "property-management-department",
+              "name": "Property Management Department",
+              "original": "Property Management Department",
+              "amount": 17251999,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Property Management Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "public-facilities-department",
+              "name": "Public Facilities Department",
+              "original": "Public Facilities Department",
+              "amount": 7537870,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Facilities Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "inspectional-services-department",
+              "name": "Inspectional Services Department",
+              "original": "Inspectional Services Department",
+              "amount": 21970962,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Inspectional Services Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "neighborhood-services",
+              "name": "Neighborhood Services",
+              "original": "Neighborhood Services",
+              "amount": 4129022,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Neighborhood Services",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "participatory-budget",
+              "name": "Participatory Budget",
+              "original": "Participatory Budget",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Participatory Budget",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-arts-and-culture",
+              "name": "Office of Arts and Culture",
+              "original": "Office of Arts & Culture",
+              "amount": 3629075,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Arts & Culture",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "library-department",
+              "name": "Library Department",
+              "original": "Library Department",
+              "amount": 42242858,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Library Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-economic-development",
+              "name": "Office of Economic Development",
+              "original": "Office of Economic Development",
+              "amount": 2941740,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Economic Development",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "consumer-affairs-and-licensing",
+              "name": "Consumer Affairs and Licensing",
+              "original": "Consumer Affairs & Licensing",
+              "amount": 1799759,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Consumer Affairs & Licensing",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-tourism",
+              "name": "Office of Tourism",
+              "original": "Office of Tourism",
+              "amount": 2503329,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Tourism",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "boston-public-schools",
+              "name": "Boston Public Schools",
+              "original": "Boston Public Schools",
+              "amount": 1294719861,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Public Schools",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "environment-department",
+              "name": "Environment Department",
+              "original": "Environment Department",
+              "amount": 4988611,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Environment Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department",
+              "name": "Parks and Recreation Department",
+              "original": "Parks & Recreation Department",
+              "amount": 28152742,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Parks & Recreation Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "administration-and-finance",
+              "name": "Administration and Finance",
+              "original": "Administration & Finance",
+              "amount": 1246207,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Administration & Finance",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "assessing-department",
+              "name": "Assessing Department",
+              "original": "Assessing Department",
+              "amount": 7946936,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Assessing Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "auditing-department",
+              "name": "Auditing Department",
+              "original": "Auditing Department",
+              "amount": 3015637,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Auditing Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "budget-management",
+              "name": "Budget Management",
+              "original": "Budget Management",
+              "amount": 3520571,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Budget Management",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "execution-of-courts",
+              "name": "Execution of Courts",
+              "original": "Execution of Courts",
+              "amount": 5000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Execution of Courts",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "health-insurance",
+              "name": "Health Insurance",
+              "original": "Health Insurance",
+              "amount": 212236570,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Health Insurance",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 6177645,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Human Resources",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "medicare",
+              "name": "Medicare",
+              "original": "Medicare",
+              "amount": 12635794,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Medicare",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-labor-relations",
+              "name": "Office of Labor Relations",
+              "original": "Office of Labor Relations",
+              "amount": 1605222,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Labor Relations",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "pensions-and-annuities-city",
+              "name": "Pensions and Annuities - City",
+              "original": "Pensions & Annuities – City",
+              "amount": 3900000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Pensions & Annuities – City",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "procurement",
+              "name": "Procurement",
+              "original": "Procurement",
+              "amount": 2130345,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Procurement",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "registry-division",
+              "name": "Registry Division",
+              "original": "Registry Division",
+              "amount": 1145181,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Registry Division",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "treasury-department",
+              "name": "Treasury Department",
+              "original": "Treasury Department",
+              "amount": 4855544,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Treasury Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "unemployment-compensation",
+              "name": "Unemployment Compensation",
+              "original": "Unemployment Compensation",
+              "amount": 350000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Unemployment Compensation",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "workers-compensation-fund",
+              "name": "Workers' Compensation Fund",
+              "original": "Workers' Compensation Fund",
+              "amount": 2000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Workers' Compensation Fund",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-health-and-human-services",
+              "name": "Office of Health and Human Services",
+              "original": "Office of Health & Human Services",
+              "amount": 5894284,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Health & Human Services",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "boston-center-for-youth-and-families",
+              "name": "Boston Center for Youth and Families",
+              "original": "Boston Center for Youth & Families",
+              "amount": 29494369,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston Center for Youth & Families",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "commission-for-persons-w-disabilities",
+              "name": "Commission For Persons W/Disabilities",
+              "original": "Commission For Persons W/Disabilities",
+              "amount": 623936,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Commission For Persons W/Disabilities",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "age-strong",
+              "name": "Age Strong",
+              "original": "Age Strong",
+              "amount": 5205227,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Age Strong",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "fair-housing-and-equity",
+              "name": "Fair Housing and Equity",
+              "original": "Fair Housing & Equity",
+              "amount": 517514,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Fair Housing & Equity",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "public-health-commission",
+              "name": "Public Health Commission",
+              "original": "Public Health Commission",
+              "amount": 110698090,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Health Commission",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "boston-vets",
+              "name": "Boston VETS",
+              "original": "Boston VETS",
+              "amount": 4612875,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Boston VETS",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "youth-engagement-and-employment",
+              "name": "Youth Engagement and Employment",
+              "original": "Youth Engagement & Employment",
+              "amount": 12475452,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Youth Engagement & Employment",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "neighborhood-development",
+              "name": "Neighborhood Development",
+              "original": "Neighborhood Development",
+              "amount": 35372663,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Neighborhood Development",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "department-of-innovation-and-technology",
+              "name": "Department of Innovation and Technology",
+              "original": "Department of Innovation and Technology",
+              "amount": 39893304,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Department of Innovation and Technology",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "emergency-management",
+              "name": "Emergency Management",
+              "original": "Emergency Management",
+              "amount": 1133990,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Emergency Management",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Fire Department",
+              "amount": 275571359,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Fire Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "Police Department",
+              "amount": 399871217,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Police Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "central-fleet-management",
+              "name": "Central Fleet Management",
+              "original": "Central Fleet Management",
+              "amount": 3165680,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Central Fleet Management",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "office-of-streets",
+              "name": "Office of Streets",
+              "original": "Office of Streets",
+              "amount": 2290092,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Office of Streets",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "public-works-department",
+              "name": "Public Works Department",
+              "original": "Public Works Department",
+              "amount": 101578721,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Public Works Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "snow-removal",
+              "name": "Snow Removal",
+              "original": "Snow Removal",
+              "amount": 21708166,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Snow Removal",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "transportation-department",
+              "name": "Transportation Department",
+              "original": "Transportation Department",
+              "amount": 40859603,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Transportation Department",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1404053,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "City Clerk",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 6136400,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "City Council",
+                "column": "FY22 Appropriation"
+              }
+            },
+            {
+              "key": "finance-commission",
+              "name": "Finance Commission",
+              "original": "Finance Commission",
+              "amount": 304075,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 11,
+                "pageLabel": "Operating Budget chapter, printed page 27",
+                "table": "General Fund Appropriations by Cabinet & Department",
+                "row": "Finance Commission",
+                "column": "FY22 Appropriation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-general-fund-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-revenue",
+          "precision": 10000,
+          "title": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+          "total": {
+            "amount": 3765000000,
+            "receipt": {
+              "doc": "fy2022-adopted-operating-budget",
+              "page": 2,
+              "pageLabel": "Operating Budget chapter, printed page 18",
+              "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+              "row": "Total Revenues",
+              "column": "FY22 Budget"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-tax",
+              "name": "Property Tax",
+              "original": "Property Tax",
+              "amount": 2786730000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "property-tax-overlay",
+              "name": "Property Tax Overlay",
+              "original": "Property Tax Overlay",
+              "amount": -33400000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Property Tax Overlay",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "excises",
+              "name": "Excises",
+              "original": "Excises",
+              "amount": 137640000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Excises",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "fines",
+              "name": "Fines",
+              "original": "Fines",
+              "amount": 59340000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Fines",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "interest-on-investments",
+              "name": "Interest On Investments",
+              "original": "Interest On Investments",
+              "amount": 4000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Interest On Investments",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "payments-in-lieu-of-taxes",
+              "name": "Payments in Lieu of Taxes",
+              "original": "Payments in Lieu of Taxes",
+              "amount": 49650000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Payments in Lieu of Taxes",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "urban-redev-chapter-121a",
+              "name": "Urban Redev Chapter 121A",
+              "original": "Urban Redev Chapter 121A",
+              "amount": 28700000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Urban Redev Chapter 121A",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "department-revenue",
+              "name": "Department Revenue",
+              "original": "Department Revenue",
+              "amount": 59330000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Department Revenue",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses & Permits",
+              "amount": 62970000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Licenses & Permits",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "penalties-and-interest",
+              "name": "Penalties and Interest",
+              "original": "Penalties & Interest",
+              "amount": 9000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Penalties & Interest",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "available-funds",
+              "name": "Available Funds",
+              "original": "Available Funds",
+              "amount": 30950000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Available Funds",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "state-aid",
+              "name": "State Aid",
+              "original": "State Aid",
+              "amount": 475090000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "State Aid",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "budgetary-fund-balance",
+              "name": "Budgetary Fund Balance",
+              "original": "Budgetary Fund Balance",
+              "amount": 40000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "Budgetary Fund Balance",
+                "column": "FY22 Budget"
+              }
+            },
+            {
+              "key": "american-rescue-plan",
+              "name": "American Rescue Plan",
+              "original": "American Rescue Plan",
+              "amount": 55000000,
+              "receipt": {
+                "doc": "fy2022-adopted-operating-budget",
+                "page": 2,
+                "pageLabel": "Operating Budget chapter, printed page 18",
+                "table": "Budgeted revenue estimate (Budget Summary (Table 1): Revenues)",
+                "row": "American Rescue Plan",
+                "column": "FY22 Budget"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The Budget Summary prints no unit; its figures are in millions (the chapter describes the budget in billions, and the Revenue Estimates chapter prints the revenue total in whole dollars). Figures are read as millions (to the printed hundredth of a million).",
+        "The general fund is the City's whole operating budget (the book: the City's entire budget is funded through the general fund). External (grant) funds, about half a billion dollars a year, and the capital budget are budgeted outside it and are not recorded here.",
+        "The revenue total is the Revenue Detail table's grand total in whole dollars (Revenue Estimates and Analysis chapter, printed page 69); the Budget Summary's revenue lines, in millions, add up to it within their rounding."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-adopted-spending-general-fund-by-category",
+      "description": "fy2022-adopted: the 11 lines of \"Budget Summary (Table 1): Expenditures\" add up to its stated total of 3,765,000,000 (within the book's rounding, 60,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-general-fund-by-category",
+      "description": "fy2022-adopted: the total of \"Budget Summary (Table 1): Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-spending-general-fund-by-department",
+      "description": "fy2022-adopted: the 61 lines of \"General Fund Appropriations by Cabinet & Department\" add up to its stated total of 2,832,229,737 (within the book's rounding, 31)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-spending-general-fund-by-department",
+      "description": "fy2022-adopted: the total of \"General Fund Appropriations by Cabinet & Department\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the 14 lines of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" add up to its stated total of 3,765,000,000 (within the book's rounding, 75,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-revenue-general-fund-by-source",
+      "description": "fy2022-adopted: the total of \"Budgeted revenue estimate (Budget Summary (Table 1): Revenues)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Boston's budget is the general fund operating budget. The adopted figures are the Budget Summary's categories (the whole operating budget) and the department table (departmental appropriations, a narrower basis); positions and an all-funds total are not recorded (see the place file).",
+    "No proposed snapshot: the Mayor's recommended budget for this year is no longer posted in a readable form (see the place file).",
+    "No dated events: the FY 2022 book's Executive Summary does not give the filing and adoption dates."
+  ]
+}
