@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3712000",
+  "placeName": "Charlotte",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2024-adopted-book",
+      "title": "City of Charlotte FY 2024 Adopted Budget",
+      "publisher": "City of Charlotte, Strategy and Budget Department",
+      "url": "https://www.charlottenc.gov/files/sharedassets/city/v/2/city-government/departments/documents/budget/fy2024/fy24-adopted-budget-final.pdf",
+      "format": "pdf",
+      "sha256": "81082c23453b6d63e13cc9beb0796445cbc16d6ce1509a836d4fbf30e885ee39",
+      "bytes": 16381250,
+      "retrieved": "2026-12-12",
+      "pages": 551,
+      "sourceId": "budgets-3712000-fy2024-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2023-05-01",
+      "label": "The City Manager presents the proposed budget to City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted-book",
+        "page": 529,
+        "pageLabel": "PDF page 529",
+        "table": "City Council agenda item adopting the budget ordinance",
+        "row": null,
+        "column": null,
+        "quote": "Proposed FY 2024 Budget presented on May 1, 2023"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2023-05-08",
+      "label": "Public hearing on the proposed budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted-book",
+        "page": 529,
+        "pageLabel": "PDF page 529",
+        "table": "City Council agenda item adopting the budget ordinance",
+        "row": null,
+        "column": null,
+        "quote": "A Public Hearing on the Proposed Budget on May 8, 2023"
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2023-05-22",
+      "label": "City Council straw votes on adjustments to the proposed budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted-book",
+        "page": 6,
+        "pageLabel": "printed page ii",
+        "table": "City Manager's Adopted Budget Letter",
+        "row": null,
+        "column": null,
+        "quote": "Nine adjustments to the proposed budget were approved by Council on May 22, 2023"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2023-06-12",
+      "label": "City Council adopts the budget ordinance",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted-book",
+        "page": 540,
+        "pageLabel": "printed page 521",
+        "table": "Budget Ordinance",
+        "row": null,
+        "column": null,
+        "quote": "2023-2024 BUDGET ORDINANCE ADOPTED JUNE 12, 2023"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2023-07-01",
+      "label": "Fiscal year 2024 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted-book",
+        "page": 541,
+        "pageLabel": "printed page 522",
+        "table": "Budget Ordinance",
+        "row": null,
+        "column": null,
+        "quote": "during the fiscal year beginning July 1, 2023, and ending on June 30, 2024"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-proposed",
+      "fiscalYear": 2024,
+      "stage": "proposed",
+      "stageLabel": "City Manager's Proposed Budget (budget letter of May 1, 2023)",
+      "role": "budget_year",
+      "columnLabel": "Proposed FY 2024 Budget (Net of Transfers)",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-of-transfers",
+          "basis": "All funds the City appropriates (General Fund, General Capital Investment Plan, Pay-As-You-Go, debt service, Aviation, Charlotte Area Transit System, Charlotte Water, Storm Water, special revenue and internal service funds), net of transfers between funds as the book presents it: the operating budget plus the year's capital appropriations",
+          "value": {
+            "amount": 3334338048,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 18,
+              "pageLabel": "printed page 1",
+              "table": "Proposed FY 2024 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Proposed FY 2024 Budget (Net of Transfers)"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-net-of-transfers",
+          "basis": "General Fund net of its reimbursements and transfers to other funds, as the City Manager's letter's budget summary presents it (its General Fund subtotal)",
+          "value": {
+            "amount": 767892971,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 18,
+              "pageLabel": "printed page 1",
+              "table": "Proposed FY 2024 Budget (Net of Transfers)",
+              "row": "Sub-Total General Fund",
+              "column": "Proposed FY 2024 Budget (Net of Transfers)"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund-letter",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "net-of-transfers",
+          "precision": 1,
+          "title": "Proposed FY 2024 Budget (Net of Transfers)",
+          "total": {
+            "amount": 3334338048,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 18,
+              "pageLabel": "printed page 1",
+              "table": "Proposed FY 2024 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Proposed FY 2024 Budget (Net of Transfers)"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 832500000,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "General Fund",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "transfer-to-other-funds",
+              "name": "Transfer to Other Funds",
+              "original": "Transfer to Other Funds",
+              "amount": -64607029,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Transfer to Other Funds",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 885260879,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Aviation",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-area-transit-system-cats",
+              "name": "Charlotte Area Transit System (CATS)",
+              "original": "Charlotte Area Transit System (CATS)",
+              "amount": 314588638,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Charlotte Area Transit System (CATS)",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-water",
+              "name": "Charlotte Water",
+              "original": "Charlotte Water",
+              "amount": 750490731,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Charlotte Water",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "storm-water",
+              "name": "Storm Water",
+              "original": "Storm Water",
+              "amount": 135260119,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Storm Water",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-investment-plan",
+              "name": "General Capital Investment Plan",
+              "original": "General Capital Investment Plan",
+              "amount": 129186909,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "General Capital Investment Plan",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-debt-service",
+              "name": "General Capital Debt Service",
+              "original": "General Capital Debt Service",
+              "amount": 64183712,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "General Capital Debt Service",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "pay-as-you-go-funds",
+              "name": "Pay-As-You-Go Funds",
+              "original": "Pay-As-You-Go Funds",
+              "amount": 2277613,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Pay-As-You-Go Funds",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "debt-service-nongeneral-funds",
+              "name": "Debt Service - Nongeneral Funds",
+              "original": "Debt Service - Nongeneral Funds",
+              "amount": 24903145,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Debt Service - Nongeneral Funds",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "special-revenue-and-internal-service-funds",
+              "name": "Special Revenue and Internal Service Funds",
+              "original": "Special Revenue and Internal Service Funds",
+              "amount": 260293331,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 1",
+                "table": "Proposed FY 2024 Budget (Net of Transfers)",
+                "row": "Special Revenue and Internal Service Funds",
+                "column": "Proposed FY 2024 Budget (Net of Transfers)"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The City Manager's proposed FY 2024 budget book is no longer posted on charlottenc.gov. The adopted FY 2024 book reprints the City Manager's proposed budget letter of May 1, 2023, whose table \"Proposed FY 2024 Budget (Net of Transfers)\" is the proposal; only that table is recorded.",
+        "All-funds spending is net of transfers between funds, as the letter presents it, and includes the year's capital appropriations."
+      ]
+    },
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "Adopted FY 2024 Budget (Net of Transfers)",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-of-transfers",
+          "basis": "All funds the City appropriates (General Fund, General Capital Investment Plan, Pay-As-You-Go, debt service, Aviation, Charlotte Area Transit System, Charlotte Water, Storm Water, special revenue and internal service funds), net of transfers between funds as the book presents it: the operating budget plus the year's capital appropriations",
+          "value": {
+            "amount": 3334794048,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 5,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2024 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Adopted FY 2024 Budget (Net of Transfers)"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-net-of-transfers",
+          "basis": "General Fund net of its reimbursements and transfers to other funds, as the City Manager's letter's budget summary presents it (its General Fund subtotal)",
+          "value": {
+            "amount": 768998971,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 5,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2024 Budget (Net of Transfers)",
+              "row": "Sub-Total General Fund",
+              "column": "Adopted FY 2024 Budget (Net of Transfers)"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund-letter",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "net-of-transfers",
+          "precision": 1,
+          "title": "Adopted FY 2024 Budget (Net of Transfers)",
+          "total": {
+            "amount": 3334794048,
+            "receipt": {
+              "doc": "fy2024-adopted-book",
+              "page": 5,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2024 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Adopted FY 2024 Budget (Net of Transfers)"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 833606000,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "General Fund",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "transfer-to-other-funds",
+              "name": "Transfer to Other Funds",
+              "original": "Transfer to Other Funds",
+              "amount": -64607029,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Transfer to Other Funds",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 885260879,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Aviation",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-area-transit-system-cats",
+              "name": "Charlotte Area Transit System (CATS)",
+              "original": "Charlotte Area Transit System (CATS)",
+              "amount": 314588638,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Charlotte Area Transit System (CATS)",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-water",
+              "name": "Charlotte Water",
+              "original": "Charlotte Water",
+              "amount": 750490731,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Charlotte Water",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "storm-water",
+              "name": "Storm Water",
+              "original": "Storm Water",
+              "amount": 135260119,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Storm Water",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-investment-plan",
+              "name": "General Capital Investment Plan",
+              "original": "General Capital Investment Plan",
+              "amount": 128536909,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "General Capital Investment Plan",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-debt-service",
+              "name": "General Capital Debt Service",
+              "original": "General Capital Debt Service",
+              "amount": 64183712,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "General Capital Debt Service",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "pay-as-you-go-funds",
+              "name": "Pay-As-You-Go Funds",
+              "original": "Pay-As-You-Go Funds",
+              "amount": 2277613,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Pay-As-You-Go Funds",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "debt-service-special-revenue-and-internal-service-funds",
+              "name": "Debt Service – Special Revenue and Internal Service Funds",
+              "original": "Debt Service – Special Revenue and Internal Service Funds",
+              "amount": 24903145,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Debt Service – Special Revenue and Internal Service Funds",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "special-revenue-and-internal-service-funds",
+              "name": "Special Revenue and Internal Service Funds",
+              "original": "Special Revenue and Internal Service Funds",
+              "amount": 260293331,
+              "receipt": {
+                "doc": "fy2024-adopted-book",
+                "page": 5,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2024 Budget (Net of Transfers)",
+                "row": "Special Revenue and Internal Service Funds",
+                "column": "Adopted FY 2024 Budget (Net of Transfers)"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "All-funds spending is net of transfers between funds, as the book presents it: transfers are appropriated in both funds, and the book removes the duplicate. It includes the year's capital appropriations (General Capital Investment Plan, Aviation, CATS, Charlotte Water and Storm Water capital).",
+        "Only the letter table is recorded from this book. On its By Fund and Activity page (printed page 42) and revenue pages (printed pages 38 to 41), pdfplumber's default line grouping merges neighbouring rows whose baselines differ slightly (\"TotPael nalties ...\"), so the second reading cannot confirm their figures (it can with a tighter grouping; see docs/budgets-requests.md). On the position table (printed page 36), pdfplumber reads Communication & Marketing's \"37.00\" as \"3 .00\".",
+        "The book's General Fund Gross Expenditures table heads its budget-year column \"FY 2024 Proposed1,2,3\" inside the adopted book, so it is not read as the adopted General Fund by department. The adopted General Fund ($833,606,000) is the letter table's \"General Fund\" line."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-proposed-all-funds-by-fund-letter",
+      "description": "fy2024-proposed: the 11 lines of \"Proposed FY 2024 Budget (Net of Transfers)\" add up to its stated total of 3,334,338,048 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-all-funds-by-fund-letter",
+      "description": "fy2024-proposed: the total of \"Proposed FY 2024 Budget (Net of Transfers)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-proposed-spending",
+      "description": "fy2024-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-proposed",
+      "description": "fy2024-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-proposed",
+      "description": "fy2024-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-fund-letter",
+      "description": "fy2024-adopted: the 11 lines of \"Adopted FY 2024 Budget (Net of Transfers)\" add up to its stated total of 3,334,794,048 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-fund-letter",
+      "description": "fy2024-adopted: the total of \"Adopted FY 2024 Budget (Net of Transfers)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "7bfbf03e54ea41ef27609ca62007cc22fe37e652ac37c187c53cd6f006f79b23"
+    }
+  ],
+  "notes": [
+    "Budget figures are the City's plan for the year (the City Manager's proposal and the budget City Council adopted), not what was spent."
+  ]
+}

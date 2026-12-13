@@ -1,0 +1,2789 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3712000",
+  "placeName": "Charlotte",
+  "cycle": "fy2026",
+  "cycleLabel": "Fiscal year 2026 (July 1, 2025 to June 30, 2026)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2026-adopted-book",
+      "title": "City of Charlotte FY 2026 Adopted Budget",
+      "publisher": "City of Charlotte, Strategy and Budget Department",
+      "url": "https://www.charlottenc.gov/files/sharedassets/city/v/3/city-government/departments/documents/budget/fy2026/adopted-fy2026-budget.pdf",
+      "format": "pdf",
+      "sha256": "d9185699dd9eaa05f0745e0b3ce1caf223e2462f333c1eb6577a0a10eeaea08f",
+      "bytes": 54138662,
+      "retrieved": "2026-12-12",
+      "pages": 535,
+      "sourceId": "budgets-3712000-fy2026-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2025-05-05",
+      "label": "The City Manager presents the proposed budget to City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 17,
+        "pageLabel": "printed page iii",
+        "table": "City Manager's Proposed Budget Letter",
+        "row": null,
+        "column": null,
+        "quote": "May 5, 2025 Honorable Mayor and City Council"
+      }
+    },
+    {
+      "kind": "floor_vote",
+      "date": "2025-06-02",
+      "label": "City Council straw votes on adjustments to the proposed budget",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 15,
+        "pageLabel": "printed page i",
+        "table": "City Manager's Adopted Budget Letter",
+        "row": null,
+        "column": null,
+        "quote": "budget adjustments from the June 2, 2025, Straw Votes meeting"
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2025-06-09",
+      "label": "City Council adopts the budget ordinance",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 535,
+        "pageLabel": "printed page 489",
+        "table": "Budget Ordinance, City Clerk's certification",
+        "row": null,
+        "column": null,
+        "quote": "an Ordinance adopted by the City Council of the City of Charlotte, North Carolina, in regular session convened on the 9th day of June 2025"
+      }
+    },
+    {
+      "kind": "fiscal_year_start",
+      "date": "2025-07-01",
+      "label": "Fiscal year 2026 begins",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2026-adopted-book",
+        "page": 520,
+        "pageLabel": "printed page 474",
+        "table": "Budget Ordinance",
+        "row": null,
+        "column": null,
+        "quote": "during the fiscal year beginning July 1, 2025"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2026-proposed",
+      "fiscalYear": 2026,
+      "stage": "proposed",
+      "stageLabel": "City Manager's Proposed Budget (budget letter of May 5, 2025)",
+      "role": "budget_year",
+      "columnLabel": "Proposed FY 2026 Budget (Net of Transfers)",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-of-transfers",
+          "basis": "All funds the City appropriates (General Fund, General Capital Investment Plan, Pay-As-You-Go, debt service, Aviation, Charlotte Area Transit System, Charlotte Water, Storm Water, special revenue and internal service funds), net of transfers between funds as the book presents it: the operating budget plus the year's capital appropriations",
+          "value": {
+            "amount": 3646722462,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 17,
+              "pageLabel": "printed page iii",
+              "table": "Proposed FY 2026 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Proposed FY 2026 Budget (Net of Transfers)"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-net-of-transfers",
+          "basis": "General Fund net of its reimbursements and transfers to other funds, as the City Manager's letter's budget summary presents it (its General Fund subtotal)",
+          "value": {
+            "amount": 869455331,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 17,
+              "pageLabel": "printed page iii",
+              "table": "Proposed FY 2026 Budget (Net of Transfers)",
+              "row": "Sub-total General Fund",
+              "column": "Proposed FY 2026 Budget (Net of Transfers)"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund-letter",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "net-of-transfers",
+          "precision": 1,
+          "title": "Proposed FY 2026 Budget (Net of Transfers)",
+          "total": {
+            "amount": 3646722462,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 17,
+              "pageLabel": "printed page iii",
+              "table": "Proposed FY 2026 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Proposed FY 2026 Budget (Net of Transfers)"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 943500000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "General Fund",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "reimbursements-and-transfers-to-other-funds",
+              "name": "Reimbursements and transfers to Other Funds",
+              "original": "Reimbursements and transfers to Other Funds",
+              "amount": -74044669,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Reimbursements and transfers to Other Funds",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 991738515,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Aviation",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-area-transit-system-cats",
+              "name": "Charlotte Area Transit System (CATS)",
+              "original": "Charlotte Area Transit System (CATS)",
+              "amount": 331394755,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Charlotte Area Transit System (CATS)",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-water",
+              "name": "Charlotte Water",
+              "original": "Charlotte Water",
+              "amount": 828774644,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Charlotte Water",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "storm-water",
+              "name": "Storm Water",
+              "original": "Storm Water",
+              "amount": 127788390,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Storm Water",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-investment-plan",
+              "name": "General Capital Investment Plan",
+              "original": "General Capital Investment Plan",
+              "amount": 81148945,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "General Capital Investment Plan",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-debt-service",
+              "name": "General Capital Debt Service",
+              "original": "General Capital Debt Service",
+              "amount": 74770993,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "General Capital Debt Service",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "pay-as-you-go-funds",
+              "name": "Pay-As-You-Go Funds",
+              "original": "Pay-As-You-Go Funds",
+              "amount": 28257064,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Pay-As-You-Go Funds",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "special-revenue-funds",
+              "name": "Special Revenue Funds",
+              "original": "Special Revenue Funds",
+              "amount": 199898728,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Special Revenue Funds",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "debt-service-special-revenue-funds",
+              "name": "Debt Service - Special Revenue Funds",
+              "original": "Debt Service - Special Revenue Funds",
+              "amount": 32755596,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Debt Service - Special Revenue Funds",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internal Service Funds",
+              "amount": 80739501,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 17,
+                "pageLabel": "printed page iii",
+                "table": "Proposed FY 2026 Budget (Net of Transfers)",
+                "row": "Internal Service Funds",
+                "column": "Proposed FY 2026 Budget (Net of Transfers)"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The City Manager's proposed FY 2026 budget book is no longer posted on charlottenc.gov. The adopted FY 2026 book reprints the City Manager's proposed budget letter of May 5, 2025, whose table \"Proposed FY 2026 Budget (Net of Transfers)\" is the proposal; only that table is recorded.",
+        "All-funds spending is net of transfers between funds, as the letter presents it, and includes the year's capital appropriations."
+      ]
+    },
+    {
+      "id": "fy2026-adopted",
+      "fiscalYear": 2026,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget",
+      "role": "budget_year",
+      "columnLabel": "FY 2026 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-of-transfers",
+          "basis": "All funds the City appropriates (General Fund, General Capital Investment Plan, Pay-As-You-Go, debt service, Aviation, Charlotte Area Transit System, Charlotte Water, Storm Water, special revenue and internal service funds), net of transfers between funds as the book presents it: the operating budget plus the year's capital appropriations",
+          "value": {
+            "amount": 3646722462,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 15,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2026 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Adopted FY 2026 Budget (Net of Transfers)"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-net-of-transfers",
+          "basis": "General Fund net of its reimbursements and transfers to other funds, as the City Manager's letter's budget summary presents it (its General Fund subtotal)",
+          "value": {
+            "amount": 869455331,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 15,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2026 Budget (Net of Transfers)",
+              "row": "Sub-total General Fund",
+              "column": "Adopted FY 2026 Budget (Net of Transfers)"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-gross",
+          "basis": "General Fund gross expenditures, including its transfers to other funds (the General Fund as appropriated)",
+          "value": {
+            "amount": 943500000,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 59,
+              "pageLabel": "printed page 13",
+              "table": "Summary of Expenditures: General Fund Gross Expenditures",
+              "row": "Total General Fund Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-gross",
+          "basis": "General Fund budgeted revenues, including transfers and intragovernmental revenues from other funds (the book's line-item General Fund revenue)",
+          "value": {
+            "amount": 943500000,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 57,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+              "row": "Total General Fund Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "budgeted-fte",
+          "basis": "Budgeted full-time-equivalent positions in General Fund departments",
+          "value": {
+            "amount": 5858.25,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 18",
+              "table": "Summary of Position Allocations by Fund",
+              "row": "Total General Fund",
+              "column": "FY 2026 Budget Total FTEs"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund-letter",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "net-of-transfers",
+          "precision": 1,
+          "title": "Adopted FY 2026 Budget (Net of Transfers)",
+          "total": {
+            "amount": 3646722462,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 15,
+              "pageLabel": "printed page i",
+              "table": "Adopted FY 2026 Budget (Net of Transfers)",
+              "row": "Total All Funds",
+              "column": "Adopted FY 2026 Budget (Net of Transfers)"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 943500000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "General Fund",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "reimbursements-and-transfers-to-other-funds",
+              "name": "Reimbursements and transfers to Other Funds",
+              "original": "Reimbursements and transfers to Other Funds",
+              "amount": -74044669,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Reimbursements and transfers to Other Funds",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 991738515,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Aviation",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-area-transit-system-cats",
+              "name": "Charlotte Area Transit System (CATS)",
+              "original": "Charlotte Area Transit System (CATS)",
+              "amount": 331394755,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Charlotte Area Transit System (CATS)",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "charlotte-water",
+              "name": "Charlotte Water",
+              "original": "Charlotte Water",
+              "amount": 828774644,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Charlotte Water",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "storm-water",
+              "name": "Storm Water",
+              "original": "Storm Water",
+              "amount": 127788390,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Storm Water",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-investment-plan",
+              "name": "General Capital Investment Plan",
+              "original": "General Capital Investment Plan",
+              "amount": 81148945,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "General Capital Investment Plan",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "general-capital-debt-service",
+              "name": "General Capital Debt Service",
+              "original": "General Capital Debt Service",
+              "amount": 74770993,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "General Capital Debt Service",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "pay-as-you-go-funds",
+              "name": "Pay-As-You-Go Funds",
+              "original": "Pay-As-You-Go Funds",
+              "amount": 28257064,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Pay-As-You-Go Funds",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "special-revenue-funds",
+              "name": "Special Revenue Funds",
+              "original": "Special Revenue Funds",
+              "amount": 199898728,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Special Revenue Funds",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "debt-service-special-revenue-funds",
+              "name": "Debt Service - Special Revenue Funds",
+              "original": "Debt Service - Special Revenue Funds",
+              "amount": 32755596,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Debt Service - Special Revenue Funds",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            },
+            {
+              "key": "internal-service-funds",
+              "name": "Internal Service Funds",
+              "original": "Internal Service Funds",
+              "amount": 80739501,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page i",
+                "table": "Adopted FY 2026 Budget (Net of Transfers)",
+                "row": "Internal Service Funds",
+                "column": "Adopted FY 2026 Budget (Net of Transfers)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-gross",
+          "precision": 1,
+          "title": "Summary of Expenditures: General Fund Gross Expenditures",
+          "total": {
+            "amount": 943500000,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 59,
+              "pageLabel": "printed page 13",
+              "table": "Summary of Expenditures: General Fund Gross Expenditures",
+              "row": "Total General Fund Expenditures",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 6754633,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "City Attorney",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1537009,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "City Clerk",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 3541370,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "City Manager",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "communication-and-marketing",
+              "name": "Communication and Marketing",
+              "original": "Communication and Marketing8",
+              "amount": 4278905,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Communication and Marketing8",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "community-relations",
+              "name": "Community Relations",
+              "original": "Community Relations10",
+              "amount": 2546969,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Community Relations10",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "contracting-and-procurement",
+              "name": "Contracting and Procurement",
+              "original": "Contracting and Procurement7",
+              "amount": 8567637,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Contracting and Procurement7",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development11",
+              "amount": 7560363,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Economic Development11",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance²",
+              "amount": 12112152,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Finance²",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 207798347,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Fire",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services1,4,6,7,9",
+              "amount": 34374521,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "General Services1,4,6,7,9",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-and-neighborhood-services",
+              "name": "Housing and Neighborhood Services",
+              "original": "Housing and Neighborhood Services5,10",
+              "amount": 25515548,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Housing and Neighborhood Services5,10",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources6",
+              "amount": 8639743,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Human Resources6",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "innovation-and-technology",
+              "name": "Innovation and Technology",
+              "original": "Innovation & Technology3",
+              "amount": 53658946,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Innovation & Technology3",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "internal-audit",
+              "name": "Internal Audit",
+              "original": "Internal Audit",
+              "amount": 1826348,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Internal Audit",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "mayor-and-city-council",
+              "name": "Mayor and City Council",
+              "original": "Mayor and City Council8",
+              "amount": 2703178,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Mayor and City Council8",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "planning-design-and-development",
+              "name": "Planning, Design, and Development",
+              "original": "Planning, Design, and Development",
+              "amount": 17023864,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Planning, Design, and Development",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police9,10",
+              "amount": 366194870,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Police9,10",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "solid-waste-services",
+              "name": "Solid Waste Services",
+              "original": "Solid Waste Services",
+              "amount": 91206788,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Solid Waste Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "special-initiatives",
+              "name": "Special Initiatives",
+              "original": "Special Initiatives6,10",
+              "amount": 4399692,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Special Initiatives6,10",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "strategy-and-budget",
+              "name": "Strategy and Budget",
+              "original": "Strategy and Budget11",
+              "amount": 2732202,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Strategy and Budget11",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 37606631,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Transportation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "non-departmental",
+              "name": "Non-Departmental",
+              "original": "Non-Departmental",
+              "amount": 42920284,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 59,
+                "pageLabel": "printed page 13",
+                "table": "Summary of Expenditures: General Fund Gross Expenditures",
+                "row": "Non-Departmental",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-gross",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+          "total": {
+            "amount": 943500000,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 57,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+              "row": "Total General Fund Revenues",
+              "column": "FY 2026 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-tax-current-year-base",
+              "name": "Property Tax - Current Year Base",
+              "original": "Property Tax - Current Year Base",
+              "amount": 487075277,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Property Tax - Current Year Base",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "property-tax-synthetic-tig",
+              "name": "Property Tax - Synthetic TIG",
+              "original": "Property Tax - Synthetic TIG",
+              "amount": 2035766,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Property Tax - Synthetic TIG",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "prior-year",
+              "name": "Prior Year",
+              "original": "Prior Year",
+              "amount": 5800000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Prior Year",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "rebates",
+              "name": "Rebates",
+              "original": "Rebates",
+              "amount": -2400000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Rebates",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "penalties",
+              "name": "Penalties",
+              "original": "Penalties",
+              "amount": 650000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Penalties",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "interest",
+              "name": "Interest",
+              "original": "Interest",
+              "amount": 1700000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Interest",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sales-article-39-1-0-and-half-of-article-42-0-5",
+              "name": "Sales - Article 39 (1.0%) and half of Article 42 (0.5%)",
+              "original": "Sales - Article 39 (1.0%) and half of Article 42 (0.5%)",
+              "amount": 153353397,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sales - Article 39 (1.0%) and half of Article 42 (0.5%)",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "utility-franchise",
+              "name": "Utility Franchise",
+              "original": "Utility Franchise",
+              "amount": 63897043,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Utility Franchise",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "law-enforcement-services-county",
+              "name": "Law Enforcement Services - County",
+              "original": "Law Enforcement Services - County",
+              "amount": 19875395,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Law Enforcement Services - County",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "small-town-service-fees",
+              "name": "Small Town Service Fees",
+              "original": "Small Town Service Fees",
+              "amount": 135000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Small Town Service Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "school-resource-officers-school",
+              "name": "School Resource Officers - School",
+              "original": "School Resource Officers - School",
+              "amount": 8978561,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "School Resource Officers - School",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "beer-and-wine-tax",
+              "name": "Beer and Wine Tax",
+              "original": "Beer & Wine Tax",
+              "amount": 4505070,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Beer & Wine Tax",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-waste-disposal-tax",
+              "name": "State Waste Disposal Tax",
+              "original": "State Waste Disposal Tax",
+              "amount": 712000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "State Waste Disposal Tax",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "refuse-disposal-fees",
+              "name": "Refuse Disposal Fees",
+              "original": "Refuse Disposal Fees",
+              "amount": 44788761,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Refuse Disposal Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "business-garbage-fees",
+              "name": "Business Garbage Fees",
+              "original": "Business Garbage Fees",
+              "amount": 320400,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 53,
+                "pageLabel": "printed page 7",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Business Garbage Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "motor-vehicle-licenses",
+              "name": "Motor Vehicle Licenses",
+              "original": "Motor Vehicle Licenses",
+              "amount": 3345298,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Motor Vehicle Licenses",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "motor-vehicle-licenses-rebates",
+              "name": "Motor Vehicle Licenses - Rebates",
+              "original": "Motor Vehicle Licenses - Rebates",
+              "amount": -55000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Motor Vehicle Licenses - Rebates",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-licenses-fertile",
+              "name": "Animal Licenses - Fertile",
+              "original": "Animal Licenses - Fertile",
+              "amount": 125000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal Licenses - Fertile",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-licenses-spay-neuter",
+              "name": "Animal Licenses - Spay/Neuter",
+              "original": "Animal Licenses - Spay/Neuter",
+              "amount": 360000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal Licenses - Spay/Neuter",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-plan-review-fees",
+              "name": "Fire Plan Review Fees",
+              "original": "Fire Plan Review Fees",
+              "amount": 3591515,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Fire Plan Review Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-licenses-city-billed",
+              "name": "Vehicle Licenses - City Billed",
+              "original": "Vehicle Licenses - City Billed",
+              "amount": 12000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Vehicle Licenses - City Billed",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-permits",
+              "name": "Fire Permits",
+              "original": "Fire Permits",
+              "amount": 5110780,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Fire Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-for-hire-fees-and-permits",
+              "name": "Vehicle for Hire Fees and Permits",
+              "original": "Vehicle for Hire Fees and Permits",
+              "amount": 263830,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Vehicle for Hire Fees and Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "carrier-franchise-fees",
+              "name": "Carrier Franchise Fees",
+              "original": "Carrier Franchise Fees",
+              "amount": 77171,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Carrier Franchise Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "video-programming-cable-franchise",
+              "name": "Video Programming (Cable Franchise)",
+              "original": "Video Programming (Cable Franchise)",
+              "amount": 5852384,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Video Programming (Cable Franchise)",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "development-plan-review-fees",
+              "name": "Development Plan Review Fees",
+              "original": "Development Plan Review Fees",
+              "amount": 1252375,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Development Plan Review Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sexually-oriented-businesses",
+              "name": "Sexually Oriented Businesses",
+              "original": "Sexually Oriented Businesses",
+              "amount": 115175,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sexually Oriented Businesses",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "temporary-infrastructure-permits",
+              "name": "Temporary Infrastructure Permits",
+              "original": "Temporary Infrastructure Permits",
+              "amount": 17260,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Temporary Infrastructure Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "e-scooter-permit-fee",
+              "name": "E-Scooter Permit Fee",
+              "original": "E-Scooter Permit Fee",
+              "amount": 468915,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "E-Scooter Permit Fee",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-and-parade-permits",
+              "name": "Parking and Parade Permits",
+              "original": "Parking and Parade Permits",
+              "amount": 492585,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Parking and Parade Permits",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-for-hire-penalties",
+              "name": "Vehicle for Hire Penalties",
+              "original": "Vehicle for Hire Penalties",
+              "amount": 1000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Vehicle for Hire Penalties",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "housing-code-violations",
+              "name": "Housing Code Violations",
+              "original": "Housing Code Violations",
+              "amount": 260000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Housing Code Violations",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-citations",
+              "name": "Parking Citations",
+              "original": "Parking Citations",
+              "amount": 2393525,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Parking Citations",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-citation-penalties",
+              "name": "Parking Citation Penalties",
+              "original": "Parking Citation Penalties",
+              "amount": 280000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Parking Citation Penalties",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "security-alarm-fines",
+              "name": "Security Alarm Fines",
+              "original": "Security Alarm Fines",
+              "amount": 819448,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Security Alarm Fines",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-citation-fines",
+              "name": "Fire Citation Fines",
+              "original": "Fire Citation Fines",
+              "amount": 15000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Fire Citation Fines",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "zoning-enforcement-fines",
+              "name": "Zoning Enforcement Fines",
+              "original": "Zoning Enforcement Fines",
+              "amount": 220000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Zoning Enforcement Fines",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "court-assessment-crime-lab",
+              "name": "Court Assessment Crime Lab",
+              "original": "Court Assessment Crime Lab",
+              "amount": 15000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Court Assessment Crime Lab",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-license-penalties",
+              "name": "Animal License Penalties",
+              "original": "Animal License Penalties",
+              "amount": 35000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal License Penalties",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-citation-penalties",
+              "name": "Animal Citation Penalties",
+              "original": "Animal Citation Penalties",
+              "amount": 2500,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal Citation Penalties",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "court-costs-superior",
+              "name": "Court Costs - Superior",
+              "original": "Court Costs - Superior",
+              "amount": 80000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Court Costs - Superior",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-license-late-fees",
+              "name": "Animal License Late Fees",
+              "original": "Animal License Late Fees",
+              "amount": 25000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 54,
+                "pageLabel": "printed page 8",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal License Late Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "wireless-communications",
+              "name": "Wireless Communications",
+              "original": "Wireless Communications¹",
+              "amount": 864371,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Wireless Communications¹",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "first-responder",
+              "name": "First Responder",
+              "original": "First Responder",
+              "amount": 499035,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "First Responder",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "procurement-services",
+              "name": "Procurement Services",
+              "original": "Procurement Services",
+              "amount": 110000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Procurement Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "customer-services-charmeck-311",
+              "name": "Customer Services - CharMeck 311",
+              "original": "Customer Services - CharMeck 311",
+              "amount": 1562097,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Customer Services - CharMeck 311",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cmgc-occupancy",
+              "name": "CMGC Occupancy",
+              "original": "CMGC Occupancy",
+              "amount": 1041668,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "CMGC Occupancy",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "county-fire-reimbursement",
+              "name": "County Fire Reimbursement",
+              "original": "County Fire Reimbursement",
+              "amount": 850000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "County Fire Reimbursement",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "abc-stores-revenue",
+              "name": "ABC Stores Revenue",
+              "original": "ABC Stores Revenue",
+              "amount": 11220741,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "ABC Stores Revenue",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "enhanced-user-fees",
+              "name": "Enhanced User Fees",
+              "original": "Enhanced User Fees",
+              "amount": 349625,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Enhanced User Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "zoning-petition-filing-fees",
+              "name": "Zoning Petition Filing Fees",
+              "original": "Zoning Petition Filing Fees",
+              "amount": 1713190,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Zoning Petition Filing Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "annexation-fees",
+              "name": "Annexation Fees",
+              "original": "Annexation Fees",
+              "amount": 5000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Annexation Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "subdivision-services",
+              "name": "Subdivision Services",
+              "original": "Subdivision Services",
+              "amount": 8320315,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Subdivision Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "zoning-admin-fees",
+              "name": "Zoning Admin Fees",
+              "original": "Zoning Admin Fees",
+              "amount": 200634,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Zoning Admin Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "historic-district-fee",
+              "name": "Historic District Fee",
+              "original": "Historic District Fee",
+              "amount": 125160,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Historic District Fee",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "procurement-professional-services",
+              "name": "Procurement Professional Services",
+              "original": "Procurement Professional Services",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Procurement Professional Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "procurement-ccpa",
+              "name": "Procurement CCPA",
+              "original": "Procurement CCPA",
+              "amount": 750000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Procurement CCPA",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "park-it-program-fees",
+              "name": "Park It! Program Fees",
+              "original": "Park It! Program Fees",
+              "amount": 2500,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Park It! Program Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-garage-fees",
+              "name": "Parking Garage Fees",
+              "original": "Parking Garage Fees",
+              "amount": 1269280,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Parking Garage Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "parking-meter-revenue",
+              "name": "Parking Meter Revenue",
+              "original": "Parking Meter Revenue",
+              "amount": 3033495,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Parking Meter Revenue",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "underbrush-and-debris-removal",
+              "name": "Underbrush and Debris Removal",
+              "original": "Underbrush and Debris Removal",
+              "amount": 325000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Underbrush and Debris Removal",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "demolition-clearing",
+              "name": "Demolition - Clearing",
+              "original": "Demolition - Clearing",
+              "amount": 180000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Demolition - Clearing",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "utility-street-cuts",
+              "name": "Utility Street Cuts",
+              "original": "Utility Street Cuts",
+              "amount": 2400000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Utility Street Cuts",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "rent-revenue-misc",
+              "name": "Rent Revenue - Misc.",
+              "original": "Rent Revenue - Misc.",
+              "amount": 663259,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Rent Revenue - Misc.",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "right-of-way-leases",
+              "name": "Right of Way Leases",
+              "original": "Right of Way Leases",
+              "amount": 1326884,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 55,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Right of Way Leases",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "state-reimbursement-for-services-provided-transportation-fire",
+              "name": "State Reimbursement for Services Provided - Transportation/Fire",
+              "original": "State Reimbursement for Services Provided - Transportation/Fire",
+              "amount": 1375886,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "State Reimbursement for Services Provided - Transportation/Fire",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "federal-reimbursement-for-services-provided-fire",
+              "name": "Federal Reimbursement for Services Provided - Fire",
+              "original": "Federal Reimbursement for Services Provided - Fire",
+              "amount": 400000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Federal Reimbursement for Services Provided - Fire",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "special-events-administration-fees",
+              "name": "Special Events Administration Fees",
+              "original": "Special Events Administration Fees",
+              "amount": 325000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Special Events Administration Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "special-events-on-duty-pull",
+              "name": "Special Events - On Duty Pull",
+              "original": "Special Events - On Duty Pull",
+              "amount": 550000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Special Events - On Duty Pull",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sale-of-animals",
+              "name": "Sale of Animals",
+              "original": "Sale of Animals",
+              "amount": 70000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sale of Animals",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "spay-neuter-fees",
+              "name": "Spay/Neuter Fees",
+              "original": "Spay/Neuter Fees",
+              "amount": 45000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Spay/Neuter Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "vehicle-towing-and-storage",
+              "name": "Vehicle Towing and Storage",
+              "original": "Vehicle Towing and Storage",
+              "amount": 145000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Vehicle Towing and Storage",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "animal-reclaim-fees",
+              "name": "Animal Reclaim Fees",
+              "original": "Animal Reclaim Fees",
+              "amount": 70000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Animal Reclaim Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sale-of-cemetery-lots",
+              "name": "Sale of Cemetery Lots",
+              "original": "Sale of Cemetery Lots",
+              "amount": 497004,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sale of Cemetery Lots",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "grave-digging",
+              "name": "Grave Digging",
+              "original": "Grave Digging",
+              "amount": 511650,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Grave Digging",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "monument-foundation",
+              "name": "Monument Foundation",
+              "original": "Monument Foundation",
+              "amount": 85731,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Monument Foundation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "interest-on-investments",
+              "name": "Interest on Investments",
+              "original": "Interest on Investments",
+              "amount": 6198253,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Interest on Investments",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "transaction-fees",
+              "name": "Transaction Fees",
+              "original": "Transaction Fees",
+              "amount": 550000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Transaction Fees",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "interest-on-liens",
+              "name": "Interest on Liens",
+              "original": "Interest on Liens",
+              "amount": 125000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Interest on Liens",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "damage-to-city-owned-equipment",
+              "name": "Damage to City-Owned Equipment",
+              "original": "Damage to City-Owned Equipment",
+              "amount": 1100000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Damage to City-Owned Equipment",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "reimbursement-for-city-car-use",
+              "name": "Reimbursement for City Car Use",
+              "original": "Reimbursement for City Car Use",
+              "amount": 170000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Reimbursement for City Car Use",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sale-of-salvage",
+              "name": "Sale of Salvage",
+              "original": "Sale of Salvage",
+              "amount": 175000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sale of Salvage",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "sale-of-used-autos",
+              "name": "Sale of Used Autos",
+              "original": "Sale of Used Autos",
+              "amount": 800000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Sale of Used Autos",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "miscellaneous-grants-and-contributions",
+              "name": "Miscellaneous Grants and Contributions",
+              "original": "Miscellaneous Grants and Contributions",
+              "amount": 97206,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Miscellaneous Grants and Contributions",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "reimbursement-for-city-services-solid-waste-special-services",
+              "name": "Reimbursement for City Services - Solid Waste Special Services",
+              "original": "Reimbursement for City Services - Solid Waste Special Services",
+              "amount": 120000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Reimbursement for City Services - Solid Waste Special Services",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "google-fiber-hut-lease-agreement",
+              "name": "Google Fiber Hut Lease Agreement",
+              "original": "Google Fiber Hut Lease Agreement",
+              "amount": 66000,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Google Fiber Hut Lease Agreement",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "other-revenue",
+              "name": "Other Revenue",
+              "original": "Other Revenue",
+              "amount": 558213,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Other Revenue",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "heavy-equipment-tax",
+              "name": "Heavy Equipment Tax",
+              "original": "Heavy Equipment Tax",
+              "amount": 1210070,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Heavy Equipment Tax",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-storm-water",
+              "name": "Cost Allocation - Storm Water",
+              "original": "Cost Allocation - Storm Water",
+              "amount": 2923540,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Storm Water",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-charlotte-water",
+              "name": "Cost Allocation - Charlotte Water",
+              "original": "Cost Allocation - Charlotte Water",
+              "amount": 17463946,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Charlotte Water",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-aviation",
+              "name": "Cost Allocation - Aviation",
+              "original": "Cost Allocation - Aviation",
+              "amount": 6945693,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Aviation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "fire-control-services-aviation",
+              "name": "Fire Control Services - Aviation",
+              "original": "Fire Control Services - Aviation",
+              "amount": 13103490,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Fire Control Services - Aviation",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "account-services-storm-water",
+              "name": "Account Services - Storm Water",
+              "original": "Account Services - Storm Water",
+              "amount": 1920132,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Account Services - Storm Water",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "account-services-charlotte-water",
+              "name": "Account Services - Charlotte Water",
+              "original": "Account Services - Charlotte Water",
+              "amount": 4253489,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Account Services - Charlotte Water",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-cats",
+              "name": "Cost Allocation - CATS",
+              "original": "Cost Allocation - CATS",
+              "amount": 8557032,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - CATS",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-risk-management",
+              "name": "Cost Allocation - Risk Management",
+              "original": "Cost Allocation - Risk Management",
+              "amount": 252439,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Risk Management",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-public-safety-communications",
+              "name": "Cost Allocation - Public Safety Communications",
+              "original": "Cost Allocation - Public Safety Communications",
+              "amount": 90540,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Public Safety Communications",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cost-allocation-fleet",
+              "name": "Cost Allocation - Fleet",
+              "original": "Cost Allocation - Fleet",
+              "amount": 2970315,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cost Allocation - Fleet",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "police-services-aviation-and-cats",
+              "name": "Police Services - Aviation and CATS",
+              "original": "Police Services - Aviation & CATS",
+              "amount": 15215887,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Police Services - Aviation & CATS",
+                "column": "FY 2026 Adopted"
+              }
+            },
+            {
+              "key": "cemetery-trust",
+              "name": "Cemetery Trust",
+              "original": "Cemetery Trust",
+              "amount": 143799,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Summary of Revenues: General Fund)",
+                "row": "Cemetery Trust",
+                "column": "FY 2026 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-general-fund",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "budgeted-fte",
+          "precision": 0.01,
+          "title": "Summary of Position Allocations by Fund",
+          "total": {
+            "amount": 5858.25,
+            "receipt": {
+              "doc": "fy2026-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 18",
+              "table": "Summary of Position Allocations by Fund",
+              "row": "Total General Fund",
+              "column": "FY 2026 Budget Total FTEs"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 52,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "City Attorney",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 11,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "City Clerk",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager's Office⁵",
+              "amount": 11,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "City Manager's Office⁵",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "communication-and-marketing",
+              "name": "Communication and Marketing",
+              "original": "Communication and Marketing⁹",
+              "amount": 28,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Communication and Marketing⁹",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "community-relations",
+              "name": "Community Relations",
+              "original": "Community Relations8",
+              "amount": 19,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Community Relations8",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "contracting-and-procurement",
+              "name": "Contracting and Procurement",
+              "original": "Contracting and Procurement6",
+              "amount": 70,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Contracting and Procurement6",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development10",
+              "amount": 21,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Economic Development10",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance²",
+              "amount": 73,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Finance²",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 1361,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Fire",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services1,3,5,7,6",
+              "amount": 359,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "General Services1,3,5,7,6",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "housing-and-neighborhood-services",
+              "name": "Housing and Neighborhood Services",
+              "original": "Housing and Neighborhood Services8",
+              "amount": 224.75,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Housing and Neighborhood Services8",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 60,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Human Resources",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "innovation-and-technology",
+              "name": "Innovation and Technology",
+              "original": "Innovation and Technology⁴",
+              "amount": 205,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Innovation and Technology⁴",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "internal-audit",
+              "name": "Internal Audit",
+              "original": "Internal Audit",
+              "amount": 11,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Internal Audit",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "mayor-and-city-council",
+              "name": "Mayor and City Council",
+              "original": "Mayor and City Council⁹",
+              "amount": 22,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Mayor and City Council⁹",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "planning-design-and-development",
+              "name": "Planning, Design, and Development",
+              "original": "Planning, Design, and Development",
+              "amount": 145,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Planning, Design, and Development",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police7,8",
+              "amount": 2418.5,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Police7,8",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "solid-waste-services",
+              "name": "Solid Waste Services",
+              "original": "Solid Waste Services",
+              "amount": 321,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Solid Waste Services",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "special-initiatives",
+              "name": "Special Initiatives",
+              "original": "Special Initiatives⁵,8",
+              "amount": 23,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Special Initiatives⁵,8",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "strategy-and-budget",
+              "name": "Strategy and Budget",
+              "original": "Strategy and Budget10",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Strategy and Budget10",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            },
+            {
+              "key": "transportation",
+              "name": "Transportation",
+              "original": "Transportation",
+              "amount": 408,
+              "receipt": {
+                "doc": "fy2026-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 18",
+                "table": "Summary of Position Allocations by Fund",
+                "row": "Transportation",
+                "column": "FY 2026 Budget Total FTEs"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for the General Fund (Summary of Revenues), not money collected.",
+        "All-funds spending is net of transfers between funds, as the book presents it: transfers are appropriated in both funds, and the book removes the duplicate. It includes the year's capital appropriations (General Capital Investment Plan, Aviation, CATS, Charlotte Water and Storm Water capital).",
+        "Positions are recorded for the General Fund only: on the position table's page pdfplumber merges the Total All Funds row with the row above it, so the second reading cannot confirm the all-funds total (9,036.25 FTE as pdftotext reads it).",
+        "The book's By Fund and Activity table prints in a font pdftotext cannot decode, so the all-funds table is the City Manager's letter's budget summary only."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2026-proposed-all-funds-by-fund-letter",
+      "description": "fy2026-proposed: the 12 lines of \"Proposed FY 2026 Budget (Net of Transfers)\" add up to its stated total of 3,646,722,462 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-proposed-all-funds-by-fund-letter",
+      "description": "fy2026-proposed: the total of \"Proposed FY 2026 Budget (Net of Transfers)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-proposed-spending",
+      "description": "fy2026-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-proposed",
+      "description": "fy2026-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-proposed",
+      "description": "fy2026-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-all-funds-by-fund-letter",
+      "description": "fy2026-adopted: the 12 lines of \"Adopted FY 2026 Budget (Net of Transfers)\" add up to its stated total of 3,646,722,462 (within the book's rounding, 6.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-all-funds-by-fund-letter",
+      "description": "fy2026-adopted: the total of \"Adopted FY 2026 Budget (Net of Transfers)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-by-department",
+      "description": "fy2026-adopted: the 22 lines of \"Summary of Expenditures: General Fund Gross Expenditures\" add up to its stated total of 943,500,000 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-by-department",
+      "description": "fy2026-adopted: the total of \"Summary of Expenditures: General Fund Gross Expenditures\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the 100 lines of \"Budgeted revenue estimate (Summary of Revenues: General Fund)\" add up to its stated total of 943,500,000 (within the book's rounding, 50.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-general-fund-revenue-by-source",
+      "description": "fy2026-adopted: the total of \"Budgeted revenue estimate (Summary of Revenues: General Fund)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2026-adopted-positions-general-fund",
+      "description": "fy2026-adopted: the 21 lines of \"Summary of Position Allocations by Fund\" add up to its stated total of 5,858.25 (within the book's rounding, 0.11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2026-adopted-positions-general-fund",
+      "description": "fy2026-adopted: the total of \"Summary of Position Allocations by Fund\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2026-adopted-spending",
+      "description": "fy2026-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2026-adopted",
+      "description": "fy2026-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2026-adopted",
+      "description": "fy2026-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "29ec0a40c56b4cdab45756ec9823002b3d94e57f1bec9aa5306207bbce794221"
+    }
+  ],
+  "notes": [
+    "Budget figures are the City's plan for the year (the City Manager's proposal and the budget City Council adopted), not what was spent."
+  ]
+}

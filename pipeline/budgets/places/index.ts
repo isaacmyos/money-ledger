@@ -59,6 +59,7 @@ import { LITTLE_ROCK } from "../littlerock/0541000.ts";
 import { DISTRICT_OF_COLUMBIA } from "../dc/11.ts";
 import { KANSAS } from "../ks/20.ts";
 import { MONTANA } from "../mt/30.ts";
+import { CHARLOTTE } from "../charlotte/3712000.ts";
 import { DELAWARE } from "../de/10.ts";
 import { BOSTON } from "../boston/2507000.ts";
 import { BALTIMORE } from "../baltimore/2404000.ts";
@@ -123,6 +124,7 @@ export const PLACES: PlaceBudgetSpec[] = [
   DISTRICT_OF_COLUMBIA,
   KANSAS,
   MONTANA,
+  CHARLOTTE,
   DELAWARE,
   BOSTON,
   BALTIMORE,
