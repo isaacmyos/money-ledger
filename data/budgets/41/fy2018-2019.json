@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "placeName": "Oregon",
+  "cycle": "fy2018-2019",
+  "cycleLabel": "Fiscal years 2018 and 2019 (the 2017-19 biennium, July 1, 2017 to June 30, 2019)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "budget-highlights-2017-19",
+      "title": "2017-19 Budget Highlights: summary of the 2017-19 legislatively adopted budget",
+      "publisher": "Oregon Legislative Fiscal Office",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2017-19%20Budget%20Highlights.pdf",
+      "format": "pdf",
+      "sha256": "0e21b6e77b2eb564c82ce9eeec64c8c6f5271722de18a6c2b161a54c7aaf9465",
+      "bytes": 1997311,
+      "retrieved": "2026-12-13",
+      "pages": 181,
+      "sourceId": "budgets-41-budget-highlights-2017-19"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2017-07-07",
+      "label": "The 2017 regular session is completed; the 2017-19 legislatively adopted budget is the session's budget actions",
+      "status": "held",
+      "receipt": {
+        "doc": "budget-highlights-2017-19",
+        "page": 8,
+        "pageLabel": "page 5",
+        "table": "Summary of the legislatively adopted budget",
+        "row": null,
+        "column": null,
+        "quote": "and completed business on July 7th, within the constitutionally required timeframes."
+      }
+    }
+  ],
+  "snapshots": [],
+  "biennium": {
+    "label": "2017-19",
+    "snapshots": [
+      {
+        "id": "biennium-2017-19-adopted",
+        "stage": "adopted",
+        "stageLabel": "2017-19 Legislatively Adopted Budget, as LFO's Budget Highlights summarize it",
+        "columnLabel": "2017-19 Legislatively Adopted",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-total-expenditures",
+            "basis": "Total expenditures in the legislatively adopted budget for the biennium, every fund type (General Fund, Lottery Funds, Other Funds, Federal Funds, and Nonlimited Other and Federal Funds), as LFO's Summary of Expenditures totals them; special purpose appropriations not yet allocated to agencies are in the Emergency Board's",
+            "value": {
+              "amount": 74389819240,
+              "receipt": {
+                "doc": "budget-highlights-2017-19",
+                "page": 181,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2017-19 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-total-expenditures",
+            "basis": "General Fund expenditures in the legislatively adopted budget for the biennium",
+            "value": {
+              "amount": 19856146680,
+              "receipt": {
+                "doc": "budget-highlights-2017-19",
+                "page": 181,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "General Fund",
+                "column": "2017-19 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "general_fund",
+            "basisKey": "or-lab-general-fund-projected-revenue",
+            "basis": "Budgeted revenue estimate (2017-19 Legislatively Adopted Budget (May 2017 Forecast Revenues (millions))): the General Fund's projected revenue for the biennium in the Office of Economic Analysis's May forecast, on which the Legislature balanced the adopted budget (\"Projected Revenues\"). Beginning balance, reversions and the Legislature's revenue changes are listed apart and not included. An estimate, not actual collections.",
+            "value": {
+              "amount": 19416800000,
+              "receipt": {
+                "doc": "budget-highlights-2017-19",
+                "page": 14,
+                "pageLabel": "page 8",
+                "table": "2017-19 Legislatively Adopted Budget (May 2017 Forecast Revenues (millions))",
+                "row": "Projected Revenues",
+                "column": "2017-19 Legislatively Adopted Budget, May 2017 Forecast Revenues (millions): General Fund"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Summary of Expenditures: State of Oregon Total Expenditures",
+            "total": {
+              "amount": 74389819240,
+              "receipt": {
+                "doc": "budget-highlights-2017-19",
+                "page": 181,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2017-19 Legislatively Adopted"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "General Fund",
+                "amount": 19856146680,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "General Fund",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "Lottery Funds",
+                "amount": 1070626818,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Lottery Funds",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "Other Funds",
+                "amount": 16953354062,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds-nonlimited",
+                "name": "Other Funds Nonlimited",
+                "original": "Other Funds Nonlimited",
+                "amount": 14717543387,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds Nonlimited",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "Federal Funds",
+                "amount": 18845906772,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds-nonlimited",
+                "name": "Federal Funds Nonlimited",
+                "original": "Federal Funds Nonlimited",
+                "amount": 2946241521,
+                "receipt": {
+                  "doc": "budget-highlights-2017-19",
+                  "page": 181,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds Nonlimited",
+                  "column": "2017-19 Legislatively Adopted"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "Vetoes: the notes to LFO's Summary of Expenditures state (page E-1): \"The 2017-19 legislatively adopted budget reflects veto actions taken by the Governor in August 2017.\". The Governor's vetoes that stood are already out of these figures, so nothing is subtracted again."
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "biennium-only",
+      "description": "fy2018-2019: the state budgets for the 2017-19 biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2017-19-adopted-by-fund",
+      "description": "biennium-2017-19-adopted: the 6 lines of \"Summary of Expenditures: State of Oregon Total Expenditures\" add up to its stated total of 74,389,819,240 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2017-19-adopted-by-fund",
+      "description": "biennium-2017-19-adopted: the total of \"Summary of Expenditures: State of Oregon Total Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2017-19-adopted-spending",
+      "description": "biennium-2017-19-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2017-19-adopted",
+      "description": "biennium-2017-19-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2017-19-adopted",
+      "description": "biennium-2017-19-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Oregon budgets for the biennium as a whole, and its budget documents print two-year figures only, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
+    "The adopted budget only: the 2017-19 Governor's Budget book was not found on oregon.gov."
+  ]
+}

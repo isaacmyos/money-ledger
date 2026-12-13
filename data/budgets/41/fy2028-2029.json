@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "placeName": "Oregon",
+  "cycle": "fy2028-2029",
+  "cycleLabel": "Fiscal years 2028 and 2029 (the 2027-29 biennium, July 1, 2027 to June 30, 2029)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "gb-2027-29-expenditures",
+      "title": "2027-29 Governor's Budget, Expenditures section: Statewide Biennial Budget Summary and expenditures by program area, agency and fund",
+      "publisher": "Oregon Department of Administrative Services, Chief Financial Office",
+      "url": "https://www.oregon.gov/das/Financial/Governorbudget/expenditure-section.pdf",
+      "format": "pdf",
+      "sha256": "53572b82622bc39b223cabc4791a7ef2c8a8a300775ac90f0b0a4c80371c3f0c",
+      "bytes": 1103814,
+      "retrieved": "2026-12-13",
+      "pages": 26,
+      "sourceId": "budgets-41-gb-2027-29-expenditures"
+    },
+    {
+      "id": "budget-instructions-2027-29",
+      "title": "2027-2029 Budget and Legislative Concepts Instructions (March 2026)",
+      "publisher": "Oregon Department of Administrative Services, Chief Financial Office",
+      "url": "https://www.oregon.gov/das/Financial/Documents/2027-29BudgetInstructions-FINAL.pdf",
+      "format": "pdf",
+      "sha256": "f9deb50a7e4f38671550d6db1ca5442a1515f806b8d1fd92498359e1d0d9d69f",
+      "bytes": 1230679,
+      "retrieved": "2026-12-13",
+      "pages": 81,
+      "sourceId": "budgets-41-budget-instructions-2027-29"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-12-01",
+      "label": "The Governor's Recommended Budget for 2027-29 is released (DAS's budget calendar)",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "budget-instructions-2027-29",
+        "page": 10,
+        "pageLabel": "page 10",
+        "table": "Budget calendar, Phase 4 – Final Decisions",
+        "row": null,
+        "column": null,
+        "quote": "December 1, 2026 Governor’s Recommended Budget (GRB) released"
+      }
+    }
+  ],
+  "snapshots": [],
+  "biennium": {
+    "label": "2027-29",
+    "snapshots": [
+      {
+        "id": "biennium-2027-29-proposed",
+        "stage": "proposed",
+        "stageLabel": "2027-29 Governor's Budget",
+        "columnLabel": "2027-29 Governor's Budget",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-total-expenditures",
+            "basis": "All expenditures the Governor recommends for the biennium, every fund type (General Fund, Lottery Funds, Other Funds and Federal Funds, each including its nonlimited part), as the program-area summary's All Agencies block totals them; non-add expenditures (intra-agency transfers that fund administrative functions) are included, as the summary notes. Equal to the Statewide Biennial Budget Summary's \"Total 2027-29 Governor's Budget\"",
+            "value": {
+              "amount": 149771340775,
+              "receipt": {
+                "doc": "gb-2027-29-expenditures",
+                "page": 21,
+                "pageLabel": "page 21",
+                "table": "Expenditures by program area, agency and fund (program area totals)",
+                "row": "All Agencies: All Funds",
+                "column": "2027-29 Governor's Budget"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-total-expenditures",
+            "basis": "General Fund expenditures the Governor recommends for the biennium",
+            "value": {
+              "amount": 43152681072,
+              "receipt": {
+                "doc": "gb-2027-29-expenditures",
+                "page": 21,
+                "pageLabel": "page 21",
+                "table": "Expenditures by program area, agency and fund (program area totals)",
+                "row": "All Agencies: General Fund",
+                "column": "2027-29 Governor's Budget"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Expenditures by program area, agency and fund (program area totals), All Agencies by fund type",
+            "total": {
+              "amount": 149771340775,
+              "receipt": {
+                "doc": "gb-2027-29-expenditures",
+                "page": 21,
+                "pageLabel": "page 21",
+                "table": "Expenditures by program area, agency and fund (program area totals)",
+                "row": "All Agencies: All Funds",
+                "column": "2027-29 Governor's Budget"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "General Fund",
+                "amount": 43152681072,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "All Agencies: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "Lottery Funds",
+                "amount": 1810334464,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "All Agencies: Lottery Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "Other Funds",
+                "amount": 60519570786,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "All Agencies: Other Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "Federal Funds",
+                "amount": 44288754453,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "All Agencies: Federal Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              }
+            ]
+          },
+          {
+            "id": "by-program-area",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "department",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Expenditures by program area, agency and fund (program area totals), All Funds",
+            "total": {
+              "amount": 149771340775,
+              "receipt": {
+                "doc": "gb-2027-29-expenditures",
+                "page": 21,
+                "pageLabel": "page 21",
+                "table": "Expenditures by program area, agency and fund (program area totals)",
+                "row": "All Agencies: All Funds",
+                "column": "2027-29 Governor's Budget"
+              }
+            },
+            "lines": [
+              {
+                "key": "education",
+                "name": "Education",
+                "original": "Education Total",
+                "amount": 24778467777,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 4,
+                  "pageLabel": "page 4",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Education Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "health-and-human-services",
+                "name": "Health and Human Services",
+                "original": "Health & Human Services Total",
+                "amount": 67936074640,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 6,
+                  "pageLabel": "page 6",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Health & Human Services Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "public-safety",
+                "name": "Public Safety",
+                "original": "Public Safety Total",
+                "amount": 8184460311,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 8,
+                  "pageLabel": "page 8",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Public Safety Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "economic-and-community-development",
+                "name": "Economic and Community Development",
+                "original": "Economic & Community Development Total",
+                "amount": 14568351625,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 10,
+                  "pageLabel": "page 10",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Economic & Community Development Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "natural-resources",
+                "name": "Natural Resources",
+                "original": "Natural Resources Total",
+                "amount": 5045497455,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 13,
+                  "pageLabel": "page 13",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Natural Resources Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "transportation",
+                "name": "Transportation",
+                "original": "Transportation Total",
+                "amount": 6179827327,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 13,
+                  "pageLabel": "page 13",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Transportation Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "consumer-and-business-services",
+                "name": "Consumer and Business Services",
+                "original": "Consumer & Business Services Total",
+                "amount": 1277895468,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 16,
+                  "pageLabel": "page 16",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Consumer & Business Services Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "administration",
+                "name": "Administration",
+                "original": "Administration Total",
+                "amount": 19018379126,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 18,
+                  "pageLabel": "page 18",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Administration Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "legislative-branch",
+                "name": "Legislative Branch",
+                "original": "Legislative Branch Total",
+                "amount": 292416911,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 20,
+                  "pageLabel": "page 20",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Legislative Branch Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "judicial-branch",
+                "name": "Judicial Branch",
+                "original": "Judicial Branch Total",
+                "amount": 1810470135,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 20,
+                  "pageLabel": "page 20",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Judicial Branch Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "miscellaneous-programs",
+                "name": "Miscellaneous Programs",
+                "original": "Miscellaneous Programs Total",
+                "amount": 679500000,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Miscellaneous Programs Total: All Funds",
+                  "column": "2027-29 Governor's Budget"
+                }
+              }
+            ]
+          },
+          {
+            "id": "by-program-area-general-fund",
+            "measure": "spending",
+            "scope": "general_fund",
+            "dimension": "department",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Expenditures by program area, agency and fund (program area totals), General Fund",
+            "total": {
+              "amount": 43152681072,
+              "receipt": {
+                "doc": "gb-2027-29-expenditures",
+                "page": 21,
+                "pageLabel": "page 21",
+                "table": "Expenditures by program area, agency and fund (program area totals)",
+                "row": "All Agencies: General Fund",
+                "column": "2027-29 Governor's Budget"
+              }
+            },
+            "lines": [
+              {
+                "key": "education",
+                "name": "Education",
+                "original": "Education Total",
+                "amount": 16304516139,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 4,
+                  "pageLabel": "page 4",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Education Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "health-and-human-services",
+                "name": "Health and Human Services",
+                "original": "Health & Human Services Total",
+                "amount": 15879194888,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 6,
+                  "pageLabel": "page 6",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Health & Human Services Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "public-safety",
+                "name": "Public Safety",
+                "original": "Public Safety Total",
+                "amount": 5545049177,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 8,
+                  "pageLabel": "page 8",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Public Safety Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "economic-and-community-development",
+                "name": "Economic and Community Development",
+                "original": "Economic & Community Development Total",
+                "amount": 1768936028,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 10,
+                  "pageLabel": "page 10",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Economic & Community Development Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "natural-resources",
+                "name": "Natural Resources",
+                "original": "Natural Resources Total",
+                "amount": 904962459,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 13,
+                  "pageLabel": "page 13",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Natural Resources Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "transportation",
+                "name": "Transportation",
+                "original": "Transportation Total",
+                "amount": 88565375,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 13,
+                  "pageLabel": "page 13",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Transportation Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "consumer-and-business-services",
+                "name": "Consumer and Business Services",
+                "original": "Consumer & Business Services Total",
+                "amount": 41913493,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 16,
+                  "pageLabel": "page 16",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Consumer & Business Services Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "administration",
+                "name": "Administration",
+                "original": "Administration Total",
+                "amount": 644127950,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 18,
+                  "pageLabel": "page 18",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Administration Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "legislative-branch",
+                "name": "Legislative Branch",
+                "original": "Legislative Branch Total",
+                "amount": 279899211,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 20,
+                  "pageLabel": "page 20",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Legislative Branch Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "judicial-branch",
+                "name": "Judicial Branch",
+                "original": "Judicial Branch Total",
+                "amount": 1016016352,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 20,
+                  "pageLabel": "page 20",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Judicial Branch Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              },
+              {
+                "key": "miscellaneous-programs",
+                "name": "Miscellaneous Programs",
+                "original": "Miscellaneous Programs Total",
+                "amount": 679500000,
+                "receipt": {
+                  "doc": "gb-2027-29-expenditures",
+                  "page": 21,
+                  "pageLabel": "page 21",
+                  "table": "Expenditures by program area, agency and fund (program area totals)",
+                  "row": "Miscellaneous Programs Total: General Fund",
+                  "column": "2027-29 Governor's Budget"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "No budgeted revenue estimate: the Governor's Budget's revenue section (Governorbudget/revenue-section.pdf on oregon.gov) answered with an empty file when it was read (December 13, 2026)."
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "biennium-only",
+      "description": "fy2028-2029: the state budgets for the 2027-29 biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2027-29-proposed-by-fund",
+      "description": "biennium-2027-29-proposed: the 4 lines of \"Expenditures by program area, agency and fund (program area totals), All Agencies by fund type\" add up to its stated total of 149,771,340,775 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2027-29-proposed-by-fund",
+      "description": "biennium-2027-29-proposed: the total of \"Expenditures by program area, agency and fund (program area totals), All Agencies by fund type\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2027-29-proposed-by-program-area",
+      "description": "biennium-2027-29-proposed: the 11 lines of \"Expenditures by program area, agency and fund (program area totals), All Funds\" add up to its stated total of 149,771,340,775 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2027-29-proposed-by-program-area",
+      "description": "biennium-2027-29-proposed: the total of \"Expenditures by program area, agency and fund (program area totals), All Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2027-29-proposed-by-program-area-general-fund",
+      "description": "biennium-2027-29-proposed: the 11 lines of \"Expenditures by program area, agency and fund (program area totals), General Fund\" add up to its stated total of 43,152,681,072 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2027-29-proposed-by-program-area-general-fund",
+      "description": "biennium-2027-29-proposed: the total of \"Expenditures by program area, agency and fund (program area totals), General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2027-29-proposed-spending",
+      "description": "biennium-2027-29-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2027-29-proposed",
+      "description": "biennium-2027-29-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2027-29-proposed",
+      "description": "biennium-2027-29-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Oregon budgets for the biennium as a whole, and its budget documents print two-year figures only, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
+    "The proposal only: the Legislature takes up the 2027-29 budget in its 2027 session."
+  ]
+}

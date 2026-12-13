@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "placeName": "Oregon",
+  "cycle": "fy2022-2023",
+  "cycleLabel": "Fiscal years 2022 and 2023 (the 2021-23 biennium, July 1, 2021 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "budget-highlights-2021-23",
+      "title": "2021-23 Budget Highlights: summary of the 2021-23 legislatively adopted budget",
+      "publisher": "Oregon Legislative Fiscal Office",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2021-23%20Budget%20Highlights.pdf",
+      "format": "pdf",
+      "sha256": "ffcdb3e7546da9f51840c82532c2958eece46b2bf8f1534ce5f9597008ca4055",
+      "bytes": 4621728,
+      "retrieved": "2026-12-13",
+      "pages": 237,
+      "sourceId": "budgets-41-budget-highlights-2021-23"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2021-06-26",
+      "label": "The 2021 regular session is completed; the 2021-23 legislatively adopted budget is the session's budget actions",
+      "status": "held",
+      "receipt": {
+        "doc": "budget-highlights-2021-23",
+        "page": 5,
+        "pageLabel": "page 2",
+        "table": "Summary of the legislatively adopted budget",
+        "row": null,
+        "column": null,
+        "quote": "completed business on June 26th, meeting the constitutional deadline."
+      }
+    }
+  ],
+  "snapshots": [],
+  "biennium": {
+    "label": "2021-23",
+    "snapshots": [
+      {
+        "id": "biennium-2021-23-adopted",
+        "stage": "adopted",
+        "stageLabel": "2021-23 Legislatively Adopted Budget, as LFO's Budget Highlights summarize it",
+        "columnLabel": "2021-23 Legislatively Adopted",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-total-expenditures",
+            "basis": "Total expenditures in the legislatively adopted budget for the biennium, every fund type (General Fund, Lottery Funds, Other Funds, Federal Funds, and Nonlimited Other and Federal Funds), as LFO's Summary of Expenditures totals them; special purpose appropriations not yet allocated to agencies are in the Emergency Board's",
+            "value": {
+              "amount": 112787330873,
+              "receipt": {
+                "doc": "budget-highlights-2021-23",
+                "page": 237,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2021-23 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-total-expenditures",
+            "basis": "General Fund expenditures in the legislatively adopted budget for the biennium",
+            "value": {
+              "amount": 25445991039,
+              "receipt": {
+                "doc": "budget-highlights-2021-23",
+                "page": 237,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "General Fund",
+                "column": "2021-23 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "general_fund",
+            "basisKey": "or-lab-general-fund-projected-revenue",
+            "basis": "Budgeted revenue estimate (2021-23 Legislatively Adopted Budget (May 2021 Forecast Revenues (millions))): the General Fund's projected revenue for the biennium in the Office of Economic Analysis's May forecast, on which the Legislature balanced the adopted budget (\"Projected Revenues\"). Beginning balance, reversions and the Legislature's revenue changes are listed apart and not included. An estimate, not actual collections.",
+            "value": {
+              "amount": 23232500000,
+              "receipt": {
+                "doc": "budget-highlights-2021-23",
+                "page": 9,
+                "pageLabel": "page 6",
+                "table": "2021-23 Legislatively Adopted Budget (May 2021 Forecast Revenues (millions))",
+                "row": "Projected Revenues",
+                "column": "2021-23 Legislatively Adopted Budget, May 2021 Forecast Revenues (millions): General Fund"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Summary of Expenditures: State of Oregon Total Expenditures",
+            "total": {
+              "amount": 112787330873,
+              "receipt": {
+                "doc": "budget-highlights-2021-23",
+                "page": 237,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2021-23 Legislatively Adopted"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "General Fund",
+                "amount": 25445991039,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "General Fund",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "Lottery Funds",
+                "amount": 1362627091,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Lottery Funds",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "Other Funds",
+                "amount": 28168371031,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds-nonlimited",
+                "name": "Other Funds Nonlimited",
+                "original": "Other Funds Nonlimited",
+                "amount": 20399083128,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds Nonlimited",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "Federal Funds",
+                "amount": 32598121087,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds-nonlimited",
+                "name": "Federal Funds Nonlimited",
+                "original": "Federal Funds Nonlimited",
+                "amount": 4813137497,
+                "receipt": {
+                  "doc": "budget-highlights-2021-23",
+                  "page": 237,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds Nonlimited",
+                  "column": "2021-23 Legislatively Adopted"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "Vetoes: the notes to LFO's Summary of Expenditures state (page E-1): \"The 2021-23 legislatively adopted budget amounts reflect policy bill and line-item veto actions taken by the Governor in June and August 2021\". The Governor's vetoes that stood are already out of these figures, so nothing is subtracted again."
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "biennium-only",
+      "description": "fy2022-2023: the state budgets for the 2021-23 biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2021-23-adopted-by-fund",
+      "description": "biennium-2021-23-adopted: the 6 lines of \"Summary of Expenditures: State of Oregon Total Expenditures\" add up to its stated total of 112,787,330,873 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2021-23-adopted-by-fund",
+      "description": "biennium-2021-23-adopted: the total of \"Summary of Expenditures: State of Oregon Total Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2021-23-adopted-spending",
+      "description": "biennium-2021-23-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2021-23-adopted",
+      "description": "biennium-2021-23-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2021-23-adopted",
+      "description": "biennium-2021-23-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Oregon budgets for the biennium as a whole, and its budget documents print two-year figures only, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
+    "The adopted budget only: the 2021-23 Governor's Budget book was not found on oregon.gov (DAS's documents path answers 404 for it)."
+  ]
+}

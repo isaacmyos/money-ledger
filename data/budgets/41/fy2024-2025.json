@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "placeName": "Oregon",
+  "cycle": "fy2024-2025",
+  "cycleLabel": "Fiscal years 2024 and 2025 (the 2023-25 biennium, July 1, 2023 to June 30, 2025)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "gb-2023-25",
+      "title": "2023-25 Governor's Budget, State of Oregon",
+      "publisher": "Oregon Department of Administrative Services, Chief Financial Office",
+      "url": "https://www.oregon.gov/das/Financial/Documents/2023-25_gb.pdf",
+      "format": "pdf",
+      "sha256": "0e31608a724a1b06129df9fc118ad487a2531662bcaeac77bd4154f33efe6bcc",
+      "bytes": 11013274,
+      "retrieved": "2026-12-13",
+      "pages": 475,
+      "sourceId": "budgets-41-gb-2023-25"
+    },
+    {
+      "id": "budget-highlights-2023-25",
+      "title": "2023-25 Budget Highlights: summary of the 2023-25 legislatively adopted budget",
+      "publisher": "Oregon Legislative Fiscal Office",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2023-25%20Budget%20Highlights.pdf",
+      "format": "pdf",
+      "sha256": "26468425bf13805b3867d9e0f468e3c3991c848cfabf7f1a5e69a5449b4f88ac",
+      "bytes": 2328224,
+      "retrieved": "2026-12-13",
+      "pages": 141,
+      "sourceId": "budgets-41-budget-highlights-2023-25"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2023-06-25",
+      "label": "The 2023 regular session is completed; the 2023-25 legislatively adopted budget is the session's budget actions",
+      "status": "held",
+      "receipt": {
+        "doc": "budget-highlights-2023-25",
+        "page": 5,
+        "pageLabel": "page 2",
+        "table": "Summary of the legislatively adopted budget",
+        "row": null,
+        "column": null,
+        "quote": "The session was completed on June 25, meeting the constitutional deadline."
+      }
+    }
+  ],
+  "snapshots": [],
+  "biennium": {
+    "label": "2023-25",
+    "snapshots": [
+      {
+        "id": "biennium-2023-25-proposed",
+        "stage": "proposed",
+        "stageLabel": "2023-25 Governor's Budget",
+        "columnLabel": "2023-25 GOVERNOR'S BUDGET",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-gb-all-funds-summary",
+            "basis": "Expenditures the Governor recommends for the biennium by fund type (General Fund, Lottery Funds, Other Funds, Federal Funds), as the All Funds Summary prints them (deductions from resources); non-add expenditures (intra-agency transfers) are left out, as the summary's note says",
+            "value": {
+              "amount": 115415849650,
+              "receipt": {
+                "doc": "gb-2023-25",
+                "page": 342,
+                "pageLabel": "page 333",
+                "table": "All Funds Summary: Cash Balances, Expenditures",
+                "row": "SUBTOTAL",
+                "column": "2023-25 GOVERNOR'S BUDGET"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-gb-all-funds-summary",
+            "basis": "General Fund expenditures the Governor recommends for the biennium",
+            "value": {
+              "amount": 30302561710,
+              "receipt": {
+                "doc": "gb-2023-25",
+                "page": 342,
+                "pageLabel": "page 333",
+                "table": "All Funds Summary: Cash Balances, Expenditures",
+                "row": "GENERAL FUND",
+                "column": "2023-25 GOVERNOR'S BUDGET"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "all_funds",
+            "basisKey": "or-gb-all-funds-revenue",
+            "basis": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source): revenue of every fund for the biennium in the Governor's Budget, beginning balances not included (the summary's note). An estimate, not actual collections.",
+            "value": {
+              "amount": 125459629723,
+              "receipt": {
+                "doc": "gb-2023-25",
+                "page": 342,
+                "pageLabel": "page 333",
+                "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                "row": "TOTAL **",
+                "column": "2023-25 GOVERNOR'S BUDGET"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-gb-all-funds-summary",
+            "precision": 1,
+            "title": "All Funds Summary: Cash Balances, Expenditures",
+            "total": {
+              "amount": 115415849650,
+              "receipt": {
+                "doc": "gb-2023-25",
+                "page": 342,
+                "pageLabel": "page 333",
+                "table": "All Funds Summary: Cash Balances, Expenditures",
+                "row": "SUBTOTAL",
+                "column": "2023-25 GOVERNOR'S BUDGET"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "GENERAL FUND",
+                "amount": 30302561710,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "All Funds Summary: Cash Balances, Expenditures",
+                  "row": "GENERAL FUND",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "LOTTERY FUNDS",
+                "amount": 1845151366,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "All Funds Summary: Cash Balances, Expenditures",
+                  "row": "LOTTERY FUNDS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "OTHER FUNDS",
+                "amount": 47034493692,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "All Funds Summary: Cash Balances, Expenditures",
+                  "row": "OTHER FUNDS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "FEDERAL FUNDS",
+                "amount": 36233642882,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "All Funds Summary: Cash Balances, Expenditures",
+                  "row": "FEDERAL FUNDS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              }
+            ]
+          },
+          {
+            "id": "revenue-by-source",
+            "measure": "revenue",
+            "scope": "all_funds",
+            "dimension": "source",
+            "basisKey": "or-gb-all-funds-revenue",
+            "precision": 1,
+            "title": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+            "total": {
+              "amount": 125459629723,
+              "receipt": {
+                "doc": "gb-2023-25",
+                "page": 342,
+                "pageLabel": "page 333",
+                "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                "row": "TOTAL **",
+                "column": "2023-25 GOVERNOR'S BUDGET"
+              }
+            },
+            "lines": [
+              {
+                "key": "taxes",
+                "name": "Taxes",
+                "original": "TAXES",
+                "amount": 39849736043,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "TAXES",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "FEDERAL FUNDS",
+                "amount": 37129873429,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "FEDERAL FUNDS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "federal-funds-as-other-funds",
+                "name": "Federal Funds As Other Funds",
+                "original": "FEDERAL FUNDS AS OTHER FUNDS",
+                "amount": 2600629128,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "FEDERAL FUNDS AS OTHER FUNDS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "donations-and-contributions",
+                "name": "Donations and Contributions",
+                "original": "DONATIONS AND CONTRIBUTIONS",
+                "amount": 9311844707,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "DONATIONS AND CONTRIBUTIONS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "other",
+                "name": "Other",
+                "original": "OTHER",
+                "amount": 4625156139,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "OTHER",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "bond-sales",
+                "name": "Bond Sales",
+                "original": "BOND SALES",
+                "amount": 3420668493,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "BOND SALES",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "interest-earnings",
+                "name": "Interest Earnings",
+                "original": "INTEREST EARNINGS",
+                "amount": 15819398849,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "INTEREST EARNINGS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "liquor-and-other-sales-income",
+                "name": "Liquor and Other Sales Income",
+                "original": "LIQUOR AND OTHER SALES INCOME",
+                "amount": 1396850275,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "LIQUOR AND OTHER SALES INCOME",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "loan-repayments",
+                "name": "Loan Repayments",
+                "original": "LOAN REPAYMENTS",
+                "amount": 643133458,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "LOAN REPAYMENTS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "lottery-distributions",
+                "name": "Lottery Distributions",
+                "original": "LOTTERY DISTRIBUTIONS",
+                "amount": 1778828118,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "LOTTERY DISTRIBUTIONS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "charges-for-services",
+                "name": "Charges for Services",
+                "original": "CHARGES FOR SERVICES",
+                "amount": 6608241924,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "CHARGES FOR SERVICES",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "licenses-fines-and-fees",
+                "name": "Licenses, Fines and Fees",
+                "original": "LICENSES, FINES AND FEES",
+                "amount": 2267059330,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "LICENSES, FINES AND FEES",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              },
+              {
+                "key": "one-time-transfers",
+                "name": "One-Time Transfers",
+                "original": "ONE-TIME TRANSFERS",
+                "amount": 8209830,
+                "receipt": {
+                  "doc": "gb-2023-25",
+                  "page": 342,
+                  "pageLabel": "page 333",
+                  "table": "Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)",
+                  "row": "ONE-TIME TRANSFERS",
+                  "column": "2023-25 GOVERNOR'S BUDGET"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "On a narrower basis than the legislatively adopted budget's total: the All Funds Summary leaves out non-add expenditures, which the Legislative Fiscal Office's total includes."
+        ]
+      },
+      {
+        "id": "biennium-2023-25-adopted",
+        "stage": "adopted",
+        "stageLabel": "2023-25 Legislatively Adopted Budget, as LFO's Budget Highlights summarize it",
+        "columnLabel": "2023-25 Legislatively Adopted",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-total-expenditures",
+            "basis": "Total expenditures in the legislatively adopted budget for the biennium, every fund type (General Fund, Lottery Funds, Other Funds, Federal Funds, and Nonlimited Other and Federal Funds), as LFO's Summary of Expenditures totals them; special purpose appropriations not yet allocated to agencies are in the Emergency Board's",
+            "value": {
+              "amount": 121261406949,
+              "receipt": {
+                "doc": "budget-highlights-2023-25",
+                "page": 138,
+                "pageLabel": "page F-20",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2023-25 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-total-expenditures",
+            "basis": "General Fund expenditures in the legislatively adopted budget for the biennium",
+            "value": {
+              "amount": 31873575550,
+              "receipt": {
+                "doc": "budget-highlights-2023-25",
+                "page": 138,
+                "pageLabel": "page F-20",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "General Fund",
+                "column": "2023-25 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "general_fund",
+            "basisKey": "or-lab-general-fund-projected-revenue",
+            "basis": "Budgeted revenue estimate (2023-25 Legislatively Adopted Budget (May 2023 Forecast Revenues (millions))): the General Fund's projected revenue for the biennium in the Office of Economic Analysis's May forecast, on which the Legislature balanced the adopted budget (\"Projected Revenues (net of personal kicker)\"). Beginning balance, reversions and the Legislature's revenue changes are listed apart and not included. An estimate, not actual collections.",
+            "value": {
+              "amount": 25180000000,
+              "receipt": {
+                "doc": "budget-highlights-2023-25",
+                "page": 8,
+                "pageLabel": "page 5",
+                "table": "2023-25 Legislatively Adopted Budget (May 2023 Forecast Revenues (millions))",
+                "row": "Projected Revenues (net of personal kicker)",
+                "column": "2023-25 Legislatively Adopted Budget, May 2023 Forecast Revenues (millions): General Fund"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Summary of Expenditures: State of Oregon Total Expenditures",
+            "total": {
+              "amount": 121261406949,
+              "receipt": {
+                "doc": "budget-highlights-2023-25",
+                "page": 138,
+                "pageLabel": "page F-20",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2023-25 Legislatively Adopted"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "General Fund",
+                "amount": 31873575550,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "General Fund",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "Lottery Funds",
+                "amount": 1617149728,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Lottery Funds",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "Other Funds",
+                "amount": 31067364169,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds-nonlimited",
+                "name": "Other Funds Nonlimited",
+                "original": "Other Funds Nonlimited",
+                "amount": 18802409704,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds Nonlimited",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "Federal Funds",
+                "amount": 33278127700,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds-nonlimited",
+                "name": "Federal Funds Nonlimited",
+                "original": "Federal Funds Nonlimited",
+                "amount": 4622780098,
+                "receipt": {
+                  "doc": "budget-highlights-2023-25",
+                  "page": 138,
+                  "pageLabel": "page F-20",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds Nonlimited",
+                  "column": "2023-25 Legislatively Adopted"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "Vetoes: the notes to LFO's Summary of Expenditures state (page F-1): \"The 2023-25 legislatively adopted budget amounts reflect policy bill and line-item veto actions taken by the Governor in August 2023\". The Governor's vetoes that stood are already out of these figures, so nothing is subtracted again."
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "biennium-only",
+      "description": "fy2024-2025: the state budgets for the 2023-25 biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2023-25-proposed-by-fund",
+      "description": "biennium-2023-25-proposed: the 4 lines of \"All Funds Summary: Cash Balances, Expenditures\" add up to its stated total of 115,415,849,650 (within the book's rounding, 2.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2023-25-proposed-by-fund",
+      "description": "biennium-2023-25-proposed: the total of \"All Funds Summary: Cash Balances, Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2023-25-proposed-revenue-by-source",
+      "description": "biennium-2023-25-proposed: the 13 lines of \"Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)\" add up to its stated total of 125,459,629,723 (within the book's rounding, 7)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2023-25-proposed-revenue-by-source",
+      "description": "biennium-2023-25-proposed: the total of \"Budgeted revenue estimate (All Funds Summary: Revenues by Major Source)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2023-25-proposed-spending",
+      "description": "biennium-2023-25-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2023-25-proposed",
+      "description": "biennium-2023-25-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2023-25-proposed",
+      "description": "biennium-2023-25-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2023-25-adopted-by-fund",
+      "description": "biennium-2023-25-adopted: the 6 lines of \"Summary of Expenditures: State of Oregon Total Expenditures\" add up to its stated total of 121,261,406,949 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2023-25-adopted-by-fund",
+      "description": "biennium-2023-25-adopted: the total of \"Summary of Expenditures: State of Oregon Total Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2023-25-adopted-spending",
+      "description": "biennium-2023-25-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2023-25-adopted",
+      "description": "biennium-2023-25-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2023-25-adopted",
+      "description": "biennium-2023-25-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Oregon budgets for the biennium as a whole, and its budget documents print two-year figures only, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
+    "The proposed all-funds figure leaves out non-add expenditures, and the adopted figure includes them, so the two are on different bases (different basis keys).",
+    "Supplemental changes after adoption (the 2024 sessions, the Emergency Board, the 2025 rebalance) make the legislatively approved budget; they are not part of the adopted figures here."
+  ]
+}

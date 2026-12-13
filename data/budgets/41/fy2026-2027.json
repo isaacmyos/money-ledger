@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": 1,
+  "placeId": "41",
+  "placeName": "Oregon",
+  "cycle": "fy2026-2027",
+  "cycleLabel": "Fiscal years 2026 and 2027 (the 2025-27 biennium, July 1, 2025 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "biennial",
+  "documents": [
+    {
+      "id": "gb-2025-27",
+      "title": "2025-27 Governor's Budget, State of Oregon",
+      "publisher": "Oregon Department of Administrative Services, Chief Financial Office",
+      "url": "https://www.oregon.gov/das/Financial/Documents/2025-27_gb.pdf",
+      "format": "pdf",
+      "sha256": "a4b008a95e5c9a276d0a66711747e3bc3af80dd6c3a9c8b0d42c7952db2d180b",
+      "bytes": 14991669,
+      "retrieved": "2026-12-13",
+      "pages": 476,
+      "sourceId": "budgets-41-gb-2025-27"
+    },
+    {
+      "id": "lab-brief-2025-27",
+      "title": "Budget Information Brief 2025-2: 2025-27 Legislatively Adopted Budget",
+      "publisher": "Oregon Legislative Fiscal Office",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2025-2%20LAB%20Summary%202025-27.pdf",
+      "format": "pdf",
+      "sha256": "4be36034c00f7174f07b1858cb53e0dd3f18c67bb8686c53e81721eb6d46f6b6",
+      "bytes": 351922,
+      "retrieved": "2026-12-13",
+      "pages": 3,
+      "sourceId": "budgets-41-lab-brief-2025-27"
+    },
+    {
+      "id": "budget-highlights-2025-27",
+      "title": "2025-27 Budget Highlights: summary of the 2025-27 legislatively adopted budget",
+      "publisher": "Oregon Legislative Fiscal Office",
+      "url": "https://www.oregonlegislature.gov/lfo/Documents/2025-27%20Budget%20Highlights.pdf",
+      "format": "pdf",
+      "sha256": "7629b1fb6698a3caa02c43b39ca41a00ed36c8d4d9912dff918348b97ff89fc7",
+      "bytes": 2158934,
+      "retrieved": "2026-12-13",
+      "pages": 139,
+      "sourceId": "budgets-41-budget-highlights-2025-27"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2025-06-27",
+      "label": "The Legislature adopts the 2025-27 budget",
+      "status": "held",
+      "receipt": {
+        "doc": "lab-brief-2025-27",
+        "page": 1,
+        "pageLabel": "page 1",
+        "table": "General Fund and Lottery Funds Summary",
+        "row": null,
+        "column": null,
+        "quote": "On June 27, 2025, the Oregon Legislature adopted a 2025-27 budget"
+      }
+    }
+  ],
+  "snapshots": [],
+  "biennium": {
+    "label": "2025-27",
+    "snapshots": [
+      {
+        "id": "biennium-2025-27-proposed",
+        "stage": "proposed",
+        "stageLabel": "2025-27 Governor's Budget",
+        "columnLabel": "2025-27 Governor's Budget",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-gb-general-fund-summary",
+            "basis": "General Fund expenditures the Governor recommends for the biennium, as the Governor's Budget's General Fund Summaries print them (a deduction from available General Fund resources)",
+            "value": {
+              "amount": 37428894689,
+              "receipt": {
+                "doc": "gb-2025-27",
+                "page": 327,
+                "pageLabel": "page 305",
+                "table": "General Fund Summaries: Cash Balances",
+                "row": "LESS: EXPENDITURES",
+                "column": "2025-27 GOVERNOR'S BUDGET"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "general_fund",
+            "basisKey": "or-gb-general-fund-revenue",
+            "basis": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source): General Fund revenue for the biennium in the Governor's Budget, the Office of Economic Analysis's current-law forecast with the Governor's changes. Beginning balance not included. An estimate, not actual collections.",
+            "value": {
+              "amount": 35308488746,
+              "receipt": {
+                "doc": "gb-2025-27",
+                "page": 326,
+                "pageLabel": "page 304",
+                "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                "row": "Total General Fund Revenues",
+                "column": "2025-27 Governor's Budget"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "general-fund-revenue-by-source",
+            "measure": "revenue",
+            "scope": "general_fund",
+            "dimension": "source",
+            "basisKey": "or-gb-general-fund-revenue",
+            "precision": 1,
+            "title": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+            "total": {
+              "amount": 35308488746,
+              "receipt": {
+                "doc": "gb-2025-27",
+                "page": 326,
+                "pageLabel": "page 304",
+                "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                "row": "Total General Fund Revenues",
+                "column": "2025-27 Governor's Budget"
+              }
+            },
+            "lines": [
+              {
+                "key": "personal-income-taxes",
+                "name": "Personal Income Taxes",
+                "original": "Personal Income Taxes",
+                "amount": 30165069000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Personal Income Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "corporate-excise-and-income-taxes",
+                "name": "Corporate Excise and Income Taxes",
+                "original": "Corporate Excise and Income Taxes",
+                "amount": 3294781000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Corporate Excise and Income Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "insurance-taxes",
+                "name": "Insurance Taxes",
+                "original": "Insurance Taxes",
+                "amount": 197241000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Insurance Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "estate-taxes",
+                "name": "Estate Taxes",
+                "original": "Estate Taxes",
+                "amount": 694398000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Estate Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "cigarette-taxes",
+                "name": "Cigarette Taxes",
+                "original": "Cigarette Taxes",
+                "amount": 34174000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Cigarette Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "other-tobacco-products-taxes",
+                "name": "Other Tobacco Products Taxes",
+                "original": "Other Tobacco Products Taxes",
+                "amount": 62487000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Other Tobacco Products Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "other-taxes",
+                "name": "Other Taxes",
+                "original": "Other Taxes",
+                "amount": 2016000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Other Taxes",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "state-court-fees",
+                "name": "State Court Fees",
+                "original": "State Court Fees",
+                "amount": 115695000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "State Court Fees",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "secretary-of-state-corporation-fees",
+                "name": "Secretary of State Corporation Fees",
+                "original": "Secretary of State Corporation Fees",
+                "amount": 95400000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Secretary of State Corporation Fees",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "securities-fees",
+                "name": "Securities Fees",
+                "original": "Securities Fees",
+                "amount": 28192000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Securities Fees",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "charges-for-services",
+                "name": "Charges for Services",
+                "original": "Charges for Services",
+                "amount": 17768000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Charges for Services",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "sales-income",
+                "name": "Sales Income",
+                "original": "Sales Income",
+                "amount": 282169000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Sales Income",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "interest-earnings",
+                "name": "Interest Earnings",
+                "original": "Interest Earnings",
+                "amount": 297064000,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Interest Earnings",
+                  "column": "2025-27 Governor's Budget"
+                }
+              },
+              {
+                "key": "other",
+                "name": "Other",
+                "original": "Other",
+                "amount": 22034746,
+                "receipt": {
+                  "doc": "gb-2025-27",
+                  "page": 326,
+                  "pageLabel": "page 304",
+                  "table": "Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)",
+                  "row": "Other",
+                  "column": "2025-27 Governor's Budget"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "The General Fund only: the Governor's Budget's all-funds summaries (All Funds Summary, Statewide Biennial Budget Summary, Schedule V) are printed as pictures, with no text to read, so no all-funds figure is recorded for this proposal."
+        ]
+      },
+      {
+        "id": "biennium-2025-27-adopted",
+        "stage": "adopted",
+        "stageLabel": "2025-27 Legislatively Adopted Budget, as LFO's Budget Highlights summarize it",
+        "columnLabel": "2025-27 Legislatively Adopted",
+        "totals": [
+          {
+            "measure": "spending",
+            "scope": "all_funds",
+            "basisKey": "or-total-expenditures",
+            "basis": "Total expenditures in the legislatively adopted budget for the biennium, every fund type (General Fund, Lottery Funds, Other Funds, Federal Funds, and Nonlimited Other and Federal Funds), as LFO's Summary of Expenditures totals them; special purpose appropriations not yet allocated to agencies are in the Emergency Board's",
+            "value": {
+              "amount": 138885329451,
+              "receipt": {
+                "doc": "budget-highlights-2025-27",
+                "page": 137,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2025-27 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "spending",
+            "scope": "general_fund",
+            "basisKey": "or-total-expenditures",
+            "basis": "General Fund expenditures in the legislatively adopted budget for the biennium",
+            "value": {
+              "amount": 37323112893,
+              "receipt": {
+                "doc": "budget-highlights-2025-27",
+                "page": 137,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "General Fund",
+                "column": "2025-27 Legislatively Adopted"
+              }
+            }
+          },
+          {
+            "measure": "revenue",
+            "scope": "general_fund",
+            "basisKey": "or-lab-general-fund-projected-revenue",
+            "basis": "Budgeted revenue estimate (2025-27 Legislatively Adopted Budget (May 2025 Forecast Revenues (millions $))): the General Fund's projected revenue for the biennium in the Office of Economic Analysis's May forecast, on which the Legislature balanced the adopted budget (\"Projected Revenues (net of personal kicker)\"). Beginning balance, reversions and the Legislature's revenue changes are listed apart and not included. An estimate, not actual collections.",
+            "value": {
+              "amount": 35570600000,
+              "receipt": {
+                "doc": "budget-highlights-2025-27",
+                "page": 8,
+                "pageLabel": "page 5",
+                "table": "2025-27 Legislatively Adopted Budget (May 2025 Forecast Revenues (millions $))",
+                "row": "Projected Revenues (net of personal kicker)",
+                "column": "2025-27 Legislatively Adopted Budget, May 2025 Forecast Revenues (millions $): General Fund"
+              }
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "by-fund",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "fund",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "Summary of Expenditures: State of Oregon Total Expenditures",
+            "total": {
+              "amount": 138885329451,
+              "receipt": {
+                "doc": "budget-highlights-2025-27",
+                "page": 137,
+                "pageLabel": "page E-19",
+                "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                "row": "Total Expenditures",
+                "column": "2025-27 Legislatively Adopted"
+              }
+            },
+            "lines": [
+              {
+                "key": "general-fund",
+                "name": "General Fund",
+                "original": "General Fund",
+                "amount": 37323112893,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "General Fund",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "lottery-funds",
+                "name": "Lottery Funds",
+                "original": "Lottery Funds",
+                "amount": 1814744974,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Lottery Funds",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds",
+                "name": "Other Funds",
+                "original": "Other Funds",
+                "amount": 34295149918,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "other-funds-nonlimited",
+                "name": "Other Funds Nonlimited",
+                "original": "Other Funds Nonlimited",
+                "amount": 21767123307,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Other Funds Nonlimited",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds",
+                "name": "Federal Funds",
+                "original": "Federal Funds",
+                "amount": 39369914189,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              },
+              {
+                "key": "federal-funds-nonlimited",
+                "name": "Federal Funds Nonlimited",
+                "original": "Federal Funds Nonlimited",
+                "amount": 4315284170,
+                "receipt": {
+                  "doc": "budget-highlights-2025-27",
+                  "page": 137,
+                  "pageLabel": "page E-19",
+                  "table": "Summary of Expenditures: State of Oregon Total Expenditures",
+                  "row": "Federal Funds Nonlimited",
+                  "column": "2025-27 Legislatively Adopted"
+                }
+              }
+            ]
+          },
+          {
+            "id": "by-program-area",
+            "measure": "spending",
+            "scope": "all_funds",
+            "dimension": "department",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+            "total": {
+              "amount": 138885329451,
+              "receipt": {
+                "doc": "lab-brief-2025-27",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                "row": "Total",
+                "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+              }
+            },
+            "lines": [
+              {
+                "key": "state-school-fund",
+                "name": "State School Fund",
+                "original": "State School Fund",
+                "amount": 11359442690,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "State School Fund",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "education-post-secondary",
+                "name": "Education - Post Secondary",
+                "original": "Education - Post Secondary",
+                "amount": 4386167231,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Education - Post Secondary",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "education-other",
+                "name": "Education - Other",
+                "original": "Education - Other",
+                "amount": 7129090227,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Education - Other",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "human-svcs-oregon-health-authority",
+                "name": "Human Svcs - Oregon Health Authority",
+                "original": "Human Svcs - Oregon Health Authority",
+                "amount": 41878802580,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Human Svcs - Oregon Health Authority",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "human-svcs-dept-of-human-services",
+                "name": "Human Svcs - Dept. of Human Services",
+                "original": "Human Svcs - Dept. of Human Services",
+                "amount": 23005276846,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Human Svcs - Dept. of Human Services",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "human-services-other",
+                "name": "Human Services - Other",
+                "original": "Human Services - Other",
+                "amount": 55928448,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Human Services - Other",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "public-safety",
+                "name": "Public Safety",
+                "original": "Public Safety",
+                "amount": 7960801383,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Public Safety",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "judicial-branch",
+                "name": "Judicial Branch",
+                "original": "Judicial Branch",
+                "amount": 1068767918,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Judicial Branch",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "natural-resources",
+                "name": "Natural Resources",
+                "original": "Natural Resources",
+                "amount": 3886415857,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Natural Resources",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "economic-development",
+                "name": "Economic Development",
+                "original": "Economic Development",
+                "amount": 10781499826,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Economic Development",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "consumer-and-business-services",
+                "name": "Consumer and Business Services",
+                "original": "Consumer and Business Services",
+                "amount": 1191774722,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Consumer and Business Services",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "transportation",
+                "name": "Transportation",
+                "original": "Transportation",
+                "amount": 6129435224,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Transportation",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "administration",
+                "name": "Administration",
+                "original": "Administration",
+                "amount": 18976291817,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Administration",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "legislative-branch",
+                "name": "Legislative Branch",
+                "original": "Legislative Branch",
+                "amount": 274452333,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Legislative Branch",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              },
+              {
+                "key": "miscellaneous-emergency-fund",
+                "name": "Miscellaneous (Emergency Fund)",
+                "original": "Miscellaneous (Emergency Fund)",
+                "amount": 801182349,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds",
+                  "row": "Miscellaneous (Emergency Fund)",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: Total Funds"
+                }
+              }
+            ]
+          },
+          {
+            "id": "by-program-area-general-fund",
+            "measure": "spending",
+            "scope": "general_fund",
+            "dimension": "department",
+            "basisKey": "or-total-expenditures",
+            "precision": 1,
+            "title": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+            "total": {
+              "amount": 37323112893,
+              "receipt": {
+                "doc": "lab-brief-2025-27",
+                "page": 1,
+                "pageLabel": "page 1",
+                "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                "row": "Total",
+                "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+              }
+            },
+            "lines": [
+              {
+                "key": "state-school-fund",
+                "name": "State School Fund",
+                "original": "State School Fund",
+                "amount": 9868987525,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "State School Fund",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "education-post-secondary",
+                "name": "Education - Post Secondary",
+                "original": "Education - Post Secondary",
+                "amount": 3137997751,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Education - Post Secondary",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "education-other",
+                "name": "Education - Other",
+                "original": "Education - Other",
+                "amount": 1561767954,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Education - Other",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "human-svcs-oregon-health-authority",
+                "name": "Human Svcs - Oregon Health Authority",
+                "original": "Human Svcs - Oregon Health Authority",
+                "amount": 6298550852,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Human Svcs - Oregon Health Authority",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "human-svcs-dept-of-human-services",
+                "name": "Human Svcs - Dept. of Human Services",
+                "original": "Human Svcs - Dept. of Human Services",
+                "amount": 7456846684,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Human Svcs - Dept. of Human Services",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "human-services-other",
+                "name": "Human Services - Other",
+                "original": "Human Services - Other",
+                "amount": 31273837,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Human Services - Other",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "public-safety",
+                "name": "Public Safety",
+                "original": "Public Safety",
+                "amount": 4851955855,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Public Safety",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "judicial-branch",
+                "name": "Judicial Branch",
+                "original": "Judicial Branch",
+                "amount": 895452695,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Judicial Branch",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "natural-resources",
+                "name": "Natural Resources",
+                "original": "Natural Resources",
+                "amount": 591559060,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Natural Resources",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "economic-development",
+                "name": "Economic Development",
+                "original": "Economic Development",
+                "amount": 1039682573,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Economic Development",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "consumer-and-business-services",
+                "name": "Consumer and Business Services",
+                "original": "Consumer and Business Services",
+                "amount": 42377167,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Consumer and Business Services",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "transportation",
+                "name": "Transportation",
+                "original": "Transportation",
+                "amount": 52661026,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Transportation",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "administration",
+                "name": "Administration",
+                "original": "Administration",
+                "amount": 434336589,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Administration",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "legislative-branch",
+                "name": "Legislative Branch",
+                "original": "Legislative Branch",
+                "amount": 258480976,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Legislative Branch",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              },
+              {
+                "key": "miscellaneous-emergency-fund",
+                "name": "Miscellaneous (Emergency Fund)",
+                "original": "Miscellaneous (Emergency Fund)",
+                "amount": 801182349,
+                "receipt": {
+                  "doc": "lab-brief-2025-27",
+                  "page": 1,
+                  "pageLabel": "page 1",
+                  "table": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund",
+                  "row": "Miscellaneous (Emergency Fund)",
+                  "column": "2025-27 Legislatively Adopted Budget by Program Area and Fund Type: General Fund"
+                }
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "A two-year figure: Oregon budgets for the biennium as a whole. It is not a fiscal-year figure and is never split between the two years.",
+          "Vetoes: LFO's July 2025 brief (the program-area tables) says its figures are preliminary, the full summary being \"ultimately dependent upon final actions by the Governor on bills\"; the Budget Highlights, published in October 2025, print the same totals and mention no veto, so nothing is subtracted."
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "biennium-only",
+      "description": "fy2026-2027: the state budgets for the 2025-27 biennium as a whole and prints no fiscal-year figure, so every figure is a two-year total in the biennium table, each stage with a spending total, and none is split, halved or assigned to a fiscal year",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2025-27-proposed-general-fund-revenue-by-source",
+      "description": "biennium-2025-27-proposed: the 14 lines of \"Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)\" add up to its stated total of 35,308,488,746 (within the book's rounding, 7.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2025-27-proposed-general-fund-revenue-by-source",
+      "description": "biennium-2025-27-proposed: the total of \"Budgeted revenue estimate (Schedule I – Summary of General Fund Revenues by Major Source)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2025-27-proposed",
+      "description": "biennium-2025-27-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2025-27-proposed",
+      "description": "biennium-2025-27-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2025-27-adopted-by-fund",
+      "description": "biennium-2025-27-adopted: the 6 lines of \"Summary of Expenditures: State of Oregon Total Expenditures\" add up to its stated total of 138,885,329,451 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2025-27-adopted-by-fund",
+      "description": "biennium-2025-27-adopted: the total of \"Summary of Expenditures: State of Oregon Total Expenditures\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2025-27-adopted-by-program-area",
+      "description": "biennium-2025-27-adopted: the 15 lines of \"2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds\" add up to its stated total of 138,885,329,451 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2025-27-adopted-by-program-area",
+      "description": "biennium-2025-27-adopted: the total of \"2025-27 Legislatively Adopted Budget by Program Area and Fund Type, Total Funds\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-biennium-2025-27-adopted-by-program-area-general-fund",
+      "description": "biennium-2025-27-adopted: the 15 lines of \"2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund\" add up to its stated total of 37,323,112,893 (within the book's rounding, 8)",
+      "passed": true
+    },
+    {
+      "id": "total-biennium-2025-27-adopted-by-program-area-general-fund",
+      "description": "biennium-2025-27-adopted: the total of \"2025-27 Legislatively Adopted Budget by Program Area and Fund Type, General Fund\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-biennium-2025-27-adopted-spending",
+      "description": "biennium-2025-27-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-biennium-2025-27-adopted",
+      "description": "biennium-2025-27-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-biennium-2025-27-adopted",
+      "description": "biennium-2025-27-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Oregon budgets for the biennium as a whole, and its budget documents print two-year figures only, so every figure here is a two-year total for the biennium; no figure is given for a single fiscal year, and none is split between the two years.",
+    "The proposed figures are the General Fund only (the Governor's Budget prints its all-funds schedules as pictures); the adopted figures are every fund. The two General Fund figures come from different publishers' tables, so their difference is not only the Legislature's change.",
+    "Supplemental changes after adoption (the 2026 session, the Emergency Board) make the legislatively approved budget; they are not part of the adopted figures here."
+  ]
+}

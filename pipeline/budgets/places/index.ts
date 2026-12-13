@@ -75,6 +75,7 @@ import { SOUTH_DAKOTA } from "../sd/46.ts";
 import { MISSOURI } from "../mo/29.ts";
 import { WYOMING } from "../wy/56.ts";
 import { OKLAHOMA } from "../ok/40.ts";
+import { OREGON } from "../or/41.ts";
 import { NORTH_DAKOTA } from "../nd/38.ts";
 import { PORTLAND } from "../portland/4159000.ts";
 
@@ -154,5 +155,6 @@ export const PLACES: PlaceBudgetSpec[] = [
   WYOMING,
   OKLAHOMA,
   NORTH_DAKOTA,
+  OREGON,
   PORTLAND,
 ];
