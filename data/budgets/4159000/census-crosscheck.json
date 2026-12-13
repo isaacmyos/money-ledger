@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4159000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 6965364362,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Appropriation Schedule (Table 2): every City fund's appropriations by bureau (bureau program expenses, contingency, interfund cash transfers and debt service), the amounts the adopting ordinance appropriates; transfers between funds and internal service charges are counted in both the paying and the receiving fund; leaves out debt service reserves and the unappropriated ending fund balance; Prosper Portland's own budget is not included (the City's General Fund grant to it is)"
+      },
+      "census": {
+        "amount": 2272991000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 3.064,
+      "differences": [
+        "The ratio is about 3: most of the gap is the items below, which the appropriations count and Census does not (transfers, contingency and internal charges alone are $3.1 billion of the $7.0 billion).",
+        "The Appropriation Schedule counts transfers between the City's funds twice (once in the fund that pays, once in the fund that spends): $1,232,986,310 of interfund cash transfers in the FY 2023-24 adopted schedule. Census counts each dollar once.",
+        "The appropriations include $1,531,498,200 of contingency (FY 2023-24 adopted), budget authority that is mostly not spent in the year; Census counts spending.",
+        "Internal service funds (fleet, facilities, technology, health insurance, printing) are budgeted in full and again as interagency charges in the paying bureaus ($371,581,055 of internal materials and services in FY 2023-24); Census counts the spending once.",
+        "The water and sewer utilities are in the budget (FY 2023-24 adopted appropriations: Portland Water Bureau $1,139,652,493, Bureau of Environmental Services $1,617,294,393); Census reports water utility spending outside general expenditure.",
+        "Debt service includes refunding and principal on bonds, and bond proceeds fund capital spent over several years; Census counts interest and the year's capital outlay.",
+        "Prosper Portland (the City's urban renewal and economic development agency) budgets separately; the Appropriation Schedule carries only the City's grant to it, while Census may count its spending with the City's."
+      ]
+    }
+  ],
+  "unavailable": null
+}
