@@ -804,13 +804,11 @@ function cycle(ctx: PlaceContext, s: Session): CycleDraft {
 }
 
 /**
- * The 2027-29 cycle holds the Governor's recommendation only (the Assembly acts in 2027). The site
- * shows such a biennium with a "Not adopted yet" tile, but tests/site/extra-tabs.test.ts requires
- * every tile of a biennium-only Budget tab to read "<span>, two-year total" and so fails on it;
- * the cycle is left out until the budgets lead relaxes that test (docs/budgets-requests.md, North
- * Dakota 2). Set to true and rerun the pipeline to add it; it passes every budgets check.
+ * The 2027-29 cycle holds the Governor's recommendation only (the Assembly acts in 2027); the site
+ * shows it with a "Not adopted yet" tile, which the lead allowed in tests/site/extra-tabs.test.ts
+ * (docs/budgets-requests.md, North Dakota 2).
  */
-export const PROPOSED_ONLY_CYCLE_SHOWN = false;
+export const PROPOSED_ONLY_CYCLE_SHOWN = true;
 
 const ACTIVE = SESSIONS.filter((s) => s.legislative !== null || PROPOSED_ONLY_CYCLE_SHOWN);
 

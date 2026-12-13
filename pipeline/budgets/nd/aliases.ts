@@ -11,8 +11,7 @@
 // (...)" under the lead's revenue ruling (docs/budgets-requests.md, "revenue that a budget prints
 // only as estimates"); the "Revised Forecast" of the current biennium does not match.
 //
-// FOR REVIEW by the budgets lead (docs/budgets-requests.md, North Dakota), added under the worker
-// brief's rule for a new edition name.
+// APPROVED by the budgets lead (docs/budgets-requests.md, North Dakota 1).
 import type { StageAlias } from "../lib/stage-aliases.ts";
 
 export const ALIASES: readonly StageAlias[] = [
@@ -23,5 +22,6 @@ export const ALIASES: readonly StageAlias[] = [
     publisher: "North Dakota Office of Management and Budget (executive budget)",
     meaning:
       "The executive revenue forecast for the biennium the Governor's executive budget recommends, on which the recommendation rests",
+    approved: "2026-12-13",
   },
 ];
