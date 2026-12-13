@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3755000",
+  "comparisons": [
+    {
+      "fiscalYear": 2019,
+      "budget": {
+        "amount": 1146310812,
+        "snapshot": "fy2019-adopted",
+        "cycle": "fy2019",
+        "basis": "Every row of the City's Adopted Expense Budget dataset for the fiscal year (all funds the dataset holds: the General Fund, debt service, enterprise funds such as Public Utilities, Stormwater, Solid Waste, Parking, Transit and the Convention Center, special revenue and grant funds), as summed by the City's ArcGIS server. Interfund expenditures and transfers out are counted in the paying fund and again where the receiving fund spends them. The City's budget books, which print its own headline total, could not be read from this workspace, so this sum is not compared with a printed total."
+      },
+      "census": {
+        "amount": 666539000,
+        "sourceId": "cities-census-aslgf-units-2019",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.72,
+      "differences": [
+        "Census's latest year is fiscal 2024, but the City's adopted budget datasets end with FY 2019 and its budget books (raleighnc.gov) cannot be read from this workspace, so the comparison is fiscal 2019.",
+        "Plan versus spending: the adopted budget is set before the year; Census counts what was spent.",
+        "Transfers: the budget dataset counts interfund expenditures ($269,313,631 in FY 2019) and transfers out ($62,588,269) in the paying fund and again where the receiving fund spends them; Census counts each dollar once.",
+        "Utilities: the Public Utilities Fund (water and sewer, $235,472,453 in FY 2019), its debt service fund and the water and sewer infrastructure funds are in the budget; Census counts utility spending outside general expenditure.",
+        "Capital: capital projects funded by bonds and appropriations of earlier years are in Census's spending of the year and not in the year's operating budget dataset."
+      ]
+    }
+  ],
+  "unavailable": null
+}

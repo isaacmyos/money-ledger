@@ -1,0 +1,125 @@
+{
+  "worker": "budgets-3755000",
+  "entries": [
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "d909aaf141ebf778234137dec01d97647f65bd50a75c37b64d52c2e127f844da",
+      "bytes": 843
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year%2CAccount_Type&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CAccount_Type&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Account_Type (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-by-account-type.json",
+      "retrieved": "2026-12-13",
+      "sha256": "c00770558397889f1cc10ae58a7fa7f406bc1dbbd424229b30da7005e08d6814",
+      "bytes": 13429
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year%2CDeptID_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CDeptID_Description&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and DeptID_Description (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-by-department.json",
+      "retrieved": "2026-12-13",
+      "sha256": "0047436d991f9a6f7368770361115378f0bbfad021e568eb274b36c77e3a9c15",
+      "bytes": 67576
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year%2CFund_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CFund_Description&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Fund_Description (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-by-fund.json",
+      "retrieved": "2026-12-13",
+      "sha256": "8deecd49ffff61a013241be88978f24ecb84af40836c09598505d03d824ca9ce",
+      "bytes": 20487
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=Fund_Description%20%3C%3E%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year, rows whose Fund_Description is not General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-other-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "f6ac0197192aa50d3765be300460df26bd2833feed5b6acc6c17372b27239e44",
+      "bytes": 839
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year, rows whose Fund_Description is General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-gf-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "bc8ec835eb59ceb6654c625e88e8633d4ef4c8788f0029726566c51591e3f9cd",
+      "bytes": 839
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Expense_Budget/FeatureServer/0/query?where=Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year%2CDeptID_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CDeptID_Description&f=json",
+      "label": "City of Raleigh Adopted Expense Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and DeptID_Description, rows whose Fund_Description is General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-expense-gf-by-department.json",
+      "retrieved": "2026-12-13",
+      "sha256": "5774b1035fd4285ee31faba86c5477c655fcbecec33c4798b60dba7312437864",
+      "bytes": 47345
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "4307a16177dc50bd723aa228c132498a6dd07634e335a799c31403bfd625d730",
+      "bytes": 843
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=Budget_Year%2CFund_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CFund_Description&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Fund_Description (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-by-fund.json",
+      "retrieved": "2026-12-13",
+      "sha256": "de1c103b4364f91484f7ccf3afe0c2ba6db9354dc2c846c4fd17a787d04aa392",
+      "bytes": 20393
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Budget_Year%20%3C%3D%202017&groupByFieldsForStatistics=Budget_Year%2CAccount_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CAccount_Description&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Account_Description, FY2017 and earlier (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-by-account.json",
+      "retrieved": "2026-12-13",
+      "sha256": "13f4aa47df71af9c19dc0bbb1fe891761be98cca1bd36e11f6dc02f270cc803b",
+      "bytes": 164826
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Budget_Year%20%3C%3D%202017%20AND%20Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year%2CAccount_Description&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CAccount_Description&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Account_Description, FY2017 and earlier, rows whose Fund_Description is General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-gf-by-account.json",
+      "retrieved": "2026-12-13",
+      "sha256": "03bf7f6f1285295458e68d58d4ae9e06313340023de0e3a398abda716939cb39",
+      "bytes": 77644
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Budget_Year%20%3E%3D%202018&groupByFieldsForStatistics=Budget_Year%2CAccount_Type&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CAccount_Type&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Account_Type, FY2018 and later (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-by-account-type.json",
+      "retrieved": "2026-12-13",
+      "sha256": "4930c6091c6911f690d0d6a725cb0cc498e52461fd32f666320f748451fd6af2",
+      "bytes": 6149
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Budget_Year%20%3E%3D%202018%20AND%20Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year%2CAccount_Type&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year%2CAccount_Type&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year and Account_Type, FY2018 and later, rows whose Fund_Description is General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-gf-by-account-type.json",
+      "retrieved": "2026-12-13",
+      "sha256": "f74c8967e10dd6e379795b73d096f949ececfc37748ab3c5b7d1f05e1c2dd6ae",
+      "bytes": 4050
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Fund_Description%20%3C%3E%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year, rows whose Fund_Description is not General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-other-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "4dbc8613ebcac73ba49fed36bfcac23bb69c7231d5942c77156bba9ca8c5beca",
+      "bytes": 839
+    },
+    {
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Adopted_Revenue_Budget/FeatureServer/0/query?where=Fund_Description%20%3D%20'General%20Fund'&groupByFieldsForStatistics=Budget_Year&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Budget_Amount%22%2C%22outStatisticFieldName%22%3A%22amount%22%7D%5D&orderByFields=Budget_Year&f=json",
+      "label": "City of Raleigh Adopted Revenue Budget (open data), FY2012 to FY2019: Budget_Amount, sum by Budget_Year, rows whose Fund_Description is General Fund (ArcGIS query)",
+      "path": "data/raw/budgets/3755000/open-data-revenue-gf-total.json",
+      "retrieved": "2026-12-13",
+      "sha256": "deda668fc48b5d38925039dafaa52daa27b8bc1513729e47dd079963b283ee07",
+      "bytes": 839
+    }
+  ]
+}
