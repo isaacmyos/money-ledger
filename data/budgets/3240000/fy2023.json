@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3240000",
+  "placeName": "Las Vegas",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (July 1, 2022 to June 30, 2023)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "final-budget-fy2023",
+      "title": "City of Las Vegas, Nevada, FY 2023 Final Budget",
+      "publisher": "City of Las Vegas, Nevada, Department of Finance",
+      "url": "https://files.lasvegasnevada.gov/finance/2023-CLV-Final-Budget-Book.pdf",
+      "format": "pdf",
+      "sha256": "0785ac85f5ae64db56f68e4807161d6963695628092766b747d825dbd951a4a3",
+      "bytes": 2127585,
+      "retrieved": "2026-12-13",
+      "pages": 164,
+      "sourceId": "budgets-3240000-final-budget-fy2023"
+    }
+  ],
+  "events": [
+    {
+      "kind": "notice_published",
+      "date": "2022-05-06",
+      "label": "Notice of the public hearing on the tentative budget published in the Las Vegas Review-Journal",
+      "status": "held",
+      "receipt": {
+        "doc": "final-budget-fy2023",
+        "page": 163,
+        "pageLabel": "PDF page 163",
+        "table": "Affidavit of Publication",
+        "row": null,
+        "column": null,
+        "quote": "edition(s) of said newspaper issued from 05/06/2022 to 05/06/2022"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2022-05-18",
+      "label": "Public hearing on the budget, as scheduled on the transmittal letter's budget form",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "final-budget-fy2023",
+        "page": 1,
+        "pageLabel": "PDF page 1",
+        "table": "Final Budget front matter",
+        "row": null,
+        "column": null,
+        "quote": "Date and Time May 18, 2022"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Tentative Budget (as printed in the Final Budget's Tentative Approved column)",
+      "role": "budget_year",
+      "columnLabel": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-expenditures",
+          "basis": "General Fund expenditures by function (Schedule B Summary, TOTAL EXPENDITURES - ALL FUNCTIONS); operating transfers out to other funds and the ending fund balance are not included",
+          "value": {
+            "amount": 630138618,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 35,
+              "pageLabel": "printed page 23",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-revenues",
+          "basis": "Budgeted revenue estimate (General Fund, Schedule B): the General Fund's revenue from all sources (SUBTOTAL REVENUE ALL SOURCES), by category; operating transfers in, other financing sources and the beginning fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 681955345,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "clv-gf-expenditures",
+          "precision": 1,
+          "title": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+          "total": {
+            "amount": 630138618,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 35,
+              "pageLabel": "printed page 23",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 73102571,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "General Government",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 32730006,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Judicial",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 429292237,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Safety",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 12145600,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Works",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 7420307,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Health",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 58243176,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Culture and Recreation",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 17204721,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Economic Development and Assistance",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "clv-gf-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+          "total": {
+            "amount": 681955345,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 129719190,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Taxes",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 91854422,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Licenses & Permits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Total Intergovernmental Revenues",
+              "amount": 391393516,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Intergovernmental Revenues",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Total Charges for Services",
+              "amount": 46796320,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 22,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Charges for Services",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 9477500,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Fines & Forfeits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Total Miscellaneous",
+              "amount": 12714397,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Miscellaneous",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 TENTATIVE APPROVED"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The City Manager's tentative budget, filed with the Nevada Department of Taxation in April, as the City's Final Budget prints it in the TENTATIVE APPROVED column of the General Fund's Schedule B pages. The City does not publish the tentative budget as its own document on lasvegasnevada.gov, so these figures are from the final book, not the April filing itself.",
+        "General Fund only: Schedules S-1 and S-2 (all funds, FTE) print the final budget alone, so no all-funds or position figures are recorded for the tentative budget."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Final Budget",
+      "role": "budget_year",
+      "columnLabel": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "clv-s1-expenditures",
+          "basis": "Schedule S-1's total of all funds (memo only): expenditures of the governmental funds (General, special revenue, capital projects, debt service and permanent funds) plus the expenses of the proprietary funds (enterprise and internal service funds), by function, including capital outlay and debt service; operating transfers between funds, contingencies and ending fund balances are not included. Internal service funds' expenses are also budgeted in the funds that pay their charges, so they are counted twice",
+          "value": {
+            "amount": 1657462432,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 13,
+              "pageLabel": "printed page 1",
+              "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+              "row": "TOTAL EXPENDITURES-EXPENSES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-expenditures",
+          "basis": "General Fund expenditures by function (Schedule B Summary, TOTAL EXPENDITURES - ALL FUNCTIONS); operating transfers out to other funds and the ending fund balance are not included",
+          "value": {
+            "amount": 630646140,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 35,
+              "pageLabel": "printed page 23",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "clv-s1-revenues",
+          "basis": "Budgeted revenue estimate (Schedule S-1, Budget Summary): revenues of the governmental funds plus the proprietary funds' revenues, by type; other financing sources (transfers in, bond proceeds, sales of assets) and beginning fund balances are not included. Internal service funds' charges to the other funds are counted as revenue. An estimate, not actual collections",
+          "value": {
+            "amount": 1506314399,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 13,
+              "pageLabel": "printed page 1",
+              "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+              "row": "TOTAL REVENUES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-revenues",
+          "basis": "Budgeted revenue estimate (General Fund, Schedule B): the General Fund's revenue from all sources (SUBTOTAL REVENUE ALL SOURCES), by category; operating transfers in, other financing sources and the beginning fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 687078956,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "clv-s2-fte",
+          "basis": "Full-time equivalent employees by function, all funds (Schedule S-2), the budget year's count as the final budget prints it in whole FTE",
+          "value": {
+            "amount": 3754,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 3",
+              "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+              "row": "TOTAL",
+              "column": "BUDGET YEAR ENDING 06/30/23"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-function",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "clv-s1-expenditures",
+          "precision": 1,
+          "title": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+          "total": {
+            "amount": 1657462432,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 13,
+              "pageLabel": "printed page 1",
+              "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+              "row": "TOTAL EXPENDITURES-EXPENSES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 382223614,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "General Government",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 37363957,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Judicial",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 533400235,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Public Safety",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 277556938,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Public Works",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 105824178,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Sanitation",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 8190199,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Health",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "welfare",
+              "name": "Welfare",
+              "original": "Welfare",
+              "amount": 102500,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Welfare",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 137992665,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Culture and Recreation",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 131118309,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Economic Development and Assistance",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "debt-service-principal",
+              "name": "Debt Service - Principal",
+              "original": "Debt Service - Principal",
+              "amount": 24696303,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Debt Service - Principal",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "interest-cost-fiscal-charges",
+              "name": "Interest Cost/Fiscal Charges",
+              "original": "Interest Cost/ Fiscal Charges",
+              "amount": 18993534,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Interest Cost/ Fiscal Charges",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "clv-gf-expenditures",
+          "precision": 1,
+          "title": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+          "total": {
+            "amount": 630646140,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 35,
+              "pageLabel": "printed page 23",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 73594255,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "General Government",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 32818957,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Judicial",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 428558270,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Safety",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 12233777,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Works",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 7390199,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Health",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 58265174,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Culture and Recreation",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 17785508,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 35,
+                "pageLabel": "printed page 23",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Economic Development and Assistance",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "clv-s1-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+          "total": {
+            "amount": 1506314399,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 13,
+              "pageLabel": "printed page 1",
+              "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+              "row": "TOTAL REVENUES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 145300000,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Property Taxes",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 5405400,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Other Taxes",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 111679558,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Licenses and Permits",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 849301956,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Intergovernmental Revenues",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 340224739,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Charges for Services",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines and Forfeits",
+              "amount": 14477175,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Fines and Forfeits",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "special-assessments",
+              "name": "Special Assessments",
+              "original": "Special Assessments",
+              "amount": 3836100,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Special Assessments",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 36089471,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 13,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Miscellaneous",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "clv-gf-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+          "total": {
+            "amount": 687078956,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 23,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 129820400,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Taxes",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 93789970,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Licenses & Permits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Total Intergovernmental Revenues",
+              "amount": 400971650,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 21,
+                "pageLabel": "PDF page 21",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Intergovernmental Revenues",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Total Charges for Services",
+              "amount": 48418649,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 22,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Charges for Services",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 9630500,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Fines & Forfeits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Total Miscellaneous",
+              "amount": 4447787,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 23,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Miscellaneous",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2023 FINAL APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-function",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "clv-s2-fte",
+          "precision": 0.01,
+          "title": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+          "total": {
+            "amount": 3754,
+            "receipt": {
+              "doc": "final-budget-fy2023",
+              "page": 15,
+              "pageLabel": "printed page 3",
+              "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+              "row": "TOTAL",
+              "column": "BUDGET YEAR ENDING 06/30/23"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 558,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "General Government",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 196,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Judicial",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 1500,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Public Safety",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 155,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Public Works",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 218,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Sanitation",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 20,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Health",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture & Recreation",
+              "amount": 934,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Culture & Recreation",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development & Assistance",
+              "amount": 173,
+              "receipt": {
+                "doc": "final-budget-fy2023",
+                "page": 15,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Economic Development & Assistance",
+                "column": "BUDGET YEAR ENDING 06/30/23"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The final budget the City Council approved, as the City filed it with the Nevada Department of Taxation on the state's budget form. Schedule S-1 and S-2 figures are from the book's budget-year columns (the book's title names the edition); the General Fund's are from Schedule B's FINAL APPROVED column.",
+        "Spending is by function, as Nevada's form budgets it; the books print no table by City department."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-general-fund-by-function",
+      "description": "fy2023-proposed: the 7 lines of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" add up to its stated total of 630,138,618 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-fund-by-function",
+      "description": "fy2023-proposed: the total of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-fund-revenue-by-source",
+      "description": "fy2023-proposed: the 6 lines of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" add up to its stated total of 681,955,345 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-fund-revenue-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-spending-by-function",
+      "description": "fy2023-adopted: the 11 lines of \"Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses\" add up to its stated total of 1,657,462,432 (within the book's rounding, 6)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-spending-by-function",
+      "description": "fy2023-adopted: the total of \"Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-by-function",
+      "description": "fy2023-adopted: the 7 lines of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" add up to its stated total of 630,646,140 (within the book's rounding, 4)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-by-function",
+      "description": "fy2023-adopted: the total of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the 8 lines of \"Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)\" add up to its stated total of 1,506,314,399 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the 6 lines of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" add up to its stated total of 687,078,956 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-general-fund-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-positions-by-function",
+      "description": "fy2023-adopted: the 8 lines of \"Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function\" add up to its stated total of 3,754 (within the book's rounding, 0.05)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-positions-by-function",
+      "description": "fy2023-adopted: the total of \"Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-spending",
+      "description": "fy2023-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-adopted-revenue",
+      "description": "fy2023-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Read from the City's Final Budget on the Nevada Department of Taxation's local-government budget form. The tentative (proposed) figures are the General Fund's TENTATIVE APPROVED column in the same book; the City does not publish the tentative budget separately on lasvegasnevada.gov.",
+    "The FY 2023 book's budget message is a scanned picture with no text layer; the transmittal letter (page 1, read through its text layer) prints the hearing under \"SCHEDULED PUBLIC HEARING\", so the hearing is recorded as scheduled, and the date of the Council's approval is not recorded."
+  ]
+}

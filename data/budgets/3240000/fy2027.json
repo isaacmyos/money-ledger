@@ -1,0 +1,1268 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3240000",
+  "placeName": "Las Vegas",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "final-budget-fy2027",
+      "title": "City of Las Vegas, Nevada, FY 2027 Final Budget",
+      "publisher": "City of Las Vegas, Nevada, Department of Finance",
+      "url": "https://files.lasvegasnevada.gov/finance/2027_Fiscal_Year/City-of-LV-FY2027-Final-Budget.pdf",
+      "format": "pdf",
+      "sha256": "12fc938cd5d49c8d60e1e7188820039c6d1f82ae46df8a499e2001ee04565f3c",
+      "bytes": 5993095,
+      "retrieved": "2026-12-13",
+      "pages": 180,
+      "sourceId": "budgets-3240000-final-budget-fy2027"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_released",
+      "date": "2026-04-01",
+      "label": "Tentative budget presented to the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "final-budget-fy2027",
+        "page": 4,
+        "pageLabel": "PDF page 4",
+        "table": "Final Budget front matter",
+        "row": null,
+        "column": null,
+        "quote": "a tentative budget was presented to Council on April 1, 2026."
+      }
+    },
+    {
+      "kind": "notice_published",
+      "date": "2026-05-08",
+      "label": "Notice of the public hearing on the tentative budget published in the Las Vegas Review-Journal",
+      "status": "held",
+      "receipt": {
+        "doc": "final-budget-fy2027",
+        "page": 179,
+        "pageLabel": "PDF page 179",
+        "table": "Affidavit of Publication",
+        "row": null,
+        "column": null,
+        "quote": "edition(s) of said newspaper issued from 05/08/2026 to 05/08/2026"
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2026-05-20",
+      "label": "Final budget hearing before the City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "final-budget-fy2027",
+        "page": 4,
+        "pageLabel": "PDF page 4",
+        "table": "Final Budget front matter",
+        "row": null,
+        "column": null,
+        "quote": "a final budget was developed for approval at a final budget hearing held on May 20, 2026."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2026-05-20",
+      "label": "City Council approves the final budget at the final budget hearing",
+      "status": "held",
+      "receipt": {
+        "doc": "final-budget-fy2027",
+        "page": 4,
+        "pageLabel": "PDF page 4",
+        "table": "Final Budget front matter",
+        "row": null,
+        "column": null,
+        "quote": "final budget hearing held on May 20, 2026. The City will file the City Council approved final budget by June 1"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Tentative Budget (as printed in the Final Budget's Tentative Approved column)",
+      "role": "budget_year",
+      "columnLabel": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-expenditures",
+          "basis": "General Fund expenditures by function (Schedule B Summary, TOTAL EXPENDITURES - ALL FUNCTIONS); operating transfers out to other funds and the ending fund balance are not included",
+          "value": {
+            "amount": 794278958,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 34,
+              "pageLabel": "printed page 24",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-revenues",
+          "basis": "Budgeted revenue estimate (General Fund, Schedule B): the General Fund's revenue from all sources (SUBTOTAL REVENUE ALL SOURCES), by category; operating transfers in, other financing sources and the beginning fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 820019658,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 21,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "clv-gf-expenditures",
+          "precision": 1,
+          "title": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+          "total": {
+            "amount": 794278958,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 34,
+              "pageLabel": "printed page 24",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 80963651,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "General Government",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 35332362,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Judicial",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 556929339,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Safety",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 10902526,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Works",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 10327228,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Health",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 70331545,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Culture and Recreation",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 29052036,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Economic Development and Assistance",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 440271,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Debt Service",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "clv-gf-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+          "total": {
+            "amount": 820019658,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 21,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 176800000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Taxes",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 107984610,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Licenses & Permits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Total Intergovernmental Revenues",
+              "amount": 461570144,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Intergovernmental Revenues",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Total Charges for Services",
+              "amount": 57624904,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 20,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Charges for Services",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 8140000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Fines & Forfeits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Total Miscellaneous",
+              "amount": 7900000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Miscellaneous",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 TENTATIVE APPROVED"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The City Manager's tentative budget, filed with the Nevada Department of Taxation in April, as the City's Final Budget prints it in the TENTATIVE APPROVED column of the General Fund's Schedule B pages. The City does not publish the tentative budget as its own document on lasvegasnevada.gov, so these figures are from the final book, not the April filing itself.",
+        "General Fund only: Schedules S-1 and S-2 (all funds, FTE) print the final budget alone, so no all-funds or position figures are recorded for the tentative budget."
+      ]
+    },
+    {
+      "id": "fy2027-adopted",
+      "fiscalYear": 2027,
+      "stage": "adopted",
+      "stageLabel": "Final Budget",
+      "role": "budget_year",
+      "columnLabel": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "clv-s1-expenditures",
+          "basis": "Schedule S-1's total of all funds (memo only): expenditures of the governmental funds (General, special revenue, capital projects, debt service and permanent funds) plus the expenses of the proprietary funds (enterprise and internal service funds), by function, including capital outlay and debt service; operating transfers between funds, contingencies and ending fund balances are not included. Internal service funds' expenses are also budgeted in the funds that pay their charges, so they are counted twice",
+          "value": {
+            "amount": 1945101282,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 11,
+              "pageLabel": "printed page 1",
+              "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+              "row": "TOTAL EXPENDITURES-EXPENSES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-expenditures",
+          "basis": "General Fund expenditures by function (Schedule B Summary, TOTAL EXPENDITURES - ALL FUNCTIONS); operating transfers out to other funds and the ending fund balance are not included",
+          "value": {
+            "amount": 794629448,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 34,
+              "pageLabel": "printed page 24",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "clv-s1-revenues",
+          "basis": "Budgeted revenue estimate (Schedule S-1, Budget Summary): revenues of the governmental funds plus the proprietary funds' revenues, by type; other financing sources (transfers in, bond proceeds, sales of assets) and beginning fund balances are not included. Internal service funds' charges to the other funds are counted as revenue. An estimate, not actual collections",
+          "value": {
+            "amount": 1695875124,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 11,
+              "pageLabel": "printed page 1",
+              "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+              "row": "TOTAL REVENUES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "clv-gf-revenues",
+          "basis": "Budgeted revenue estimate (General Fund, Schedule B): the General Fund's revenue from all sources (SUBTOTAL REVENUE ALL SOURCES), by category; operating transfers in, other financing sources and the beginning fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 818154358,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 21,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "clv-s2-fte",
+          "basis": "Full-time equivalent employees by function, all funds (Schedule S-2), the budget year's count as the final budget prints it in whole FTE",
+          "value": {
+            "amount": 3898,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 13,
+              "pageLabel": "printed page 3",
+              "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+              "row": "TOTAL",
+              "column": "BUDGET YEAR ENDING 06/30/27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-by-function",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "clv-s1-expenditures",
+          "precision": 1,
+          "title": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+          "total": {
+            "amount": 1945101282,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 11,
+              "pageLabel": "printed page 1",
+              "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+              "row": "TOTAL EXPENDITURES-EXPENSES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 381844086,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "General Government",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 36982283,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Judicial",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 683628139,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Public Safety",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 365711052,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Public Works",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 123454216,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Sanitation",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 13417543,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Health",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 190950279,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Culture and Recreation",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 93520504,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Economic Development and Assistance",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "debt-service-principal",
+              "name": "Debt Service - Principal",
+              "original": "Debt Service - Principal",
+              "amount": 29694549,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Debt Service - Principal",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "interest-cost-fiscal-charges",
+              "name": "Interest Cost/Fiscal Charges",
+              "original": "Interest Cost/Fiscal Charges",
+              "amount": 25898631,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses",
+                "row": "Interest Cost/Fiscal Charges",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-function",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "category",
+          "basisKey": "clv-gf-expenditures",
+          "precision": 1,
+          "title": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+          "total": {
+            "amount": 794629448,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 34,
+              "pageLabel": "printed page 24",
+              "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+              "row": "TOTAL EXPENDITURES - ALL FUNCTIONS",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 80960943,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "General Government",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 35496517,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Judicial",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 557211288,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Safety",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 10592600,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Public Works",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 10215359,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Health",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture and Recreation",
+              "amount": 70552469,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Culture and Recreation",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development and Assistance",
+              "amount": 29160001,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Economic Development and Assistance",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 440271,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 34,
+                "pageLabel": "printed page 24",
+                "table": "Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)",
+                "row": "Debt Service",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "clv-s1-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+          "total": {
+            "amount": 1695875124,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 11,
+              "pageLabel": "printed page 1",
+              "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+              "row": "TOTAL REVENUES",
+              "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+            }
+          },
+          "lines": [
+            {
+              "key": "property-taxes",
+              "name": "Property Taxes",
+              "original": "Property Taxes",
+              "amount": 198350000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Property Taxes",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "other-taxes",
+              "name": "Other Taxes",
+              "original": "Other Taxes",
+              "amount": 5672893,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Other Taxes",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 120850228,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Licenses and Permits",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Intergovernmental Revenues",
+              "amount": 820202415,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Intergovernmental Revenues",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 426555356,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Charges for Services",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Fines and Forfeits",
+              "amount": 12435189,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Fines and Forfeits",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "special-assessments",
+              "name": "Special Assessments",
+              "original": "Special Assessments",
+              "amount": 2473000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Special Assessments",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Miscellaneous",
+              "amount": 109336043,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 11,
+                "pageLabel": "printed page 1",
+                "table": "Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)",
+                "row": "Miscellaneous",
+                "column": "TOTAL (MEMO ONLY) COLUMNS 3+4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "clv-gf-revenues",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+          "total": {
+            "amount": 818154358,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 21,
+              "pageLabel": "printed page 11",
+              "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+              "row": "SUBTOTAL REVENUE ALL SOURCES",
+              "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Total Taxes",
+              "amount": 176800000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Taxes",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Total Licenses & Permits",
+              "amount": 106434610,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Licenses & Permits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "intergovernmental-revenues",
+              "name": "Intergovernmental Revenues",
+              "original": "Total Intergovernmental Revenues",
+              "amount": 461592346,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 19,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Intergovernmental Revenues",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Total Charges for Services",
+              "amount": 57524904,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 20,
+                "pageLabel": "printed page 10",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Charges for Services",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "Total Fines & Forfeits",
+              "amount": 8140000,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Fines & Forfeits",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "Total Miscellaneous",
+              "amount": 7662498,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 21,
+                "pageLabel": "printed page 11",
+                "table": "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
+                "row": "Total Miscellaneous",
+                "column": "City of Las Vegas, Schedule B: BUDGET YEAR ENDING 6/30/2027 FINAL APPROVED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-function",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "clv-s2-fte",
+          "precision": 0.01,
+          "title": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+          "total": {
+            "amount": 3898,
+            "receipt": {
+              "doc": "final-budget-fy2027",
+              "page": 13,
+              "pageLabel": "printed page 3",
+              "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+              "row": "TOTAL",
+              "column": "BUDGET YEAR ENDING 06/30/27"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-government",
+              "name": "General Government",
+              "original": "General Government",
+              "amount": 599,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "General Government",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "judicial",
+              "name": "Judicial",
+              "original": "Judicial",
+              "amount": 192,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Judicial",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 1586,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Public Safety",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 150,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Public Works",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "sanitation",
+              "name": "Sanitation",
+              "original": "Sanitation",
+              "amount": 224,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Sanitation",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 22,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Health",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "culture-and-recreation",
+              "name": "Culture and Recreation",
+              "original": "Culture & Recreation",
+              "amount": 954,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Culture & Recreation",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            },
+            {
+              "key": "economic-development-and-assistance",
+              "name": "Economic Development and Assistance",
+              "original": "Economic Development & Assistance",
+              "amount": 171,
+              "receipt": {
+                "doc": "final-budget-fy2027",
+                "page": 13,
+                "pageLabel": "printed page 3",
+                "table": "Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function",
+                "row": "Economic Development & Assistance",
+                "column": "BUDGET YEAR ENDING 06/30/27"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The final budget the City Council approved, as the City filed it with the Nevada Department of Taxation on the state's budget form. Schedule S-1 and S-2 figures are from the book's budget-year columns (the book's title names the edition); the General Fund's are from Schedule B's FINAL APPROVED column.",
+        "Spending is by function, as Nevada's form budgets it; the books print no table by City department."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-general-fund-by-function",
+      "description": "fy2027-proposed: the 8 lines of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" add up to its stated total of 794,278,958 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-by-function",
+      "description": "fy2027-proposed: the total of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-revenue-by-source",
+      "description": "fy2027-proposed: the 6 lines of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" add up to its stated total of 820,019,658 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-revenue-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-spending-by-function",
+      "description": "fy2027-adopted: the 10 lines of \"Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses\" add up to its stated total of 1,945,101,282 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-spending-by-function",
+      "description": "fy2027-adopted: the total of \"Schedule S-1, Budget Summary for City of Las Vegas: Expenditures - Expenses\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-general-fund-by-function",
+      "description": "fy2027-adopted: the 8 lines of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" add up to its stated total of 794,629,448 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-general-fund-by-function",
+      "description": "fy2027-adopted: the total of \"Schedule B Summary - Expenditures, Other Uses & Fund Balance, 100000: General Fund - All Functions (Function Summary)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-revenue-by-source",
+      "description": "fy2027-adopted: the 8 lines of \"Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)\" add up to its stated total of 1,695,875,124 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-revenue-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Schedule S-1, Budget Summary for City of Las Vegas: Revenues)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the 6 lines of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" add up to its stated total of 818,154,358 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-general-fund-revenue-by-source",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-positions-by-function",
+      "description": "fy2027-adopted: the 8 lines of \"Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function\" add up to its stated total of 3,898 (within the book's rounding, 0.05)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-positions-by-function",
+      "description": "fy2027-adopted: the total of \"Schedule S-2, Statistical Data: Full Time Equivalent Employees by Function\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-revenue",
+      "description": "fy2027-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-adopted",
+      "description": "fy2027-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-adopted",
+      "description": "fy2027-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Read from the City's Final Budget on the Nevada Department of Taxation's local-government budget form. The tentative (proposed) figures are the General Fund's TENTATIVE APPROVED column in the same book; the City does not publish the tentative budget separately on lasvegasnevada.gov."
+  ]
+}
