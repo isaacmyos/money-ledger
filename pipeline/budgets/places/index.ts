@@ -74,6 +74,7 @@ import { PROVIDENCE } from "../providence/4459000.ts";
 import { SOUTH_DAKOTA } from "../sd/46.ts";
 import { MISSOURI } from "../mo/29.ts";
 import { WYOMING } from "../wy/56.ts";
+import { OKLAHOMA } from "../ok/40.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -149,4 +150,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   SOUTH_DAKOTA,
   MISSOURI,
   WYOMING,
+  OKLAHOMA,
 ];
