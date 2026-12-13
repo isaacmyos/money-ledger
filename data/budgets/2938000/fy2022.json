@@ -1,0 +1,1939 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2938000",
+  "placeName": "Kansas City",
+  "cycle": "fy2022",
+  "cycleLabel": "FY 2021-22 (May 1, 2021 to April 30, 2022)",
+  "fiscalYearStartMonth": 5,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-submitted-sp-department",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum by Department, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=department&$order=department&$limit=5000",
+      "format": "json",
+      "sha256": "6aadbe47d9767184ef80d600b183cd8e607c835c629c53c5f3eabc8419582dbe",
+      "bytes": 1505,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-department"
+    },
+    {
+      "id": "fy2022-submitted-sp-fund",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum by Fund Name, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=fund_name%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=fund_name&$order=fund_name&$limit=5000",
+      "format": "json",
+      "sha256": "86a441c635fbe9a3a28ce11ede57b58bb0de8107815f69d7a6f8be8503afd995",
+      "bytes": 3858,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-fund"
+    },
+    {
+      "id": "fy2022-submitted-sp-category",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum by Expense Category, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=expense_category%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=expense_category&$order=expense_category&$limit=5000",
+      "format": "json",
+      "sha256": "4031a1c5e010dbf10cc5282c81a3991f45a7b0126e4f5aa3f128e35720979fe9",
+      "bytes": 369,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-category"
+    },
+    {
+      "id": "fy2022-submitted-sp-total",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'",
+      "format": "json",
+      "sha256": "7af3139b7741d9de9d64de0bff0c626a1c25028a54d532b8f73e6368b7a9fdc3",
+      "bytes": 26,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-total"
+    },
+    {
+      "id": "fy2022-submitted-sp-general-department",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code%3D'1000'&$group=department&$order=department&$limit=5000",
+      "format": "json",
+      "sha256": "3bb83df77b15dc1a77c132d89f1401682d65e80c02532e3039f1fc3db9c41012",
+      "bytes": 1135,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-general-department"
+    },
+    {
+      "id": "fy2022-submitted-sp-general-total",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code%3D'1000'",
+      "format": "json",
+      "sha256": "c1f66394238f818b88308ae997892e64ee7496139594c4e9698644fc51784846",
+      "bytes": 25,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-general-total"
+    },
+    {
+      "id": "fy2022-submitted-sp-other-total",
+      "title": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures), every Fund Code but 1000 (every fund but the General Fund) (data.kcmo.org query)",
+      "publisher": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+      "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code!%3D'1000'",
+      "format": "json",
+      "sha256": "c097c174be13620a3f253a13fb760c143165b2d24eb1b93ec5bc1f0031420201",
+      "bytes": 26,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-2938000-fy2022-submitted-sp-other-total"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-proposed",
+      "fiscalYear": 2022,
+      "stage": "proposed",
+      "stageLabel": "Submitted Budget",
+      "role": "budget_year",
+      "columnLabel": "FY 2021-2022 Line Item Budget: proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "line-items-no-transfers",
+          "basis": "Expenditures in the Submitted Budget (the City Manager's proposal to the City Council), all funds, as the line items of the FY 2021-2022 Line Item Budget on data.kcmo.org add up: governmental funds and the business-type funds (Water, Sewer, Stormwater, Aviation), debt service and capital improvements funds. This dataset lists no transfers out between funds. A budget figure, not spending.",
+          "value": {
+            "amount": 1733710216,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "line-items-no-transfers",
+          "basis": "Expenditures in the Submitted Budget (the City Manager's proposal to the City Council) from the General Fund (Fund Code 1000), the City's general operating fund.",
+          "value": {
+            "amount": 544537039,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-general-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "non_general_fund",
+          "basisKey": "line-items-no-transfers",
+          "basis": "Expenditures in the Submitted Budget (the City Manager's proposal to the City Council) from every fund other than the General Fund (Fund Code 1000).",
+          "value": {
+            "amount": 1189173177,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-other-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures), every Fund Code but 1000 (every fund but the General Fund)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures), every Fund Code but 1000 (every fund but the General Fund)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "spending-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "line-items-no-transfers",
+          "precision": 1,
+          "title": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+          "total": {
+            "amount": 1733710216,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 164850652,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Aviation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "boards-of-election-commissioners",
+              "name": "Boards of Election Commissioners",
+              "original": "Boards of Election Commissioners",
+              "amount": 3843000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Boards of Election Commissioners",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "city-planning-and-development",
+              "name": "City Planning and Development",
+              "original": "City Planning and Development",
+              "amount": 17306197,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "City Planning and Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "contingent-appropriation",
+              "name": "Contingent Appropriation",
+              "original": "Contingent Appropriation",
+              "amount": 5672441,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Contingent Appropriation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "convention-and-entertainment-facilities",
+              "name": "Convention and Entertainment Facilities",
+              "original": "Convention and Entertainment Facilities",
+              "amount": 46703578,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Convention and Entertainment Facilities",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "convention-and-tourism",
+              "name": "Convention and Tourism",
+              "original": "Convention and Tourism",
+              "amount": 24290609,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Convention and Tourism",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 32540257,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Economic Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 17325645,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Finance",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 217796227,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Fire",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 35349240,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "General Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 31414257,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Health",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "health-and-medical-care",
+              "name": "Health and Medical Care",
+              "original": "Health and Medical Care",
+              "amount": 31764457,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Health and Medical Care",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "human-relations",
+              "name": "Human Relations",
+              "original": "Human Relations",
+              "amount": 2439335,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Human Relations",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 4992363,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Human Resources",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 5484921,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Law",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 18529431,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Municipal Court",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "neighborhoods-and-housing-services",
+              "name": "Neighborhoods and Housing Services",
+              "original": "Neighborhoods and Housing Services",
+              "amount": 75470692,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Neighborhoods and Housing Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-auditor",
+              "name": "Office of the City Auditor",
+              "original": "Office of the City Auditor",
+              "amount": 1125890,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Office of the City Auditor",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-clerk",
+              "name": "Office of the City Clerk",
+              "original": "Office of the City Clerk",
+              "amount": 765733,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Office of the City Clerk",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-manager",
+              "name": "Office of the City Manager",
+              "original": "Office of the City Manager",
+              "amount": 36233374,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Office of the City Manager",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "offices-of-mayor-and-council",
+              "name": "Offices of Mayor and Council",
+              "original": "Offices of Mayor and Council",
+              "amount": 4926771,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Offices of Mayor and Council",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 59242304,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Parks and Recreation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 261022929,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Police",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 130414194,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Public Works",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "transportation-authorities",
+              "name": "Transportation Authorities",
+              "original": "Transportation Authorities",
+              "amount": 72381883,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Transportation Authorities",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "water-services",
+              "name": "Water Services",
+              "original": "Water Services",
+              "amount": 431823836,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)",
+                "row": "Water Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "line-items-no-transfers",
+          "precision": 1,
+          "title": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+          "total": {
+            "amount": 1733710216,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "assessment-and-triage-center-fund",
+              "name": "Assessment and Triage Center Fund",
+              "original": "Assessment and Triage Center Fund",
+              "amount": 1000000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Assessment and Triage Center Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "aviation",
+              "name": "Aviation",
+              "original": "Aviation",
+              "amount": 132147513,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Aviation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "capital-improvements",
+              "name": "Capital Improvements",
+              "original": "Capital Improvements",
+              "amount": 72119830,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Capital Improvements",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "central-city-sales-tax",
+              "name": "Central City Sales Tax",
+              "original": "Central City Sales Tax",
+              "amount": 9363500,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Central City Sales Tax",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "community-development-funds",
+              "name": "Community Development Funds",
+              "original": "Community Development Funds",
+              "amount": 8360721,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Community Development Funds",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "convention-and-sports-complex",
+              "name": "Convention And Sports Complex",
+              "original": "Convention And Sports Complex",
+              "amount": 26159766,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Convention And Sports Complex",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "convention-and-tourism",
+              "name": "Convention and Tourism",
+              "original": "Convention and Tourism",
+              "amount": 22088734,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Convention and Tourism",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "convention-hotel-catering",
+              "name": "Convention Hotel Catering",
+              "original": "Convention Hotel Catering",
+              "amount": 7445578,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Convention Hotel Catering",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "customer-facility-charges",
+              "name": "Customer Facility Charges",
+              "original": "Customer Facility Charges",
+              "amount": 6000000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Customer Facility Charges",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "dea-drug-forfeiture",
+              "name": "DEA Drug Forfeiture",
+              "original": "DEA Drug Forfeiture",
+              "amount": 75000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "DEA Drug Forfeiture",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 13467516,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Development Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "domestic-violence-grant-fund",
+              "name": "Domestic Violence Grant Fund",
+              "original": "Domestic Violence Grant Fund",
+              "amount": 886833,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Domestic Violence Grant Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "domestic-violence-shelters-fund",
+              "name": "Domestic Violence Shelters Fund",
+              "original": "Domestic Violence Shelters Fund",
+              "amount": 15934,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Domestic Violence Shelters Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "downtown-arena-project-fund",
+              "name": "Downtown Arena Project Fund",
+              "original": "Downtown Arena Project Fund",
+              "amount": 15297988,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Downtown Arena Project Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "downtown-redevelopment-district-debt",
+              "name": "Downtown Redevelopment District Debt",
+              "original": "Downtown Redevelopment District Debt",
+              "amount": 13478705,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Downtown Redevelopment District Debt",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 5048408,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Economic Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "fire-sales-tax",
+              "name": "Fire Sales Tax",
+              "original": "Fire Sales Tax",
+              "amount": 47146566,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Fire Sales Tax",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "general-debt-and-interest",
+              "name": "General Debt And Interest",
+              "original": "General Debt And Interest",
+              "amount": 50814816,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "General Debt And Interest",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 544537039,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "General Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "golf-operations",
+              "name": "Golf Operations",
+              "original": "Golf Operations",
+              "amount": 6072732,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Golf Operations",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "g-o-recovery-zone-bonds",
+              "name": "G.O. Recovery Zone Bonds",
+              "original": "G.O. Recovery Zone Bonds",
+              "amount": 2832895,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "G.O. Recovery Zone Bonds",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "governmental-grants-fund",
+              "name": "Governmental Grants Fund",
+              "original": "Governmental Grants Fund",
+              "amount": 6062549,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Governmental Grants Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 50584659,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Health",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "health-dept-building-fund",
+              "name": "Health Dept Building Fund",
+              "original": "Health Dept Building Fund",
+              "amount": 50123,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Health Dept Building Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "home-investment",
+              "name": "HOME Investment",
+              "original": "HOME Investment",
+              "amount": 2627921,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "HOME Investment",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "homesteading-authority",
+              "name": "Homesteading Authority",
+              "original": "Homesteading Authority",
+              "amount": 200402,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Homesteading Authority",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "housing-oppor-for-persons-with-aids",
+              "name": "Housing Oppor for Persons With Aids",
+              "original": "Housing Oppor for Persons With Aids",
+              "amount": 1845255,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Housing Oppor for Persons With Aids",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "housing-violation-fund",
+              "name": "Housing Violation Fund",
+              "original": "Housing Violation Fund",
+              "amount": 692710,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Housing Violation Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "hud-lead-based-paint-grant",
+              "name": "HUD Lead-Based Paint Grant",
+              "original": "HUD Lead-Based Paint Grant",
+              "amount": 1551557,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "HUD Lead-Based Paint Grant",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "inmate-security",
+              "name": "Inmate Security",
+              "original": "Inmate Security",
+              "amount": 538576,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Inmate Security",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "jackson-co-covid19-fund",
+              "name": "Jackson Co COVID19 Fund",
+              "original": "Jackson Co COVID19 Fund",
+              "amount": 2129834,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Jackson Co COVID19 Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "justice-assistance-grant",
+              "name": "Justice Assistance Grant",
+              "original": "Justice Assistance Grant",
+              "amount": 61571,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Justice Assistance Grant",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "kcata-sales-tax",
+              "name": "KCATA Sales Tax",
+              "original": "KCATA Sales Tax",
+              "amount": 27400000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "KCATA Sales Tax",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "land-bank",
+              "name": "Land Bank",
+              "original": "Land Bank",
+              "amount": 2311566,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Land Bank",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "liberty-memorial-trust-fund",
+              "name": "Liberty Memorial Trust Fund",
+              "original": "Liberty Memorial Trust Fund",
+              "amount": 39842,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Liberty Memorial Trust Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "love-thy-neighbor-fund",
+              "name": "Love Thy Neighbor Fund",
+              "original": "Love Thy Neighbor Fund",
+              "amount": 25000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Love Thy Neighbor Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "municipal-court-building-fund",
+              "name": "Municipal Court Building Fund",
+              "original": "Municipal Court Building Fund",
+              "amount": 536147,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Municipal Court Building Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "museum",
+              "name": "Museum",
+              "original": "Museum",
+              "amount": 1725502,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Museum",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "neighborhood-grants",
+              "name": "Neighborhood Grants",
+              "original": "Neighborhood Grants",
+              "amount": 915334,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Neighborhood Grants",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "neighborhood-tourist-development",
+              "name": "Neighborhood Tourist Development",
+              "original": "Neighborhood Tourist Development",
+              "amount": 1588404,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Neighborhood Tourist Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "n-i-d-go-bond-fund",
+              "name": "N.I.D. GO Bond Fund",
+              "original": "N.I.D. GO Bond Fund",
+              "amount": 44000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "N.I.D. GO Bond Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "parking",
+              "name": "Parking",
+              "original": "Parking",
+              "amount": 6402283,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Parking",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 41975992,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Parks and Recreation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "passenger-facility-charge",
+              "name": "Passenger Facility Charge",
+              "original": "Passenger Facility Charge",
+              "amount": 26647000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Passenger Facility Charge",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "performing-arts-center-garage",
+              "name": "Performing Arts Center Garage",
+              "original": "Performing Arts Center Garage",
+              "amount": 9354716,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Performing Arts Center Garage",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "police-drug-enforcement",
+              "name": "Police Drug Enforcement",
+              "original": "Police Drug Enforcement",
+              "amount": 3062780,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Police Drug Enforcement",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "police-grant",
+              "name": "Police Grant",
+              "original": "Police Grant",
+              "amount": 10097269,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Police Grant",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "probation-fund",
+              "name": "Probation Fund",
+              "original": "Probation Fund",
+              "amount": 512429,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Probation Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "public-mass-transportation",
+              "name": "Public Mass Transportation",
+              "original": "Public Mass Transportation",
+              "amount": 38017995,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Public Mass Transportation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "public-safety-sales-tax",
+              "name": "Public Safety Sales Tax",
+              "original": "Public Safety Sales Tax",
+              "amount": 8806149,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Public Safety Sales Tax",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "ryan-white-hiv-aids",
+              "name": "Ryan White HIV/AIDS",
+              "original": "Ryan White HIV/AIDS",
+              "amount": 4612674,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Ryan White HIV/AIDS",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "sewer",
+              "name": "Sewer",
+              "original": "Sewer",
+              "amount": 235625123,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Sewer",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "specialty-court-fund",
+              "name": "Specialty Court Fund",
+              "original": "Specialty Court Fund",
+              "amount": 705479,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Specialty Court Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stif-brush-creek-blue-pkwy-town-center",
+              "name": "STIF Brush Creek-Blue Pkwy Town Center",
+              "original": "STIF Brush Creek-Blue Pkwy Town Center",
+              "amount": 1108460,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "STIF Brush Creek-Blue Pkwy Town Center",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stif-east-village",
+              "name": "STIF East Village",
+              "original": "STIF East Village",
+              "amount": 3381619,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "STIF East Village",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stif-hotel-president",
+              "name": "STIF Hotel President",
+              "original": "STIF Hotel President",
+              "amount": 1543146,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "STIF Hotel President",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stif-linwood-shopping-center",
+              "name": "STIF Linwood Shopping Center",
+              "original": "STIF Linwood Shopping Center",
+              "amount": 1657018,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "STIF Linwood Shopping Center",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stif-midtown",
+              "name": "STIF Midtown",
+              "original": "STIF Midtown",
+              "amount": 3248500,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "STIF Midtown",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "stormwater",
+              "name": "Stormwater",
+              "original": "Stormwater",
+              "amount": 15214580,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Stormwater",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "strategic-neighborhoods",
+              "name": "Strategic Neighborhoods",
+              "original": "Strategic Neighborhoods",
+              "amount": 303751,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Strategic Neighborhoods",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "street-car",
+              "name": "Street Car",
+              "original": "Street Car",
+              "amount": 12136415,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Street Car",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "streetlight-debt-fund",
+              "name": "Streetlight Debt Fund",
+              "original": "Streetlight Debt Fund",
+              "amount": 763250,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Streetlight Debt Fund",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "street-maintenance",
+              "name": "Street Maintenance",
+              "original": "Street Maintenance",
+              "amount": 42982616,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Street Maintenance",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "tif-special-allocation",
+              "name": "TIF Special Allocation",
+              "original": "TIF Special Allocation",
+              "amount": 1354651,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "TIF Special Allocation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "water",
+              "name": "Water",
+              "original": "Water",
+              "amount": 178905295,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-fund",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)",
+                "row": "Water",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-all-funds-by-category",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "line-items-no-transfers",
+          "precision": 1,
+          "title": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+          "total": {
+            "amount": 1733710216,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "capital-outlay",
+              "name": "Capital Outlay",
+              "original": "Capital Outlay",
+              "amount": 39853600,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Capital Outlay",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "commodities",
+              "name": "Commodities",
+              "original": "Commodities",
+              "amount": 56440094,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Commodities",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "contractual-services",
+              "name": "Contractual Services",
+              "original": "Contractual Services",
+              "amount": 606532740,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Contractual Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 288066166,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Debt Service",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "pass-through-payments",
+              "name": "Pass Through Payments",
+              "original": "Pass Through Payments",
+              "amount": 97659648,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Pass Through Payments",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "personal-services",
+              "name": "Personal Services",
+              "original": "Personal Services",
+              "amount": 645157968,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-category",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)",
+                "row": "Personal Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "spending-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "line-items-no-transfers",
+          "precision": 1,
+          "title": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+          "total": {
+            "amount": 544537039,
+            "receipt": {
+              "doc": "fy2022-submitted-sp-general-total",
+              "page": null,
+              "pageLabel": "data.kcmo.org query: sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+              "table": "FY 2021-2022 Line Item Budget, sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+              "row": null,
+              "column": "FY 2021-2022 Line Item Budget: proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "boards-of-election-commissioners",
+              "name": "Boards of Election Commissioners",
+              "original": "Boards of Election Commissioners",
+              "amount": 3843000,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Boards of Election Commissioners",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "city-planning-and-development",
+              "name": "City Planning and Development",
+              "original": "City Planning and Development",
+              "amount": 2869487,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "City Planning and Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "contingent-appropriation",
+              "name": "Contingent Appropriation",
+              "original": "Contingent Appropriation",
+              "amount": 5672441,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Contingent Appropriation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "economic-development",
+              "name": "Economic Development",
+              "original": "Economic Development",
+              "amount": 1082266,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Economic Development",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 15440689,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Finance",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 171226593,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Fire",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "general-services",
+              "name": "General Services",
+              "original": "General Services",
+              "amount": 22125970,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "General Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "human-relations",
+              "name": "Human Relations",
+              "original": "Human Relations",
+              "amount": 1821279,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Human Relations",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 4992363,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Human Resources",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "law",
+              "name": "Law",
+              "original": "Law",
+              "amount": 4738902,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Law",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "municipal-court",
+              "name": "Municipal Court",
+              "original": "Municipal Court",
+              "amount": 15014253,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Municipal Court",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "neighborhoods-and-housing-services",
+              "name": "Neighborhoods and Housing Services",
+              "original": "Neighborhoods and Housing Services",
+              "amount": 50214751,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Neighborhoods and Housing Services",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-auditor",
+              "name": "Office of the City Auditor",
+              "original": "Office of the City Auditor",
+              "amount": 1125890,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Office of the City Auditor",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-clerk",
+              "name": "Office of the City Clerk",
+              "original": "Office of the City Clerk",
+              "amount": 765733,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Office of the City Clerk",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "office-of-the-city-manager",
+              "name": "Office of the City Manager",
+              "original": "Office of the City Manager",
+              "amount": 8868976,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Office of the City Manager",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "offices-of-mayor-and-council",
+              "name": "Offices of Mayor and Council",
+              "original": "Offices of Mayor and Council",
+              "amount": 4752771,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Offices of Mayor and Council",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 526127,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Parks and Recreation",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            },
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 229455548,
+              "receipt": {
+                "doc": "fy2022-submitted-sp-general-department",
+                "page": null,
+                "pageLabel": "data.kcmo.org query: sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "table": "FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)",
+                "row": "Police",
+                "column": "FY 2021-2022 Line Item Budget: proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Figures are sums of the line items in the Office of Management and Budget's dataset, computed by data.kcmo.org; the dataset prints no totals of its own, and the budget books on www.kcmo.gov could not be read (an Akamai 403 to robots.txt), so the totals are not checked against a printed book.",
+        "Positions are not recorded: the line-item datasets carry no FTE.",
+        "Revenue is not recorded for this year: the FY 2021-2022 Line Item Budget dataset holds expenditure rows only."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-proposed-spending-all-funds-by-department",
+      "description": "fy2022-proposed: the 26 lines of \"FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)\" add up to its stated total of 1,733,710,216 (within the book's rounding, 13.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-all-funds-by-department",
+      "description": "fy2022-proposed: the total of \"FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-spending-all-funds-by-fund",
+      "description": "fy2022-proposed: the 65 lines of \"FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)\" add up to its stated total of 1,733,710,216 (within the book's rounding, 33)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-all-funds-by-fund",
+      "description": "fy2022-proposed: the total of \"FY 2021-2022 Line Item Budget, sum by Fund Name, fiscal year 2022, all rows (expenditures)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-spending-all-funds-by-category",
+      "description": "fy2022-proposed: the 6 lines of \"FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)\" add up to its stated total of 1,733,710,216 (within the book's rounding, 3.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-all-funds-by-category",
+      "description": "fy2022-proposed: the total of \"FY 2021-2022 Line Item Budget, sum by Expense Category, fiscal year 2022, all rows (expenditures)\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-spending-general-fund-by-department",
+      "description": "fy2022-proposed: the 18 lines of \"FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)\" add up to its stated total of 544,537,039 (within the book's rounding, 9.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-spending-general-fund-by-department",
+      "description": "fy2022-proposed: the total of \"FY 2021-2022 Line Item Budget, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-proposed-spending",
+      "description": "fy2022-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-plus-other-fy2022-proposed-spending",
+      "description": "fy2022-proposed: general fund plus other funds equals all funds (spending)",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-proposed",
+      "description": "fy2022-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-proposed",
+      "description": "fy2022-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "No adopted budget is recorded: the City Council's Adopted Budget books are on www.kcmo.gov, which answered the workspace's request for robots.txt with an Akamai 403 (a bot block), and the budget ordinances are on kansascity.legistar.com, which answered the same way; nothing more was requested from either. No data.kcmo.org dataset names the adopted edition alone. No dates are recorded for the same reason."
+  ]
+}

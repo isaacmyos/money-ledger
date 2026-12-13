@@ -1,0 +1,262 @@
+[
+  {
+    "id": "budgets-2938000-fy2024-submitted-metadata",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget (dataset metadata, data.kcmo.org)",
+    "url": "https://data.kcmo.org/api/views/metadata/v1/rgpj-fr97",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "781768cdeaa2ae46dea6d78ae3618f78c540bd40bc12cb7883cfb32280b3f57b",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rows-by-year",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: rows by fiscal year and adopted figure (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=year%2C%20adopted%2C%20count(*)%20AS%20rows&$group=year%2C%20adopted&$order=year%2C%20adopted&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "ab015aa5e266afcdadc952d37524d5f8d3a4af6390f55a128c9fb070dd30e3e5",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rows-by-category",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: rows and Proposed (Submitted Budget Line Item Data) by expense or revenue category (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=expense_category%2C%20count(*)%20AS%20rows%2C%20sum(proposed)%20AS%20amount&$group=expense_category&$order=expense_category&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "660277c719c555270b6ac6b2cbca5bc74a1bc872266262007bea1d6fda0f49a8",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-department",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Department, fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')&$group=department&$order=department&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "0ef4ec7cf105eac9dc940da09866bd7ddbdca6aae7befcf5123fc84ec16b554d",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-fund",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Fund Name, fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=fund_name%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')&$group=fund_name&$order=fund_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "b75bfcd42243f4bef61ea343df00b99398b09e9fb532c5a0dd20f83cabe2abf8",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-category",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Expense Category, fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=expenditure_type%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')&$group=expenditure_type&$order=expenditure_type&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "2fbb284776e0f0f34191be741096b9f80d54440198765134c738fd5c8f95a77c",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "d5163db8153556595981ace1467795b7619f30475dd543871feebb305e8c9cd8",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-general-department",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Department, fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20posted_at_fund_code%3D'1000'&$group=department&$order=department&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "26d3573aa4b7e342beda7dc025e6d06536c89b6b0335a23dfbe1543f2ff1402f",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-general-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20posted_at_fund_code%3D'1000'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "7452aa216b730df517803560605aa0bbce40d1184258b6813493aa8a346495f7",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-sp-other-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, expenditure rows (Expense Category A to X: personal services to transfers out), every Fund Code but 1000 (every fund but the General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20posted_at_fund_code!%3D'1000'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "1d8728453533fce8ba84032bbe427ce72ebb7e557d032dfc2075b7fee1743f3e",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-source",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Revenue Type, fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=expenditure_type%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'&$group=expenditure_type&$order=expenditure_type&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "e4b0387c96e4c564e3ddf732468c3dc297cb8925737e1726859ac22a08ff3a76",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-fund",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Fund Name, fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=fund_name%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'&$group=fund_name&$order=fund_name&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "674a4ccefdc81da48b3fe9e0824086bf8477eb7bb653449d35d55fc414744056",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "83eff326c275baf010976a7619e9e3d50b63413f1910d64a5ca0fd613a3e26f4",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-general-source",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum by Revenue Type, fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=expenditure_type%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'%20AND%20posted_at_fund_code%3D'1000'&$group=expenditure_type&$order=expenditure_type&$limit=5000",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "4d3ad8900662eb13b56131829b7fdc46313c8154266c6659da34ba64efe2e85b",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-general-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'%20AND%20posted_at_fund_code%3D'1000'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "942ce8fedf1a3fbe29523b29d088f3d9640baee542386b8c11b84d22534b25d2",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2024-submitted-rev-other-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data), sum of fiscal year 2024, revenue rows (numbered Revenue Categories, 500 to 920), every Fund Code but 1000 (every fund but the General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/rgpj-fr97.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2024'%20AND%20expense_category%20NOT%20IN%20('A'%2C'B'%2C'C'%2C'E'%2C'F'%2C'G'%2C'X')%20AND%20expense_category%20!%3D%20'0'%20AND%20posted_at_fund_code!%3D'1000'",
+    "coversYear": 2024,
+    "retrieved": "2026-12-13",
+    "sha256": "22e4476bb48c0e285dc0c50e1563c1e6308e1b15045b98f4f8a9b41732d8a9ca",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-metadata",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget (dataset metadata, data.kcmo.org)",
+    "url": "https://data.kcmo.org/api/views/metadata/v1/yv26-kkua",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "590411ecc963d8b7b971a8bed9560db9ec12aaa4020667e10b014bdf030a960e",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-rows-by-year",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: rows by fiscal year and adopted figure (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=year%2C%20adopted%2C%20count(*)%20AS%20rows&$group=year%2C%20adopted&$order=year%2C%20adopted&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "cf29a3014c5b17359fcfe071c9ae125111f41842355a6e0a3923bbfff5fbc86e",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-rows-by-category",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: rows and proposed by expense or revenue category (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=expense_category%2C%20count(*)%20AS%20rows%2C%20sum(proposed)%20AS%20amount&$group=expense_category&$order=expense_category&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "0345b627f59467bd87a863a5b60d74eb4b25af27f0834e28af3c7bd2bc77f328",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-department",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum by Department, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=department&$order=department&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "6aadbe47d9767184ef80d600b183cd8e607c835c629c53c5f3eabc8419582dbe",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-fund",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum by Fund Name, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=fund_name%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=fund_name&$order=fund_name&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "86a441c635fbe9a3a28ce11ede57b58bb0de8107815f69d7a6f8be8503afd995",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-category",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum by Expense Category, fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=expense_category%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'&$group=expense_category&$order=expense_category&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "4031a1c5e010dbf10cc5282c81a3991f45a7b0126e4f5aa3f128e35720979fe9",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "7af3139b7741d9de9d64de0bff0c626a1c25028a54d532b8f73e6368b7a9fdc3",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-general-department",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum by Department, fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=department%2C%20sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code%3D'1000'&$group=department&$order=department&$limit=5000",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "3bb83df77b15dc1a77c132d89f1401682d65e80c02532e3039f1fc3db9c41012",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-general-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures), Fund Code 1000 (General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code%3D'1000'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "c1f66394238f818b88308ae997892e64ee7496139594c4e9698644fc51784846",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  },
+  {
+    "id": "budgets-2938000-fy2022-submitted-sp-other-total",
+    "name": "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)",
+    "dataset": "FY 2021-2022 Line Item Budget: proposed, sum of fiscal year 2022, all rows (expenditures), every Fund Code but 1000 (every fund but the General Fund) (data.kcmo.org query)",
+    "url": "https://data.kcmo.org/resource/yv26-kkua.json?$select=sum(proposed)%20AS%20amount&$where=year%3D'2022'%20AND%20posted_at_fund_code!%3D'1000'",
+    "coversYear": 2022,
+    "retrieved": "2026-12-13",
+    "sha256": "c097c174be13620a3f253a13fb760c143165b2d24eb1b93ec5bc1f0031420201",
+    "terms": "Open data published by the City of Kansas City, Missouri on data.kcmo.org (Socrata) under the portal's terms of use; reused with attribution"
+  }
+]

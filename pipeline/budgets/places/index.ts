@@ -66,6 +66,7 @@ import { BALTIMORE } from "../baltimore/2404000.ts";
 import { PHILADELPHIA } from "../philadelphia/4260000.ts";
 import { RALEIGH } from "../raleigh/3755000.ts";
 import { NEW_MEXICO } from "../nm/35.ts";
+import { KANSAS_CITY } from "../kansascity/2938000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -133,4 +134,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   PHILADELPHIA,
   NEW_MEXICO,
   RALEIGH,
+  KANSAS_CITY,
 ];
