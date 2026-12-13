@@ -273,10 +273,10 @@ describe("edition and header checks", () => {
   });
 });
 
-describe("Las Vegas's stage alias (awaiting the budgets lead's review)", () => {
-  it("is declared without an approval date", () => {
+describe("Las Vegas's stage alias (approved 2026-12-13)", () => {
+  it("is declared with its approval date", () => {
     expect(ALIASES).toHaveLength(1);
-    expect(ALIASES[0]?.approved).toBeUndefined();
+    expect(ALIASES[0]?.approved).toBe("2026-12-13");
   });
 
   it("reads the Final Budget's TENTATIVE APPROVED column as the proposed stage", () => {

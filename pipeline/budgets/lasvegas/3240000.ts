@@ -15,8 +15,8 @@
 // fund's Schedule B with both budget-year columns, "TENTATIVE APPROVED" and "FINAL APPROVED", so
 // the tentative budget is read from the Final Budget's Tentative Approved column, for the General
 // Fund only (Schedules S-1 and S-2 print the final budget alone). That column header names both
-// stage words, so it is matched by an alias in ./aliases.ts that awaits the budgets lead's review
-// (docs/budgets-requests.md, "Las Vegas (3240000)").
+// stage words, so it is matched by an alias in ./aliases.ts, which the budgets lead approved on
+// 2026-12-13 as a labeled restatement (docs/budgets-requests.md, "Las Vegas (3240000)").
 //
 // The stage comes from the edition: each book's contents page prints "FY <year> FINAL BUDGET"
 // (checked by finalBudgetEdition), so its unlabeled columns are the adopted budget; the proposed
@@ -538,7 +538,7 @@ function proposedSnapshot(ctx: PlaceContext, y: Year, doc: string): BudgetSnapsh
     id: `fy${y.fiscalYear}-proposed`,
     fiscalYear: y.fiscalYear,
     stage: "proposed",
-    stageLabel: "Tentative Budget (as printed in the Final Budget's Tentative Approved column)",
+    stageLabel: "Tentative budget, as restated in the Final Budget's 'Tentative Approved' column",
     role: "budget_year",
     columnLabel: scheduleBColumn(y.fiscalYear, "TENTATIVE"),
     totals: [

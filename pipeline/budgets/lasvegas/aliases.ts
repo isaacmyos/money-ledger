@@ -1,10 +1,8 @@
 // Stage aliases for the City of Las Vegas, Nevada (3240000), loaded by lib/stage-aliases.ts.
 //
-// NOT YET APPROVED: this alias was added at the place's assignment ("Nevada's Tentative Budget is
-// the proposed stage; if an alias is needed, add it in pipeline/budgets/lasvegas/aliases.ts and
-// list it for review") and awaits the budgets lead's review (docs/budgets-requests.md, "Las Vegas
-// (3240000)"). It carries no `approved` date. If the lead declines it, remove it and the proposed
-// snapshots in 3240000.ts go with it.
+// Approved by the budgets lead on 2026-12-13 (docs/budgets-requests.md, "Las Vegas (3240000)"),
+// as a labeled restatement under the restated-figures ruling: each proposed snapshot is labeled
+// "Tentative budget, as restated in the Final Budget's 'Tentative Approved' column".
 import type { StageAlias } from "../lib/stage-aliases.ts";
 
 export const ALIASES: readonly StageAlias[] = [
@@ -21,6 +19,7 @@ export const ALIASES: readonly StageAlias[] = [
     stage: "proposed",
     publisher:
       "City of Las Vegas, Nevada, Department of Finance (Nevada local-government budget form)",
+    approved: "2026-12-13",
     meaning:
       "The tentative budget column of a Schedule B page in the City's Final Budget: the budget the City Manager filed with the Nevada Department of Taxation in April, before the City Council's final budget hearing",
   },
