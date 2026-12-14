@@ -79,6 +79,7 @@ import { OKLAHOMA } from "../ok/40.ts";
 import { OREGON } from "../or/41.ts";
 import { NORTH_DAKOTA } from "../nd/38.ts";
 import { PORTLAND } from "../portland/4159000.ts";
+import { INDIANAPOLIS } from "../indianapolis/1836000.ts";
 
 export const PLACES: PlaceBudgetSpec[] = [
   MINNEAPOLIS,
@@ -159,4 +160,5 @@ export const PLACES: PlaceBudgetSpec[] = [
   NORTH_DAKOTA,
   OREGON,
   PORTLAND,
+  INDIANAPOLIS,
 ];

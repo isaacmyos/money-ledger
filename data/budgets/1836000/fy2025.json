@@ -1,0 +1,3769 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1836000",
+  "placeName": "Indianapolis",
+  "cycle": "fy2025",
+  "cycleLabel": "Fiscal year 2025 (January 1 to December 31, 2025)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "2025-proposed-book",
+      "title": "2025 Proposed Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/48003c4af7ec48f2a7f3392140d1864f/data",
+      "format": "pdf",
+      "sha256": "a1930ee06c50f57488b231dab47600f93313b283cf8ce7c27369db3aa04eb59d",
+      "bytes": 6696626,
+      "retrieved": "2026-12-13",
+      "pages": 343,
+      "sourceId": "budgets-1836000-2025-proposed-book"
+    },
+    {
+      "id": "2025-adopted-book",
+      "title": "2025 Adopted Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/40c3bd8edaf647538c5128c243f561ff/data",
+      "format": "pdf",
+      "sha256": "743e994ed861d0825a24b2bfe460863558e9fcb1c701cbbb256746facdd64a52",
+      "bytes": 12228067,
+      "retrieved": "2026-12-13",
+      "pages": 353,
+      "sourceId": "budgets-1836000-2025-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2024-08-12",
+      "label": "The Mayor introduces the budget ordinance to the City-County Council",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2025-adopted-book",
+        "page": 19,
+        "pageLabel": "PDF page 19 (the page prints no page number)",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "August Budget Introduction The Mayor introduces the budget ordinance to the Council followed by a presentation from the 12th Controller."
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2024-09-23",
+      "label": "Public hearing on the budget at the full City-County Council meeting",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2025-adopted-book",
+        "page": 20,
+        "pageLabel": "PDF page 20 (the page prints no page number)",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "September Public Hearing 23rd Public hearing of the City/County budget at the full council meeting."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2024-10-07",
+      "label": "The City-County Council adopts the budget ordinance (roll call)",
+      "status": "held",
+      "receipt": {
+        "doc": "2025-adopted-book",
+        "page": 186,
+        "pageLabel": "PDF page 186 (the page prints no page number)",
+        "table": "City-County Council Voting Record",
+        "row": null,
+        "column": null,
+        "quote": "10/7/2024 7:54 PM Proposal: PROP-24 264 Ordinance: F.O. 6 (PASSED) Sponsor: OSILI, BROWN, LEWIS Action: Adopt"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2025-proposed",
+      "fiscalYear": 2025,
+      "stage": "proposed",
+      "stageLabel": "Introduced budget (the Mayor's proposal to the City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2025 Introduced",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1650933578,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "2025 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2025 Introduced"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1650989860,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 16,
+              "pageLabel": "printed page 16",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2025 Introduced"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budgeted-fte",
+          "basis": "Budgeted full-time equivalent positions of every City department and Marion County agency, as the book's Full Time Equivalents (FTE) table totals them.",
+          "value": {
+            "amount": 8401.8,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 176,
+              "pageLabel": "printed page 176",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2025 Introduced"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2025 Budget by Department by Service",
+          "total": {
+            "amount": 1650933578,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 62,
+              "pageLabel": "printed page 62",
+              "table": "2025 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2025 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 337836405,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 258743793,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 28602481,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-mesa",
+              "name": "Mc Mesa",
+              "original": "MC MESA",
+              "amount": 29630370,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC MESA",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 141392282,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 73801470,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1327271,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 35012418,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 7072132,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 34902437,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 22954831,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 12781288,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 7795227,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 53796088,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 246610159,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 96336013,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 22492673,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "animal-care-services",
+              "name": "Animal Care Services",
+              "original": "Animal Care Services",
+              "amount": 8138806,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Animal Care Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 922167,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 7162425,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 1475837,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "equity-belonging-and-inclusion",
+              "name": "Equity, Belonging and Inclusion",
+              "original": "Equity, Belonging & Inclusion",
+              "amount": 1077195,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Equity, Belonging & Inclusion",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 2006486,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 3539171,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1787484,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 13352689,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 45157788,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 15387370,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 7176286,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 3764954,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 7824254,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 5464448,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1288199,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1911033,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 1099102,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "consolidated-city-debt-service",
+              "name": "Consolidated City Debt Service",
+              "original": "Consolidated City Debt Service",
+              "amount": 68945057,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "Consolidated City Debt Service",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "county-debt-service",
+              "name": "County Debt Service",
+              "original": "County Debt Service",
+              "amount": 42365486,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 62,
+                "pageLabel": "printed page 62",
+                "table": "2025 Budget by Department by Service",
+                "row": "County Debt Service",
+                "column": "2025 Introduced"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1650989860,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 16,
+              "pageLabel": "printed page 16",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2025 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 992714385,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 17327050,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 448347827,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 115096120,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 8641667,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 37931647,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1891836,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 26450000,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 2589329,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 16",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2025 Introduced"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budgeted-fte",
+          "precision": 0.01,
+          "title": "Full Time Equivalents (FTE)",
+          "total": {
+            "amount": 8401.8,
+            "receipt": {
+              "doc": "2025-proposed-book",
+              "page": 176,
+              "pageLabel": "printed page 176",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2025 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor’s Office",
+              "amount": 54,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Mayor’s Office",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-audit-and-performance",
+              "name": "Office of Audit and Performance",
+              "original": "Office of Audit and Performance",
+              "amount": 10,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Audit and Performance",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 46,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Corporation Counsel",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-finance-and-management",
+              "name": "Office of Finance and Management",
+              "original": "Office of Finance and Management",
+              "amount": 84,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Finance and Management",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-minority-and-women-business-dev",
+              "name": "Office of Minority and Women Business Dev",
+              "original": "Office of Minority & Women Business Dev",
+              "amount": 11,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Minority & Women Business Dev",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "office-of-equity-belonging-and-inclusion",
+              "name": "Office of Equity, Belonging, and Inclusion",
+              "original": "Office of Equity, Belonging, and Inclusion",
+              "amount": 7,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Equity, Belonging, and Inclusion",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 211.5,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Business and Neighborhood Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 16,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "City County Council",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "animal-care-services",
+              "name": "Animal Care Services",
+              "original": "Animal Care Services",
+              "amount": 83.5,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Animal Care Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 1321,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Fire Department",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 2077,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 92.5,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Metropolitan Development",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 307.3,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Parks & Recreation",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 812,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Works",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "public-health-and-safety",
+              "name": "Public Health and Safety",
+              "original": "Public Health and Safety",
+              "amount": 35,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Health and Safety",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 94,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Assessor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 33,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Auditor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "circuit-court",
+              "name": "Circuit Court",
+              "original": "Circuit Court",
+              "amount": 22,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Circuit Court",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "clerk",
+              "name": "Clerk",
+              "original": "Clerk",
+              "amount": 110,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Clerk",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "cooperative-extension",
+              "name": "Cooperative Extension",
+              "original": "Cooperative Extension",
+              "amount": 4,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Cooperative Extension",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "community-corrections",
+              "name": "Community Corrections",
+              "original": "Community Corrections",
+              "amount": 209,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Community Corrections",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "coroner",
+              "name": "Coroner",
+              "original": "Coroner",
+              "amount": 41.5,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Coroner",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "election-board",
+              "name": "Election Board",
+              "original": "Election Board",
+              "amount": 14,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Election Board",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "forensic-services",
+              "name": "Forensic Services",
+              "original": "Forensic Services",
+              "amount": 75,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Forensic Services",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "isa",
+              "name": "Isa",
+              "original": "ISA",
+              "amount": 52,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "ISA",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "mesa",
+              "name": "Mesa",
+              "original": "MESA",
+              "amount": 226,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "MESA",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "prosecutor",
+              "name": "Prosecutor",
+              "original": "Prosecutor",
+              "amount": 345,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "prosecutor-child-support",
+              "name": "Prosecutor-Child Support",
+              "original": "Prosecutor-Child Support",
+              "amount": 89,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor-Child Support",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 314.5,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Defender",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "recorder",
+              "name": "Recorder",
+              "original": "Recorder",
+              "amount": 19,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Recorder",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "sheriff",
+              "name": "Sheriff",
+              "original": "Sheriff",
+              "amount": 925,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Sheriff",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "superior-court",
+              "name": "Superior Court",
+              "original": "Superior Court",
+              "amount": 598,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Superior Court",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "surveyor",
+              "name": "Surveyor",
+              "original": "Surveyor",
+              "amount": 12,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Surveyor",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 31,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Treasurer",
+                "column": "2025 Introduced"
+              }
+            },
+            {
+              "key": "voters-registration",
+              "name": "Voters' Registration",
+              "original": "Voters’ Registration",
+              "amount": 20,
+              "receipt": {
+                "doc": "2025-proposed-book",
+                "page": 176,
+                "pageLabel": "printed page 176",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Voters’ Registration",
+                "column": "2025 Introduced"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "The book's Statement of Fund Balance heads its appropriation column \"2025 Adopted Appropriations\" in the proposed book, so it is not read as the proposal: spending by fund and the City's general operating funds are left out of this snapshot."
+      ]
+    },
+    {
+      "id": "fy2025-adopted",
+      "fiscalYear": 2025,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget (City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2025 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1650933578,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 67,
+              "pageLabel": "PDF page 67 (the page prints no page number)",
+              "table": "2025 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2025 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "city-general-operating",
+          "basis": "The City of Indianapolis's general operating funds as the Statement of Fund Balance groups them (\"Subtotal General Operating\"): Consolidated County, Transportation General, Parks General, Redevelopment General, Solid Waste Collection, Solid Waste Disposal, IFD General, IMPD General and Storm Water Management (and, in 2021, Metro Emergency Communications). The book calls these the City's general funds. Marion County's own general fund (County General) is not included; it is a line of the all-funds table by fund. Appropriations include each fund's transfers out.",
+          "value": {
+            "amount": 780409805,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 26,
+              "pageLabel": "PDF page 26 (the page prints no page number)",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budgeted-fte",
+          "basis": "Budgeted full-time equivalent positions of every City department and Marion County agency, as the book's Full Time Equivalents (FTE) table totals them.",
+          "value": {
+            "amount": 8401.8,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 183,
+              "pageLabel": "PDF page 183 (the page prints no page number)",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2025 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2025 Budget by Department by Service",
+          "total": {
+            "amount": 1650933578,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 67,
+              "pageLabel": "PDF page 67 (the page prints no page number)",
+              "table": "2025 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2025 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 337836405,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 258743793,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 28602481,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-mesa",
+              "name": "Mc Mesa",
+              "original": "MC MESA",
+              "amount": 29630370,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC MESA",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 141392282,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 73801470,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1327271,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 35012418,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 7072132,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 34902437,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 22954831,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 12781288,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 7795227,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 53796088,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 246610159,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 96336013,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 22492673,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "animal-care-services",
+              "name": "Animal Care Services",
+              "original": "Animal Care Services",
+              "amount": 8138806,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Animal Care Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 922167,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 7162425,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 1475837,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "equity-belonging-and-inclusion",
+              "name": "Equity, Belonging and Inclusion",
+              "original": "Equity, Belonging & Inclusion",
+              "amount": 1077195,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Equity, Belonging & Inclusion",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 2006486,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 3539171,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1787484,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 13352689,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 45157788,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 15387370,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 7176286,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 3764954,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 7824254,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 5464448,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1288199,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1911033,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 1099102,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "consolidated-city-debt-service",
+              "name": "Consolidated City Debt Service",
+              "original": "Consolidated City Debt Service",
+              "amount": 68945057,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "Consolidated City Debt Service",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "county-debt-service",
+              "name": "County Debt Service",
+              "original": "County Debt Service",
+              "amount": 42365486,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 67,
+                "pageLabel": "PDF page 67 (the page prints no page number)",
+                "table": "2025 Budget by Department by Service",
+                "row": "County Debt Service",
+                "column": "2025 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+          "total": {
+            "amount": 1650933578,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 27,
+              "pageLabel": "PDF page 27 (the page prints no page number)",
+              "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+              "row": "TOTAL CITY/COUNTY FUNDS",
+              "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 97708892,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 66071341,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 33928965,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 5081760,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 47025349,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9241860,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 203896950,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 288762208,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 28692480,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parking-meter",
+              "name": "Parking Meter",
+              "original": "Parking Meter",
+              "amount": 4916420,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parking Meter",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-law-enforcement",
+              "name": "State Law Enforcement",
+              "original": "State Law Enforcement",
+              "amount": 1220000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State Law Enforcement",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-law-enforcement",
+              "name": "Federal Law Enforcement",
+              "original": "Federal Law Enforcement",
+              "amount": 1788300,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-city",
+              "name": "Federal Grants - City",
+              "original": "Federal Grants - City",
+              "amount": 150340238,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - City",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-city",
+              "name": "State of Indiana Grants - City",
+              "original": "State of Indiana Grants - City",
+              "amount": 33161201,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - City",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-city",
+              "name": "Drug Free Community- City",
+              "original": "Drug Free Community- City",
+              "amount": 200000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community- City",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "pilot-debt-service-bonds",
+              "name": "PILOT Debt Service Bonds",
+              "original": "PILOT Debt Service Bonds",
+              "amount": 12093250,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "PILOT Debt Service Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "flood-control-district-bonds",
+              "name": "Flood Control District Bonds",
+              "original": "Flood Control District Bonds",
+              "amount": 13439163,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Flood Control District Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "metro-thoroughfare-bonds",
+              "name": "Metro Thoroughfare Bonds",
+              "original": "Metro Thoroughfare Bonds",
+              "amount": 20452893,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Thoroughfare Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "park-district-bonds",
+              "name": "Park District Bonds",
+              "original": "Park District Bonds",
+              "amount": 2985776,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Park District Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-wide-meca-bonds",
+              "name": "County Wide (MECA) Bonds",
+              "original": "County Wide (MECA) Bonds",
+              "amount": 6737976,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Wide (MECA) Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "civil-city-bonds",
+              "name": "Civil City Bonds",
+              "original": "Civil City Bonds",
+              "amount": 6052424,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Civil City Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "revenue-bonds",
+              "name": "Revenue Bonds",
+              "original": "Revenue Bonds",
+              "amount": 5571323,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Revenue Bonds",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "economic-development-bonds-non-tif",
+              "name": "Economic Development Bonds - Non TIF",
+              "original": "Economic Development Bonds - Non TIF",
+              "amount": 1612253,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Economic Development Bonds - Non TIF",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "city-cum-capital-improvements",
+              "name": "City Cum Capital Improvements",
+              "original": "City Cum Capital Improvements",
+              "amount": 16714335,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "City Cum Capital Improvements",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-cumulative",
+              "name": "Fire Cumulative",
+              "original": "Fire Cumulative",
+              "amount": 5848024,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Cumulative",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cap-asset-lifecycle-and-dev",
+              "name": "Cap Asset Lifecycle and Dev",
+              "original": "Cap Asset Lifecycle & Dev",
+              "amount": 34731460,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cap Asset Lifecycle & Dev",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "police-pension-trust",
+              "name": "Police Pension Trust",
+              "original": "Police Pension Trust",
+              "amount": 27500000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Police Pension Trust",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-pension-trust",
+              "name": "Fire Pension Trust",
+              "original": "Fire Pension Trust",
+              "amount": 26127924,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Pension Trust",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-general",
+              "name": "County General",
+              "original": "County General",
+              "amount": 245070961,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "property-reassessment",
+              "name": "Property Reassessment",
+              "original": "Property Reassessment",
+              "amount": 2249435,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Property Reassessment",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "auditor-ineligible-deduction",
+              "name": "Auditor Ineligible Deduction",
+              "original": "Auditor Ineligible Deduction",
+              "amount": 550470,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Auditor Ineligible Deduction",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "911-emergency-dispatch",
+              "name": "911 Emergency Dispatch",
+              "original": "911 Emergency Dispatch",
+              "amount": 7228383,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "911 Emergency Dispatch",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-communications",
+              "name": "Public Safety Communications",
+              "original": "Public Safety Communications",
+              "amount": 20318215,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety Communications",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-federal-law-enforcement",
+              "name": "County Federal Law Enforcement",
+              "original": "County Federal Law Enforcement",
+              "amount": 1480000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-state-law-enforcement",
+              "name": "County State Law Enforcement",
+              "original": "County State Law Enforcement",
+              "amount": 1391920,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County State Law Enforcement",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "mc-elected-officials-training",
+              "name": "MC Elected Officials Training",
+              "original": "MC Elected Officials Training",
+              "amount": 96000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "MC Elected Officials Training",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "id-security-protection",
+              "name": "ID Security Protection",
+              "original": "ID Security Protection",
+              "amount": 88000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "ID Security Protection",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "surveyors-perpetuation",
+              "name": "Surveyor's Perpetuation",
+              "original": "Surveyor's Perpetuation",
+              "amount": 369203,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Surveyor's Perpetuation",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-records-perpetuation",
+              "name": "County Records Perpetuation",
+              "original": "County Records Perpetuation",
+              "amount": 1815033,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Records Perpetuation",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "endorsement-fee-plat-book",
+              "name": "Endorsement Fee - Plat Book",
+              "original": "Endorsement Fee - Plat Book",
+              "amount": 603787,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Endorsement Fee - Plat Book",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-sales-disclosure",
+              "name": "County Sales Disclosure",
+              "original": "County Sales Disclosure",
+              "amount": 312677,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Sales Disclosure",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "clerks-perpetuation",
+              "name": "Clerk's Perpetuation",
+              "original": "Clerk's Perpetuation",
+              "amount": 811022,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Clerk's Perpetuation",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "adult-probation-fees",
+              "name": "Adult Probation Fees",
+              "original": "Adult Probation Fees",
+              "amount": 990908,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Adult Probation Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "superior-court-equipment",
+              "name": "Superior Court Equipment",
+              "original": "Superior Court Equipment",
+              "amount": 62500,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Superior Court Equipment",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "juvenile-probation-fees",
+              "name": "Juvenile Probation Fees",
+              "original": "Juvenile Probation Fees",
+              "amount": 122884,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Juvenile Probation Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "comm-and-guardian-ad-litem",
+              "name": "Comm and Guardian Ad Litem",
+              "original": "Comm & Guardian Ad Litem",
+              "amount": 1117920,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Comm & Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "guardian-ad-litem",
+              "name": "Guardian Ad Litem",
+              "original": "Guardian Ad Litem",
+              "amount": 6813226,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "domestic-relations-counseling",
+              "name": "Domestic Relations Counseling",
+              "original": "Domestic Relations Counseling",
+              "amount": 139815,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Domestic Relations Counseling",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "diversion-fees",
+              "name": "Diversion Fees",
+              "original": "Diversion Fees",
+              "amount": 269868,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Diversion Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alt-dispute-resolution",
+              "name": "Alt Dispute Resolution",
+              "original": "Alt Dispute Resolution",
+              "amount": 20000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alt Dispute Resolution",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alcohol-and-drug-services",
+              "name": "Alcohol and Drug Services",
+              "original": "Alcohol & Drug Services",
+              "amount": 495632,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alcohol & Drug Services",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-county",
+              "name": "Drug Free Community - County",
+              "original": "Drug Free Community - County",
+              "amount": 40000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community - County",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-extradition",
+              "name": "County Extradition",
+              "original": "County Extradition",
+              "amount": 15000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Extradition",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-civil-division-fees",
+              "name": "Sheriff's Civil Division Fees",
+              "original": "Sheriff's Civil Division Fees",
+              "amount": 200000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Civil Division Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-med-care-for-inmates",
+              "name": "Sheriff's Med Care for Inmates",
+              "original": "Sheriff's Med Care for Inmates",
+              "amount": 20067932,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Med Care for Inmates",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sex-and-violent-offender-admin",
+              "name": "Sex and Violent Offender Admin",
+              "original": "Sex & Violent Offender Admin",
+              "amount": 15000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sex & Violent Offender Admin",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-continuing-education",
+              "name": "Sheriff's Continuing Education",
+              "original": "Sheriff's Continuing Education",
+              "amount": 12000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Continuing Education",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-public-safety-income-tax",
+              "name": "County Public Safety Income Tax",
+              "original": "County Public Safety Income Tax",
+              "amount": 66373809,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Public Safety Income Tax",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "supplemental-public-defender",
+              "name": "Supplemental Public Defender",
+              "original": "Supplemental Public Defender",
+              "amount": 125400,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Supplemental Public Defender",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "deferral-program-fees",
+              "name": "Deferral Program Fees",
+              "original": "Deferral Program Fees",
+              "amount": 700000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Deferral Program Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "jury-pay",
+              "name": "Jury Pay",
+              "original": "Jury Pay",
+              "amount": 600000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Jury Pay",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-treatment-diversion",
+              "name": "Drug Treatment Diversion",
+              "original": "Drug Treatment Diversion",
+              "amount": 60000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Treatment Diversion",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "loc-emerg-plan-and-right-to-know",
+              "name": "Loc Emerg Plan and Right to Know",
+              "original": "Loc Emerg Plan & Right to Know",
+              "amount": 110000,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Loc Emerg Plan & Right to Know",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-corr-misdemeanant",
+              "name": "County (Corr) Misdemeanant",
+              "original": "County (Corr) Misdemeanant",
+              "amount": 677877,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County (Corr) Misdemeanant",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "home-detention-user-fees",
+              "name": "Home Detention User Fees",
+              "original": "Home Detention User Fees",
+              "amount": 1386182,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Home Detention User Fees",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-county",
+              "name": "Federal Grants - County",
+              "original": "Federal Grants - County",
+              "amount": 10748884,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - County",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-county",
+              "name": "State of Indiana Grants - County",
+              "original": "State of Indiana Grants - County",
+              "amount": 14321753,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - County",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-grants",
+              "name": "County Grants",
+              "original": "County Grants",
+              "amount": 219515,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Grants",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "capital-improvement-leases",
+              "name": "Capital Improvement Leases",
+              "original": "Capital Improvement Leases",
+              "amount": 1064286,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Capital Improvement Leases",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cjc-leases",
+              "name": "CJC Leases",
+              "original": "CJC Leases",
+              "amount": 41301200,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "CJC Leases",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cumulative-capital-improvement",
+              "name": "Cumulative Capital Improvement",
+              "original": "Cumulative Capital Improvement",
+              "amount": 3416327,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cumulative Capital Improvement",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "information-services",
+              "name": "Information Services",
+              "original": "Information Services",
+              "amount": 45157788,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Information Services",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "city-general-operating-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "city-general-operating",
+          "precision": 1,
+          "title": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+          "total": {
+            "amount": 780409805,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 26,
+              "pageLabel": "PDF page 26 (the page prints no page number)",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 97708892,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 66071341,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 33928965,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 5081760,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 47025349,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9241860,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 203896950,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 288762208,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 28692480,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 26,
+                "pageLabel": "PDF page 26 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2025 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budgeted-fte",
+          "precision": 0.01,
+          "title": "Full Time Equivalents (FTE)",
+          "total": {
+            "amount": 8401.8,
+            "receipt": {
+              "doc": "2025-adopted-book",
+              "page": 183,
+              "pageLabel": "PDF page 183 (the page prints no page number)",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2025 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor’s Office",
+              "amount": 54,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Mayor’s Office",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-audit-and-performance",
+              "name": "Office of Audit and Performance",
+              "original": "Office of Audit and Performance",
+              "amount": 10,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Audit and Performance",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 46,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Corporation Counsel",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-finance-and-management",
+              "name": "Office of Finance and Management",
+              "original": "Office of Finance and Management",
+              "amount": 84,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Finance and Management",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-minority-and-women-business-dev",
+              "name": "Office of Minority and Women Business Dev",
+              "original": "Office of Minority & Women Business Dev",
+              "amount": 11,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Minority & Women Business Dev",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "office-of-equity-belonging-and-inclusion",
+              "name": "Office of Equity, Belonging, and Inclusion",
+              "original": "Office of Equity, Belonging, and Inclusion",
+              "amount": 7,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Equity, Belonging, and Inclusion",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 211.5,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Business and Neighborhood Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 16,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "City County Council",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "animal-care-services",
+              "name": "Animal Care Services",
+              "original": "Animal Care Services",
+              "amount": 83.5,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Animal Care Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 1321,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Fire Department",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 2077,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 92.5,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Metropolitan Development",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 307.3,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Parks & Recreation",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 812,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Works",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "public-health-and-safety",
+              "name": "Public Health and Safety",
+              "original": "Public Health and Safety",
+              "amount": 35,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Health and Safety",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 94,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Assessor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 33,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Auditor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "circuit-court",
+              "name": "Circuit Court",
+              "original": "Circuit Court",
+              "amount": 22,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Circuit Court",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "clerk",
+              "name": "Clerk",
+              "original": "Clerk",
+              "amount": 110,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Clerk",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "cooperative-extension",
+              "name": "Cooperative Extension",
+              "original": "Cooperative Extension",
+              "amount": 4,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Cooperative Extension",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "community-corrections",
+              "name": "Community Corrections",
+              "original": "Community Corrections",
+              "amount": 209,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Community Corrections",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "coroner",
+              "name": "Coroner",
+              "original": "Coroner",
+              "amount": 41.5,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Coroner",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "election-board",
+              "name": "Election Board",
+              "original": "Election Board",
+              "amount": 14,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Election Board",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "forensic-services",
+              "name": "Forensic Services",
+              "original": "Forensic Services",
+              "amount": 75,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Forensic Services",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "isa",
+              "name": "Isa",
+              "original": "ISA",
+              "amount": 52,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "ISA",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "mesa",
+              "name": "Mesa",
+              "original": "MESA",
+              "amount": 226,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "MESA",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "prosecutor",
+              "name": "Prosecutor",
+              "original": "Prosecutor",
+              "amount": 345,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "prosecutor-child-support",
+              "name": "Prosecutor-Child Support",
+              "original": "Prosecutor-Child Support",
+              "amount": 89,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor-Child Support",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 314.5,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Defender",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "recorder",
+              "name": "Recorder",
+              "original": "Recorder",
+              "amount": 19,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Recorder",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "sheriff",
+              "name": "Sheriff",
+              "original": "Sheriff",
+              "amount": 925,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Sheriff",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "superior-court",
+              "name": "Superior Court",
+              "original": "Superior Court",
+              "amount": 598,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Superior Court",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "surveyor",
+              "name": "Surveyor",
+              "original": "Surveyor",
+              "amount": 12,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Surveyor",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 31,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Treasurer",
+                "column": "2025 Adopted"
+              }
+            },
+            {
+              "key": "voters-registration",
+              "name": "Voters' Registration",
+              "original": "Voters’ Registration",
+              "amount": 20,
+              "receipt": {
+                "doc": "2025-adopted-book",
+                "page": 183,
+                "pageLabel": "PDF page 183 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Voters’ Registration",
+                "column": "2025 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The revenue estimate is left out: on its page (PDF page 22) pdfplumber reads every character spaced apart, and the pdftotext -raw re-read prints the Sources table's Total row with each year's figure on its own line, so the 2025 Adopted total ($1,650,989,860) cannot be confirmed by either second reading (see docs/budgets-requests.md)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2025-proposed-all-funds-by-department",
+      "description": "fy2025-proposed: the 37 lines of \"2025 Budget by Department by Service\" add up to its stated total of 1,650,933,578 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-all-funds-by-department",
+      "description": "fy2025-proposed: the total of \"2025 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-all-funds-revenue-by-source",
+      "description": "fy2025-proposed: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,650,989,860 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-all-funds-revenue-by-source",
+      "description": "fy2025-proposed: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-proposed-positions-by-department",
+      "description": "fy2025-proposed: the 35 lines of \"Full Time Equivalents (FTE)\" add up to its stated total of 8,401.8 (within the book's rounding, 0.18)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-positions-by-department",
+      "description": "fy2025-proposed: the total of \"Full Time Equivalents (FTE)\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-proposed",
+      "description": "fy2025-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-proposed",
+      "description": "fy2025-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-all-funds-by-department",
+      "description": "fy2025-adopted: the 37 lines of \"2025 Budget by Department by Service\" add up to its stated total of 1,650,933,578 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-all-funds-by-department",
+      "description": "fy2025-adopted: the total of \"2025 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-all-funds-by-fund",
+      "description": "fy2025-adopted: the 72 lines of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" add up to its stated total of 1,650,933,578 (within the book's rounding, 36.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-all-funds-by-fund",
+      "description": "fy2025-adopted: the total of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-city-general-operating-funds",
+      "description": "fy2025-adopted: the 9 lines of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" add up to its stated total of 780,409,805 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-city-general-operating-funds",
+      "description": "fy2025-adopted: the total of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2025-adopted-positions-by-department",
+      "description": "fy2025-adopted: the 35 lines of \"Full Time Equivalents (FTE)\" add up to its stated total of 8,401.8 (within the book's rounding, 0.18)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-adopted-positions-by-department",
+      "description": "fy2025-adopted: the total of \"Full Time Equivalents (FTE)\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-adopted-spending",
+      "description": "fy2025-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2025-adopted",
+      "description": "fy2025-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2025-adopted",
+      "description": "fy2025-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "84 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber reads this table's page one table cell per line with every character spaced apart, so it confirms none of its figures; pdftotext -raw prints each row whole",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget figures are the plan for the year (the Mayor's introduced budget and the budget the City-County Council adopted), not what was spent.",
+    "One budget covers the Consolidated City of Indianapolis and Marion County: every fund the City-County Council appropriates for City departments and County agencies.",
+    "Dates come from the Budget Preparation Calendar in the 2025 adopted book, which gives month and day; the year is 2024, the year the 2025 budget was prepared. Calendar dates are recorded as scheduled."
+  ]
+}

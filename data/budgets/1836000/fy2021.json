@@ -1,0 +1,3914 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1836000",
+  "placeName": "Indianapolis",
+  "cycle": "fy2021",
+  "cycleLabel": "Fiscal year 2021 (January 1 to December 31, 2021)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "2021-proposed-book",
+      "title": "2021 Proposed Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/bcdcf2e8a99f4562837749e00eb272b6/data",
+      "format": "pdf",
+      "sha256": "92a3f8f716a303a6b2280ddd6e9cd030824fb3962d5e77820b9ad8b247a3b5fb",
+      "bytes": 9791907,
+      "retrieved": "2026-12-13",
+      "pages": 311,
+      "sourceId": "budgets-1836000-2021-proposed-book"
+    },
+    {
+      "id": "2021-adopted-book",
+      "title": "2021 Adopted Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/f7647d7560d84c079d94633667a96a01/data",
+      "format": "pdf",
+      "sha256": "6927f7bc41150126c227e79e2f8f9c637bfd6da25d201fe1a04b95205ecabaf5",
+      "bytes": 10866603,
+      "retrieved": "2026-12-13",
+      "pages": 317,
+      "sourceId": "budgets-1836000-2021-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2020-08-10",
+      "label": "The Mayor introduces the budget ordinance to the City-County Council",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2021-adopted-book",
+        "page": 12,
+        "pageLabel": "printed page 6",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "August 10th Budget Introduction The Mayor introduces the budget ordinance to the Council followed by a presentation from the Controller."
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2020-09-28",
+      "label": "Public hearing on the budget at the full City-County Council meeting",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2021-adopted-book",
+        "page": 13,
+        "pageLabel": "printed page 7",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "September Public Hearing 28th Public hearing of the City/County budget at the full council meeting."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2020-10-12",
+      "label": "The City-County Council votes to adopt the budget",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2021-adopted-book",
+        "page": 13,
+        "pageLabel": "printed page 7",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "October Budget Adoption 12th The City-County Council requires a majority of its 25 members vote to adopt the City/County budget"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2021-proposed",
+      "fiscalYear": 2021,
+      "stage": "proposed",
+      "stageLabel": "Introduced budget (the Mayor's proposal to the City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2021 Budget Introduced",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1291079849,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 51,
+              "pageLabel": "printed page 46",
+              "table": "2021 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2021 Budget Introduced"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "city-general-operating",
+          "basis": "The City of Indianapolis's general operating funds as the Statement of Fund Balance groups them (\"Subtotal General Operating\"): Consolidated County, Transportation General, Parks General, Redevelopment General, Solid Waste Collection, Solid Waste Disposal, IFD General, IMPD General and Storm Water Management (and, in 2021, Metro Emergency Communications). The book calls these the City's general funds. Marion County's own general fund (County General) is not included; it is a line of the all-funds table by fund. Appropriations include each fund's transfers out.",
+          "value": {
+            "amount": 704365681,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 16,
+              "pageLabel": "printed page 11",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1291193732,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 14,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2021 Introduced"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2021 Budget by Department by Service",
+          "total": {
+            "amount": 1291079849,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 51,
+              "pageLabel": "printed page 46",
+              "table": "2021 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2021 Budget Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "ind-metropolitan-police-dept",
+              "name": "Ind Metropolitan Police Dept",
+              "original": "Ind Metropolitan Police Dept",
+              "amount": 261245103,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Ind Metropolitan Police Dept",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "indpls-fire-dept",
+              "name": "Indpls Fire Dept",
+              "original": "Indpls Fire Dept",
+              "amount": 190303745,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Indpls Fire Dept",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "off-public-health-and-safety",
+              "name": "Off Public Health and Safety",
+              "original": "Off Public Health and Safety",
+              "amount": 20358142,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Off Public Health and Safety",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 122654647,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 63014919,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1704817,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 28032335,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 4449207,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 25059005,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 18203499,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 9304770,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 3974914,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 37536939,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 178026140,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 76906104,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "dept-of-bus-and-neighborhood-ser",
+              "name": "Dept of Bus and Neighborhood Ser",
+              "original": "Dept of Bus & Neighborhood Ser",
+              "amount": 27507667,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Dept of Bus & Neighborhood Ser",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 809197,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 5987043,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "minority-and-women-business-dev",
+              "name": "Minority and Women Business Dev",
+              "original": "Minority & Women Business Dev",
+              "amount": 827240,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Minority & Women Business Dev",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 1871921,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 2334356,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1595295,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 21287004,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "telecom-and-video-services",
+              "name": "Telecom and Video Services",
+              "original": "Telecom and Video Services",
+              "amount": 602862,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "Telecom and Video Services",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 31721776,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 12845616,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 6772879,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 2914163,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 6694928,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 3736204,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 50,
+                "pageLabel": "printed page 45",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1214118,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 51,
+                "pageLabel": "printed page 46",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1651893,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 51,
+                "pageLabel": "printed page 46",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 852581,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 51,
+                "pageLabel": "printed page 46",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "consolidated-city-county-debt-service",
+              "name": "Consolidated City/County Debt Service",
+              "original": "Consolidated City/County Debt Service",
+              "amount": 61261512,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 51,
+                "pageLabel": "printed page 46",
+                "table": "2021 Budget by Department by Service",
+                "row": "Consolidated City/County Debt Service",
+                "column": "2021 Budget Introduced"
+              }
+            },
+            {
+              "key": "pension-obligations",
+              "name": "Pension Obligations",
+              "original": "Pension Obligations",
+              "amount": 57817307,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 51,
+                "pageLabel": "printed page 46",
+                "table": "2021 Budget by Department by Service",
+                "row": "Pension Obligations",
+                "column": "2021 Budget Introduced"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+          "total": {
+            "amount": 1291079849,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 17,
+              "pageLabel": "printed page 12",
+              "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+              "row": "TOTAL CITY/COUNTY FUNDS",
+              "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 80382277,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 80946603,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 29853447,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4547862,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 40261394,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9198256,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 167502384,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 245648072,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "metro-emergency-communications",
+              "name": "Metro Emergency Communications",
+              "original": "Metro Emergency Communications",
+              "amount": 11514058,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Emergency Communications",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 34511327,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "parking-meter",
+              "name": "Parking Meter",
+              "original": "Parking Meter",
+              "amount": 5623319,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parking Meter",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "state-law-enforcement",
+              "name": "State Law Enforcement",
+              "original": "State Law Enforcement",
+              "amount": 605600,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "federal-law-enforcement",
+              "name": "Federal Law Enforcement",
+              "original": "Federal Law Enforcement",
+              "amount": 1178000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-city",
+              "name": "Federal Grants - City",
+              "original": "Federal Grants - City",
+              "amount": 95535146,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - City",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-city",
+              "name": "Drug Free Community- City",
+              "original": "Drug Free Community- City",
+              "amount": 315000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community- City",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "pilot-debt-service-fund",
+              "name": "PILOT Debt Service Fund",
+              "original": "PILOT Debt Service Fund",
+              "amount": 12089700,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "PILOT Debt Service Fund",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "flood-control-district-bonds",
+              "name": "Flood Control District Bonds",
+              "original": "Flood Control District Bonds",
+              "amount": 9816120,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Flood Control District Bonds",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "metro-thoroughfare-bonds",
+              "name": "Metro Thoroughfare Bonds",
+              "original": "Metro Thoroughfare Bonds",
+              "amount": 9727341,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Thoroughfare Bonds",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "park-district-bonds",
+              "name": "Park District Bonds",
+              "original": "Park District Bonds",
+              "amount": 643620,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Park District Bonds",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-wide-meca-bonds",
+              "name": "County Wide (MECA) Bonds",
+              "original": "County Wide (MECA) Bonds",
+              "amount": 7752822,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Wide (MECA) Bonds",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "civil-city-bond",
+              "name": "Civil City Bond",
+              "original": "Civil City Bond",
+              "amount": 12986785,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Civil City Bond",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "revenue-bond-funds",
+              "name": "Revenue Bond Funds",
+              "original": "Revenue Bond Funds",
+              "amount": 7719970,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Revenue Bond Funds",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "economic-development-bonds-non-tif",
+              "name": "Economic Development Bonds - Non TIF",
+              "original": "Economic Development Bonds - Non TIF",
+              "amount": 1602913,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Economic Development Bonds - Non TIF",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "city-cum-capital-improvements",
+              "name": "City Cum Capital Improvements",
+              "original": "City Cum Capital Improvements",
+              "amount": 12853954,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "City Cum Capital Improvements",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "fire-cumulative",
+              "name": "Fire Cumulative",
+              "original": "Fire Cumulative",
+              "amount": 4835103,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Cumulative",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "police-pension-trust-fund",
+              "name": "Police Pension Trust Fund",
+              "original": "Police Pension Trust Fund",
+              "amount": 30110000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Police Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "fire-pension-trust-fund",
+              "name": "Fire Pension Trust Fund",
+              "original": "Fire Pension Trust Fund",
+              "amount": 27707307,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-general",
+              "name": "County General",
+              "original": "County General",
+              "amount": 200550768,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "property-reassessment",
+              "name": "Property Reassessment",
+              "original": "Property Reassessment",
+              "amount": 1916023,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Property Reassessment",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "auditor-ineligible-deduction",
+              "name": "Auditor Ineligible Deduction",
+              "original": "Auditor Ineligible Deduction",
+              "amount": 436108,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Auditor Ineligible Deduction",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-emergency-phone-system",
+              "name": "Public Safety Emergency Phone System",
+              "original": "Public Safety Emergency Phone System",
+              "amount": 7480871,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety Emergency Phone System",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-meca",
+              "name": "Public Safety (MECA)",
+              "original": "Public Safety (MECA)",
+              "amount": 1758246,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety (MECA)",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-state-law-enforcement",
+              "name": "County State Law Enforcement",
+              "original": "County State Law Enforcement",
+              "amount": 760029,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County State Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-federal-law-enforcement",
+              "name": "County Federal Law Enforcement",
+              "original": "County Federal Law Enforcement",
+              "amount": 823050,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "mc-elected-officials-training",
+              "name": "MC Elected Officials Training",
+              "original": "MC Elected Officials Training",
+              "amount": 27250,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "MC Elected Officials Training",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "id-security-protection",
+              "name": "ID Security Protection",
+              "original": "ID Security Protection",
+              "amount": 63750,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "ID Security Protection",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "surveyors-perpetuation",
+              "name": "Surveyor's Perpetuation",
+              "original": "Surveyor's Perpetuation",
+              "amount": 709834,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Surveyor's Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-records-perpetuation",
+              "name": "County Records Perpetuation",
+              "original": "County Records Perpetuation",
+              "amount": 1581893,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Records Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "endorsement-fee-plat-book",
+              "name": "Endorsement Fee - Plat Book",
+              "original": "Endorsement Fee - Plat Book",
+              "amount": 153580,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Endorsement Fee - Plat Book",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-sales-disclosure",
+              "name": "County Sales Disclosure",
+              "original": "County Sales Disclosure",
+              "amount": 108036,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Sales Disclosure",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "clerks-perpetuation",
+              "name": "Clerk's Perpetuation",
+              "original": "Clerk's Perpetuation",
+              "amount": 1133608,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Clerk's Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "adult-probation-fund",
+              "name": "Adult Probation Fund",
+              "original": "Adult Probation Fund",
+              "amount": 313822,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Adult Probation Fund",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "superior-court-equipment",
+              "name": "Superior Court Equipment",
+              "original": "Superior Court Equipment",
+              "amount": 62500,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Superior Court Equipment",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "comm-and-guardian-ad-litem",
+              "name": "Comm and Guardian Ad Litem",
+              "original": "Comm & Guardian Ad Litem",
+              "amount": 495517,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Comm & Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "guardian-ad-litem",
+              "name": "Guardian Ad Litem",
+              "original": "Guardian Ad Litem",
+              "amount": 5400000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "diversion-fees",
+              "name": "Diversion Fees",
+              "original": "Diversion Fees",
+              "amount": 321610,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Diversion Fees",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "alt-dispute-resolution",
+              "name": "Alt Dispute Resolution",
+              "original": "Alt Dispute Resolution",
+              "amount": 50427,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alt Dispute Resolution",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "alcohol-and-drug-services",
+              "name": "Alcohol and Drug Services",
+              "original": "Alcohol & Drug Services",
+              "amount": 336000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alcohol & Drug Services",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-county",
+              "name": "Drug Free Community - County",
+              "original": "Drug Free Community - County",
+              "amount": 128013,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community - County",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-civil-division-fees",
+              "name": "Sheriff's Civil Division Fees",
+              "original": "Sheriff's Civil Division Fees",
+              "amount": 120000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Civil Division Fees",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-med-care-for-inmates",
+              "name": "Sheriff's Med Care for Inmates",
+              "original": "Sheriff's Med Care for Inmates",
+              "amount": 11395137,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Med Care for Inmates",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "sex-and-violent-offender-admin",
+              "name": "Sex and Violent Offender Admin",
+              "original": "Sex & Violent Offender Admin",
+              "amount": 25000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sex & Violent Offender Admin",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "cnty-public-safety-income-tax",
+              "name": "Cnty Public Safety Income Tax",
+              "original": "Cnty Public Safety Income Tax",
+              "amount": 50375612,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cnty Public Safety Income Tax",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "supplemental-public-defender",
+              "name": "Supplemental Public Defender",
+              "original": "Supplemental Public Defender",
+              "amount": 125400,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Supplemental Public Defender",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "deferral-program-fees",
+              "name": "Deferral Program Fees",
+              "original": "Deferral Program Fees",
+              "amount": 1407734,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Deferral Program Fees",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "jury-pay",
+              "name": "Jury Pay",
+              "original": "Jury Pay",
+              "amount": 75000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Jury Pay",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "drug-treatment-diversion",
+              "name": "Drug Treatment Diversion",
+              "original": "Drug Treatment Diversion",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Treatment Diversion",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "section-102-hava-reimbursement",
+              "name": "Section 102 HAVA Reimbursement",
+              "original": "Section 102 HAVA Reimbursement",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Section 102 HAVA Reimbursement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "loc-emerg-plan-and-right-to-know",
+              "name": "Loc Emerg Plan and Right to Know",
+              "original": "Loc Emerg Plan & Right to Know",
+              "amount": 110000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Loc Emerg Plan & Right to Know",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-corr-misdemeanant",
+              "name": "County (Corr) Misdemeanant",
+              "original": "County (Corr) Misdemeanant",
+              "amount": 375994,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County (Corr) Misdemeanant",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "home-detention-user-fees",
+              "name": "Home Detention User Fees",
+              "original": "Home Detention User Fees",
+              "amount": 3523011,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Home Detention User Fees",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-county",
+              "name": "Federal Grants - County",
+              "original": "Federal Grants - County",
+              "amount": 7042516,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - County",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-county",
+              "name": "State of Indiana Grants - County",
+              "original": "State of Indiana Grants - County",
+              "amount": 11743550,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - County",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "county-grants",
+              "name": "County Grants",
+              "original": "County Grants",
+              "amount": 22500,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Grants",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "capital-improvement-leases",
+              "name": "Capital Improvement Leases",
+              "original": "Capital Improvement Leases",
+              "amount": 2022000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Capital Improvement Leases",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "cumulative-capital-improvement",
+              "name": "Cumulative Capital Improvement",
+              "original": "Cumulative Capital Improvement",
+              "amount": 815304,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cumulative Capital Improvement",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "information-services-fund",
+              "name": "Information Services Fund",
+              "original": "Information Services Fund",
+              "amount": 31721776,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 17,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Information Services Fund",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "city-general-operating-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "city-general-operating",
+          "precision": 1,
+          "title": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+          "total": {
+            "amount": 704365681,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 16,
+              "pageLabel": "printed page 11",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 80382277,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 80946603,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 29853447,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4547862,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 40261394,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9198256,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 167502384,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 245648072,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "metro-emergency-communications",
+              "name": "Metro Emergency Communications",
+              "original": "Metro Emergency Communications",
+              "amount": 11514058,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Metro Emergency Communications",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 34511327,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 16,
+                "pageLabel": "printed page 11",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2021 Introduced Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1291193732,
+            "receipt": {
+              "doc": "2021-proposed-book",
+              "page": 14,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2021 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 795966045,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 15878242,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 316162752,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 113695411,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 5777487,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 38527833,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1987000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 2284000,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2021 Introduced"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 914962,
+              "receipt": {
+                "doc": "2021-proposed-book",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2021 Introduced"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "The book prints no FTE table."
+      ]
+    },
+    {
+      "id": "fy2021-adopted",
+      "fiscalYear": 2021,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget (City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2021 Budget Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1291780882,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 57,
+              "pageLabel": "printed page 51",
+              "table": "2021 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2021 Budget Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "city-general-operating",
+          "basis": "The City of Indianapolis's general operating funds as the Statement of Fund Balance groups them (\"Subtotal General Operating\"): Consolidated County, Transportation General, Parks General, Redevelopment General, Solid Waste Collection, Solid Waste Disposal, IFD General, IMPD General and Storm Water Management (and, in 2021, Metro Emergency Communications). The book calls these the City's general funds. Marion County's own general fund (County General) is not included; it is a line of the all-funds table by fund. Appropriations include each fund's transfers out.",
+          "value": {
+            "amount": 704365681,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 18,
+              "pageLabel": "printed page 12",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1291894766,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 15,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2021 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2021 Budget by Department by Service",
+          "total": {
+            "amount": 1291780882,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 57,
+              "pageLabel": "printed page 51",
+              "table": "2021 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2021 Budget Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 261245103,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 190303745,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 20358142,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 122654647,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 63014919,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1704817,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 28032335,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 4449207,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 25059005,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 18203499,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 9304770,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 3974914,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 37536939,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 178026140,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 76906104,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 27507667,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 809197,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 5987043,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 827240,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 1871921,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 2334356,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1595295,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 21287004,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "telecom-and-video-services",
+              "name": "Telecom and Video Services",
+              "original": "Telecom and Video Services",
+              "amount": 602862,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "Telecom and Video Services",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 31721776,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 13546649,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 6772879,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 2914163,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 6694928,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 3736204,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 56,
+                "pageLabel": "printed page 50",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1214118,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 51",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1651893,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 51",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 852581,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 51",
+                "table": "2021 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "consolidated-city-county-debt-service",
+              "name": "Consolidated City/County Debt Service",
+              "original": "Consolidated City/County Debt Service",
+              "amount": 61261512,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 51",
+                "table": "2021 Budget by Department by Service",
+                "row": "Consolidated City/County Debt Service",
+                "column": "2021 Budget Adopted"
+              }
+            },
+            {
+              "key": "pension-obligations",
+              "name": "Pension Obligations",
+              "original": "Pension Obligations",
+              "amount": 57817307,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 57,
+                "pageLabel": "printed page 51",
+                "table": "2021 Budget by Department by Service",
+                "row": "Pension Obligations",
+                "column": "2021 Budget Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+          "total": {
+            "amount": 1291780882,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 19,
+              "pageLabel": "printed page 13",
+              "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+              "row": "TOTAL CITY/COUNTY FUNDS",
+              "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 80382277,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 80946603,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 29853447,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4547862,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 40261394,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9198256,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 167502384,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 245648072,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "metro-emergency-communications",
+              "name": "Metro Emergency Communications",
+              "original": "Metro Emergency Communications",
+              "amount": 11514058,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Emergency Communications",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 34511327,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parking-meter",
+              "name": "Parking Meter",
+              "original": "Parking Meter",
+              "amount": 5623319,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parking Meter",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-law-enforcement",
+              "name": "State Law Enforcement",
+              "original": "State Law Enforcement",
+              "amount": 605600,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-law-enforcement",
+              "name": "Federal Law Enforcement",
+              "original": "Federal Law Enforcement",
+              "amount": 1178000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-city",
+              "name": "Federal Grants - City",
+              "original": "Federal Grants - City",
+              "amount": 95535146,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - City",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-city",
+              "name": "Drug Free Community- City",
+              "original": "Drug Free Community- City",
+              "amount": 315000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community- City",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "pilot-debt-service-fund",
+              "name": "PILOT Debt Service Fund",
+              "original": "PILOT Debt Service Fund",
+              "amount": 12089700,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "PILOT Debt Service Fund",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "flood-control-district-bonds",
+              "name": "Flood Control District Bonds",
+              "original": "Flood Control District Bonds",
+              "amount": 9816120,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Flood Control District Bonds",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "metro-thoroughfare-bonds",
+              "name": "Metro Thoroughfare Bonds",
+              "original": "Metro Thoroughfare Bonds",
+              "amount": 9727341,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Thoroughfare Bonds",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "park-district-bonds",
+              "name": "Park District Bonds",
+              "original": "Park District Bonds",
+              "amount": 643620,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Park District Bonds",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-wide-meca-bonds",
+              "name": "County Wide (MECA) Bonds",
+              "original": "County Wide (MECA) Bonds",
+              "amount": 7752822,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Wide (MECA) Bonds",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "civil-city-bond",
+              "name": "Civil City Bond",
+              "original": "Civil City Bond",
+              "amount": 12986785,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Civil City Bond",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "revenue-bond-funds",
+              "name": "Revenue Bond Funds",
+              "original": "Revenue Bond Funds",
+              "amount": 7719970,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Revenue Bond Funds",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "economic-development-bonds-non-tif",
+              "name": "Economic Development Bonds - Non TIF",
+              "original": "Economic Development Bonds - Non TIF",
+              "amount": 1602913,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Economic Development Bonds - Non TIF",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "city-cum-capital-improvements",
+              "name": "City Cum Capital Improvements",
+              "original": "City Cum Capital Improvements",
+              "amount": 12853954,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "City Cum Capital Improvements",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-cumulative",
+              "name": "Fire Cumulative",
+              "original": "Fire Cumulative",
+              "amount": 4835103,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Cumulative",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "police-pension-trust-fund",
+              "name": "Police Pension Trust Fund",
+              "original": "Police Pension Trust Fund",
+              "amount": 30110000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Police Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-pension-trust-fund",
+              "name": "Fire Pension Trust Fund",
+              "original": "Fire Pension Trust Fund",
+              "amount": 27707307,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-general",
+              "name": "County General",
+              "original": "County General",
+              "amount": 201251801,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "property-reassessment",
+              "name": "Property Reassessment",
+              "original": "Property Reassessment",
+              "amount": 1916023,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Property Reassessment",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "auditor-ineligible-deduction",
+              "name": "Auditor Ineligible Deduction",
+              "original": "Auditor Ineligible Deduction",
+              "amount": 436108,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Auditor Ineligible Deduction",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-emergency-phone-system",
+              "name": "Public Safety Emergency Phone System",
+              "original": "Public Safety Emergency Phone System",
+              "amount": 7480871,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety Emergency Phone System",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-meca",
+              "name": "Public Safety (MECA)",
+              "original": "Public Safety (MECA)",
+              "amount": 1758246,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety (MECA)",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-state-law-enforcement",
+              "name": "County State Law Enforcement",
+              "original": "County State Law Enforcement",
+              "amount": 760029,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County State Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-federal-law-enforcement",
+              "name": "County Federal Law Enforcement",
+              "original": "County Federal Law Enforcement",
+              "amount": 823050,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "mc-elected-officials-training",
+              "name": "MC Elected Officials Training",
+              "original": "MC Elected Officials Training",
+              "amount": 27250,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "MC Elected Officials Training",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "id-security-protection",
+              "name": "ID Security Protection",
+              "original": "ID Security Protection",
+              "amount": 63750,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "ID Security Protection",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "surveyors-perpetuation",
+              "name": "Surveyor's Perpetuation",
+              "original": "Surveyor's Perpetuation",
+              "amount": 709834,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Surveyor's Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-records-perpetuation",
+              "name": "County Records Perpetuation",
+              "original": "County Records Perpetuation",
+              "amount": 1581893,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Records Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "endorsement-fee-plat-book",
+              "name": "Endorsement Fee - Plat Book",
+              "original": "Endorsement Fee - Plat Book",
+              "amount": 153580,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Endorsement Fee - Plat Book",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-sales-disclosure",
+              "name": "County Sales Disclosure",
+              "original": "County Sales Disclosure",
+              "amount": 108036,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Sales Disclosure",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "clerks-perpetuation",
+              "name": "Clerk's Perpetuation",
+              "original": "Clerk's Perpetuation",
+              "amount": 1133608,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Clerk's Perpetuation",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "adult-probation-fund",
+              "name": "Adult Probation Fund",
+              "original": "Adult Probation Fund",
+              "amount": 313822,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Adult Probation Fund",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "superior-court-equipment",
+              "name": "Superior Court Equipment",
+              "original": "Superior Court Equipment",
+              "amount": 62500,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Superior Court Equipment",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "comm-and-guardian-ad-litem",
+              "name": "Comm and Guardian Ad Litem",
+              "original": "Comm & Guardian Ad Litem",
+              "amount": 495517,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Comm & Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "guardian-ad-litem",
+              "name": "Guardian Ad Litem",
+              "original": "Guardian Ad Litem",
+              "amount": 5400000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "diversion-fees",
+              "name": "Diversion Fees",
+              "original": "Diversion Fees",
+              "amount": 321610,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Diversion Fees",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alt-dispute-resolution",
+              "name": "Alt Dispute Resolution",
+              "original": "Alt Dispute Resolution",
+              "amount": 50427,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alt Dispute Resolution",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alcohol-and-drug-services",
+              "name": "Alcohol and Drug Services",
+              "original": "Alcohol & Drug Services",
+              "amount": 336000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alcohol & Drug Services",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-county",
+              "name": "Drug Free Community - County",
+              "original": "Drug Free Community - County",
+              "amount": 128013,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community - County",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-civil-division-fees",
+              "name": "Sheriff's Civil Division Fees",
+              "original": "Sheriff's Civil Division Fees",
+              "amount": 120000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Civil Division Fees",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-med-care-for-inmates",
+              "name": "Sheriff's Med Care for Inmates",
+              "original": "Sheriff's Med Care for Inmates",
+              "amount": 11395137,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Med Care for Inmates",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sex-and-violent-offender-admin",
+              "name": "Sex and Violent Offender Admin",
+              "original": "Sex & Violent Offender Admin",
+              "amount": 25000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sex & Violent Offender Admin",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cnty-public-safety-income-tax",
+              "name": "Cnty Public Safety Income Tax",
+              "original": "Cnty Public Safety Income Tax",
+              "amount": 50375612,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cnty Public Safety Income Tax",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "supplemental-public-defender",
+              "name": "Supplemental Public Defender",
+              "original": "Supplemental Public Defender",
+              "amount": 125400,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Supplemental Public Defender",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "deferral-program-fees",
+              "name": "Deferral Program Fees",
+              "original": "Deferral Program Fees",
+              "amount": 1407734,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Deferral Program Fees",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "jury-pay",
+              "name": "Jury Pay",
+              "original": "Jury Pay",
+              "amount": 75000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Jury Pay",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-treatment-diversion",
+              "name": "Drug Treatment Diversion",
+              "original": "Drug Treatment Diversion",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Treatment Diversion",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "section-102-hava-reimbursement",
+              "name": "Section 102 HAVA Reimbursement",
+              "original": "Section 102 HAVA Reimbursement",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Section 102 HAVA Reimbursement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "loc-emerg-plan-and-right-to-know",
+              "name": "Loc Emerg Plan and Right to Know",
+              "original": "Loc Emerg Plan & Right to Know",
+              "amount": 110000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Loc Emerg Plan & Right to Know",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-corr-misdemeanant",
+              "name": "County (Corr) Misdemeanant",
+              "original": "County (Corr) Misdemeanant",
+              "amount": 375994,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County (Corr) Misdemeanant",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "home-detention-user-fees",
+              "name": "Home Detention User Fees",
+              "original": "Home Detention User Fees",
+              "amount": 3523011,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Home Detention User Fees",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-county",
+              "name": "Federal Grants - County",
+              "original": "Federal Grants - County",
+              "amount": 7042516,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - County",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-county",
+              "name": "State of Indiana Grants - County",
+              "original": "State of Indiana Grants - County",
+              "amount": 11743550,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - County",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-grants",
+              "name": "County Grants",
+              "original": "County Grants",
+              "amount": 22500,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Grants",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "capital-improvement-leases",
+              "name": "Capital Improvement Leases",
+              "original": "Capital Improvement Leases",
+              "amount": 2022000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Capital Improvement Leases",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cumulative-capital-improvement",
+              "name": "Cumulative Capital Improvement",
+              "original": "Cumulative Capital Improvement",
+              "amount": 815304,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cumulative Capital Improvement",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "information-services-fund",
+              "name": "Information Services Fund",
+              "original": "Information Services Fund",
+              "amount": 31721776,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 19,
+                "pageLabel": "printed page 13",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Information Services Fund",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "city-general-operating-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "city-general-operating",
+          "precision": 1,
+          "title": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+          "total": {
+            "amount": 704365681,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 18,
+              "pageLabel": "printed page 12",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 80382277,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 80946603,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 29853447,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4547862,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 40261394,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9198256,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 167502384,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 245648072,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "metro-emergency-communications",
+              "name": "Metro Emergency Communications",
+              "original": "Metro Emergency Communications",
+              "amount": 11514058,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Metro Emergency Communications",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 34511327,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 18,
+                "pageLabel": "printed page 12",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2021 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1291894766,
+            "receipt": {
+              "doc": "2021-adopted-book",
+              "page": 15,
+              "pageLabel": "printed page 9",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2021 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 796667079,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 15878242,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 316162752,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 113695411,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 5777487,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 38527833,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1987000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 2284000,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2021 Adopted"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 914962,
+              "receipt": {
+                "doc": "2021-adopted-book",
+                "page": 15,
+                "pageLabel": "printed page 9",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2021 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "Positions are left out: the book's FTE table prints a total for the City and one for the County but no grand total."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2021-proposed-all-funds-by-department",
+      "description": "fy2021-proposed: the 35 lines of \"2021 Budget by Department by Service\" add up to its stated total of 1,291,079,849 (within the book's rounding, 18)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-all-funds-by-department",
+      "description": "fy2021-proposed: the total of \"2021 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-all-funds-by-fund",
+      "description": "fy2021-proposed: the 67 lines of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" add up to its stated total of 1,291,079,849 (within the book's rounding, 34)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-all-funds-by-fund",
+      "description": "fy2021-proposed: the total of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-city-general-operating-funds",
+      "description": "fy2021-proposed: the 10 lines of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" add up to its stated total of 704,365,681 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-city-general-operating-funds",
+      "description": "fy2021-proposed: the total of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-all-funds-revenue-by-source",
+      "description": "fy2021-proposed: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,291,193,732 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-all-funds-revenue-by-source",
+      "description": "fy2021-proposed: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-proposed-spending",
+      "description": "fy2021-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-proposed",
+      "description": "fy2021-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-proposed",
+      "description": "fy2021-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-all-funds-by-department",
+      "description": "fy2021-adopted: the 35 lines of \"2021 Budget by Department by Service\" add up to its stated total of 1,291,780,882 (within the book's rounding, 18)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-all-funds-by-department",
+      "description": "fy2021-adopted: the total of \"2021 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-all-funds-by-fund",
+      "description": "fy2021-adopted: the 67 lines of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" add up to its stated total of 1,291,780,882 (within the book's rounding, 34)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-all-funds-by-fund",
+      "description": "fy2021-adopted: the total of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-city-general-operating-funds",
+      "description": "fy2021-adopted: the 10 lines of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" add up to its stated total of 704,365,681 (within the book's rounding, 5.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-city-general-operating-funds",
+      "description": "fy2021-adopted: the total of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-adopted-all-funds-revenue-by-source",
+      "description": "fy2021-adopted: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,291,894,766 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-adopted-all-funds-revenue-by-source",
+      "description": "fy2021-adopted: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-adopted-spending",
+      "description": "fy2021-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-adopted",
+      "description": "fy2021-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-adopted",
+      "description": "fy2021-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget figures are the plan for the year (the Mayor's introduced budget and the budget the City-County Council adopted), not what was spent.",
+    "One budget covers the Consolidated City of Indianapolis and Marion County: every fund the City-County Council appropriates for City departments and County agencies.",
+    "Dates come from the Budget Preparation Calendar in the 2021 adopted book, which gives month and day; the year is 2020, the year the 2021 budget was prepared. Calendar dates are recorded as scheduled."
+  ]
+}

@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1836000",
+  "placeName": "Indianapolis",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (January 1 to December 31, 2023)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "2023-proposed-book",
+      "title": "2023 Proposed Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/30862d82075945ac998187278079de7e/data",
+      "format": "pdf",
+      "sha256": "f26abeda6bfe017652f321949e0495e7f47ed4573e3ca81148b9e41932bd7702",
+      "bytes": 5786903,
+      "retrieved": "2026-12-13",
+      "pages": 312,
+      "sourceId": "budgets-1836000-2023-proposed-book"
+    },
+    {
+      "id": "2023-adopted-book",
+      "title": "2023 Adopted Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/f8be6dba540c4418b88337d305f4bcaf/data",
+      "format": "pdf",
+      "sha256": "b25ce8698f577e5d4f240e145b687d4fc85f575f9358e439b8839a71bf94fae3",
+      "bytes": 14803253,
+      "retrieved": "2026-12-13",
+      "pages": 355,
+      "sourceId": "budgets-1836000-2023-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2022-08-08",
+      "label": "The Mayor introduces the budget ordinance to the City-County Council",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2023-adopted-book",
+        "page": 20,
+        "pageLabel": "printed page 20",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "August Budget Introduction 8th The Mayor introduces the budget ordinance to the Council followed by a presentation from the Controller."
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2022-10-03",
+      "label": "Public hearing on the budget at the full City-County Council meeting",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2023-adopted-book",
+        "page": 21,
+        "pageLabel": "printed page 21",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "October Public Hearing 3rd Public hearing of the City/County budget at the full council meeting."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2022-10-17",
+      "label": "The City-County Council adopts the budget ordinance (roll call)",
+      "status": "held",
+      "receipt": {
+        "doc": "2023-adopted-book",
+        "page": 179,
+        "pageLabel": "printed page 179",
+        "table": "City-County Council Voting Record",
+        "row": null,
+        "column": null,
+        "quote": "10/17/2022 7:54 PM Proposal: PROP22- 289 Ordinance: F.O. 18 (PASSED) Sponsor: Osili,Adamson,Lewis Action: Adopt"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Introduced budget (the Mayor's proposal to the City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2023 Introduced",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1462055326,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 15,
+              "pageLabel": "PDF page 15 (the page prints no page number)",
+              "table": "Revenues and Expenses by Function: Uses",
+              "row": "Total",
+              "column": "2023 Introduced"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "city-general-operating",
+          "basis": "The City of Indianapolis's general operating funds as the Statement of Fund Balance groups them (\"Subtotal General Operating\"): Consolidated County, Transportation General, Parks General, Redevelopment General, Solid Waste Collection, Solid Waste Disposal, IFD General, IMPD General and Storm Water Management (and, in 2021, Metro Emergency Communications). The book calls these the City's general funds. Marion County's own general fund (County General) is not included; it is a line of the all-funds table by fund. Appropriations include each fund's transfers out.",
+          "value": {
+            "amount": 714569380,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 19,
+              "pageLabel": "printed page 19",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1462144777,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 15,
+              "pageLabel": "PDF page 15 (the page prints no page number)",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2023 Introduced"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-service-area",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "category",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Revenues and Expenses by Function: Uses",
+          "total": {
+            "amount": 1462055326,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 15,
+              "pageLabel": "PDF page 15 (the page prints no page number)",
+              "table": "Revenues and Expenses by Function: Uses",
+              "row": "Total",
+              "column": "2023 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "public-safety-initiatives",
+              "name": "Public Safety Initiatives",
+              "original": "Public Safety Initiatives",
+              "amount": 541185113,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Revenues and Expenses by Function: Uses",
+                "row": "Public Safety Initiatives",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "criminal-justice-services",
+              "name": "Criminal Justice Services",
+              "original": "Criminal Justice Services",
+              "amount": 292487095,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Revenues and Expenses by Function: Uses",
+                "row": "Criminal Justice Services",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "other-public-services",
+              "name": "Other Public Services",
+              "original": "Other Public Services",
+              "amount": 369619657,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Revenues and Expenses by Function: Uses",
+                "row": "Other Public Services",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "executive-legislative-and-administrative",
+              "name": "Executive, Legislative and Administrative",
+              "original": "Executive, Legislative & Administrative",
+              "amount": 104624390,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Revenues and Expenses by Function: Uses",
+                "row": "Executive, Legislative & Administrative",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "debt-service-and-pension-obligations",
+              "name": "Debt Service and Pension Obligations",
+              "original": "Debt Service & Pension Obligations",
+              "amount": 154139071,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Revenues and Expenses by Function: Uses",
+                "row": "Debt Service & Pension Obligations",
+                "column": "2023 Introduced"
+              }
+            }
+          ]
+        },
+        {
+          "id": "city-general-operating-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "city-general-operating",
+          "precision": 1,
+          "title": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+          "total": {
+            "amount": 714569380,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 19,
+              "pageLabel": "printed page 19",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 82657420,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 55783092,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 30420857,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4150355,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 44176959,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9125750,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 195128534,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 266195262,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 26931151,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 19,
+                "pageLabel": "printed page 19",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2023 Introduced Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1462144777,
+            "receipt": {
+              "doc": "2023-proposed-book",
+              "page": 15,
+              "pageLabel": "PDF page 15 (the page prints no page number)",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2023 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 895552839,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 16383386,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 376937322,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 115424598,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 8159393,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 40012379,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1148000,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 6384000,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2023 Introduced"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 2142859,
+              "receipt": {
+                "doc": "2023-proposed-book",
+                "page": 15,
+                "pageLabel": "PDF page 15 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2023 Introduced"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "The book prints no Budget by Department by Service table as text, so the all-funds spending total is the Uses table of Revenues and Expenses by Function (by service area). Its Statement of Fund Balance is not read by fund: the Marion County page prints Family & Children Services with seven figures for eight columns, so the row cannot be placed; the City page's general operating funds are read. The book prints no FTE table."
+      ]
+    },
+    {
+      "id": "fy2023-adopted",
+      "fiscalYear": 2023,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget (City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2023 Budget Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1462055326,
+            "receipt": {
+              "doc": "2023-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "2023 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2023 Budget Adopted"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1462144777,
+            "receipt": {
+              "doc": "2023-adopted-book",
+              "page": 23,
+              "pageLabel": "printed page 23",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2023 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2023 Budget by Department by Service",
+          "total": {
+            "amount": 1462055326,
+            "receipt": {
+              "doc": "2023-adopted-book",
+              "page": 64,
+              "pageLabel": "printed page 64",
+              "table": "2023 Budget by Department by Service",
+              "row": "Total - All Departments/Agencies",
+              "column": "2023 Budget Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 284230093,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 210102617,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 21631432,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-mesa",
+              "name": "Mc Mesa",
+              "original": "MC MESA",
+              "amount": 25220971,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC MESA",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 115254992,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 68307263,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1530882,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 31243333,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 5088744,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 29159440,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 21640806,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 10213229,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 10048407,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 39580194,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 212023309,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 88213172,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 28961366,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 841616,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 6805653,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 1174034,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 1892021,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 3207855,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1313408,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 13080524,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 34613992,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 13738526,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 6727650,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 3001108,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 7438146,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 7672037,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1253655,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1765241,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 940539,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "consolidated-city-debt-service",
+              "name": "Consolidated City Debt Service",
+              "original": "Consolidated City Debt Service",
+              "amount": 58966118,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Consolidated City Debt Service",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "county-debt-service",
+              "name": "County Debt Service",
+              "original": "County Debt Service",
+              "amount": 38548603,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "County Debt Service",
+                "column": "2023 Budget Adopted"
+              }
+            },
+            {
+              "key": "pension-obligations",
+              "name": "Pension Obligations",
+              "original": "Pension Obligations",
+              "amount": 56624350,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 64,
+                "pageLabel": "printed page 64",
+                "table": "2023 Budget by Department by Service",
+                "row": "Pension Obligations",
+                "column": "2023 Budget Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1462144777,
+            "receipt": {
+              "doc": "2023-adopted-book",
+              "page": 23,
+              "pageLabel": "printed page 23",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2023 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 895552839,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 16383386,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 376937322,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 115424598,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 8159393,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 40012379,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 1148000,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 6384000,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2023 Adopted"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 2142859,
+              "receipt": {
+                "doc": "2023-adopted-book",
+                "page": 23,
+                "pageLabel": "printed page 23",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2023 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "The book's Statement of Fund Balance and its FTE table head the budget-year column \"Introduced\" in the adopted book, so neither is read as adopted: spending by fund, the City's general operating funds and positions are left out of this snapshot."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-all-funds-by-service-area",
+      "description": "fy2023-proposed: the 5 lines of \"Revenues and Expenses by Function: Uses\" add up to its stated total of 1,462,055,326 (within the book's rounding, 3)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-all-funds-by-service-area",
+      "description": "fy2023-proposed: the total of \"Revenues and Expenses by Function: Uses\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-city-general-operating-funds",
+      "description": "fy2023-proposed: the 9 lines of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" add up to its stated total of 714,569,380 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-city-general-operating-funds",
+      "description": "fy2023-proposed: the total of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-all-funds-revenue-by-source",
+      "description": "fy2023-proposed: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,462,144,777 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-all-funds-revenue-by-source",
+      "description": "fy2023-proposed: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-all-funds-by-department",
+      "description": "fy2023-adopted: the 36 lines of \"2023 Budget by Department by Service\" add up to its stated total of 1,462,055,326 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-all-funds-by-department",
+      "description": "fy2023-adopted: the total of \"2023 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-adopted-all-funds-revenue-by-source",
+      "description": "fy2023-adopted: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,462,144,777 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-adopted-all-funds-revenue-by-source",
+      "description": "fy2023-adopted: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-adopted",
+      "description": "fy2023-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-adopted",
+      "description": "fy2023-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget figures are the plan for the year (the Mayor's introduced budget and the budget the City-County Council adopted), not what was spent.",
+    "One budget covers the Consolidated City of Indianapolis and Marion County: every fund the City-County Council appropriates for City departments and County agencies.",
+    "Dates come from the Budget Preparation Calendar in the 2023 adopted book, which gives month and day; the year is 2022, the year the 2023 budget was prepared. Calendar dates are recorded as scheduled."
+  ]
+}

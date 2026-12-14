@@ -1,0 +1,3322 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1836000",
+  "placeName": "Indianapolis",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (January 1 to December 31, 2024)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "2024-proposed-book",
+      "title": "2024 Proposed Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/0be2e806783d4b0e9cd82c65ddf90a64/data",
+      "format": "pdf",
+      "sha256": "70c25b6ef87295057b066cd294f5f0ddd66e5dc033366e1faaab07e598662060",
+      "bytes": 9805597,
+      "retrieved": "2026-12-13",
+      "pages": 324,
+      "sourceId": "budgets-1836000-2024-proposed-book"
+    },
+    {
+      "id": "2024-adopted-book",
+      "title": "2024 Adopted Budget, Consolidated City of Indianapolis and Marion County",
+      "publisher": "City of Indianapolis and Marion County, Office of Finance and Management",
+      "url": "https://gis.indy.gov/portal/sharing/rest/content/items/264eeb4b160242bcb89e77ac1244f4f7/data",
+      "format": "pdf",
+      "sha256": "a4a91fc08fd2da8b88e214df14b2ef4da96b5bea73111112d77867658fce43bc",
+      "bytes": 15742164,
+      "retrieved": "2026-12-13",
+      "pages": 371,
+      "sourceId": "budgets-1836000-2024-adopted-book"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2023-08-14",
+      "label": "The Mayor introduces the budget ordinance to the City-County Council",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2024-adopted-book",
+        "page": 20,
+        "pageLabel": "PDF page 20 (the page prints no page number)",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "August Budget Introduction 14th The Mayor introduces the budget ordinance to the Council followed by a presentation from the Controller."
+      }
+    },
+    {
+      "kind": "hearing",
+      "date": "2023-10-02",
+      "label": "Public hearing on the budget at the full City-County Council meeting",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2024-adopted-book",
+        "page": 21,
+        "pageLabel": "PDF page 21 (the page prints no page number)",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "October Public Hearing 2nd Public hearing of the City/County budget at the full council meeting."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2023-10-16",
+      "label": "The City-County Council votes to adopt the budget",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "2024-adopted-book",
+        "page": 21,
+        "pageLabel": "PDF page 21 (the page prints no page number)",
+        "table": "Budget Preparation Calendar",
+        "row": null,
+        "column": null,
+        "quote": "Budget Adoption October The City-County Council requires a majority of its 25 members vote to adopt the City/County budget, 16th"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-proposed",
+      "fiscalYear": 2024,
+      "stage": "proposed",
+      "stageLabel": "Introduced budget (the Mayor's proposal to the City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2024 Introduced",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1561420993,
+            "receipt": {
+              "doc": "2024-proposed-book",
+              "page": 219,
+              "pageLabel": "printed page 57",
+              "table": "2024 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2024 Introduced"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1561484936,
+            "receipt": {
+              "doc": "2024-proposed-book",
+              "page": 177,
+              "pageLabel": "printed page 15",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2024 Introduced"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2024 Budget by Department by Service",
+          "total": {
+            "amount": 1561420993,
+            "receipt": {
+              "doc": "2024-proposed-book",
+              "page": 219,
+              "pageLabel": "printed page 57",
+              "table": "2024 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2024 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 295354693,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 227318513,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 30417459,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-mesa",
+              "name": "Mc Mesa",
+              "original": "MC MESA",
+              "amount": 27738067,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC MESA",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 129911149,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 69166764,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1324731,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 34325391,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 5278737,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 33117075,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 22549696,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 11184172,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 6955333,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 45992949,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 231862218,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 89860324,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 28434433,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 901820,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 7029225,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 1461886,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "office-of-equity-belonging-and-inclusion",
+              "name": "Office of Equity, Belonging and Inclusion",
+              "original": "Office of Equity, Belonging and Inclusion",
+              "amount": 687865,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of Equity, Belonging and Inclusion",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 1971366,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 3412566,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1456956,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 12452141,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 38914589,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 14626736,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 6904854,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 3326627,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 7854687,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 7673882,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1286623,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1792996,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 985011,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "consolidated-city-debt-service",
+              "name": "Consolidated City Debt Service",
+              "original": "Consolidated City Debt Service",
+              "amount": 63144719,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Consolidated City Debt Service",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "county-debt-service",
+              "name": "County Debt Service",
+              "original": "County Debt Service",
+              "amount": 38550844,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "County Debt Service",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "pension-obligations",
+              "name": "Pension Obligations",
+              "original": "Pension Obligations",
+              "amount": 56193895,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 219,
+                "pageLabel": "printed page 57",
+                "table": "2024 Budget by Department by Service",
+                "row": "Pension Obligations",
+                "column": "2024 Introduced"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1561484936,
+            "receipt": {
+              "doc": "2024-proposed-book",
+              "page": 177,
+              "pageLabel": "printed page 15",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2024 Introduced"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 938469934,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 16736875,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 410928341,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 115514728,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 8501453,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 39108198,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 988000,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 29400000,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2024 Introduced"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 1837407,
+              "receipt": {
+                "doc": "2024-proposed-book",
+                "page": 177,
+                "pageLabel": "printed page 15",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2024 Introduced"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected.",
+        "Positions are left out: on the book's FTE page (PDF page 312) pdftotext prints the police department's row with no space between its label and its figure (\"Indianapolis Metropolitan Police Department2077.0\"), so the row cannot be read as printed.",
+        "The book's Statement of Fund Balance heads the City's appropriation column \"Introduced Appropriations\" and Marion County's \"OFM-Target Appropriations\", so the table is not read as one proposal: spending by fund and the City's general operating funds are left out of this snapshot."
+      ]
+    },
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Adopted budget (City-County Council)",
+      "role": "budget_year",
+      "columnLabel": "2024 Adopted",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Every fund the Indianapolis-Marion County City-County Council appropriates in the annual budget, for the City of Indianapolis and for Marion County: the general operating funds, special revenue (including federal and state grant) funds, debt service, capital, the police and fire pension trust funds and Marion County's Information Services internal service fund. Transfers between these funds are appropriated in both the paying and the receiving fund. Municipal corporations with their own budgets (the Health and Hospital Corporation, IndyGo, the Indianapolis Public Library, the Airport Authority, the Capital Improvement Board) and the wastewater and water utilities are not in it.",
+          "value": {
+            "amount": 1561420993,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 70,
+              "pageLabel": "printed page 70",
+              "table": "2024 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2024 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "city-general-operating",
+          "basis": "The City of Indianapolis's general operating funds as the Statement of Fund Balance groups them (\"Subtotal General Operating\"): Consolidated County, Transportation General, Parks General, Redevelopment General, Solid Waste Collection, Solid Waste Disposal, IFD General, IMPD General and Storm Water Management (and, in 2021, Metro Emergency Communications). The book calls these the City's general funds. Marion County's own general fund (County General) is not included; it is a line of the all-funds table by fund. Appropriations include each fund's transfers out.",
+          "value": {
+            "amount": 755518497,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 27,
+              "pageLabel": "PDF page 27 (the page prints no page number)",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "council-appropriated",
+          "basis": "Budgeted revenue estimate: the sources the budget expects for all council-appropriated funds of the City and Marion County (taxes, intergovernmental revenue, charges, fines, interest and other receipts), as the book's Revenues and Expenses by Function table prints them. An estimate adopted with the budget, not money collected.",
+          "value": {
+            "amount": 1561484936,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 23,
+              "pageLabel": "PDF page 23 (the page prints no page number)",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2024 Adopted"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "budgeted-fte",
+          "basis": "Budgeted full-time equivalent positions of every City department and Marion County agency, as the book's Full Time Equivalents (FTE) table totals them.",
+          "value": {
+            "amount": 8422.88,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 172,
+              "pageLabel": "PDF page 172 (the page prints no page number)",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2024 Adopted"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "2024 Budget by Department by Service",
+          "total": {
+            "amount": 1561420993,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 70,
+              "pageLabel": "printed page 70",
+              "table": "2024 Budget by Department by Service",
+              "row": "Total - All Departments & Agencies",
+              "column": "2024 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 323854693,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 255012408,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Indianapolis Fire Department",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-public-health-and-safety",
+              "name": "Office of Public Health and Safety",
+              "original": "Office of Public Health and Safety",
+              "amount": 30417459,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of Public Health and Safety",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-mesa",
+              "name": "Mc Mesa",
+              "original": "MC MESA",
+              "amount": 27738067,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC MESA",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-sheriff",
+              "name": "MC Sheriff",
+              "original": "MC Sheriff",
+              "amount": 129911149,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Sheriff",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "marion-superior-court",
+              "name": "Marion Superior Court",
+              "original": "Marion Superior Court",
+              "amount": 69166764,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Marion Superior Court",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-circuit-court",
+              "name": "MC Circuit Court",
+              "original": "MC Circuit Court",
+              "amount": 1324731,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Circuit Court",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor",
+              "name": "MC Prosecutor",
+              "original": "MC Prosecutor",
+              "amount": 34325391,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Prosecutor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-prosecutor-child-support",
+              "name": "MC Prosecutor - Child Support",
+              "original": "MC Prosecutor - Child Support",
+              "amount": 5278737,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Prosecutor - Child Support",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-public-defender",
+              "name": "MC Public Defender",
+              "original": "MC Public Defender",
+              "amount": 33117075,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Public Defender",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-community-corrections",
+              "name": "MC Community Corrections",
+              "original": "MC Community Corrections",
+              "amount": 22549696,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Community Corrections",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-forensic-services",
+              "name": "MC Forensic Services",
+              "original": "MC Forensic Services",
+              "amount": 11184172,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Forensic Services",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-coroner",
+              "name": "MC Coroner",
+              "original": "MC Coroner",
+              "amount": 6955333,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Coroner",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 45992949,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Parks and Recreation",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 231862218,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Public Works",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 89860324,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Metropolitan Development",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 28434433,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Business and Neighborhood Services",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-cooperative-extension",
+              "name": "MC Cooperative Extension",
+              "original": "MC Cooperative Extension",
+              "amount": 901820,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Cooperative Extension",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 7029225,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of the Mayor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "minority-and-women-business-development",
+              "name": "Minority and Women Business Development",
+              "original": "Minority & Women Business Development",
+              "amount": 1461886,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Minority & Women Business Development",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "equity-belonging-and-inclusion",
+              "name": "Equity, Belonging and Inclusion",
+              "original": "Equity, Belonging & Inclusion",
+              "amount": 687865,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Equity, Belonging & Inclusion",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "audit-and-performance",
+              "name": "Audit and Performance",
+              "original": "Audit & Performance",
+              "amount": 1971366,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Audit & Performance",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 3412566,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "City County Council",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 1456956,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Office of Corporation Counsel",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance & Management",
+              "amount": 12452141,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Finance & Management",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-information-services-agency",
+              "name": "MC Information Services Agency",
+              "original": "MC Information Services Agency",
+              "amount": 38914589,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Information Services Agency",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-auditor",
+              "name": "MC Auditor",
+              "original": "MC Auditor",
+              "amount": 14626736,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Auditor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-assessor",
+              "name": "MC Assessor",
+              "original": "MC Assessor",
+              "amount": 6904854,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Assessor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-treasurer",
+              "name": "MC Treasurer",
+              "original": "MC Treasurer",
+              "amount": 3326627,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Treasurer",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-clerk",
+              "name": "MC Clerk",
+              "original": "MC Clerk",
+              "amount": 7854687,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Clerk",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-election-board",
+              "name": "MC Election Board",
+              "original": "MC Election Board",
+              "amount": 7673882,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Election Board",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-voters-registration",
+              "name": "MC Voters Registration",
+              "original": "MC Voters Registration",
+              "amount": 1286623,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Voters Registration",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-recorder",
+              "name": "MC Recorder",
+              "original": "MC Recorder",
+              "amount": 1792996,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Recorder",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mc-surveyor",
+              "name": "MC Surveyor",
+              "original": "MC Surveyor",
+              "amount": 985011,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "MC Surveyor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "consolidated-city-debt-service",
+              "name": "Consolidated City Debt Service",
+              "original": "Consolidated City Debt Service",
+              "amount": 63144719,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "Consolidated City Debt Service",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "county-debt-service",
+              "name": "County Debt Service",
+              "original": "County Debt Service",
+              "amount": 38550844,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 70,
+                "pageLabel": "printed page 70",
+                "table": "2024 Budget by Department by Service",
+                "row": "County Debt Service",
+                "column": "2024 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+          "total": {
+            "amount": 1561420993,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 28,
+              "pageLabel": "PDF page 28 (the page prints no page number)",
+              "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+              "row": "TOTAL CITY/COUNTY FUNDS",
+              "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 93610644,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 60880899,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 32547216,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4653583,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 45187480,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9726938,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 206459903,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 275110496,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 27341339,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parking-meter",
+              "name": "Parking Meter",
+              "original": "Parking Meter",
+              "amount": 4411770,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Parking Meter",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-law-enforcement",
+              "name": "State Law Enforcement",
+              "original": "State Law Enforcement",
+              "amount": 770000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State Law Enforcement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-law-enforcement",
+              "name": "Federal Law Enforcement",
+              "original": "Federal Law Enforcement",
+              "amount": 2238300,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-city",
+              "name": "Federal Grants - City",
+              "original": "Federal Grants - City",
+              "amount": 133566780,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - City",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-city",
+              "name": "State of Indiana Grants - City",
+              "original": "State of Indiana Grants - City",
+              "amount": 18246540,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - City",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-free-community-city",
+              "name": "Drug Free Community- City",
+              "original": "Drug Free Community- City",
+              "amount": 250000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Free Community- City",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "pilot-debt-service-fund",
+              "name": "PILOT Debt Service Fund",
+              "original": "PILOT Debt Service Fund",
+              "amount": 12087250,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "PILOT Debt Service Fund",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "flood-control-district-bonds",
+              "name": "Flood Control District Bonds",
+              "original": "Flood Control District Bonds",
+              "amount": 12713803,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Flood Control District Bonds",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "metro-thoroughfare-bonds",
+              "name": "Metro Thoroughfare Bonds",
+              "original": "Metro Thoroughfare Bonds",
+              "amount": 11264476,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Metro Thoroughfare Bonds",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "park-district-bonds",
+              "name": "Park District Bonds",
+              "original": "Park District Bonds",
+              "amount": 3816246,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Park District Bonds",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-wide-meca-bonds",
+              "name": "County Wide (MECA) Bonds",
+              "original": "County Wide (MECA) Bonds",
+              "amount": 6731288,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Wide (MECA) Bonds",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "civil-city-bond",
+              "name": "Civil City Bond",
+              "original": "Civil City Bond",
+              "amount": 5926465,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Civil City Bond",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "revenue-bond-funds",
+              "name": "Revenue Bond Funds",
+              "original": "Revenue Bond Funds",
+              "amount": 8992872,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Revenue Bond Funds",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "economic-development-bonds-non-tif",
+              "name": "Economic Development Bonds - Non TIF",
+              "original": "Economic Development Bonds - Non TIF",
+              "amount": 1612318,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Economic Development Bonds - Non TIF",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "city-cum-capital-improvements",
+              "name": "City Cum Capital Improvements",
+              "original": "City Cum Capital Improvements",
+              "amount": 15384335,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "City Cum Capital Improvements",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-cumulative",
+              "name": "Fire Cumulative",
+              "original": "Fire Cumulative",
+              "amount": 5248024,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Cumulative",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cap-asset-lifecycle-and-dev",
+              "name": "Cap Asset Lifecycle and Dev",
+              "original": "Cap Asset Lifecycle & Dev",
+              "amount": 42078349,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cap Asset Lifecycle & Dev",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "police-pension-trust-fund",
+              "name": "Police Pension Trust Fund",
+              "original": "Police Pension Trust Fund",
+              "amount": 28500000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Police Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "fire-pension-trust-fund",
+              "name": "Fire Pension Trust Fund",
+              "original": "Fire Pension Trust Fund",
+              "amount": 27693895,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Fire Pension Trust Fund",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-general",
+              "name": "County General",
+              "original": "County General",
+              "amount": 229871834,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "property-reassessment",
+              "name": "Property Reassessment",
+              "original": "Property Reassessment",
+              "amount": 2200000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Property Reassessment",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "auditor-ineligible-deduction",
+              "name": "Auditor Ineligible Deduction",
+              "original": "Auditor Ineligible Deduction",
+              "amount": 437325,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Auditor Ineligible Deduction",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "911-emergency-dispatch",
+              "name": "911 Emergency Dispatch",
+              "original": "911 Emergency Dispatch",
+              "amount": 5807204,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "911 Emergency Dispatch",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "public-safety-communications",
+              "name": "Public Safety Communications",
+              "original": "Public Safety Communications",
+              "amount": 19735387,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Public Safety Communications",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-federal-law-enforcement",
+              "name": "County Federal Law Enforcement",
+              "original": "County Federal Law Enforcement",
+              "amount": 1441800,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Federal Law Enforcement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-state-law-enforcement",
+              "name": "County State Law Enforcement",
+              "original": "County State Law Enforcement",
+              "amount": 1181713,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County State Law Enforcement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "mc-elected-officials-training",
+              "name": "MC Elected Officials Training",
+              "original": "MC Elected Officials Training",
+              "amount": 91000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "MC Elected Officials Training",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "id-security-protection",
+              "name": "ID Security Protection",
+              "original": "ID Security Protection",
+              "amount": 88000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "ID Security Protection",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "surveyors-perpetuation",
+              "name": "Surveyor's Perpetuation",
+              "original": "Surveyor's Perpetuation",
+              "amount": 868387,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Surveyor's Perpetuation",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-records-perpetuation",
+              "name": "County Records Perpetuation",
+              "original": "County Records Perpetuation",
+              "amount": 1696996,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Records Perpetuation",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "endorsement-fee-plat-book",
+              "name": "Endorsement Fee - Plat Book",
+              "original": "Endorsement Fee - Plat Book",
+              "amount": 606370,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Endorsement Fee - Plat Book",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-sales-disclosure",
+              "name": "County Sales Disclosure",
+              "original": "County Sales Disclosure",
+              "amount": 305091,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Sales Disclosure",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "clerks-perpetuation",
+              "name": "Clerk's Perpetuation",
+              "original": "Clerk's Perpetuation",
+              "amount": 737244,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Clerk's Perpetuation",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "adult-probation-fees",
+              "name": "Adult Probation Fees",
+              "original": "Adult Probation Fees",
+              "amount": 880311,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Adult Probation Fees",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "superior-court-equipment",
+              "name": "Superior Court Equipment",
+              "original": "Superior Court Equipment",
+              "amount": 62500,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Superior Court Equipment",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "guardian-ad-litem",
+              "name": "Guardian Ad Litem",
+              "original": "Guardian Ad Litem",
+              "amount": 7700142,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Guardian Ad Litem",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "diversion-fees",
+              "name": "Diversion Fees",
+              "original": "Diversion Fees",
+              "amount": 395610,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Diversion Fees",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alt-dispute-resolution",
+              "name": "Alt Dispute Resolution",
+              "original": "Alt Dispute Resolution",
+              "amount": 20000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alt Dispute Resolution",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "alcohol-and-drug-services",
+              "name": "Alcohol and Drug Services",
+              "original": "Alcohol & Drug Services",
+              "amount": 431305,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Alcohol & Drug Services",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-civil-division-fees",
+              "name": "Sheriff's Civil Division Fees",
+              "original": "Sheriff's Civil Division Fees",
+              "amount": 100000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Civil Division Fees",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-med-care-for-inmates",
+              "name": "Sheriff's Med Care for Inmates",
+              "original": "Sheriff's Med Care for Inmates",
+              "amount": 19635374,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Med Care for Inmates",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sex-and-violent-offender-admin",
+              "name": "Sex and Violent Offender Admin",
+              "original": "Sex & Violent Offender Admin",
+              "amount": 15000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sex & Violent Offender Admin",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "sheriffs-continuing-education",
+              "name": "Sheriff's Continuing Education",
+              "original": "Sheriff's Continuing Education",
+              "amount": 12000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Sheriff's Continuing Education",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-public-safety-income-tax",
+              "name": "County Public Safety Income Tax",
+              "original": "County Public Safety Income Tax",
+              "amount": 61921051,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Public Safety Income Tax",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "supplemental-public-defender",
+              "name": "Supplemental Public Defender",
+              "original": "Supplemental Public Defender",
+              "amount": 125400,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Supplemental Public Defender",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "deferral-program-fees",
+              "name": "Deferral Program Fees",
+              "original": "Deferral Program Fees",
+              "amount": 1375777,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Deferral Program Fees",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "jury-pay",
+              "name": "Jury Pay",
+              "original": "Jury Pay",
+              "amount": 150000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Jury Pay",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "drug-treatment-diversion",
+              "name": "Drug Treatment Diversion",
+              "original": "Drug Treatment Diversion",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Drug Treatment Diversion",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "section-102-hava-reimbursement",
+              "name": "Section 102 HAVA Reimbursement",
+              "original": "Section 102 HAVA Reimbursement",
+              "amount": 50000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Section 102 HAVA Reimbursement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "loc-emerg-plan-and-right-to-know",
+              "name": "Loc Emerg Plan and Right to Know",
+              "original": "Loc Emerg Plan & Right to Know",
+              "amount": 110000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Loc Emerg Plan & Right to Know",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-corr-misdemeanant",
+              "name": "County (Corr) Misdemeanant",
+              "original": "County (Corr) Misdemeanant",
+              "amount": 676465,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County (Corr) Misdemeanant",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "home-detention-user-fees",
+              "name": "Home Detention User Fees",
+              "original": "Home Detention User Fees",
+              "amount": 1130091,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Home Detention User Fees",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "federal-grants-county",
+              "name": "Federal Grants - County",
+              "original": "Federal Grants - County",
+              "amount": 11460016,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Federal Grants - County",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "state-of-indiana-grants-county",
+              "name": "State of Indiana Grants - County",
+              "original": "State of Indiana Grants - County",
+              "amount": 13950435,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "State of Indiana Grants - County",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "county-grants",
+              "name": "County Grants",
+              "original": "County Grants",
+              "amount": 22000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "County Grants",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "capital-improvement-leases",
+              "name": "Capital Improvement Leases",
+              "original": "Capital Improvement Leases",
+              "amount": 1058192,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Capital Improvement Leases",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cjc-lease-fund",
+              "name": "CJC Lease Fund",
+              "original": "CJC Lease Fund",
+              "amount": 37492652,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "CJC Lease Fund",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "cumulative-capital-improvement",
+              "name": "Cumulative Capital Improvement",
+              "original": "Cumulative Capital Improvement",
+              "amount": 1562522,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Cumulative Capital Improvement",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "information-services-fund",
+              "name": "Information Services Fund",
+              "original": "Information Services Fund",
+              "amount": 38914589,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 28,
+                "pageLabel": "PDF page 28 (the page prints no page number)",
+                "table": "Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue",
+                "row": "Information Services Fund",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "city-general-operating-funds",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "fund",
+          "basisKey": "city-general-operating",
+          "precision": 1,
+          "title": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+          "total": {
+            "amount": 755518497,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 27,
+              "pageLabel": "PDF page 27 (the page prints no page number)",
+              "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+              "row": "Subtotal General Operating",
+              "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+            }
+          },
+          "lines": [
+            {
+              "key": "consolidated-county",
+              "name": "Consolidated County",
+              "original": "Consolidated County",
+              "amount": 93610644,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Consolidated County",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "transportation-general",
+              "name": "Transportation General",
+              "original": "Transportation General",
+              "amount": 60880899,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Transportation General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "parks-general",
+              "name": "Parks General",
+              "original": "Parks General",
+              "amount": 32547216,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Parks General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "redevelopment-general",
+              "name": "Redevelopment General",
+              "original": "Redevelopment General",
+              "amount": 4653583,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Redevelopment General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-collection",
+              "name": "Solid Waste Collection",
+              "original": "Solid Waste Collection",
+              "amount": 45187480,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Collection",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "solid-waste-disposal",
+              "name": "Solid Waste Disposal",
+              "original": "Solid Waste Disposal",
+              "amount": 9726938,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Solid Waste Disposal",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "ifd-general",
+              "name": "IFD General",
+              "original": "IFD General",
+              "amount": 206459903,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IFD General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "impd-general",
+              "name": "IMPD General",
+              "original": "IMPD General",
+              "amount": 275110496,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "IMPD General",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            },
+            {
+              "key": "storm-water-management",
+              "name": "Storm Water Management",
+              "original": "Storm Water Management",
+              "amount": 27341339,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 27,
+                "pageLabel": "PDF page 27 (the page prints no page number)",
+                "table": "Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)",
+                "row": "Storm Water Management",
+                "column": "Statement of Fund Balance: 2024 Adopted Appropriations"
+              }
+            }
+          ]
+        },
+        {
+          "id": "all-funds-revenue-by-source",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "council-appropriated",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+          "total": {
+            "amount": 1561484936,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 23,
+              "pageLabel": "PDF page 23 (the page prints no page number)",
+              "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+              "row": "Total",
+              "column": "2024 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes",
+              "name": "Taxes",
+              "original": "Taxes",
+              "amount": 938469934,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Taxes",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "Licenses and Permits",
+              "amount": 16736875,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Licenses and Permits",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "inter-governmental",
+              "name": "Inter-Governmental",
+              "original": "Inter-Governmental",
+              "amount": 410928341,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Inter-Governmental",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "Charges for Services",
+              "amount": 115514728,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Charges for Services",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "fines-and-forfeitures",
+              "name": "Fines and Forfeitures",
+              "original": "Fines and Forfeitures",
+              "amount": 8501453,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Fines and Forfeitures",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "other-receipts",
+              "name": "Other Receipts",
+              "original": "Other Receipts",
+              "amount": 39108198,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Receipts",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "other-financing-sources",
+              "name": "Other Financing Sources",
+              "original": "Other Financing Sources",
+              "amount": 988000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Other Financing Sources",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment Earnings",
+              "original": "Investment Earnings",
+              "amount": 29400000,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Investment Earnings",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "contributions",
+              "name": "Contributions",
+              "original": "Contributions",
+              "amount": 1837407,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 23,
+                "pageLabel": "PDF page 23 (the page prints no page number)",
+                "table": "Budgeted revenue estimate (Revenues and Expenses by Function: Sources)",
+                "row": "Contributions",
+                "column": "2024 Adopted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions-by-department",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "budgeted-fte",
+          "precision": 0.01,
+          "title": "Full Time Equivalents (FTE)",
+          "total": {
+            "amount": 8422.88,
+            "receipt": {
+              "doc": "2024-adopted-book",
+              "page": 172,
+              "pageLabel": "PDF page 172 (the page prints no page number)",
+              "table": "Full Time Equivalents (FTE)",
+              "row": "TOTAL",
+              "column": "2024 Adopted"
+            }
+          },
+          "lines": [
+            {
+              "key": "mayors-office",
+              "name": "Mayor's Office",
+              "original": "Mayor’s Office",
+              "amount": 54,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Mayor’s Office",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-audit-and-performance",
+              "name": "Office of Audit and Performance",
+              "original": "Office of Audit and Performance",
+              "amount": 10,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Audit and Performance",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-corporation-counsel",
+              "name": "Office of Corporation Counsel",
+              "original": "Office of Corporation Counsel",
+              "amount": 47,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Corporation Counsel",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-finance-and-management",
+              "name": "Office of Finance and Management",
+              "original": "Office of Finance and Management",
+              "amount": 82,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Finance and Management",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-minority-and-women-business-dev",
+              "name": "Office of Minority and Women Business Dev",
+              "original": "Office of Minority & Women Business Dev",
+              "amount": 11,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Minority & Women Business Dev",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "office-of-equity-belonging-and-inclusion",
+              "name": "Office of Equity, Belonging, and Inclusion",
+              "original": "Office of Equity, Belonging, and Inclusion",
+              "amount": 7,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Office of Equity, Belonging, and Inclusion",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "business-and-neighborhood-services",
+              "name": "Business and Neighborhood Services",
+              "original": "Business and Neighborhood Services",
+              "amount": 295,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Business and Neighborhood Services",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "city-county-council",
+              "name": "City County Council",
+              "original": "City County Council",
+              "amount": 16,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "City County Council",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-fire-department",
+              "name": "Indianapolis Fire Department",
+              "original": "Indianapolis Fire Department",
+              "amount": 1315,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Fire Department",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "indianapolis-metropolitan-police-department",
+              "name": "Indianapolis Metropolitan Police Department",
+              "original": "Indianapolis Metropolitan Police Department",
+              "amount": 2077,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Indianapolis Metropolitan Police Department",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "metropolitan-development",
+              "name": "Metropolitan Development",
+              "original": "Metropolitan Development",
+              "amount": 92.5,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Metropolitan Development",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks & Recreation",
+              "amount": 317.88,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Parks & Recreation",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 809,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Works",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "public-health-and-safety",
+              "name": "Public Health and Safety",
+              "original": "Public Health and Safety",
+              "amount": 35,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Health and Safety",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "assessor",
+              "name": "Assessor",
+              "original": "Assessor",
+              "amount": 94,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Assessor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "auditor",
+              "name": "Auditor",
+              "original": "Auditor",
+              "amount": 32,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Auditor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "circuit-court",
+              "name": "Circuit Court",
+              "original": "Circuit Court",
+              "amount": 22,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Circuit Court",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "clerk",
+              "name": "Clerk",
+              "original": "Clerk",
+              "amount": 110,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Clerk",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "cooperative-extension",
+              "name": "Cooperative Extension",
+              "original": "Cooperative Extension",
+              "amount": 4,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Cooperative Extension",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "community-corrections",
+              "name": "Community Corrections",
+              "original": "Community Corrections",
+              "amount": 209,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Community Corrections",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "coroner",
+              "name": "Coroner",
+              "original": "Coroner",
+              "amount": 37,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Coroner",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "election-board",
+              "name": "Election Board",
+              "original": "Election Board",
+              "amount": 34,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Election Board",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "forensic-services",
+              "name": "Forensic Services",
+              "original": "Forensic Services",
+              "amount": 75,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Forensic Services",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "isa",
+              "name": "Isa",
+              "original": "ISA",
+              "amount": 52,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "ISA",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "mesa",
+              "name": "Mesa",
+              "original": "MESA",
+              "amount": 225,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "MESA",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "prosecutor",
+              "name": "Prosecutor",
+              "original": "Prosecutor",
+              "amount": 345,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "prosecutor-child-support",
+              "name": "Prosecutor-Child Support",
+              "original": "Prosecutor-Child Support",
+              "amount": 89,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Prosecutor-Child Support",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "public-defender",
+              "name": "Public Defender",
+              "original": "Public Defender",
+              "amount": 314.5,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Public Defender",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "recorder",
+              "name": "Recorder",
+              "original": "Recorder",
+              "amount": 26,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Recorder",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "sheriff",
+              "name": "Sheriff",
+              "original": "Sheriff",
+              "amount": 925,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Sheriff",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "superior-court",
+              "name": "Superior Court",
+              "original": "Superior Court",
+              "amount": 598,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Superior Court",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "surveyor",
+              "name": "Surveyor",
+              "original": "Surveyor",
+              "amount": 12,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Surveyor",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "treasurer",
+              "name": "Treasurer",
+              "original": "Treasurer",
+              "amount": 31,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Treasurer",
+                "column": "2024 Adopted"
+              }
+            },
+            {
+              "key": "voters-registration",
+              "name": "Voters' Registration",
+              "original": "Voters’ Registration",
+              "amount": 20,
+              "receipt": {
+                "doc": "2024-adopted-book",
+                "page": 172,
+                "pageLabel": "PDF page 172 (the page prints no page number)",
+                "table": "Full Time Equivalents (FTE)",
+                "row": "Voters’ Registration",
+                "column": "2024 Adopted"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the budget's revenue estimate for all council-appropriated funds (the Sources table of Revenues and Expenses by Function), not money collected."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-proposed-all-funds-by-department",
+      "description": "fy2024-proposed: the 37 lines of \"2024 Budget by Department by Service\" add up to its stated total of 1,561,420,993 (within the book's rounding, 19)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-all-funds-by-department",
+      "description": "fy2024-proposed: the total of \"2024 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-proposed-all-funds-revenue-by-source",
+      "description": "fy2024-proposed: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,561,484,936 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-proposed-all-funds-revenue-by-source",
+      "description": "fy2024-proposed: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-proposed",
+      "description": "fy2024-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-proposed",
+      "description": "fy2024-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-department",
+      "description": "fy2024-adopted: the 36 lines of \"2024 Budget by Department by Service\" add up to its stated total of 1,561,420,993 (within the book's rounding, 18.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-department",
+      "description": "fy2024-adopted: the total of \"2024 Budget by Department by Service\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-fund",
+      "description": "fy2024-adopted: the 68 lines of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" add up to its stated total of 1,561,420,993 (within the book's rounding, 34.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-fund",
+      "description": "fy2024-adopted: the total of \"Statement of Fund Balance: Appropriations, Levies, and Miscellaneous Revenue\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-city-general-operating-funds",
+      "description": "fy2024-adopted: the 9 lines of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" add up to its stated total of 755,518,497 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-city-general-operating-funds",
+      "description": "fy2024-adopted: the total of \"Statement of Fund Balance, City of Indianapolis: general operating funds (Subtotal General Operating)\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-all-funds-revenue-by-source",
+      "description": "fy2024-adopted: the 9 lines of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" add up to its stated total of 1,561,484,936 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-revenue-by-source",
+      "description": "fy2024-adopted: the total of \"Budgeted revenue estimate (Revenues and Expenses by Function: Sources)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-positions-by-department",
+      "description": "fy2024-adopted: the 34 lines of \"Full Time Equivalents (FTE)\" add up to its stated total of 8,422.88 (within the book's rounding, 0.18)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-positions-by-department",
+      "description": "fy2024-adopted: the total of \"Full Time Equivalents (FTE)\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    },
+    {
+      "id": "second-reading-alternate",
+      "description": "34 figure(s) pdfplumber cannot confirm were confirmed by an exact pdftotext -raw re-read of the same table row in the same book instead: pdfplumber reads this table's page one table cell per line with every character spaced apart, so it confirms none of its figures; pdftotext -raw prints each row whole",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Budget figures are the plan for the year (the Mayor's introduced budget and the budget the City-County Council adopted), not what was spent.",
+    "One budget covers the Consolidated City of Indianapolis and Marion County: every fund the City-County Council appropriates for City departments and County agencies.",
+    "Dates come from the Budget Preparation Calendar in the 2024 adopted book, which gives month and day; the year is 2023, the year the 2024 budget was prepared. Calendar dates are recorded as scheduled."
+  ]
+}
