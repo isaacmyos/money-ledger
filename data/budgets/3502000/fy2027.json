@@ -1,0 +1,4180 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3502000",
+  "placeName": "Albuquerque",
+  "cycle": "fy2027",
+  "cycleLabel": "FY/27 (July 1, 2026 to June 30, 2027)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-adopted",
+      "title": "City of Albuquerque Fiscal Year 2027 Approved Budget",
+      "publisher": "City of Albuquerque, New Mexico (Department of Finance and Administrative Services, Office of Management and Budget)",
+      "url": "https://www.cabq.gov/dfa/documents/fy27-approved-numbered-final-w-hyperlinks-7-31-2026.pdf",
+      "format": "pdf",
+      "sha256": "ed2a709de3cd2e218163d6d666ef727f1d74407661b9fbcfcc4a990bfbfcc0f9",
+      "bytes": 22962596,
+      "retrieved": "2026-12-13",
+      "pages": 491,
+      "sourceId": "budgets-3502000-fy2027-adopted"
+    },
+    {
+      "id": "fy2027-proposed",
+      "title": "City of Albuquerque Fiscal Year 2027 Proposed Budget",
+      "publisher": "City of Albuquerque, New Mexico (Department of Finance and Administrative Services, Office of Management and Budget)",
+      "url": "https://www.cabq.gov/dfa/documents/fy27-proposed-budget-with-weblink-final-4-01-2026.pdf",
+      "format": "pdf",
+      "sha256": "41115e0735bb615ef799f38ee30a6dd9d03bfb1c998ce6870374c73b077a31c3",
+      "bytes": 9448970,
+      "retrieved": "2026-12-13",
+      "pages": 238,
+      "sourceId": "budgets-3502000-fy2027-proposed"
+    },
+    {
+      "id": "news-2026-05-14-council",
+      "title": "City Council's Committee of the Whole Uncovers $11.8M Discrepancy in Mayor's Proposed FY27 Budget (City Council news release, May 14, 2026)",
+      "publisher": "City of Albuquerque, New Mexico (City Council)",
+      "url": "https://www.cabq.gov/council/news/city-councils-committee-of-the-whole-uncovers-11-8m-discrepancy-in-mayors-proposed-fy27-budget",
+      "format": "html",
+      "sha256": "a21d085810e64c57497b7971385bdc59c655da066141a75e3e710eb181a6660a",
+      "bytes": 125928,
+      "retrieved": "2026-12-13",
+      "pages": null,
+      "sourceId": "budgets-3502000-news-2026-05-14-council"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2026-04-01",
+      "label": "Proposed budget to be submitted to the City Council (budget calendar)",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "fy2027-proposed",
+        "page": 201,
+        "pageLabel": "printed page 195",
+        "table": "Fiscal Year 2027 Budget Calendar of Events",
+        "row": null,
+        "column": null,
+        "quote": "Apr 1 Proposed Budget Document Submitted to Council"
+      }
+    },
+    {
+      "kind": "committee_report",
+      "date": "2026-05-14",
+      "label": "City Council's Committee of the Whole moves forward a committee substitute budget",
+      "status": "held",
+      "receipt": {
+        "doc": "news-2026-05-14-council",
+        "page": null,
+        "pageLabel": "news release",
+        "table": "City Council news release",
+        "row": null,
+        "column": null,
+        "quote": "May 14, 2026 ALBUQUERQUE, NM – Tonight, the Albuquerque City Council’s Committee of the Whole (COW) convened for its third meeting regarding the Fiscal Year 2027 (FY27) Operating Budget."
+      }
+    },
+    {
+      "kind": "adopted",
+      "date": "2026-05-18",
+      "label": "Final action by the full City Council (budget calendar)",
+      "status": "scheduled",
+      "receipt": {
+        "doc": "fy2027-adopted",
+        "page": 331,
+        "pageLabel": "printed page 325",
+        "table": "Fiscal Year 2027 Budget Calendar of Events",
+        "row": null,
+        "column": null,
+        "quote": "May 18 Scheduled Final Action by Full Council"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Budget",
+      "role": "budget_year",
+      "columnLabel": "PROPOSED BUDGET FY/27",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-appropriations",
+          "basis": "Appropriations of every budgeted operating fund (the General Fund, special revenue funds in and outside the general appropriation, non-enterprise debt service, enterprise and internal service funds), as the Financial Consolidations' TOTAL column prints them: the combined total less the interfund elimination, which removes transfers, administrative overhead and payments in lieu of taxes between funds but not the internal service funds' charges to the other funds, so those are counted twice. Capital projects funded by general obligation bonds and other capital funds are appropriated outside the operating budget and are not included.",
+          "value": {
+            "amount": 1466195000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 50,
+              "pageLabel": "printed page 44",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-appropriations",
+          "basis": "General Fund (Fund 110) appropriations, including its transfers to other funds, as the GENERAL FUND column of the Combined Appropriations table prints them.",
+          "value": {
+            "amount": 875474000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 50,
+              "pageLabel": "printed page 44",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "GENERAL FUND"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "current-resources",
+          "basis": "Current resources (revenue) of every budgeted operating fund, the TOTAL column (after the interfund elimination), to TOTAL CURRENT RESOURCES: appropriated fund balance and fund adjustments are left out. The internal service funds' charges to other funds are included.",
+          "value": {
+            "amount": 1472038000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 49,
+              "pageLabel": "printed page 43",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-current-resources",
+          "basis": "General Fund current resources, including transfers in, administrative overhead and payments in lieu of taxes from other funds, to TOTAL CURRENT RESOURCES; appropriated fund balance and fund adjustments are left out.",
+          "value": {
+            "amount": 893782000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 49,
+              "pageLabel": "printed page 43",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "GENERAL FUND"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "full-time-positions",
+          "basis": "Budgeted permanent full-time positions of every fund (the Full-Time Personnel Complement's TOTAL EMPLOYMENT); temporary and seasonal employees, budgeted as fixed dollar amounts, are not included.",
+          "value": {
+            "amount": 6914,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 218,
+              "pageLabel": "printed page 212",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "TOTAL EMPLOYMENT",
+              "column": "PROPOSED BUDGET FY/27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-full-time-positions",
+          "basis": "Budgeted permanent full-time positions paid from the General Fund (the Full-Time Personnel Complement's General Fund row).",
+          "value": {
+            "amount": 5043,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 218,
+              "pageLabel": "printed page 212",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "General Fund",
+              "column": "PROPOSED BUDGET FY/27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2027-proposed-departments-all-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "net-appropriations",
+          "precision": 1000,
+          "title": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+          "total": {
+            "amount": 1466195000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 50,
+              "pageLabel": "printed page 44",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "av-aviation-department",
+              "name": "AV-Aviation Department",
+              "original": "AV-Aviation Department",
+              "amount": 77901000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "AV-Aviation Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "aw-animal-welfare-department",
+              "name": "AW-Animal Welfare Department",
+              "original": "AW-Animal Welfare Department",
+              "amount": 15969000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "AW-Animal Welfare Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ca-chief-administrative-office",
+              "name": "CA-Chief Administrative Office",
+              "original": "CA-Chief Administrative Office",
+              "amount": 5929000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CA-Chief Administrative Office",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cc-office-of-the-city-clerk-dept",
+              "name": "CC-Office of the City Clerk Dept",
+              "original": "CC-Office of the City Clerk Dept",
+              "amount": 5045000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CC-Office of the City Clerk Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ci-city-support-department",
+              "name": "CI-City Support Department",
+              "original": "CI-City Support Department",
+              "amount": 140855000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CI-City Support Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cl-council-services",
+              "name": "CL-Council Services",
+              "original": "CL-Council Services",
+              "amount": 10500000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CL-Council Services",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cm-community-safety-department",
+              "name": "CM-Community Safety Department",
+              "original": "CM-Community Safety Department",
+              "amount": 21097000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CM-Community Safety Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cp-civilian-police-oversight-dept",
+              "name": "CP-Civilian Police Oversight Dept",
+              "original": "CP-Civilian Police Oversight Dept",
+              "amount": 3124000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CP-Civilian Police Oversight Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cs-cultural-services-dept",
+              "name": "CS-Cultural Services Dept",
+              "original": "CS-Cultural Services Dept",
+              "amount": 56708000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CS-Cultural Services Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ed-economic-development-dept",
+              "name": "ED-Economic Development Dept",
+              "original": "ED-Economic Development Dept",
+              "amount": 4396000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "ED-Economic Development Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "eh-environmental-health-dept",
+              "name": "EH-Environmental Health Dept",
+              "original": "EH-Environmental Health Dept",
+              "amount": 11310000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "EH-Environmental Health Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fa-finance-and-admin-svc-dept",
+              "name": "FA-Finance and Admin Svc Dept",
+              "original": "FA-Finance and Admin Svc Dept",
+              "amount": 73273000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FA-Finance and Admin Svc Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fc-youth-and-family-services",
+              "name": "FC-Youth and Family Services",
+              "original": "FC-Youth and Family Services",
+              "amount": 41339000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FC-Youth and Family Services",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fd-fire-department",
+              "name": "FD-Fire Department",
+              "original": "FD-Fire Department",
+              "amount": 142512000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FD-Fire Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "gs-general-services-department",
+              "name": "GS-General Services Department",
+              "original": "GS-General Services Department",
+              "amount": 51064000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "GS-General Services Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "hh-health-housing-and-homelessness-dept",
+              "name": "HH-Health, Housing and Homelessness Dept",
+              "original": "HH-Health, Housing and Homelessness Dept",
+              "amount": 59840000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "HH-Health, Housing and Homelessness Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "hr-human-resources-department",
+              "name": "HR-Human Resources Department",
+              "original": "HR-Human Resources Department",
+              "amount": 122388000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "HR-Human Resources Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ia-internal-audit-department",
+              "name": "IA-Internal Audit Department",
+              "original": "IA-Internal Audit Department",
+              "amount": 1266000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "IA-Internal Audit Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ig-office-of-inspector-gendept",
+              "name": "IG-Office of Inspector GenDept",
+              "original": "IG-Office of Inspector GenDept",
+              "amount": 971000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "IG-Office of Inspector GenDept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "lg-legal-department",
+              "name": "LG-Legal Department",
+              "original": "LG-Legal Department",
+              "amount": 8880000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "LG-Legal Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ma-mayors-office-department",
+              "name": "MA-Mayor's Office Department",
+              "original": "MA-Mayor's Office Department",
+              "amount": 1085000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "MA-Mayor's Office Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "md-municipal-development-dept",
+              "name": "MD-Municipal Development Dept",
+              "original": "MD-Municipal Development Dept",
+              "amount": 47960000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "MD-Municipal Development Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pd-police-department",
+              "name": "PD-Police Department",
+              "original": "PD-Police Department",
+              "amount": 285335000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PD-Police Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pl-planning-department",
+              "name": "PL-Planning Department",
+              "original": "PL-Planning Department",
+              "amount": 24266000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PL-Planning Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pr-parks-and-recreation-dept",
+              "name": "PR-Parks and Recreation Dept",
+              "original": "PR-Parks and Recreation Dept",
+              "amount": 55453000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PR-Parks and Recreation Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "sa-senior-affairs-department",
+              "name": "SA-Senior Affairs Department",
+              "original": "SA-Senior Affairs Department",
+              "amount": 21536000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "SA-Senior Affairs Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "sw-solid-waste-department",
+              "name": "SW-Solid Waste Department",
+              "original": "SW-Solid Waste Department",
+              "amount": 89003000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "SW-Solid Waste Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ti-technology-and-innovation",
+              "name": "TI-Technology and Innovation",
+              "original": "TI-Technology and Innovation",
+              "amount": 31199000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "TI-Technology and Innovation",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "tr-transit",
+              "name": "TR-Transit",
+              "original": "TR-Transit",
+              "amount": 55991000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "TR-Transit",
+                "column": "TOTAL"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-proposed-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-appropriations",
+          "precision": 1000,
+          "title": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+          "total": {
+            "amount": 875474000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 50,
+              "pageLabel": "printed page 44",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "GENERAL FUND"
+            }
+          },
+          "lines": [
+            {
+              "key": "aw-animal-welfare-department",
+              "name": "AW-Animal Welfare Department",
+              "original": "AW-Animal Welfare Department",
+              "amount": 15969000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "AW-Animal Welfare Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ca-chief-administrative-office",
+              "name": "CA-Chief Administrative Office",
+              "original": "CA-Chief Administrative Office",
+              "amount": 5929000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CA-Chief Administrative Office",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cc-office-of-the-city-clerk-dept",
+              "name": "CC-Office of the City Clerk Dept",
+              "original": "CC-Office of the City Clerk Dept",
+              "amount": 5045000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CC-Office of the City Clerk Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ci-city-support-department",
+              "name": "CI-City Support Department",
+              "original": "CI-City Support Department",
+              "amount": 34901000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CI-City Support Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cl-council-services",
+              "name": "CL-Council Services",
+              "original": "CL-Council Services",
+              "amount": 10500000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CL-Council Services",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cm-community-safety-department",
+              "name": "CM-Community Safety Department",
+              "original": "CM-Community Safety Department",
+              "amount": 19819000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CM-Community Safety Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cp-civilian-police-oversight-dept",
+              "name": "CP-Civilian Police Oversight Dept",
+              "original": "CP-Civilian Police Oversight Dept",
+              "amount": 3124000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CP-Civilian Police Oversight Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cs-cultural-services-dept",
+              "name": "CS-Cultural Services Dept",
+              "original": "CS-Cultural Services Dept",
+              "amount": 53784000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "CS-Cultural Services Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ed-economic-development-dept",
+              "name": "ED-Economic Development Dept",
+              "original": "ED-Economic Development Dept",
+              "amount": 4396000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "ED-Economic Development Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "eh-environmental-health-dept",
+              "name": "EH-Environmental Health Dept",
+              "original": "EH-Environmental Health Dept",
+              "amount": 5445000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "EH-Environmental Health Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fa-finance-and-admin-svc-dept",
+              "name": "FA-Finance and Admin Svc Dept",
+              "original": "FA-Finance and Admin Svc Dept",
+              "amount": 15344000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FA-Finance and Admin Svc Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fc-youth-and-family-services",
+              "name": "FC-Youth and Family Services",
+              "original": "FC-Youth and Family Services",
+              "amount": 25903000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FC-Youth and Family Services",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fd-fire-department",
+              "name": "FD-Fire Department",
+              "original": "FD-Fire Department",
+              "amount": 138268000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "FD-Fire Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "gs-general-services-department",
+              "name": "GS-General Services Department",
+              "original": "GS-General Services Department",
+              "amount": 22422000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "GS-General Services Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "hh-health-housing-and-homelessness-dept",
+              "name": "HH-Health, Housing and Homelessness Dept",
+              "original": "HH-Health, Housing and Homelessness Dept",
+              "amount": 48847000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "HH-Health, Housing and Homelessness Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "hr-human-resources-department",
+              "name": "HR-Human Resources Department",
+              "original": "HR-Human Resources Department",
+              "amount": 4835000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "HR-Human Resources Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ia-internal-audit-department",
+              "name": "IA-Internal Audit Department",
+              "original": "IA-Internal Audit Department",
+              "amount": 1266000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "IA-Internal Audit Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ig-office-of-inspector-gendept",
+              "name": "IG-Office of Inspector GenDept",
+              "original": "IG-Office of Inspector GenDept",
+              "amount": 971000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "IG-Office of Inspector GenDept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "lg-legal-department",
+              "name": "LG-Legal Department",
+              "original": "LG-Legal Department",
+              "amount": 8880000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "LG-Legal Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ma-mayors-office-department",
+              "name": "MA-Mayor's Office Department",
+              "original": "MA-Mayor's Office Department",
+              "amount": 1085000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "MA-Mayor's Office Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "md-municipal-development-dept",
+              "name": "MD-Municipal Development Dept",
+              "original": "MD-Municipal Development Dept",
+              "amount": 41522000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "MD-Municipal Development Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pd-police-department",
+              "name": "PD-Police Department",
+              "original": "PD-Police Department",
+              "amount": 278238000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PD-Police Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pl-planning-department",
+              "name": "PL-Planning Department",
+              "original": "PL-Planning Department",
+              "amount": 24729000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PL-Planning Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pr-parks-and-recreation-dept",
+              "name": "PR-Parks and Recreation Dept",
+              "original": "PR-Parks and Recreation Dept",
+              "amount": 49714000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "PR-Parks and Recreation Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "sa-senior-affairs-department",
+              "name": "SA-Senior Affairs Department",
+              "original": "SA-Senior Affairs Department",
+              "amount": 12003000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "SA-Senior Affairs Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ti-technology-and-innovation",
+              "name": "TI-Technology and Innovation",
+              "original": "TI-Technology and Innovation",
+              "amount": 17278000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "TI-Technology and Innovation",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "tr-transit",
+              "name": "TR-Transit",
+              "original": "TR-Transit",
+              "amount": 25257000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 50,
+                "pageLabel": "printed page 44",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27",
+                "row": "TR-Transit",
+                "column": "GENERAL FUND"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-proposed-revenue-all-funds",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "current-resources",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+          "total": {
+            "amount": 1472038000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 49,
+              "pageLabel": "printed page 43",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes-property-tax",
+              "name": "Taxes: Property Tax",
+              "original": "Property Tax",
+              "amount": 200946000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Property Tax",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "taxes-other-taxes",
+              "name": "Taxes: Other Taxes",
+              "original": "Other Taxes",
+              "amount": 57032000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Other Taxes",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "taxes-gross-receipts",
+              "name": "Taxes: Gross Receipts",
+              "original": "Gross Receipts",
+              "amount": 301807000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Gross Receipts",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "LICENSES & PERMITS",
+              "amount": 21631000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "LICENSES & PERMITS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "intergovernmental-federal-grants",
+              "name": "Intergovernmental: Federal Grants",
+              "original": "Federal Grants",
+              "amount": 26694000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Federal Grants",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "intergovernmental-county-contributions",
+              "name": "Intergovernmental: County Contributions",
+              "original": "County Contributions",
+              "amount": 21867000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "County Contributions",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-state-shared-gross-receipts",
+              "name": "State Shared: State Shared Gross Receipts",
+              "original": "State Shared Gross Receipts",
+              "amount": 314683000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "State Shared Gross Receipts",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-state-grants",
+              "name": "State Shared: State Grants",
+              "original": "State Grants",
+              "amount": 12655000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "State Grants",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-other-shared-revenue",
+              "name": "State Shared: Other Shared Revenue",
+              "original": "Other Shared Revenue",
+              "amount": 12740000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Other Shared Revenue",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "CHARGES FOR SERVICES",
+              "amount": 45401000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "CHARGES FOR SERVICES",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "FINES AND FORFEITS",
+              "amount": 8261000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "FINES AND FORFEITS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "MISCELLANEOUS",
+              "amount": 16344000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "MISCELLANEOUS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-aviation",
+              "name": "Enterprise: Aviation",
+              "original": "Aviation",
+              "amount": 87470000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Aviation",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-parking-facilities",
+              "name": "Enterprise: Parking Facilities",
+              "original": "Parking Facilities",
+              "amount": 4017000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Parking Facilities",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-refuse-disposal",
+              "name": "Enterprise: Refuse Disposal",
+              "original": "Refuse Disposal",
+              "amount": 93151000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Refuse Disposal",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-stadium",
+              "name": "Enterprise: Stadium",
+              "original": "Stadium",
+              "amount": 2138000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Stadium",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-transit",
+              "name": "Enterprise: Transit",
+              "original": "Transit",
+              "amount": 751000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Transit",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-transfers",
+              "name": "Interfund/Internal Service: Transfers",
+              "original": "Transfers",
+              "amount": 28886000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Transfers",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-administrative-o-h",
+              "name": "Interfund/Internal Service: Administrative O/H",
+              "original": "Administrative O/H",
+              "amount": 27733000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Administrative O/H",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-internal-service",
+              "name": "Interfund/Internal Service: Internal Service",
+              "original": "Internal Service",
+              "amount": 187727000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Internal Service",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-pilot-payments-in-lieu-of-taxes",
+              "name": "Interfund/Internal Service: PILOT (payments in lieu of taxes)",
+              "original": "PILOT",
+              "amount": 103000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "PILOT",
+                "column": "TOTAL"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-proposed-revenue-general-fund",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-current-resources",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+          "total": {
+            "amount": 893782000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 49,
+              "pageLabel": "printed page 43",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "GENERAL FUND"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes-property-tax",
+              "name": "Taxes: Property Tax",
+              "original": "Property Tax",
+              "amount": 115555000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Property Tax",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "taxes-other-taxes",
+              "name": "Taxes: Other Taxes",
+              "original": "Other Taxes",
+              "amount": 35650000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Other Taxes",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "taxes-gross-receipts",
+              "name": "Taxes: Gross Receipts",
+              "original": "Gross Receipts",
+              "amount": 301807000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Gross Receipts",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "LICENSES & PERMITS",
+              "amount": 17593000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "LICENSES & PERMITS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "intergovernmental-county-contributions",
+              "name": "Intergovernmental: County Contributions",
+              "original": "County Contributions",
+              "amount": 376000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "County Contributions",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "state-shared-state-shared-gross-receipts",
+              "name": "State Shared: State Shared Gross Receipts",
+              "original": "State Shared Gross Receipts",
+              "amount": 311283000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "State Shared Gross Receipts",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "state-shared-other-shared-revenue",
+              "name": "State Shared: Other Shared Revenue",
+              "original": "Other Shared Revenue",
+              "amount": 4084000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Other Shared Revenue",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "CHARGES FOR SERVICES",
+              "amount": 36275000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "CHARGES FOR SERVICES",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "FINES AND FORFEITS",
+              "amount": 61000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "FINES AND FORFEITS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "MISCELLANEOUS",
+              "amount": 7833000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "MISCELLANEOUS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "enterprise-transit",
+              "name": "Enterprise: Transit",
+              "original": "Transit",
+              "amount": 15000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Transit",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-transfers",
+              "name": "Interfund/Internal Service: Transfers",
+              "original": "Transfers",
+              "amount": 6677000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Transfers",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-administrative-o-h",
+              "name": "Interfund/Internal Service: Administrative O/H",
+              "original": "Administrative O/H",
+              "amount": 53872000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Administrative O/H",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-internal-service",
+              "name": "Interfund/Internal Service: Internal Service",
+              "original": "Internal Service",
+              "amount": 168000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "Internal Service",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-pilot-payments-in-lieu-of-taxes",
+              "name": "Interfund/Internal Service: PILOT (payments in lieu of taxes)",
+              "original": "PILOT",
+              "amount": 2533000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 49,
+                "pageLabel": "printed page 43",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)",
+                "row": "PILOT",
+                "column": "GENERAL FUND"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-proposed-positions",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "full-time-positions",
+          "precision": 0.01,
+          "title": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+          "total": {
+            "amount": 6914,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 218,
+              "pageLabel": "printed page 212",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "TOTAL EMPLOYMENT",
+              "column": "PROPOSED BUDGET FY/27"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 5043,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "General Fund",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "aviation-fund-611",
+              "name": "Aviation Fund - 611",
+              "original": "Aviation Fund - 611",
+              "amount": 313,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Aviation Fund - 611",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "parking-facilities-fund-641",
+              "name": "Parking Facilities Fund - 641",
+              "original": "Parking Facilities Fund - 641",
+              "amount": 49,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Parking Facilities Fund - 641",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "refuse-disposal-fund-651",
+              "name": "Refuse Disposal Fund - 651",
+              "original": "Refuse Disposal Fund - 651",
+              "amount": 542,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Refuse Disposal Fund - 651",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "transit-661",
+              "name": "Transit - 661",
+              "original": "Transit - 661",
+              "amount": 488,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Transit - 661",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "stadium-fund-691",
+              "name": "Stadium Fund - 691",
+              "original": "Stadium Fund - 691",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Stadium Fund - 691",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "air-quality-fund-242",
+              "name": "Air Quality Fund - 242",
+              "original": "Air Quality Fund - 242",
+              "amount": 33,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Air Quality Fund - 242",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "senior-services-provider-250",
+              "name": "Senior Services Provider -250",
+              "original": "Senior Services Provider -250",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Senior Services Provider -250",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "gas-tax-road-fund-282",
+              "name": "Gas Tax Road Fund - 282",
+              "original": "Gas Tax Road Fund - 282",
+              "amount": 59,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Gas Tax Road Fund - 282",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "risk-management-705",
+              "name": "Risk Management - 705",
+              "original": "Risk Management - 705",
+              "amount": 49,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Risk Management - 705",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "fleet-management-725",
+              "name": "Fleet Management - 725",
+              "original": "Fleet Management - 725",
+              "amount": 35,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Fleet Management - 725",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "employee-insurance-735",
+              "name": "Employee Insurance - 735",
+              "original": "Employee Insurance - 735",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Employee Insurance - 735",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "communications-mgmt-745",
+              "name": "Communications Mgmt - 745",
+              "original": "Communications Mgmt - 745",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Communications Mgmt - 745",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "community-development-205",
+              "name": "Community Development - 205",
+              "original": "Community Development - 205",
+              "amount": 12,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Community Development - 205",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "operating-grants-265",
+              "name": "Operating Grants - 265",
+              "original": "Operating Grants - 265",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 218,
+                "pageLabel": "printed page 212",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Operating Grants - 265",
+                "column": "PROPOSED BUDGET FY/27"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Appropriations by fund are not recorded for the proposal: the Consolidated Revenues, Appropriations and Fund Balances table (PDF page 51) heads its column \"APPROPRIATION\", which the stage check reads as the adopted stage's word. The proposal's all-funds total and its departments come from the Combined Appropriations table."
+      ]
+    },
+    {
+      "id": "fy2027-adopted",
+      "fiscalYear": 2027,
+      "stage": "adopted",
+      "stageLabel": "Approved Budget",
+      "role": "budget_year",
+      "columnLabel": "APPROVED BUDGET FY/27",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "net-appropriations",
+          "basis": "Appropriations of every budgeted operating fund (the General Fund, special revenue funds in and outside the general appropriation, non-enterprise debt service, enterprise and internal service funds), as the Financial Consolidations' TOTAL column prints them: the combined total less the interfund elimination, which removes transfers, administrative overhead and payments in lieu of taxes between funds but not the internal service funds' charges to the other funds, so those are counted twice. Capital projects funded by general obligation bonds and other capital funds are appropriated outside the operating budget and are not included.",
+          "value": {
+            "amount": 1467224000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 314,
+              "pageLabel": "printed page 308",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "general-fund-appropriations",
+          "basis": "General Fund (Fund 110) appropriations, including its transfers to other funds, as the GENERAL FUND column of the Combined Appropriations table prints them.",
+          "value": {
+            "amount": 882181000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 314,
+              "pageLabel": "printed page 308",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "GENERAL FUND"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "current-resources",
+          "basis": "Current resources (revenue) of every budgeted operating fund, the TOTAL column (after the interfund elimination), to TOTAL CURRENT RESOURCES: appropriated fund balance and fund adjustments are left out. The internal service funds' charges to other funds are included.",
+          "value": {
+            "amount": 1453000000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 313,
+              "pageLabel": "printed page 307",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "general-fund-current-resources",
+          "basis": "General Fund current resources, including transfers in, administrative overhead and payments in lieu of taxes from other funds, to TOTAL CURRENT RESOURCES; appropriated fund balance and fund adjustments are left out.",
+          "value": {
+            "amount": 891585000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 313,
+              "pageLabel": "printed page 307",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "GENERAL FUND"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "full-time-positions",
+          "basis": "Budgeted permanent full-time positions of every fund (the Full-Time Personnel Complement's TOTAL EMPLOYMENT); temporary and seasonal employees, budgeted as fixed dollar amounts, are not included.",
+          "value": {
+            "amount": 6950,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 349,
+              "pageLabel": "printed page 343",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "TOTAL EMPLOYMENT",
+              "column": "APPROVED BUDGET FY/27"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "general-fund-full-time-positions",
+          "basis": "Budgeted permanent full-time positions paid from the General Fund (the Full-Time Personnel Complement's General Fund row).",
+          "value": {
+            "amount": 5070,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 349,
+              "pageLabel": "printed page 343",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "General Fund",
+              "column": "APPROVED BUDGET FY/27"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2027-adopted-departments-all-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "net-appropriations",
+          "precision": 1000,
+          "title": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+          "total": {
+            "amount": 1467224000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 314,
+              "pageLabel": "printed page 308",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "av-aviation-department",
+              "name": "AV-Aviation Department",
+              "original": "AV-Aviation Department",
+              "amount": 77883000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "AV-Aviation Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "aw-animal-welfare-department",
+              "name": "AW-Animal Welfare Department",
+              "original": "AW-Animal Welfare Department",
+              "amount": 16642000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "AW-Animal Welfare Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ca-chief-administrative-office",
+              "name": "CA-Chief Administrative Office",
+              "original": "CA-Chief Administrative Office",
+              "amount": 5929000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CA-Chief Administrative Office",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cc-office-of-the-city-clerk-dept",
+              "name": "CC-Office of the City Clerk Dept",
+              "original": "CC-Office of the City Clerk Dept",
+              "amount": 5045000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CC-Office of the City Clerk Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ci-city-support-department",
+              "name": "CI-City Support Department",
+              "original": "CI-City Support Department",
+              "amount": 137855000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CI-City Support Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cl-council-services",
+              "name": "CL-Council Services",
+              "original": "CL-Council Services",
+              "amount": 10549000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CL-Council Services",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cm-community-safety-department",
+              "name": "CM-Community Safety Department",
+              "original": "CM-Community Safety Department",
+              "amount": 20916000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CM-Community Safety Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cp-civilian-police-oversight-dept",
+              "name": "CP-Civilian Police Oversight Dept",
+              "original": "CP-Civilian Police Oversight Dept",
+              "amount": 3124000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CP-Civilian Police Oversight Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "cs-cultural-services-dept",
+              "name": "CS-Cultural Services Dept",
+              "original": "CS-Cultural Services Dept",
+              "amount": 58136000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CS-Cultural Services Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ed-economic-development-dept",
+              "name": "ED-Economic Development Dept",
+              "original": "ED-Economic Development Dept",
+              "amount": 4790000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "ED-Economic Development Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "eh-environmental-health-dept",
+              "name": "EH-Environmental Health Dept",
+              "original": "EH-Environmental Health Dept",
+              "amount": 11310000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "EH-Environmental Health Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fa-finance-and-admin-svc-dept",
+              "name": "FA-Finance and Admin Svc Dept",
+              "original": "FA-Finance and Admin Svc Dept",
+              "amount": 73284000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FA-Finance and Admin Svc Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fc-youth-and-family-services",
+              "name": "FC-Youth and Family Services",
+              "original": "FC-Youth and Family Services",
+              "amount": 41649000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FC-Youth and Family Services",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fd-fire-department",
+              "name": "FD-Fire Department",
+              "original": "FD-Fire Department",
+              "amount": 142424000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FD-Fire Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "gs-general-services-department",
+              "name": "GS-General Services Department",
+              "original": "GS-General Services Department",
+              "amount": 51020000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "GS-General Services Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "hh-health-housing-and-homelessness-dept",
+              "name": "HH-Health, Housing and Homelessness Dept",
+              "original": "HH-Health, Housing and Homelessness Dept",
+              "amount": 65533000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "HH-Health, Housing and Homelessness Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "hr-human-resources-department",
+              "name": "HR-Human Resources Department",
+              "original": "HR-Human Resources Department",
+              "amount": 122388000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "HR-Human Resources Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ia-internal-audit-department",
+              "name": "IA-Internal Audit Department",
+              "original": "IA-Internal Audit Department",
+              "amount": 1266000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "IA-Internal Audit Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ig-office-of-inspector-gendept",
+              "name": "IG-Office of Inspector GenDept",
+              "original": "IG-Office of Inspector GenDept",
+              "amount": 1137000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "IG-Office of Inspector GenDept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "lg-legal-department",
+              "name": "LG-Legal Department",
+              "original": "LG-Legal Department",
+              "amount": 8780000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "LG-Legal Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ma-mayors-office-department",
+              "name": "MA-Mayor's Office Department",
+              "original": "MA-Mayor's Office Department",
+              "amount": 1085000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "MA-Mayor's Office Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "md-municipal-development-dept",
+              "name": "MD-Municipal Development Dept",
+              "original": "MD-Municipal Development Dept",
+              "amount": 47233000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "MD-Municipal Development Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pd-police-department",
+              "name": "PD-Police Department",
+              "original": "PD-Police Department",
+              "amount": 284438000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PD-Police Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pl-planning-department",
+              "name": "PL-Planning Department",
+              "original": "PL-Planning Department",
+              "amount": 24801000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PL-Planning Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "pr-parks-and-recreation-dept",
+              "name": "PR-Parks and Recreation Dept",
+              "original": "PR-Parks and Recreation Dept",
+              "amount": 57102000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PR-Parks and Recreation Dept",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "sa-senior-affairs-department",
+              "name": "SA-Senior Affairs Department",
+              "original": "SA-Senior Affairs Department",
+              "amount": 21806000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "SA-Senior Affairs Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "sw-solid-waste-department",
+              "name": "SW-Solid Waste Department",
+              "original": "SW-Solid Waste Department",
+              "amount": 84494000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "SW-Solid Waste Department",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "ti-technology-and-innovation",
+              "name": "TI-Technology and Innovation",
+              "original": "TI-Technology and Innovation",
+              "amount": 30751000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "TI-Technology and Innovation",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "tr-transit",
+              "name": "TR-Transit",
+              "original": "TR-Transit",
+              "amount": 55854000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "TR-Transit",
+                "column": "TOTAL"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-adopted-departments-general-fund",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "general-fund-appropriations",
+          "precision": 1000,
+          "title": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+          "total": {
+            "amount": 882181000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 314,
+              "pageLabel": "printed page 308",
+              "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+              "row": "Grand Total",
+              "column": "GENERAL FUND"
+            }
+          },
+          "lines": [
+            {
+              "key": "aw-animal-welfare-department",
+              "name": "AW-Animal Welfare Department",
+              "original": "AW-Animal Welfare Department",
+              "amount": 16642000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "AW-Animal Welfare Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ca-chief-administrative-office",
+              "name": "CA-Chief Administrative Office",
+              "original": "CA-Chief Administrative Office",
+              "amount": 5929000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CA-Chief Administrative Office",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cc-office-of-the-city-clerk-dept",
+              "name": "CC-Office of the City Clerk Dept",
+              "original": "CC-Office of the City Clerk Dept",
+              "amount": 5045000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CC-Office of the City Clerk Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ci-city-support-department",
+              "name": "CI-City Support Department",
+              "original": "CI-City Support Department",
+              "amount": 31901000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CI-City Support Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cl-council-services",
+              "name": "CL-Council Services",
+              "original": "CL-Council Services",
+              "amount": 10549000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CL-Council Services",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cm-community-safety-department",
+              "name": "CM-Community Safety Department",
+              "original": "CM-Community Safety Department",
+              "amount": 19638000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CM-Community Safety Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cp-civilian-police-oversight-dept",
+              "name": "CP-Civilian Police Oversight Dept",
+              "original": "CP-Civilian Police Oversight Dept",
+              "amount": 3124000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CP-Civilian Police Oversight Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "cs-cultural-services-dept",
+              "name": "CS-Cultural Services Dept",
+              "original": "CS-Cultural Services Dept",
+              "amount": 55212000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "CS-Cultural Services Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ed-economic-development-dept",
+              "name": "ED-Economic Development Dept",
+              "original": "ED-Economic Development Dept",
+              "amount": 4790000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "ED-Economic Development Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "eh-environmental-health-dept",
+              "name": "EH-Environmental Health Dept",
+              "original": "EH-Environmental Health Dept",
+              "amount": 5445000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "EH-Environmental Health Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fa-finance-and-admin-svc-dept",
+              "name": "FA-Finance and Admin Svc Dept",
+              "original": "FA-Finance and Admin Svc Dept",
+              "amount": 15844000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FA-Finance and Admin Svc Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fc-youth-and-family-services",
+              "name": "FC-Youth and Family Services",
+              "original": "FC-Youth and Family Services",
+              "amount": 26213000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FC-Youth and Family Services",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fd-fire-department",
+              "name": "FD-Fire Department",
+              "original": "FD-Fire Department",
+              "amount": 138180000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "FD-Fire Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "gs-general-services-department",
+              "name": "GS-General Services Department",
+              "original": "GS-General Services Department",
+              "amount": 21986000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "GS-General Services Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "hh-health-housing-and-homelessness-dept",
+              "name": "HH-Health, Housing and Homelessness Dept",
+              "original": "HH-Health, Housing and Homelessness Dept",
+              "amount": 53954000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "HH-Health, Housing and Homelessness Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "hr-human-resources-department",
+              "name": "HR-Human Resources Department",
+              "original": "HR-Human Resources Department",
+              "amount": 4835000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "HR-Human Resources Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ia-internal-audit-department",
+              "name": "IA-Internal Audit Department",
+              "original": "IA-Internal Audit Department",
+              "amount": 1266000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "IA-Internal Audit Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ig-office-of-inspector-gendept",
+              "name": "IG-Office of Inspector GenDept",
+              "original": "IG-Office of Inspector GenDept",
+              "amount": 1137000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "IG-Office of Inspector GenDept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "lg-legal-department",
+              "name": "LG-Legal Department",
+              "original": "LG-Legal Department",
+              "amount": 8780000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "LG-Legal Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ma-mayors-office-department",
+              "name": "MA-Mayor's Office Department",
+              "original": "MA-Mayor's Office Department",
+              "amount": 1085000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "MA-Mayor's Office Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "md-municipal-development-dept",
+              "name": "MD-Municipal Development Dept",
+              "original": "MD-Municipal Development Dept",
+              "amount": 40795000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "MD-Municipal Development Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pd-police-department",
+              "name": "PD-Police Department",
+              "original": "PD-Police Department",
+              "amount": 277341000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PD-Police Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pl-planning-department",
+              "name": "PL-Planning Department",
+              "original": "PL-Planning Department",
+              "amount": 25264000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PL-Planning Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "pr-parks-and-recreation-dept",
+              "name": "PR-Parks and Recreation Dept",
+              "original": "PR-Parks and Recreation Dept",
+              "amount": 51363000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "PR-Parks and Recreation Dept",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "sa-senior-affairs-department",
+              "name": "SA-Senior Affairs Department",
+              "original": "SA-Senior Affairs Department",
+              "amount": 12328000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "SA-Senior Affairs Department",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "ti-technology-and-innovation",
+              "name": "TI-Technology and Innovation",
+              "original": "TI-Technology and Innovation",
+              "amount": 17598000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "TI-Technology and Innovation",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "tr-transit",
+              "name": "TR-Transit",
+              "original": "TR-Transit",
+              "amount": 25937000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 314,
+                "pageLabel": "printed page 308",
+                "table": "COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27",
+                "row": "TR-Transit",
+                "column": "GENERAL FUND"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-adopted-funds",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "net-appropriations",
+          "precision": 1000,
+          "title": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+          "total": {
+            "amount": 1467224000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 315,
+              "pageLabel": "printed page 309",
+              "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+              "row": "Total All Funds",
+              "column": "APPROPRIATION"
+            }
+          },
+          "lines": [
+            {
+              "key": "110-general-fund",
+              "name": "110 - General Fund",
+              "original": "110 - General Fund",
+              "amount": 825359000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "110 - General Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "202-marijuana-equity-and-community-reinvestment-fund",
+              "name": "202 - Marijuana Equity and Community Reinvestment Fund",
+              "original": "202 - Marijuana Equity and Community Reinvestment Fund",
+              "amount": 3914000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "202 - Marijuana Equity and Community Reinvestment Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "210-fire-fund",
+              "name": "210 - Fire Fund",
+              "original": "210 - Fire Fund",
+              "amount": 3965000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "210 - Fire Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "220-lodgers-tax-fund",
+              "name": "220 - Lodgers Tax Fund",
+              "original": "220 - Lodgers Tax Fund",
+              "amount": 8500000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "220 - Lodgers Tax Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "221-hospitality-tax-fund",
+              "name": "221 - Hospitality Tax Fund",
+              "original": "221 - Hospitality Tax Fund",
+              "amount": 2883000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "221 - Hospitality Tax Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "225-cultural-and-recreational-proj-fund",
+              "name": "225 - Cultural And Recreational Proj Fund",
+              "original": "225 - Cultural And Recreational Proj Fund",
+              "amount": 330000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "225 - Cultural And Recreational Proj Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "235-albuquerque-bio-park-fund",
+              "name": "235 - Albuquerque Bio Park Fund",
+              "original": "235 - Albuquerque Bio Park Fund",
+              "amount": 2500000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "235 - Albuquerque Bio Park Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "242-air-quality-fund",
+              "name": "242 - Air Quality Fund",
+              "original": "242 - Air Quality Fund",
+              "amount": 4802000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "242 - Air Quality Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "250-senior-services-provider-fund",
+              "name": "250 - Senior Services Provider Fund",
+              "original": "250 - Senior Services Provider Fund",
+              "amount": 8909000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "250 - Senior Services Provider Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "280-law-enforcement-protection-fund",
+              "name": "280 - Law Enforcement Protection Fund",
+              "original": "280 - Law Enforcement Protection Fund",
+              "amount": 1447000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "280 - Law Enforcement Protection Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "282-gas-tax-road-fund",
+              "name": "282 - Gas Tax Road Fund",
+              "original": "282 - Gas Tax Road Fund",
+              "amount": 7244000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "282 - Gas Tax Road Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "289-automated-speed-enforcement-fund",
+              "name": "289 - Automated Speed Enforcement Fund",
+              "original": "289 - Automated Speed Enforcement Fund",
+              "amount": 3032000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "289 - Automated Speed Enforcement Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "730-equipment-replacement-fund",
+              "name": "730 - Equipment Replacement Fund",
+              "original": "730 - Equipment Replacement Fund",
+              "amount": 500000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "730 - Equipment Replacement Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "201-local-government-abatement-fund",
+              "name": "201 - Local Government Abatement Fund",
+              "original": "201 - Local Government Abatement Fund",
+              "amount": 100000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "201 - Local Government Abatement Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "205-community-development-fund",
+              "name": "205 - Community Development Fund",
+              "original": "205 - Community Development Fund",
+              "amount": 5066000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "205 - Community Development Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "265-operating-grants-fund",
+              "name": "265 - Operating Grants Fund",
+              "original": "265 - Operating Grants Fund",
+              "amount": 51987000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "265 - Operating Grants Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "405-sales-tax-refunding-debt-svc-fund",
+              "name": "405 - Sales Tax Refunding Debt Svc Fund",
+              "original": "405 - Sales Tax Refunding Debt Svc Fund",
+              "amount": 27863000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "405 - Sales Tax Refunding Debt Svc Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "410-fire-debt-service-fund",
+              "name": "410 - Fire Debt Service Fund",
+              "original": "410 - Fire Debt Service Fund",
+              "amount": 279000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "410 - Fire Debt Service Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "415-go-bond-int-and-sinking-fund",
+              "name": "415 - GO Bond Int And Sinking Fund",
+              "original": "415 - GO Bond Int And Sinking Fund",
+              "amount": 97775000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "415 - GO Bond Int And Sinking Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "611-aviation-operating-fund",
+              "name": "611 - Aviation Operating Fund",
+              "original": "611 - Aviation Operating Fund",
+              "amount": 77883000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "611 - Aviation Operating Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "641-parking-facilities-operating-fund",
+              "name": "641 - Parking Facilities Operating Fund",
+              "original": "641 - Parking Facilities Operating Fund",
+              "amount": 5146000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "641 - Parking Facilities Operating Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "651-refuse-disposal-operating-fund",
+              "name": "651 - Refuse Disposal Operating Fund",
+              "original": "651 - Refuse Disposal Operating Fund",
+              "amount": 81657000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "651 - Refuse Disposal Operating Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "655-refuse-disposal-debt-svc-fund",
+              "name": "655 - Refuse Disposal Debt Svc Fund",
+              "original": "655 - Refuse Disposal Debt Svc Fund",
+              "amount": 2764000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "655 - Refuse Disposal Debt Svc Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "661-transit-operating-fund",
+              "name": "661 - Transit Operating Fund",
+              "original": "661 - Transit Operating Fund",
+              "amount": 55854000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "661 - Transit Operating Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "691-sports-stadium-operating-fund",
+              "name": "691 - Sports Stadium Operating Fund",
+              "original": "691 - Sports Stadium Operating Fund",
+              "amount": 1225000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "691 - Sports Stadium Operating Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "695-sports-stadium-debt-svc-fund",
+              "name": "695 - Sports Stadium Debt Svc Fund",
+              "original": "695 - Sports Stadium Debt Svc Fund",
+              "amount": 976000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "695 - Sports Stadium Debt Svc Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "705-risk-management-fund",
+              "name": "705 - Risk Management Fund",
+              "original": "705 - Risk Management Fund",
+              "amount": 43315000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "705 - Risk Management Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "710-group-self-insurance-fund",
+              "name": "710 - Group Self Insurance Fund",
+              "original": "710 - Group Self Insurance Fund",
+              "amount": 110735000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "710 - Group Self Insurance Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "725-fleet-management-fund",
+              "name": "725 - Fleet Management Fund",
+              "original": "725 - Fleet Management Fund",
+              "amount": 14368000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "725 - Fleet Management Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "735-employee-insurance-fund",
+              "name": "735 - Employee Insurance Fund",
+              "original": "735 - Employee Insurance Fund",
+              "amount": 4193000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "735 - Employee Insurance Fund",
+                "column": "APPROPRIATION"
+              }
+            },
+            {
+              "key": "745-communications-fund",
+              "name": "745 - Communications Fund",
+              "original": "745 - Communications Fund",
+              "amount": 12653000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 315,
+                "pageLabel": "printed page 309",
+                "table": "CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27",
+                "row": "745 - Communications Fund",
+                "column": "APPROPRIATION"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-adopted-revenue-all-funds",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "source",
+          "basisKey": "current-resources",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+          "total": {
+            "amount": 1453000000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 313,
+              "pageLabel": "printed page 307",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes-property-tax",
+              "name": "Taxes: Property Tax",
+              "original": "Property Tax",
+              "amount": 200946000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Property Tax",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "taxes-other-taxes",
+              "name": "Taxes: Other Taxes",
+              "original": "Other Taxes",
+              "amount": 57032000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Other Taxes",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "taxes-gross-receipts",
+              "name": "Taxes: Gross Receipts",
+              "original": "Gross Receipts",
+              "amount": 301807000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Gross Receipts",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "LICENSES & PERMITS",
+              "amount": 21631000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "LICENSES & PERMITS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "intergovernmental-federal-grants",
+              "name": "Intergovernmental: Federal Grants",
+              "original": "Federal Grants",
+              "amount": 26694000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Federal Grants",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "intergovernmental-county-contributions",
+              "name": "Intergovernmental: County Contributions",
+              "original": "County Contributions",
+              "amount": 21867000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "County Contributions",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-state-shared-gross-receipts",
+              "name": "State Shared: State Shared Gross Receipts",
+              "original": "State Shared Gross Receipts",
+              "amount": 314683000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "State Shared Gross Receipts",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-state-grants",
+              "name": "State Shared: State Grants",
+              "original": "State Grants",
+              "amount": 12655000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "State Grants",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "state-shared-other-shared-revenue",
+              "name": "State Shared: Other Shared Revenue",
+              "original": "Other Shared Revenue",
+              "amount": 12740000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Other Shared Revenue",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "CHARGES FOR SERVICES",
+              "amount": 41140000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "CHARGES FOR SERVICES",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "FINES AND FORFEITS",
+              "amount": 8261000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "FINES AND FORFEITS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "MISCELLANEOUS",
+              "amount": 14427000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "MISCELLANEOUS",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-refuse-disposal",
+              "name": "Enterprise: Refuse Disposal",
+              "original": "Refuse Disposal",
+              "amount": 88691000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Refuse Disposal",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-parking-facilities",
+              "name": "Enterprise: Parking Facilities",
+              "original": "Parking Facilities",
+              "amount": 4017000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Parking Facilities",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-aviation",
+              "name": "Enterprise: Aviation",
+              "original": "Aviation",
+              "amount": 79070000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Aviation",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-transit",
+              "name": "Enterprise: Transit",
+              "original": "Transit",
+              "amount": 751000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Transit",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "enterprise-stadium",
+              "name": "Enterprise: Stadium",
+              "original": "Stadium",
+              "amount": 2138000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Stadium",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-transfers",
+              "name": "Interfund/Internal Service: Transfers",
+              "original": "Transfers",
+              "amount": 28886000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Transfers",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-administrative-o-h",
+              "name": "Interfund/Internal Service: Administrative O/H",
+              "original": "Administrative O/H",
+              "amount": 27733000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Administrative O/H",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-internal-service",
+              "name": "Interfund/Internal Service: Internal Service",
+              "original": "Internal Service",
+              "amount": 187727000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Internal Service",
+                "column": "TOTAL"
+              }
+            },
+            {
+              "key": "interfund-internal-service-pilot-payments-in-lieu-of-taxes",
+              "name": "Interfund/Internal Service: PILOT (payments in lieu of taxes)",
+              "original": "PILOT",
+              "amount": 103000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "PILOT",
+                "column": "TOTAL"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-adopted-revenue-general-fund",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "general-fund-current-resources",
+          "precision": 1000,
+          "title": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+          "total": {
+            "amount": 891585000,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 313,
+              "pageLabel": "printed page 307",
+              "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+              "row": "TOTAL CURRENT RESOURCES",
+              "column": "GENERAL FUND"
+            }
+          },
+          "lines": [
+            {
+              "key": "taxes-property-tax",
+              "name": "Taxes: Property Tax",
+              "original": "Property Tax",
+              "amount": 115555000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Property Tax",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "taxes-other-taxes",
+              "name": "Taxes: Other Taxes",
+              "original": "Other Taxes",
+              "amount": 35650000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Other Taxes",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "taxes-gross-receipts",
+              "name": "Taxes: Gross Receipts",
+              "original": "Gross Receipts",
+              "amount": 301807000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Gross Receipts",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "licenses-and-permits",
+              "name": "Licenses and Permits",
+              "original": "LICENSES & PERMITS",
+              "amount": 17593000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "LICENSES & PERMITS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "intergovernmental-county-contributions",
+              "name": "Intergovernmental: County Contributions",
+              "original": "County Contributions",
+              "amount": 376000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "County Contributions",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "state-shared-state-shared-gross-receipts",
+              "name": "State Shared: State Shared Gross Receipts",
+              "original": "State Shared Gross Receipts",
+              "amount": 311283000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "State Shared Gross Receipts",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "state-shared-other-shared-revenue",
+              "name": "State Shared: Other Shared Revenue",
+              "original": "Other Shared Revenue",
+              "amount": 4084000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Other Shared Revenue",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for Services",
+              "original": "CHARGES FOR SERVICES",
+              "amount": 32014000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "CHARGES FOR SERVICES",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and Forfeits",
+              "original": "FINES AND FORFEITS",
+              "amount": 61000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "FINES AND FORFEITS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "miscellaneous",
+              "name": "Miscellaneous",
+              "original": "MISCELLANEOUS",
+              "amount": 7916000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "MISCELLANEOUS",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "enterprise-transit",
+              "name": "Enterprise: Transit",
+              "original": "Transit",
+              "amount": 15000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Transit",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-transfers",
+              "name": "Interfund/Internal Service: Transfers",
+              "original": "Transfers",
+              "amount": 8658000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Transfers",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-administrative-o-h",
+              "name": "Interfund/Internal Service: Administrative O/H",
+              "original": "Administrative O/H",
+              "amount": 53872000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Administrative O/H",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-internal-service",
+              "name": "Interfund/Internal Service: Internal Service",
+              "original": "Internal Service",
+              "amount": 168000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "Internal Service",
+                "column": "GENERAL FUND"
+              }
+            },
+            {
+              "key": "interfund-internal-service-pilot-payments-in-lieu-of-taxes",
+              "name": "Interfund/Internal Service: PILOT (payments in lieu of taxes)",
+              "original": "PILOT",
+              "amount": 2533000,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 313,
+                "pageLabel": "printed page 307",
+                "table": "Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)",
+                "row": "PILOT",
+                "column": "GENERAL FUND"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2027-adopted-positions",
+          "measure": "positions",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "full-time-positions",
+          "precision": 0.01,
+          "title": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+          "total": {
+            "amount": 6950,
+            "receipt": {
+              "doc": "fy2027-adopted",
+              "page": 349,
+              "pageLabel": "printed page 343",
+              "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+              "row": "TOTAL EMPLOYMENT",
+              "column": "APPROVED BUDGET FY/27"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "General Fund",
+              "amount": 5070,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "General Fund",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "aviation-fund-611",
+              "name": "Aviation Fund - 611",
+              "original": "Aviation Fund - 611",
+              "amount": 313,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Aviation Fund - 611",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "parking-facilities-fund-641",
+              "name": "Parking Facilities Fund - 641",
+              "original": "Parking Facilities Fund - 641",
+              "amount": 49,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Parking Facilities Fund - 641",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "refuse-disposal-fund-651",
+              "name": "Refuse Disposal Fund - 651",
+              "original": "Refuse Disposal Fund - 651",
+              "amount": 542,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Refuse Disposal Fund - 651",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "transit-661",
+              "name": "Transit - 661",
+              "original": "Transit - 661",
+              "amount": 497,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Transit - 661",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "stadium-fund-691",
+              "name": "Stadium Fund - 691",
+              "original": "Stadium Fund - 691",
+              "amount": 2,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Stadium Fund - 691",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "air-quality-fund-242",
+              "name": "Air Quality Fund - 242",
+              "original": "Air Quality Fund - 242",
+              "amount": 33,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Air Quality Fund - 242",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "senior-services-provider-250",
+              "name": "Senior Services Provider -250",
+              "original": "Senior Services Provider -250",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Senior Services Provider -250",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "gas-tax-road-fund-282",
+              "name": "Gas Tax Road Fund - 282",
+              "original": "Gas Tax Road Fund - 282",
+              "amount": 59,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Gas Tax Road Fund - 282",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "risk-management-705",
+              "name": "Risk Management - 705",
+              "original": "Risk Management - 705",
+              "amount": 49,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Risk Management - 705",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "fleet-management-725",
+              "name": "Fleet Management - 725",
+              "original": "Fleet Management - 725",
+              "amount": 35,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Fleet Management - 725",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "employee-insurance-735",
+              "name": "Employee Insurance - 735",
+              "original": "Employee Insurance - 735",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Employee Insurance - 735",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "communications-mgmt-745",
+              "name": "Communications Mgmt - 745",
+              "original": "Communications Mgmt - 745",
+              "amount": 17,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Communications Mgmt - 745",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "community-development-205",
+              "name": "Community Development - 205",
+              "original": "Community Development - 205",
+              "amount": 12,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Community Development - 205",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            },
+            {
+              "key": "operating-grants-265",
+              "name": "Operating Grants - 265",
+              "original": "Operating Grants - 265",
+              "amount": 190,
+              "receipt": {
+                "doc": "fy2027-adopted",
+                "page": 349,
+                "pageLabel": "printed page 343",
+                "table": "FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)",
+                "row": "Operating Grants - 265",
+                "column": "APPROVED BUDGET FY/27"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-fy2027-proposed-departments-all-funds",
+      "description": "fy2027-proposed: the 29 lines of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27\" add up to its stated total of 1,466,195,000 (within the book's rounding, 15,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-fy2027-proposed-departments-all-funds",
+      "description": "fy2027-proposed: the total of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-fy2027-proposed-departments-general-fund",
+      "description": "fy2027-proposed: the 27 lines of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27\" add up to its stated total of 875,474,000 (within the book's rounding, 14,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-fy2027-proposed-departments-general-fund",
+      "description": "fy2027-proposed: the total of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - PROPOSED BUDGET FY/27\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-fy2027-proposed-revenue-all-funds",
+      "description": "fy2027-proposed: the 21 lines of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)\" add up to its stated total of 1,472,038,000 (within the book's rounding, 11,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-fy2027-proposed-revenue-all-funds",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-fy2027-proposed-revenue-general-fund",
+      "description": "fy2027-proposed: the 15 lines of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)\" add up to its stated total of 893,782,000 (within the book's rounding, 8,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-fy2027-proposed-revenue-general-fund",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - PROPOSED BUDGET FY/27)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-fy2027-proposed-positions",
+      "description": "fy2027-proposed: the 15 lines of \"FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)\" add up to its stated total of 6,914 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-fy2027-proposed-positions",
+      "description": "fy2027-proposed: the total of \"FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-revenue",
+      "description": "fy2027-proposed: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-positions",
+      "description": "fy2027-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-departments-all-funds",
+      "description": "fy2027-adopted: the 29 lines of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27\" add up to its stated total of 1,467,224,000 (within the book's rounding, 15,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-departments-all-funds",
+      "description": "fy2027-adopted: the total of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-departments-general-fund",
+      "description": "fy2027-adopted: the 27 lines of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27\" add up to its stated total of 882,181,000 (within the book's rounding, 14,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-departments-general-fund",
+      "description": "fy2027-adopted: the total of \"COMBINED APPROPRIATIONS BY FUND GROUP AND DEPARTMENT - APPROVED BUDGET FY/27\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-funds",
+      "description": "fy2027-adopted: the 31 lines of \"CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27\" add up to its stated total of 1,467,224,000 (within the book's rounding, 16,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-funds",
+      "description": "fy2027-adopted: the total of \"CONSOLIDATED REVENUES, APPROPRIATIONS AND FUND BALANCES - APPROVED BUDGET FY/27\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-revenue-all-funds",
+      "description": "fy2027-adopted: the 21 lines of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)\" add up to its stated total of 1,453,000,000 (within the book's rounding, 11,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-revenue-all-funds",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-revenue-general-fund",
+      "description": "fy2027-adopted: the 15 lines of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)\" add up to its stated total of 891,585,000 (within the book's rounding, 8,000)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-revenue-general-fund",
+      "description": "fy2027-adopted: the total of \"Budgeted revenue estimate (COMBINED REVENUES BY FUND GROUP AND SOURCE - APPROVED BUDGET FY/27)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-adopted-fy2027-adopted-positions",
+      "description": "fy2027-adopted: the 15 lines of \"FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)\" add up to its stated total of 6,950 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-adopted-fy2027-adopted-positions",
+      "description": "fy2027-adopted: the total of \"FULL-TIME PERSONNEL COMPLEMENT BY DEPARTMENT (by fund)\" equals the snapshot's positions all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-spending",
+      "description": "fy2027-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-revenue",
+      "description": "fy2027-adopted: general fund revenue is no more than all-funds revenue",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-adopted-positions",
+      "description": "fy2027-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-adopted",
+      "description": "fy2027-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-adopted",
+      "description": "fy2027-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Dates marked scheduled come from the book's Budget Calendar of Events, which prints them as planned; the approved books print the Council's appropriating resolution only as scanned pages, and the Council's legislative records (cabq.legistar.com) refuse this workspace (HTTP 403), so the date the Council acted is recorded as scheduled unless a City news release says it happened."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3502000",
+  "comparisons": [
+    {
+      "fiscalYear": 2024,
+      "budget": {
+        "amount": 1371220000,
+        "snapshot": "fy2024-adopted",
+        "cycle": "fy2024",
+        "basis": "Appropriations of every budgeted operating fund (the General Fund, special revenue funds in and outside the general appropriation, non-enterprise debt service, enterprise and internal service funds), as the Financial Consolidations' TOTAL column prints them: the combined total less the interfund elimination, which removes transfers, administrative overhead and payments in lieu of taxes between funds but not the internal service funds' charges to the other funds, so those are counted twice. Capital projects funded by general obligation bonds and other capital funds are appropriated outside the operating budget and are not included."
+      },
+      "census": {
+        "amount": 1083923000,
+        "sourceId": "cities-census-aslgf-units-2024",
+        "basis": "Census general expenditure of the government itself (direct general spending plus payments to other governments); utilities, liquor stores and insurance trusts are outside it, and transfers between its own funds are not counted"
+      },
+      "ratio": 1.265,
+      "differences": [
+        "Plan versus spending: the Approved Budget is set in May 2023, before the year; Census counts what was spent in FY 2024.",
+        "Internal service funds: the all-funds total includes $171,703,000 of internal service fund appropriations (risk management, group self-insurance, fleet, employee insurance and communications; FY 2024 Consolidated Revenues, Appropriations and Fund Balances, Internal Service Subtotal), which charge the other funds, so that spending is counted twice in the budget and once (or not at all) in Census.",
+        "Debt service: $116,690,000 is appropriated to the non-enterprise debt service funds (same table), including the repayment of principal, which Census does not count as expenditure.",
+        "Transit: the Transit Operating Fund's $51,223,000 appropriation is in the budget; Census counts transit systems outside general expenditure for this government.",
+        "Capital: projects funded by general obligation bonds and other capital funds are appropriated outside the operating budget, while Census counts the year's capital outlay.",
+        "Interfund transfers: the budget's TOTAL column is the fund groups' combined total less an interfund elimination ($91,458,000 in FY 2024's Grand Total), so the transfers it eliminates are counted once, as Census counts them."
+      ]
+    }
+  ],
+  "unavailable": null
+}
