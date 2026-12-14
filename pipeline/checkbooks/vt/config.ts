@@ -235,36 +235,3 @@ export const VT_UNIT_NAMES: Readonly<Record<string, string>> = {
   "08110": "Agency of Transportation (proprietary funds)",
   "09150": "Vermont Housing and Conservation Board",
 };
-
-/**
- * The FY2025 Annual Comprehensive Financial Report (Department of Finance and Management), for
- * the state ledger comparison. Its statistical section has "Changes in Fund Balances,
- * Governmental Funds, Last Ten Fiscal Years".
- */
-export const VT_ACFR = {
-  // The copy on legislature.vermont.gov reset the connection from the workspace on 2026-12-12;
-  // this is the Department of Finance and Management's own copy of the same report.
-  url: "https://finance.vermont.gov/sites/finance/files/documents/VERMONT_2025_ACFR_FINAL.pdf",
-  path: "data/raw/checkbooks/vt/acfr/VERMONT_2025_ACFR_FINAL.pdf",
-  /** "Statistical Section - Table 4", printed pages 286-287 (2025-2021, then 2020-2016). */
-  printedPages: "286-287",
-  pdfPages: [287, 288],
-} as const;
-
-/**
- * "Total expenditures" of the governmental funds (modified accrual basis), in thousands, from the
- * FY2025 ACFR's "Changes in Fund Balances - Governmental Funds, Last Ten Fiscal Years" (Statistical
- * Section, Table 4). tests/checkbooks/vt.test.ts re-reads them from the cached PDF.
- */
-export const VT_ACFR_EXPENDITURES: Readonly<Record<number, number>> = {
-  2016: 5_614_127,
-  2017: 5_695_460,
-  2018: 5_787_927,
-  2019: 5_912_667,
-  2020: 6_198_919,
-  2021: 7_514_404,
-  2022: 7_825_558,
-  2023: 8_165_321,
-  2024: 8_587_683,
-  2025: 8_983_092,
-};

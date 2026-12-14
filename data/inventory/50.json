@@ -21,13 +21,12 @@
       "format": "PDF reports from the Joint Fiscal Office; AFDETA budget detail in Excel and PDF from Finance and Management",
       "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": "JFO shows FY2025-FY2028 with a View Budgets by Department tool; archive at https://finance.vermont.gov/reports-and-publications/archive",
+      "years": "JFO shows FY2025-FY2028 with a View Budgets by Department tool; Finance and Management keeps an archive on its own site",
       "update_frequency": "annual (plus mid-year Budget Adjustment)",
       "notes": "The Excel AFDETA (appropriation detail by department, fund and line) is the best structured source. Page loads; JFO appropriations page failed a curl once (000) so retry. The Socrata portal only has a 2015 budget dataset (ta3d-fnef).",
-      "ids": [
-        "https://finance.vermont.gov/sites/finance/files/documents/FY27%20Gov%20Rec%20AFDETA%201.22.26.pdf",
-        "ta3d-fnef (2015 Budget Data)"
-      ]
+      "ids": ["ta3d-fnef (2015 Budget Data)"],
+      "blocked": true,
+      "blockedReason": "finance.vermont.gov robots.txt disallows ClaudeBot site-wide; data removed December 14, 2026"
     },
     "budget_proposed": {
       "exists": "yes",
@@ -37,10 +36,10 @@
       "reachable_from_workspace": true,
       "years": "FY2027 Governor's recommended budget (January 2026) and FY2027 Budget Adjustment; FY2028 not yet posted",
       "update_frequency": "annual; the Governor's recommended budget comes out in January",
-      "notes": "The FY2028 recommendation is expected in January 2027. Public Budget Forum page: http://finance.vermont.gov/budget/public-forum. Revenue targets at https://spotlight.vermont.gov/revenue-results-and-targets.",
-      "ids": [
-        "https://finance.vermont.gov/sites/finance/files/documents/FY2027%20Budget%20Summary%20FINAL.pdf"
-      ]
+      "notes": "The FY2028 recommendation is expected in January 2027. Revenue targets at https://spotlight.vermont.gov/revenue-results-and-targets.",
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "finance.vermont.gov robots.txt disallows ClaudeBot site-wide; data removed December 14, 2026"
     },
     "payroll": {
       "exists": "yes",
@@ -107,7 +106,7 @@
       "reachable_from_workspace": true,
       "years": "",
       "update_frequency": "annual",
-      "notes": "FY27 Capital Bill booklet: https://finance.vermont.gov/sites/finance/files/documents/FY26%20FY27%20Capital%20BAA%20Booklet.pdf. Debt link was not opened.",
+      "notes": "The FY27 Capital Bill booklet is on finance.vermont.gov, whose robots.txt disallows ClaudeBot site-wide. Debt link was not opened.",
       "ids": []
     },
     "revenue_detail": {

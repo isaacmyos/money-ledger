@@ -1,7 +1,8 @@
 // Vermont checkbook: npx tsx pipeline/checkbooks/vt/run.ts [--offline] [--review]
 // Reads the Department of Finance and Management's Vermont Vendor Payments (data.vermont.gov
 // 786x-sbp3) for FY2010 to the latest complete fiscal year, summed on the server; checks each
-// year's total against the dataset's own quarterly total, Census and the FY2025 ACFR; and writes
+// year's total against the dataset's own quarterly total and Census (the ACFR check is unavailable:
+// the ACFR is on finance.vermont.gov, whose robots.txt opts Claude's agents out); and writes
 // data/checkbooks/50.json.
 import type {
   CheckbookFile,
@@ -19,12 +20,9 @@ import { buildPayees } from "../lib/privacy.ts";
 import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
-import { cacheFile } from "../lib/stream-download.ts";
 import { VT_CATEGORY_RULES, vtPayeeStateType, vtPayeeType } from "./categories.ts";
 import {
   VT,
-  VT_ACFR,
-  VT_ACFR_EXPENDITURES,
   VT_PARTIAL_QUARTER,
   VT_PAYEE_ACCOUNTS,
   VT_PRIVACY,
@@ -36,7 +34,6 @@ import { fetchVtYear, vtYearDir, type VtYearData } from "./fetch.ts";
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
 
-const ACFR_SOURCE = "vt-fm-acfr-fy2025";
 const sourceId = (fy: number) => `vt-vendor-payments-fy${fy}`;
 
 const PAYEE_ACCOUNTS = new Set<string>(VT_PAYEE_ACCOUNTS);
@@ -51,15 +48,6 @@ const CENSUS_BAND = {
   high: 0.9,
   maxDrift: 0.1,
   explanation: CENSUS_EXPLANATION,
-  explainedYears: { [VT_PARTIAL_QUARTER.fiscalYear]: PARTIAL_YEAR_NOTE },
-};
-
-const ACFR_BAND = {
-  low: 0.7,
-  high: 1.0,
-  maxDrift: 0.1,
-  explanation:
-    "Expected gap: the ACFR's governmental funds expenditures (modified accrual basis) include state employees' pay and benefits, which the vendor payments leave out, and leave out the enterprise, internal service, pension and other trust funds, whose payments through VISION (employee health plan claims, retirement contributions passed on, liquor and lottery) are in the vendor payments.",
   explainedYears: { [VT_PARTIAL_QUARTER.fiscalYear]: PARTIAL_YEAR_NOTE },
 };
 
@@ -220,30 +208,8 @@ async function main(): Promise<void> {
     console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
   }
 
-  await cacheFile(options, VT_ACFR.url, VT_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, VT_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "Vermont Department of Finance and Management, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section Table 4, "Changes in Fund Balances - Governmental Funds, Last Ten Fiscal Years" (printed pages ${VT_ACFR.printedPages}, PDF pages ${VT_ACFR.pdfPages.join(" and ")}), row "Total expenditures", FY2016-FY2025, in thousands`,
-      url: VT_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of Vermont",
-    }),
-  );
   reconciliation.push(
     ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, VT.fips), CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(VT_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      ACFR_BAND,
-    ),
   );
 
   const censusChecks = reconciliation.filter((r) => r.check === "census_ratio");
@@ -296,6 +262,7 @@ async function main(): Promise<void> {
       "Payees whose names VISION records in its person form (LAST,FIRST,MIDDLE) are counted with payments to individuals, as are names that read as a person's.",
       "Grant accounts that mix recipients (Other Grants, Grants, scholarships and awards) and Agency Fund Payments are split into categories by the kind of payee read from its name: school, town, college, retirement system, state account, person or organization.",
       "The dataset also holds two rows with no quarter: one of $1,445,153,228.60 with no department, payee or account (equal to the total of the quarter ending 2024-03-31) and one of $58. Neither falls in a fiscal year, so neither is counted.",
+      "The ACFR check is unavailable: the state's Annual Comprehensive Financial Reports are published by the Department of Finance and Management on finance.vermont.gov, whose robots.txt opts Claude's agents (ClaudeBot) out of the whole site, so no state_ledger_ratio check is made.",
       "The quarterly dataset begins in the quarter ending 2009-09-30. An older dataset (46p3-uzzp, calendar 2008-2012) lists payments by payee and date but not by department or account, so it is not used.",
     ],
   };

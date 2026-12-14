@@ -1,7 +1,6 @@
 // Vermont's checkbook: coverage, category rules on reviewed cases, the independent totals, the
-// privacy rules for VISION's name forms and labels, and totals recomputed from the cached raw
-// pages (and the ACFR figures from the cached PDF) where they exist.
-import { execFileSync } from "node:child_process";
+// privacy rules for VISION's name forms and labels, the unavailable ACFR check, and totals
+// recomputed from the cached raw pages where they exist.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -14,12 +13,7 @@ import {
   vtPayeeStateType,
   vtPayeeType,
 } from "../../pipeline/checkbooks/vt/categories.ts";
-import {
-  VT_ACFR,
-  VT_ACFR_EXPENDITURES,
-  VT_PRIVACY,
-  visionPersonForm,
-} from "../../pipeline/checkbooks/vt/config.ts";
+import { VT_PRIVACY, visionPersonForm } from "../../pipeline/checkbooks/vt/config.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -66,7 +60,7 @@ describe("Vermont", () => {
     expect(byYear.get(2026)).toBe(8_163_013_503);
   });
 
-  it("compares FY2012-FY2024 with Census and FY2016-FY2025 with the ACFR, all explained", () => {
+  it("compares FY2012-FY2024 with Census, all explained, and records the ACFR check as unavailable", () => {
     const census = vt.reconciliation.filter((r) => r.check === "census_ratio");
     expect(census.map((r) => r.fiscalYear)).toEqual([...Array(13).keys()].map((i) => 2012 + i));
     for (const r of census) {
@@ -74,13 +68,11 @@ describe("Vermont", () => {
       expect(r.ratio).toBeGreaterThan(0.65);
       expect(r.ratio).toBeLessThan(0.85);
     }
-    const acfr = vt.reconciliation.filter((r) => r.check === "state_ledger_ratio");
-    expect(acfr.map((r) => r.fiscalYear)).toEqual([...Array(10).keys()].map((i) => 2016 + i));
-    for (const r of acfr) {
-      expect(r.status).toBe("explained");
-      expect(r.ratio).toBeGreaterThan(0.7);
-      expect(r.ratio).toBeLessThan(0.95);
-    }
+    // The ACFRs are on finance.vermont.gov, whose robots.txt opts Claude's agents out.
+    expect(vt.reconciliation.some((r) => r.check === "state_ledger_ratio")).toBe(false);
+    const note = vt.notes.find((n) => n.startsWith("The ACFR check is unavailable"));
+    expect(note).toContain("robots.txt");
+    expect(JSON.stringify(vt)).not.toContain("https://finance.vermont.gov");
   });
 
   it("shows disbursing accounts as not itemized and withholds people every year", () => {
@@ -182,45 +174,6 @@ describe("Vermont", () => {
       }
     },
     120_000,
-  );
-
-  const pdf = join(ROOT, VT_ACFR.path);
-  const hasPdftotext = (() => {
-    try {
-      execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-      return true;
-    } catch {
-      return false;
-    }
-  })();
-  it.skipIf(!existsSync(pdf) || !hasPdftotext)(
-    "reads the ACFR's ten-year governmental funds expenditures from the cached PDF",
-    () => {
-      const values: number[] = [];
-      for (const page of VT_ACFR.pdfPages) {
-        const text = execFileSync(
-          "pdftotext",
-          ["-f", String(page), "-l", String(page), "-layout", pdf, "-"],
-          { encoding: "utf8" },
-        );
-        // The first page carries the labels; the second continues the same rows without them.
-        // On both, the rows whose five figures are all above 5,000,000 (thousand) are "Total
-        // revenues" and then "Total expenditures".
-        const figures = (l: string) =>
-          [...l.matchAll(/\d{1,3}(?:,\d{3}){2}/g)].map((m) => Number(m[0].replace(/,/g, "")));
-        const totals = text
-          .split("\n")
-          .filter((l) => figures(l).length === 5 && figures(l).every((v) => v > 5_000_000));
-        expect(totals, `PDF page ${page}`).toHaveLength(2);
-        if (page === VT_ACFR.pdfPages[0]) expect(totals[1]).toMatch(/Total expenditures/);
-        values.push(...figures(totals[1]!));
-      }
-      // Pages run 2025-2021, then 2020-2016.
-      const expected = Object.entries(VT_ACFR_EXPENDITURES)
-        .sort((a, b) => Number(b[0]) - Number(a[0]))
-        .map(([, v]) => v);
-      expect(values).toEqual(expected);
-    },
   );
 });
 
