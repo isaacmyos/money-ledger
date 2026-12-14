@@ -20,6 +20,7 @@ Any text a reader sees (notes, license and source descriptions, labels) writes d
 Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Never disable or weaken TLS verification. One exception is allowed: if a server leaves out its intermediate certificate, you may add that exact intermediate, downloaded from the issuing CA's official repository (the AIA URL in the server certificate), with verification still on and the chain ending at a root already in the system store, via CURL_CA_BUNDLE as Connecticut does. Never trust a self-signed or unknown root. If a source can't be fetched that way, record it as blocked.
 
 ## Check robots.txt first
+Read every group that applies to us: `*`, EveryTaxDollarBot, AND any group naming Claude's agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai). Our fetches are Claude-driven, so a Disallow in a Claude-named group binds us too.
 Before any download, fetch the host's robots.txt. If it disallows the paths you need for all agents or for ours, stop, record the place as blocked in your report, and don't use Chrome to get around it. Same if the only route is a one-search-at-a-time export, a login, or a backend the safety system denies.
 
 If a host answers the workspace with a bot block (a CloudFront, Akamai or Cloudflare 403), treat the source as blocked: don't switch to Chrome to get the same pages. Record it and move on.
