@@ -1,0 +1,1341 @@
+{
+  "worker": "checkbooks-dc",
+  "entries": [
+    {
+      "url": "https://cfo.dc.gov/sites/default/files/dc/sites/ocfo/page_content/attachments/FY%202025%20ACFR%20021826_ADA%20Compliant_Financial%20Trends.pdf",
+      "label": "DC FY2025 ACFR, Financial Trends section",
+      "path": "data/raw/checkbooks/11/acfr/fy2025-acfr-financial-trends.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "f1e2e0b7e9ca7184bc05f7244fe60ee75b9a2ab1c0a66c2cbac4959c0c8be26f",
+      "bytes": 387557
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17?f=json",
+      "label": "DC PASS Payments table description",
+      "path": "data/raw/checkbooks/11/layer-info.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d4b3591a226070fb268798dde97b31db09562e30999cdb251ee65cf5f7961f35",
+      "bytes": 4232
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&groupByFieldsForStatistics=FISCALYEAR,TRANSACTION_CODE&orderByFields=FISCALYEAR,TRANSACTION_CODE&f=json",
+      "label": "DC PASS payments by year and code",
+      "path": "data/raw/checkbooks/11/table-by-year-and-code.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3b3480ea0232001d9e3e710906647dff0643cd1365f09619533a2bd8235f3fd0",
+      "bytes": 4698
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2017 table total",
+      "path": "data/raw/checkbooks/11/fy2017/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1b8248c0bd74c9bbcecbc860e7ca897ed6c4b2775537105202729d26ad2cfda8",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2017 by payment date",
+      "path": "data/raw/checkbooks/11/fy2017/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7e25ce54e46c5bd20e7122b73702e6027c65a2bc3c518bb30865a90968f6070f",
+      "bytes": 21343
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 1",
+      "path": "data/raw/checkbooks/11/fy2017/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "541fa09d125a8ea29580cd9a98088294c3c880024f17e5d5ec0a7dc694b0e94b",
+      "bytes": 211233
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'AMERICAN%20UNIVERSITY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 2",
+      "path": "data/raw/checkbooks/11/fy2017/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1b75d355b080835871530407b21d22ebbc62b58a6ef7888945a5cce6bdff04bf",
+      "bytes": 207519
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'BALLER%20HERBST%20LAW%20GROUP%2C%20PC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 3",
+      "path": "data/raw/checkbooks/11/fy2017/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "eb309320996ca3c5457a17df3d16ed9d10471d81318c6801cd3392435f6f7896",
+      "bytes": 210341
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'CAPITAL%20DIGESTIVE%20CARE%2C%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 4",
+      "path": "data/raw/checkbooks/11/fy2017/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "77fc11d82bbe53bd24e7847a684973eb841f00e952bfd7e399b3d709a0778813",
+      "bytes": 209630
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'CITY%20OF%20NORTH%20PORT%20POLICE%20DEPT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 5",
+      "path": "data/raw/checkbooks/11/fy2017/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2653273b870f92fd79091a08812263ffe2934bd7ff6e7471a8727355f7dbbaec",
+      "bytes": 212263
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'DANIEL%20MURPHY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 6",
+      "path": "data/raw/checkbooks/11/fy2017/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3bfb4e3100aa0db2e73595d1589deef6f80215dfd3313aec2222fdbbd33dda05",
+      "bytes": 208539
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'DISTRICT%20SUPPLY%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 7",
+      "path": "data/raw/checkbooks/11/fy2017/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "af4a9be3b61ce4eac85ea2c34b4d5e3b48e448fca6ae0167141c72cecf78e7e5",
+      "bytes": 207908
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'ERTUGRUL%20ERTUC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 8",
+      "path": "data/raw/checkbooks/11/fy2017/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7727008bf1f38c898d5e158f7b44ffbd69c055fda14380e49111a9e468d17cb8",
+      "bytes": 211041
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'GEORGIA%20AVE%20FAM%20SUPP%20COLLABOR'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 9",
+      "path": "data/raw/checkbooks/11/fy2017/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1451498b550a1cd5c7dd439ffeaad36b25704d39b4fd889d7028bb6aeed6722e",
+      "bytes": 211060
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'HR%26A%20ADVISORS%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 10",
+      "path": "data/raw/checkbooks/11/fy2017/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "38aecdefdb053f7982017a41d23cc67602bcc989e3083a0a90ec854af904bbaa",
+      "bytes": 208429
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'JEROME%20S%20PAIGE%20%26%20ASSOCIATES'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 11",
+      "path": "data/raw/checkbooks/11/fy2017/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "848af99441da4a300858907f5d4a9acf81e692eed6e8b84d133d52adb86cae75",
+      "bytes": 203558
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'KENNETH%20TILLMAN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 12",
+      "path": "data/raw/checkbooks/11/fy2017/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ad8847124086a1daed553523fa4c2ee07463ea7bb6412786a413114248c3eb0d",
+      "bytes": 206960
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'LINE%20FLORE%20SOH%20KOUDOU%20KENGNE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 13",
+      "path": "data/raw/checkbooks/11/fy2017/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7f991661426953edbd04cc997a7ce0c2735a18a624c8edc952a15df7a272f2c5",
+      "bytes": 207258
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'MAZI%20A%20MUTAFA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 14",
+      "path": "data/raw/checkbooks/11/fy2017/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2660f01b1230bdef1303bbe2c1a97a4d9106c9d517ca1599896945286f963ad7",
+      "bytes": 211347
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'MORGAN''S%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 15",
+      "path": "data/raw/checkbooks/11/fy2017/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "252b5b91651d0f10c51f18220c065559701f9668848836db3704dbad4433d739",
+      "bytes": 210773
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'NOUSHIN%20FARSHAD'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 16",
+      "path": "data/raw/checkbooks/11/fy2017/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e5ead6a51938116df4dd590f74c75537a6180f7acc1b9d614ffa27e60c5c240b",
+      "bytes": 209552
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'PRESIDENT%20AND%20FELLOWS%20OF%20HARVA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 17",
+      "path": "data/raw/checkbooks/11/fy2017/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6d47b398102dc64886133cdee6fd4e4a050d516450b8fc1f5ac857fe543ba183",
+      "bytes": 209305
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'ROCKET%20SOFTWARE%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 18",
+      "path": "data/raw/checkbooks/11/fy2017/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "820b5d76c741a1c2b3539f255429a28d4ff0c3e064078a64cee71024584dd2a0",
+      "bytes": 204650
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'SHIRLEY%20FARROW'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 19",
+      "path": "data/raw/checkbooks/11/fy2017/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "59eae6f8a1817a4dcdce43d64e3d57ee4eb474d9282d036507d1ad853c0e8537",
+      "bytes": 210466
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'TAL%20SADAN%20ELITZUR'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 20",
+      "path": "data/raw/checkbooks/11/fy2017/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ab3a2137de3c012e76780f10e078a26abae5b7f5408884eee322d025c3c52ecc",
+      "bytes": 209344
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'TONIA%20M.%20HARRIS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 21",
+      "path": "data/raw/checkbooks/11/fy2017/payees-021.json",
+      "retrieved": "2026-12-14",
+      "sha256": "65468b65ff7e9f6c61d8548c8e697eb928aa0bdb8f3a475e3f34d93619669418",
+      "bytes": 211599
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2017'%20AND%20SUPPLIERNAME%20%3E%3D%20'VOYA%20FBO%3A%20EMAD%20BADWE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2017 payees 22",
+      "path": "data/raw/checkbooks/11/fy2017/payees-022.json",
+      "retrieved": "2026-12-14",
+      "sha256": "24931d056be8e3dae12224f6da9dc0854bafa7ed2f240d83a1bd389ee14acdba",
+      "bytes": 201510
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2018 table total",
+      "path": "data/raw/checkbooks/11/fy2018/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b12f735b382a890d8a076168fdf05dcf0652cac92acb688e9b225b4eeae2271f",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2018 by payment date",
+      "path": "data/raw/checkbooks/11/fy2018/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8558041109a3c1013a1ff964cfe1ed6cd9aab0b148e249a4249a604635ac1393",
+      "bytes": 21630
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 1",
+      "path": "data/raw/checkbooks/11/fy2018/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b953dd6c2103120e0a0ed1ba2bc128949f853b846cd59789eb68b6a301ab815d",
+      "bytes": 211659
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'AMERICAN%20PUBLIC%20HUMAN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 2",
+      "path": "data/raw/checkbooks/11/fy2018/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "fe118f8458ede81eed1a7e983705a67e9a43571f129136d6b00dbab4c0496dd1",
+      "bytes": 208046
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'BARBARA%20CHAMBERS%20CHILDREN%20CTR'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 3",
+      "path": "data/raw/checkbooks/11/fy2018/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "268cfaf7633f59254b9f5867849f3a392711524023774ec3f003bae31bd8dfac",
+      "bytes": 211038
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'CAPITAL%20OFFICE%20SYSTEMS%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 4",
+      "path": "data/raw/checkbooks/11/fy2018/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c1775b5392c0068650be216a8c5e19d77972ed988e6207f54843250d4834b868",
+      "bytes": 210590
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'CITY%20BLOSSOMS%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 5",
+      "path": "data/raw/checkbooks/11/fy2018/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a92b4f17d49c40cd802703905103db3053a394d42533a1fb9ee450ebf7215b34",
+      "bytes": 213201
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'DANIEL%20FERRANTI'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 6",
+      "path": "data/raw/checkbooks/11/fy2018/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0c9eafb8e0eb0fd18c76bf484b3432da6e2083b59c2466980a8425a027cb3963",
+      "bytes": 209762
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'DIVINE%20CONNECT%20CARE%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 7",
+      "path": "data/raw/checkbooks/11/fy2018/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "93e5ecfb5831591357193d5c8163861c92796fc93de4d3667a9818547194de91",
+      "bytes": 209089
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'ERIKA%20BRANDNER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 8",
+      "path": "data/raw/checkbooks/11/fy2018/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "921c030fedd1e4d68acef276be0424164e6ded2769e70481a7ded7607961316b",
+      "bytes": 211268
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'GEORGETOWN%20UNIVERSITY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 9",
+      "path": "data/raw/checkbooks/11/fy2018/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "04d74c1205f4c83ca126c4b908e239bc06772f7fef083631f340e8c53db4ceab",
+      "bytes": 212378
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'HUMANE%20RESTRAINT%20CO.%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 10",
+      "path": "data/raw/checkbooks/11/fy2018/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f81df2837126b49c265fa871cafd27544f1159a2d5cf771cdbe17dcb9ca74802",
+      "bytes": 209039
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'JESSICA%20ROGERS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 11",
+      "path": "data/raw/checkbooks/11/fy2018/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c9ad174599ccf8faa1f99ed4f0177ffa85a517a9d2b7e5c15f468d7a32d41b7f",
+      "bytes": 204182
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'KEVIN%20HO'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 12",
+      "path": "data/raw/checkbooks/11/fy2018/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "784070564f1349208deb51637a5afcd674af44509368999acaf99451fca61aee",
+      "bytes": 207852
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'LINDA%20WINSTON'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 13",
+      "path": "data/raw/checkbooks/11/fy2018/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "70fcb2b09e661e8050ae5b422884b6cc7c0536b4869d47578e7211e6c9463dcd",
+      "bytes": 206987
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'MAYRA%20LOPEZ'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 14",
+      "path": "data/raw/checkbooks/11/fy2018/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ede230378026e44a9577fa2179fffdcab16ce32b8d9d08dab6f66b360a377555",
+      "bytes": 211844
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'MOREHOUSE%20COLLEGE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 15",
+      "path": "data/raw/checkbooks/11/fy2018/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d5cec1bf0eaf7ea3c027d2b28e106744f65f2de1561dd1d6ce0ff5b2a7b0e27c",
+      "bytes": 211340
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'NORTH%20CAROLINA%20VITAL%20RCRDS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 16",
+      "path": "data/raw/checkbooks/11/fy2018/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ceaad2a2b513e6589d76b38a83878a1a903d7e01882aeeb92998f9dd29e44648",
+      "bytes": 210651
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'PREMIER%20OFFICE%20%26%20MEDICAL%20SUPPL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 17",
+      "path": "data/raw/checkbooks/11/fy2018/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b7aad2e0b89778ebcaae21d1c22cb59f3b7ea3a5c3d37c56f122d3baa881d3be",
+      "bytes": 210943
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'ROBIN%20COFFER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 18",
+      "path": "data/raw/checkbooks/11/fy2018/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a82fab1ea3428adcb8b6089e6bde327c45891e8837c2a48fa8948b850ded0901",
+      "bytes": 206604
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'SHIRLEY%20JACKSON'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 19",
+      "path": "data/raw/checkbooks/11/fy2018/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "28bd0baa5f1a116c3f7b8c61756fc92baf64756baf3954dd41fdb2bed2263ad0",
+      "bytes": 212226
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'TAHEERAH%20EL-AMIN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 20",
+      "path": "data/raw/checkbooks/11/fy2018/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "698d5d0f76539cde01ce88eda13fc1cd683dd3c6d82b6937657247f16d74cc40",
+      "bytes": 210684
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'TONI%20SAWYERS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 21",
+      "path": "data/raw/checkbooks/11/fy2018/payees-021.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f87b378c16cb97438a5fc301dae540d1162bc03b34a31382fe5daece572f8c14",
+      "bytes": 213255
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'VINCENT%20E%20SMITH'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 22",
+      "path": "data/raw/checkbooks/11/fy2018/payees-022.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f585b5767bd578d6bfd4b83111a5a6352b5fbc3b4bf1de60b7ec5ea6a046d5a6",
+      "bytes": 213023
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2018'%20AND%20SUPPLIERNAME%20%3E%3D%20'YVETTE%20SHERMAN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2018 payees 23",
+      "path": "data/raw/checkbooks/11/fy2018/payees-023.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a732e2a7af1a553e4ba7bc436d77bf2de9b3bf642a700dc54c4ba1d68795f95e",
+      "bytes": 18677
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2019 table total",
+      "path": "data/raw/checkbooks/11/fy2019/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c54e77d60e6d1df29cbe09dc834b5c6f8480d4b1ff9d53855af247b54a8e78ec",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2019 by payment date",
+      "path": "data/raw/checkbooks/11/fy2019/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "02f5886fa04f4bb610fefbe7caa97d6a816d6ad7165f0b715407a1f93281ccf7",
+      "bytes": 21409
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 1",
+      "path": "data/raw/checkbooks/11/fy2019/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a6201920316208802e2f4abea166f496b294e677ea33f7005dcd0292a62d22ef",
+      "bytes": 211845
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'AMERICAN%20EXPRESS%20COMPANY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 2",
+      "path": "data/raw/checkbooks/11/fy2019/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "354a81ec3c758a7f639c3a676e3550a6f6b8da8fa219368ff2bd11e34f6f6016",
+      "bytes": 208544
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'AZTECA%20SYSTEMS%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 3",
+      "path": "data/raw/checkbooks/11/fy2019/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ef0a96c7d84152a583b12008b339195ab8a45068e8c2a3629c68caceff958556",
+      "bytes": 208813
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'CANDICE%20GAYL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 4",
+      "path": "data/raw/checkbooks/11/fy2019/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "94d2b84ca81e3f492c1137569bc424ed827c713626d9e0f03c390ca6a8665e56",
+      "bytes": 211029
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'CHRISTIAN%20WESTERMANN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 5",
+      "path": "data/raw/checkbooks/11/fy2019/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e77148db13fd5ba36879a0d7dbb83b0c685d6f65d3b5178f64832f104e125762",
+      "bytes": 212798
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'CYNTHIA%20BENNETT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 6",
+      "path": "data/raw/checkbooks/11/fy2019/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "717f9d8e1239cc433541a09fc9021828861285c7c76963949d915d024b4ec65d",
+      "bytes": 208030
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'DIGI%20DOCS%20INC%2FDOCUMENT%20MGERS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 7",
+      "path": "data/raw/checkbooks/11/fy2019/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8bde13690ff94f0d716e05a464b7a3ca91912f2992584531d6132a2c7b78c001",
+      "bytes": 209996
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'ENTERCOM%20COMMUNICATIONS%20C'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 8",
+      "path": "data/raw/checkbooks/11/fy2019/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f449d2281e4424160ef0b7c725e27ffed533c19525da152f0aafd8fa3b045bf7",
+      "bytes": 209932
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'GENERAL%20SERVICE%20ADMINISTRATION'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 9",
+      "path": "data/raw/checkbooks/11/fy2019/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "58c7fc195b5bf12abac08b967c8c6209d2cb4b8d8bb802049c1f96894ec83f96",
+      "bytes": 211819
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'HOMES%20FOR%20HOPE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 10",
+      "path": "data/raw/checkbooks/11/fy2019/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e8275407fed94dcf9480d1392069a4eed1d4f4732e2aad520f31cc2caa4a3a02",
+      "bytes": 209908
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'JC%20CHARTERS%20AND%20TOURS%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 11",
+      "path": "data/raw/checkbooks/11/fy2019/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3235405cbd142db3d2320fd4b1913009a0c0648fb17fbb3d2036eedbacb5fcc9",
+      "bytes": 205123
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'KATHERINE%20DEIERLEIN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 12",
+      "path": "data/raw/checkbooks/11/fy2019/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "659d680f912b57d688fa2ba2924c8eaf306f7a37a159e717c97133c2a3a66cdc",
+      "bytes": 207345
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'LEILA%20TAAFFE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 13",
+      "path": "data/raw/checkbooks/11/fy2019/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "88557b675ca6ba6f3e5b0e7a92a842632e0ee27b5b2cd66584286eaa6ea4541d",
+      "bytes": 205376
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'MARY%20E%20WHISNANT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 14",
+      "path": "data/raw/checkbooks/11/fy2019/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2246a520b2af36941a681c4c9ec0ebb2622cbd35e1177569d77674e1b7f488a3",
+      "bytes": 210890
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'MIDWEST%20TAPE%20%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 15",
+      "path": "data/raw/checkbooks/11/fy2019/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "afa093a9252ff13ede2ac3a5042e0ed89a7659217dd63e8ee5ec28d58e13c3f9",
+      "bytes": 211355
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'NEAN%20CONSULTING%2C%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 16",
+      "path": "data/raw/checkbooks/11/fy2019/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "789bd6ffcac70a7f8d364e71df5bdfe0478ddeb03460acf706e3523def0f7e78",
+      "bytes": 209563
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'PENNSYLVANIA%20MANUFACTURER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 17",
+      "path": "data/raw/checkbooks/11/fy2019/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "26f3d58760edd711875e24ff651f0a9880c49f35e33da881d739a759cb11a046",
+      "bytes": 212686
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'REDESIGN%2C%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 18",
+      "path": "data/raw/checkbooks/11/fy2019/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6bb4b65384c6a134848c796e90a6a0b47dd218154e2fa58195ea82719f1d0ca5",
+      "bytes": 207425
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'SCHOOL%20FOR%20FRIENDS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 19",
+      "path": "data/raw/checkbooks/11/fy2019/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "964a31319afb12685d6d8e2e76ce7069ce292e4a520dc3b3da8f034eef5c2b83",
+      "bytes": 210398
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'STATE%20FARM%20MUTUAL%20AUTO%20INS.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 20",
+      "path": "data/raw/checkbooks/11/fy2019/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "72868d0a68e43b4537fd2831b59f05c6efeb599a84e352d4934ef301ba692e38",
+      "bytes": 210261
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'THE%20HAMILTON%20GROUP'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 21",
+      "path": "data/raw/checkbooks/11/fy2019/payees-021.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8c54822fa9272b9b02f2177f4061269cc2fd605496e073d9a47ffd0f8522bc8f",
+      "bytes": 211330
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'UNIV.OF%20N.%20CAROLINA%20GREENSBORO'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 22",
+      "path": "data/raw/checkbooks/11/fy2019/payees-022.json",
+      "retrieved": "2026-12-14",
+      "sha256": "733f30a8b55d35ac3b0eb0a2f64a87f3edd1518c2d789f9082728c9a4e358811",
+      "bytes": 214170
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2019'%20AND%20SUPPLIERNAME%20%3E%3D%20'WILIMINGTON%20MEDICAL%20SUPPL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2019 payees 23",
+      "path": "data/raw/checkbooks/11/fy2019/payees-023.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2d14b97f337cec2b7942a9a0b3dd570f699dc8ec00e175d9e71d8661e53379df",
+      "bytes": 97910
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2020 table total",
+      "path": "data/raw/checkbooks/11/fy2020/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c5cdd7f6787fc4a836be1241ddfb29756310c4c619bc74b73010d64d96258c23",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2020 by payment date",
+      "path": "data/raw/checkbooks/11/fy2020/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "aef2a929a66dba7d644a8769d469c865663da00e87def796fda2d258fa281c5d",
+      "bytes": 21743
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 1",
+      "path": "data/raw/checkbooks/11/fy2020/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f27c7f7a74872f51d54496cfbfd735866c5b7848234e091c8216efbfc8a106da",
+      "bytes": 214255
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'ANC-1B'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 2",
+      "path": "data/raw/checkbooks/11/fy2020/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "411f15ba00355de912d1ab11985a1bf9b8cc57d8015e4d5ac781edaa752ab28d",
+      "bytes": 210910
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'BIO-MED%20APPS%20OF%20ANACOSTIA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 3",
+      "path": "data/raw/checkbooks/11/fy2020/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3edee0a7c89e20d167e86699d593cb82248d1f5983588410aea63091386c1fc5",
+      "bytes": 212741
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'CDW%20LLC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 4",
+      "path": "data/raw/checkbooks/11/fy2020/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d52f00fc87737df361e8a4faf1be0d993b997334b58eb5e6f7f0b188202e994e",
+      "bytes": 213377
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'COOLIDGE%20HIGH%20SCHOOL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 5",
+      "path": "data/raw/checkbooks/11/fy2020/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "30a9318fde4553eb78e7c333bc10807f9152e4ab55de8cd90fee73d64a4a6f12",
+      "bytes": 211851
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'DEVON%20LEARY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 6",
+      "path": "data/raw/checkbooks/11/fy2020/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d40a9c7233e1d8320e3c1adc979896c76840b9c20e1b7927fb51ffb928069027",
+      "bytes": 211770
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'ERODRIQUEZ%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 7",
+      "path": "data/raw/checkbooks/11/fy2020/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6840bdfecf0751cc7446adb534e3af4c01571ecd412bcc535e801fd705507107",
+      "bytes": 212629
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'GILLIAN%20GLADSTONE-TERAN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 8",
+      "path": "data/raw/checkbooks/11/fy2020/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "00c0bfd0af6de488f6dace0c403f6ddaedb38bcbd56fef1adee880a6eeae0826",
+      "bytes": 212948
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'IN-HOME%20MEDICAL%20SUPPLIES'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 9",
+      "path": "data/raw/checkbooks/11/fy2020/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "bc588f9775f993e87cfe41ba793464de30e5b8aa2f3cc883913d9c2a9392fed5",
+      "bytes": 209829
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'JOSEPH%20R.%20ROBINSON'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 10",
+      "path": "data/raw/checkbooks/11/fy2020/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f3fefcc3a3365190a2b940555f3a5620b90572ce8fa14173a6e358bd79d13753",
+      "bytes": 209306
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'LAW%20OFFICE%20OF%20GREGORY%20S%20SMITH'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 11",
+      "path": "data/raw/checkbooks/11/fy2020/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3e74a8d751eb5bcd31b32f7d194c35e6247eb079e5921c6ccee65361389fefa2",
+      "bytes": 211003
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'MATRIX%20CORP'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 12",
+      "path": "data/raw/checkbooks/11/fy2020/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "54e60a9a9947d3a7c582a948039d796d88cb5893b6d6212d940765ddb997b420",
+      "bytes": 212497
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'MORGAN''S%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 13",
+      "path": "data/raw/checkbooks/11/fy2020/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0619abc21ec733ed13b016a5c25a0eb91aad026e0be42c449468469ec8662c9a",
+      "bytes": 212844
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'OLD%20DOMINION%20BRUSH%20COMPANY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 14",
+      "path": "data/raw/checkbooks/11/fy2020/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0e8cade8b9627584bfb216320de3bafb9da99a0b2346f2310f054dd9ae1933c7",
+      "bytes": 212653
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'PSYCHOLOGICAL%20ASSESMENT%20SOLUTI'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 15",
+      "path": "data/raw/checkbooks/11/fy2020/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7983c65f45a39939acd05a15ab59db3e0c26f8a4c2e34ec778826afeb96a476b",
+      "bytes": 210527
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'SALT%20AND%20PEPPER%20GRILL%20INDIAN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 16",
+      "path": "data/raw/checkbooks/11/fy2020/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a2a957368bcfda3fcc89a2d0a25ab306add4b71c0dcf625fc63d9ec033c7f2a3",
+      "bytes": 212136
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'STARPOWER%20COMMUNICATIONS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 17",
+      "path": "data/raw/checkbooks/11/fy2020/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f75a81d70ef499d9acf44fafc065811d6c2c422a8eb48279809f26564512c55f",
+      "bytes": 212702
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'THE%20SWALIGA%20FOUNDATION'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 18",
+      "path": "data/raw/checkbooks/11/fy2020/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f8c666d2d509aa7d040695d0d3c5020f0e3699cfba943fb0e81399baf2217106",
+      "bytes": 212917
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'VALERIE%20ALI'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 19",
+      "path": "data/raw/checkbooks/11/fy2020/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8e9dc876b6194b80578b364fa1a18a8faf9aeb24cc49d6ace8347e756ce488ab",
+      "bytes": 213158
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2020'%20AND%20SUPPLIERNAME%20%3E%3D%20'YETUNDE%20REEVES'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2020 payees 20",
+      "path": "data/raw/checkbooks/11/fy2020/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4b489492324bb7680053e511af115ddedbf467cdc32a1750e421622358a8e0b8",
+      "bytes": 31557
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2021 table total",
+      "path": "data/raw/checkbooks/11/fy2021/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "36d8147fde46b71773aca5924fbc48309487bd4e9979c43719ccada6b465a6ff",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2021 by payment date",
+      "path": "data/raw/checkbooks/11/fy2021/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b2262e48c5cd1a5ed258ba7411a834192dabc53d6622ccb204888047194a57ef",
+      "bytes": 21700
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 1",
+      "path": "data/raw/checkbooks/11/fy2021/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3ef306250193832db51abab0ac9a5566a64be57c639c8e685f3d6704060bff01",
+      "bytes": 208590
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'AL''S%20TWIN%20AIR%2C%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 2",
+      "path": "data/raw/checkbooks/11/fy2021/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6e9edad494e2b2dff941c79f30b98e42030833a4d63df55e072ce460945fce09",
+      "bytes": 205467
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'ANNA%20EBIASAH'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 3",
+      "path": "data/raw/checkbooks/11/fy2021/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b411391dffe7250b7f34d714951242864654175d1dda54c4768c8a398bb8a3e2",
+      "bytes": 204840
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'BAYNE%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 4",
+      "path": "data/raw/checkbooks/11/fy2021/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0754265029d7c8eb582e1fee8830d8ae5bfd60f310487ce2cad6bd2950269e84",
+      "bytes": 204589
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'BROWN%2C%20LESLIE%20T'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 5",
+      "path": "data/raw/checkbooks/11/fy2021/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6f1da58258f09c357e9694ebbe2c4401ebccd6adee81327b86964c8e6766c112",
+      "bytes": 207630
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'CE%20SHOP%20INC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 6",
+      "path": "data/raw/checkbooks/11/fy2021/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a93f468d8ef9103dacbcc347a0ae0acb9fc2019ce4f5ce4c4b141ab251cd03ad",
+      "bytes": 205952
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'COLES%2C%20SINCERE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 7",
+      "path": "data/raw/checkbooks/11/fy2021/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "bce8d8447f6026ca8307eaa0ddd1e9a5cfd8b559f5404b3ae764b1d7b4452f94",
+      "bytes": 209284
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'DANIELLE%20BENDER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 8",
+      "path": "data/raw/checkbooks/11/fy2021/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "aaa923bf83bef5f2661f64b9b6899451d7427c8aa9da3d8a6a5528eb7bd9b08f",
+      "bytes": 205351
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'DIALOGUE%20ON%20DIVERSITY%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 9",
+      "path": "data/raw/checkbooks/11/fy2021/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "32aba17c4910d69d5ca714f9d8b644cc5e8ba4c2ea922082be267b6790f1c18c",
+      "bytes": 206841
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'EGGER%2C%20KRISTA%20JANE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 10",
+      "path": "data/raw/checkbooks/11/fy2021/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9935cd74cc4659c19d905b28b61cebea01278d13bd81bfff476097e7d5d62fb9",
+      "bytes": 205462
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'FINK%2C%20KATHERINE%20MARY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 11",
+      "path": "data/raw/checkbooks/11/fy2021/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a54cdd0a9511701ad931edc3b262cde201090d5239671219ab67f2da0d6b08b0",
+      "bytes": 207922
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'GLENN%20COUNTS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 12",
+      "path": "data/raw/checkbooks/11/fy2021/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0c3d6012697275f7f98307aa2b059a00568e2cacc9f7240801c9a0768146dc03",
+      "bytes": 206222
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'HOLLY%20BASS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 13",
+      "path": "data/raw/checkbooks/11/fy2021/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8e748fdfa0bb8806e0012944b3a27b13a463ea051f7e1e4b23fa3760a2ba4bb4",
+      "bytes": 207872
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'JAMES%20%20STURDIVANT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 14",
+      "path": "data/raw/checkbooks/11/fy2021/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6eab5c2d05eddcd1465ffad0992546bb55cf2afb3c0a95ab23c712728a79a4c4",
+      "bytes": 201644
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'JORDAN%20COLLINS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 15",
+      "path": "data/raw/checkbooks/11/fy2021/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "5237e38c4237d6c821becc469b54b264f515f8e06c23711e800ab059f2f5e4d7",
+      "bytes": 202370
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'KIA%20HARRISON'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 16",
+      "path": "data/raw/checkbooks/11/fy2021/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cf8e3a081eb474de6c3b34a19334987537cbf43821eef6754e8f6f34b54ec8bb",
+      "bytes": 203882
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'LEE%20MONTESSORI%20PCS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 17",
+      "path": "data/raw/checkbooks/11/fy2021/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0a3de6fcc7a2a796f8345a7e3af41eb1576127d6ff9605123a82bf8644fa35d3",
+      "bytes": 203876
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'MARGARET%20E.%20AKPAN%20MD%20PA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 18",
+      "path": "data/raw/checkbooks/11/fy2021/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e5e6b1e5bbcbd71077ef712f90631dad34c034c1390a48e2f99816e437732a2d",
+      "bytes": 205968
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'MELISSA%20LUX'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 19",
+      "path": "data/raw/checkbooks/11/fy2021/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "2d33b1b175725aea59191898555f82c8fc9c2680080d1381d7d34df549736d5a",
+      "bytes": 207089
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'MOSAIC%20THEATRE%20COMPANY%20OF'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 20",
+      "path": "data/raw/checkbooks/11/fy2021/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "db81f3dc44acc859b13257dce803421af7f0474ad63f5f33f698cdb01b56347a",
+      "bytes": 207435
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'NICOLE%20EDWARDS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 21",
+      "path": "data/raw/checkbooks/11/fy2021/payees-021.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a7fb159cfe5da4b2aecc0d1a776b038b6f0791da7093c403483c6cb97581c6d5",
+      "bytes": 205976
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'PCC%2FSTRIDE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 22",
+      "path": "data/raw/checkbooks/11/fy2021/payees-022.json",
+      "retrieved": "2026-12-14",
+      "sha256": "7fcd7bf62f567e74291e2bc92be44b9f1712cfa9fbe3fc63e5816a723b8868ad",
+      "bytes": 209887
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'RAASHID%20COPELAND'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 23",
+      "path": "data/raw/checkbooks/11/fy2021/payees-023.json",
+      "retrieved": "2026-12-14",
+      "sha256": "1e2377f1e4e6822e4a04fc2bc2074bae01f7524429006e71e0ba0128d271c3ab",
+      "bytes": 204595
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'RODRIGUEZ%2C%20COLETTE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 24",
+      "path": "data/raw/checkbooks/11/fy2021/payees-024.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c80fd74c74b97e12f3767b7050204f21bf30f3fd336b239b414497fdeb9529b9",
+      "bytes": 203538
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'SEON%20R%20WEEMS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 25",
+      "path": "data/raw/checkbooks/11/fy2021/payees-025.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c6b8c4279a84364badc5afc2c4d4df1019fb327fe005da6498887d810b68f5b6",
+      "bytes": 203752
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'SOUTHERN%20METHODIST%20UNIVER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 26",
+      "path": "data/raw/checkbooks/11/fy2021/payees-026.json",
+      "retrieved": "2026-12-14",
+      "sha256": "739c039f98f5ce7a83ca9a39f24699326b58bbec6234086de47af903765fb36b",
+      "bytes": 207514
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'TASHA%20HOLIDAY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 27",
+      "path": "data/raw/checkbooks/11/fy2021/payees-027.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8df6b8251325011c0697074b2eeef8e5864c05f0749554f63ab05b9b03aaac15",
+      "bytes": 207301
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'TIFFANY%20REYNOLDS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 28",
+      "path": "data/raw/checkbooks/11/fy2021/payees-028.json",
+      "retrieved": "2026-12-14",
+      "sha256": "f682ff9e43d2fcf584fd1385caa0c8add759f2e53dc2cc5ff0ba44a26fcbb453",
+      "bytes": 208107
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'US%20HELPING%20US%20PEOPLE%20INTO%20LIVI'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 29",
+      "path": "data/raw/checkbooks/11/fy2021/payees-029.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e66c7bc326a09c2635dc9b5ed59c509a45301e1da0a3c68f53c2d13660868ef6",
+      "bytes": 208155
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2021'%20AND%20SUPPLIERNAME%20%3E%3D%20'WHARF%20PHASE%201%20APARTMENTS%20REIT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2021 payees 30",
+      "path": "data/raw/checkbooks/11/fy2021/payees-030.json",
+      "retrieved": "2026-12-14",
+      "sha256": "bc0779be03b5525664084381d564d00f81bc5347abe97834e8e788d0cc262e5e",
+      "bytes": 169382
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22VOUCHERAMOUNT%22%2C%22outStatisticFieldName%22%3A%22vouchers%22%7D%5D&f=json",
+      "label": "DC PASS payments FY2022 table total",
+      "path": "data/raw/checkbooks/11/fy2022/total.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8248f8509f60f228de6f379060084c7f2596293d1a4d5aa422d602e81550d056",
+      "bytes": 405
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=PAYMENTDATE&orderByFields=PAYMENTDATE&f=json",
+      "label": "DC PASS payments FY2022 by payment date",
+      "path": "data/raw/checkbooks/11/fy2022/months.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8b1fa8a034ec676a5c14117afa010dd984f6b0f8f5abcca97d22b7dede51ab06",
+      "bytes": 21696
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 1",
+      "path": "data/raw/checkbooks/11/fy2022/payees-001.json",
+      "retrieved": "2026-12-14",
+      "sha256": "324e03fab32e18c13a869af5d043505aea8686a286cee5fbcfa1bddedfe2ae24",
+      "bytes": 208311
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'AITON%20ELEMENTARY%20SCHOOL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 2",
+      "path": "data/raw/checkbooks/11/fy2022/payees-002.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b460ecf7e06d7d0c9b6ef586d7892216073d39e1fbabde4d2fe7a3a05bf9fbd8",
+      "bytes": 205434
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'ANGEL%20LOVING%20CARE%20INC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 3",
+      "path": "data/raw/checkbooks/11/fy2022/payees-003.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6f7682d115e78cc6136155a082d2c1813477d69daaab931192dfd4fcfc50c75f",
+      "bytes": 203705
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'AVID%20SYSTEMS%2C%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 4",
+      "path": "data/raw/checkbooks/11/fy2022/payees-004.json",
+      "retrieved": "2026-12-14",
+      "sha256": "9feaa306f031f708eeb5724e9be207b3128a47d0b954363866357958aaee30eb",
+      "bytes": 205318
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'BRENDA%20RICE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 5",
+      "path": "data/raw/checkbooks/11/fy2022/payees-005.json",
+      "retrieved": "2026-12-14",
+      "sha256": "94894a58fbc3dcc69590f516b59f4701f4976abd8a0eb16ed060d0ec9c6bde22",
+      "bytes": 206533
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'CAREER%20T.E.A.M.%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 6",
+      "path": "data/raw/checkbooks/11/fy2022/payees-006.json",
+      "retrieved": "2026-12-14",
+      "sha256": "b178f9d67769f00a11208d4479158a14994e477ed2682a90ed24dbc6512e9712",
+      "bytes": 205939
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'CHRIS%20MONK'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 7",
+      "path": "data/raw/checkbooks/11/fy2022/payees-007.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0a9ed7fcae5154740f9bc66fc33b52559dc47a461a881f3f5ed368d29b1620f2",
+      "bytes": 210569
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'CRAIG%20LONDON%2034TH%20LLC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 8",
+      "path": "data/raw/checkbooks/11/fy2022/payees-008.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8ccf07287c06b46e174ffdf5c407eb53e2f081546c041579a7108b32bd621891",
+      "bytes": 202671
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'DC%20DEPT%20OF%20MENTAL%20HEALTH'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 9",
+      "path": "data/raw/checkbooks/11/fy2022/payees-009.json",
+      "retrieved": "2026-12-14",
+      "sha256": "bf46879c701812cea1151608302f0257a69e095fea901b6d12288e7165407ee1",
+      "bytes": 206402
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'DISTRICT%20REALTY%20INC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 10",
+      "path": "data/raw/checkbooks/11/fy2022/payees-010.json",
+      "retrieved": "2026-12-14",
+      "sha256": "68c37914e961074f02bc5bcdcacc2493da8765f7199ec3a05e588bec0bf9dc57",
+      "bytes": 204668
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'ELEUTERIO%20PINEDA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 11",
+      "path": "data/raw/checkbooks/11/fy2022/payees-011.json",
+      "retrieved": "2026-12-14",
+      "sha256": "0ad7456bd6df0bf0ae8c5d06fdccbf98769f46a854c35d5bf3e6197c5745b7aa",
+      "bytes": 205286
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'FFF%20ENTERPRISES%2C%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 12",
+      "path": "data/raw/checkbooks/11/fy2022/payees-012.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cce2bc877113695dc124d07510b184298f621cb0a1b474d334915dd073fbd62a",
+      "bytes": 208386
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'GIRMACHEW%20HABTEMICHAEL'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 13",
+      "path": "data/raw/checkbooks/11/fy2022/payees-013.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c6d50837ebbb190576c7127d7b492a9936c205e3c5ed7b85b3c5e11f1b97aee1",
+      "bytes": 207534
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'HOPE%20SAPAULA'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 14",
+      "path": "data/raw/checkbooks/11/fy2022/payees-014.json",
+      "retrieved": "2026-12-14",
+      "sha256": "98e8cfb56a3d7b90c006db27a614e8f6576efdca5d9eec224628e2b99575bd30",
+      "bytes": 206801
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'JAMAL%20BAILEY'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 15",
+      "path": "data/raw/checkbooks/11/fy2022/payees-015.json",
+      "retrieved": "2026-12-14",
+      "sha256": "4c1641c533e48c7a1ffd0cff302c0d685c0bb10b1bbd75702ffeaa8cb2942ba3",
+      "bytes": 200589
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'JOHN%20TUCKER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 16",
+      "path": "data/raw/checkbooks/11/fy2022/payees-016.json",
+      "retrieved": "2026-12-14",
+      "sha256": "df0670807d3e570672ddedb617cda22e270a153dce7bbca71778a00a9ff5f1fd",
+      "bytes": 200759
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'KAYVONA%20ROGERS'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 17",
+      "path": "data/raw/checkbooks/11/fy2022/payees-017.json",
+      "retrieved": "2026-12-14",
+      "sha256": "ea21a148c91adb4042e49ddebb493df858e93a5699e08f464aa694e79c350411",
+      "bytes": 201657
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'LAKEITHIA%20CONTEE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 18",
+      "path": "data/raw/checkbooks/11/fy2022/payees-018.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c478d095e107eb12465d287bef82fe703a626d508c7b6b4ecf27d825abbbccea",
+      "bytes": 203862
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'LISA%20MARIE%20GOMES'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 19",
+      "path": "data/raw/checkbooks/11/fy2022/payees-019.json",
+      "retrieved": "2026-12-14",
+      "sha256": "6b7f0b96fd431659652d283069e90057b69ec528ad40ae4b2a2db7a7ee525462",
+      "bytes": 201988
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'MARQUITA%20WHITING'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 20",
+      "path": "data/raw/checkbooks/11/fy2022/payees-020.json",
+      "retrieved": "2026-12-14",
+      "sha256": "306861460b069371a95b686eace7315dffdee53e381f8b664e9320553ed3e1fa",
+      "bytes": 209743
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'McIntyre%2C%20Jacquana'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 22",
+      "path": "data/raw/checkbooks/11/fy2022/payees-022.json",
+      "retrieved": "2026-12-14",
+      "sha256": "42321d7d5ad21e4648e1b1dff2b89ce8e3fd94bfb83dc47292cce6dd65ea3ce1",
+      "bytes": 207273
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'MICHAEL%20BAKER%20JR.%20INC.'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 21",
+      "path": "data/raw/checkbooks/11/fy2022/payees-021.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d2bf13afad9d0be9bbba29ba33969e9538d38f7b4c1aa9739ff62c9e5cea542a",
+      "bytes": 205618
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'NORTHERN%20VIRGINIA%20COMM.COLLEGE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 23",
+      "path": "data/raw/checkbooks/11/fy2022/payees-023.json",
+      "retrieved": "2026-12-14",
+      "sha256": "380f610a23238a6f3f0a7522c3e210a4df74c16ae1763c43e2b0595c0dfd7aa7",
+      "bytes": 205670
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'PETER%20RIESEN'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 24",
+      "path": "data/raw/checkbooks/11/fy2022/payees-024.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8b45c3c6159ce1de4dfacd3c523c487297d48ee91b3f955aa0865e9180a6d5f4",
+      "bytes": 209045
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'RANDOLPH%20TOWERS%20COOPERATIVE'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 25",
+      "path": "data/raw/checkbooks/11/fy2022/payees-025.json",
+      "retrieved": "2026-12-14",
+      "sha256": "3a422f69a385e08dbec5e3d71644671d64916fa758b3321e24124b57658ad409",
+      "bytes": 204623
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'RONALD%20SMITH'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 26",
+      "path": "data/raw/checkbooks/11/fy2022/payees-026.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c2cf135bf7a1c9a68d6ee418efa2c8feeb5ef258c23d2ad7629a887c9c32256a",
+      "bytes": 203876
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'SERETHA%20HUNTER'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 27",
+      "path": "data/raw/checkbooks/11/fy2022/payees-027.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c01ec7a7011a10fdc674daeac370c9de55176dc01bb634216a756f4f489077f6",
+      "bytes": 203542
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'SOME%20INC.%2FSO%20OTHERS%20MIGHT%20EAT'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 28",
+      "path": "data/raw/checkbooks/11/fy2022/payees-028.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a146a1daea7e93c59d1579b7fba880695bc323660560aec70766aefd9256c278",
+      "bytes": 206938
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'TADESSE%20B%20ASHENAFI'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 29",
+      "path": "data/raw/checkbooks/11/fy2022/payees-029.json",
+      "retrieved": "2026-12-14",
+      "sha256": "c4fcf4150c421475658f0be8d921e084f9135b970ac77d116e973d458888200b",
+      "bytes": 206062
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'THE%20PROMPTCARE%20COMPANIES'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 30",
+      "path": "data/raw/checkbooks/11/fy2022/payees-030.json",
+      "retrieved": "2026-12-14",
+      "sha256": "cb3daee5caf315e67ebf7a370fbe4a7f5804a544c1f00150de6822b6f3ad2956",
+      "bytes": 204743
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'TSEGAHIWOT%20%20BERHANU'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 31",
+      "path": "data/raw/checkbooks/11/fy2022/payees-031.json",
+      "retrieved": "2026-12-14",
+      "sha256": "d1780ebab0b596b47676b0ab79f179b761e011815517cf50598b54043e8fc565",
+      "bytes": 207665
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'VOICECAST%20SYSTEMS%2C%20INC'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 32",
+      "path": "data/raw/checkbooks/11/fy2022/payees-032.json",
+      "retrieved": "2026-12-14",
+      "sha256": "a58d576763a675b9dbf7b1989733d36197366766eb19fc035974dea39d26210f",
+      "bytes": 208931
+    },
+    {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Government_Operations/MapServer/17/query?where=FISCALYEAR%3D'2022'%20AND%20SUPPLIERNAME%20%3E%3D%20'Wright%2C%20Minturn'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22PAYMENTAMOUNT%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&groupByFieldsForStatistics=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&orderByFields=SUPPLIERNAME,AGENCYCODE,AGENCY_NAME,TRANSACTION_CODE,PAYMENTTYPE&f=json",
+      "label": "DC PASS payments FY2022 payees 33",
+      "path": "data/raw/checkbooks/11/fy2022/payees-033.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e384ff5fc7c725a99d59034950c98fd712a69b67366e842cba554b329db87e59",
+      "bytes": 96383
+    },
+    {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/3ab69ad2cbf049b1851f14cb2fcdd440?f=json",
+      "label": "DC Payments from PASS item metadata",
+      "path": "data/raw/checkbooks/11/item-metadata.json",
+      "retrieved": "2026-12-14",
+      "sha256": "577ea2364ef8d079d45d933b0f5922c09d24aa288c3a4b80b03c4e8422989e6a",
+      "bytes": 2968
+    }
+  ]
+}
