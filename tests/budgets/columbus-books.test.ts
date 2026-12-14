@@ -203,6 +203,14 @@ describe("Columbus readers", () => {
     expect(t.lines.map((l) => l.amount)).toEqual([981425000, 93065000]);
     expect(t.total.amount).toBe(1074490000);
     expect(t.lines[0]?.receipt.column).toBeNull();
+    const headed = listTable(ctxOf({ 28: page }), {
+      meta: meta({ measure: "revenue", dimension: "source", page: 28 }),
+      pageLabel: "printed page 28",
+      start: /^\s*ESTIMATED GENERAL OPERATING FUND REVENUE:\s*$/,
+      end: /^TOTAL ESTIMATED RESOURCES FROM REVENUE$/,
+      column: "Original Estimate",
+    });
+    expect(headed.total.receipt.column).toBe("Original Estimate");
   });
 
   it("finds a page's printed folio", () => {
@@ -222,7 +230,7 @@ describe("Columbus documents", () => {
   });
 });
 
-describe("Columbus stage alias", () => {
+describe("Columbus stage aliases", () => {
   const alias = ALIASES[0];
   const matches = (h: string) => alias?.pattern.test(h) ?? false;
 
@@ -247,5 +255,45 @@ describe("Columbus stage alias", () => {
       "2026 Projected",
     ])
       expect(matches(h)).toBe(false);
+  });
+
+  const revenue = ALIASES[1];
+  const revenueMatches = (h: string) => revenue?.pattern.test(h) ?? false;
+
+  it("reads the proposal's budget-year revenue estimates as proposed", () => {
+    expect(revenue?.stage).toBe("proposed");
+    expect(
+      revenueMatches(
+        "City of Columbus Proposed 2027 Budget: REVENUE SUMMARY ALL FUNDS: 2027 Projected",
+      ),
+    ).toBe(true);
+    expect(
+      revenueMatches(
+        "City of Columbus Proposed 2023 Budget: Statement of Estimated Available Resources: Original Estimate",
+      ),
+    ).toBe(true);
+  });
+
+  it("matches no spending column and no prior year's revenue column", () => {
+    for (const h of [
+      "City of Columbus Proposed 2027 Budget: REVENUE SUMMARY ALL FUNDS: 2026 Projected",
+      "City of Columbus Proposed 2027 Budget: EXPENDITURE AND BUDGET SUMMARY ALL FUNDS: 2027 Projected",
+      "City of Columbus Proposed 2027 Budget: EXPENDITURE AND BUDGET SUMMARY ALL FUNDS: 2026 Projected",
+      "City of Columbus Proposed 2027 Budget: GENERAL FUND EXPENDITURE AND BUDGET SUMMARY: 2026 Projected",
+      "City of Columbus Proposed 2027 Budget: GENERAL FUND EXPENDITURE AND BUDGET SUMMARY: 2026 Budget",
+      "City of Columbus Proposed 2027 Budget: 2027 Proposed",
+      "City of Columbus 2025 Adopted Budget: AMENDED TOTAL",
+      "REVENUE SUMMARY ALL FUNDS: 2027 Projected",
+      "2027 Projected",
+      "Original Estimate",
+    ])
+      expect(revenueMatches(h)).toBe(false);
+    expect(
+      matches("City of Columbus Proposed 2027 Budget: REVENUE SUMMARY ALL FUNDS: 2027 Projected"),
+    ).toBe(false);
+  });
+
+  it("is approved, both of them", () => {
+    expect(ALIASES.map((a) => a.approved)).toEqual(["2026-12-14", "2026-12-14"]);
   });
 });

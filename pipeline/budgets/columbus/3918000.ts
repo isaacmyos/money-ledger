@@ -11,23 +11,29 @@
 //   funds by fund ("EXPENDITURE AND BUDGET SUMMARY ALL FUNDS", the General Fund and the special
 //   revenue, internal service and enterprise funds, with the grand total); General Fund full-time
 //   positions by department ("GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME") and the all-funds
-//   total of "ALL FUNDS PERSONNEL SUMMARY (FTE'S)"; and, from 2025, the City Auditor's Statement of
-//   Available Resources, General Fund revenue by source, recorded as "Budgeted revenue estimate
-//   (...)" (the 2022 and 2023 statements head the column "Original Estimate", which the stage check
-//   refuses, and the 2021 book prints the statement as an image; see the requests log).
+//   total of "ALL FUNDS PERSONNEL SUMMARY (FTE'S)"; and budgeted revenue estimates, labeled
+//   "Budgeted revenue estimate (...)": the operating funds' revenue by fund ("REVENUE SUMMARY ALL
+//   FUNDS", budget year headed "<yyyy> Projected") and, from 2022, the City Auditor's Statement of
+//   Available Resources, General Fund revenue by source (no column header from 2025; "Original
+//   Estimate" in 2022 and 2023; the 2021 statement is an image). "Projected" and "Original
+//   Estimate" are read through ./aliases.ts, approved by the budgets lead (2026-12-14) under the
+//   standing revenue ruling, with the stage from the edition: each column is recorded as "City of
+//   Columbus Proposed <yyyy> Budget: <table>: <header>", the edition as the title page prints it.
 // - The Adopted Budget summary (adopted, 2024 and 2025 only): the same General Fund and all-funds
 //   tables by object of expense, each column printed twice, as proposed and as amended by Council;
 //   only the amended columns ("Amended Totals", "AMENDED TOTAL", "<yyyy> Amended") are read. The
-//   summary's own narrative says the amended General Fund budget "was adopted by City Council" on
-//   the date and ordinance it names, and the place file requires that narrative's figure to equal
-//   the table's amended General Fund total. Those headers contain "Amended", which the shared stage
-//   words refuse, so they are read through ./aliases.ts (for the lead's review): the stage comes
-//   from the edition, the summary's cover title "City of Columbus <yyyy> Adopted Budget".
+//   summary defines them on its page 2: the "<yyyy> amended general fund budget of $... was adopted
+//   by City Council on <date> (ordinance ...)", the amendments listed being Council's at adoption
+//   (and the "Other Funds" ordinance "amended upward" at the same time), not amendments during the
+//   year. The place file requires that page's figure to equal the table's amended General Fund
+//   total. Those headers contain "Amended", which the shared stage words refuse, so they are read
+//   through ./aliases.ts (approved by the budgets lead, 2026-12-14, on that page's definition): the
+//   stage comes from the edition, the summary's cover title "City of Columbus <yyyy> Adopted
+//   Budget". The summaries print no revenue table.
 //
-// Never read: the "<yyyy> Budget(ed)" and "<yyyy> Projected" columns of a later proposal (the
-// header does not say whether it is the adopted or a later amended budget), the proposed "TOTAL"
-// columns of the Adopted Budget summaries, and the all-funds revenue summary, whose budget year is
-// headed "<yyyy> Projected" (see the requests log).
+// Never read: the "<yyyy> Budget(ed)" and "<yyyy> Projected" spending columns of a later proposal
+// (the header does not say whether it is the adopted or a later amended budget), the prior year's
+// revenue columns, and the proposed "TOTAL" columns of the Adopted Budget summaries.
 import type {
   BudgetEvent,
   BudgetSnapshot,
@@ -81,6 +87,10 @@ const BASIS = {
     key: "columbus-full-time-positions",
     text: "Budgeted positions in every operating fund, as the All Funds Personnel Summary (FTE's) totals them; its General Fund line equals the General Fund Personnel Summary's full-time count",
   },
+  revenueAll: {
+    key: "columbus-operating-funds-revenue",
+    text: "Budgeted revenue estimate of the operating funds, as the All Funds Summary's revenue summary prints it: the General Fund's revenue (the City Auditor's estimate) and the special revenue, internal service and enterprise funds' revenue. Encumbrance cancellations and carried-over balances are not included, and the starred special revenue funds leave out their General Fund transfers. An estimate, not actual collections",
+  },
   revenueGeneral: {
     key: "columbus-general-fund-revenue",
     text: "Budgeted revenue estimate of the General Operating Fund: the City Auditor's official estimate of revenue, by source, on which the Charter requires the Mayor's proposal to be based. Revenue only: transfers in, encumbrance cancellations and the carried-over fund balance are not included. An estimate, not actual collections",
@@ -96,6 +106,8 @@ interface ProposedPages {
   gfPositions: number;
   /** The City Auditor's statement, where it is read. */
   auditor: number | null;
+  /** REVENUE SUMMARY ALL FUNDS */
+  revenue: number;
   /** EXPENDITURE AND BUDGET SUMMARY ALL FUNDS and its continuation. */
   allFunds: [number, number];
   /** The continuation page of ALL FUNDS PERSONNEL SUMMARY (FTE'S), with the grand total. */
@@ -103,18 +115,58 @@ interface ProposedPages {
 }
 
 const PROPOSED: Record<number, ProposedPages> = {
-  2027: { gfSpending: 25, gfPositions: 26, auditor: 28, allFunds: [41, 42], allPositions: 44 },
-  2026: { gfSpending: 26, gfPositions: 27, auditor: 29, allFunds: [45, 46], allPositions: 48 },
-  2025: { gfSpending: 24, gfPositions: 25, auditor: 27, allFunds: [43, 44], allPositions: 46 },
-  2023: { gfSpending: 26, gfPositions: 27, auditor: null, allFunds: [43, 44], allPositions: 46 },
-  2022: { gfSpending: 24, gfPositions: 25, auditor: null, allFunds: [43, 44], allPositions: 46 },
-  2021: { gfSpending: 26, gfPositions: 27, auditor: null, allFunds: [39, 40], allPositions: 42 },
+  2027: {
+    gfSpending: 25,
+    gfPositions: 26,
+    auditor: 28,
+    revenue: 38,
+    allFunds: [41, 42],
+    allPositions: 44,
+  },
+  2026: {
+    gfSpending: 26,
+    gfPositions: 27,
+    auditor: 29,
+    revenue: 42,
+    allFunds: [45, 46],
+    allPositions: 48,
+  },
+  2025: {
+    gfSpending: 24,
+    gfPositions: 25,
+    auditor: 27,
+    revenue: 40,
+    allFunds: [43, 44],
+    allPositions: 46,
+  },
+  2023: {
+    gfSpending: 26,
+    gfPositions: 27,
+    auditor: 29,
+    revenue: 40,
+    allFunds: [43, 44],
+    allPositions: 46,
+  },
+  2022: {
+    gfSpending: 24,
+    gfPositions: 25,
+    auditor: 27,
+    revenue: 40,
+    allFunds: [43, 44],
+    allPositions: 46,
+  },
+  2021: {
+    gfSpending: 26,
+    gfPositions: 27,
+    auditor: null,
+    revenue: 36,
+    allFunds: [39, 40],
+    allPositions: 42,
+  },
 };
 
 const REVENUE_NOTES: Record<number, string> = {
-  2023: 'No revenue is recorded: the City Auditor\'s Statement of Available Resources (PDF page 29) heads its only column "Original Estimate", which the shared stage check refuses without an approved alias (requested in docs/budgets-requests.md).',
-  2022: 'No revenue is recorded: the City Auditor\'s Statement of Available Resources (PDF page 27) heads its only column "Original Estimate", which the shared stage check refuses without an approved alias (requested in docs/budgets-requests.md).',
-  2021: 'No revenue is recorded: the 2021 book prints the City Auditor\'s Statement of Available Resources as an image with no text layer, and its revenue summaries head the budget year "2021 Projected" (refused by the stage check).',
+  2021: "General Fund revenue by source is not recorded: the 2021 book prints the City Auditor's Statement of Available Resources as an image with no text layer. The General Fund's budgeted revenue is the General Fund line of the all-funds revenue summary.",
 };
 
 /** Departments whose division rows the proposal's own personnel summary adds up wrongly. */
@@ -148,6 +200,15 @@ const pageLabelOf = (ctx: PlaceContext, doc: string, page: number): string => {
 
 function labels(ctx: PlaceContext, doc: string, pages: number[]): Record<number, string> {
   return Object.fromEntries(pages.map((p) => [p, pageLabelOf(ctx, doc, p)]));
+}
+
+/** The proposal's edition as its title page prints it ("CITY OF COLUMBUS PROPOSED 2027 BUDGET"). */
+function editionOf(ctx: PlaceContext, doc: string, year: number): string {
+  if (!new RegExp(`CITY OF COLUMBUS\\s+PROPOSED ${year} BUDGET`).test(ctx.pageText(doc, 5)))
+    throw new Error(
+      `${doc}: the title page does not read "CITY OF COLUMBUS PROPOSED ${year} BUDGET"`,
+    );
+  return `City of Columbus Proposed ${year} Budget`;
 }
 
 /** The page's column header names the budget year last ("... 2026 2027"). */
@@ -339,13 +400,50 @@ function proposedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
     total(positions, BASIS.positionsGeneral.text),
     positionsTotal(ctx, afDoc, p.allPositions, 4, column),
   ];
+  const edition = editionOf(ctx, gfDoc, year);
+  if (afDoc !== gfDoc) editionOf(ctx, afDoc, year);
+  const revenueAll = groupedTable(ctx, {
+    meta: meta(
+      {
+        id: "all-funds-revenue-by-fund",
+        measure: "revenue",
+        scope: "all_funds",
+        dimension: "fund",
+        basisKey: BASIS.revenueAll.key,
+        precision: 1,
+        doc: afDoc,
+        page: p.revenue,
+        title: est("REVENUE SUMMARY ALL FUNDS"),
+      },
+      ctx,
+    ),
+    pageLabels: labels(ctx, afDoc, [p.revenue]),
+    pages: [p.revenue],
+    start: /^\s*Actual\s+Actual\s+Projected\s+Projected\s*$/,
+    end: /^Grand Total All Funds$/,
+    column: { kind: "index", columns: 4, index: 3 },
+    columnLabel: `${edition}: REVENUE SUMMARY ALL FUNDS: ${year} Projected`,
+    totalRow: /^Total\b/,
+    categoryHeading: /^[A-Z ]+ FUNDS$/,
+  });
+  requireYearHeader(ctx, afDoc, p.revenue, year);
+  tables.push(revenueAll);
+  totals.push(total(revenueAll, BASIS.revenueAll.text));
+  notes.push(
+    `Revenue is recorded as budgeted revenue estimates under the standing revenue ruling. All funds: the All Funds Summary's REVENUE SUMMARY ALL FUNDS, budget-year column "${year} Projected" (the revenue the proposal budgets; the stage comes from the edition, recorded with the column), which leaves out encumbrance cancellations and, for the starred funds, General Fund transfers.`,
+  );
   if (p.auditor !== null) {
-    const title = `City Auditor's Statement of Available Resources for Fiscal Year ${year}: ESTIMATED GENERAL OPERATING FUND REVENUE`;
     const page = ctx.pageText(gfDoc, p.auditor);
     if (!new RegExp(`Statement of Available\\s+Resources for Fiscal Year ${year}`).test(page))
       throw new Error(`${year}: the Auditor's statement is not on page ${p.auditor}`);
-    if (/Original Estimate/.test(page))
-      throw new Error(`${year}: the Auditor's statement heads a column; it needs an alias`);
+    // 2022 and 2023 title the statement "Statement of Estimated Available Resources" and head its
+    // one column "Original Estimate"; later statements print no title line or column header.
+    const headed = /Original Estimate/.test(page);
+    if (headed && !/Statement of Estimated Available Resources/.test(page))
+      throw new Error(`${year}: the Auditor's statement heads a column but has no title line`);
+    const title = headed
+      ? "Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE"
+      : `City Auditor's Statement of Available Resources for Fiscal Year ${year}: ESTIMATED GENERAL OPERATING FUND REVENUE`;
     const revenue = listTable(ctx, {
       meta: meta(
         {
@@ -364,11 +462,19 @@ function proposedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
       pageLabel: pageLabelOf(ctx, gfDoc, p.auditor),
       start: /^\s*ESTIMATED GENERAL OPERATING FUND REVENUE:\s*$/,
       end: /^TOTAL ESTIMATED RESOURCES FROM REVENUE$/,
+      column: headed
+        ? `${edition}: Statement of Estimated Available Resources: Original Estimate`
+        : null,
     });
+    const gfRevenueLine = revenueAll.lines.find((l) => l.original === "GENERAL FUND");
+    if (gfRevenueLine?.amount !== revenue.total.amount)
+      throw new Error(
+        `${year}: the revenue summary's GENERAL FUND line is not the Auditor's total`,
+      );
     tables.push(revenue);
     totals.push(total(revenue, BASIS.revenueGeneral.text));
     notes.push(
-      "Revenue is the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), printed in the proposal with no column header; the stage comes from the book. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.",
+      `General Fund: the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), ${headed ? 'its one column headed "Original Estimate"' : "printed with no column header"}; the stage comes from the book, and its total equals the revenue summary's GENERAL FUND line. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.`,
     );
   } else notes.push(REVENUE_NOTES[year] as string);
   notes.push(
@@ -492,6 +598,9 @@ function adoptedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
   const printed = `amended general fund budget of $${gf.total.amount.toLocaleString("en-US")} was adopted by City Council`;
   if (!narrative.includes(printed))
     throw new Error(`${year} adopted: the narrative does not say "${printed}"`);
+  const definition = ADOPTIONS[year]?.definition ?? "";
+  if (!narrative.includes(definition))
+    throw new Error(`${year} adopted: page ${pg.narrative} does not say "${definition}"`);
   const positions = groupedTable(ctx, {
     meta: meta(
       {
@@ -556,8 +665,8 @@ function adoptedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
     ],
     tables: [all, gf, positions],
     notes: [
-      `Read from the Department of Finance and Management's "${edition}" summary, which prints each appropriation twice, as proposed and as amended by City Council; only the amended columns are read. Its narrative says the amended General Fund budget of $${gf.total.amount.toLocaleString("en-US")} "was adopted by City Council", and the place file requires that figure to equal the table's amended General Fund total.`,
-      'The column headers say "Amended", which the shared stage words read as a later amendment; here it is Council\'s amendment of the proposal at adoption, and the stage comes from the edition ("Adopted Budget") through the place\'s alias, which awaits the budgets lead\'s review (docs/budgets-requests.md).',
+      `Read from the Department of Finance and Management's "${edition}" summary, which prints each appropriation twice, as proposed and as amended by City Council; only the amended columns are read. The summary defines the amended budget on its page 2: "${ADOPTIONS[year]?.definition ?? ""}", the amendments it lists being Council's at adoption. The place file requires that page's figure to equal the table's amended General Fund total.`,
+      'The column headers say "Amended", which the shared stage words read as a later amendment; here, as page 2 says, it is the budget Council adopted, and the stage comes from the edition ("Adopted Budget") through the place\'s alias, approved by the budgets lead (2026-12-14) on that page\'s definition.',
       "No revenue is recorded: the summary prints no revenue table (its narrative gives only the City Auditor's estimate of available resources).",
     ],
   };
@@ -604,13 +713,20 @@ function proposedEvent(ctx: PlaceContext, year: number): BudgetEvent {
   });
 }
 
-const ADOPTIONS: Record<number, { date: string; quote: string; ordinance: string }> = {
+const ADOPTIONS: Record<
+  number,
+  { definition: string; date: string; quote: string; ordinance: string }
+> = {
   2025: {
+    definition:
+      "the 2025 amended general fund budget of $1,226,353,408 was adopted by City Council on February 10, 2025 (Ordinance 3035-2024)",
     date: "2025-02-10",
     quote: "was adopted by City Council on February 10, 2025 (Ordinance 3035-2024)",
     ordinance: "Ordinance 3035-2024",
   },
   2024: {
+    definition:
+      "the 2024 amended general fund budget of $1,211,579,657 was adopted by City Council on March 4, 2024 (ordinance 3011-2023)",
     date: "2024-03-04",
     quote: "was adopted by City Council on March 4, 2024 (ordinance 3011-2023)",
     ordinance: "Ordinance 3011-2023",

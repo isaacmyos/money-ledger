@@ -143,6 +143,23 @@
         },
         {
           "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds-revenue",
+          "basis": "Budgeted revenue estimate of the operating funds, as the All Funds Summary's revenue summary prints it: the General Fund's revenue (the City Auditor's estimate) and the special revenue, internal service and enterprise funds' revenue. Encumbrance cancellations and carried-over balances are not included, and the starred special revenue funds leave out their General Fund transfers. An estimate, not actual collections",
+          "value": {
+            "amount": 2302488327,
+            "receipt": {
+              "doc": "fy2025-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
           "scope": "general_fund",
           "basisKey": "columbus-general-fund-revenue",
           "basis": "Budgeted revenue estimate of the General Operating Fund: the City Auditor's official estimate of revenue, by source, on which the Charter requires the Mayor's proposal to be based. Revenue only: transfers in, encumbrance cancellations and the carried-over fund balance are not included. An estimate, not actual collections",
@@ -1039,6 +1056,322 @@
           ]
         },
         {
+          "id": "all-funds-revenue-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+          "total": {
+            "amount": 2302488327,
+            "receipt": {
+              "doc": "fy2025-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 1183472000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "GENERAL FUND",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer",
+              "amount": 1790000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Municipal Court Computer",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 72740000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Street Construction, Main. & Repair",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 34690617,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Development Services Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 5650000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Private Inspection Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue*",
+              "original": "Health Special Revenue*",
+              "amount": 11229423,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Health Special Revenue*",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension*",
+              "original": "Rec. and Parks Oper. & Extension*",
+              "amount": 19706829,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Rec. and Parks Oper. & Extension*",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund*",
+              "original": "Broad Street Operations Fund*",
+              "amount": 903960,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Broad Street Operations Fund*",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1566228,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "E-911 Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 3492000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Emergency Human Services Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mail Services Fund",
+              "amount": 2179309,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Print and Mail Services Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1352000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Land Acquisition",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "information-services",
+              "name": "Information Services",
+              "original": "Information Services",
+              "amount": 63307891,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Information Services",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 48147775,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Fleet Management Services",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 12360000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Construction Inspection Fund",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 8523644,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Employee Benefits",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 275236852,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Water System Enterprise",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 381035226,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Sewerage System Enterprise",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 50051294,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Storm System Enterprise",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 101593279,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Electricity Enterprise",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            },
+            {
+              "key": "mobility-enterprise",
+              "name": "Mobility Enterprise",
+              "original": "Mobility Enterprise",
+              "amount": 23460000,
+              "receipt": {
+                "doc": "fy2025-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Mobility Enterprise",
+                "column": "City of Columbus Proposed 2025 Budget: REVENUE SUMMARY ALL FUNDS: 2025 Projected"
+              }
+            }
+          ]
+        },
+        {
           "id": "general-fund-revenue-by-source",
           "measure": "revenue",
           "scope": "general_fund",
@@ -1174,7 +1507,8 @@
         }
       ],
       "notes": [
-        "Revenue is the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), printed in the proposal with no column header; the stage comes from the book. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.",
+        "Revenue is recorded as budgeted revenue estimates under the standing revenue ruling. All funds: the All Funds Summary's REVENUE SUMMARY ALL FUNDS, budget-year column \"2025 Projected\" (the revenue the proposal budgets; the stage comes from the edition, recorded with the column), which leaves out encumbrance cancellations and, for the starred funds, General Fund transfers.",
+        "General Fund: the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), printed with no column header; the stage comes from the book, and its total equals the revenue summary's GENERAL FUND line. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.",
         "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total."
       ]
     },
@@ -2150,8 +2484,8 @@
         }
       ],
       "notes": [
-        "Read from the Department of Finance and Management's \"City of Columbus 2025 Adopted Budget\" summary, which prints each appropriation twice, as proposed and as amended by City Council; only the amended columns are read. Its narrative says the amended General Fund budget of $1,226,353,408 \"was adopted by City Council\", and the place file requires that figure to equal the table's amended General Fund total.",
-        "The column headers say \"Amended\", which the shared stage words read as a later amendment; here it is Council's amendment of the proposal at adoption, and the stage comes from the edition (\"Adopted Budget\") through the place's alias, which awaits the budgets lead's review (docs/budgets-requests.md).",
+        "Read from the Department of Finance and Management's \"City of Columbus 2025 Adopted Budget\" summary, which prints each appropriation twice, as proposed and as amended by City Council; only the amended columns are read. The summary defines the amended budget on its page 2: \"the 2025 amended general fund budget of $1,226,353,408 was adopted by City Council on February 10, 2025 (Ordinance 3035-2024)\", the amendments it lists being Council's at adoption. The place file requires that page's figure to equal the table's amended General Fund total.",
+        "The column headers say \"Amended\", which the shared stage words read as a later amendment; here, as page 2 says, it is the budget Council adopted, and the stage comes from the edition (\"Adopted Budget\") through the place's alias, approved by the budgets lead (2026-12-14) on that page's definition.",
         "No revenue is recorded: the summary prints no revenue table (its narrative gives only the City Auditor's estimate of available resources)."
       ]
     }
@@ -2188,6 +2522,16 @@
       "passed": true
     },
     {
+      "id": "sum-fy2025-proposed-all-funds-revenue-by-fund",
+      "description": "fy2025-proposed: the 21 lines of \"Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)\" add up to its stated total of 2,302,488,327 (within the book's rounding, 11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2025-proposed-all-funds-revenue-by-fund",
+      "description": "fy2025-proposed: the total of \"Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
       "id": "sum-fy2025-proposed-general-fund-revenue-by-source",
       "description": "fy2025-proposed: the 8 lines of \"Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2025: ESTIMATED GENERAL OPERATING FUND REVENUE)\" add up to its stated total of 1,183,472,000 (within the book's rounding, 4.5)",
       "passed": true
@@ -2200,6 +2544,11 @@
     {
       "id": "general-within-all-fy2025-proposed-spending",
       "description": "fy2025-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2025-proposed-revenue",
+      "description": "fy2025-proposed: general fund revenue is no more than all-funds revenue",
       "passed": true
     },
     {
@@ -2281,7 +2630,7 @@
       "id": "second-reading",
       "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
       "passed": true,
-      "fingerprint": "b2d1004f94d77f103be94bdabacf1f9c11fc443db7dfc14a6374af8f4aadb50a"
+      "fingerprint": "d50bf55460d98ac0c54913d302bc0ded46264442a558626c45f9c6b40f8523c5"
     }
   ],
   "notes": []

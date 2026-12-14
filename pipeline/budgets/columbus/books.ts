@@ -341,11 +341,13 @@ export interface ListTableSpec {
   pageLabel: string;
   start: RegExp;
   end: RegExp;
+  /** The column's header as recorded, where the statement prints one; null where it prints none. */
+  column?: string | null;
 }
 
 /**
- * A plain list: one figure per row, the end row last (the City Auditor's statement). The figure
- * has no column header, so receipts carry `column: null`.
+ * A plain list: one figure per row, the end row last (the City Auditor's statement). Where the
+ * statement prints no column header, receipts carry `column: null`.
  */
 export function listTable(ctx: PlaceContext, spec: ListTableSpec): BudgetTable {
   const { meta } = spec;
@@ -358,7 +360,7 @@ export function listTable(ctx: PlaceContext, spec: ListTableSpec): BudgetTable {
     pageLabel: spec.pageLabel,
     table: meta.title,
     row,
-    column: null,
+    column: spec.column ?? null,
   });
   for (const row of rows) {
     if (row.figures.length !== 1)

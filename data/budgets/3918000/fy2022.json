@@ -113,6 +113,40 @@
               "column": "2022 Proposed"
             }
           }
+        },
+        {
+          "measure": "revenue",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds-revenue",
+          "basis": "Budgeted revenue estimate of the operating funds, as the All Funds Summary's revenue summary prints it: the General Fund's revenue (the City Auditor's estimate) and the special revenue, internal service and enterprise funds' revenue. Encumbrance cancellations and carried-over balances are not included, and the starred special revenue funds leave out their General Fund transfers. An estimate, not actual collections",
+          "value": {
+            "amount": 1821197116,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Operating Fund: the City Auditor's official estimate of revenue, by source, on which the Charter requires the Mayor's proposal to be based. Revenue only: transfers in, encumbrance cancellations and the carried-over fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 918187000,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+              "row": "TOTAL ESTIMATED RESOURCES FROM REVENUE",
+              "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+            }
+          }
         }
       ],
       "tables": [
@@ -747,12 +781,463 @@
               }
             }
           ]
+        },
+        {
+          "id": "all-funds-revenue-by-fund",
+          "measure": "revenue",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+          "total": {
+            "amount": 1821197116,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 918187000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "GENERAL FUND",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer",
+              "amount": 1175000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Municipal Court Computer",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 67450000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Street Construction, Main. & Repair",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 24846000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Development Services Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 4448420,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Private Inspection Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue*",
+              "original": "Health Special Revenue*",
+              "amount": 8573210,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Health Special Revenue*",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension*",
+              "original": "Rec. and Parks Oper. & Extension*",
+              "amount": 12559530,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Rec. and Parks Oper. & Extension*",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund*",
+              "original": "Broad Street Operations Fund*",
+              "amount": 1499793,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Broad Street Operations Fund*",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1566227,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "E-911 Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 2111000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Emergency Human Services Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mail Services Fund",
+              "amount": 2008150,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Print and Mail Services Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1021800,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Land Acquisition",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "technology-services",
+              "name": "Technology Services",
+              "original": "Technology Services",
+              "amount": 48671200,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Technology Services",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 40776145,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Fleet Management Services",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 11181662,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Construction Inspection Fund",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 6290826,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Employee Benefits",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 219595533,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Water System Enterprise",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 300310977,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Sewerage System Enterprise",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 46718385,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Storm System Enterprise",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 88603266,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Electricity Enterprise",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            },
+            {
+              "key": "mobility-enterprise",
+              "name": "Mobility Enterprise",
+              "original": "Mobility Enterprise",
+              "amount": 13602992,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)",
+                "row": "Mobility Enterprise",
+                "column": "City of Columbus Proposed 2022 Budget: REVENUE SUMMARY ALL FUNDS: 2022 Projected"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "columbus-general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+          "total": {
+            "amount": 918187000,
+            "receipt": {
+              "doc": "fy2022-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+              "row": "TOTAL ESTIMATED RESOURCES FROM REVENUE",
+              "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+            }
+          },
+          "lines": [
+            {
+              "key": "income-taxes",
+              "name": "Income taxes",
+              "original": "Income taxes",
+              "amount": 723071000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Income taxes",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "property-taxes",
+              "name": "Property taxes",
+              "original": "Property taxes",
+              "amount": 68923000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Property taxes",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment earnings",
+              "original": "Investment earnings",
+              "amount": 8000000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Investment earnings",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "licenses-and-permits-fees",
+              "name": "Licenses and permits fees",
+              "original": "Licenses and permits fees",
+              "amount": 11016000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Licenses and permits fees",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "shared-revenue",
+              "name": "Shared revenue",
+              "original": "Shared revenue",
+              "amount": 32087000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Shared revenue",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for services",
+              "original": "Charges for services",
+              "amount": 61962000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Charges for services",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "fines-and-forfeits",
+              "name": "Fines and forfeits",
+              "original": "Fines and forfeits",
+              "amount": 7663000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Fines and forfeits",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous revenue",
+              "original": "Miscellaneous revenue",
+              "amount": 5465000,
+              "receipt": {
+                "doc": "fy2022-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Miscellaneous revenue",
+                "column": "City of Columbus Proposed 2022 Budget: Statement of Estimated Available Resources: Original Estimate"
+              }
+            }
+          ]
         }
       ],
       "notes": [
         "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME, 2022 Proposed: the Development division rows add up to 90, but the book's \"Total\" row prints 89; the line keeps the printed total row, which is what the table's own grand total adds.",
         "General Fund positions are recorded as the total only (5,561, the Total General Fund row): pdfplumber reads the personnel summary's two-digit figures with a space between the digits (\"4 4\" for City Council's 44), so the second reading cannot confirm the department lines. The reader still requires those lines to add up to the printed total.",
-        "No revenue is recorded: the City Auditor's Statement of Available Resources (PDF page 27) heads its only column \"Original Estimate\", which the shared stage check refuses without an approved alias (requested in docs/budgets-requests.md).",
+        "Revenue is recorded as budgeted revenue estimates under the standing revenue ruling. All funds: the All Funds Summary's REVENUE SUMMARY ALL FUNDS, budget-year column \"2022 Projected\" (the revenue the proposal budgets; the stage comes from the edition, recorded with the column), which leaves out encumbrance cancellations and, for the starred funds, General Fund transfers.",
+        "General Fund: the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), its one column headed \"Original Estimate\"; the stage comes from the book, and its total equals the revenue summary's GENERAL FUND line. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.",
         "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total."
       ]
     }
@@ -779,8 +1264,33 @@
       "passed": true
     },
     {
+      "id": "sum-fy2022-proposed-all-funds-revenue-by-fund",
+      "description": "fy2022-proposed: the 21 lines of \"Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)\" add up to its stated total of 1,821,197,116 (within the book's rounding, 11)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-all-funds-revenue-by-fund",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (REVENUE SUMMARY ALL FUNDS)\" equals the snapshot's revenue all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-proposed-general-fund-revenue-by-source",
+      "description": "fy2022-proposed: the 8 lines of \"Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)\" add up to its stated total of 918,187,000 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-proposed-general-fund-revenue-by-source",
+      "description": "fy2022-proposed: the total of \"Budgeted revenue estimate (Statement of Estimated Available Resources: ESTIMATED GENERAL OPERATING FUND REVENUE)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
       "id": "general-within-all-fy2022-proposed-spending",
       "description": "fy2022-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-proposed-revenue",
+      "description": "fy2022-proposed: general fund revenue is no more than all-funds revenue",
       "passed": true
     },
     {
@@ -812,7 +1322,7 @@
       "id": "second-reading",
       "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
       "passed": true,
-      "fingerprint": "5b3b0e899d68f2f1842f542307296b22a5e63aad9d6614d77f8dac6bc2a79d27"
+      "fingerprint": "0487922356db8fc0281cb8add57221c19ffd5a1b5588c7e0dc8883b16ad4a28e"
     }
   ],
   "notes": [
