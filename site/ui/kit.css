@@ -159,10 +159,12 @@
   transform: translateY(-1px);
 }
 
-/* The data stamp is the as-of pill (Minneapolis). */
+/* The data stamp is the as-of pill (Minneapolis). Each half stays on one line; on a narrow screen
+   the second wraps as a whole, and the dot stays beside the first line. */
 .stamp {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: var(--space-8);
   width: fit-content;
   max-width: 100%;
   padding: 3px 12px;
@@ -175,8 +177,44 @@
   line-height: 1.5;
 }
 
+.stamp > span:last-child,
+.stamp > a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stamp-part {
+  white-space: nowrap;
+}
+
 .stamp a {
+  position: relative;
   color: var(--ink-2);
+  text-decoration: none;
+}
+
+.stamp a::before {
+  content: "";
+  position: absolute;
+  inset: -14px -4px;
+}
+
+.stamp a:hover {
+  text-decoration: underline;
+}
+
+.stamp-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0.52em;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.stamp-sep {
+  margin-inline: 6px;
 }
 
 .page-head {
@@ -861,32 +899,6 @@
   border-radius: 3px;
 }
 
-.hist-title {
-  color: var(--ink-2);
-  font-size: 0.84375rem;
-  font-weight: var(--weight-medium);
-}
-
-.hist-plot svg {
-  display: block;
-}
-
-.hist-bar {
-  fill: var(--accent);
-}
-
-.hist-axis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 6px;
-  color: var(--ink-2);
-  font-size: var(--text-small);
-}
-
-.js .hist[data-view="table"] .hist-plot {
-  display: none;
-}
-
 .nstats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -925,14 +937,6 @@
 
 /* ---------- Chips, popovers, drawers: the MN shapes ---------- */
 
-.chip {
-  max-width: 100%;
-  height: 30px;
-  border-color: var(--line);
-  background: var(--bg);
-  font-size: var(--text-small);
-}
-
 /* A long source name ends in an ellipsis rather than wrapping out of the 30px pill. */
 .chip > span:not(.sr) {
   min-width: 0;
@@ -953,42 +957,7 @@
   color: var(--ink);
 }
 
-.pop {
-  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-raised);
-}
-
-@media (min-width: 640px) {
-  .pop {
-    border-radius: var(--radius-panel);
-  }
-}
-
-.drawer-sheet {
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--surface-raised);
-}
-
-.drawer-title {
-  font-family: var(--font-display);
-  font-size: var(--text-17);
-  font-weight: var(--weight-semibold);
-}
-
 /* ---------- Tables: MN's look over the sort table ---------- */
-
-.st-table thead th {
-  color: var(--ink-2);
-  font-size: var(--text-13);
-  font-weight: var(--weight-medium);
-}
-
-.st-table th,
-.st-table td {
-  padding: 11px 8px;
-  border-color: var(--line);
-}
 
 .st-table tbody th {
   position: sticky;
@@ -999,24 +968,7 @@
 }
 
 .st-table .st-num {
-  font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-.st-sort-options {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-full);
-  background: var(--chip);
-}
-
-.st-sort-options span {
-  border-radius: var(--radius-full);
-}
-
-/* ---------- Notices inside a card: the note look ---------- */
-
-.card .notice {
-  border-radius: var(--radius-tile);
 }
 
 /* ---------- Motion off ---------- */
@@ -1040,17 +992,6 @@
 
 /* ---------- Trend chart: the MN look (§3.1) ---------- */
 
-/* Value labels in a gutter on the right, left-aligned, as on MN. */
-.chart-ticks {
-  left: auto;
-  right: 0;
-}
-
-.chart-svg {
-  margin-left: 0;
-  margin-right: var(--chart-gutter);
-}
-
 .tick {
   fill: var(--ink-2);
   font-family: var(--font-sans);
@@ -1064,13 +1005,6 @@
 
 .grid--zero {
   stroke: var(--line-strong);
-}
-
-.line {
-  stroke: var(--accent);
-  stroke-width: 3px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .stop-top {
@@ -1143,31 +1077,6 @@
   to {
     opacity: 1;
   }
-}
-
-/* The readout: a dashed rule and MN's ink tooltip. */
-.cross {
-  stroke: var(--ink-3);
-  stroke-dasharray: 3 3;
-}
-
-.cross-dot {
-  fill: var(--accent);
-  r: 5px;
-}
-
-.readout {
-  padding: 5px 10px;
-  border-radius: var(--radius-8);
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 13px;
-  font-weight: var(--weight-semibold);
-  box-shadow: none;
-}
-
-.readout strong {
-  color: var(--bg);
 }
 
 .readout span {
@@ -1253,32 +1162,6 @@
   line-height: 1.55;
 }
 
-.hero-caveat {
-  display: grid;
-  gap: var(--space-8);
-}
-
-.hero-caveat .notice-caveat {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-16);
-  background: var(--attention-wash);
-  font-size: var(--text-15);
-  line-height: 1.5;
-}
-
-.notice-caveat p {
-  margin: 0;
-}
-
-.hero-caveat .notice-caveat .icon {
-  display: block;
-  margin-top: 2px;
-  color: var(--attention);
-}
-
 .hero-chart {
   display: grid;
   align-content: start;
@@ -1302,6 +1185,7 @@
 .fig-panel .block-title {
   font-family: var(--font-sans);
   font-size: var(--text-14);
+  line-height: var(--leading-14);
   font-weight: var(--weight-medium);
   color: var(--ink-2);
   letter-spacing: 0;
@@ -1354,25 +1238,6 @@
 }
 
 /* Under the hero until the Overview cards arrive: the scope switch and the $100 bars. */
-.first-after {
-  display: grid;
-  gap: var(--gap-grid);
-  margin-top: var(--gap-grid);
-}
-
-/* The federal Overview: the note across, then what came in and what went out side by side. */
-.first-after > .switch {
-  padding-bottom: 0;
-}
-
-@media (min-width: 900px) {
-  .first-after .first-aside {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-48);
-    padding-block: var(--space-8) var(--space-24);
-  }
-}
-
 .main > .hero:first-child {
   margin-top: var(--page-top);
 }
@@ -1409,14 +1274,11 @@
   font-weight: var(--weight-medium);
 }
 
+/* In a stack, a chip row's heading sits nearer its chips than the card above. */
 .chips-h {
-  margin-bottom: 10px;
+  margin: 8px 0 -6px;
   font-size: var(--text-17);
   letter-spacing: var(--tracking-h3);
-}
-
-.end-asof {
-  margin-top: var(--space-32);
 }
 
 /* The household calculator (MN): input left, result pushed right. */
@@ -1517,13 +1379,6 @@
   display: none;
 }
 
-.row-note {
-  display: block;
-  margin-top: 2px;
-  color: var(--ink-2);
-  font-size: var(--text-13);
-}
-
 /* ---------- National pages (§6) ---------- */
 
 /* Every page intro takes the page head's look: MN's big display title and lede. */
@@ -1535,19 +1390,6 @@
 
 .intro-lede {
   max-width: 64ch;
-}
-
-.home-hero .find {
-  margin-top: var(--space-8);
-}
-
-.home-hero .hero-chart .fig-panel {
-  min-height: 0;
-}
-
-.home-hero .map-head,
-.home-hero .block-head {
-  margin-bottom: var(--space-8);
 }
 
 .kid-state {
@@ -1567,6 +1409,7 @@
   color: var(--ink-2);
   font-size: var(--text-13);
   font-weight: var(--weight-regular);
+  line-height: var(--leading-12);
 }
 
 /* How the source spelled a name is reference detail: off the phone's narrow table. */
@@ -1625,10 +1468,3 @@
 }
 
 /* A step that hasn't happened: words at the figure's place, quieter than a figure. */
-.kpi-pending {
-  color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: var(--text-28);
-  font-weight: 600;
-  line-height: 1.2;
-}

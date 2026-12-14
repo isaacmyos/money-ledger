@@ -30,13 +30,16 @@ html:has(.tabs) {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-12);
-  min-height: var(--head-h);
+  /* The first row keeps its height when the section nav wraps below it, so nothing touches the
+     top of the window. */
+  grid-template-rows: minmax(var(--head-h), auto);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  position: relative;
   min-height: var(--tap);
   color: var(--ink);
   font-family: var(--font-display);
@@ -46,6 +49,13 @@ html:has(.tabs) {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* Below 420px only the 22px tile shows: its target still spans 44px, into the gap beside it. */
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: 0 -11px;
 }
 
 .brand-tile {
@@ -364,7 +374,7 @@ html:has(.tabs) {
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 40px;
+  width: 34px;
   height: 40px;
   padding: 0;
   border: 0;
@@ -455,7 +465,6 @@ html:has(.tabs) {
   }
 
   .theme button {
-    width: 34px;
     height: 32px;
   }
 

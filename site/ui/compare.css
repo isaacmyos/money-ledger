@@ -8,7 +8,7 @@
 .picker {
   display: grid;
   gap: var(--space-16);
-  max-width: 40rem;
+  max-width: 48rem;
 }
 
 .picker-states {
@@ -30,8 +30,9 @@
   width: 100%;
   min-width: 0;
   height: var(--tap);
-  padding: 0 var(--space-12);
-  border: 1px solid var(--line);
+  padding: 0 var(--space-4) 0 var(--space-12);
+  /* A control's border is 3:1 against the page (WCAG 1.4.11). */
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-12);
   background: var(--bg);
   color: var(--ink);

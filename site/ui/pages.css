@@ -241,35 +241,6 @@
 
 /* ---------- Prose ---------- */
 
-.prose {
-  display: grid;
-  gap: var(--space-16);
-  max-width: var(--measure);
-}
-
-.prose h2 {
-  margin-top: var(--space-32);
-  font-size: var(--text-20);
-  line-height: var(--leading-20);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-title);
-}
-
-.prose h2:first-child {
-  margin-top: 0;
-}
-
-.prose ul,
-.prose ol {
-  display: grid;
-  gap: var(--space-8);
-  padding-left: var(--space-24);
-}
-
-.prose .chart-table {
-  overflow-x: auto;
-}
-
 /* A sentence that answers a question reads as prose: no hyphenation mid-word ("lo-cal"). Long
    place names still wrap anywhere rather than overflow. */
 .intro-title {
@@ -311,48 +282,3 @@ html:not(.js) .dollars-actual,
 }
 
 /* ---------- The federal first screen: where the money comes from and goes, beside it ---------- */
-
-.first-aside {
-  display: grid;
-  align-content: start;
-  gap: var(--space-32);
-  padding-bottom: var(--space-48);
-}
-
-/* Compact legends beside the answer: small rows, one column where two would wrap each label
-   onto three or four lines (phones, and the narrow aside on wide screens); two columns only when
-   the aside spans a tablet's full width. */
-.first-aside .legend {
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--space-24);
-}
-
-@media (min-width: 560px) and (max-width: 1023px) {
-  .first-aside .legend {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.first-aside .legend-row {
-  align-items: center;
-  padding-block: var(--space-4);
-  font-size: var(--text-14);
-  line-height: var(--leading-14);
-}
-
-/* What's left out is said in the full lists below; beside the answer it would only crowd. */
-.first-aside .block-note,
-.first-aside .legend-note {
-  display: none;
-}
-
-.first-aside .block-title {
-  font-size: var(--text-16);
-  line-height: var(--leading-16);
-}
-
-@media (min-width: 1024px) {
-  .first-aside {
-    padding-top: var(--space-48);
-  }
-}
