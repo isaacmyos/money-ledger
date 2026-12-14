@@ -12,14 +12,12 @@
       "reachable_from_workspace": true,
       "years": "Check dates Dec 2021 to Dec 2026 (rolling)",
       "update_frequency": "regularly refreshed (items modified Nov 2026)",
-      "notes": "Accounts Payable (commercial) checks only: fields are Check_Date, Check_Number, Payee_Name, Check_Amount (212,810 rows). No department, fund or object code on payments. Companion 'Purchase Orders to Date' and 'Outstanding Checks' datasets exist.",
+      "notes": "Accounts Payable (commercial) checks only: fields are Check_Date, Check_Number, Payee_Name, Check_Amount (212,810 rows). No department, fund or object code on payments. Companion 'Purchase Orders to Date' and 'Outstanding Checks' datasets exist. December 14, 2026: the site owner accepted the City's Open Data Terms of Use (including the indemnity) so the checkbook could be published.",
       "dataset_ids": [
         "d9db8b64ad22495dbc13cc18279fffad (Checks Issued) https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer",
         "6339c5bb64564f05b5af764f17c07edd (Purchase Orders to Date) .../services/purchaseorder/FeatureServer",
         "9695f2aa9a6a4df29b732f039c77d6ab (Outstanding Checks)"
-      ],
-      "blocked": true,
-      "blockedReason": "Built, held for the owner: the City's Open Data Terms of Use make machine use an acceptance of a binding agreement that includes indemnifying the City (December 14, 2026; docs/checkbooks-requests.md; work on the local branch hold/sacramento-checkbook)"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",

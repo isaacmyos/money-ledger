@@ -120,7 +120,12 @@ export function buildYear(d: SacYearData): Built {
     throw new Error(`FY${fy}: months sum to ${monthCents} cents, payees ${totalCents}`);
 
   const payees = buildPayees(
-    d.payees.map((p) => ({ name: p.payee, cents: p.cents, stateType: sacPayeeType(p.payee) })),
+    d.payees.map((p) => ({
+      // "DELL MARKETING LP., C/O DELL USA LP": show the payee, not the mailing line.
+      name: p.payee.replace(/,?\s+C\/O\s.*$/i, ""),
+      cents: p.cents,
+      stateType: sacPayeeType(p.payee),
+    })),
     totalCents,
     SAC_PRIVACY,
     SAC.topPayees,

@@ -11,7 +11,7 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 | placeId | Place | Budget | Budget source | Checkbook | Checkbook source |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Alabama | done | pdf/web | todo | pdf/web (blocked) |
-| 02 | Alaska | todo | pdf/web (blocked) | todo | MR (blocked) |
+| 02 | Alaska | done | pdf/web | todo | MR (blocked) |
 | 04 | Arizona | done | pdf/web | done | MR |
 | 05 | Arkansas | done | — | todo | MR (blocked) |
 | 06 | California | done | MR | done | MR |
@@ -69,7 +69,7 @@ reason (robots.txt, terms, a bot block, no usable route, a declined build, or he
 | 0541000 | Little Rock | done | pdf/web | todo | — (blocked) |
 | 0627000 | Fresno | done | pdf/web | todo | — (blocked) |
 | 0644000 | Los Angeles | done | MR | done | MR |
-| 0664000 | Sacramento | done | MR | todo | MR (blocked) |
+| 0664000 | Sacramento | done | MR | done | MR |
 | 0666000 | San Diego | done | MR | todo | MR (blocked) |
 | 0667000 | San Francisco | done | MR | done | MR |
 | 0668000 | San Jose | todo | — (blocked) | todo | — (blocked) |

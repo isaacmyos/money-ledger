@@ -20,3 +20,5 @@ Most checkbook data comes from US state and city governments as public records. 
 When you add a place whose data has a license, add a row here, and put the license in that place's `data/sources/checkbooks-<code>.json` `terms`.
 
 **Note on NonCommercial terms (Mesa):** the site is free, carries no ads and sells nothing, so CC BY-NC-SA data can be shown. If the site ever earns money (ads, paid tiers, sponsorship tied to the data), the Mesa checkbook must be removed or re-licensed first. ShareAlike: the derived file data/checkbooks/0446000.json is offered under CC BY-NC-SA 3.0 US.
+
+**Note on Sacramento's terms:** the City's Open Data Terms of Use treat machine use as acceptance and ask users to indemnify the City and to bring disputes in Sacramento County. The site's owner accepted them on December 14, 2026. They grant no license, so the City's rights in the data are reserved; the checkbook shows facts from public records.

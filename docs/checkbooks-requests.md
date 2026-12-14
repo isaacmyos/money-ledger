@@ -376,3 +376,5 @@ Changes to `schema/checkbook.ts`, `pipeline/checkbooks/lib/` and shared tests th
 6. **README sources table.** Source names start "Municipality of Anchorage" (Anchorage Open Checkbook, ArcGIS item `400a5c30b05f43b2a7050f3e6fd8cf26`). No license stated, so `data/checkbooks/LICENSES.md` is unchanged; the generic README row covers it.
 
 **Lead ruling (Anchorage):** keep FY2018-FY2022 held. Those full-year files include capital-project payments, balance-sheet postings and accounting entries that the FY2023-on files leave out. Balance-sheet and accounting entries are not payments, and mixing the two scopes would make the FY2023 drop look like a spending cut. Revisit only if the older years can be filtered to the same scope from fields in the table.
+
+**Owner decision (Sacramento), December 14, 2026:** the site owner accepted the City's Open Data Terms of Use, indemnity included. The hold is lifted: the build from 08aca87 is restored on main and published.
