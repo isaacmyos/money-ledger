@@ -16,6 +16,7 @@ import { TRANSPARENCY_CSS_PATH, transparencyStyles } from "./pages/transparency-
 import { renderTransparency } from "./pages/transparency.ts";
 import { FINDINGS_CSS_PATH, findingsStyles } from "./pages/findings-parts.ts";
 import { finishSite } from "./seo/index.ts";
+import { writeAsk } from "./ask/build.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(process.env["ML_DATA"] ?? join(ROOT, "data"));
@@ -148,6 +149,9 @@ async function build(): Promise<void> {
   const [transparency, loaded] = await Promise.all([loadTransparency(DATA), loadSiteData(DATA)]);
   const data: WithTransparency = { ...loaded, transparency };
   await prepared;
+  // Ask AI's files (site/ask/build.ts): its stylesheet and script, and the function's data.
+  const ask = writeAsk(data, DIST);
+  ask.catch(() => undefined);
 
   // The national index is derived here from the place files; no pipeline writes it.
   const index = validateIndex(deriveIndex(data.places), "derived index");
@@ -171,6 +175,7 @@ async function build(): Promise<void> {
     await mkdir(dirname(join(DIST, extra.path)), { recursive: true });
     await writeFile(join(DIST, extra.path), extra.body);
   }
+  await ask;
   await checkPageWeight(pages.map((file, i) => ({ file, html: finished.pages[i]?.html ?? "" })));
   await writeFile(
     join(DIST, "build-info.json"),

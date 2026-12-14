@@ -101,3 +101,21 @@ To publish scores, once the criteria are approved:
 2. Set `PUBLISH_TRANSPARENCY_SCORES = true` in `site/pages/transparency-publish.ts`.
 3. Change the first test in `tests/transparency/pages.test.ts` ("ships with scores unpublished") to expect `true`. It pins the setting so the switch is never flipped by accident; both settings are rendered and tested either way.
 4. Run `npm test`, `npm run build` and `npm run e2e`, then read `/transparency/`, one state's evidence page and that state's main page: the score, rank, band and ranked table appear, and the draft notice is gone.
+
+## Ask AI
+
+Ask AI is the chat drawer on the home page and every place page (`site/ask/`). The model only turns a question into tool calls; the tools compute every figure from the build's per-place files (`dist/_ask/`), and the reply is shown only if every number in it is in the tool results. Otherwise the model rewrites once, and if that fails too the reader gets the tools' own sentences.
+
+Settings are environment variables in Vercel (Project → Settings → Environment Variables). Never put a key in the repo.
+
+| Name | Needed | What it is |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | yes | Read at build time (no key: no page shows the button) and by the function |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL`, `KV_REST_API_TOKEN`) | yes | Rate limits, spending caps and the answer cache; without them the function refuses questions |
+| `ASK_MODEL` | optional | Defaults to `claude-haiku-5-5` |
+| `ASK_ENABLED` | optional | `0` turns Ask AI off (the button too, at the next build) |
+| `ASK_PER_IP_HOUR`, `ASK_PER_IP_DAY`, `ASK_GLOBAL_PER_DAY` | optional | Defaults 10, 30 and 400 |
+| `ASK_DAILY_BUDGET_USD`, `ASK_MONTHLY_BUDGET_USD` | optional | Defaults 2 and 20 |
+| `ASK_CACHE_HOURS` | optional | Default 24 |
+
+Setting or removing the key needs a new deploy for the button to appear or go away. The accuracy set (`tests/ask/accuracy.test.ts`) runs the tools against the data with no model; `e2e/ask.spec.ts` builds with a placeholder key and mocks `/api/ask`.

@@ -1,0 +1,1034 @@
+// Ask AI's tools. The model only picks a tool and its inputs; the code here finds the place, reads
+// its figures (facts.ts) and computes every number an answer may use: totals, per-resident
+// figures, changes, shares, rankings and comparisons. Each result carries `summary` sentences
+// written by code (the fallback answer quotes them when the model's text fails the number check)
+// and `sources`, the site's own pages the figures are on.
+import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
+import { money } from "../ui/format.ts";
+import type {
+  AskCheckbookYear,
+  AskIndexEntry,
+  AskLink,
+  AskPlace,
+  AskScope,
+  AskYear,
+  Fig,
+} from "./facts.ts";
+
+/** Where the tools read places from: the build's files on the server, memory in tests. */
+export interface Facts {
+  index: readonly AskIndexEntry[];
+  place(id: string): AskPlace | null;
+  /** When the data was last refreshed, in words. */
+  updated: string;
+}
+
+export interface ToolResult {
+  summary: string[];
+  sources: AskLink[];
+  [key: string]: unknown;
+}
+
+export interface ToolError {
+  error: string;
+  [key: string]: unknown;
+}
+
+export type ToolOutput = ToolResult | ToolError;
+
+export const isError = (r: ToolOutput): r is ToolError => "error" in r;
+
+// ---------- formatting, in the pages' words ----------
+
+const plain = (s: string): string => s.replace(/[\u00a0\u202f]/g, " ").replace(/\u2212/g, "-");
+/** "$82.2 billion". */
+export const dollars = (n: number): string => plain(money(n, { words: true }));
+/** Whole dollars for per-resident figures: "$14,177". */
+const perResidentText = (n: number): string => plain(money(Math.round(n), { style: "exact" }));
+/** One decimal: 4.25 -> 4.3. */
+export const round1 = (n: number): number => Math.round(n * 10) / 10;
+const pctText = (n: number): string => `${round1(n)}%`;
+const fy = (y: number): string => `fiscal ${y}`;
+const num = (f: Fig | undefined): number | null => (typeof f === "number" ? f : null);
+const figText = (f: Fig | undefined): string =>
+  typeof f === "number" ? dollars(f) : (f ?? "not reported");
+
+const clampInt = (v: unknown, lo: number, hi: number, fallback: number): number => {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : fallback;
+};
+const str = (v: unknown, max = 120): string => (typeof v === "string" ? v.slice(0, max) : "");
+
+// ---------- finding a place ----------
+
+const STATE_HINT = /\b(state|state government|commonwealth)\b/;
+
+function norm(s: string): string {
+  return s
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/\bsaint\b/g, "st")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const FEDERAL_WORDS = new Set([
+  "us",
+  "usa",
+  "united states",
+  "federal",
+  "federal government",
+  "the federal government",
+  "national",
+  "the us",
+  "us government",
+  "united states government",
+]);
+
+/** A place by name, "Name, ST", "Name, State", slug or id: one match, or the candidates. */
+export function resolvePlace(
+  facts: Facts,
+  query: string,
+): { place: AskIndexEntry } | { error: string; candidates: string[] } {
+  const raw = norm(query.replace(/^(the )?(city|state|commonwealth) of /i, ""));
+  if (raw === "") return { error: "Name a place.", candidates: [] };
+  const all = facts.index;
+  const byId = all.find((p) => p.id === query.trim() || p.slug === query.trim().toLowerCase());
+  if (byId !== undefined) return { place: byId };
+  if (FEDERAL_WORDS.has(raw)) {
+    const us = all.find((p) => p.kind === "federal");
+    if (us !== undefined) return { place: us };
+  }
+  if (/^(washington )?d ?c$|^washington d c$|^district of columbia$/.test(raw)) {
+    const dc = all.find((p) => p.id === "11");
+    if (dc !== undefined) return { place: dc };
+  }
+  // A trailing state, by code or name: "Portland, OR", "Charleston West Virginia".
+  const exact = all.filter((p) => norm(p.name) === raw);
+  if (exact.length === 1 && exact[0] !== undefined) return { place: exact[0] };
+  // The longest tail wins, so "West Virginia" isn't read as "Virginia".
+  let name = raw;
+  let state: string | null = null;
+  let longest = 0;
+  for (const s of all.filter((p) => p.kind === "state"))
+    for (const tail of [norm(s.name), (s.code ?? "").toLowerCase()])
+      if (tail.length > longest && raw.endsWith(` ${tail}`) && raw.length > tail.length + 1) {
+        longest = tail.length;
+        name = raw.slice(0, -tail.length - 1).trim();
+        state = s.name;
+      }
+  const wantsState = STATE_HINT.test(norm(query));
+  let hits = all.filter(
+    (p) => norm(p.name) === name && (state === null || p.state === state || p.name === state),
+  );
+  if (hits.length === 0 && name.endsWith(" city"))
+    hits = all.filter((p) => p.kind === "city" && norm(p.name) === name.slice(0, -5));
+  if (hits.length === 0 && name.length === 2 && state === null)
+    hits = all.filter((p) => p.kind === "state" && (p.code ?? "").toLowerCase() === name);
+  if (hits.length === 0)
+    hits = all.filter(
+      (p) =>
+        norm(p.name).startsWith(name) && name.length >= 3 && (state === null || p.state === state),
+    );
+  if (hits.length > 1 && wantsState) hits = hits.filter((p) => p.kind === "state");
+  if (hits.length > 1) {
+    const states = hits.filter((p) => p.kind === "state");
+    // "New York" is the state; the city is "New York City".
+    if (states.length === 1 && norm(states[0]?.name ?? "") === name) hits = states;
+  }
+  const only = hits[0];
+  if (hits.length === 1 && only !== undefined) return { place: only };
+  if (hits.length > 1)
+    return {
+      error: `More than one place matches "${query}". Ask again with the state.`,
+      candidates: hits.map(label),
+    };
+  return {
+    error: `This site has no place called "${query}". It covers the federal government, every state and DC, and about 65 large cities.`,
+    candidates: [],
+  };
+}
+
+const label = (p: AskIndexEntry): string =>
+  p.kind === "city" ? `${p.name}, ${p.code ?? ""}` : p.name;
+
+function load(facts: Facts, query: unknown): AskPlace | ToolError {
+  const found = resolvePlace(facts, str(query));
+  if ("error" in found) return { error: found.error, candidates: found.candidates };
+  const place = facts.place(found.place.id);
+  return place ?? { error: `No data file for ${found.place.name}.` };
+}
+
+function scopeOf(place: AskPlace, wanted: unknown): AskScope | ToolError {
+  const scope =
+    (typeof wanted === "string" && place.scopes.find((s) => s.scope === wanted)) || place.scopes[0];
+  if (scope === undefined) return { error: `${place.name} has no Census or Treasury figures.` };
+  return scope;
+}
+
+const who = (place: AskPlace, scope: AskScope): string =>
+  place.kind === "federal"
+    ? "The federal government"
+    : scope.scope === "state_and_local"
+      ? `${place.name}'s state and local governments together`
+      : scope.scope === "state_government"
+        ? `${place.name}'s state government`
+        : `${place.name}'s ${scope.label.toLowerCase()}`;
+
+// ---------- finances ----------
+
+function perResident(f: Fig, population: number | null): number | null {
+  const v = num(f);
+  return v === null || population === null || population <= 0 ? null : Math.round(v / population);
+}
+
+/** Change from an earlier year to a later one; after inflation in the later year's dollars. */
+function changeOf(
+  place: AskPlace,
+  from: AskYear,
+  to: AskYear,
+  measure: "spending" | "revenue" | "debt",
+): Record<string, unknown> | null {
+  const a = num(from[measure]);
+  const b = num(to[measure]);
+  if (a === null || b === null || a === 0) return null;
+  const out: Record<string, unknown> = {
+    measure,
+    from_year: from.year,
+    to_year: to.year,
+    from: a,
+    to: b,
+    difference: b - a,
+    change_percent: round1((b / a - 1) * 100),
+  };
+  const fa = place.prices?.[String(from.year)];
+  const fb = place.prices?.[String(to.year)];
+  if (fa !== undefined && fb !== undefined && fb > 0) {
+    const before = (a * fa) / fb; // the earlier amount in the later year's dollars
+    out["from_in_" + to.year + "_dollars"] = Math.round(before);
+    out["change_percent_after_inflation"] = round1((b / before - 1) * 100);
+  }
+  return out;
+}
+
+function breakdown(
+  scope: AskScope,
+  y: AskYear,
+  which: "spending" | "revenue",
+  limit: number,
+): { name: string; amount: number; share_percent: number | null }[] {
+  const total = num(y[which]);
+  const parts = which === "spending" ? y.byFunction : y.bySource;
+  return Object.entries(parts)
+    .flatMap(([k, f]) => (typeof f === "number" && f !== 0 ? [{ k, f }] : []))
+    .sort((a, b) => b.f - a.f)
+    .slice(0, limit)
+    .map(({ k, f }) => ({
+      name: scope.labels[k] ?? k.replace(/_/g, " "),
+      amount: f,
+      share_percent: total === null || total <= 0 ? null : round1((f / total) * 100),
+    }));
+}
+
+function financePages(place: AskPlace, scope: AskScope): AskLink[] {
+  const p = scope.pages;
+  const name = place.kind === "federal" ? "Federal government" : place.name;
+  const links: AskLink[] = [];
+  const add = (key: string, what: string) => {
+    const href = p[key];
+    if (href !== undefined) links.push({ label: `${name}: ${what}`, href });
+  };
+  add("overview", "overview");
+  add("spending", "where it goes");
+  add("revenue", "where it comes from");
+  add("debt", place.kind === "federal" ? "deficit and debt" : "debt");
+  return links;
+}
+
+export function getFinances(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  const scope = scopeOf(place, input["scope"]);
+  if ("error" in scope) return scope;
+  const first = clampInt(input["first_year"], 1900, 2100, 0);
+  const last = clampInt(input["last_year"], 1900, 2100, 9999);
+  const years = scope.years.filter((y) => y.year >= first && y.year <= last).slice(-15);
+  const latest = years.at(-1);
+  const earliest = years[0];
+  if (latest === undefined || earliest === undefined)
+    return {
+      error: `No figures for ${place.name} in those years. The site has ${fy(scope.years[0]?.year ?? 0)} to ${fy(scope.years.at(-1)?.year ?? 0)}.`,
+    };
+  const federal = place.kind === "federal";
+  const rows = years.map((y) => {
+    const row: Record<string, unknown> = {
+      fiscal_year: y.year,
+      spending: y.spending,
+      revenue: y.revenue,
+      debt: y.debt,
+      population: y.population,
+      spending_per_resident: perResident(y.spending, y.population),
+      revenue_per_resident: perResident(y.revenue, y.population),
+      debt_per_resident: perResident(y.debt, y.population),
+    };
+    const s = num(y.spending);
+    const r = num(y.revenue);
+    if (federal && s !== null && r !== null) row[s >= r ? "deficit" : "surplus"] = Math.abs(s - r);
+    if (y.mostlyEstimated) row["mostly_census_estimate"] = true;
+    if (y.understates) row["census_understates"] = y.understates;
+    return row;
+  });
+  const changes = (["spending", "revenue", "debt"] as const).flatMap((m) => {
+    const withValue = years.filter((y) => num(y[m]) !== null);
+    const a = withValue[0];
+    const b = withValue.at(-1);
+    if (a === undefined || b === undefined || a === b) return [];
+    const c = changeOf(place, a, b, m);
+    return c === null ? [] : [c];
+  });
+  const byYear = clampInt(input["breakdown_year"], 1900, 2100, latest.year);
+  const by = years.find((y) => y.year === byYear) ?? scope.years.find((y) => y.year === byYear);
+  const limit = clampInt(input["breakdown_limit"], 3, 20, 8);
+
+  const w = who(place, scope);
+  const summary: string[] = [];
+  const pr = perResident(latest.spending, latest.population);
+  summary.push(
+    `${w}, ${fy(latest.year)}: spending ${figText(latest.spending)}${pr === null ? "" : ` (${perResidentText(pr)} per resident)`}, revenue ${figText(latest.revenue)}, debt ${figText(latest.debt)} (${scope.debtKind}).`,
+  );
+  if (federal) {
+    const s = num(latest.spending);
+    const r = num(latest.revenue);
+    if (s !== null && r !== null)
+      summary.push(
+        `The ${s >= r ? "deficit" : "surplus"} in ${fy(latest.year)} was ${dollars(Math.abs(s - r))}.`,
+      );
+  }
+  for (const c of changes) {
+    const after = c["change_percent_after_inflation"];
+    summary.push(
+      `${String(c["measure"]).replace(/^./, (x) => x.toUpperCase())} went from ${dollars(c["from"] as number)} in ${fy(c["from_year"] as number)} to ${dollars(c["to"] as number)} in ${fy(c["to_year"] as number)}: ${pctText(c["change_percent"] as number)} before inflation${typeof after === "number" ? `, ${pctText(after)} after inflation` : ""}.`,
+    );
+  }
+  if (latest.mostlyEstimated)
+    summary.push(`Census estimated most of ${fy(latest.year)}'s figures for ${place.name}.`);
+  for (const u of latest.understates ?? []) summary.push(u);
+
+  return {
+    place: place.name,
+    level_of_government: scope.label,
+    other_levels: place.scopes.filter((s) => s !== scope).map((s) => s.scope),
+    basis:
+      scope.basis === "treasury_mts"
+        ? "Treasury's Monthly Treasury Statement, federal fiscal years (October to September)"
+        : "Census general revenue and general spending (utilities, liquor stores and insurance trusts such as pensions are outside these totals)",
+    debt_kind: scope.debtKind,
+    unit: "dollars",
+    years: rows,
+    changes,
+    breakdown_year: by?.year ?? null,
+    spending_by_function: by === undefined ? [] : breakdown(scope, by, "spending", limit),
+    revenue_by_source: by === undefined ? [] : breakdown(scope, by, "revenue", limit),
+    years_available: `${fy(scope.years[0]?.year ?? 0)} to ${fy(scope.years.at(-1)?.year ?? 0)}`,
+    notes: scope.notes.slice(0, 3),
+    summary,
+    sources: financePages(place, scope),
+  };
+}
+
+// ---------- gaps ----------
+
+function gapResult(place: AskPlace, dataset: "checkbook" | "budget"): ToolResult {
+  const gap = place.gaps.find((g) => g.dataset === dataset);
+  const what = dataset === "checkbook" ? "payment records (checkbook)" : "budget";
+  const page =
+    place.gapPages === null
+      ? place.href
+      : dataset === "checkbook"
+        ? place.gapPages.checkbook
+        : place.gapPages.budget;
+  const summary =
+    gap === undefined
+      ? [
+          `The site doesn't have ${place.name}'s ${what} yet: it hasn't been read and checked so far.`,
+        ]
+      : [
+          `The site has no ${what} for ${place.name}. ${gap.reason}: ${gap.text} Checked ${gap.checked}.`,
+        ];
+  return {
+    place: place.name,
+    dataset,
+    available: false,
+    reason: gap?.reason ?? "Not added to this site yet",
+    explanation: gap?.text ?? null,
+    official_pages: gap?.links ?? [],
+    checked: gap?.checked ?? null,
+    summary,
+    sources: [
+      { label: `${place.name}: ${dataset === "checkbook" ? "payees" : "budget"}`, href: page },
+    ],
+  };
+}
+
+export function whyMissing(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal")
+    return { error: "The federal government has no checkbook or budget tab on this site." };
+  const wanted = str(input["dataset"]);
+  const datasets = (["checkbook", "budget"] as const).filter(
+    (d) => wanted === "" || wanted === "any" || wanted === d,
+  );
+  const have = {
+    checkbook: place.checkbook !== null,
+    budget: place.budget !== null,
+    federal_money: place.federalMoney !== null,
+    census_finances: place.scopes.length > 0,
+  };
+  const results = datasets.map((d) => (have[d] ? null : gapResult(place, d)));
+  const missing = results.filter((r): r is ToolResult => r !== null);
+  const present = datasets.filter((d) => have[d]);
+  return {
+    place: place.name,
+    has: have,
+    missing: missing.map(({ summary: _s, sources: _l, ...rest }) => rest),
+    summary: [
+      ...present.map(
+        (d) =>
+          `The site does have ${place.name}'s ${d === "checkbook" ? "payment records" : "budget"}.`,
+      ),
+      ...missing.flatMap((m) => m.summary),
+    ],
+    sources: [
+      ...missing.flatMap((m) => m.sources),
+      { label: `${place.name}: sources`, href: place.sourcesPage },
+    ],
+  };
+}
+
+// ---------- budget ----------
+
+export function getBudget(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal")
+    return {
+      error: "This site has no federal budget books; use get_finances for the federal government.",
+    };
+  if (place.budget === null) return gapResult(place, "budget");
+  const year = clampInt(input["fiscal_year"], 1900, 2100, 0);
+  const cycles = place.budget.cycles
+    .filter((c) => year === 0 || c.snapshots.some((s) => s.fiscalYear === year))
+    .slice(-2);
+  if (cycles.length === 0)
+    return {
+      error: `No budget for ${fy(year)} in ${place.name}'s budget books on this site.`,
+      years_available: [
+        ...new Set(place.budget.cycles.flatMap((c) => c.snapshots.map((s) => s.fiscalYear))),
+      ].filter((y) => y !== null),
+    };
+  const out = cycles.map((c) => ({
+    cycle: c.label,
+    cadence: c.cadence,
+    snapshots: c.snapshots
+      .filter((s) => year === 0 || s.fiscalYear === year || s.fiscalYear === null)
+      .map((s) => ({
+        fiscal_year: s.fiscalYear,
+        stage: s.stageLabel,
+        totals: s.totals,
+        largest_departments: s.departments.slice(0, 8),
+        departments_fund_scope: s.departmentsScope,
+      })),
+  }));
+  const summary: string[] = [];
+  for (const c of cycles) {
+    for (const s of c.snapshots.filter((x) => year === 0 || x.fiscalYear === year)) {
+      const spend = s.totals.filter((t) => t.measure === "Spending");
+      if (spend.length === 0) continue;
+      summary.push(
+        `${place.name}, ${s.fiscalYear === null ? c.label : fy(s.fiscalYear)}, ${s.stageLabel.toLowerCase()}: ${spend.map((t) => `${t.scope} ${dollars(t.amount)}`).join("; ")}.`,
+      );
+    }
+  }
+  return {
+    place: place.name,
+    unit: "dollars (positions are full-time equivalents)",
+    note: "Budget figures are the government's own plan, on its own basis: they differ from the Census figures used elsewhere on the site.",
+    cycles: out,
+    summary: summary.slice(-6),
+    sources: [{ label: `${place.name}: budget`, href: place.budget.href }],
+  };
+}
+
+// ---------- checkbook ----------
+
+function checkbookYear(place: AskPlace, year: number): AskCheckbookYear | undefined {
+  const years = place.checkbook?.years ?? [];
+  if (year !== 0) return years.find((y) => y.fiscalYear === year);
+  return [...years].reverse().find((y) => y.complete) ?? years.at(-1);
+}
+
+export function getCheckbook(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal")
+    return {
+      error:
+        "This site has no federal checkbook; federal awards are in get_federal_money for a state or city.",
+    };
+  if (place.checkbook === null) return gapResult(place, "checkbook");
+  const y = checkbookYear(place, clampInt(input["fiscal_year"], 1900, 2100, 0));
+  if (y === undefined)
+    return {
+      error: `No checkbook year ${String(input["fiscal_year"])} for ${place.name}.`,
+      years_available: place.checkbook.years.map((x) => x.fiscalYear),
+    };
+  const limit = clampInt(input["payees_limit"], 1, 25, 10);
+  const share = (n: number) => (y.total > 0 ? round1((n / y.total) * 100) : null);
+  const top10 =
+    y.payees === null ? null : y.payees.rows.slice(0, 10).reduce((s, r) => s + r.amount, 0);
+  const summary = [
+    `${place.name}'s checkbook, ${y.label}: ${dollars(y.total)} paid${y.complete ? "" : " so far (the year is still in progress)"}, by ${y.agencyCount} agencies.`,
+  ];
+  const a0 = y.agencies[0];
+  if (a0 !== undefined)
+    summary.push(`The agency that paid the most was ${a0.name}: ${dollars(a0.amount)}.`);
+  const p0 = y.payees?.rows[0];
+  if (p0 !== undefined) summary.push(`The largest payee was ${p0.name}: ${dollars(p0.amount)}.`);
+  if (top10 !== null && share(top10) !== null)
+    summary.push(`The 10 largest payees received ${pctText(share(top10) as number)} of payments.`);
+  if (y.payees !== null)
+    summary.push(`${y.payees.individuals.label}: ${dollars(y.payees.individuals.amount)} in all.`);
+  return {
+    place: place.name,
+    fiscal_year: y.fiscalYear,
+    year_label: y.label,
+    complete_year: y.complete,
+    unit: "dollars",
+    total_paid: y.total,
+    payment_count: y.paymentCount,
+    agency_count: y.agencyCount,
+    largest_agencies: y.agencies
+      .slice(0, 10)
+      .map((a) => ({ ...a, share_percent: share(a.amount) })),
+    what_was_bought:
+      y.categories === null
+        ? "not reported"
+        : y.categories.map((c) => ({ ...c, share_percent: share(c.amount) })),
+    largest_payees:
+      y.payees === null
+        ? "not reported"
+        : y.payees.rows.slice(0, limit).map((r) => ({ ...r, share_percent: share(r.amount) })),
+    organizations_listed: y.payees?.listed ?? null,
+    payments_to_individuals: y.payees?.individuals ?? null,
+    top_10_payees_share_percent: top10 === null ? null : share(top10),
+    privacy: "People are never named: every payment to a person is in the one total above.",
+    years_available: place.checkbook.years.map((x) => ({
+      fiscal_year: x.fiscalYear,
+      total_paid: x.total,
+      complete: x.complete,
+    })),
+    measure_note:
+      "Payments in the government's own accounting system: a different measure from the Census figures, so they won't match.",
+    summary,
+    sources: [{ label: `${place.name}: payees`, href: place.checkbook.href }],
+  };
+}
+
+// ---------- federal money ----------
+
+export function getFederalMoney(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal")
+    return {
+      error:
+        "For the federal government's own revenue and spending use get_finances. Federal money to a place is per state or city.",
+    };
+  const f = place.federalMoney;
+  if (f === null)
+    return {
+      error: `The site has no federal award figures for ${place.name}.`,
+      sources: [{ label: `${place.name}: sources`, href: place.sourcesPage }],
+    };
+  const summary = [
+    `Federal awards obligated for work in ${place.name}, federal ${fy(f.fiscalYear)} (${f.period}): ${dollars(f.total)}${f.perResident === null ? "" : `, ${perResidentText(f.perResident)} per resident`}. Grants were ${dollars(f.grants)}.`,
+  ];
+  if (f.cityGovernment !== null)
+    summary.push(`Of that, the city government itself received ${dollars(f.cityGovernment)}.`);
+  const p0 = f.programs[0];
+  if (p0 !== undefined)
+    summary.push(`The largest grant program was ${p0.name}: ${dollars(p0.amount)}.`);
+  return {
+    place: place.name,
+    federal_fiscal_year: f.fiscalYear,
+    period: f.period,
+    unit: "dollars",
+    total_awards: f.total,
+    by_award_type: f.byType,
+    per_resident: f.perResident === null ? null : Math.round(f.perResident),
+    grants_total: f.grants,
+    largest_grant_programs: f.programs.slice(0, 8),
+    largest_grant_agencies: f.agencies.slice(0, 8),
+    city_government_received: f.cityGovernment,
+    recipients: f.recipients,
+    caveats: [
+      "These are awards obligated (promised), not cash paid.",
+      "Counted where the work happens (place of performance).",
+      "Direct payments such as Medicare and Social Security are left out of every state and city.",
+    ],
+    summary,
+    sources: [{ label: `${place.name}: federal money`, href: f.href }],
+  };
+}
+
+// ---------- comparisons ----------
+
+export const MEASURES = [
+  "spending",
+  "revenue",
+  "debt",
+  "federal_awards",
+  "federal_grants",
+  ...SPENDING_FUNCTIONS.map((f) => `spending.${f}`),
+  ...REVENUE_SOURCES.map((s) => `revenue.${s}`),
+] as const;
+
+interface Pick {
+  place: AskPlace;
+  scope: AskScope | null;
+  year: number;
+  value: number;
+  population: number | null;
+}
+
+function measureLabel(m: string, scope: AskScope | null): string {
+  if (m === "federal_awards") return "federal awards";
+  if (m === "federal_grants") return "federal grants";
+  const [, key] = m.split(".");
+  if (key !== undefined)
+    return `${(scope?.labels[key] ?? key.replace(/_/g, " ")).toLowerCase()} ${m.startsWith("spending") ? "spending" : "revenue"}`;
+  return m;
+}
+
+/** Values of a measure for one place, by fiscal year. */
+function valuesOf(place: AskPlace, scope: AskScope | null, m: string): Map<number, Pick> {
+  const out = new Map<number, Pick>();
+  if (m === "federal_awards" || m === "federal_grants") {
+    const f = place.federalMoney;
+    if (f !== null) {
+      const v = m === "federal_awards" ? f.total : f.grants;
+      out.set(f.fiscalYear, {
+        place,
+        scope,
+        year: f.fiscalYear,
+        value: v,
+        population: f.population,
+      });
+    }
+    return out;
+  }
+  if (scope === null) return out;
+  const [head, key] = m.split(".");
+  for (const y of scope.years) {
+    const f =
+      key === undefined
+        ? y[head as "spending" | "revenue" | "debt"]
+        : head === "spending"
+          ? y.byFunction[key]
+          : y.bySource[key];
+    const v = num(f);
+    if (v !== null)
+      out.set(y.year, { place, scope, year: y.year, value: v, population: y.population });
+  }
+  return out;
+}
+
+function scopeFor(place: AskPlace, wanted: string): AskScope | null {
+  if (place.kind === "city") return place.scopes[0] ?? null;
+  return place.scopes.find((s) => s.scope === wanted) ?? place.scopes[0] ?? null;
+}
+
+const valueOf = (p: Pick, perRes: boolean): number | null =>
+  perRes
+    ? p.population === null || p.population <= 0
+      ? null
+      : Math.round(p.value / p.population)
+    : p.value;
+
+export function comparePlaces(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const names = Array.isArray(input["places"])
+    ? input["places"].slice(0, 6).map((x) => str(x))
+    : [];
+  if (names.length < 2) return { error: "Give two to six places to compare." };
+  const m = str(input["measure"]) || "spending";
+  if (!(MEASURES as readonly string[]).includes(m))
+    return { error: `Unknown measure "${m}".`, measures: MEASURES };
+  const perRes = input["per_resident"] === true;
+  const wantScope = str(input["scope"]) || "state_government";
+  const places: AskPlace[] = [];
+  for (const n of names) {
+    const p = load(facts, n);
+    if ("error" in p) return p;
+    places.push(p);
+  }
+  const series = places.map((p) => valuesOf(p, scopeFor(p, wantScope), m));
+  const asked = clampInt(input["fiscal_year"], 1900, 2100, 0);
+  const common = [...(series[0]?.keys() ?? [])]
+    .filter((y) => series.every((s) => s.has(y)))
+    .sort((a, b) => a - b);
+  const year = asked !== 0 ? (common.includes(asked) ? asked : null) : (common.at(-1) ?? null);
+  const label = measureLabel(m, places[0]?.scopes[0] ?? null) + (perRes ? " per resident" : "");
+  const levels = places.map((p) => scopeFor(p, wantScope)?.label ?? "");
+  const mixed = new Set(levels).size > 1;
+  const sources = places.flatMap((p) => {
+    const s = scopeFor(p, wantScope);
+    const href = m.startsWith("federal")
+      ? p.federalMoney?.href
+      : m.startsWith("revenue")
+        ? s?.pages["revenue"]
+        : m === "debt"
+          ? s?.pages["debt"]
+          : s?.pages["spending"];
+    return href === undefined ? [] : [{ label: `${p.name}: ${label}`, href }];
+  });
+
+  if (year === null) {
+    // No year that every place has: each one's latest, side by side, never subtracted or divided.
+    const rows = series.map((s, i) => {
+      const latest = [...s.values()].sort((a, b) => a.year - b.year).at(-1);
+      return {
+        place: places[i]?.name,
+        fiscal_year: latest?.year ?? null,
+        value: latest === undefined ? null : valueOf(latest, perRes),
+      };
+    });
+    return {
+      measure: label,
+      same_year: false,
+      note:
+        asked !== 0
+          ? `Not every place has ${fy(asked)}. Figures from different years are shown side by side and never compared.`
+          : "These places have no year in common. Figures from different years are shown side by side and never compared.",
+      rows,
+      summary: rows.map((r) =>
+        r.value === null
+          ? `${r.place}: not reported.`
+          : `${r.place}, ${fy(r.fiscal_year ?? 0)}: ${perRes ? perResidentText(r.value) : dollars(r.value)}.`,
+      ),
+      sources,
+    };
+  }
+
+  const picks = series.map((s) => s.get(year) as Pick);
+  const rows = picks.map((p, i) => ({
+    place: p.place.name,
+    level_of_government: levels[i],
+    fiscal_year: year,
+    value: valueOf(p, perRes),
+    population: p.population,
+  }));
+  const base = rows[0];
+  const comparisons = rows.slice(1).flatMap((r) => {
+    if (base === undefined || base.value === null || r.value === null || base.value === 0)
+      return [];
+    return [
+      {
+        place: r.place,
+        compared_with: base.place,
+        difference: r.value - base.value,
+        ratio: Math.round((r.value / base.value) * 100) / 100,
+        percent_more_or_less: round1((r.value / base.value - 1) * 100),
+      },
+    ];
+  });
+  const ranked = [...rows]
+    .filter((r) => r.value !== null)
+    .sort((a, b) => (b.value as number) - (a.value as number))
+    .map((r, i) => ({ rank: i + 1, place: r.place, value: r.value }));
+  const fmt = (v: number) => (perRes ? perResidentText(v) : dollars(v));
+  return {
+    measure: label,
+    fiscal_year: year,
+    same_year: true,
+    unit: perRes ? "dollars per resident (same year's population)" : "dollars",
+    mixed_levels_of_government: mixed,
+    rows,
+    comparisons,
+    ranked,
+    summary: [
+      `${label.replace(/^./, (x) => x.toUpperCase())}, ${m.startsWith("federal") ? "federal " : ""}${fy(year)}: ${rows.map((r) => `${r.place} ${r.value === null ? "not reported" : fmt(r.value)}`).join("; ")}.`,
+      ...comparisons.map(
+        (c) =>
+          `${c.place} is ${pctText(Math.abs(c.percent_more_or_less))} ${c.percent_more_or_less >= 0 ? "more" : "less"} than ${c.compared_with}.`,
+      ),
+      ...(mixed ? ["These are different levels of government, so they do different things."] : []),
+    ],
+    sources,
+  };
+}
+
+export function rankPlaces(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const kind = str(input["kind"]) === "city" ? "city" : "state";
+  const m = str(input["measure"]) || "spending";
+  if (!(MEASURES as readonly string[]).includes(m))
+    return { error: `Unknown measure "${m}".`, measures: MEASURES };
+  const perRes = input["per_resident"] === true;
+  const wantScope = str(input["scope"]) || "state_government";
+  const order = str(input["order"]) === "asc" ? "asc" : "desc";
+  const limit = clampInt(input["limit"], 1, 15, 10);
+  const all = facts.index
+    .filter((e) => e.kind === kind)
+    .map((e) => facts.place(e.id))
+    .filter((p): p is AskPlace => p !== null);
+  // Only one level of government in a ranking: DC has no state government apart from its local one.
+  const federal = m.startsWith("federal");
+  const places = all.filter(
+    (p) => federal || kind === "city" || p.scopes.some((s) => s.scope === wantScope),
+  );
+  const leftOut = all.filter((p) => !places.includes(p)).map((p) => p.name);
+  const series = places.map((p) => valuesOf(p, scopeFor(p, wantScope), m));
+  // The year most places have as their latest, unless one is asked for.
+  const latestYears = series.map((s) => Math.max(0, ...s.keys())).filter((y) => y > 0);
+  const counts = new Map<number, number>();
+  for (const y of latestYears) counts.set(y, (counts.get(y) ?? 0) + 1);
+  const common = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+  const year = clampInt(input["fiscal_year"], 1900, 2100, common ?? 0);
+  const rows = series
+    .map((s) => s.get(year))
+    .filter((p): p is Pick => p !== undefined)
+    .map((p) => ({
+      place: p.place.kind === "city" ? `${p.place.name}, ${p.place.code ?? ""}` : p.place.name,
+      value: valueOf(p, perRes),
+      href: p.place.href,
+    }))
+    .filter((r): r is { place: string; value: number; href: string } => r.value !== null)
+    .sort((a, b) => (order === "desc" ? b.value - a.value : a.value - b.value));
+  const missing = places.length - rows.length;
+  const top = rows.slice(0, limit).map((r, i) => ({ rank: i + 1, place: r.place, value: r.value }));
+  const label = measureLabel(m, places[0]?.scopes[0] ?? null) + (perRes ? " per resident" : "");
+  const levelWord =
+    kind === "city"
+      ? "city governments"
+      : wantScope === "state_and_local"
+        ? "states, state and local governments together"
+        : "state governments";
+  const fmt = (v: number) => (perRes ? perResidentText(v) : dollars(v));
+  return {
+    measure: label,
+    compared: levelWord,
+    fiscal_year: year,
+    order: order === "desc" ? "largest first" : "smallest first",
+    places_ranked: rows.length,
+    places_without_a_figure_that_year: missing,
+    left_out_other_level_of_government: leftOut,
+    unit: perRes ? "dollars per resident (same year's population)" : "dollars",
+    rows: top,
+    summary: [
+      `${label.replace(/^./, (x) => x.toUpperCase())} among ${rows.length} ${levelWord}, ${fy(year)}, ${order === "desc" ? "largest" : "smallest"} first: ${top.map((r) => `${r.rank}. ${r.place} ${fmt(r.value)}`).join("; ")}.`,
+    ],
+    sources: [
+      { label: "Compare places", href: "/compare/" },
+      ...rows.slice(0, Math.min(3, limit)).map((r) => ({ label: r.place, href: r.href })),
+    ],
+  };
+}
+
+export function findPlaces(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const q = str(input["query"]);
+  const found = resolvePlace(facts, q);
+  const n = norm(q);
+  const matches =
+    "place" in found
+      ? [found.place]
+      : facts.index.filter(
+          (p) => n.length >= 2 && (norm(p.name).includes(n) || norm(p.state ?? "") === n),
+        );
+  const list = matches.slice(0, 12).map((p) => ({
+    name: label(p),
+    kind: p.kind,
+    state: p.state,
+    page: `/${p.slug}/`,
+  }));
+  return {
+    matches: list,
+    coverage: "The federal government, all 50 states and DC, and about 65 large cities.",
+    summary:
+      list.length === 0
+        ? [`No place on this site matches "${q}".`]
+        : [`Places matching "${q}": ${list.map((p) => p.name).join(", ")}.`],
+    sources: list.slice(0, 3).map((p) => ({ label: p.name, href: p.page })),
+  };
+}
+
+// ---------- the tool list the model sees ----------
+
+const place = {
+  type: "string",
+  description: 'A place name: "Minnesota", "Minneapolis", "Portland, OR", "federal government".',
+};
+const scope = {
+  type: "string",
+  enum: ["state_government", "state_and_local", "city_government", "federal"],
+  description:
+    "Level of government. States default to the state government alone; state_and_local adds every local government in the state.",
+};
+
+export interface ToolDef {
+  name: string;
+  description: string;
+  input_schema: Record<string, unknown>;
+}
+
+export const TOOL_DEFS: readonly ToolDef[] = [
+  {
+    name: "get_finances",
+    description:
+      "Census (states, cities) or Treasury (federal) revenue, spending and debt by fiscal year for one place, with per-resident figures, changes before and after inflation, and the largest spending functions and revenue sources for one year. The federal result includes the deficit.",
+    input_schema: {
+      type: "object",
+      properties: {
+        place,
+        scope,
+        first_year: { type: "integer" },
+        last_year: { type: "integer" },
+        breakdown_year: {
+          type: "integer",
+          description: "Year for the spending and revenue breakdown; defaults to the last year.",
+        },
+        breakdown_limit: { type: "integer" },
+      },
+      required: ["place"],
+    },
+  },
+  {
+    name: "get_budget",
+    description:
+      "A state's or city's own budget books: proposed and adopted totals (all funds, general fund), and the largest departments, by fiscal year. Says why when the site has no budget.",
+    input_schema: {
+      type: "object",
+      properties: { place, fiscal_year: { type: "integer" } },
+      required: ["place"],
+    },
+  },
+  {
+    name: "get_checkbook",
+    description:
+      "A state's or city's checkbook (payment records) for one fiscal year: total paid, the agencies that paid the most, what was bought, and the organizations paid the most. People are never named. Says why when the site has no checkbook.",
+    input_schema: {
+      type: "object",
+      properties: { place, fiscal_year: { type: "integer" }, payees_limit: { type: "integer" } },
+      required: ["place"],
+    },
+  },
+  {
+    name: "get_federal_money",
+    description:
+      "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself.",
+    input_schema: { type: "object", properties: { place }, required: ["place"] },
+  },
+  {
+    name: "compare_places",
+    description:
+      "Compare two to six places on one measure in the same fiscal year, in dollars or per resident. Code computes the differences and percentages; figures from different years are never compared.",
+    input_schema: {
+      type: "object",
+      properties: {
+        places: { type: "array", items: { type: "string" } },
+        measure: { type: "string", enum: MEASURES },
+        per_resident: { type: "boolean" },
+        fiscal_year: { type: "integer" },
+        scope: { type: "string", enum: ["state_government", "state_and_local"] },
+      },
+      required: ["places", "measure"],
+    },
+  },
+  {
+    name: "rank_places",
+    description:
+      "Rank every state, or every city on the site, by one measure in one fiscal year, in dollars or per resident.",
+    input_schema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["state", "city"] },
+        measure: { type: "string", enum: MEASURES },
+        per_resident: { type: "boolean" },
+        fiscal_year: { type: "integer" },
+        scope: { type: "string", enum: ["state_government", "state_and_local"] },
+        order: { type: "string", enum: ["desc", "asc"] },
+        limit: { type: "integer" },
+      },
+      required: ["kind", "measure"],
+    },
+  },
+  {
+    name: "why_missing",
+    description:
+      "Why the site has no checkbook or no budget for a place: the reason in plain words, the official pages to look at, and when it was checked.",
+    input_schema: {
+      type: "object",
+      properties: { place, dataset: { type: "string", enum: ["checkbook", "budget", "any"] } },
+      required: ["place"],
+    },
+  },
+  {
+    name: "find_places",
+    description: "Find which places the site covers by name, or list a state's cities.",
+    input_schema: {
+      type: "object",
+      properties: { query: { type: "string" } },
+      required: ["query"],
+    },
+  },
+];
+
+const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => ToolOutput> = {
+  get_finances: getFinances,
+  get_budget: getBudget,
+  get_checkbook: getCheckbook,
+  get_federal_money: getFederalMoney,
+  compare_places: comparePlaces,
+  rank_places: rankPlaces,
+  why_missing: whyMissing,
+  find_places: findPlaces,
+};
+
+/** A short label for the reader while a tool runs: "Looked up Minnesota's finances". */
+export function stepLabel(name: string, input: Record<string, unknown>): string {
+  const p = str(input["place"], 40);
+  switch (name) {
+    case "get_finances":
+      return `Looked up ${p}'s revenue, spending and debt`;
+    case "get_budget":
+      return `Read ${p}'s budget`;
+    case "get_checkbook":
+      return `Read ${p}'s payments`;
+    case "get_federal_money":
+      return `Looked up federal money for ${p}`;
+    case "compare_places":
+      return "Compared places";
+    case "rank_places":
+      return `Ranked ${str(input["kind"]) === "city" ? "cities" : "states"}`;
+    case "why_missing":
+      return `Checked what's missing for ${p}`;
+    case "find_places":
+      return `Searched places for “${str(input["query"], 30)}”`;
+    default:
+      return "Looked something up";
+  }
+}
+
+/** Runs one tool. Never throws: a bad input becomes an error the model can read. */
+export function runTool(facts: Facts, name: string, input: unknown): ToolOutput {
+  const fn = RUN[name];
+  if (fn === undefined) return { error: `Unknown tool "${name}".` };
+  const args =
+    input !== null && typeof input === "object" ? (input as Record<string, unknown>) : {};
+  try {
+    return fn(facts, args);
+  } catch (e) {
+    return { error: `The lookup failed: ${e instanceof Error ? e.message : "unknown error"}.` };
+  }
+}

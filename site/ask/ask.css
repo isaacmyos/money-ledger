@@ -1,0 +1,272 @@
+/* Ask AI: the header button and the chat inside the drawer (site/ask/mount.ts). Linked only on
+   pages that show the button, so ui.css stays within its budget. The drawer itself (side sheet
+   on wide screens, bottom sheet on phones) is the design system's. Tokens only. */
+
+.ask-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  gap: 6px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.ask-open .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  color: var(--accent);
+}
+
+.ask-open:hover {
+  background: var(--chip);
+}
+
+/* On the narrowest phones the mark alone; the name stays for screen readers. */
+@media (max-width: 400px) {
+  .ask-open {
+    width: var(--tap);
+    padding: 0;
+  }
+
+  .ask-open .ask-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The sheet is a column: the conversation scrolls, the question box stays at the bottom. */
+#ask .drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 85vh;
+  height: 85dvh;
+  overflow: hidden;
+}
+
+#ask .drawer-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  #ask .drawer-sheet {
+    width: min(30rem, 100%);
+    height: 100%;
+  }
+}
+
+.ask {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 0;
+}
+
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ask-log:not(:empty) {
+  flex: 1;
+}
+
+.ask-hello {
+  flex: 1;
+  color: var(--ink-2);
+  font-size: var(--text-15);
+  line-height: var(--leading-20);
+}
+
+.ask-hello[hidden] {
+  display: none;
+}
+
+.ask-try {
+  margin-top: var(--space-16);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.ask-sugg {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.ask-chip {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-16);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-14);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ask-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--chip);
+}
+
+.ask-q {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--chip);
+  font-size: var(--text-15);
+  white-space: pre-wrap;
+}
+
+.ask-a {
+  font-size: var(--text-15);
+  line-height: 1.6;
+}
+
+.ask-a p,
+.ask-a ul,
+.ask-a ol {
+  margin: 0 0 var(--space-8);
+}
+
+.ask-a ul,
+.ask-a ol {
+  padding-left: 20px;
+}
+
+.ask-a a {
+  color: var(--accent-text);
+}
+
+.ask-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.ask-steps li {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: var(--text-12);
+}
+
+.ask-wait,
+.ask-note {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.ask-err {
+  padding: 10px 14px;
+  border-radius: var(--radius-12);
+  background: var(--attention-wash);
+  color: var(--ink);
+}
+
+.ask-src {
+  margin: var(--space-8) 0;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-16);
+}
+
+.ask-src-h {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+
+.ask-src ul {
+  margin: var(--space-4) 0 0;
+}
+
+.ask-form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--bg);
+}
+
+.ask-form:focus-within {
+  border-color: var(--accent);
+}
+
+.ask-form textarea {
+  flex: 1;
+  min-height: var(--tap);
+  max-height: 140px;
+  padding: 10px 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  /* 16px keeps phones from zooming into the field. */
+  font-size: var(--text-16);
+}
+
+.ask-send {
+  flex: none;
+  min-width: var(--tap);
+  height: var(--tap);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.ask-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ask-fine {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  text-align: center;
+}
+
+html.js .ask-nojs {
+  display: none;
+}
+
+.ask-nojs {
+  color: var(--ink-2);
+}

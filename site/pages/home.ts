@@ -216,6 +216,7 @@ ${stack(
 )}`;
   return page({
     title: "Every Tax Dollar",
+    ask: "home",
     description:
       "Where public money comes from and where it goes: the federal government, every state and the largest cities, with every number linked to its official source.",
     body,

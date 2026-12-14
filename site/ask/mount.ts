@@ -1,0 +1,90 @@
+// Ask AI in the page shell: the header's Ask button, the chat drawer, and the stylesheet and
+// script they need (ask.css, ask.js), on the home page and every place page. The drawer is the
+// design system's `drawer` (a <dialog>, so focus stays inside and Escape closes it, with the
+// :target fallback); the button is a drawer link that ui.js opens.
+//
+// The off switch: the build reads ANTHROPIC_API_KEY. Without it (local builds, tests, a deploy
+// whose owner hasn't set it), no page shows the button, so none offers something that can't work.
+// ASK_ENABLED=0 turns it off with a key set.
+import { drawer } from "../ui/components/drawer.ts";
+import { esc } from "../ui/html.ts";
+
+export const ASK_CSS_PATH = "/ask.css";
+export const ASK_JS_PATH = "/ask.js";
+export const ASK_DRAWER_ID = "ask";
+
+type Env = Record<string, string | undefined>;
+
+/** Whether this build shows Ask AI: an API key is set and it isn't turned off. */
+export function askEnabled(env: Env = process.env): boolean {
+  return (env["ANTHROPIC_API_KEY"] ?? "").trim() !== "" && env["ASK_ENABLED"] !== "0";
+}
+
+export type AskWhere = "home" | "place";
+
+export interface AskParts {
+  /** Trusted HTML for <head>: the stylesheet and the deferred script. */
+  head: string;
+  /** Trusted HTML for the header's tools: the Ask button. */
+  button: string;
+  /** Trusted HTML for the end of <body>: the drawer. */
+  drawer: string;
+}
+
+const NONE: AskParts = { head: "", button: "", drawer: "" };
+
+// Four rays, the Minnesota site's Ask mark.
+const SPARK = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`;
+
+/** Questions to start with. On a place page "here" is that place (the server knows the page). */
+export const SUGGESTIONS: Record<AskWhere, readonly string[]> = {
+  home: [
+    "Which states spent the most per resident?",
+    "How big was the federal deficit last year?",
+    "Why doesn't Texas have a checkbook on this site?",
+  ],
+  place: [
+    "How has spending here changed, after inflation?",
+    "Who were the largest payees here?",
+    "How much federal money came here?",
+  ],
+};
+
+function body(where: AskWhere): string {
+  const sugg = SUGGESTIONS[where]
+    .map(
+      (q) =>
+        `<li><button type="button" class="ask-chip" data-ask-q="${esc(q)}">${esc(q)}</button></li>`,
+    )
+    .join("");
+  return `<div class="ask" data-ask>
+<div class="ask-log" role="log" aria-live="polite" aria-label="Questions and answers"></div>
+<div class="ask-hello">
+<p>Ask about the figures on this site. Code looks up and computes every number, and checks the answer before it's shown.</p>
+<p class="ask-try" id="ask-try">Try asking</p>
+<ul class="ask-sugg" aria-labelledby="ask-try">${sugg}</ul>
+</div>
+<p class="ask-nojs">Ask AI needs JavaScript. Every figure it uses is on the site's pages: start from <a href="/places/">Places</a>.</p>
+<form class="ask-form js-only" novalidate>
+<label class="sr" for="ask-q">Your question</label>
+<textarea id="ask-q" name="q" rows="2" maxlength="300" placeholder="Ask about spending, budgets, payees…" autofocus></textarea>
+<button class="ask-send" type="submit">Ask</button>
+</form>
+<p class="ask-fine">Nonpartisan, and only from this site's data. Check the linked pages for anything important.</p>
+</div>`;
+}
+
+/** The Ask button, drawer and assets for a page, or nothing when this build has no key. */
+export function askParts(where: AskWhere | null, env: Env = process.env): AskParts {
+  if (where === null || !askEnabled(env)) return NONE;
+  return {
+    head: `\n<link rel="stylesheet" href="${ASK_CSS_PATH}">\n<script src="${ASK_JS_PATH}" defer></script>`,
+    button: `<a class="ibtn ask-open js-only" href="#${ASK_DRAWER_ID}" data-drawer="${ASK_DRAWER_ID}" aria-haspopup="dialog">${SPARK}<span class="ask-word">Ask</span><span class="sr"> AI about this data</span></a>\n`,
+    drawer: `\n${drawer({
+      id: ASK_DRAWER_ID,
+      title: "Ask AI",
+      description: "Answers come only from this site's data.",
+      body: body(where),
+    })}`,
+  };
+}

@@ -1,0 +1,53 @@
+// Ask AI's part of the build: the drawer's stylesheet and script for the pages (/ask.css,
+// /ask.js), and the function's files under dist/_ask/: one compact file per place, an index, and
+// the handler bundled into one module that api/ask.js re-exports. vercel.json includes
+// dist/_ask/** in the function. Written whether or not this build shows the button, so the
+// function and the pages never disagree about the data.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { build as bundle, transform } from "esbuild";
+import type { SiteData } from "../pages/data.ts";
+import { ASK_DIR, askData } from "./facts.ts";
+import { ASK_CSS_PATH, ASK_JS_PATH } from "./mount.ts";
+
+const HERE = import.meta.dirname;
+
+/** Writes the browser files and the function's data and code. */
+export async function writeAsk(data: SiteData, dist: string): Promise<void> {
+  const out = join(dist, ASK_DIR);
+  await mkdir(join(out, "places"), { recursive: true });
+  const facts = askData(data);
+  await writeFile(
+    join(out, "index.json"),
+    JSON.stringify({ index: facts.index, updated: facts.updated }),
+  );
+  await Promise.all(
+    facts.places.map((p) => writeFile(join(out, "places", `${p.id}.json`), JSON.stringify(p))),
+  );
+  const css = await transform(await readFile(join(HERE, "ask.css"), "utf8"), {
+    loader: "css",
+    minify: true,
+    target: "chrome120",
+  });
+  await Promise.all([
+    writeFile(join(dist, ASK_CSS_PATH.slice(1)), css.code),
+    bundle({
+      entryPoints: [join(HERE, "client.ts")],
+      outfile: join(dist, ASK_JS_PATH.slice(1)),
+      bundle: true,
+      minify: true,
+      format: "iife",
+      target: "es2022",
+      logLevel: "silent",
+    }),
+    bundle({
+      entryPoints: [join(HERE, "handler.ts")],
+      outfile: join(out, "handler.mjs"),
+      bundle: true,
+      platform: "node",
+      format: "esm",
+      target: "node22",
+      logLevel: "silent",
+    }),
+  ]);
+}

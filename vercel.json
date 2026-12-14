@@ -1,6 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/ask.js": { "maxDuration": 60, "includeFiles": "dist/_ask/**" }
+  },
   "redirects": [
     {
       "source": "/transparency/:st([a-z]{2})",

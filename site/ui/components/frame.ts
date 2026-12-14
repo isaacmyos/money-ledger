@@ -8,6 +8,7 @@ import { cx, esc } from "../html.ts";
 import { fontPreloads } from "../fonts.ts";
 import { icon } from "../icons.ts";
 import { liftPopovers } from "../popover.ts";
+import { askParts, type AskWhere } from "../../ask/mount.ts";
 
 /** Working name; the final name is still to be decided, so it lives in one place. */
 export const SITE_NAME = "Every Tax Dollar";
@@ -76,9 +77,11 @@ export interface HeaderProps {
   current?: NavKey | undefined;
   /** True on pages with a tab bar: on narrow screens the sections move into a menu. */
   hasTabs?: boolean | undefined;
+  /** Trusted HTML: the Ask button (site/ask/mount.ts), before share. */
+  ask?: string | undefined;
 }
 
-export function siteHeader({ current, hasTabs = false }: HeaderProps = {}): string {
+export function siteHeader({ current, hasTabs = false, ask = "" }: HeaderProps = {}): string {
   const items = navItems(current);
   const theme = THEMES.map(
     (t) =>
@@ -99,7 +102,7 @@ ${icon("search", "icon search-icon")}
 <input id="site-search" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-results" data-index="${SEARCH_JSON_PATH}">
 <div class="results" id="site-results" role="listbox" aria-label="Places" hidden></div>
 </form>
-<button class="ibtn share js-only" type="button" aria-label="Share this page">${icon("share")}</button>
+${ask}<button class="ibtn share js-only" type="button" aria-label="Share this page">${icon("share")}</button>
 <div class="theme js-only" role="group" aria-label="Color theme">${theme}</div>
 </div>
 </div>
@@ -139,12 +142,16 @@ export interface PageProps {
   jsHref?: string | undefined;
   /** Trusted HTML: the place's tab bar (components/tabs.ts), between the header and the page. */
   tabs?: string | undefined;
+  /** Ask AI (site/ask/mount.ts): on every page with a place's tab bar, and where a page asks. */
+  ask?: AskWhere | undefined;
 }
 
 export function page(p: PageProps): string {
   const title = p.title === SITE_NAME ? SITE_NAME : `${p.title} · ${SITE_NAME}`;
   const hasTabs = p.tabs !== undefined && p.tabs !== "";
   const { html: body, popovers } = liftPopovers(p.body);
+  // Shown only when the build has an API key (askEnabled).
+  const ask = askParts(p.ask ?? (hasTabs ? "place" : null));
   // The style guide's own stylesheet has every part.
   const parts =
     p.cssHref === STYLEGUIDE_CSS_PATH
@@ -169,16 +176,16 @@ export function page(p: PageProps): string {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${fontPreloads()}
 <link rel="stylesheet" href="${esc(p.cssHref ?? UI_CSS_PATH)}">${parts}
-<script src="${esc(p.jsHref ?? UI_JS_PATH)}"></script>
+<script src="${esc(p.jsHref ?? UI_JS_PATH)}"></script>${ask.head}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ current: p.current, hasTabs })}
+${siteHeader({ current: p.current, hasTabs, ask: ask.button })}
 ${hasTabs ? p.tabs : ""}
 <main id="main" class="${cx("wrap", "main", p.mainClass)}" tabindex="-1">
 ${body}
 </main>
-${siteFooter({ stamp: p.stamp })}${popovers === "" ? "" : `\n<div class="pops">${popovers}</div>`}
+${siteFooter({ stamp: p.stamp })}${popovers === "" ? "" : `\n<div class="pops">${popovers}</div>`}${ask.drawer}
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

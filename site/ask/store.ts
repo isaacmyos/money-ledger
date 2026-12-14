@@ -1,0 +1,104 @@
+// Counters and cached answers for Ask AI, ported from the Minnesota site's lib/store.js. Upstash
+// Redis over REST when its variables are set (UPSTASH_REDIS_REST_URL and _TOKEN, or the
+// KV_REST_API_URL and _TOKEN that Vercel's Upstash integration adds); otherwise a map in memory,
+// which only local runs and tests may use (the handler refuses to answer without Redis unless
+// ASK_ALLOW_MEMORY=1).
+
+export interface Store {
+  readonly redis: boolean;
+  /** Adds n to a counter, giving it a lifetime on first use; returns the new value. */
+  incr(key: string, n: number, ttlSec: number): Promise<number>;
+  getMany(keys: readonly string[]): Promise<(string | null)[]>;
+  getJSON<T>(key: string): Promise<T | null>;
+  setJSON(key: string, value: unknown, ttlSec: number): Promise<void>;
+}
+
+type Env = Record<string, string | undefined>;
+
+export function redisConfig(env: Env): { url: string; token: string } | null {
+  const url = env["UPSTASH_REDIS_REST_URL"] || env["KV_REST_API_URL"] || "";
+  const token = env["UPSTASH_REDIS_REST_TOKEN"] || env["KV_REST_API_TOKEN"] || "";
+  return url !== "" && token !== "" ? { url: url.replace(/\/$/, ""), token } : null;
+}
+
+function redisStore(url: string, token: string, fetchFn: typeof fetch): Store {
+  const run = async (commands: string[][]): Promise<unknown[]> => {
+    const r = await fetchFn(`${url}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(commands),
+    });
+    if (!r.ok) throw new Error(`Redis HTTP ${r.status}`);
+    const out = (await r.json()) as { result?: unknown; error?: string }[];
+    return out.map((x) => {
+      if (x.error !== undefined) throw new Error(`Redis: ${x.error}`);
+      return x.result;
+    });
+  };
+  const getMany = async (keys: readonly string[]): Promise<(string | null)[]> => {
+    const [vals] = await run([["MGET", ...keys]]);
+    return (Array.isArray(vals) ? vals : []).map((v) => (v == null ? null : String(v)));
+  };
+  return {
+    redis: true,
+    incr: async (key, n, ttl) => {
+      const [v] = await run([
+        ["INCRBY", key, String(n)],
+        ["EXPIRE", key, String(ttl), "NX"],
+      ]);
+      return Number(v);
+    },
+    getMany,
+    getJSON: async <T>(key: string) => {
+      const [v] = await getMany([key]);
+      if (v == null) return null;
+      try {
+        return JSON.parse(v) as T;
+      } catch {
+        return null;
+      }
+    },
+    setJSON: async (key, value, ttl) => {
+      await run([["SET", key, JSON.stringify(value), "EX", String(ttl)]]);
+    },
+  };
+}
+
+/** A store in memory, for local runs and tests. */
+export function memoryStore(now: () => number = Date.now): Store {
+  const mem = new Map<string, { v: string; exp: number }>();
+  const get = (k: string): string | null => {
+    const e = mem.get(k);
+    if (e === undefined) return null;
+    if (e.exp < now()) {
+      mem.delete(k);
+      return null;
+    }
+    return e.v;
+  };
+  return {
+    redis: false,
+    incr: async (key, n, ttl) => {
+      const old = mem.get(key);
+      const v = Number(get(key) ?? 0) + n;
+      mem.set(key, {
+        v: String(v),
+        exp: old !== undefined && old.exp > now() ? old.exp : now() + ttl * 1000,
+      });
+      return v;
+    },
+    getMany: async (keys) => keys.map(get),
+    getJSON: async <T>(key: string) => {
+      const v = get(key);
+      return v === null ? null : (JSON.parse(v) as T);
+    },
+    setJSON: async (key, value, ttl) => {
+      mem.set(key, { v: JSON.stringify(value), exp: now() + ttl * 1000 });
+    },
+  };
+}
+
+export function storeFor(env: Env, fetchFn: typeof fetch = fetch): Store {
+  const c = redisConfig(env);
+  return c === null ? memoryStore() : redisStore(c.url, c.token, fetchFn);
+}
