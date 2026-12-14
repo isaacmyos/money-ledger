@@ -217,10 +217,11 @@
   margin-inline: 6px;
 }
 
+/* Tight, so a tab's first figure and chart sit above the fold on a laptop. */
 .page-head {
   display: grid;
-  gap: var(--space-12);
-  padding: clamp(22px, 4vw, 44px) 0 22px;
+  gap: var(--space-8);
+  padding: clamp(16px, 2.6vw, 28px) 0 16px;
 }
 
 .page-title {
@@ -248,7 +249,9 @@
   position: relative;
   display: inline-grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  /* Equal columns, as the thumb's width and travel assume: 1fr alone is minmax(auto, 1fr), so a
+     long label would widen its own column and the thumb would slide off its option. */
+  grid-auto-columns: minmax(0, 1fr);
   gap: 0;
   width: fit-content;
   max-width: 100%;
@@ -1231,10 +1234,6 @@
     min-height: 260px;
     padding: 10px 10px 4px;
   }
-
-  .hero-seg {
-    width: 100%;
-  }
 }
 
 /* Under the hero until the Overview cards arrive: the scope switch and the $100 bars. */
@@ -1242,14 +1241,15 @@
   margin-top: var(--page-top);
 }
 
-/* The hero's control has fixed columns, so the font swap can't resize it (no layout shift). */
+/* The hero's control has a fixed width, so the font swap can't resize it (no layout shift); a
+   narrower column shrinks all three options alike. */
 .hero-seg {
-  grid-auto-columns: 8.75rem;
+  width: calc(var(--n) * 8.75rem + 10px);
 }
 
 @media (max-width: 600px) {
   .hero-seg {
-    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
   }
 }
 
@@ -1336,21 +1336,6 @@
   }
 }
 
-/* The Cities tab: cards on phones, the sortable table on wider screens. */
-.cities-cards {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .cities-cards {
-    display: block;
-  }
-
-  .cities-table {
-    display: none;
-  }
-}
-
 .notes-year + .notes-year {
   margin-top: var(--space-24);
   padding-top: var(--space-16);
@@ -1390,10 +1375,6 @@
 
 .intro-lede {
   max-width: 64ch;
-}
-
-.kid-state {
-  display: none;
 }
 
 .main > .find {

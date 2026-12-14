@@ -17,8 +17,6 @@ import { glossaryTerm } from "../ui/components/glossary.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
 import { page } from "../ui/components/frame.ts";
 import {
-  areaCard,
-  areaGrid,
   barRows,
   card,
   gapList,
@@ -937,26 +935,13 @@ function renderCities(c: Context): string {
       { label: "Year" },
     ],
     rows,
+    // Highest spending per resident first: the comparison the page is for.
     sorts: [
-      { id: "name", label: "Name" },
-      { id: "pop", label: "Population" },
       { id: "per", label: "Per resident" },
+      { id: "pop", label: "Population" },
+      { id: "name", label: "Name" },
     ],
   });
-  const cards = areaGrid(
-    list.map((p) => {
-      const h = headline(p, "city_government");
-      return areaCard({
-        href: `/${p.place.slug}/`,
-        name: p.place.name,
-        sub:
-          h?.perResident == null
-            ? "Not reported"
-            : `${money(h.perResident)} per resident · ${fiscalYear(h.year, p.place.fiscalYear)}${h.estimated ? " (Census estimate)" : ""}`,
-      });
-    }),
-    `Cities in ${c.name}`,
-  );
   const head = pageHead({
     above: asof(c),
     title: `Cities in ${c.name}`,
@@ -967,7 +952,7 @@ function renderCities(c: Context): string {
     "cities",
     "Cities",
     `The cities in ${c.name} on this site, with spending per resident.`,
-    `${head}${stack(card({ id: "cities", title: "Every city", body: `<div class="cities-cards">${cards}</div><div class="cities-table">${table}</div>` }))}`,
+    `${head}${stack(card({ id: "cities", title: "Every city", body: table }))}`,
   );
 }
 

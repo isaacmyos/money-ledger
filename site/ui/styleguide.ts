@@ -24,8 +24,6 @@ import { page, STYLEGUIDE_CSS_PATH } from "./components/frame.ts";
 import { glossaryTerm } from "./components/glossary.ts";
 import { goDeeper } from "./components/go-deeper.ts";
 import {
-  areaCard,
-  areaGrid,
   barRows,
   card as kcard,
   eyebrow,
@@ -45,6 +43,7 @@ import {
 } from "./components/kit.ts";
 import { figure } from "./figure.ts";
 import { US_MAP_PLACES, usMap, type MapValue } from "./components/map.ts";
+import { rankList } from "./components/rank-list.ts";
 import { emptyState, errorState, missingData, notApplicable } from "./components/notices.ts";
 import { perHundredBar } from "./components/per-hundred.ts";
 import { receiptChip } from "./components/receipt.ts";
@@ -399,7 +398,30 @@ ${example("Segmented control, links (current: State government)", links)}
 ${example("KPI row: value with change, plain, missing, doesn't apply", tiles, true)}
 ${example("Card with a head control, bar rows and a footer", kcard({ id: "sg-card", title: "Where it goes", cap: "Fiscal 2024 spending by category, divided by everyone who lives here.", control: seg, body: rows, foot: `${rec}<a href="#kit">Every category →</a>` }), true)}
 ${example("Link cards", grid(3, linkCard({ href: "#kit", eyebrow: "Federal money", big: "$24.8B", text: "obligated for work here in federal fiscal 2025" }), linkCard({ href: "#kit", eyebrow: "What auditors found", big: "25 findings", text: "in the fiscal 2025 single audit, 13 of them repeats" }), linkCard({ href: "#kit", eyebrow: "Go deeper", big: "Example Money Ledger", text: "Payments, payees and more on a sister site", external: true })), true)}
-${example("Area cards (hover and focus invert)", areaGrid([areaCard({ href: "#kit", name: "Example City", sub: "$2,529 per resident · fiscal 2023", bar: 0.8 }), areaCard({ href: "#kit", name: "Long Name Township of the Example Valley", sub: "$1,104 per resident · fiscal 2023 (Census estimate)", bar: 0.35 }), areaCard({ href: "#kit", name: "No figure yet", sub: "Not reported", bar: null })]), true)}
+${example(
+  "Ranked list (highest first; A to Z with JavaScript)",
+  rankList({
+    id: "sg-rank",
+    label: "Example places, spending per resident",
+    nameLabel: "Place",
+    valueLabel: "Per resident",
+    rows: [
+      { name: "Example City", href: "#kit", value: 2529, text: "$2,529" },
+      {
+        name: "Long Name Township of the Example Valley",
+        href: "#kit",
+        value: 1104,
+        text: "$1,104",
+        sub: "Census estimate",
+      },
+      { name: "No figure yet", href: "#kit", value: null, text: "Not reported" },
+      { name: "Example District", href: "#kit", value: 6020, text: "$6,020", outlier: true },
+    ],
+    outlierNote:
+      "A city and a state at once, so it sits apart; the bars are scaled to the highest of the rest.",
+  }),
+  true,
+)}
 ${example("Note", note("<ul><li>Who was paid: Census counts spending, not payments.</li><li>Whether spending was proper: that's the auditors' job.</li></ul>", "What these numbers can't show"))}
 ${example(
   "Coverage list: every badge",

@@ -249,29 +249,6 @@ export function linkCard(p: LinkCardProps): string {
   return `<a class="${cx("card", "lk", p.wide === true && "lk--wide")}" href="${esc(p.href)}"><span class="eyebrow">${DOT}${esc(p.eyebrow)}${ext}</span><b>${esc(p.big)}</b><span class="lk-text">${p.text}</span></a>`;
 }
 
-export interface AreaCardProps {
-  href: string;
-  name: string;
-  sub?: string | undefined;
-  /** The bar along the bottom, 0-1; null draws none. */
-  bar?: number | null;
-}
-
-/** MN's area cards: name, a line and a bar; inverts on hover and focus. */
-export function areaCard(p: AreaCardProps): string {
-  const sub = p.sub === undefined ? "" : `<span class="kid-sub">${esc(p.sub)}</span>`;
-  const bar =
-    p.bar === null || p.bar === undefined
-      ? ""
-      : `<svg class="kid-bar" width="100%" height="4" aria-hidden="true"><rect class="kid-fill" width="${pct(Math.max(0.01, Math.min(1, p.bar)))}" height="4"/></svg>`;
-  return `<a class="kid" href="${esc(p.href)}"><span class="kid-name">${esc(p.name)}</span>${sub}${bar}</a>`;
-}
-
-export function areaGrid(cards: readonly string[], label?: string): string {
-  const l = label === undefined ? "" : ` aria-label="${esc(label)}"`;
-  return `<ul class="kids"${l}>${cards.map((c) => `<li>${c}</li>`).join("")}</ul>`;
-}
-
 // ---------- Notes, coverage, jump chips, as-of ----------
 
 /** MN's dashed note, for "What these numbers can't show" and "Not counted here". */

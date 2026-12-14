@@ -74,8 +74,9 @@ html:has(.tabs) {
   fill: var(--bg);
 }
 
-/* Section nav: MN's pills. The current one is ink on the chip fill, plus a short accent rule, so
-   it never relies on color alone. */
+/* Two levels that look different. The site's sections are MN's quiet pills: the current one is
+   ink on the chip fill, and semibold, so it never relies on color alone. A place's tabs (below)
+   are a tab bar: plain labels, the current one in ink with an accent underline. */
 .site-nav ul,
 .menu ul,
 .tabs-list {
@@ -108,38 +109,28 @@ html:has(.tabs) {
 
 /* The visible pill is 36px; the hit area is 44. */
 .site-nav a::before,
-.menu a::before,
-.tabs-list a::before {
+.menu a::before {
   content: "";
   position: absolute;
   inset: -4px 0;
 }
 
 .site-nav a:hover,
+.menu a:hover {
+  background: var(--chip);
+}
+
+.site-nav a:hover,
 .menu a:hover,
 .tabs-list a:hover {
-  background: var(--chip);
   color: var(--ink);
 }
 
 .site-nav a[aria-current="page"],
-.menu a[aria-current="page"],
-.tabs-list a[aria-current="page"] {
+.menu a[aria-current="page"] {
   background: var(--chip);
   color: var(--ink);
-}
-
-.site-nav a[aria-current="page"]::after,
-.menu a[aria-current="page"]::after,
-.tabs-list a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 3px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
+  font-weight: var(--weight-semibold);
 }
 
 /* Narrow screens: the section nav is row 2, scrolling sideways. On pages with tabs it moves into
@@ -511,6 +502,34 @@ html:has(.tabs) {
   scroll-snap-align: start;
 }
 
+.tabs-list a {
+  min-height: var(--tabs-h);
+  padding: 0 12px;
+  border-radius: 0;
+}
+
+.tabs-list a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* The underline sits on the bar's own bottom rule. */
+.tabs-list a[aria-current="page"]::after,
+.tabs-list a:hover::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.tabs-list a:hover:not([aria-current])::after {
+  background: var(--line-strong);
+}
+
 /* Edge fades (Minneapolis): JavaScript sets them from the scroll position. Without it, a static
    right fade shows on narrow screens, where the list overflows. */
 .tabs.fade-r .tabs-list {
@@ -519,19 +538,19 @@ html:has(.tabs) {
 }
 
 .tabs.fade-l .tabs-list {
-  -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent);
-  mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent);
+  -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(270deg, #000 calc(100% - 16px), transparent);
 }
 
 .tabs.fade-l.fade-r .tabs-list {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent,
-    #000 48px,
+    #000 16px,
     #000 calc(100% - 48px),
     transparent
   );
-  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 48px), transparent);
 }
 
 @media (max-width: 1023px) {
@@ -556,7 +575,8 @@ html:has(.tabs) {
     padding-inline: 8px;
   }
 
-  .tabs-list a[aria-current="page"]::after {
+  .tabs-list a[aria-current="page"]::after,
+  .tabs-list a:hover::after {
     left: 8px;
     right: 8px;
   }

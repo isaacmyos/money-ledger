@@ -211,12 +211,14 @@ function initSearch(input: HTMLInputElement): void {
 function initTabs(nav: HTMLElement): void {
   const list = nav.querySelector<HTMLElement>(".tabs-list");
   if (list === null) return;
-  const current = list.querySelector<HTMLElement>("[aria-current]");
-  // Centered, measured on screen: offsetLeft counts from the sticky bar, not from the list.
-  if (current !== null && list.scrollWidth > list.clientWidth) {
-    const a = current.getBoundingClientRect();
+  const current = list.querySelector<HTMLElement>("[aria-current]")?.closest("li");
+  // The tab before the current one starts the visible row, so the current tab shows with its
+  // neighbor and no tab is cut at the left edge. Measured on screen: offsetLeft counts from the
+  // sticky bar, not from the list.
+  if (current && list.scrollWidth > list.clientWidth) {
+    const first = (current.previousElementSibling ?? current).getBoundingClientRect();
     const l = list.getBoundingClientRect();
-    list.scrollLeft += a.left + a.width / 2 - (l.left + l.width / 2);
+    list.scrollLeft += first.left - l.left - parseFloat(getComputedStyle(list).paddingLeft);
   }
   const fades = () => {
     nav.classList.toggle("fade-l", list.scrollLeft > 2);
@@ -428,7 +430,10 @@ function initFilter(input: HTMLInputElement): void {
     const words = input.value.trim().toLowerCase();
     const exact = rows.find(
       (row) =>
-        row.querySelector(".link-label, .kid-name")?.textContent?.trim().toLowerCase() === words,
+        row
+          .querySelector(".link-label, .kid-name, .rank-name")
+          ?.textContent?.trim()
+          .toLowerCase() === words,
     );
     const row = exact ?? (rows.length === 1 ? rows[0] : undefined);
     return row?.querySelector("a") ?? null;
@@ -447,6 +452,43 @@ function initFilter(input: HTMLInputElement): void {
     event.preventDefault();
     location.href = match.href;
   });
+}
+
+// A ranked list (components/rank-list.ts) comes highest first; its toggle re-sorts it A to Z and
+// back by moving the rows, so the order read aloud is the order shown.
+function initRank(root: HTMLElement): void {
+  const list = root.querySelector<HTMLElement>(".rank-list");
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>(".rank-sort button")];
+  if (list === null) return;
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      const by = b.dataset["sort"] === "name" ? "name" : "rank";
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      const rows = [...list.children] as HTMLElement[];
+      const of = (r: HTMLElement): string => r.dataset[by] ?? "";
+      rows.sort((x, y) =>
+        by === "rank" ? Number(of(x)) - Number(of(y)) : of(x) < of(y) ? -1 : of(x) > of(y) ? 1 : 0,
+      );
+      list.append(...rows);
+    });
+}
+
+// A map and a list of the same places light up together: hovering or focusing a state marks its
+// row, and the other way round.
+function initPairs(): void {
+  const mark = (event: Event, on: boolean) => {
+    const fips = (event.target as Element).closest?.<HTMLElement>("[data-fips]")?.dataset["fips"];
+    if (fips === undefined) return;
+    for (const el of document.querySelectorAll(`[data-fips="${fips}"]`))
+      el.classList.toggle("is-hot", on);
+  };
+  for (const [type, on] of [
+    ["pointerover", true],
+    ["focusin", true],
+    ["pointerout", false],
+    ["focusout", false],
+  ] as const)
+    document.addEventListener(type, (event) => mark(event, on));
 }
 
 // The household calculator (redesign §5.4): each row's per-resident amount times the people in
@@ -508,6 +550,8 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const nav of document.querySelectorAll<HTMLElement>("nav.tabs")) initTabs(nav);
   for (const input of document.querySelectorAll<HTMLInputElement>("input[data-filter]"))
     initFilter(input);
+  for (const rank of document.querySelectorAll<HTMLElement>(".rank")) initRank(rank);
+  if (document.querySelector(".rank [data-fips]") !== null) initPairs();
   initPopovers();
   initDrawers();
   initToggles();

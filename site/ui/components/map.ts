@@ -65,6 +65,8 @@ export interface UsMapProps {
   /** Source chips for the values, shown under the caption like a stat card's. */
   receipt?: string | undefined;
   level?: HeadingLevel;
+  /** False when a ranked list of the same values sits beside the map, so the list isn't twice. */
+  list?: boolean | undefined;
 }
 
 const geo = JSON.parse(
@@ -194,7 +196,7 @@ export function usMap(p: UsMapProps): string {
   const more = p.more === undefined ? "" : ` <a href="${esc(p.more.href)}">${esc(p.more.text)}</a>`;
   const sub =
     p.description === undefined ? "" : `<p class="block-sub">${esc(p.description)}${more}</p>`;
-  const summary = `${p.title}. A map of the 50 states and DC; each state is a link. The list below has the same values.`;
+  const summary = `${p.title}. A map of the 50 states and DC; each state is a link. The list ${p.list === false ? "beside it" : "below"} has the same values.`;
   return `<figure class="block map-figure" id="${esc(p.id)}">
 <figcaption class="block-head map-head">${heading(p.level ?? 3, p.title, "block-title", titleId)}${sub}${p.receipt ?? ""}</figcaption>
 <div class="map-frame">
@@ -204,6 +206,6 @@ ${links}
 </svg>
 </div>
 ${legendHtml(p, hatch, hasNoData)}
-${listHtml(p)}
+${p.list === false ? "" : listHtml(p)}
 </figure>`;
 }

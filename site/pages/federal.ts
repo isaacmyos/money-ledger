@@ -13,6 +13,7 @@ import {
   linkCard,
   pageHead,
   stack,
+  type Kpi,
 } from "../ui/components/kit.ts";
 import { tabBar } from "../ui/components/tabs.ts";
 import { figure } from "../ui/figure.ts";
@@ -20,6 +21,8 @@ import { categoryList } from "../ui/components/category-list.ts";
 import { page } from "../ui/components/frame.ts";
 import { columns, section } from "../ui/components/layout.ts";
 import { usMap, US_MAP_PLACES, type MapValue } from "../ui/components/map.ts";
+import { rankList, type RankRow } from "../ui/components/rank-list.ts";
+import { sortTable } from "../ui/components/sort-table.ts";
 import { dataStamp } from "../ui/components/stamp.ts";
 import { statCard } from "../ui/components/stat-card.ts";
 import { perHundredBar } from "../ui/components/per-hundred.ts";
@@ -432,7 +435,6 @@ function toStates(data: SiteData): string {
   );
   const groups = buckets(grants, 5);
   const values: Record<string, MapValue> = {};
-  const allAwards: Record<string, string> = {};
   for (const p of US_MAP_PLACES) {
     const f = flows.find((x) => x.place.id === p.fips);
     const each = f?.flows.perPerson.grants ?? null;
@@ -442,32 +444,95 @@ function toStates(data: SiteData): string {
       href: f === undefined ? "/places/" : `/${f.place.slug}/federal-money/`,
       sortValue: each ?? undefined,
     };
-    const total = f?.flows.perPerson.total ?? null;
-    allAwards[p.fips] = total === null ? "No estimate" : money(total);
   }
   const map = usMap({
     id: "grants-map",
     title: "Federal grants per resident",
-    description: "Most go to state and local governments: Medicaid, highways, schools and more.",
-    more: { href: "/methods/#scope", text: "How the colors are set" },
     values,
     legend: { title: `Grants per resident, ${period}`, buckets: groups.labels },
     valueLabel: "Grants per resident",
-    secondary: {
-      label: "Federal awards per resident (excluding direct payments)",
-      values: allAwards,
-    },
-    level: 3,
+    level: 2,
+    list: false,
+  });
+  // DC is a city and a state at once: it sits apart in the list and out of the figures' range.
+  const DC = "11";
+  const rows: RankRow[] = US_MAP_PLACES.map((p) => {
+    const f = flows.find((x) => x.place.id === p.fips);
+    const each = f?.flows.perPerson.grants ?? null;
+    return {
+      name: p.name,
+      href: f === undefined ? "/places/" : `/${f.place.slug}/federal-money/`,
+      value: each,
+      text: each === null ? "No estimate" : money(each),
+      fips: p.fips,
+      outlier: p.fips === DC,
+    };
+  });
+  const ranked = rows
+    .filter((r) => r.value !== null && r.fips !== DC)
+    .sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+  const top = ranked[0];
+  const bottom = ranked.at(-1);
+  const withPop = flows.filter((f) => f.flows.population !== null);
+  const average =
+    withPop.reduce((t, f) => t + f.flows.byType.grants, 0) /
+    Math.max(
+      1,
+      withPop.reduce((t, f) => t + (f.flows.population?.value ?? 0), 0),
+    );
+  const dc = rows.find((r) => r.fips === DC);
+  const tile = (amount: number | null | undefined, label: string): Kpi => ({
+    display: show(amount == null ? { kind: "not_reported" } : { kind: "value", amount }, "money"),
+    label,
+    exactLabel: `${label}, grants per resident, ${period}`,
+  });
+  const figures = kpis(`Grants per resident, ${period}`, [
+    { ...tile(average, "States and DC"), accent: true },
+    tile(top?.value, `Highest: ${top?.name ?? ""}`),
+    tile(bottom?.value, `Lowest: ${bottom?.name ?? ""}`),
+  ]);
+  const list = rankList({
+    id: "grants-list",
+    label: `States by federal grants per resident, ${period}`,
+    nameLabel: "State",
+    valueLabel: "Per resident",
+    rows,
+    outlierNote: `The District of Columbia${dc?.value == null ? "" : `, ${dc.text} per resident,`} is a city and a state at once, so it sits apart; the bars are scaled to the highest state.`,
+    bounded: true,
+  });
+  // A second measure, all federal awards except direct payments, for readers who want it.
+  const awards = sortTable({
+    id: "awards-table",
+    caption: `Federal awards per resident, excluding direct payments, ${period}`,
+    columns: [
+      { label: "State" },
+      { label: "Grants", numeric: true },
+      { label: "All awards", numeric: true },
+    ],
+    rows: US_MAP_PLACES.map((p) => {
+      const f = flows.find((x) => x.place.id === p.fips);
+      const g = f?.flows.perPerson.grants ?? null;
+      const t = f?.flows.perPerson.total ?? null;
+      return {
+        name: p.name,
+        cells: [
+          `<a href="${esc(f === undefined ? "/places/" : `/${f.place.slug}/federal-money/`)}">${esc(p.name)}</a>`,
+          g === null ? `<span class="muted">No estimate</span>` : esc(money(g)),
+          t === null ? `<span class="muted">No estimate</span>` : esc(money(t)),
+        ],
+        values: { total: t, grants: g },
+      };
+    }),
+    sorts: [
+      { id: "total", label: "All awards" },
+      { id: "grants", label: "Grants" },
+      { id: "name", label: "Name" },
+    ],
+    limit: { rows: 10, noun: "states" },
   });
   const geo = flows[0]?.flows.sourceIds.find((id) => id.includes("geography")) ?? "";
   return stack(
-    card({
-      id: "states",
-      title: "Federal money in the states",
-      cap: `Federal grants obligated for work in each state, ${esc(period)}. A different year from the state pages' Census figures, so the two are never added together.`,
-      body: map,
-      foot: chips(sourceChip(data, geo, `Federal awards by state, ${period}`)),
-    }),
+    `<section class="card dash" id="states" aria-labelledby="grants-map-title"><div class="dash-main">${map}<p class="dash-note">Obligated in ${esc(period)}, a different year from the state pages' Census figures. <a href="/methods/#scope">How the colors are set</a></p>${chips(sourceChip(data, geo, `Federal awards by state, ${period}`))}</div><div class="dash-side">${figures}${list}</div></section>`,
     foldedNote({
       title: "Reading these figures",
       summary: `<p>These are ${term("obligation", "obligations")}: commitments recorded in the year, not cash paid out, placed where the work is done or the program runs, not where residents live.</p>`,
@@ -475,8 +540,14 @@ function toStates(data: SiteData): string {
       details: `<ul>
 <li>Money a state passes on to cities, schools and people appears as going to the state; that pass-through isn't visible here.</li>
 <li>The District of Columbia is a city and a state at once, so federal grants that elsewhere go to a state and to a city both go to it.</li>
-<li>The list also shows federal awards per resident: grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because USAspending records Medicare where claims are processed, not where beneficiaries live; they appear only in the national total.</li>
+<li>All federal awards per resident counts grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because USAspending records Medicare where claims are processed, not where beneficiaries live; they appear only in the national total.</li>
 </ul>`,
+    }),
+    card({
+      id: "all-awards",
+      title: "Grants and all federal awards",
+      cap: "Per resident, excluding direct payments such as Social Security and Medicare.",
+      body: awards,
     }),
   );
 }
@@ -571,10 +642,7 @@ export function renderFederalPages(data: SiteData): { path: string; html: string
       ytd === ""
         ? ""
         : `${pageHead({ title: "This year so far", sub: "Treasury's monthly figures for the fiscal year under way." })}${stack(ytd)}`,
-    states:
-      states === ""
-        ? ""
-        : `${pageHead({ title: "Money to states", sub: "Federal grants for work in each state, per resident, from USAspending." })}${stack(states)}`,
+    states: states === "" ? "" : `${pageHead({ title: "Money to states" })}${states}`,
     sources: `${pageHead({ title: "Sources", sub: "Treasury's Monthly Treasury Statement, Census population and USAspending, and every note on the figures." })}${stack(
       card({
         id: "about",

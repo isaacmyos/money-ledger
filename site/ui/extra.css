@@ -1,7 +1,7 @@
 /*
  * Components only some pages show, kept out of ui.css so the rest don't carry them: the US map
- * (the home page, Money to states, the transparency index), the place finder (home, Places), area
- * cards (Places, a state's Cities tab), the budget timeline (Budget tabs), and a few page-only
+ * (the home page, Money to states, the transparency index), the place finder (home, Places), ranked
+ * lists (Places, Money to states), the budget timeline (Budget tabs), and a few page-only
  * pieces: the payments histogram, the hero caveat, row notes, the federal aside, prose pages. The
  * page frame links this sheet after the page's own when the page has one of them (PART_SHEETS in
  * components/frame.ts).
@@ -404,81 +404,6 @@
   cursor: pointer;
 }
 
-/* ---------- Area cards ---------- */
-
-.kids {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.kid {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 104px;
-  height: 100%;
-  padding: 14px 16px 40px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--bg);
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    background-color var(--duration) var(--ease-out),
-    color var(--duration) var(--ease-out);
-}
-
-.kid-name {
-  font-family: var(--font-display);
-  font-size: 0.96875rem;
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
-}
-
-.kid-sub {
-  color: var(--ink-2);
-  font-size: var(--text-13);
-  line-height: 1.4;
-}
-
-.kid-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-
-.kid-fill {
-  fill: var(--accent);
-}
-
-.kid:hover,
-.kid:focus-visible {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.kid:hover .kid-sub,
-.kid:focus-visible .kid-sub {
-  color: var(--bg);
-}
-
-@media (max-width: 600px) {
-  .kids {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .kid {
-    min-height: 92px;
-  }
-}
-
 /* ---------- Budget timeline (Minneapolis's .tl) ---------- */
 
 .tl {
@@ -746,4 +671,217 @@
 .chart-table--text tbody th {
   padding-right: var(--space-16);
   vertical-align: top;
+}
+
+/* ---------- Ranked list (components/rank-list.ts) ---------- */
+
+/* One row per place: rank, name, an inline bar and the value, highest first. On a phone the bar
+   runs under the name; from 640px it sits between name and value. */
+.rank {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rank-sort {
+  justify-self: start;
+}
+
+.rank-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 6px 2.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.rank-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rank-list li {
+  display: grid;
+  grid-template: "n what val" auto ". bar bar" auto / 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rank-list li[hidden] {
+  display: none;
+}
+
+.rank-list li.is-hot {
+  background: var(--chip);
+}
+
+.rank-n {
+  grid-area: n;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rank-what {
+  grid-area: what;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  min-width: 0;
+}
+
+.rank-name {
+  position: relative;
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.rank-name::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.rank-name:hover {
+  text-decoration: underline;
+}
+
+.rank-sub {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+.rank-bar {
+  grid-area: bar;
+  display: block;
+  width: 100%;
+  height: 6px;
+}
+
+.rank-track {
+  fill: var(--track);
+}
+
+.rank-fill {
+  fill: var(--accent);
+}
+
+.rank-list--apart .rank-fill {
+  fill: var(--bar-neutral);
+}
+
+.rank-val {
+  grid-area: val;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+
+.rank-note {
+  margin-top: var(--space-16);
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+@media (min-width: 640px) {
+  .rank-list li {
+    grid-template: "n what bar val" auto / 1.75rem minmax(8rem, 13rem) minmax(0, 1fr) 5.5rem;
+    gap: 12px;
+    padding: 5px 0;
+  }
+}
+
+/* On wide screens, a box that scrolls inside the page, its column words kept in view. Phones
+   scroll the page as usual. */
+@media (min-width: 1024px) {
+  .rank--bounded .rank-box {
+    max-height: var(--rank-h, 28rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .rank--bounded .rank-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: 2px;
+    background: var(--surface);
+  }
+}
+
+.map-state.is-hot .map-shape,
+.map-state.is-hot .map-chip {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+/* ---------- Dashboard: a map and its ranked list on one screen (Money to states) ---------- */
+
+.dash {
+  display: grid;
+  gap: var(--gap-grid);
+}
+
+.dash-main,
+.dash-side {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dash-note {
+  max-width: 72ch;
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+@media (min-width: 1024px) {
+  .dash {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding: 16px 24px;
+  }
+
+  /* The map and the list take the window's height, not more. */
+  .dash .map-svg {
+    max-height: max(15rem, calc(100vh - 32.5rem));
+  }
+
+  .dash .rank {
+    --rank-h: max(15rem, calc(100vh - 32.5rem));
+  }
+
+  .dash .rank-list li {
+    padding: 3px 0;
+    font-size: var(--text-15);
+  }
+
+  .dash .map-head .block-title {
+    font-size: var(--text-17);
+  }
+
+  .dash .map-legend ul {
+    gap: 6px 12px;
+    font-size: var(--text-13);
+  }
+
+  .dash .kpi {
+    padding: 10px 12px;
+  }
+
+  .dash .kpi-label {
+    font-size: var(--text-13);
+  }
+
+  .dash .fig--kpi {
+    font-size: 1.5rem;
+  }
 }

@@ -23,7 +23,19 @@ export const PART_SHEETS = [
   {
     href: "/extra.css",
     part: "extra",
-    markers: ['class="block map-figure"', 'class="find"', 'class="kids"', 'class="tl"'],
+    markers: [
+      'class="block map-figure"',
+      'class="find"',
+      'class="rank"',
+      'class="rank rank--bounded"',
+      'class="tl"',
+      'class="kpi-pending"',
+      'class="hist chart-figure"',
+      'class="hero-caveat"',
+      'class="row-note"',
+      'class="first-after"',
+      'class="prose"',
+    ],
   },
   { href: "/compare.css", part: "compare", markers: ['class="picker"', 'class="cmp"'] },
 ] as const;
