@@ -1,0 +1,53 @@
+{
+  "worker": "checkbooks-baltimore",
+  "entries": [
+    {
+      "url": "https://data.baltimorecity.gov/api/download/v1/items/f11a8992be0e4b8e8c80fd846b776114/csv?layers=0",
+      "label": "Open Baltimore, Open Checkbook FY2022 Through Present, CSV",
+      "path": "data/raw/checkbooks/2404000/open-checkbook-fy2022-through-present.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9a3fd3a1995cefbd742fc546dc652d46d1910f010d072c014a2e1553f38d8674",
+      "bytes": 141759274
+    },
+    {
+      "url": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2025-12/City%20of%20Baltimore%20Audited%20ACFR%20FY%2725%20Final.pdf",
+      "label": "City of Baltimore Annual Comprehensive Financial Report, fiscal year ended June 30, 2025",
+      "path": "data/raw/checkbooks/2404000/acfr/city-of-baltimore-acfr-fy2025.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "07358b6e48f15844e2db2a0bb15b5ccf7de31e2fbb61e5c8f1c68b7d6eb23943",
+      "bytes": 2084617
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/OpenCheckbookFY2022_Through_Present/FeatureServer/0/query?where=Payment_Date%20%3E%3D%20TIMESTAMP%20'2022-07-01%2000%3A00%3A00'%20AND%20Payment_Date%20%3C%20TIMESTAMP%20'2023-07-01%2000%3A00%3A00'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payment_Amount_split%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Open Checkbook FY2023 count and sum",
+      "path": "data/raw/checkbooks/2404000/totals/2023.json",
+      "retrieved": "2026-12-14",
+      "sha256": "379de13d35e0b62a2f3bba40f3548036e15bac359d6e0cde32440ff6e0b3a3fd",
+      "bytes": 434
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/OpenCheckbookFY2022_Through_Present/FeatureServer/0/query?where=Payment_Date%20%3E%3D%20TIMESTAMP%20'2023-07-01%2000%3A00%3A00'%20AND%20Payment_Date%20%3C%20TIMESTAMP%20'2024-07-01%2000%3A00%3A00'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payment_Amount_split%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Open Checkbook FY2024 count and sum",
+      "path": "data/raw/checkbooks/2404000/totals/2024.json",
+      "retrieved": "2026-12-14",
+      "sha256": "e05e2d12358d708c34c4bd26a6865c0ae0c514d43a0ef698414f5721cbbd7bd9",
+      "bytes": 434
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/OpenCheckbookFY2022_Through_Present/FeatureServer/0/query?where=Payment_Date%20%3E%3D%20TIMESTAMP%20'2024-07-01%2000%3A00%3A00'%20AND%20Payment_Date%20%3C%20TIMESTAMP%20'2025-07-01%2000%3A00%3A00'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payment_Amount_split%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Open Checkbook FY2025 count and sum",
+      "path": "data/raw/checkbooks/2404000/totals/2025.json",
+      "retrieved": "2026-12-14",
+      "sha256": "8da93dd83eb8ec9e043bdb79a0b763f0af26ffd8600a0146366d0cd9fc512593",
+      "bytes": 434
+    },
+    {
+      "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/OpenCheckbookFY2022_Through_Present/FeatureServer/0/query?where=Payment_Date%20%3E%3D%20TIMESTAMP%20'2025-07-01%2000%3A00%3A00'%20AND%20Payment_Date%20%3C%20TIMESTAMP%20'2026-07-01%2000%3A00%3A00'&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ID%22%2C%22outStatisticFieldName%22%3A%22lines%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22Payment_Amount_split%22%2C%22outStatisticFieldName%22%3A%22total%22%7D%5D&f=json",
+      "label": "Open Checkbook FY2026 count and sum",
+      "path": "data/raw/checkbooks/2404000/totals/2026.json",
+      "retrieved": "2026-12-14",
+      "sha256": "fe131c3d14bb3f9a287dd2f01923af00996ab573211ddb260660c9b126fc839c",
+      "bytes": 434
+    }
+  ]
+}
