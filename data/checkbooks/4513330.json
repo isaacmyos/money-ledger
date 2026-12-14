@@ -1,0 +1,2879 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4513330",
+  "state": "SC",
+  "name": "Charleston",
+  "fiscalYearStartMonth": 1,
+  "basis": "The City of Charleston's monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/677/Spending-Transparency-Reports), every line read, lines dated inside each report's printed check date range summed by cost center, spend category, payee and month.",
+  "coverage": {
+    "firstYear": 2025,
+    "lastYear": 2025,
+    "latestCompleteYear": 2025,
+    "missingYears": [
+      {
+        "fiscalYear": 2015,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2016,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2017,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2018,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2019,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2020,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2021,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2022,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2023,
+        "reason": "The City's Spending Transparency Reports page links monthly reports from February 2024 onward only, with no archive of earlier months."
+      },
+      {
+        "fiscalYear": 2024,
+        "reason": "Incomplete: the page links the reports for February to December 2024 but none for January 2024, so the year is left out."
+      }
+    ],
+    "sourceTotal": {
+      "kind": "none",
+      "reason": "The City publishes no total for its Spending Transparency Reports: each monthly workbook and PDF prints only the check dates it covers (checked against every line), with no dollar total, line count or subtotal. The yearly and monthly totals are summed by hand in tests/checkbooks/charlestonsc.test.ts, and the year is compared with the City's ACFR."
+    },
+    "scope": {
+      "includes": [
+        "Accounts payable transactions over $150 that the City of Charleston paid, reported by month and sorted by check date and vendor, as the City's Spending Transparency Reports page describes them, for January to December 2025 (the City's fiscal year is the calendar year).",
+        "From May 2025, invoice lines of those payments (some of them $150 or less) and purchase card purchases, each listed as a payment to Bank of America with the merchant in the description.",
+        "From September 2025, lines over $100,000: construction pay applications, vehicles, debt payments, payroll taxes, and retirement and insurance contributions sent on with each payroll.",
+        "Payments charged to every City division, including capital projects, the stormwater program and money passed on for the State (court remittances) and the James Island Public Service District."
+      ],
+      "excludes": [
+        "Accounts payable transactions of $150 or less: the page says the report includes transactions over $150 only.",
+        "Payroll: salaries and wages paid to City employees are not in the reports.",
+        "Information exempt from disclosure under the South Carolina Freedom of Information Act and the federal Health Insurance Portability and Accountability Act (HIPAA), and fees associated with the City's legal actions, which the page says the reports leave out.",
+        "Lines over $100,000 from January to August 2025: the reports for those months list none, while those for September to December list 173.",
+        "Purchase card purchases from January to April 2025, which those reports do not list, and in September 2025, whose 1,486 purchase card lines are printed without amounts.",
+        "Years before 2025: the page links monthly reports from February 2024 only, so 2024 is incomplete and earlier years are not published there. 2026 is in progress."
+      ]
+    },
+    "censusRatioBand": {
+      "min": 0.3,
+      "max": 0.8,
+      "justification": "Expected, not yet observed: Census city-government general expenditure for Charleston ends at 2023 and the City's monthly reports start in February 2024, so no complete year can be compared yet (the 2025 total is about half of Census's 2023 figure). Census counts the City's payroll, which the reports leave out, and all purchases, while the reports list only accounts payable lines over $150 and, from January to August 2025, none over $100,000. The reports hold some things Census leaves out: debt principal, payroll withholdings and retirement contributions sent on, and money passed on for the State and the James Island Public Service District. So the checkbook should sit well below Census, between three tenths and four fifths of it. This is the band set in pipeline/checkbooks/charlestonsc/run.ts."
+    }
+  },
+  "years": [
+    {
+      "fiscalYear": 2025,
+      "label": "City fiscal year 2025 (January to December 2025)",
+      "complete": true,
+      "precision": 1,
+      "total": 167045930,
+      "paymentCount": 43275,
+      "byAgency": [
+        {
+          "id": "city-wide",
+          "name": "City-Wide",
+          "originalNames": ["City-Wide"],
+          "amount": 31049595,
+          "paymentCount": 558
+        },
+        {
+          "id": "non-departmental-culture-and-recreation",
+          "name": "Non-Departmental-Culture & Recreation",
+          "originalNames": ["Non-Departmental-Culture & Recreation"],
+          "amount": 20561232,
+          "paymentCount": 373
+        },
+        {
+          "id": "non-departmental-public-service",
+          "name": "Non-Departmental-Public Service",
+          "originalNames": ["Non-Departmental-Public Service"],
+          "amount": 18428479,
+          "paymentCount": 181
+        },
+        {
+          "id": "non-departmental-general-government",
+          "name": "Non-Departmental-General Government",
+          "originalNames": ["Non-Departmental-General Government"],
+          "amount": 9388234,
+          "paymentCount": 696
+        },
+        {
+          "id": "cost-center-not-recorded",
+          "name": "Cost center not recorded",
+          "originalNames": ["Cost center not recorded"],
+          "amount": 5246035,
+          "paymentCount": 243
+        },
+        {
+          "id": "facilities-management",
+          "name": "Facilities Management",
+          "originalNames": ["Facilities Management"],
+          "amount": 4696249,
+          "paymentCount": 1935
+        },
+        {
+          "id": "stormwater-project-management",
+          "name": "Stormwater Project Management",
+          "originalNames": ["Stormwater Project Management"],
+          "amount": 3987553,
+          "paymentCount": 210
+        },
+        {
+          "id": "police-fleet-operations",
+          "name": "Police Fleet Operations",
+          "originalNames": ["Police Fleet Operations"],
+          "amount": 3977782,
+          "paymentCount": 1535
+        },
+        {
+          "id": "fire-operations",
+          "name": "Fire Operations",
+          "originalNames": ["Fire Operations"],
+          "amount": 3975340,
+          "paymentCount": 1368
+        },
+        {
+          "id": "parks-project-management",
+          "name": "Parks Project Management",
+          "originalNames": ["Parks Project Management"],
+          "amount": 3812026,
+          "paymentCount": 148
+        },
+        {
+          "id": "park-and-landscape-maintenance",
+          "name": "Park & Landscape Maintenance",
+          "originalNames": ["Park & Landscape Maintenance"],
+          "amount": 3567823,
+          "paymentCount": 3576
+        },
+        {
+          "id": "debt-costs",
+          "name": "Debt Costs",
+          "originalNames": ["Debt Costs"],
+          "amount": 3041437,
+          "paymentCount": 35
+        },
+        {
+          "id": "fleet-management",
+          "name": "Fleet Management",
+          "originalNames": ["Fleet Management"],
+          "amount": 2746801,
+          "paymentCount": 5329
+        },
+        {
+          "id": "information-technology-administration",
+          "name": "Information Technology Administration",
+          "originalNames": ["Information Technology Administration"],
+          "amount": 2708600,
+          "paymentCount": 480
+        },
+        {
+          "id": "special-facilities",
+          "name": "Special Facilities",
+          "originalNames": ["Special Facilities"],
+          "amount": 2658908,
+          "paymentCount": 1433
+        },
+        {
+          "id": "police-administrative-services",
+          "name": "Police Administrative Services",
+          "originalNames": ["Police Administrative Services"],
+          "amount": 2239058,
+          "paymentCount": 1758
+        },
+        {
+          "id": "community-development",
+          "name": "Community Development",
+          "originalNames": ["Community Development"],
+          "amount": 2154306,
+          "paymentCount": 295
+        },
+        {
+          "id": "electrical",
+          "name": "Electrical",
+          "originalNames": ["Electrical"],
+          "amount": 2126714,
+          "paymentCount": 1126
+        },
+        {
+          "id": "municipal-solid-waste",
+          "name": "Municipal Solid Waste",
+          "originalNames": ["Municipal Solid Waste"],
+          "amount": 2002082,
+          "paymentCount": 96
+        },
+        {
+          "id": "recreation-facility-operations",
+          "name": "Recreation Facility Operations",
+          "originalNames": ["Recreation Facility Operations"],
+          "amount": 2000739,
+          "paymentCount": 2579
+        },
+        {
+          "id": "property-and-risk-management",
+          "name": "Property & Risk Management",
+          "originalNames": ["Property & Risk Management"],
+          "amount": 1946052,
+          "paymentCount": 736
+        },
+        {
+          "id": "stormwater-field-operations",
+          "name": "Stormwater Field Operations",
+          "originalNames": ["Stormwater Field Operations"],
+          "amount": 1939822,
+          "paymentCount": 872
+        },
+        {
+          "id": "non-departmental-public-safety",
+          "name": "Non-Departmental-Public Safety",
+          "originalNames": ["Non-Departmental-Public Safety"],
+          "amount": 1773497,
+          "paymentCount": 69
+        },
+        {
+          "id": "non-departmental-community-promotions",
+          "name": "Non-Departmental-Community Promotions",
+          "originalNames": ["Non-Departmental-Community Promotions"],
+          "amount": 1370006,
+          "paymentCount": 28
+        },
+        {
+          "id": "police-information-technology",
+          "name": "Police Information Technology",
+          "originalNames": ["Police Information Technology"],
+          "amount": 1326611,
+          "paymentCount": 190
+        },
+        {
+          "id": "fire-professional-services",
+          "name": "Fire Professional Services",
+          "originalNames": ["Fire Professional Services"],
+          "amount": 1296665,
+          "paymentCount": 1964
+        },
+        {
+          "id": "streets-and-sidewalks",
+          "name": "Streets & Sidewalks",
+          "originalNames": ["Streets & Sidewalks"],
+          "amount": 1256744,
+          "paymentCount": 962
+        },
+        {
+          "id": "office-of-resiliency",
+          "name": "Office of Resiliency",
+          "originalNames": ["Office of Resiliency"],
+          "amount": 1250604,
+          "paymentCount": 47
+        },
+        {
+          "id": "municipal-court",
+          "name": "Municipal Court",
+          "originalNames": ["Municipal Court"],
+          "amount": 1235263,
+          "paymentCount": 261
+        },
+        {
+          "id": "electronics-and-traffic-signal-operations",
+          "name": "Electronics & Traffic Signal Operations",
+          "originalNames": ["Electronics & Traffic Signal Operations"],
+          "amount": 1218956,
+          "paymentCount": 328
+        },
+        {
+          "id": "police-patrol",
+          "name": "Police Patrol",
+          "originalNames": ["Police Patrol"],
+          "amount": 1178099,
+          "paymentCount": 615
+        },
+        {
+          "id": "cultural-affairs",
+          "name": "Cultural Affairs",
+          "originalNames": ["Cultural Affairs"],
+          "amount": 1091544,
+          "paymentCount": 669
+        },
+        {
+          "id": "affordable-housing",
+          "name": "Affordable Housing",
+          "originalNames": ["Affordable Housing"],
+          "amount": 793813,
+          "paymentCount": 4
+        },
+        {
+          "id": "corporation-counsel",
+          "name": "Corporation Counsel",
+          "originalNames": ["Corporation Counsel"],
+          "amount": 788602,
+          "paymentCount": 396
+        },
+        {
+          "id": "urban-forestry",
+          "name": "Urban Forestry",
+          "originalNames": ["Urban Forestry"],
+          "amount": 682064,
+          "paymentCount": 322
+        },
+        {
+          "id": "fire-special-operations",
+          "name": "Fire Special Operations",
+          "originalNames": ["Fire Special Operations"],
+          "amount": 674501,
+          "paymentCount": 233
+        },
+        {
+          "id": "youth-sports",
+          "name": "Youth Sports",
+          "originalNames": ["Youth Sports"],
+          "amount": 649111,
+          "paymentCount": 503
+        },
+        {
+          "id": "budget-and-finance-administration",
+          "name": "Budget & Finance Administration",
+          "originalNames": ["Budget & Finance Administration"],
+          "amount": 599644,
+          "paymentCount": 68
+        },
+        {
+          "id": "fire-administration",
+          "name": "Fire Administration",
+          "originalNames": ["Fire Administration"],
+          "amount": 567508,
+          "paymentCount": 896
+        },
+        {
+          "id": "environmental-services-administration",
+          "name": "Environmental Services Administration",
+          "originalNames": ["Environmental Services Administration"],
+          "amount": 536267,
+          "paymentCount": 80
+        },
+        {
+          "id": "non-departmental-business-development-and-assistance",
+          "name": "Non-Departmental-Business Development & Assistance",
+          "originalNames": ["Non-Departmental-Business Development & Assistance"],
+          "amount": 524265,
+          "paymentCount": 21
+        },
+        {
+          "id": "mayor-s-office",
+          "name": "Mayor's Office",
+          "originalNames": ["Mayor's Office"],
+          "amount": 518211,
+          "paymentCount": 106
+        },
+        {
+          "id": "tennis",
+          "name": "Tennis",
+          "originalNames": ["Tennis"],
+          "amount": 513429,
+          "paymentCount": 302
+        },
+        {
+          "id": "fire-training",
+          "name": "Fire Training",
+          "originalNames": ["Fire Training"],
+          "amount": 511513,
+          "paymentCount": 376
+        },
+        {
+          "id": "revenue-collections",
+          "name": "Revenue Collections",
+          "originalNames": ["Revenue Collections"],
+          "amount": 509710,
+          "paymentCount": 317
+        },
+        {
+          "id": "telecommunications",
+          "name": "Telecommunications",
+          "originalNames": ["Telecommunications"],
+          "amount": 503263,
+          "paymentCount": 90
+        },
+        {
+          "id": "transportation-project-management",
+          "name": "Transportation Project Management",
+          "originalNames": ["Transportation Project Management"],
+          "amount": 469528,
+          "paymentCount": 60
+        },
+        {
+          "id": "police-special-operations",
+          "name": "Police Special Operations",
+          "originalNames": ["Police Special Operations"],
+          "amount": 450845,
+          "paymentCount": 221
+        },
+        {
+          "id": "traffic-and-transportation-administration",
+          "name": "Traffic & Transportation Administration",
+          "originalNames": ["Traffic & Transportation Administration"],
+          "amount": 448662,
+          "paymentCount": 713
+        },
+        {
+          "id": "forensic-services-and-evidence",
+          "name": "Forensic Services & Evidence",
+          "originalNames": ["Forensic Services & Evidence"],
+          "amount": 411954,
+          "paymentCount": 276
+        },
+        {
+          "id": "parking-meters",
+          "name": "Parking Meters",
+          "originalNames": ["Parking Meters"],
+          "amount": 408001,
+          "paymentCount": 87
+        },
+        {
+          "id": "engineering-technical-review",
+          "name": "Engineering Technical Review",
+          "originalNames": ["Engineering Technical Review"],
+          "amount": 402492,
+          "paymentCount": 53
+        },
+        {
+          "id": "community-oriented-policing",
+          "name": "Community Oriented Policing",
+          "originalNames": ["Community Oriented Policing"],
+          "amount": 394043,
+          "paymentCount": 229
+        },
+        {
+          "id": "fire-marshal",
+          "name": "Fire Marshal",
+          "originalNames": ["Fire Marshal"],
+          "amount": 367038,
+          "paymentCount": 311
+        },
+        {
+          "id": "construction",
+          "name": "Construction",
+          "originalNames": ["Construction"],
+          "amount": 364394,
+          "paymentCount": 426
+        },
+        {
+          "id": "signs-and-markings",
+          "name": "Signs & Markings",
+          "originalNames": ["Signs & Markings"],
+          "amount": 337275,
+          "paymentCount": 200
+        },
+        {
+          "id": "police-administration",
+          "name": "Police Administration",
+          "originalNames": ["Police Administration"],
+          "amount": 326114,
+          "paymentCount": 295
+        },
+        {
+          "id": "fire-information-technology",
+          "name": "Fire Information Technology",
+          "originalNames": ["Fire Information Technology"],
+          "amount": 324854,
+          "paymentCount": 77
+        },
+        {
+          "id": "accounting",
+          "name": "Accounting",
+          "originalNames": ["Accounting"],
+          "amount": 309641,
+          "paymentCount": 32
+        },
+        {
+          "id": "tourism",
+          "name": "Tourism",
+          "originalNames": ["Tourism"],
+          "amount": 299566,
+          "paymentCount": 42
+        },
+        {
+          "id": "parks-administration",
+          "name": "Parks Administration",
+          "originalNames": ["Parks Administration"],
+          "amount": 297544,
+          "paymentCount": 193
+        },
+        {
+          "id": "procurement",
+          "name": "Procurement",
+          "originalNames": ["Procurement"],
+          "amount": 280559,
+          "paymentCount": 571
+        },
+        {
+          "id": "stormwater-management-administration",
+          "name": "Stormwater Management Administration",
+          "originalNames": ["Stormwater Management Administration"],
+          "amount": 258871,
+          "paymentCount": 95
+        },
+        {
+          "id": "street-sweeping",
+          "name": "Street Sweeping",
+          "originalNames": ["Street Sweeping"],
+          "amount": 249083,
+          "paymentCount": 77
+        },
+        {
+          "id": "housing-rehabilitation",
+          "name": "Housing Rehabilitation",
+          "originalNames": ["Housing Rehabilitation"],
+          "amount": 240440,
+          "paymentCount": 5
+        },
+        {
+          "id": "parking-enforcement",
+          "name": "Parking Enforcement",
+          "originalNames": ["Parking Enforcement"],
+          "amount": 233889,
+          "paymentCount": 250
+        },
+        {
+          "id": "police-professional-standards",
+          "name": "Police Professional Standards",
+          "originalNames": ["Police Professional Standards"],
+          "amount": 227669,
+          "paymentCount": 173
+        },
+        {
+          "id": "police-investigations",
+          "name": "Police Investigations",
+          "originalNames": ["Police Investigations"],
+          "amount": 214351,
+          "paymentCount": 172
+        },
+        {
+          "id": "persons-experiencing-homelessness",
+          "name": "Persons Experiencing Homelessness",
+          "originalNames": ["Persons Experiencing Homelessness"],
+          "amount": 213742,
+          "paymentCount": 137
+        },
+        {
+          "id": "stormwater-ms4-review",
+          "name": "Stormwater MS4 Review",
+          "originalNames": ["Stormwater MS4 Review"],
+          "amount": 212830,
+          "paymentCount": 15
+        },
+        {
+          "id": "process-improvement",
+          "name": "Process Improvement",
+          "originalNames": ["Process Improvement"],
+          "amount": 212394,
+          "paymentCount": 31
+        },
+        {
+          "id": "office-of-children-youth-and-family",
+          "name": "Office of Children, Youth & Family",
+          "originalNames": ["Office of Children, Youth & Family"],
+          "amount": 211063,
+          "paymentCount": 94
+        },
+        {
+          "id": "human-resources-administration",
+          "name": "Human Resources Administration",
+          "originalNames": ["Human Resources Administration"],
+          "amount": 194498,
+          "paymentCount": 205
+        },
+        {
+          "id": "aquatics",
+          "name": "Aquatics",
+          "originalNames": ["Aquatics"],
+          "amount": 176890,
+          "paymentCount": 224
+        },
+        {
+          "id": "non-departmental-health-and-welfare",
+          "name": "Non-Departmental-Health & Welfare",
+          "originalNames": ["Non-Departmental-Health & Welfare"],
+          "amount": 173000,
+          "paymentCount": 40
+        },
+        {
+          "id": "floodplain-management",
+          "name": "Floodplain Management",
+          "originalNames": ["Floodplain Management"],
+          "amount": 171899,
+          "paymentCount": 25
+        },
+        {
+          "id": "public-information",
+          "name": "Public Information",
+          "originalNames": ["Public Information"],
+          "amount": 161583,
+          "paymentCount": 59
+        },
+        {
+          "id": "public-service-administration",
+          "name": "Public Service Administration",
+          "originalNames": ["Public Service Administration"],
+          "amount": 148818,
+          "paymentCount": 72
+        },
+        {
+          "id": "plumbing",
+          "name": "Plumbing",
+          "originalNames": ["Plumbing"],
+          "amount": 134985,
+          "paymentCount": 325
+        },
+        {
+          "id": "infrastructure-management",
+          "name": "Infrastructure Management",
+          "originalNames": ["Infrastructure Management"],
+          "amount": 125306,
+          "paymentCount": 54
+        },
+        {
+          "id": "planning-and-preservation-administration",
+          "name": "Planning & Preservation Administration",
+          "originalNames": ["Planning & Preservation Administration"],
+          "amount": 124855,
+          "paymentCount": 104
+        },
+        {
+          "id": "recreation-playground-programs",
+          "name": "Recreation Playground Programs",
+          "originalNames": ["Recreation Playground Programs"],
+          "amount": 114881,
+          "paymentCount": 320
+        },
+        {
+          "id": "recreation-administration",
+          "name": "Recreation Administration",
+          "originalNames": ["Recreation Administration"],
+          "amount": 112530,
+          "paymentCount": 134
+        },
+        {
+          "id": "safety-management",
+          "name": "Safety Management",
+          "originalNames": ["Safety Management"],
+          "amount": 109719,
+          "paymentCount": 145
+        },
+        {
+          "id": "building-inspections",
+          "name": "Building Inspections",
+          "originalNames": ["Building Inspections"],
+          "amount": 108031,
+          "paymentCount": 225
+        },
+        {
+          "id": "payroll",
+          "name": "Payroll",
+          "originalNames": ["Payroll"],
+          "amount": 106894,
+          "paymentCount": 47
+        },
+        {
+          "id": "housing-and-community-development-administration",
+          "name": "Housing & Community Development Administration",
+          "originalNames": ["Housing & Community Development Administration"],
+          "amount": 100924,
+          "paymentCount": 117
+        },
+        {
+          "id": "livability",
+          "name": "Livability",
+          "originalNames": ["Livability"],
+          "amount": 86723,
+          "paymentCount": 138
+        },
+        {
+          "id": "traffic-safety",
+          "name": "Traffic Safety",
+          "originalNames": ["Traffic Safety"],
+          "amount": 86040,
+          "paymentCount": 30
+        },
+        {
+          "id": "planning",
+          "name": "Planning",
+          "originalNames": ["Planning"],
+          "amount": 84445,
+          "paymentCount": 39
+        },
+        {
+          "id": "horticulture",
+          "name": "Horticulture",
+          "originalNames": ["Horticulture"],
+          "amount": 84280,
+          "paymentCount": 69
+        },
+        {
+          "id": "gis",
+          "name": "GIS",
+          "originalNames": ["GIS"],
+          "amount": 82594,
+          "paymentCount": 35
+        },
+        {
+          "id": "recruitment-and-onboarding",
+          "name": "Recruitment & Onboarding",
+          "originalNames": ["Recruitment & Onboarding"],
+          "amount": 74924,
+          "paymentCount": 421
+        },
+        {
+          "id": "recreation-community-programs",
+          "name": "Recreation Community Programs",
+          "originalNames": ["Recreation Community Programs"],
+          "amount": 60762,
+          "paymentCount": 160
+        },
+        {
+          "id": "benefits-administration",
+          "name": "Benefits Administration",
+          "originalNames": ["Benefits Administration"],
+          "amount": 57811,
+          "paymentCount": 28
+        },
+        {
+          "id": "entrepreneurial-resource-center",
+          "name": "Entrepreneurial Resource Center",
+          "originalNames": ["Entrepreneurial Resource Center"],
+          "amount": 56209,
+          "paymentCount": 102
+        },
+        {
+          "id": "mailroom",
+          "name": "Mailroom",
+          "originalNames": ["Mailroom"],
+          "amount": 52850,
+          "paymentCount": 14
+        },
+        {
+          "id": "preservation",
+          "name": "Preservation",
+          "originalNames": ["Preservation"],
+          "amount": 42369,
+          "paymentCount": 44
+        },
+        {
+          "id": "prosecutor-s-office",
+          "name": "Prosecutor's Office",
+          "originalNames": ["Prosecutor's Office"],
+          "amount": 41783,
+          "paymentCount": 46
+        },
+        {
+          "id": "yard-waste-bulk",
+          "name": "Yard Waste/Bulk",
+          "originalNames": ["Yard Waste/Bulk"],
+          "amount": 34286,
+          "paymentCount": 26
+        },
+        {
+          "id": "internal-auditing",
+          "name": "Internal Auditing",
+          "originalNames": ["Internal Auditing"],
+          "amount": 32594,
+          "paymentCount": 34
+        },
+        {
+          "id": "employee-training-and-development",
+          "name": "Employee Training & Development",
+          "originalNames": ["Employee Training & Development"],
+          "amount": 31365,
+          "paymentCount": 15
+        },
+        {
+          "id": "hvac",
+          "name": "HVAC",
+          "originalNames": ["HVAC"],
+          "amount": 30313,
+          "paymentCount": 92
+        },
+        {
+          "id": "adult-sports",
+          "name": "Adult Sports",
+          "originalNames": ["Adult Sports"],
+          "amount": 29388,
+          "paymentCount": 85
+        },
+        {
+          "id": "network",
+          "name": "Network",
+          "originalNames": ["Network"],
+          "amount": 26200,
+          "paymentCount": 1
+        },
+        {
+          "id": "clerk-s-office",
+          "name": "Clerk's Office",
+          "originalNames": ["Clerk's Office"],
+          "amount": 21813,
+          "paymentCount": 49
+        },
+        {
+          "id": "business-and-neighborhood-services-administration",
+          "name": "Business & Neighborhood Services Administration",
+          "originalNames": ["Business & Neighborhood Services Administration"],
+          "amount": 21666,
+          "paymentCount": 19
+        },
+        {
+          "id": "emergency-management",
+          "name": "Emergency Management",
+          "originalNames": ["Emergency Management"],
+          "amount": 20917,
+          "paymentCount": 69
+        },
+        {
+          "id": "accounts-payable",
+          "name": "Accounts Payable",
+          "originalNames": ["Accounts Payable"],
+          "amount": 19763,
+          "paymentCount": 57
+        },
+        {
+          "id": "engineering",
+          "name": "Engineering",
+          "originalNames": ["Engineering"],
+          "amount": 16038,
+          "paymentCount": 9
+        },
+        {
+          "id": "non-departmental-urban-and-community-development",
+          "name": "Non-Departmental-Urban & Community Development",
+          "originalNames": ["Non-Departmental-Urban & Community Development"],
+          "amount": 15917,
+          "paymentCount": 5
+        },
+        {
+          "id": "zoning",
+          "name": "Zoning",
+          "originalNames": ["Zoning"],
+          "amount": 14012,
+          "paymentCount": 41
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "originalNames": ["Design"],
+          "amount": 12690,
+          "paymentCount": 47
+        },
+        {
+          "id": "general-revenues",
+          "name": "General Revenues",
+          "originalNames": ["General Revenues"],
+          "amount": 10771,
+          "paymentCount": 2
+        },
+        {
+          "id": "permit-center",
+          "name": "Permit Center",
+          "originalNames": ["Permit Center"],
+          "amount": 9271,
+          "paymentCount": 96
+        },
+        {
+          "id": "fire-planning",
+          "name": "Fire Planning",
+          "originalNames": ["Fire Planning"],
+          "amount": 9122,
+          "paymentCount": 6
+        },
+        {
+          "id": "records-management",
+          "name": "Records Management",
+          "originalNames": ["Records Management"],
+          "amount": 7061,
+          "paymentCount": 55
+        },
+        {
+          "id": "gymnastics",
+          "name": "Gymnastics",
+          "originalNames": ["Gymnastics"],
+          "amount": 5647,
+          "paymentCount": 27
+        },
+        {
+          "id": "police-technology-and-data-management",
+          "name": "Police Technology & Data Management",
+          "originalNames": ["Police Technology & Data Management"],
+          "amount": 3978,
+          "paymentCount": 6
+        },
+        {
+          "id": "recreation-environmental-programs",
+          "name": "Recreation Environmental Programs",
+          "originalNames": ["Recreation Environmental Programs"],
+          "amount": 2170,
+          "paymentCount": 46
+        },
+        {
+          "id": "procedural-justice-and-research",
+          "name": "Procedural Justice & Research",
+          "originalNames": ["Procedural Justice & Research"],
+          "amount": 1100,
+          "paymentCount": 2
+        },
+        {
+          "id": "budget-and-management",
+          "name": "Budget & Management",
+          "originalNames": ["Budget & Management"],
+          "amount": 665,
+          "paymentCount": 1
+        },
+        {
+          "id": "grants-management",
+          "name": "Grants Management",
+          "originalNames": ["Grants Management"],
+          "amount": 538,
+          "paymentCount": 3
+        },
+        {
+          "id": "compensation",
+          "name": "Compensation",
+          "originalNames": ["Compensation"],
+          "amount": 495,
+          "paymentCount": 5
+        },
+        {
+          "id": "enterprise-systems",
+          "name": "Enterprise Systems",
+          "originalNames": ["Enterprise Systems"],
+          "amount": 487,
+          "paymentCount": 2
+        },
+        {
+          "id": "citizen-services",
+          "name": "Citizen Services",
+          "originalNames": ["Citizen Services"],
+          "amount": 461,
+          "paymentCount": 9
+        }
+      ],
+      "byCategory": [
+        { "category": "medical_care", "amount": 0, "stateCategories": [] },
+        { "category": "aid_to_schools", "amount": 0, "stateCategories": [] },
+        {
+          "category": "aid_to_local_governments",
+          "amount": 301833,
+          "stateCategories": [
+            {
+              "code": "Cooperative Agreements",
+              "name": "Cooperative Agreements",
+              "amount": 194631,
+              "rule": "chs-cooperative-government"
+            },
+            {
+              "code": "James Island PSD Spend",
+              "name": "James Island PSD Spend",
+              "amount": 107202,
+              "rule": "chs-psd-pass-through"
+            }
+          ]
+        },
+        {
+          "category": "pensions",
+          "amount": 10708888,
+          "stateCategories": [
+            {
+              "code": "Employer State Retirement & Life Payable",
+              "name": "Employer State Retirement & Life Payable",
+              "amount": 6955319,
+              "rule": "chs-retirement-system"
+            },
+            {
+              "code": "PORS Retirement Payable",
+              "name": "PORS Retirement Payable",
+              "amount": 2060501,
+              "rule": "chs-retirement-system"
+            },
+            {
+              "code": "SCRS Retirement Payable",
+              "name": "SCRS Retirement Payable",
+              "amount": 1591289,
+              "rule": "chs-retirement-system"
+            },
+            {
+              "code": "PEBA Additional Service Purchase Payable",
+              "name": "PEBA Additional Service Purchase Payable",
+              "amount": 67951,
+              "rule": "chs-retirement-system"
+            },
+            {
+              "code": "Retirement Loan Payable",
+              "name": "Retirement Loan Payable",
+              "amount": 33828,
+              "rule": "chs-retirement-system"
+            }
+          ]
+        },
+        { "category": "aid_to_individuals", "amount": 0, "stateCategories": [] },
+        {
+          "category": "insurance_and_claims",
+          "amount": 7011128,
+          "stateCategories": [
+            {
+              "code": "Healthcare",
+              "name": "Healthcare",
+              "amount": 3187911,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "OPEB Contributions",
+              "name": "OPEB Contributions",
+              "amount": 1000000,
+              "rule": "chs-retiree-health-trust"
+            },
+            {
+              "code": "Life & Illness Insurance Payable",
+              "name": "Life & Illness Insurance Payable",
+              "amount": 946660,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "Flex & Health Savings Payable",
+              "name": "Flex & Health Savings Payable",
+              "amount": 495522,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "Disability Insurance",
+              "name": "Disability Insurance",
+              "amount": 471472,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "Worker's Compensation",
+              "name": "Worker's Compensation",
+              "amount": 324164,
+              "rule": "chs-insurance"
+            },
+            {
+              "code": "Employee Life Insurance",
+              "name": "Employee Life Insurance",
+              "amount": 261956,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "Autos & Trucks Insurance",
+              "name": "Autos & Trucks Insurance",
+              "amount": 140090,
+              "rule": "chs-insurance"
+            },
+            {
+              "code": "Cyber Insurance",
+              "name": "Cyber Insurance",
+              "amount": 80000,
+              "rule": "chs-insurance"
+            },
+            {
+              "code": "Aircraft Insurance",
+              "name": "Aircraft Insurance",
+              "amount": 37174,
+              "rule": "chs-insurance"
+            },
+            {
+              "code": "Unemployment Compensation",
+              "name": "Unemployment Compensation",
+              "amount": 36361,
+              "rule": "chs-employee-benefits"
+            },
+            {
+              "code": "Property Damage & Contents Insurance",
+              "name": "Property Damage & Contents Insurance",
+              "amount": 12707,
+              "rule": "chs-insurance"
+            },
+            { "code": "Insurance", "name": "Insurance", "amount": 8966, "rule": "chs-insurance" },
+            {
+              "code": "Crime Policy Insurance",
+              "name": "Crime Policy Insurance",
+              "amount": 7338,
+              "rule": "chs-insurance"
+            },
+            {
+              "code": "Tort Insurance",
+              "name": "Tort Insurance",
+              "amount": 807,
+              "rule": "chs-insurance"
+            }
+          ]
+        },
+        {
+          "category": "contractors_and_it",
+          "amount": 25666464,
+          "stateCategories": [
+            {
+              "code": "Non Capital Professional & Contractual Services",
+              "name": "Non Capital Professional & Contractual Services",
+              "amount": 20299339,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Studies",
+              "name": "Studies",
+              "amount": 2011988,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Agency Temporaries",
+              "name": "Agency Temporaries",
+              "amount": 1215479,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Legal Services",
+              "name": "Legal Services",
+              "amount": 737878,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Background Checks & Drug Tests",
+              "name": "Background Checks & Drug Tests",
+              "amount": 323365,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Artistic Performers Fees",
+              "name": "Artistic Performers Fees",
+              "amount": 222364,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Animal Waste Management",
+              "name": "Animal Waste Management",
+              "amount": 222000,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Non Capital Architectural & Engineering Services",
+              "name": "Non Capital Architectural & Engineering Services",
+              "amount": 173021,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Commission Sales",
+              "name": "Commission Sales",
+              "amount": 169393,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Grant Match",
+              "name": "Grant Match",
+              "amount": 81937,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Property Appraisals",
+              "name": "Property Appraisals",
+              "amount": 70850,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Non Capital Printing Services",
+              "name": "Non Capital Printing Services",
+              "amount": 52100,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Non Capital Software",
+              "name": "Non Capital Software",
+              "amount": 31404,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Counseling Service",
+              "name": "Counseling Service",
+              "amount": 22224,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Graphic Design",
+              "name": "Graphic Design",
+              "amount": 11878,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Investigation Expenses",
+              "name": "Investigation Expenses",
+              "amount": 10920,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Photography Services",
+              "name": "Photography Services",
+              "amount": 10104,
+              "rule": "chs-contracted-services"
+            },
+            {
+              "code": "Management Fees",
+              "name": "Management Fees",
+              "amount": 220,
+              "rule": "chs-contracted-services"
+            }
+          ]
+        },
+        {
+          "category": "grants_to_organizations",
+          "amount": 5598051,
+          "stateCategories": [
+            {
+              "code": "Donations to Non Profits",
+              "name": "Donations to Non Profits",
+              "amount": 5333492,
+              "rule": "chs-grants"
+            },
+            {
+              "code": "Cooperative Agreements",
+              "name": "Cooperative Agreements",
+              "amount": 158334,
+              "rule": "chs-grants"
+            },
+            {
+              "code": "Contribution Expense",
+              "name": "Contribution Expense",
+              "amount": 106225,
+              "rule": "chs-grants"
+            }
+          ]
+        },
+        {
+          "category": "construction",
+          "amount": 60246168,
+          "stateCategories": [
+            {
+              "code": "Capital Construction Services",
+              "name": "Capital Construction Services",
+              "amount": 35054092,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Automotive Equipment",
+              "name": "Capital Automotive Equipment",
+              "amount": 9509575,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Engineering Services",
+              "name": "Capital Engineering Services",
+              "amount": 6801490,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Non Capital Construction Services",
+              "name": "Non Capital Construction Services",
+              "amount": 3573994,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Professional Services",
+              "name": "Capital Professional Services",
+              "amount": 2524074,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Equipment (Machines)",
+              "name": "Capital Equipment (Machines)",
+              "amount": 1379104,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Inspection Services",
+              "name": "Capital Inspection Services",
+              "amount": 631351,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Computer Equipment",
+              "name": "Capital Computer Equipment",
+              "amount": 440724,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Furniture & Fixtures",
+              "name": "Capital Furniture & Fixtures",
+              "amount": 251425,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Software",
+              "name": "Capital Software",
+              "amount": 78320,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Capital Printing",
+              "name": "Capital Printing",
+              "amount": 1019,
+              "rule": "chs-capital"
+            },
+            {
+              "code": "Property Acquisition",
+              "name": "Property Acquisition",
+              "amount": 1000,
+              "rule": "chs-capital"
+            }
+          ]
+        },
+        { "category": "higher_education", "amount": 0, "stateCategories": [] },
+        {
+          "category": "debt_payments",
+          "amount": 6806156,
+          "stateCategories": [
+            {
+              "code": "Principal Payment",
+              "name": "Principal Payment",
+              "amount": 5702257,
+              "rule": "chs-debt"
+            },
+            {
+              "code": "Interest Expense",
+              "name": "Interest Expense",
+              "amount": 723224,
+              "rule": "chs-debt"
+            },
+            {
+              "code": "Bond Issuance Cost",
+              "name": "Bond Issuance Cost",
+              "amount": 380675,
+              "rule": "chs-debt"
+            }
+          ]
+        },
+        {
+          "category": "agency_operations",
+          "amount": 49070309,
+          "stateCategories": [
+            {
+              "code": "Federal Taxes Payable",
+              "name": "Federal Taxes Payable",
+              "amount": 11530025,
+              "rule": "chs-payroll-withholdings"
+            },
+            {
+              "code": "General Maintenance",
+              "name": "General Maintenance",
+              "amount": 3647823,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Vehicle Repairs",
+              "name": "Vehicle Repairs",
+              "amount": 3505166,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Structural Repairs",
+              "name": "Structural Repairs",
+              "amount": 3147432,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Rent Expense",
+              "name": "Rent Expense",
+              "amount": 2836143,
+              "rule": "chs-rent-leases"
+            },
+            {
+              "code": "State Taxes Payable",
+              "name": "State Taxes Payable",
+              "amount": 1921016,
+              "rule": "chs-payroll-withholdings"
+            },
+            {
+              "code": "Street Lights(Electricity)",
+              "name": "Street Lights(Electricity)",
+              "amount": 1915353,
+              "rule": "chs-utilities"
+            },
+            {
+              "code": "Uniforms & Protective Clothing",
+              "name": "Uniforms & Protective Clothing",
+              "amount": 1661172,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Specialized Department Supplies",
+              "name": "Specialized Department Supplies",
+              "amount": 1596051,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Gasoline & Fuel",
+              "name": "Gasoline & Fuel",
+              "amount": 1440341,
+              "rule": "chs-vehicles-fuel"
+            },
+            {
+              "code": "Other Retirement Benefits Payable",
+              "name": "Other Retirement Benefits Payable",
+              "amount": 1019125,
+              "rule": "chs-payroll-withholdings"
+            },
+            {
+              "code": "Non-Capital Computer Equipment",
+              "name": "Non-Capital Computer Equipment",
+              "amount": 991190,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Electricity",
+              "name": "Electricity",
+              "amount": 919739,
+              "rule": "chs-utilities"
+            },
+            { "code": "Telephone", "name": "Telephone", "amount": 878189, "rule": "chs-utilities" },
+            {
+              "code": "Mobile Phones",
+              "name": "Mobile Phones",
+              "amount": 797786,
+              "rule": "chs-utilities"
+            },
+            { "code": "Water", "name": "Water", "amount": 744496, "rule": "chs-utilities" },
+            {
+              "code": "New Car Supplies",
+              "name": "New Car Supplies",
+              "amount": 623016,
+              "rule": "chs-vehicles-fuel"
+            },
+            {
+              "code": "Tires & Tubes",
+              "name": "Tires & Tubes",
+              "amount": 513965,
+              "rule": "chs-vehicles-fuel"
+            },
+            {
+              "code": "Construction Materials Supplies",
+              "name": "Construction Materials Supplies",
+              "amount": 504072,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "General Merchandise",
+              "name": "General Merchandise",
+              "amount": 501704,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Taxes on City Owned Property",
+              "name": "Taxes on City Owned Property",
+              "amount": 436729,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Agricultural Supplies",
+              "name": "Agricultural Supplies",
+              "amount": 429364,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Radio Usage Fees",
+              "name": "Radio Usage Fees",
+              "amount": 427074,
+              "rule": "chs-utilities"
+            },
+            {
+              "code": "Equipment Rentals/Leases",
+              "name": "Equipment Rentals/Leases",
+              "amount": 419407,
+              "rule": "chs-rent-leases"
+            },
+            {
+              "code": "Parts Supplies",
+              "name": "Parts Supplies",
+              "amount": 374080,
+              "rule": "chs-vehicles-fuel"
+            },
+            {
+              "code": "Non-Capital Equipment",
+              "name": "Non-Capital Equipment",
+              "amount": 363059,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Vendor Leases",
+              "name": "Vendor Leases",
+              "amount": 343634,
+              "rule": "chs-rent-leases"
+            },
+            {
+              "code": "Stormwater Utility Fees",
+              "name": "Stormwater Utility Fees",
+              "amount": 281650,
+              "rule": "chs-utilities"
+            },
+            {
+              "code": "Food & Beverage",
+              "name": "Food & Beverage",
+              "amount": 266096,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Medical & Laboratory Supplies",
+              "name": "Medical & Laboratory Supplies",
+              "amount": 254901,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Prepaid Expenses",
+              "name": "Prepaid Expenses",
+              "amount": 242449,
+              "rule": "chs-rent-leases"
+            },
+            {
+              "code": "Emergency Repairs",
+              "name": "Emergency Repairs",
+              "amount": 231049,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Non-Capital Furniture",
+              "name": "Non-Capital Furniture",
+              "amount": 224983,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Relocation Expenses",
+              "name": "Relocation Expenses",
+              "amount": 223809,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Electrical & Plumbing Supplies",
+              "name": "Electrical & Plumbing Supplies",
+              "amount": 217348,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Office Supplies",
+              "name": "Office Supplies",
+              "amount": 179538,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Equipment Repairs",
+              "name": "Equipment Repairs",
+              "amount": 174888,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Care of Animals",
+              "name": "Care of Animals",
+              "amount": 173811,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Memberships, Dues & Pubs",
+              "name": "Memberships, Dues & Pubs",
+              "amount": 173082,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Cleaning & Janitorial Supplies",
+              "name": "Cleaning & Janitorial Supplies",
+              "amount": 162231,
+              "rule": "chs-supplies"
+            },
+            { "code": "Signs", "name": "Signs", "amount": 162091, "rule": "chs-supplies" },
+            {
+              "code": "Playground Equipment Maintenance",
+              "name": "Playground Equipment Maintenance",
+              "amount": 148466,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Radio Supplies",
+              "name": "Radio Supplies",
+              "amount": 142353,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Oil & Lubricants",
+              "name": "Oil & Lubricants",
+              "amount": 142100,
+              "rule": "chs-vehicles-fuel"
+            },
+            {
+              "code": "Painting & Marking Supplies",
+              "name": "Painting & Marking Supplies",
+              "amount": 140815,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Special Events",
+              "name": "Special Events",
+              "amount": 116438,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Advertising",
+              "name": "Advertising",
+              "amount": 114984,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Bank Service Charges",
+              "name": "Bank Service Charges",
+              "amount": 108094,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Small Hand Tools",
+              "name": "Small Hand Tools",
+              "amount": 107574,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Non-Capital Recreation Equipment",
+              "name": "Non-Capital Recreation Equipment",
+              "amount": 106515,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Employee Travel & Training",
+              "name": "Employee Travel & Training",
+              "amount": 99503,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Municipal Memberships",
+              "name": "Municipal Memberships",
+              "amount": 98194,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Printing & Copying Supplies",
+              "name": "Printing & Copying Supplies",
+              "amount": 97593,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Prevention Programs",
+              "name": "Prevention Programs",
+              "amount": 93513,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "USAR Supplies",
+              "name": "USAR Supplies",
+              "amount": 88855,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Association & Regime Fees",
+              "name": "Association & Regime Fees",
+              "amount": 86094,
+              "rule": "chs-rent-leases"
+            },
+            { "code": "Weapons", "name": "Weapons", "amount": 63550, "rule": "chs-supplies" },
+            {
+              "code": "Dock Maintenance",
+              "name": "Dock Maintenance",
+              "amount": 59112,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Heating & Fuel Oil",
+              "name": "Heating & Fuel Oil",
+              "amount": 55088,
+              "rule": "chs-utilities"
+            },
+            {
+              "code": "Parking Garage Maintenance",
+              "name": "Parking Garage Maintenance",
+              "amount": 51592,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Hospitality Supplies",
+              "name": "Hospitality Supplies",
+              "amount": 47744,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Employee Wellness Program",
+              "name": "Employee Wellness Program",
+              "amount": 45360,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Tree Maintenance",
+              "name": "Tree Maintenance",
+              "amount": 43239,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Tickets, Licenses & Permits",
+              "name": "Tickets, Licenses & Permits",
+              "amount": 42979,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "MUSC Parking Tickets",
+              "name": "MUSC Parking Tickets",
+              "amount": 41093,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Postage Advance Spend",
+              "name": "Postage Advance Spend",
+              "amount": 40000,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Fountain Maintenance",
+              "name": "Fountain Maintenance",
+              "amount": 36899,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Photographic Supplies",
+              "name": "Photographic Supplies",
+              "amount": 35599,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Professional Certifications",
+              "name": "Professional Certifications",
+              "amount": 31722,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Non Employee Travel & Training",
+              "name": "Non Employee Travel & Training",
+              "amount": 25215,
+              "rule": "chs-operations"
+            },
+            { "code": "Postage", "name": "Postage", "amount": 24949, "rule": "chs-operations" },
+            {
+              "code": "Employee Recognition",
+              "name": "Employee Recognition",
+              "amount": 23942,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Tournaments",
+              "name": "Tournaments",
+              "amount": 23413,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Safety Supplies",
+              "name": "Safety Supplies",
+              "amount": 23037,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Miscellaneous Supplies",
+              "name": "Miscellaneous Supplies",
+              "amount": 21453,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "City Promotional Activities",
+              "name": "City Promotional Activities",
+              "amount": 21319,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Street Signs",
+              "name": "Street Signs",
+              "amount": 18504,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Haz Mat Supplies",
+              "name": "Haz Mat Supplies",
+              "amount": 14428,
+              "rule": "chs-supplies"
+            },
+            { "code": "Awards", "name": "Awards", "amount": 13833, "rule": "chs-operations" },
+            {
+              "code": "Pool Supplies",
+              "name": "Pool Supplies",
+              "amount": 12885,
+              "rule": "chs-supplies"
+            },
+            { "code": "Day Camps", "name": "Day Camps", "amount": 12459, "rule": "chs-operations" },
+            { "code": "Taxes", "name": "Taxes", "amount": 11225, "rule": "chs-operations" },
+            {
+              "code": "Sitework & Landscape Services",
+              "name": "Sitework & Landscape Services",
+              "amount": 10366,
+              "rule": "chs-repairs-maintenance"
+            },
+            {
+              "code": "Code Enforcement",
+              "name": "Code Enforcement",
+              "amount": 9963,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Sales & Use Tax",
+              "name": "Sales & Use Tax",
+              "amount": 7661,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Decorations",
+              "name": "Decorations",
+              "amount": 7065,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Councilmember Travel",
+              "name": "Councilmember Travel",
+              "amount": 6701,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Boarding & Lodging Supplies",
+              "name": "Boarding & Lodging Supplies",
+              "amount": 5516,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "CARTA Passes",
+              "name": "CARTA Passes",
+              "amount": 5364,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Investigative Cash Spend",
+              "name": "Investigative Cash Spend",
+              "amount": 5124,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Test Materials",
+              "name": "Test Materials",
+              "amount": 4588,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Parking Meter Bags",
+              "name": "Parking Meter Bags",
+              "amount": 4407,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Educational Supplies",
+              "name": "Educational Supplies",
+              "amount": 3295,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Miscellaneous Expenses",
+              "name": "Miscellaneous Expenses",
+              "amount": 3029,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Donations Funded Expenditures",
+              "name": "Donations Funded Expenditures",
+              "amount": 1953,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Boards & Committees",
+              "name": "Boards & Committees",
+              "amount": 1799,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Tuition Reimbursement",
+              "name": "Tuition Reimbursement",
+              "amount": 1736,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Petty Cash Spend",
+              "name": "Petty Cash Spend",
+              "amount": 1110,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Juror's Costs",
+              "name": "Juror's Costs",
+              "amount": 973,
+              "rule": "chs-operations"
+            },
+            { "code": "Royalties", "name": "Royalties", "amount": 783, "rule": "chs-operations" },
+            {
+              "code": "Transportation Allowance",
+              "name": "Transportation Allowance",
+              "amount": 522,
+              "rule": "chs-operations"
+            },
+            { "code": "Alcohol", "name": "Alcohol", "amount": 519, "rule": "chs-operations" },
+            {
+              "code": "Non-Capital Telecommunications Equipment",
+              "name": "Non-Capital Telecommunications Equipment",
+              "amount": 380,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Court Filing Fees",
+              "name": "Court Filing Fees",
+              "amount": 284,
+              "rule": "chs-operations"
+            },
+            {
+              "code": "Non-Cap Recreation Donated Equipment",
+              "name": "Non-Cap Recreation Donated Equipment",
+              "amount": 161,
+              "rule": "chs-supplies"
+            },
+            {
+              "code": "Drafting Supplies",
+              "name": "Drafting Supplies",
+              "amount": 123,
+              "rule": "chs-supplies"
+            },
+            { "code": "Plaques", "name": "Plaques", "amount": 80, "rule": "chs-operations" }
+          ]
+        },
+        { "category": "transfers_within_government", "amount": 0, "stateCategories": [] },
+        {
+          "category": "other",
+          "amount": 1636933,
+          "stateCategories": [
+            {
+              "code": "State Treasurer Remittance Spend",
+              "name": "State Treasurer Remittance Spend",
+              "amount": 822595,
+              "rule": "chs-state-remittance"
+            },
+            {
+              "code": "Cash Clearing Account Spend",
+              "name": "Cash Clearing Account Spend",
+              "amount": 514028,
+              "rule": "chs-refunds-deposits"
+            },
+            {
+              "code": "Refunds",
+              "name": "Refunds",
+              "amount": 187618,
+              "rule": "chs-refunds-deposits"
+            },
+            {
+              "code": "Miscellaneous Claims",
+              "name": "Miscellaneous Claims",
+              "amount": 38405,
+              "rule": "chs-claims"
+            },
+            {
+              "code": "Recreation Refunds",
+              "name": "Recreation Refunds",
+              "amount": 25756,
+              "rule": "chs-refunds-deposits"
+            },
+            {
+              "code": "Special Events Deposits",
+              "name": "Special Events Deposits",
+              "amount": 20775,
+              "rule": "chs-refunds-deposits"
+            },
+            {
+              "code": "Parking Meter Bags Deposit",
+              "name": "Parking Meter Bags Deposit",
+              "amount": 9281,
+              "rule": "chs-refunds-deposits"
+            },
+            { "code": "(none)", "name": "(none)", "amount": 9258, "rule": "chs-no-category" },
+            {
+              "code": "Mitigation Expense",
+              "name": "Mitigation Expense",
+              "amount": 7465,
+              "rule": "chs-claims"
+            },
+            {
+              "code": "Restitution Spend",
+              "name": "Restitution Spend",
+              "amount": 1200,
+              "rule": "chs-refunds-deposits"
+            },
+            {
+              "code": "Due From Third Party",
+              "name": "Due From Third Party",
+              "amount": 552,
+              "rule": "chs-refunds-deposits"
+            }
+          ]
+        }
+      ],
+      "payees": {
+        "rows": [
+          {
+            "rank": 1,
+            "name": "Mastec Civil Contractors LLC",
+            "originalNames": ["Mastec Civil Contractors LLC"],
+            "kind": "organization",
+            "amount": 11994656
+          },
+          {
+            "rank": 2,
+            "name": "Internal Revenue Service (Payroll Taxes)",
+            "originalNames": ["Internal Revenue Service (Payroll Taxes)"],
+            "kind": "organization",
+            "amount": 11529340
+          },
+          {
+            "rank": 3,
+            "name": "SC RETIREMENT SYSTEM",
+            "originalNames": ["SC RETIREMENT SYSTEM"],
+            "kind": "organization",
+            "amount": 10675061
+          },
+          {
+            "rank": 4,
+            "name": "Ruby-Collins Inc.",
+            "originalNames": ["Ruby-Collins Inc."],
+            "kind": "organization",
+            "amount": 9093062
+          },
+          {
+            "rank": 5,
+            "name": "Banc of America Public Capital Corp.",
+            "originalNames": ["Banc of America Public Capital Corp."],
+            "kind": "organization",
+            "amount": 4596163
+          },
+          {
+            "rank": 6,
+            "name": "Edifice, LLC",
+            "originalNames": ["Edifice, LLC"],
+            "kind": "organization",
+            "amount": 3918152
+          },
+          {
+            "rank": 7,
+            "name": "Santee Automotive LLC",
+            "originalNames": ["Santee Automotive LLC"],
+            "kind": "organization",
+            "amount": 2910767
+          },
+          {
+            "rank": 8,
+            "name": "Spartan Fire and Emergency Apparatus Inc.",
+            "originalNames": ["Spartan Fire and Emergency Apparatus Inc."],
+            "kind": "organization",
+            "amount": 2752128
+          },
+          {
+            "rank": 9,
+            "name": "Dominion Energy South Carolina Inc.",
+            "originalNames": ["Dominion Energy South Carolina Inc."],
+            "kind": "organization",
+            "amount": 2692053
+          },
+          {
+            "rank": 10,
+            "name": "Stone Restoration of America Inc.",
+            "originalNames": ["Stone Restoration of America Inc."],
+            "kind": "organization",
+            "amount": 2514329
+          },
+          {
+            "rank": 11,
+            "name": "Bank of America",
+            "originalNames": ["Bank of America"],
+            "kind": "organization",
+            "amount": 2340473
+          },
+          {
+            "rank": 12,
+            "name": "Lowcountry Sitework LLC",
+            "originalNames": ["Lowcountry Sitework LLC"],
+            "kind": "organization",
+            "amount": 2300578
+          },
+          {
+            "rank": 13,
+            "name": "SC Department of Revenue (Payroll Tax)",
+            "originalNames": ["SC Department of Revenue (Payroll Tax)"],
+            "kind": "government",
+            "amount": 1921701
+          },
+          {
+            "rank": 14,
+            "name": "SJ Hamill Construction LLC",
+            "originalNames": ["SJ Hamill Construction LLC"],
+            "kind": "organization",
+            "amount": 1809517
+          },
+          {
+            "rank": 15,
+            "name": "Cigna Health and Life Insurance Company",
+            "originalNames": ["Cigna Health and Life Insurance Company"],
+            "kind": "organization",
+            "amount": 1671663
+          },
+          {
+            "rank": 16,
+            "name": "Black & Veatch Corporation",
+            "originalNames": ["Black & Veatch Corporation"],
+            "kind": "organization",
+            "amount": 1646979
+          },
+          {
+            "rank": 17,
+            "name": "US Army Corps of Engineers, Charleston District",
+            "originalNames": ["US Army Corps of Engineers, Charleston District"],
+            "kind": "government",
+            "amount": 1645000
+          },
+          {
+            "rank": 18,
+            "name": "Trident Waste & Recycling LLC",
+            "originalNames": ["Trident Waste & Recycling LLC"],
+            "kind": "organization",
+            "amount": 1600297
+          },
+          {
+            "rank": 19,
+            "name": "B&C Land Development",
+            "originalNames": ["B&C Land Development"],
+            "kind": "organization",
+            "amount": 1547539
+          },
+          {
+            "rank": 20,
+            "name": "Delta Dental of Missouri",
+            "originalNames": ["Delta Dental of Missouri"],
+            "kind": "organization",
+            "amount": 1425946
+          },
+          {
+            "rank": 21,
+            "name": "ICC Commonwealth Corporation",
+            "originalNames": ["ICC Commonwealth Corporation"],
+            "kind": "organization",
+            "amount": 1414273
+          },
+          {
+            "rank": 22,
+            "name": "Mansfield Energy Corp",
+            "originalNames": ["Mansfield Energy Corp"],
+            "kind": "organization",
+            "amount": 1232596
+          },
+          {
+            "rank": 23,
+            "name": "Life Insurance Company of North America",
+            "originalNames": ["Life Insurance Company of North America"],
+            "kind": "organization",
+            "amount": 1173402
+          },
+          {
+            "rank": 24,
+            "name": "CGR SBG FD LLC",
+            "originalNames": ["CGR SBG FD LLC"],
+            "kind": "organization",
+            "amount": 1147414
+          },
+          {
+            "rank": 25,
+            "name": "Johnson Mirmiran & Thompson Inc.",
+            "originalNames": ["Johnson Mirmiran & Thompson Inc."],
+            "kind": "organization",
+            "amount": 1139923
+          },
+          {
+            "rank": 26,
+            "name": "U.S. Bank Trust Company National Association",
+            "originalNames": ["U.S. Bank Trust Company National Association"],
+            "kind": "organization",
+            "amount": 1127118
+          },
+          {
+            "rank": 27,
+            "name": "State of South Carolina",
+            "originalNames": ["State of South Carolina"],
+            "kind": "government",
+            "amount": 1102594
+          },
+          {
+            "rank": 28,
+            "name": "County of Charleston",
+            "originalNames": ["County of Charleston"],
+            "kind": "government",
+            "amount": 1093023
+          },
+          {
+            "rank": 29,
+            "name": "The Comm. of Public Works of City of Charleston",
+            "originalNames": ["The Comm. of Public Works of City of Charleston"],
+            "kind": "government",
+            "amount": 1077309
+          },
+          {
+            "rank": 30,
+            "name": "Empower",
+            "originalNames": ["Empower"],
+            "kind": "organization",
+            "amount": 1052953
+          },
+          {
+            "rank": 31,
+            "name": "South Carolina Other Retirement Benefits Employe Trust",
+            "originalNames": ["South Carolina Other Retirement Benefits Employe Trust"],
+            "kind": "organization",
+            "amount": 1000000
+          },
+          {
+            "rank": 32,
+            "name": "Alternative Staffing",
+            "originalNames": ["Alternative Staffing"],
+            "kind": "organization",
+            "amount": 990015
+          },
+          {
+            "rank": 33,
+            "name": "Johnson Controls Inc.",
+            "originalNames": ["Johnson Controls Inc."],
+            "kind": "organization",
+            "amount": 948400
+          },
+          {
+            "rank": 34,
+            "name": "LS3P ASSOCIATES LTD.",
+            "originalNames": ["LS3P ASSOCIATES LTD."],
+            "kind": "organization",
+            "amount": 919169
+          },
+          {
+            "rank": 35,
+            "name": "Palmetto Gunite Construction Co., Inc.",
+            "originalNames": ["Palmetto Gunite Construction Co., Inc."],
+            "kind": "organization",
+            "amount": 854250
+          },
+          {
+            "rank": 36,
+            "name": "City Market Preservation Trust LLC",
+            "originalNames": ["City Market Preservation Trust LLC"],
+            "kind": "organization",
+            "amount": 854095
+          },
+          {
+            "rank": 37,
+            "name": "Charleston Area Convention & Visitors Bureau",
+            "originalNames": ["Charleston Area Convention & Visitors Bureau"],
+            "kind": "organization",
+            "amount": 848970
+          },
+          {
+            "rank": 38,
+            "name": "Trident Security Services Inc.",
+            "originalNames": ["Trident Security Services Inc."],
+            "kind": "organization",
+            "amount": 786915
+          },
+          {
+            "rank": 39,
+            "name": "Davis & Floyd Inc.",
+            "originalNames": ["Davis & Floyd Inc."],
+            "kind": "organization",
+            "amount": 778372
+          },
+          {
+            "rank": 40,
+            "name": "SMHa Inc",
+            "originalNames": ["SMHa Inc"],
+            "kind": "organization",
+            "amount": 760077
+          },
+          {
+            "rank": 41,
+            "name": "HDR Construction Control Corp",
+            "originalNames": ["HDR Construction Control Corp"],
+            "kind": "organization",
+            "amount": 751908
+          },
+          {
+            "rank": 42,
+            "name": "Hope Real Estate Ltd",
+            "originalNames": ["Hope Real Estate Ltd"],
+            "kind": "organization",
+            "amount": 736256
+          },
+          {
+            "rank": 43,
+            "name": "Hill Construction Services of Charleston Inc..",
+            "originalNames": ["Hill Construction Services of Charleston Inc.."],
+            "kind": "organization",
+            "amount": 732945
+          },
+          {
+            "rank": 44,
+            "name": "JJR Development LLC",
+            "originalNames": ["JJR Development LLC"],
+            "kind": "organization",
+            "amount": 720770
+          },
+          {
+            "rank": 45,
+            "name": "TD Bank N.A.",
+            "originalNames": ["TD Bank N.A."],
+            "kind": "organization",
+            "amount": 720255
+          },
+          {
+            "rank": 46,
+            "name": "Trident Construction LLC",
+            "originalNames": ["Trident Construction LLC"],
+            "kind": "organization",
+            "amount": 699483
+          },
+          {
+            "rank": 47,
+            "name": "Landmark Enterprises Inc.",
+            "originalNames": ["Landmark Enterprises Inc."],
+            "kind": "organization",
+            "amount": 683500
+          },
+          {
+            "rank": 48,
+            "name": "COC Auto LLC",
+            "originalNames": ["COC Auto LLC"],
+            "kind": "organization",
+            "amount": 682290
+          },
+          {
+            "rank": 49,
+            "name": "AT&T Mobility",
+            "originalNames": ["AT&T Mobility"],
+            "kind": "organization",
+            "amount": 625104
+          },
+          {
+            "rank": 50,
+            "name": "Sanders Brothers Construction Co. Inc.",
+            "originalNames": ["Sanders Brothers Construction Co. Inc."],
+            "kind": "organization",
+            "amount": 587295
+          },
+          {
+            "rank": 51,
+            "name": "AT&T",
+            "originalNames": ["AT&T"],
+            "kind": "organization",
+            "amount": 576492
+          },
+          {
+            "rank": 52,
+            "name": "Kimley-Horn and Associates Inc",
+            "originalNames": ["Kimley-Horn and Associates Inc"],
+            "kind": "organization",
+            "amount": 568674
+          },
+          {
+            "rank": 53,
+            "name": "Dana Safety Supply",
+            "originalNames": ["Dana Safety Supply"],
+            "kind": "organization",
+            "amount": 556428
+          },
+          {
+            "rank": 54,
+            "name": "Gulf Stream Contruction Company Inc",
+            "originalNames": ["Gulf Stream Contruction Company Inc"],
+            "kind": "organization",
+            "amount": 549650
+          },
+          {
+            "rank": 55,
+            "name": "Sierras Construction LLC",
+            "originalNames": ["Sierras Construction LLC"],
+            "kind": "organization",
+            "amount": 539741
+          },
+          {
+            "rank": 56,
+            "name": "Hughes Motors Inc.",
+            "originalNames": ["Hughes Motors Inc."],
+            "kind": "organization",
+            "amount": 531623
+          },
+          {
+            "rank": 57,
+            "name": "Lowcountry AIDS Services",
+            "originalNames": ["Lowcountry AIDS Services"],
+            "kind": "organization",
+            "amount": 523652
+          },
+          {
+            "rank": 58,
+            "name": "Southland Landscape Corporation",
+            "originalNames": ["Southland Landscape Corporation"],
+            "kind": "organization",
+            "amount": 513837
+          },
+          {
+            "rank": 59,
+            "name": "Sottile & Sottile, LLC",
+            "originalNames": ["Sottile & Sottile, LLC"],
+            "kind": "organization",
+            "amount": 513290
+          },
+          {
+            "rank": 60,
+            "name": "Meeting Street Investors LLC",
+            "originalNames": ["Meeting Street Investors LLC"],
+            "kind": "organization",
+            "amount": 509904
+          },
+          {
+            "rank": 61,
+            "name": "Rechtien International Trucks Inc.",
+            "originalNames": ["Rechtien International Trucks Inc."],
+            "kind": "organization",
+            "amount": 496881
+          },
+          {
+            "rank": 62,
+            "name": "Carl Black of Orlando LLC",
+            "originalNames": ["Carl Black of Orlando LLC"],
+            "kind": "organization",
+            "amount": 465567
+          },
+          {
+            "rank": 63,
+            "name": "Pleasant Places Inc.",
+            "originalNames": ["Pleasant Places Inc."],
+            "kind": "organization",
+            "amount": 464848
+          },
+          {
+            "rank": 64,
+            "name": "Rakes Building and Maintenance Contracters LLC",
+            "originalNames": ["Rakes Building and Maintenance Contracters LLC"],
+            "kind": "organization",
+            "amount": 458182
+          },
+          {
+            "rank": 65,
+            "name": "Control Technologies Inc.",
+            "originalNames": ["Control Technologies Inc."],
+            "kind": "organization",
+            "amount": 457237
+          },
+          {
+            "rank": 66,
+            "name": "Infrastructure Solutions Group",
+            "originalNames": ["Infrastructure Solutions Group"],
+            "kind": "organization",
+            "amount": 443033
+          },
+          {
+            "rank": 67,
+            "name": "J. Musselman Construction, Inc.",
+            "originalNames": ["J. Musselman Construction, Inc."],
+            "kind": "organization",
+            "amount": 431851
+          },
+          {
+            "rank": 68,
+            "name": "W. K. Dickson & Co. LLC",
+            "originalNames": ["W. K. Dickson & Co. LLC"],
+            "kind": "organization",
+            "amount": 424952
+          },
+          {
+            "rank": 69,
+            "name": "Cognizant Technology Solutions U.S. Corporation",
+            "originalNames": ["Cognizant Technology Solutions U.S. Corporation"],
+            "kind": "organization",
+            "amount": 420426
+          },
+          {
+            "rank": 70,
+            "name": "Thomas & Hutton Engineering Co.",
+            "originalNames": ["Thomas & Hutton Engineering Co."],
+            "kind": "organization",
+            "amount": 417669
+          },
+          {
+            "rank": 71,
+            "name": "The Charleston Gaillard Management Corporation",
+            "originalNames": ["The Charleston Gaillard Management Corporation"],
+            "kind": "organization",
+            "amount": 417377
+          },
+          {
+            "rank": 72,
+            "name": "Restocon Corporation",
+            "originalNames": ["Restocon Corporation"],
+            "kind": "organization",
+            "amount": 393582
+          },
+          {
+            "rank": 73,
+            "name": "Roper Hospital Inc.",
+            "originalNames": ["Roper Hospital Inc."],
+            "kind": "organization",
+            "amount": 382534
+          },
+          {
+            "rank": 74,
+            "name": "Clambank Construction LLC",
+            "originalNames": ["Clambank Construction LLC"],
+            "kind": "organization",
+            "amount": 381527
+          },
+          {
+            "rank": 75,
+            "name": "Cintas Corporation No. 2",
+            "originalNames": ["Cintas Corporation No. 2"],
+            "kind": "organization",
+            "amount": 379913
+          },
+          {
+            "rank": 76,
+            "name": "AECOM Technical Services, Inc",
+            "originalNames": ["AECOM Technical Services, Inc"],
+            "kind": "organization",
+            "amount": 376857
+          },
+          {
+            "rank": 77,
+            "name": "Axon Enterprise Inc.",
+            "originalNames": ["Axon Enterprise Inc."],
+            "kind": "organization",
+            "amount": 375018
+          },
+          {
+            "rank": 78,
+            "name": "Premier Horticultural Service",
+            "originalNames": ["Premier Horticultural Service"],
+            "kind": "organization",
+            "amount": 366291
+          },
+          {
+            "rank": 79,
+            "name": "Berkeley Electric Cooperative Inc.",
+            "originalNames": ["Berkeley Electric Cooperative Inc."],
+            "kind": "organization",
+            "amount": 361530
+          },
+          {
+            "rank": 80,
+            "name": "Dell Marketing LP",
+            "originalNames": ["Dell Marketing LP"],
+            "kind": "organization",
+            "amount": 353832
+          },
+          {
+            "rank": 81,
+            "name": "Sportsfield Specialties Inc.",
+            "originalNames": ["Sportsfield Specialties Inc."],
+            "kind": "organization",
+            "amount": 353077
+          },
+          {
+            "rank": 82,
+            "name": "Quality Touch Janitorial Service Inc.",
+            "originalNames": ["Quality Touch Janitorial Service Inc."],
+            "kind": "organization",
+            "amount": 340161
+          },
+          {
+            "rank": 83,
+            "name": "Galls LLC",
+            "originalNames": ["Galls LLC"],
+            "kind": "organization",
+            "amount": 334586
+          },
+          {
+            "rank": 84,
+            "name": "The Huntington National Bank",
+            "originalNames": ["The Huntington National Bank"],
+            "kind": "organization",
+            "amount": 327304
+          },
+          {
+            "rank": 85,
+            "name": "Read's Uniforms LLC",
+            "originalNames": ["Read's Uniforms LLC"],
+            "kind": "organization",
+            "amount": 326274
+          },
+          {
+            "rank": 86,
+            "name": "A. Morton Thomas And Associates, Inc",
+            "originalNames": ["A. Morton Thomas And Associates, Inc"],
+            "kind": "organization",
+            "amount": 323262
+          },
+          {
+            "rank": 87,
+            "name": "Continental American Insurance Company",
+            "originalNames": ["Continental American Insurance Company"],
+            "kind": "organization",
+            "amount": 315878
+          },
+          {
+            "rank": 88,
+            "name": "Wright For U Services LLC",
+            "originalNames": ["Wright For U Services LLC"],
+            "kind": "organization",
+            "amount": 314134
+          },
+          {
+            "rank": 89,
+            "name": "International African American Museum",
+            "originalNames": ["International African American Museum"],
+            "kind": "organization",
+            "amount": 306600
+          },
+          {
+            "rank": 90,
+            "name": "Parks Auto Parts Inc.",
+            "originalNames": ["Parks Auto Parts Inc."],
+            "kind": "organization",
+            "amount": 303701
+          },
+          {
+            "rank": 91,
+            "name": "Landscape Structures LLC",
+            "originalNames": ["Landscape Structures LLC"],
+            "kind": "organization",
+            "amount": 298137
+          },
+          {
+            "rank": 92,
+            "name": "HDR Engineering Inc., of the Carolinas",
+            "originalNames": ["HDR Engineering Inc., of the Carolinas"],
+            "kind": "organization",
+            "amount": 293644
+          },
+          {
+            "rank": 93,
+            "name": "The Charleston Parks Conservancy",
+            "originalNames": ["The Charleston Parks Conservancy", "Charleston Parks Conservancy"],
+            "kind": "organization",
+            "amount": 293175
+          },
+          {
+            "rank": 94,
+            "name": "Wildwood Contractors",
+            "originalNames": ["Wildwood Contractors"],
+            "kind": "organization",
+            "amount": 281660
+          },
+          {
+            "rank": 95,
+            "name": "Medical University of South Carolina",
+            "originalNames": ["Medical University of South Carolina"],
+            "kind": "organization",
+            "amount": 281072
+          },
+          {
+            "rank": 96,
+            "name": "Westervelt Ecological Services LLC",
+            "originalNames": ["Westervelt Ecological Services LLC"],
+            "kind": "organization",
+            "amount": 276000
+          },
+          {
+            "rank": 97,
+            "name": "Capital Waste Services",
+            "originalNames": ["Capital Waste Services"],
+            "kind": "organization",
+            "amount": 275376
+          },
+          {
+            "rank": 98,
+            "name": "S&ME Inc",
+            "originalNames": ["S&ME Inc"],
+            "kind": "organization",
+            "amount": 270167
+          },
+          {
+            "rank": 99,
+            "name": "Comcast",
+            "originalNames": ["Comcast"],
+            "kind": "organization",
+            "amount": 270059
+          },
+          {
+            "rank": 100,
+            "name": "Magee Ratcliff Construction LLC",
+            "originalNames": ["Magee Ratcliff Construction LLC"],
+            "kind": "organization",
+            "amount": 266438
+          }
+        ],
+        "individuals": {
+          "label": "Payments to individuals (names not shown)",
+          "amount": 4049163,
+          "payees": 423
+        },
+        "notItemized": { "amount": 0, "labels": [] },
+        "other": 35467586,
+        "total": 167045930
+      },
+      "monthly": {
+        "kind": "value",
+        "months": [
+          { "month": "2025-01", "amount": 6128079 },
+          { "month": "2025-02", "amount": 5387747 },
+          { "month": "2025-03", "amount": 5489795 },
+          { "month": "2025-04", "amount": 8618866 },
+          { "month": "2025-05", "amount": 7067565 },
+          { "month": "2025-06", "amount": 6144636 },
+          { "month": "2025-07", "amount": 6980922 },
+          { "month": "2025-08", "amount": 7628710 },
+          { "month": "2025-09", "amount": 21782253 },
+          { "month": "2025-10", "amount": 33993705 },
+          { "month": "2025-11", "amount": 18042046 },
+          { "month": "2025-12", "amount": 39781606 }
+        ]
+      },
+      "receipts": {
+        "total": {
+          "sourceId": "charlestonsc-spending-transparency-2025",
+          "query": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports: the monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/DocumentCenter/View/38938/STR---January-2025-XLS and the eleven others linked there), lines below the header dated inside each report's printed check date range, Amount summed"
+        },
+        "byAgency": {
+          "sourceId": "charlestonsc-spending-transparency-2025",
+          "query": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports: the monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/DocumentCenter/View/38938/STR---January-2025-XLS and the eleven others linked there), lines below the header dated inside each report's printed check date range, Amount summed by Cost Center",
+          "note": "The paying units are the City's cost centers (the page calls them divisions)."
+        },
+        "byCategory": {
+          "sourceId": "charlestonsc-spending-transparency-2025",
+          "query": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports: the monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/DocumentCenter/View/38938/STR---January-2025-XLS and the eleven others linked there), lines below the header dated inside each report's printed check date range, Amount summed by Spend Category",
+          "note": "Categories are mapped by the rules in pipeline/checkbooks/charlestonsc/categories.ts; cooperative agreements are split by payee."
+        },
+        "payees": {
+          "sourceId": "charlestonsc-spending-transparency-2025",
+          "query": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports: the monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/DocumentCenter/View/38938/STR---January-2025-XLS and the eleven others linked there), lines below the header dated inside each report's printed check date range, Amount summed by Payee (Supplier from October)"
+        },
+        "monthly": {
+          "sourceId": "charlestonsc-spending-transparency-2025",
+          "query": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports: the monthly Spending Transparency Report workbooks for January to December 2025 (https://www.charleston-sc.gov/DocumentCenter/View/38938/STR---January-2025-XLS and the eleven others linked there), lines below the header dated inside each report's printed check date range, Amount summed by report month (the month of the check date)"
+        }
+      },
+      "notes": [
+        "Counts are lines as published (43,275 lines with an amount this year). In January to April almost every line is over $150 (27 are not); from May the reports list invoice lines, so a payment can have several lines, many of them $150 or less (17,174 such lines from May to December).",
+        "Each report prints the check dates it covers (the month, for example January 1, 2025 to January 31, 2025) and no total, line count or subtotal, in the workbook or the PDF. Every line counted is dated inside its report's range.",
+        "The June 2025 workbook also repeats 534 lines dated in the month before ($352,283.66), each of them also in that month's report with the same payee, date and amount; they are counted once, in the month of their check date.",
+        "The reports for January to August list no line over $100,000 (the largest is exactly $100,000); the reports for September to December list 173 such lines ($86,363,879), among them construction pay applications, vehicles, payroll taxes and retirement contributions sent on. The City's page does not describe the change. So January to August ($53,446,321 in all) hold fewer and smaller payments than September to December ($113,599,610); the monthly figures are not comparable across the change.",
+        "The reports for January to April ($25,624,487 in all) have no purchase card lines; from May each purchase card purchase is a \"Bank of America\" line, as the page explains.",
+        "In the September 2025 report, 1,486 purchase card lines have no spend category and no amount, in the workbook and the PDF alike; they cannot be counted, so that month's purchase card spending is missing from the totals.",
+        "310 lines are negative (credits), -$869,747.88 in all; they are netted in every figure."
+      ]
+    }
+  ],
+  "redactionLog": {
+    "rules": [
+      "Individuals are never named. A payee is counted under 'Payments to individuals (names not shown)' when the state marks it as a person (an entity type such as 'Individual - Sole Proprietor'), when the state withheld the name ('Undisclosed', 'Masked to protect Not Public Data'), or when the name reads as a person's (pipeline/checkbooks/lib/person.ts).",
+      "Organizations are named only as recorded payees, and only on positive evidence that they are organizations: a legal form or an institutional word in the name, the state's own entity type, or a reviewed list kept per state.",
+      "A top payee without that evidence is held back, counted with all other payees, and logged here as 'unverified_name_held'.",
+      "No salaries of individuals: payroll is not part of a checkbook, and any payment to a person, in any category, is only counted in the individuals total.",
+      "Bulk lines the state records without a payee are shown as not itemized, under the state's own label.",
+      "namesDigest is the sha256 of the withheld names (normalized, sorted, one per line), so an auditor holding the raw files can confirm the set without the names being published."
+    ],
+    "years": [
+      {
+        "fiscalYear": 2025,
+        "byReason": [
+          {
+            "reason": "person_like_name",
+            "payees": 423,
+            "amount": 4049163,
+            "rules": {
+              "credential_or_suffix": 17,
+              "given_name": 392,
+              "initial": 10,
+              "practice_of_person": 4
+            }
+          }
+        ],
+        "namesDigest": "5fda118721c9781a32d1e0ef6ac5c11eb0aa41cbe7af5944361a9230157cff88"
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "check": "category_sum",
+      "fiscalYear": 2025,
+      "ours": 167045930,
+      "theirs": 167045930,
+      "ratio": null,
+      "status": "pass",
+      "note": "Categories equal the year's total.",
+      "sourceId": "charlestonsc-spending-transparency-2025"
+    },
+    {
+      "check": "agency_sum",
+      "fiscalYear": 2025,
+      "ours": 167045930,
+      "theirs": 167045930,
+      "ratio": null,
+      "status": "pass",
+      "note": "Agencies equal the year's total.",
+      "sourceId": "charlestonsc-spending-transparency-2025"
+    },
+    {
+      "check": "payee_sum",
+      "fiscalYear": 2025,
+      "ours": 167045930,
+      "theirs": 167045930,
+      "ratio": null,
+      "status": "pass",
+      "note": "Listed payees, payments to individuals, unitemized payments and all other payees equal the year's total.",
+      "sourceId": "charlestonsc-spending-transparency-2025"
+    },
+    {
+      "check": "monthly_sum",
+      "fiscalYear": 2025,
+      "ours": 167045930,
+      "theirs": 167045930,
+      "ratio": null,
+      "status": "pass",
+      "note": "Months equal the year's total.",
+      "sourceId": "charlestonsc-spending-transparency-2025"
+    },
+    {
+      "check": "state_ledger_ratio",
+      "fiscalYear": 2025,
+      "ours": 167045930,
+      "theirs": 545824275,
+      "ratio": 0.306,
+      "status": "explained",
+      "note": "Ratio 0.31, within the expected range 0.2–0.6. Expected gap: the governmental funds' expenditures in the City's ACFR ($545.8 million in 2025) hold payroll, most of the $154 million spent on public safety, which the reports leave out except for the withholdings and retirement contributions sent on, and every purchase, while the reports list only accounts payable lines over $150 and, from January to August 2025, none over $100,000 (in September to December such lines were three quarters of the dollars). So the reports sit well below the ACFR, between one fifth and three fifths of it.",
+      "sourceId": "charlestonsc-acfr-2025"
+    }
+  ],
+  "notes": [
+    "Charleston's fiscal year is the calendar year. The City posts one Spending Transparency Report a month, as an Excel workbook and a PDF; each lists the accounts payable transactions over $150 whose checks were printed that month.",
+    "The paying units shown are the City's cost centers (the page calls them divisions) as the reports name them; payroll liabilities are charged to a cost center named City-Wide.",
+    "Payroll itself is not in the reports, but from September 2025 the withholdings and contributions sent on with each payroll are: federal income tax and FICA sent to the Internal Revenue Service, state income tax, retirement contributions to the South Carolina Retirement System and the Police Officers Retirement System, deferred compensation and insurance. They are counted under pensions, insurance and running agencies; no employee is named.",
+    "The reports changed during 2025: invoice lines and purchase card purchases appear from May, and lines over $100,000 from September. The 2025 total therefore holds fewer of the City's payments for the early months than for the late ones; see the year's notes.",
+    "Payments to Bank of America are the City's purchase card (P-Card) purchases; the page explains that the merchant is shown in the description, which this file does not publish.",
+    "Descriptions are not published here: they are free text and sometimes name people.",
+    "The reports have no entity type and no withheld-name label. People paid by the City (instructors, performers, refunds, claims) appear by name; they are counted only in payments to individuals, and the name detector errs toward privacy, so some businesses named for a person are counted there too.",
+    "Amounts are dollars and cents, summed exactly; a few amounts are stored with floating-point noise (21974.400000000001) and are rounded to the cent."
+  ]
+}
