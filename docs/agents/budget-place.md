@@ -30,6 +30,9 @@ Record the budget's revenue tables even when they're headed "Estimate", "Estimat
 ## Dates in words
 Any text a reader sees (notes, license and source descriptions, labels) writes dates in words, e.g. "December 14, 2026", never as "2026-12-14". Data fields keep ISO dates. tests/site/sentences.test.ts enforces this.
 
+## No terms, no forms
+Never accept a site's terms, disclaimer, license click-through or cookie/consent banner, and never submit a form or log in, even by a scripted POST. If a source sits behind one, stop and report it; accepting terms is the owner's decision.
+
 ## No Chrome
 Agents don't use Chrome at all; the safety system denies it. Use only workspace downloads (curl or Node) with the honest User-Agent. Never disable or weaken TLS verification. One exception is allowed: if a server leaves out its intermediate certificate, you may add that exact intermediate, downloaded from the issuing CA's official repository (the AIA URL in the server certificate), with verification still on and the chain ending at a root already in the system store, via CURL_CA_BUNDLE as Connecticut does. Never trust a self-signed or unknown root. If a source can't be fetched that way, record it as blocked.
 
