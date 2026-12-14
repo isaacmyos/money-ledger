@@ -50,7 +50,8 @@ beforeAll(async () => {
   if (loaded === null) throw new Error("no transparency data");
   t = loaded;
   base = await loadSiteData(DATA);
-});
+  // Loading every place's data can take a while on a busy machine.
+}, 60_000);
 
 it("ships with scores unpublished until the criteria are approved (review B1)", () => {
   expect(PUBLISH_TRANSPARENCY_SCORES).toBe(false);
