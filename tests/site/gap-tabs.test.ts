@@ -109,8 +109,8 @@ describe("Budget and Agencies & payees on every place", () => {
     expect(vt).toContain("finance department's website has rules for automated tools");
     expect(vt).toContain("don't allow collecting");
     expect(vt).toContain("December 14, 2026");
-    // Alaska's budget: nothing recorded, so not added yet.
-    expect(why(pages.get("ak/budget") ?? "")).toContain("It hasn't been added to this site yet");
+    // Alaska's budget has data now (Legislative Finance), so it shows no gap reason.
+    expect(pages.get("ak/budget")).not.toContain("Why there's no budget here");
   });
 
   it("are in the sitemap", () => {
