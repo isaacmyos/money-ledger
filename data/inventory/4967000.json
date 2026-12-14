@@ -13,7 +13,9 @@
       "years": "",
       "update_frequency": "",
       "notes": "data.slc.gov is a WordPress page of links to ArcGIS apps, not a dataset catalog. It links https://opendata.utah.gov/salt-lake-city, which probably leads to the state's Transparent Utah (https://transparent.utah.gov) local-government reporting, but the pages are JavaScript apps (opendata.utah.gov root returned HTTP 400, transparent.utah.gov returned an empty shell) so contents were not verified. Builders should check in a browser whether Transparent Utah has SLC payment-level data.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The city site disallows Claude's agents, and Transparent Utah has no documented bulk route (see inventory 49). (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

@@ -9,14 +9,16 @@
       "url": "https://www.portland.gov/accounting",
       "format": "",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
       "notes": "No vendor-payment checkbook found on portland.gov or the GIS open data hub (searched the hub catalog of 369 items). Only ARPA (Rescue Plan) expenditure and awards tables exist. Some portland.gov pages (/omf, /omf/brfs) return 403 to scripts; a browser may find more.",
       "dataset_ids": [
         "Rescue Plan Project Expenditure Data (ArcGIS item 0f1246d435d5434aaab9ecbb2154c091)",
         "Awards and Contracts (ArcGIS item 9e8dd2f5cfdc4b13a0aef7b34e9486a2)"
-      ]
+      ],
+      "blocked": true,
+      "blockedReason": "Not published (the Hub has only ARPA tables). Also, www.portland.gov answered /sitemap.xml with an \"Access denied ... attempt has been logged\" page, so the search stopped there. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

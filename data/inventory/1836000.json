@@ -9,10 +9,12 @@
       "url": null,
       "format": null,
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": null,
       "update_frequency": null,
-      "notes": "No vendor payment dataset found on data.indy.gov (searches for checkbook, payments, vendor, spending found none). indy.gov is a JavaScript-rendered site, so its Controller and Finance pages show no content to curl; a transparency or checkbook page may exist there. Builders should check in a browser."
+      "notes": "No vendor payment dataset found on data.indy.gov (searches for checkbook, payments, vendor, spending found none). indy.gov is a JavaScript-rendered site, so its Controller and Finance pages show no content to curl; a transparency or checkbook page may exist there. Builders should check in a browser.",
+      "blocked": true,
+      "blockedReason": "The Hub has only a contracts link. Searches for \"payments\" and \"vendor\" found no payment register. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

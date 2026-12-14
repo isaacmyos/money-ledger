@@ -9,11 +9,13 @@
       "url": "https://data.cabq.gov/government/vendorcheckbook/",
       "format": "single CSV file (about 575-600 MB), UTF-16 encoded, with MetaData.pdf",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "invoices from at least 2017 to 2026",
       "update_frequency": "file last modified 2026-12-11",
       "notes": "File: https://data.cabq.gov/government/vendorcheckbook/VendorCheckBookCABQ-en-us.csv. Columns seen: vendor NAME1, PAYMENT REFERENCE NUMBER, INVOICE NUMBER, INVOICE DATE, PAYMENT DATE, INVOICE AMOUNT (more columns may follow). Builders must decode UTF-16 and expect no department or object-code column in the first fields; check the MetaData.pdf.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "robots.txt disallows the whole host, so the vendor checkbook file can't be fetched. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

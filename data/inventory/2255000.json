@@ -9,10 +9,12 @@
       "url": "https://datadriven.nola.gov",
       "format": null,
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": null,
       "update_frequency": null,
-      "notes": "No vendor-payment or checkbook dataset found. Socrata catalog on data.nola.gov (searches for checkbook, expenditures, vendor, salaries, operating budget) returned nothing relevant; checkbook.nola.gov did not resolve. The nola.gov Finance home page (https://nola.gov/next/finance/home/) links to ARPA financial reports, Budget, the ACFR and city contracts but no payments file."
+      "notes": "No vendor-payment or checkbook dataset found. Socrata catalog on data.nola.gov (searches for checkbook, expenditures, vendor, salaries, operating budget) returned nothing relevant; checkbook.nola.gov did not resolve. The nola.gov Finance home page (https://nola.gov/next/finance/home/) links to ARPA financial reports, Budget, the ACFR and city contracts but no payments file.",
+      "blocked": true,
+      "blockedReason": "Not published: the Socrata catalog searches for vendor, payments and checkbook found only unrelated datasets. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

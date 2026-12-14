@@ -9,12 +9,14 @@
       "url": "https://data.burlingtonvt.gov/pages/financial",
       "format": "ArcGIS Feature Service (Threshold Purchases)",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "current; 23 rows",
       "update_frequency": "irregular (updated 2025-07-16)",
       "notes": "No full vendor-payment ledger found. Threshold Purchases lists vendor, department, date and amount per fiscal year for purchases above a threshold only. Fields: ContractDate, DepartmentName, VendorName, AmountPerFiscalYear, ServiceDescription.",
       "dataset_ids": ["024eca045a5349dc8ac3c97c0c1076af"],
-      "service_url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Threshold_Purchases/FeatureServer/0"
+      "service_url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Threshold_Purchases/FeatureServer/0",
+      "blocked": true,
+      "blockedReason": "Only Threshold Purchases (23 contract-level rows with yearly amounts), not payments. The Hub search for \"payments\" found nothing else. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

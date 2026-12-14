@@ -9,11 +9,13 @@
       "url": null,
       "format": null,
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": null,
       "update_frequency": null,
       "notes": "No vendor payment dataset found in the open data portal (searches for checkbook, vendor, expenditure, procurement returned nothing). www.charlottenc.gov returns 403 to the workspace, so the finance pages could not be checked.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: the Hub search for \"payments\" found only grant and housing layers. The finance pages and sitemap have no checkbook. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

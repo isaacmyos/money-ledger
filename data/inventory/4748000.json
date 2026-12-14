@@ -9,11 +9,13 @@
       "url": null,
       "format": null,
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": null,
       "update_frequency": null,
       "notes": "No vendor-payment dataset found. Hub search (checkbook, payment, vendor, expenditure, spending) returned only budget dashboards. Several memphistn.gov finance paths (/government/finance/...) returned 403, and /finance-files/ returned 403, so a checkbook link may exist on a page the workspace cannot read. The Budget Tracker Dashboard may show actual spending; its data source could not be read.",
-      "ids": []
+      "ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: Hub searches for \"payments\" and \"vendor\" returned 0 results. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "partial",

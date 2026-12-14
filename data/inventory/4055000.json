@@ -13,7 +13,9 @@
       "years": "",
       "update_frequency": "",
       "notes": "okc.gov returns Access Denied (Akamai) to scripted requests, so finance and transparency pages could not be checked. The open data hub has GIS layers only.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The page has no file links. Its docket list loads from the CMS admin API (oklahomaok.admin.opencities.com) using credentials embedded in the page, which is a login route we don't use. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "unknown",

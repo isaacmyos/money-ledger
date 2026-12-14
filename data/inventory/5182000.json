@@ -9,11 +9,13 @@
       "url": "https://finance.virginiabeach.gov/accounts-payable",
       "format": "none found",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
       "notes": "No vendor-payment ledger found on the open data hub (searched checkbook, payments, financial, contracts) or the Finance site (pages: accounts-payable, purchasing, financials, debt-management). The old domain vbgov.com no longer connects from the workspace; the City now uses virginiabeach.gov with department subdomains (budget., finance., auditor., data.).",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: the Hub search for \"payments\" returned 0 results, and the Finance pages have no ledger (inventory). (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",

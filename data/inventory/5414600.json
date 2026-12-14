@@ -9,11 +9,13 @@
       "url": "https://charlestonwv.opengov.com/transparency",
       "format": "OpenGov Reporting (JavaScript app)",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
       "notes": "An OpenGov transparency portal exists and loads (HTTP 200) but is a script-driven app; its contents (spending, budget) were not readable from curl. Builders should open it in a browser to see whether it has vendor-level transactions and whether it supports exports. No data.charlestonwv.gov host exists (no connection).",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "The only vendor report is an \"Expenses by Vendor\" grid (totals, not payments) inside the OpenGov app, with no file or documented API. (triage, December 14, 2026; docs/agents/checkbook-triage-cities.md)"
     },
     "budget_enacted": {
       "exists": "yes",
