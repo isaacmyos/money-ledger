@@ -15,6 +15,19 @@ import { requestHeaders, userAgent } from "./useragent.ts";
 /** The product token in our User-Agent ("EveryTaxDollarBot/1.0 (+...)"). */
 export const AGENT_TOKEN = "EveryTaxDollarBot";
 
+/**
+ * Our fetches are driven by Claude, so a robots.txt group naming one of Claude's agents applies to
+ * us too: a Disallow there refuses the URL, like one in our own group. That includes allowlisted
+ * API paths.
+ */
+export const CLAUDE_TOKENS = [
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "Claude-Web",
+  "anthropic-ai",
+];
+
 export interface RobotsRule {
   allow: boolean;
   /** The rule's path pattern as written ("/dissemination/", "/*.pdf$"). */
@@ -233,9 +246,10 @@ export function matchingRule(rules: RobotsRule[], path: string): RobotsRule | un
 }
 
 /**
- * Whether `pathAndQuery` may be fetched under this robots.txt. The rules of the "*" groups and of
- * the groups naming our token are each read on their own; a Disallow in either refuses the URL.
- * With `ownGroupOnly` (allowlisted API paths) only the groups naming our token are read.
+ * Whether `pathAndQuery` may be fetched under this robots.txt. The rules of the "*" groups, of the
+ * groups naming our token and of the groups naming one of Claude's agents are each read on their
+ * own; a Disallow in any of them refuses the URL. With `ownGroupOnly` (allowlisted API paths) the
+ * "*" groups are skipped, but our own and Claude's are still read.
  */
 export function robotsVerdict(
   body: string,
@@ -245,10 +259,11 @@ export function robotsVerdict(
 ): RobotsVerdict {
   if (pathAndQuery === "/robots.txt") return { allowed: true };
   const groups = parseRobots(body);
-  const own = token.toLowerCase();
-  const sets: [string, RobotsRule[]][] = [
-    [token, groups.filter((g) => g.agents.includes(own)).flatMap((g) => g.rules)],
-  ];
+  const named = [token, ...CLAUDE_TOKENS];
+  const sets: [string, RobotsRule[]][] = named.map((t) => [
+    t,
+    groups.filter((g) => g.agents.includes(t.toLowerCase())).flatMap((g) => g.rules),
+  ]);
   if (!ownGroupOnly)
     sets.unshift(["*", groups.filter((g) => g.agents.includes("*")).flatMap((g) => g.rules)]);
   for (const [agent, rules] of sets) {

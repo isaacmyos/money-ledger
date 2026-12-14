@@ -35,6 +35,19 @@ describe("robots.txt rules", () => {
     expect(robotsVerdict(FAC_APP, "/x")).toEqual({ allowed: false, agent: "*", rule: "/" });
   });
 
+  it("honors a group naming one of Claude's agents, since our fetches are Claude-driven (Iowa, Anchorage)", () => {
+    const iowa =
+      "User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n";
+    expect(allowed(iowa, "/dataset/1021")).toBe(false);
+    expect(robotsVerdict(iowa, "/x")).toMatchObject({ allowed: false, agent: "ClaudeBot" });
+    // Even on an allowlisted API path (own groups only), Claude's group still refuses.
+    expect(robotsVerdict(iowa, "/resource/x.json", AGENT_TOKEN, true).allowed).toBe(false);
+    // A site that names Claude only to allow it changes nothing.
+    expect(allowed("User-agent: *\nAllow: /\n\nUser-agent: Claude-Web\nAllow: /\n", "/x")).toBe(
+      true,
+    );
+  });
+
   it("applies our own group, matched without regard to case", () => {
     const body = "User-agent: everytaxdollarbot\nDisallow: /private/\n";
     expect(allowed(body, "/private/file.csv")).toBe(false);
