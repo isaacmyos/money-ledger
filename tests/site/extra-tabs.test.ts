@@ -37,15 +37,16 @@ const text = (html: string): string =>
     .replace(/\s+/g, " ");
 
 describe("the tabs follow the files", () => {
-  it("show Agencies & payees, Workforce, Budget and Pensions only where a file has data", () => {
+  it("show Workforce and Pensions only where a file has data; Agencies & payees and Budget always (gap-tabs.ts)", () => {
     let seen = { agencies: 0, workforce: 0, budget: 0, pensions: 0 };
     for (const f of places()) {
       const x = extras(data, f);
       for (const scope of placeScopes(f)) {
         const tabs = tabsFor(data, f, scope);
         const keys = tabs.map((t) => t.key);
-        expect(keys.includes("agencies"), f.place.slug).toBe(x.checkbook !== null);
-        expect(keys.includes("budget"), f.place.slug).toBe(x.budgets.length > 0);
+        // Every place has both; without data they say why (tests/site/gap-tabs.test.ts).
+        expect(keys.includes("agencies"), f.place.slug).toBe(true);
+        expect(keys.includes("budget"), f.place.slug).toBe(true);
         expect(keys.includes("workforce"), `${f.place.slug} ${scope}`).toBe(
           x.workforceFor(scope) !== null,
         );
@@ -56,9 +57,9 @@ describe("the tabs follow the files", () => {
           );
         for (const t of tabs) expect(pages.has(t.path), `/${t.path}/`).toBe(true);
         seen = {
-          agencies: seen.agencies + Number(keys.includes("agencies")),
+          agencies: seen.agencies + Number(x.checkbook !== null),
           workforce: seen.workforce + Number(keys.includes("workforce")),
-          budget: seen.budget + Number(keys.includes("budget")),
+          budget: seen.budget + Number(x.budgets.length > 0),
           pensions: seen.pensions + Number(debt?.label === "Pensions & debt"),
         };
       }

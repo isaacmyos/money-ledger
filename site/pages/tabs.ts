@@ -2,6 +2,11 @@
 // §4.1). A tab appears only when there is data behind it, so no tab is ever empty and none says
 // "coming soon"; what isn't there yet is explained on the place's Sources tab. New data lights up
 // its tab by existing: no place is named here.
+//
+// Two exceptions (December 2026): every state and city has a Budget tab and a Payees (Agencies &
+// payees) tab. Without the data, the tab says why, from data/gaps.json ("Texas doesn't publish
+// its payments as a downloadable file"), or plainly that it hasn't been added yet, so a reader can
+// tell a government that doesn't publish from one nobody has read yet (gap-tabs.ts).
 import type { PlaceFile, Scope } from "../../schema/types.ts";
 import { tabBar } from "../ui/components/tabs.ts";
 import { cities, hasFigures, series, type SiteData } from "./data.ts";
@@ -111,8 +116,9 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
     latest !== undefined &&
       Object.values(latest.spending.byFunction).some((a) => a.kind === "value"),
   );
-  add("budget", "Budget", x.budgets.length > 0, `${slug}/budget`);
-  add("agencies", "Payees", x.checkbook !== null, `${slug}/agencies`);
+  // Always there: with the data, or saying why it isn't (gap-tabs.ts).
+  add("budget", "Budget", true, `${slug}/budget`);
+  add("agencies", "Payees", true, `${slug}/agencies`);
   add("workforce", "Workforce", x.workforceFor(scope) !== null);
   add(
     "debt",

@@ -21,6 +21,8 @@ const PAGES = {
   "minneapolis budget": "/mn/minneapolis/budget/",
   // A biennium-only budget: two-year totals, no fiscal-year figure.
   "wyoming budget": "/wy/budget/",
+  // No checkbook: the tab says why, with the official page (data/gaps.json).
+  "texas agencies and payees, none published": "/tx/agencies/",
   california: "/ca/",
   dc: "/dc/",
   federal: "/federal/",

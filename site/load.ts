@@ -27,6 +27,7 @@ import { validateCpi, type CpiFile } from "../pipeline/prices/schema.ts";
 import { validatePlaceFile, validateSources } from "../schema/validate.ts";
 import { validateBudgetCrosscheck, validateBudgetCycle } from "../schema/budgets.ts";
 import { validateCheckbookFile, type CheckbookFile } from "../schema/checkbook.ts";
+import { validateGapsFile, type Gap } from "../schema/gaps.ts";
 import { validateCityPensionFile, validateStatePensionFile } from "../schema/pensions.ts";
 import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
@@ -249,6 +250,14 @@ async function loadAvailability(DATA: string): Promise<NonNullable<SiteData["ava
   };
 }
 
+/** data/gaps.json, keyed "<place id> <dataset>"; empty when the file doesn't exist. */
+async function loadGaps(DATA: string): Promise<Map<string, Gap>> {
+  const path = join(DATA, "gaps.json");
+  if (!(await exists(path))) return new Map();
+  const file = validateGapsFile(await readJson(path), "data/gaps.json");
+  return new Map(file.gaps.map((g) => [`${g.placeId} ${g.dataset}`, g]));
+}
+
 /** One file per place in a folder: "27.json", "2743000.json". */
 async function placeFiles(dir: string): Promise<string[]> {
   return (await jsonNames(dir)).filter((n) => /^(\d{2}|\d{7})\.json$/.test(n));
@@ -338,7 +347,7 @@ async function readLicenses(path: string): Promise<Map<string, CheckbookLicense>
 
 /** Loads and checks everything under data/. Throws on any invalid file or dangling receipt. */
 export async function loadSiteData(DATA: string): Promise<SiteData> {
-  const [places, sources, mappings, federal, flows, findings, cpi, availability, extras] =
+  const [places, sources, mappings, federal, flows, findings, cpi, availability, extras, gaps] =
     await Promise.all([
       loadPlaces(DATA),
       loadSources(DATA),
@@ -349,6 +358,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
       loadCpi(DATA),
       loadAvailability(DATA),
       loadExtras(DATA),
+      loadGaps(DATA),
     ]);
   saveChecked();
   checkSourceRefs(places, sources, mappings, [
@@ -385,6 +395,7 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     cpi,
     availability,
     extras,
+    gaps,
     updated: newestRetrieval(sources),
   };
 }

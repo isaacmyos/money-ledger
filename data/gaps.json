@@ -1,0 +1,1160 @@
+{
+  "about": "Why a place has no checkbook (Agencies & payees) or no budget (Budget) on the site, in words for readers, with the official pages where anyone can look. Written from data/inventory/*.json (blockedReason), docs/agents/checkbook-triage-states.md, docs/checkbooks-requests.md and docs/budgets-requests.md. Validated by schema/gaps.ts. A place with neither data nor an entry here hasn't been tried yet, and its tab says so.",
+  "gaps": [
+    {
+      "placeId": "0137000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "Huntsville's website has rules for automated tools that don't allow collecting its PDF files, and every budget book there is a PDF.",
+      "links": [
+        {
+          "label": "Huntsville annual municipal and capital budgets",
+          "url": "https://www.huntsvilleal.gov/government/finances-budget/annual-municipal-and-capital-budgets/"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "0203000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "The Municipality of Anchorage's website has rules for automated tools that don't allow collecting its budget books.",
+      "links": [
+        {
+          "label": "Anchorage operating budgets",
+          "url": "https://www.muni.org/Departments/departments/management_budget/operating_budgets/index.php"
+        },
+        {
+          "label": "Anchorage Office of Management and Budget",
+          "url": "https://www.muni.org/Departments/budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0668000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "San José's website doesn't allow automated collection, and the city's open data portal has no budget data.",
+      "links": [
+        {
+          "label": "San José City Manager's Budget Office",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/city-manager/budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1077580",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Wilmington's website doesn't allow automated collection, and the city has no open data portal.",
+      "links": [
+        {
+          "label": "City of Wilmington",
+          "url": "https://www.wilmingtonde.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1304000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Atlanta's website doesn't allow automated collection, and the city's open data site couldn't be opened securely.",
+      "links": [
+        {
+          "label": "Atlanta budget and fiscal policy",
+          "url": "https://www.atlantaga.gov/government/departments/finance/budget-and-fiscal-policy"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2079000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Wichita's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Wichita budget",
+          "url": "https://www.wichita.gov/Budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2148003",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Louisville Metro's website doesn't allow automated collection, and its open data portal has no budget data.",
+      "links": [
+        {
+          "label": "Louisville Office of Management and Budget",
+          "url": "https://louisvilleky.gov/government/management-budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2622000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Detroit's website doesn't allow automated collection, and the city's open data portal has no budget data.",
+      "links": [
+        {
+          "label": "Detroit Office of Budget",
+          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/office-budget"
+        },
+        {
+          "label": "Detroit financial reports",
+          "url": "https://detroitmi.gov/departments/office-chief-financial-officer/ocfo-financial-reports"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3137000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Omaha's website doesn't allow automated collection, and the city has no open data portal.",
+      "links": [
+        {
+          "label": "City of Omaha",
+          "url": "https://www.cityofomaha.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3345140",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "Manchester's website has rules for automated tools that don't allow collecting the folder that holds every budget book.",
+      "links": [
+        {
+          "label": "Manchester budget information",
+          "url": "https://www.manchesternh.gov/Departments/Finance/Budget-Info"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3451000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Newark's website doesn't allow automated collection. New Jersey's statewide budget database has Newark's figures, but they don't add up, so they can't pass this site's checks.",
+      "links": [
+        {
+          "label": "Newark transparency portal",
+          "url": "https://newarknj.opengov.com/transparency"
+        },
+        {
+          "label": "City of Newark",
+          "url": "https://www.newarknj.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4865000",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "San Antonio's website has rules for automated tools that don't allow collecting anything from it, and the city's open data portal doesn't allow automated collection either.",
+      "links": [
+        {
+          "label": "San Antonio budget",
+          "url": "https://www.sanantonio.gov/Budget"
+        },
+        {
+          "label": "San Antonio proposed budget",
+          "url": "https://www.sanantonio.gov/Budget/Proposed"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "50",
+      "dataset": "budget",
+      "reason": "rules_disallow",
+      "text": "The Vermont finance department's website has rules for automated tools that don't allow collecting its budget books, so the budget figures read from them were taken off this site on December 14, 2026.",
+      "links": [
+        {
+          "label": "Vermont Department of Finance and Management: budget recommendations",
+          "url": "https://finance.vermont.gov/budget/budget-recommendations"
+        },
+        {
+          "label": "Vermont Joint Fiscal Office: appropriations and budget",
+          "url": "https://ljfo.vermont.gov/subjects/appropriations-and-budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5553000",
+      "dataset": "budget",
+      "reason": "blocks_automated",
+      "text": "Milwaukee's website and open data portal don't allow automated collection.",
+      "links": [
+        {
+          "label": "Milwaukee budget",
+          "url": "https://city.milwaukee.gov/Budget"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "01",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Alabama doesn't publish its payments as a downloadable file; they can only be searched one at a time on Open Alabama.",
+      "links": [
+        {
+          "label": "Open Alabama checkbook",
+          "url": "https://open.alabama.gov/spending_checkbook.aspx"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0137000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Huntsville doesn't publish its payments: the city's website has no checkbook, check register or list of payments to vendors.",
+      "links": [
+        {
+          "label": "Huntsville finances and budget",
+          "url": "https://www.huntsvilleal.gov/government/finances-budget/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "02",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "The site that holds Alaska's checkbook data has rules for automated tools that don't allow collecting it, so it can only be viewed there by a person.",
+      "links": [
+        {
+          "label": "Alaska Checkbook Online",
+          "url": "https://checkbook.alaska.gov/#!/view-data"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0477000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Tucson doesn't publish its payments: its open data site and city website have no checkbook or list of payments to vendors.",
+      "links": [
+        {
+          "label": "City of Tucson",
+          "url": "https://www.tucsonaz.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "05",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Arkansas's transparency website doesn't allow automated collection of its payment downloads.",
+      "links": [
+        {
+          "label": "Transparency Arkansas: expenditures",
+          "url": "https://transparency.arkansas.gov/expenditures.php"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0541000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Little Rock doesn't publish its payments: the city's website has no checkbook or check register.",
+      "links": [
+        {
+          "label": "City of Little Rock",
+          "url": "https://www.littlerock.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0627000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Fresno doesn't publish its payments: its transparency portal is for public records requests, and the city's website has no checkbook or check register.",
+      "links": [
+        {
+          "label": "Fresno transparency portal",
+          "url": "https://www.fresno.gov/transparency/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0664000",
+      "dataset": "checkbook",
+      "reason": "pending_terms",
+      "text": "Sacramento's checkbook has been built from the city's open data, but isn't shown yet: the terms of use that come with the data need a decision first.",
+      "links": [
+        {
+          "label": "Sacramento open data",
+          "url": "https://data.cityofsacramento.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0666000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "San Diego doesn't publish payment records. Its open data portal has purchase orders (what was ordered, not what was paid) and a spending ledger without payee names.",
+      "links": [
+        {
+          "label": "San Diego open data: purchase orders",
+          "url": "https://data.sandiego.gov/datasets/purchase-order-vendors/"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "0668000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "San José doesn't publish its payments: its open data portal has no payments to vendors, and the city's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "San José open data",
+          "url": "https://data.sanjoseca.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "08",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Colorado doesn't publish its payments as a downloadable file; they can only be searched and exported one search at a time in the state's online dashboard.",
+      "links": [
+        {
+          "label": "Colorado Transparency Online Project: expenses",
+          "url": "https://data.colorado.gov/stories/s/TOPS-Expenses/pqw4-6m8r"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "0908000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Bridgeport doesn't publish its payments: the city's website has no checkbook, check register or list of payments to vendors.",
+      "links": [
+        {
+          "label": "Bridgeport finance department",
+          "url": "https://www.bridgeportct.gov/government/departments/finance"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1077580",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Wilmington's website doesn't allow automated collection, and no open data site publishes the city's payments. Delaware's state checkbook covers only state agencies.",
+      "links": [
+        {
+          "label": "City of Wilmington",
+          "url": "https://www.wilmingtonde.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "12",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Florida doesn't publish its payments as a downloadable file; they can only be searched one at a time on Transparency Florida, whose website also doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Transparency Florida: vendor payments",
+          "url": "https://transparencyflorida.gov/Searches/SearchVendors.aspx?FY=27"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1235000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Jacksonville doesn't publish its payments: the city's finance pages cover the budget and annual financial reports, but no checkbook.",
+      "links": [
+        {
+          "label": "Jacksonville finance department",
+          "url": "https://www.jacksonville.gov/departments/finance"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "13",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Georgia doesn't publish its payments as a downloadable file; they can only be searched one at a time on Open Georgia.",
+      "links": [
+        {
+          "label": "Open Georgia: payments",
+          "url": "https://open.ga.gov/openga/payment/index"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1304000",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Atlanta's website doesn't allow automated collection, and no open data site lists a city checkbook.",
+      "links": [
+        {
+          "label": "City of Atlanta",
+          "url": "https://www.atlantaga.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "15",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Hawaii's transparency website and open data portal don't allow automated collection, and no other state site publishes a payments file.",
+      "links": [
+        {
+          "label": "Transparency Hawaii",
+          "url": "https://transparency.hawaii.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1517000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Honolulu doesn't publish its payments: its open data portal has no checkbook or list of payments to vendors.",
+      "links": [
+        {
+          "label": "Honolulu open data",
+          "url": "https://data.honolulu.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "16",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Idaho doesn't publish its payments as a downloadable file; they can only be explored and exported one view at a time on its transparency website.",
+      "links": [
+        {
+          "label": "Transparent Idaho: payments",
+          "url": "https://idaho.opengov.com/transparency-reporting/idaho/2b17eed6-3282-4416-ab38-656795512745/9711ec09-4057-47c6-8ebc-1f27ee4261d3?savedViewId=79113c65-e697-4dd8-a78a-9e92aca0d6d8"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1608830",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Boise doesn't publish individual payments: it publishes only monthly and quarterly financial summaries.",
+      "links": [
+        {
+          "label": "Boise OpenBook",
+          "url": "https://cityofboise.openbook.questica.com/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "17",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Illinois doesn't publish its payments as a downloadable file; they can only be looked up one payee at a time on the Comptroller's site.",
+      "links": [
+        {
+          "label": "Illinois Comptroller: payments",
+          "url": "https://illinoiscomptroller.gov/financial-reports-data/find-a-report/payments"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "18",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Indiana doesn't publish individual payments: its transparency portal shows only yearly totals by vendor and agency.",
+      "links": [
+        {
+          "label": "Indiana Transparency Portal: vendors",
+          "url": "https://www.in.gov/itp/vendors"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1836000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Indianapolis doesn't publish its payments: its open data site lists contracts, but no payments to vendors.",
+      "links": [
+        {
+          "label": "Indianapolis open data",
+          "url": "https://data.indy.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "19",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "Iowa's open data portal has rules for automated tools that don't allow collecting its checkbook, so it can only be viewed there by a person.",
+      "links": [
+        {
+          "label": "Iowa open data: State of Iowa checkbook",
+          "url": "https://data.iowa.gov/catalog/dataset/1021"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "1921000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Des Moines doesn't publish its payments: the city's finance pages have no checkbook or payment register.",
+      "links": [
+        {
+          "label": "City of Des Moines",
+          "url": "https://www.dsm.city/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "20",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "KanView, Kansas's transparency site, has rules for automated tools that don't allow collecting anything from it. Its payment files can still be downloaded by hand.",
+      "links": [
+        {
+          "label": "KanView Data Download Center",
+          "url": "https://kanview.ks.gov/DataDownload.aspx"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "2079000",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Wichita's website doesn't allow automated collection, and its open data site has only maps.",
+      "links": [
+        {
+          "label": "City of Wichita",
+          "url": "https://www.wichita.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "21",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Kentucky doesn't publish its payments as a downloadable file; they can only be searched on its transparency website, with each export capped at 10,000 rows.",
+      "links": [
+        {
+          "label": "Kentucky Transparency: spending search",
+          "url": "https://transparency.ky.gov/search/Pages/spendingsearch.aspx#/spending"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "22",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Louisiana doesn't publish its payments as a downloadable file; its download works only through a form filled in one request at a time.",
+      "links": [
+        {
+          "label": "Louisiana Checkbook: vendor payments",
+          "url": "https://checkbook.la.gov/vendorPayments.cfm"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2255000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "New Orleans doesn't publish its payments: its open data portal has no checkbook or list of payments to vendors.",
+      "links": [
+        {
+          "label": "New Orleans open data",
+          "url": "https://datadriven.nola.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "23",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Maine's state website doesn't allow automated collection, and its Open Checkbook shows payments only one search at a time.",
+      "links": [
+        {
+          "label": "Maine Open Checkbook",
+          "url": "https://opencheckbook.maine.gov/index.html"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "2360545",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Portland, Maine, doesn't publish its payments: the city's finance pages cover the budget and annual financial reports, but no checkbook.",
+      "links": [
+        {
+          "label": "City of Portland, Maine",
+          "url": "https://www.portlandmaine.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "26",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Michigan doesn't publish its payments as a downloadable file; its bulk report runs only as an interactive session in a browser.",
+      "links": [
+        {
+          "label": "Michigan Transparency: search payments",
+          "url": "https://sigmai.michigan.gov/EI360TransparencyApp/jsp/searchPayments"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "28",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Mississippi's transparency website doesn't allow automated collection of its expenditure download.",
+      "links": [
+        {
+          "label": "Transparency Mississippi",
+          "url": "https://boe.magic.ms.gov/Transparency/AVXFJs06_thHjAH84iLYV7g"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "2836000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Jackson doesn't publish its payments: the city's budget and finance pages have no checkbook or claims list.",
+      "links": [
+        {
+          "label": "Jackson budget and financial information",
+          "url": "https://jacksonms.gov/government/city-budget-and-financial-information/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "30",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Montana doesn't publish its payments as a downloadable file; they are only in an online dashboard that exports one filtered view at a time.",
+      "links": [
+        {
+          "label": "Montana checkbook: accounts payable",
+          "url": "https://tableau-ext.mt.gov/t/DOA/views/SABHRSCheckbookAccountsPayable/AccountsPayableDashboard"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3006550",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Billings doesn't publish its payments: the city's budget and financial reports pages have no checkbook or list of payment warrants.",
+      "links": [
+        {
+          "label": "Billings budgets and financial reports",
+          "url": "https://www.billingsmt.gov/475/Budgets-Financial-Reports"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "31",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Nebraska doesn't publish its payments as a downloadable file; NebraskaSpending.gov shows them only through searches filled in one at a time.",
+      "links": [
+        {
+          "label": "NebraskaSpending.gov: expenditures",
+          "url": "https://statespending.nebraska.gov/FiscalYearExpenditures.aspx"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3137000",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Omaha's website doesn't allow automated collection, and no open data site lists a city checkbook.",
+      "links": [
+        {
+          "label": "City of Omaha",
+          "url": "https://www.cityofomaha.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3451000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Newark doesn't publish its payments: its transparency portal shows only yearly budget and actual totals, with no payments to named vendors.",
+      "links": [
+        {
+          "label": "Newark transparency portal",
+          "url": "https://newarknj.opengov.com/transparency"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3502000",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "Albuquerque's open data site has rules for automated tools that don't allow collecting anything from it, including its vendor checkbook file, which a person can still download there.",
+      "links": [
+        {
+          "label": "Albuquerque vendor checkbook",
+          "url": "https://data.cabq.gov/government/vendorcheckbook/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3651000",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Checkbook NYC's website doesn't allow automated collection, and NYC Open Data has no citywide file of payments with payee names.",
+      "links": [
+        {
+          "label": "Checkbook NYC",
+          "url": "https://www.checkbooknyc.com/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3712000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Charlotte doesn't publish its payments: its open data site and finance pages have no checkbook.",
+      "links": [
+        {
+          "label": "Charlotte open data",
+          "url": "https://data.charlottenc.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3755000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Raleigh doesn't publish payments with payee names on its open data site, and the city's main website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Raleigh open data",
+          "url": "https://data.raleighnc.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "3825700",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Fargo doesn't publish its payments: the city's transparency site is about street projects, not spending.",
+      "links": [
+        {
+          "label": "Fargo open data",
+          "url": "https://data.fargond.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "39",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Ohio's checkbook website and the state's related sites don't allow automated collection.",
+      "links": [
+        {
+          "label": "Ohio Checkbook",
+          "url": "https://checkbook.ohio.gov/State/"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "3918000",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "The Columbus City Auditor's transparency portal has rules for automated tools that don't allow collecting anything from it, and the city's open data site has only maps.",
+      "links": [
+        {
+          "label": "Columbus City Auditor",
+          "url": "https://www.columbusauditor.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4055000",
+      "dataset": "checkbook",
+      "reason": "needs_login",
+      "text": "Oklahoma City posts claims dockets that list who was paid, but not as files: the list loads only through the website's sign-in system.",
+      "links": [
+        {
+          "label": "Oklahoma City claims and payroll",
+          "url": "https://www.okc.gov/Government/Budget-and-Finance/Claims-And-Payroll"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4159000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Portland, Oregon, doesn't publish its payments: its open data site has only federal relief spending tables, and the city's website doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Portland accounting division",
+          "url": "https://www.portland.gov/accounting"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "42",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Pennsylvania doesn't publish its payments as a downloadable file; they can only be searched one at a time on PennWATCH.",
+      "links": [
+        {
+          "label": "PennWATCH: payments",
+          "url": "https://pennwatch.pa.gov/Spending/Payments"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4260000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Philadelphia no longer publishes payments with payee names: only totals by department remain, for fiscal 2017.",
+      "links": [
+        {
+          "label": "OpenDataPhilly: city payments",
+          "url": "https://www.opendataphilly.org/datasets/city-payments/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "44",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "Rhode Island's site rules for automated tools don't allow collecting its payment pages, which also cover only some agencies, through June 2025.",
+      "links": [
+        {
+          "label": "Rhode Island open government: browse",
+          "url": "https://www.ri.gov/opengovernment/browse"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "45",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "South Carolina doesn't publish individual payments: its dashboard shows only monthly totals by vendor and agency, with no file to download.",
+      "links": [
+        {
+          "label": "South Carolina vendor payments dashboard",
+          "url": "https://www.admin.sc.gov/transparency/insidesc-data-dashboards/finance/sc-vendor-payments"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4513330",
+      "dataset": "checkbook",
+      "reason": "incomplete",
+      "text": "Charleston publishes monthly payment reports, but in 2025 they left out different payments in different months (no payment over $100,000 from January to August), so a year's totals by payee would mislead.",
+      "links": [
+        {
+          "label": "Charleston spending transparency reports",
+          "url": "https://www.charleston-sc.gov/677/Spending-Transparency-Reports"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4659020",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Sioux Falls doesn't publish its payments: the city's finance and accounts payable pages have no checkbook or payment register.",
+      "links": [
+        {
+          "label": "City of Sioux Falls",
+          "url": "https://www.siouxfalls.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "47",
+      "dataset": "checkbook",
+      "reason": "blocks_automated",
+      "text": "Tennessee's state website doesn't allow automated collection, so its checkbook can only be viewed there by a person.",
+      "links": [
+        {
+          "label": "Transparent Tennessee: checkbook",
+          "url": "https://www.tn.gov/transparenttn/finances/checkbook.html"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4748000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Memphis doesn't publish its payments: its open data site has no checkbook or list of payments to vendors.",
+      "links": [
+        {
+          "label": "Memphis open data",
+          "url": "https://data.memphistn.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4752004",
+      "dataset": "checkbook",
+      "reason": "no_payee_names",
+      "text": "Nashville publishes its payments without payee names: the Metro government leaves them out on purpose and gives them only in answer to a public records request.",
+      "links": [
+        {
+          "label": "Nashville open data",
+          "url": "https://data.nashville.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "48",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Texas doesn't publish its payments as a downloadable file; they can only be searched one at a time on the Comptroller's site.",
+      "links": [
+        {
+          "label": "Texas Comptroller: transparency",
+          "url": "https://comptroller.texas.gov/transparency/revenue/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4824000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "El Paso doesn't publish its payments: the city comptroller's page has only reports on federal relief projects.",
+      "links": [
+        {
+          "label": "El Paso Office of the Comptroller",
+          "url": "https://www.elpasotexas.gov/office-of-the-comptroller"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "4865000",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "San Antonio's website has rules for automated tools that don't allow collecting it, and the city's open data portal doesn't allow automated collection either.",
+      "links": [
+        {
+          "label": "San Antonio open data",
+          "url": "https://data.sanantonio.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "49",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Utah doesn't publish its payments as a downloadable file; they can be searched one at a time on Transparent Utah, and the full table is open only to people with an account.",
+      "links": [
+        {
+          "label": "Transparent Utah: vendor payments",
+          "url": "https://transparent.utah.gov/entities/vendor-payments-search"
+        }
+      ],
+      "checked": "2026-12-12"
+    },
+    {
+      "placeId": "4967000",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "Salt Lake City's website has rules for automated tools that don't allow collecting it, and the state's Transparent Utah site shows city payments only one search at a time.",
+      "links": [
+        {
+          "label": "Salt Lake City on Utah open data",
+          "url": "https://opendata.utah.gov/salt-lake-city"
+        },
+        {
+          "label": "Transparent Utah",
+          "url": "https://transparent.utah.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5010675",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Burlington doesn't publish its payments: its open data site lists only a few larger purchases with yearly amounts, not payments.",
+      "links": [
+        {
+          "label": "Burlington open data: financial",
+          "url": "https://data.burlingtonvt.gov/pages/financial"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5182000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Virginia Beach doesn't publish its payments: its open data site and finance pages have no payment ledger.",
+      "links": [
+        {
+          "label": "Virginia Beach accounts payable",
+          "url": "https://finance.virginiabeach.gov/accounts-payable"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5363000",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Seattle doesn't publish payments with payee names; its open data portal lists bids and contracts, but no payments to vendors.",
+      "links": [
+        {
+          "label": "Seattle open data",
+          "url": "https://data.seattle.gov/"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "54",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "West Virginia doesn't publish its payments as a downloadable file; they can only be explored and exported one view at a time on its online checkbook.",
+      "links": [
+        {
+          "label": "West Virginia online checkbook",
+          "url": "https://stories.opengov.com/westvirginia/a3f1a82b-80a0-4ecf-8962-5bc43a9f7d6e/published/AiYMFCo5g"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5414600",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Charleston, West Virginia, doesn't publish individual payments: its transparency site shows only totals by vendor, with no file to download.",
+      "links": [
+        {
+          "label": "Charleston transparency portal",
+          "url": "https://charlestonwv.opengov.com/transparency"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "55",
+      "dataset": "checkbook",
+      "reason": "rules_disallow",
+      "text": "OpenBook Wisconsin's rules for automated tools don't allow collecting anything from the site, so it can only be searched there by a person.",
+      "links": [
+        {
+          "label": "OpenBook Wisconsin: expenditures",
+          "url": "https://openbook.wi.gov/Expenditures.aspx"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5553000",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Milwaukee doesn't publish its payments as a downloadable file: its Open Checkbook hands them out only through requests made one at a time in a browser, and the city's open data copy doesn't allow automated collection.",
+      "links": [
+        {
+          "label": "Milwaukee Open Checkbook",
+          "url": "https://stories.opengov.com/milwaukee/published/T2SmXmV8p"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "56",
+      "dataset": "checkbook",
+      "reason": "search_only",
+      "text": "Wyoming doesn't publish its payments as a downloadable file; they can only be searched one at a time on WyOpen.",
+      "links": [
+        {
+          "label": "WyOpen: search",
+          "url": "https://www.wyopen.gov/search"
+        }
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "placeId": "5613900",
+      "dataset": "checkbook",
+      "reason": "not_published",
+      "text": "Cheyenne doesn't publish its payments: the city treasurer's page and the city's website have no checkbook, check register or claims list.",
+      "links": [
+        {
+          "label": "City of Cheyenne",
+          "url": "https://www.cheyennecity.org/"
+        }
+      ],
+      "checked": "2026-12-14"
+    }
+  ]
+}

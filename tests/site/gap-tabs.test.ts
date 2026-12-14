@@ -1,0 +1,208 @@
+// The Budget and Agencies & payees tabs of places without that data (site/pages/gap-tabs.ts,
+// data/gaps.json): every state and city has both tabs; a tab without data says why, in words for
+// readers with the official page to look at, or plainly that it hasn't been added yet; and no
+// reason speaks of agents, Claude or the services that guard a site.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { INTERNAL_WORDS, validateGapsFile, type GapsFile } from "../../schema/gaps.ts";
+import type { PlaceFile } from "../../schema/types.ts";
+import { loadSiteData } from "../../site/load.ts";
+import type { SiteData } from "../../site/pages/data.ts";
+import { extras } from "../../site/pages/extras-data.ts";
+import { deriveIndex } from "../../site/pages/index-data.ts";
+import { renderSite, type RenderedPage } from "../../site/pages/site.ts";
+import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
+import { sitemapXml } from "../../site/seo/files.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+let data: SiteData;
+let pages: Map<string, string>;
+let gaps: GapsFile;
+
+beforeAll(async () => {
+  data = await loadSiteData(join(ROOT, "data"));
+  pages = new Map(
+    renderSite(data, deriveIndex(data.places)).map((p: RenderedPage) => [p.path, p.html]),
+  );
+  gaps = validateGapsFile(JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")));
+}, 90_000);
+
+const places = (): PlaceFile[] => data.places.filter((f) => f.place.kind !== "federal");
+
+/** Visible text of a page's main content. */
+const mainText = (html: string): string =>
+  html
+    .slice(html.indexOf("<main"), html.indexOf("</main>"))
+    .replace(/<svg[\s\S]*?<\/svg>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'")
+    .replace(/\u00a0/g, " ")
+    .replace(/\s+/g, " ");
+
+/** The "Why there's no …" panel of a page, as text. */
+const why = (html: string): string => {
+  const at = html.indexOf('class="note-title">Why there&#39;s no', html.indexOf("<main"));
+  if (at < 0) return "";
+  const start = html.lastIndexOf('<div class="note">', at);
+  return mainText(`<main>${html.slice(start, html.indexOf('id="instead"', at))}</main>`);
+};
+
+const hasData = (f: PlaceFile, dataset: "checkbook" | "budget"): boolean =>
+  dataset === "checkbook" ? extras(data, f).checkbook !== null : extras(data, f).budgets.length > 0;
+
+describe("Budget and Agencies & payees on every place", () => {
+  it("are tabs of every state and city, in every scope, each a page", () => {
+    for (const f of places())
+      for (const scope of placeScopes(f)) {
+        const tabs = tabsFor(data, f, scope);
+        for (const key of ["budget", "agencies"] as const) {
+          const tab = tabs.find((t) => t.key === key);
+          expect(tab, `${f.place.slug} ${key}`).toBeDefined();
+          expect(pages.has(tab?.path ?? ""), `/${tab?.path}/`).toBe(true);
+        }
+      }
+  });
+
+  it("say why there is no data, or that it hasn't been added yet", () => {
+    let reasons = 0;
+    let notYet = 0;
+    for (const f of places())
+      for (const [dataset, path] of [
+        ["checkbook", "agencies"],
+        ["budget", "budget"],
+      ] as const) {
+        if (hasData(f, dataset)) continue;
+        const html = pages.get(`${f.place.slug}/${path}`) ?? "";
+        const panel = why(html);
+        expect(panel, `/${f.place.slug}/${path}/`).toContain(
+          dataset === "budget" ? "Why there's no budget here" : "Why there's no checkbook here",
+        );
+        const gap = data.gaps?.get(`${f.place.id} ${dataset}`);
+        if (gap === undefined) {
+          expect(panel, `/${f.place.slug}/${path}/`).toContain(
+            "It hasn't been added to this site yet",
+          );
+          notYet += 1;
+        } else {
+          expect(panel, `/${f.place.slug}/${path}/`).toContain(gap.text);
+          for (const l of gap.links) expect(html).toContain(`href="${l.url}"`);
+          expect(panel).toMatch(/Checked [A-Z][a-z]+ \d{1,2}, \d{4}\./);
+          reasons += 1;
+        }
+        // And what the site shows instead, always ending with Sources.
+        expect(mainText(html), `/${f.place.slug}/${path}/`).toContain(
+          "What this site shows instead",
+        );
+        expect(html).toContain(`href="/${f.place.slug}/sources/"`);
+      }
+    expect(reasons).toBeGreaterThan(70);
+    expect(notYet).toBeGreaterThan(0);
+  });
+
+  it("render Texas's and Vermont's reasons in readers' words", () => {
+    const tx = why(pages.get("tx/agencies") ?? "");
+    expect(tx).toContain("Texas doesn't publish its payments as a downloadable file");
+    expect(pages.get("tx/agencies")).toContain('href="https://comptroller.texas.gov/');
+    const vt = why(pages.get("vt/budget") ?? "");
+    expect(vt).toContain("finance department's website has rules for automated tools");
+    expect(vt).toContain("don't allow collecting");
+    expect(vt).toContain("December 14, 2026");
+    // Alaska's budget: nothing recorded, so not added yet.
+    expect(why(pages.get("ak/budget") ?? "")).toContain("It hasn't been added to this site yet");
+  });
+
+  it("are in the sitemap", () => {
+    const xml = sitemapXml([...pages.keys()], data.updated);
+    expect(xml).toContain("/tx/agencies/</loc>");
+    expect(xml).toContain("/ak/budget/</loc>");
+  });
+
+  it("keep the Sources tab's coverage list in step", () => {
+    const tx = mainText(pages.get("tx/sources") ?? "");
+    expect(tx).toContain("Texas doesn't publish its payments as a downloadable file");
+    expect(tx).toContain("Why there's no checkbook here");
+  });
+});
+
+describe("data/gaps.json", () => {
+  it("never speaks of Claude, agents, robots.txt or the services that guard a site", () => {
+    for (const g of gaps.gaps) {
+      for (const words of [g.text, ...g.links.map((l) => l.label)])
+        expect(words, `${g.placeId} ${g.dataset}`).not.toMatch(INTERNAL_WORDS);
+      expect(g.text).not.toMatch(/claude|anthropic|agent|cloudflare|akamai|cloudfront|imperva/i);
+    }
+    // The rendered panels too.
+    for (const f of places())
+      for (const path of ["agencies", "budget"]) {
+        const panel = why(pages.get(`${f.place.slug}/${path}`) ?? "");
+        expect(panel, `/${f.place.slug}/${path}/`).not.toMatch(INTERNAL_WORDS);
+      }
+  });
+
+  it("refuses a reason in working-note words", () => {
+    const entry = {
+      placeId: "48",
+      dataset: "checkbook",
+      reason: "blocks_automated",
+      text: "The site answers our agents with a Cloudflare challenge, so nothing was read.",
+      links: [],
+      checked: "2026-12-14",
+    };
+    expect(() => validateGapsFile({ about: "x", gaps: [entry] })).toThrow();
+    expect(() =>
+      validateGapsFile({
+        about: "x",
+        gaps: [{ ...entry, text: "Checked on 2026-12-14: the site refuses automated collection." }],
+      }),
+    ).toThrow();
+    expect(() =>
+      validateGapsFile({
+        about: "x",
+        gaps: [{ ...entry, text: "The state's website doesn't allow automated collection." }],
+      }),
+    ).not.toThrow();
+  });
+
+  it("has a reason for every blocked checkbook and budget in the inventory without data", () => {
+    const dir = join(ROOT, "data", "inventory");
+    const missing: string[] = [];
+    const blocked = new Set<string>();
+    for (const name of readdirSync(dir).filter((n) => /^\d+\.json$/.test(n))) {
+      const id = name.replace(/\.json$/, "");
+      const inv = JSON.parse(readFileSync(join(dir, name), "utf8")) as {
+        items: Record<string, { blocked?: boolean }>;
+      };
+      for (const [item, dataset] of [
+        ["checkbook", "checkbook"],
+        ["budget_enacted", "budget"],
+        ["budget_proposed", "budget"],
+      ] as const) {
+        if (inv.items[item]?.blocked !== true) continue;
+        blocked.add(`${id} ${dataset}`);
+        const f = places().find((p) => p.place.id === id);
+        if (f === undefined || hasData(f, dataset)) continue;
+        // A newly blocked route needs a reader-facing reason in data/gaps.json.
+        if (data.gaps?.get(`${id} ${dataset}`) === undefined) missing.push(`${id} ${dataset}`);
+      }
+    }
+    expect(missing).toEqual([]);
+    // And every reason is for a route the inventory marks blocked.
+    for (const g of gaps.gaps)
+      expect(blocked.has(`${g.placeId} ${g.dataset}`), `${g.placeId} ${g.dataset}`).toBe(true);
+  });
+});
+
+describe("years a checkbook doesn't cover", () => {
+  it("are said on its page, never left blank", () => {
+    for (const f of places()) {
+      const file = extras(data, f).checkbook;
+      if (file === null || file.coverage.missingYears.length === 0) continue;
+      const text = mainText(pages.get(`${f.place.slug}/agencies`) ?? "");
+      expect(text, f.place.slug).toContain("Years not available");
+      const first = Math.min(...file.coverage.missingYears.map((m) => m.fiscalYear));
+      expect(text, f.place.slug).toContain(`Fiscal ${first}`);
+    }
+  });
+});

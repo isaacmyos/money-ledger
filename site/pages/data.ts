@@ -1,6 +1,7 @@
 // What the pages read: every validated data file, gathered once by the build, plus small helpers
 // for finding a record, a population and a receipt. Pages never read files themselves.
 import type { ExtraData } from "./extras-data.ts";
+import type { Gap } from "../../schema/gaps.ts";
 import type { FunctionsFile, SummaryFile, YtdFile } from "../../schema/federal.ts";
 import type { FindingsSummary, PlaceFindings } from "../../schema/findings.ts";
 import type { FlowsNationalFile, FlowsPlaceFile } from "../../schema/flows.ts";
@@ -42,6 +43,11 @@ export interface SiteData {
     /** Licenses some checkbook publishers attach (data/checkbooks/LICENSES.md), by place id. */
     licenses: ReadonlyMap<string, { name: string; url: string; attribution: string }>;
   };
+  /**
+   * Why a place has no checkbook or no budget, in words for readers (data/gaps.json), keyed
+   * "<place id> <dataset>": "48 checkbook".
+   */
+  gaps?: ReadonlyMap<string, Gap>;
   /** Files and pipelines beyond what the pages read yet (site/load.ts), for the Sources tab. */
   availability?: {
     files: Record<"checkbooks" | "workforce" | "pensions" | "budgets", ReadonlySet<string>>;

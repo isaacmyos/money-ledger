@@ -104,6 +104,7 @@ import {
   pensionsSection,
   workforceTab,
 } from "./extra-tabs.ts";
+import { agenciesGapTab, budgetGapTab, gapFor, gapSentence } from "./gap-tabs.ts";
 
 // ---------- Frame ----------
 
@@ -1047,15 +1048,16 @@ function coverageOf(c: Context): GapItem[] {
           title: "Checkbook (payments)",
           body: `<p>${noteHtml(x.checkbook.basis)} <a href="${tabHref(c, "agencies")}">Payees</a></p>`,
         }
-      : avail?.files.checkbooks.has(id) === true || checkbookPipe
+      : gapFor(c, "checkbook") === undefined &&
+          (avail?.files.checkbooks.has(id) === true || checkbookPipe)
         ? coming(
             "Checkbook (payments)",
-            "Payment records are being read and checked; the Payees tab appears when they are.",
+            `Payment records are being read and checked; until then, <a href="${tabHref(c, "agencies")}">Payees</a> says they haven't been added yet.`,
           )
         : {
             status: "not_available",
             title: "Checkbook (payments)",
-            body: `<p>We haven't found payment records for ${esc(c.inName)} that we can read and check.${c.file.place.kind === "state" && x.transparency ? ` See the <a href="${tabHref(c, "transparency")}">transparency evidence</a>.` : ""}</p>`,
+            body: gapSentence(c, "checkbook", tabHref(c, "agencies")),
           },
     x.workforceFor(c.scope) !== null
       ? {
@@ -1095,15 +1097,15 @@ function coverageOf(c: Context): GapItem[] {
           title: "Budget books",
           body: `<p><a href="${tabHref(c, "budget")}">Budget</a></p>`,
         }
-      : avail?.files.budgets.has(id) === true || budgetPipe
+      : gapFor(c, "budget") === undefined && (avail?.files.budgets.has(id) === true || budgetPipe)
         ? coming(
             "Budget books",
-            "What was proposed and adopted, read from the government's own books.",
+            `What was proposed and adopted, read from the government's own books; until then, <a href="${tabHref(c, "budget")}">Budget</a> says they haven't been added yet.`,
           )
         : {
             status: "not_available",
             title: "Budget books",
-            body: "<p>Not read for this government.</p>",
+            body: gapSentence(c, "budget", tabHref(c, "budget")),
           },
   ];
   if (c.file.place.kind === "state")
@@ -1206,6 +1208,13 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                             "Agencies & payees",
                             agenciesTab(c),
                             `Who ${c.name}'s government paid, by agency, category and payee, from its checkbook. People are never named.`,
+                          ) ||
+                          renderExtra(
+                            c,
+                            "agencies",
+                            "Agencies & payees",
+                            agenciesGapTab(c),
+                            `Why there's no checkbook for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
                           )
                         : tab.key === "workforce"
                           ? renderExtra(
@@ -1222,6 +1231,13 @@ export function renderPlace(data: SiteData, file: PlaceFile): RenderedPage[] {
                                 "Budget",
                                 budgetTab(c),
                                 `What ${c.name}'s government proposed and adopted, with the timeline, departments and revenue, from its budget books.`,
+                              ) ||
+                              renderExtra(
+                                c,
+                                "budget",
+                                "Budget",
+                                budgetGapTab(c),
+                                `Why there's no budget for ${c.inName} on this site, where to look for it, and what the site shows instead.`,
                               )
                             : "";
       if (html !== "") pages.push({ path: tab.path, html });
