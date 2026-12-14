@@ -31,11 +31,15 @@
 // Not recorded, and why:
 // - Fiscal 2015 to 2017: the PDFs' fonts carry no character map, so pdftotext and pdfplumber read
 //   only symbols; the pipeline does not do OCR.
-// - The enacted budgets of fiscal 2018 to 2020: LFD heads their columns "FY18 Budget", "FY19
-//   Budget", "FY20 Budget", which name no stage (an alias is asked for in docs/budgets-requests.md).
-//   The Governor's request for fiscal 2020: the only edition LFD lists is the Governor's amended
-//   budget, headed "FY20 Gov Amend (February 13)", which the stage check reads as an amended budget
-//   (same request). Fiscal 2020 therefore has no cycle.
+// - The enacted budget of fiscal 2018: LFD heads its column "FY18 Budget", which names no stage,
+//   and the summary prints no veto line, so it cannot be told to be after vetoes; the lead declined
+//   an alias for it. Fiscal 2019 and 2020 head theirs "FY19 Budget" and "FY20 Budget" too, but
+//   print "Vetoes (non-additive)" lines; the alias in ak/aliases.ts, approved by the lead for those
+//   two years, reads them as adopted.
+// - The Governor's request for fiscal 2020: the only edition LFD lists is the Governor's amended
+//   budget, headed "FY20 Gov Amend (February 13)", laid out differently from the other years and on
+//   a different basis (an amended request); the lead declined an alias for it. Fiscal 2020 has only
+//   its enacted budget.
 // - Agencies: the Fiscal Summary groups the budget by category and fund group, not by agency. LFD's
 //   Summary of Appropriations prints the operating budget by agency; it is not read here.
 // - Positions: the Fiscal Summary prints none.
@@ -115,6 +119,8 @@ const GOVERNOR_DATED: Record<number, string | null> = {
 };
 
 const ENACTED_DATED: Record<number, string> = {
+  2019: "August 14, 2018",
+  2020: "September 19, 2019",
   2021: "September 15, 2020",
   2022: "October 1, 2021",
   2023: "October 3, 2022",
@@ -139,24 +145,30 @@ function governor(fy: number, pages: [number, number], extra: Partial<Edition> =
   };
 }
 
+/**
+ * The "Legislature Budget" edition. Through fiscal 2020 LFD heads the column "FY20 Budget" (read as
+ * adopted through the alias in ak/aliases.ts) and prints REVENUE on page 1 and the FISCAL YEAR
+ * SUMMARY on page 2; from fiscal 2021 on, "FY21 Enacted", pages 2 and 3.
+ */
 function enacted(fy: number): Edition {
   const dated = ENACTED_DATED[fy];
   if (!dated) throw new Error(`no date for the FY${yy(fy)} enacted summary`);
+  const early = fy <= 2020;
   return {
     name: "Legislature Budget",
     file: "Budget",
     stage: "adopted",
-    heading: `FY${yy(fy)} Enacted`,
-    revenuePage: 2,
-    summaryPage: 3,
+    heading: `FY${yy(fy)} ${early ? "Budget" : "Enacted"}`,
+    revenuePage: early ? 1 : 2,
+    summaryPage: early ? 2 : 3,
     dated,
     revenueAllBySource: true,
     notes: [],
   };
 }
 
-const heldEnacted = (fy: number) =>
-  `Not recorded: the enacted budget. LFD's Fiscal Summary of the budget the Legislature passed for fiscal ${fy} (FisSum/FY${yy(fy)}-Budget.pdf) heads its column "FY${yy(fy)} Budget", which names no stage; an alias for it has been asked for (docs/budgets-requests.md, Alaska). Until then only the Governor's request is recorded for fiscal ${fy}.`;
+const HELD_ENACTED_2018 =
+  "Not recorded: the enacted budget. LFD's Fiscal Summary of the budget the Legislature passed for fiscal 2018 (FisSum/FY18-Budget.pdf) heads its column \"FY18 Budget\", which names no stage, and prints no veto line, so it cannot be told to be the budget after the Governor's vetoes; the budgets lead declined an alias for it. Only the Governor's request is recorded for fiscal 2018.";
 
 export const YEARS: Year[] = [
   {
@@ -170,13 +182,21 @@ export const YEARS: Year[] = [
         ],
       }),
     ],
-    notes: [heldEnacted(2018)],
+    notes: [HELD_ENACTED_2018],
   },
   {
     fy: 2019,
     funds: 6,
-    editions: [governor(2019, [1, 2])],
-    notes: [heldEnacted(2019)],
+    editions: [governor(2019, [1, 2]), enacted(2019)],
+    notes: [],
+  },
+  {
+    fy: 2020,
+    funds: 6,
+    editions: [enacted(2020)],
+    notes: [
+      "Not recorded: the Governor's request. The only edition LFD lists for fiscal 2020 is the Governor's amended budget, headed \"FY20 Gov Amend (February 13)\", which is laid out differently from the other years and is an amended request, not the December request the other years record; the budgets lead declined an alias for it.",
+    ],
   },
   ...[2021, 2022, 2023, 2024, 2025, 2026, 2027].map((fy): Year => ({
     fy,
@@ -292,8 +312,11 @@ function snapshot(ctx: PlaceContext, y: Year, e: Edition): BudgetSnapshot {
   };
   const summary = read(e.summaryPage, "FISCAL YEAR SUMMARY");
   const revenue = read(e.revenuePage, "REVENUE");
-  if (e.stage === "adopted" && !ctx.pageText(doc, 2).includes("Vetoes (non-additive)"))
-    throw new Error(`${doc}: no "Vetoes (non-additive)" line on page 2`);
+  if (
+    e.stage === "adopted" &&
+    ![1, 2].some((p) => ctx.pageText(doc, p).includes("Vetoes (non-additive)"))
+  )
+    throw new Error(`${doc}: no "Vetoes (non-additive)" line on pages 1 and 2`);
   if (e.dated && !ctx.pageText(doc, e.summaryPage).includes(e.dated))
     throw new Error(`${doc}: the summary page is not dated ${e.dated}`);
 

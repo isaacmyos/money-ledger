@@ -4,6 +4,8 @@
 // No raw files needed.
 import { describe, expect, it } from "vitest";
 import { YEARS } from "../../pipeline/budgets/ak/02.ts";
+import { ALIASES } from "../../pipeline/budgets/ak/aliases.ts";
+import { aliasStage, STAGE_ALIASES } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import {
   assertHeadings,
   assertYearHeader,
@@ -124,12 +126,43 @@ describe("Alaska Fiscal Summary readers", () => {
     );
   });
 
-  it("records the enacted column only where LFD heads it Enacted", () => {
+  it("records each edition's column as LFD heads it", () => {
     for (const y of YEARS)
       for (const e of y.editions) {
-        if (e.stage === "adopted") expect(e.heading).toBe(`FY${String(y.fy).slice(2)} Enacted`);
-        else expect(e.heading).toBe(`FY${String(y.fy).slice(2)} Governor`);
+        const yy = String(y.fy).slice(2);
+        if (e.stage === "adopted")
+          expect(e.heading).toBe(y.fy <= 2020 ? `FY${yy} Budget` : `FY${yy} Enacted`);
+        else expect(e.heading).toBe(`FY${yy} Governor`);
       }
-    expect(YEARS.map((y) => y.fy)).not.toContain(2020);
+    const stages = (fy: number) =>
+      YEARS.find((y) => y.fy === fy)?.editions.map((e) => e.stage) ?? [];
+    // Fiscal 2018's enacted summary and fiscal 2020's amended Governor's budget are not recorded.
+    expect(stages(2018)).toEqual(["proposed"]);
+    expect(stages(2019)).toEqual(["proposed", "adopted"]);
+    expect(stages(2020)).toEqual(["adopted"]);
+  });
+});
+
+describe("Alaska's approved alias (ak/aliases.ts)", () => {
+  it("is loaded and reads LFD's FY19 and FY20 enacted columns as adopted", () => {
+    for (const a of ALIASES) expect(STAGE_ALIASES).toContain(a);
+    for (const header of [
+      "LFD Fiscal Summary, Legislature Budget: FY19 Budget",
+      "LFD Fiscal Summary, Legislature Budget: FY20 Budget, All Funds",
+      "LFD Fiscal Summary, Legislature Budget: FY19 Budget, Unrestricted General Funds",
+    ])
+      expect(aliasStage(header), header).toBe("adopted");
+  });
+
+  it("does not match fiscal 2018, later years, the Governor's edition or other columns", () => {
+    for (const header of [
+      "LFD Fiscal Summary, Legislature Budget: FY18 Budget",
+      "LFD Fiscal Summary, Legislature Budget: FY21 Budget",
+      "LFD Fiscal Summary, Governor's Request: FY20 Budget",
+      "LFD Fiscal Summary, Governor's Request: FY20 Gov Amend (February 13)",
+      "LFD Fiscal Summary, Legislature Budget: FY20 Budget, Change in UGF",
+      "FY20 Budget",
+    ])
+      expect(aliasStage(header), header).toBeNull();
   });
 });
