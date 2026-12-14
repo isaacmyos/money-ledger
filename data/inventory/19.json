@@ -9,11 +9,13 @@
       "url": "https://data.iowa.gov/catalog/dataset/1021",
       "format": "Iowa Data Hub dataset 1021 (BigQuery-backed Next.js platform), download button",
       "machine_readable": true,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2014 (Jul 2013) to FY2027 in progress; data through Oct 2026",
       "update_frequency": "Monthly (last updated 2026-11-18)",
       "notes": "State of Iowa Executive Branch Checkbook Ledger, about 26.3 million rows, CC BY. Fields: rec_no, payment_date, doc_code, fiscal_year, fiscal_year_name, fiscal_year_period, accounting_period, dept_no, department, fund_code, fund_name, appropriation_code, appropriation_name, program, expense_category, vendor_no, vendor_name, is_actual_vendor, invoice_no, invoice_date, description, amount. Executive branch only (no Legislature, Judiciary or Regents). The dataset page loads from the workspace but this is NOT Socrata: /api/catalog and /api/views return 404 and no public API URL was found in the page, so a builder must find the download endpoint in a browser.",
-      "dataset_ids": ["data.iowa.gov dataset 1021"]
+      "dataset_ids": ["data.iowa.gov dataset 1021"],
+      "blocked": true,
+      "blockedReason": "data.iowa.gov robots.txt disallows Claude's agents (ClaudeBot, anthropic-ai, Claude-Web) site-wide; honored since our fetches are Claude-driven (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
