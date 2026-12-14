@@ -1,0 +1,301 @@
+{
+  "worker": "checkbooks-la",
+  "entries": [
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2018/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "51da0594205c15227cb3070d3d6ba6488b188b60e00d6f411d606a9e7620e9e0",
+      "bytes": 2756664
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2019/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "7bdc8cc684f1ce855c02353e1b6058ecbeb5078ae2ef36bade8c990766ce123c",
+      "bytes": 2841291
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2020/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "131aba973f1763364815eb3ee86a7463c6ae938be9e6879f4d2870b82663752f",
+      "bytes": 2773448
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2021/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "863c59e56b3d9ea284726b8b12851574d2d7fc946474dec99e6f861509b0d164",
+      "bytes": 2345441
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2022/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "587736e4931078c7a5ccdec11ec49cab23d1debab0732c9fa8e9c20046d589b5",
+      "bytes": 2295822
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2023/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "63e55a84aadcf68883a4323addff2c45ea01b4caeaf7e2f12ec1e7fc30545725",
+      "bytes": 2433180
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2024/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e17d0b07192156128a6f516bfc4ff0ef71cdead41b576795ce7831f5f9e9f37f",
+      "bytes": 2469335
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2025/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "75f3a21dced825732c1f321a62853d985e98bf18688f4e4bfbcc4077323cc846",
+      "bytes": 2655721
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20department_name%20AS%20dept%2C%20expenditure_type%20AS%20etype%2C%20account_name%20AS%20account%2C%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20ORDER%20BY%20data_source%2C%20department_name%2C%20expenditure_type%2C%20account_name%2C%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "ledger, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2026/ledger-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d92aa6e86fa6f9ab68e122cfba4b2f74149071522ee4286a3b6a047eb72f7277",
+      "bytes": 2508712
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2018/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "4d00ffa6251a3fd667423215794d3482962dc5390739d7271ee40d3d503f1b10",
+      "bytes": 290
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2019/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "924a9ff7b112b1187c2bf44d099596fe60db0fd5797f34db3030ddf2aa9c17cd",
+      "bytes": 290
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2020/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "ebac04a607ea7b48dfc2536aeef9b36ab3427cc73c213918ff70f8405fb0bed2",
+      "bytes": 322
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2021/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "24b3a5f0f76522e9f2641b6b4efd83440f1f26318c78414743279af4e84aff82",
+      "bytes": 287
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2022/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "61d092038b56eab475cbd9da90d6dcdf4dae1b43540d5b2cb38ad1ec0479d5e1",
+      "bytes": 321
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2023/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e219a3bfc8a803d3c0002dba9fdcc17e5b29ad4141c5537e35019dd99008402c",
+      "bytes": 240
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2024/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "0e71df8afb74d52c20a9e11b9341aa8074372c00c6d93b54248bd5a45a7b4842",
+      "bytes": 247
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2025/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "e117470e0f219cce809fcd40634a295eae79a889c555209fcd9f09f7f1771ee0",
+      "bytes": 284
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20data_source%20AS%20system%2C%20payment_status%20AS%20status%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20data_source%2C%20payment_status%20ORDER%20BY%20data_source%2C%20payment_status%20LIMIT%2050000%20OFFSET%200",
+      "label": "total, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2026/total-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "2d43dcdc77f1175c2ff3b4ddc49126d28229d3d5e7fe2df1433ec825c0cd7f40",
+      "bytes": 290
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2018/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "5811ebb28e3fc49ec6cb4b5df01eecf0ac231d0d1893f1b3981c6bd109c93d74",
+      "bytes": 1011
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2019/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f34934cdc45a57d7cf55d1e9c0e5ceb3df31683c93fff53ac6cdadfae66a0661",
+      "bytes": 1011
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2020/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "137ae6f024d0f89c9df640bb4cedf0cb4da153acd95a1a0d7f3c3baaff2a0867",
+      "bytes": 1013
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2021/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f0f4068815df2d285c2ad49949cd7583d5ee100400648a391412bb92a1e6f15b",
+      "bytes": 1012
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2022/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d42035bfc58fdba8c6b084c3ed2c9da81b42efb13e17e6288c5bc07e0a39279d",
+      "bytes": 1012
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2023/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "9865eae393022f829fe261999ed534bf006389c744806180b5d2d6838d183253",
+      "bytes": 1011
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2024/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "c9e1c2397a5da40cf5679566eb60cb6eacab0d7b0f28067a53a8a05be1da3d34",
+      "bytes": 1019
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2025/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "56c6bf81b085389726f34ecfb8da192998002839a63d5667a9a9d25ba641144c",
+      "bytes": 1015
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20fiscal_month_number%20AS%20period%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%2C%20min(transaction_date)%20AS%20first_paid%2C%20max(transaction_date)%20AS%20last_paid%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20fiscal_month_number%20ORDER%20BY%20fiscal_month_number%20LIMIT%2050000%20OFFSET%200",
+      "label": "monthly, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2026/monthly-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "f96afb09f2f04faa620a73cb44ea53814cbcd358859fcb3af1feed1c33a339a0",
+      "bytes": 1017
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202018%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2018/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "5a61c2cc819686d4255b066c36185abd1dd80c337e2e9494f43e6ed29e188d05",
+      "bytes": 446526
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202019%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2019/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "8ffd10ec98eea2f94360c54e8fa94f7b25b8170a9116c6db3a1a67a790e469bc",
+      "bytes": 462639
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202020%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2020/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "d7b0e20c9cef113a21eebb4ff776f5ad8bff2379052c1ef52ba54900dba43672",
+      "bytes": 431527
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202021%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2021/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "4f742b2d85032a94d7e72fe94138fe2779db4f6e20c650561f5b0f42da94ddc6",
+      "bytes": 381297
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202022%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2022/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "248c353ca1d53175801bb0279178587208d211a12d218e3979f1bd9506033db2",
+      "bytes": 371463
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202023%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2023/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "1773041c61863105d3ef3628c70ba9d45ac2422e668fac78dc0835bb9911f4d6",
+      "bytes": 385888
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202024%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2024/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "19b203929a0078b9e22a40666bef5b73ffe1a96e4421e6c890c016b4d7dd4a13",
+      "bytes": 394910
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202025%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2025/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "86bfac8aa6c7f16e01eb56037541909ec8d6fa15b4cb58b102e4493823a31bb1",
+      "bytes": 411361
+    },
+    {
+      "url": "https://controllerdata.lacity.org/resource/pggv-e4fn.csv?$query=SELECT%20vendor_name%20AS%20payee%2C%20sum(dollar_amount)%20AS%20total_amount%2C%20count(*)%20AS%20records%20WHERE%20fiscal_year%20%3D%202026%20GROUP%20BY%20vendor_name%20ORDER%20BY%20vendor_name%20LIMIT%2050000%20OFFSET%200",
+      "label": "payees, page 1",
+      "path": "data/raw/checkbooks/0644000/fy2026/payees-p0.csv",
+      "retrieved": "2026-12-14",
+      "sha256": "614d296b9d3fbcb2087614100e0f8e374df64ed9c4bdb9fea91d7777af719a50",
+      "bytes": 400929
+    },
+    {
+      "url": "https://pafr25.lacontroller.app/documents/City_of_LA_-_FY25_ACFR_Final.pdf",
+      "label": "City of Los Angeles FY2025 ACFR",
+      "path": "data/raw/checkbooks/0644000/acfr/City_of_LA_-_FY25_ACFR_Final.pdf",
+      "retrieved": "2026-12-14",
+      "sha256": "3f968c4b19e33a0a52a69327ee725a9cbdc6849dbe124c019c6b053ac1927464",
+      "bytes": 11070162
+    }
+  ]
+}
