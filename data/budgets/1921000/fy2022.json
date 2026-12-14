@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1921000",
+  "placeName": "Des Moines",
+  "cycle": "fy2022",
+  "cycleLabel": "Fiscal year 2021-22 (July 1, 2021 to June 30, 2022)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2022-adopted",
+      "title": "City of Des Moines, Iowa, Adopted Operating Budget, Department Detail, 2021-22 (for the fiscal year ending June 30, 2022)",
+      "publisher": "City of Des Moines, Iowa (Finance Department, Research and Budget Office)",
+      "url": "https://www.dsm.city/Documents/Departments/Finance/Operating%20Budget/FY22%20Adopted%20Operating%20Budget.pdf",
+      "format": "pdf",
+      "sha256": "b8fddfcbfc2b084935d50eedd7463a4659ff6168705cb28dc7603c2ecea0c6b9",
+      "bytes": 4076052,
+      "retrieved": "2026-12-14",
+      "pages": 231,
+      "sourceId": "budgets-1921000-fy2022-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2022-adopted",
+      "fiscalYear": 2022,
+      "stage": "adopted",
+      "stageLabel": "Adopted",
+      "role": "budget_year",
+      "columnLabel": "2021-22 ADOPTED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dsm-operating-funds",
+          "basis": "All operating funds: the General Fund, special revenue, debt service, enterprise and internal service funds, the reserved General Fund, special assessment and expendable trust funds, as the Budget Summary's ALL OPERATING FUNDS - EXPENDITURE BUDGET and the Expenditures by Department and Activity's Total Departmental Expenditures print them. The Capital Projects funds (the Capital Improvement Program, budgeted separately) are not included. Transfers between funds (road use tax, debt service and TIF transfers in the Finance Department's budget) and internal service charges (health insurance, fleet) count in both the paying and the receiving fund",
+          "value": {
+            "amount": 759029470,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 14,
+              "pageLabel": "printed page 9",
+              "table": "Expenditures by Department and Activity",
+              "row": "Total Departmental Expenditures",
+              "column": "2021-22 ADOPTED"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dsm-all-city-funds",
+          "basis": "All city funds: the Budget Summary's ALL CITY FUNDS - EXPENDITURE BUDGET in the FY 2020-21 and 2021-22 books, the operating funds plus the Capital Projects funds. Transfers between funds and internal service charges count in both the paying and the receiving fund",
+          "value": {
+            "amount": 975624982,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 6,
+              "pageLabel": "printed page 1",
+              "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+              "row": null,
+              "column": "2021-22 ADOPTED"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dsm-general-fund",
+          "basis": "General Fund expenditures by department, as the Budget Summary's GENERAL FUND table prints them; the Finance Department's General Fund budget holds citywide items (transfers, tort liability and payments to other agencies). The reserved General Fund is not included",
+          "value": {
+            "amount": 195971150,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 6,
+              "pageLabel": "printed page 1",
+              "table": "Budget Summary: GENERAL FUND",
+              "row": null,
+              "column": "2021-22 ADOPTED"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2022-adopted-all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dsm-all-city-funds",
+          "precision": 1,
+          "title": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+          "total": {
+            "amount": 975624982,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 6,
+              "pageLabel": "printed page 1",
+              "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+              "row": null,
+              "column": "2021-22 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "capital-projects",
+              "name": "Capital Projects",
+              "original": "Capital Projects",
+              "amount": 216595512,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Capital Projects",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 197119300,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Special Revenue",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 195971150,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "General",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 174400343,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Debt Service",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "enterprise",
+              "name": "Enterprise",
+              "original": "Enterprise",
+              "amount": 139929220,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Enterprise",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "internal-service",
+              "name": "Internal Service",
+              "original": "Internal Service",
+              "amount": 51358356,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Internal Service",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "reserved-general-fund",
+              "name": "Reserved General Fund",
+              "original": "Reserved General Fund",
+              "amount": 223700,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Reserved General Fund",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "special-assessment",
+              "name": "Special Assessment",
+              "original": "Special Assessment",
+              "amount": 25000,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Special Assessment",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "expendable-trust",
+              "name": "Expendable Trust",
+              "original": "Expendable Trust",
+              "amount": 2400,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET",
+                "row": "Expendable Trust",
+                "column": "2021-22 ADOPTED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2022-adopted-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dsm-general-fund",
+          "precision": 1,
+          "title": "Budget Summary: GENERAL FUND",
+          "total": {
+            "amount": 195971150,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 6,
+              "pageLabel": "printed page 1",
+              "table": "Budget Summary: GENERAL FUND",
+              "row": null,
+              "column": "2021-22 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 74216221,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Police",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 47529869,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Fire",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "park-and-recreation",
+              "name": "Park and Recreation",
+              "original": "Park and Recreation",
+              "amount": 14567701,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Park and Recreation",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 11342522,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Finance",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 9043405,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Library",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 8088916,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "City Manager",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 7764881,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Information Technology",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 7217737,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Development Services",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 4700571,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Engineering",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 3593077,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Legal",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "neighborhood-services",
+              "name": "Neighborhood Services",
+              "original": "Neighborhood Services",
+              "amount": 2897864,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Neighborhood Services",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 2168302,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Human Resources",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1144046,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "City Clerk",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "civil-and-human-rights",
+              "name": "Civil and Human Rights",
+              "original": "Civil and Human Rights",
+              "amount": 821536,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Civil and Human Rights",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 503183,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Mayor and Council",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 371321,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 6,
+                "pageLabel": "printed page 1",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Public Works",
+                "column": "2021-22 ADOPTED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2022-adopted-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dsm-operating-funds",
+          "precision": 1,
+          "title": "Expenditures by Department and Activity",
+          "total": {
+            "amount": 759029470,
+            "receipt": {
+              "doc": "fy2022-adopted",
+              "page": 14,
+              "pageLabel": "printed page 9",
+              "table": "Expenditures by Department and Activity",
+              "row": "Total Departmental Expenditures",
+              "column": "2021-22 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "Subtotal City Clerk",
+              "amount": 1144046,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 5",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal City Clerk",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "Subtotal City Manager",
+              "amount": 8161916,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 5",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal City Manager",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "civil-and-human-rights",
+              "name": "Civil and Human Rights",
+              "original": "Subtotal Civil and Human Rights",
+              "amount": 821536,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 5",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Civil and Human Rights",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "development-services-department",
+              "name": "Development Services Department",
+              "original": "Subtotal Development Services Department",
+              "amount": 37921369,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 5",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Development Services Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "engineering-department",
+              "name": "Engineering Department",
+              "original": "Subtotal Engineering Department",
+              "amount": 23211747,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 10,
+                "pageLabel": "printed page 5",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Engineering Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "finance-department",
+              "name": "Finance Department",
+              "original": "Subtotal Finance Department",
+              "amount": 309546062,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Finance Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Subtotal Fire Department",
+              "amount": 47529869,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Fire Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "housing-services-department",
+              "name": "Housing Services Department",
+              "original": "Subtotal Housing Services Department",
+              "amount": 24597897,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Housing Services Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "human-resources-department",
+              "name": "Human Resources Department",
+              "original": "Subtotal Human Resources Department",
+              "amount": 54496709,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Human Resources Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "information-technology-department",
+              "name": "Information Technology Department",
+              "original": "Subtotal Information Technology Department",
+              "amount": 8343740,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Information Technology Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "legal-department",
+              "name": "Legal Department",
+              "original": "Subtotal Legal Department",
+              "amount": 3593077,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Legal Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Subtotal Library",
+              "amount": 9484805,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 12,
+                "pageLabel": "printed page 7",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Library",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Subtotal Mayor and Council",
+              "amount": 503483,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 13,
+                "pageLabel": "printed page 8",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Mayor and Council",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "neighborhood-services-department",
+              "name": "Neighborhood Services Department",
+              "original": "Subtotal Neighborhood Services Department",
+              "amount": 12342911,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 13,
+                "pageLabel": "printed page 8",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Neighborhood Services Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "park-and-recreation-department",
+              "name": "Park and Recreation Department",
+              "original": "Subtotal Park and Recreation Department",
+              "amount": 15167976,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 13,
+                "pageLabel": "printed page 8",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Park and Recreation Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "Subtotal Police Department",
+              "amount": 78656269,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Police Department",
+                "column": "2021-22 ADOPTED"
+              }
+            },
+            {
+              "key": "public-works-department",
+              "name": "Public Works Department",
+              "original": "Subtotal Public Works Department",
+              "amount": 123506057,
+              "receipt": {
+                "doc": "fy2022-adopted",
+                "page": 14,
+                "pageLabel": "printed page 9",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Public Works Department",
+                "column": "2021-22 ADOPTED"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The FY 2021-22 book's Budget Summary prints ALL CITY FUNDS, Capital Projects included ($216,595,512); its Expenditures by Department and Activity covers the operating funds only. The operating total, on the basis of the later books' ALL OPERATING FUNDS, is listed first."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2022-adopted-fy2022-adopted-all-funds-by-fund-type",
+      "description": "fy2022-adopted: the 9 lines of \"Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET\" add up to its stated total of 975,624,982 (within the book's rounding, 5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-fy2022-adopted-all-funds-by-fund-type",
+      "description": "fy2022-adopted: the total of \"Budget Summary: ALL CITY FUNDS - EXPENDITURE BUDGET\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-fy2022-adopted-general-fund-by-department",
+      "description": "fy2022-adopted: the 16 lines of \"Budget Summary: GENERAL FUND\" add up to its stated total of 195,971,150 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-fy2022-adopted-general-fund-by-department",
+      "description": "fy2022-adopted: the total of \"Budget Summary: GENERAL FUND\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2022-adopted-fy2022-adopted-all-funds-by-department",
+      "description": "fy2022-adopted: the 17 lines of \"Expenditures by Department and Activity\" add up to its stated total of 759,029,470 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2022-adopted-fy2022-adopted-all-funds-by-department",
+      "description": "fy2022-adopted: the total of \"Expenditures by Department and Activity\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2022-adopted-spending",
+      "description": "fy2022-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2022-adopted",
+      "description": "fy2022-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2022-adopted",
+      "description": "fy2022-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": ["No dated step of the FY 2021-22 budget is printed in the documents read."]
+}

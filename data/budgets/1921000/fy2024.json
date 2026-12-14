@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "placeId": "1921000",
+  "placeName": "Des Moines",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2023-24 (July 1, 2023 to June 30, 2024)",
+  "fiscalYearStartMonth": 7,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2025-adopted",
+      "title": "City of Des Moines, Iowa, Adopted Operating Budget, Fiscal Year 2025 (2024-25)",
+      "publisher": "City of Des Moines, Iowa (Finance Department, Research and Budget Office)",
+      "url": "https://www.dsm.city/Documents/Departments/Finance/Operating%20Budget/FY25%20Adopted%20Operating%20Budget.pdf",
+      "format": "pdf",
+      "sha256": "ebc9fbbf62b9b070a06ee63f401c4d34129d5f62f8a8a3e6f0d0e66642e875d8",
+      "bytes": 20166022,
+      "retrieved": "2026-12-14",
+      "pages": 259,
+      "sourceId": "budgets-1921000-fy2025-adopted"
+    }
+  ],
+  "events": [],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Adopted (as the FY 2024-25 Adopted Operating Budget restates it)",
+      "role": "prior_year_restated",
+      "columnLabel": "2023-24 ADOPTED",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "dsm-operating-funds",
+          "basis": "All operating funds: the General Fund, special revenue, debt service, enterprise and internal service funds, the reserved General Fund, special assessment and expendable trust funds, as the Budget Summary's ALL OPERATING FUNDS - EXPENDITURE BUDGET and the Expenditures by Department and Activity's Total Departmental Expenditures print them. The Capital Projects funds (the Capital Improvement Program, budgeted separately) are not included. Transfers between funds (road use tax, debt service and TIF transfers in the Finance Department's budget) and internal service charges (health insurance, fleet) count in both the paying and the receiving fund",
+          "value": {
+            "amount": 813985324,
+            "receipt": {
+              "doc": "fy2025-adopted",
+              "page": 11,
+              "pageLabel": "printed page 9",
+              "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+              "row": null,
+              "column": "2023-24 ADOPTED"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "dsm-general-fund",
+          "basis": "General Fund expenditures by department, as the Budget Summary's GENERAL FUND table prints them; the Finance Department's General Fund budget holds citywide items (transfers, tort liability and payments to other agencies). The reserved General Fund is not included",
+          "value": {
+            "amount": 221509575,
+            "receipt": {
+              "doc": "fy2025-adopted",
+              "page": 11,
+              "pageLabel": "printed page 9",
+              "table": "Budget Summary: GENERAL FUND",
+              "row": null,
+              "column": "2023-24 ADOPTED"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "fy2024-adopted-all-funds-by-fund-type",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "dsm-operating-funds",
+          "precision": 1,
+          "title": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+          "total": {
+            "amount": 813985324,
+            "receipt": {
+              "doc": "fy2025-adopted",
+              "page": 11,
+              "pageLabel": "printed page 9",
+              "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+              "row": null,
+              "column": "2023-24 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "special-revenue",
+              "name": "Special Revenue",
+              "original": "Special Revenue",
+              "amount": 217347650,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Special Revenue",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "general",
+              "name": "General",
+              "original": "General",
+              "amount": 221509575,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "General",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "debt-service",
+              "name": "Debt Service",
+              "original": "Debt Service",
+              "amount": 178320753,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Debt Service",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "enterprise",
+              "name": "Enterprise",
+              "original": "Enterprise",
+              "amount": 140752320,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Enterprise",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "internal-service",
+              "name": "Internal Service",
+              "original": "Internal Service",
+              "amount": 55815526,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Internal Service",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "reserved-general-fund",
+              "name": "Reserved General Fund",
+              "original": "Reserved General Fund",
+              "amount": 214000,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Reserved General Fund",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "special-assessment",
+              "name": "Special Assessment",
+              "original": "Special Assessment",
+              "amount": 25000,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Special Assessment",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "expendable-trust",
+              "name": "Expendable Trust",
+              "original": "Expendable Trust",
+              "amount": 500,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET",
+                "row": "Expendable Trust",
+                "column": "2023-24 ADOPTED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2024-adopted-general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "dsm-general-fund",
+          "precision": 1,
+          "title": "Budget Summary: GENERAL FUND",
+          "total": {
+            "amount": 221509575,
+            "receipt": {
+              "doc": "fy2025-adopted",
+              "page": 11,
+              "pageLabel": "printed page 9",
+              "table": "Budget Summary: GENERAL FUND",
+              "row": null,
+              "column": "2023-24 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "police",
+              "name": "Police",
+              "original": "Police",
+              "amount": 78146930,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Police",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "fire",
+              "name": "Fire",
+              "original": "Fire",
+              "amount": 50582532,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Fire",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "parks-and-recreation",
+              "name": "Parks and Recreation",
+              "original": "Parks and Recreation",
+              "amount": 16427967,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Parks and Recreation",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Finance",
+              "original": "Finance",
+              "amount": 19995443,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Finance",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "City Manager",
+              "amount": 10677851,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "City Manager",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Library",
+              "amount": 10080003,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Library",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "information-technology",
+              "name": "Information Technology",
+              "original": "Information Technology",
+              "amount": 9857223,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Information Technology",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "development-services",
+              "name": "Development Services",
+              "original": "Development Services",
+              "amount": 7539949,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Development Services",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "engineering",
+              "name": "Engineering",
+              "original": "Engineering",
+              "amount": 5150349,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Engineering",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "legal",
+              "name": "Legal",
+              "original": "Legal",
+              "amount": 3729650,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Legal",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "neighborhood-services",
+              "name": "Neighborhood Services",
+              "original": "Neighborhood Services",
+              "amount": 4187078,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Neighborhood Services",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 2393192,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Human Resources",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "City Clerk",
+              "amount": 1017732,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "City Clerk",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "civil-and-human-rights",
+              "name": "Civil and Human Rights",
+              "original": "Civil and Human Rights",
+              "amount": 848431,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Civil and Human Rights",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Mayor and Council",
+              "amount": 497591,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Mayor and Council",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "public-works",
+              "name": "Public Works",
+              "original": "Public Works",
+              "amount": 377654,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 11,
+                "pageLabel": "printed page 9",
+                "table": "Budget Summary: GENERAL FUND",
+                "row": "Public Works",
+                "column": "2023-24 ADOPTED"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fy2024-adopted-all-funds-by-department",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "department",
+          "basisKey": "dsm-operating-funds",
+          "precision": 1,
+          "title": "Expenditures by Department and Activity",
+          "total": {
+            "amount": 813985324,
+            "receipt": {
+              "doc": "fy2025-adopted",
+              "page": 19,
+              "pageLabel": "printed page 17",
+              "table": "Expenditures by Department and Activity",
+              "row": "Total Departmental Expenditures",
+              "column": "2023-24 ADOPTED"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-clerk",
+              "name": "City Clerk",
+              "original": "Subtotal City Clerk",
+              "amount": 1017732,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 15,
+                "pageLabel": "printed page 13",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal City Clerk",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "city-manager",
+              "name": "City Manager",
+              "original": "Subtotal City Manager",
+              "amount": 10679351,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 15,
+                "pageLabel": "printed page 13",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal City Manager",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "civil-and-human-rights",
+              "name": "Civil and Human Rights",
+              "original": "Subtotal Civil and Human Rights",
+              "amount": 848431,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 15,
+                "pageLabel": "printed page 13",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Civil and Human Rights",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "development-services-department",
+              "name": "Development Services Department",
+              "original": "Subtotal Development Services Department",
+              "amount": 32294396,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 15,
+                "pageLabel": "printed page 13",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Development Services Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "engineering-department",
+              "name": "Engineering Department",
+              "original": "Subtotal Engineering Department",
+              "amount": 24595620,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 15,
+                "pageLabel": "printed page 13",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Engineering Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "finance-department",
+              "name": "Finance Department",
+              "original": "Subtotal Finance Department",
+              "amount": 343397857,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Finance Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "fire-department",
+              "name": "Fire Department",
+              "original": "Subtotal Fire Department",
+              "amount": 50582532,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Fire Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "housing-services-department",
+              "name": "Housing Services Department",
+              "original": "Subtotal Housing Services Department",
+              "amount": 24255546,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Housing Services Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "human-resources-department",
+              "name": "Human Resources Department",
+              "original": "Subtotal Human Resources Department",
+              "amount": 60477589,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Human Resources Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "information-technology-department",
+              "name": "Information Technology Department",
+              "original": "Subtotal Information Technology Department",
+              "amount": 10286723,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Information Technology Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "legal-department",
+              "name": "Legal Department",
+              "original": "Subtotal Legal Department",
+              "amount": 3729650,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 17,
+                "pageLabel": "printed page 15",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Legal Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "library",
+              "name": "Library",
+              "original": "Subtotal Library",
+              "amount": 10542555,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 18,
+                "pageLabel": "printed page 16",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Library",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "mayor-and-council",
+              "name": "Mayor and Council",
+              "original": "Subtotal Mayor and Council",
+              "amount": 497591,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 18,
+                "pageLabel": "printed page 16",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Mayor and Council",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "neighborhood-services-department",
+              "name": "Neighborhood Services Department",
+              "original": "Subtotal Neighborhood Services Department",
+              "amount": 16891199,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 18,
+                "pageLabel": "printed page 16",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Neighborhood Services Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "parks-and-recreation-department",
+              "name": "Parks and Recreation Department",
+              "original": "Subtotal Parks and Recreation Department",
+              "amount": 17087952,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 18,
+                "pageLabel": "printed page 16",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Parks and Recreation Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "police-department",
+              "name": "Police Department",
+              "original": "Subtotal Police Department",
+              "amount": 81425460,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 19,
+                "pageLabel": "printed page 17",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Police Department",
+                "column": "2023-24 ADOPTED"
+              }
+            },
+            {
+              "key": "public-works-department",
+              "name": "Public Works Department",
+              "original": "Subtotal Public Works Department",
+              "amount": 125375140,
+              "receipt": {
+                "doc": "fy2025-adopted",
+                "page": 19,
+                "pageLabel": "printed page 17",
+                "table": "Expenditures by Department and Activity",
+                "row": "Subtotal Public Works Department",
+                "column": "2023-24 ADOPTED"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The FY 2023-24 Adopted Operating Budget heads the budget year's column \"2023-24 RECOMM.\" in every financial table, the City Manager's recommendation, and the next adopted book prints a different \"2023-24 ADOPTED\" budget (ALL OPERATING FUNDS $783,719,066 under RECOMM., $813,985,324 restated as ADOPTED; Debt Service $147,920,753 against $178,320,753). That column is therefore not recorded as the adopted budget, and, the book's edition being adopted, not as the proposal either. The adopted figures are read from the \"2023-24 ADOPTED\" column of the FY 2024-25 Adopted Operating Budget, which restates the year's adopted budget; departments may be restated for later reorganizations (for example, activities moved between the City Manager's Office and Development Services)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-fy2024-adopted-all-funds-by-fund-type",
+      "description": "fy2024-adopted: the 8 lines of \"Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET\" add up to its stated total of 813,985,324 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-fy2024-adopted-all-funds-by-fund-type",
+      "description": "fy2024-adopted: the total of \"Budget Summary: ALL OPERATING FUNDS - EXPENDITURE BUDGET\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the 16 lines of \"Budget Summary: GENERAL FUND\" add up to its stated total of 221,509,575 (within the book's rounding, 8.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the total of \"Budget Summary: GENERAL FUND\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-fy2024-adopted-all-funds-by-department",
+      "description": "fy2024-adopted: the 17 lines of \"Expenditures by Department and Activity\" add up to its stated total of 813,985,324 (within the book's rounding, 9)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-fy2024-adopted-all-funds-by-department",
+      "description": "fy2024-adopted: the total of \"Expenditures by Department and Activity\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true
+    }
+  ],
+  "notes": ["No dated step of the FY 2023-24 budget is printed in the documents read."]
+}
