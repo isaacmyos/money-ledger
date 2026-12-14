@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3918000",
+  "placeName": "Columbus",
+  "cycle": "fy2024",
+  "cycleLabel": "Fiscal year 2024 (January 1 to December 31, 2024)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2024-adopted",
+      "title": "City of Columbus 2024 Adopted Budget",
+      "publisher": "City of Columbus, Ohio (Department of Finance and Management)",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/1/finance/archive/adopted-budgets/fy24-2024-adopted-budget.pdf",
+      "format": "pdf",
+      "sha256": "c3f74a97102bdadcf88d5009f67a0a428c4674fdfa1bb159cae82beabc452bd1",
+      "bytes": 366869,
+      "retrieved": "2026-12-14",
+      "pages": 7,
+      "sourceId": "budgets-3918000-fy2024-adopted"
+    }
+  ],
+  "events": [
+    {
+      "kind": "adopted",
+      "date": "2024-03-04",
+      "label": "City Council adopts the 2024 General Fund budget as amended (Ordinance 3011-2023)",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2024-adopted",
+        "page": 2,
+        "pageLabel": "page 2",
+        "table": "City of Columbus 2024 Adopted Budget (narrative)",
+        "row": null,
+        "column": null,
+        "quote": "was adopted by City Council on March 4, 2024 (ordinance 3011-2023)"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2024-adopted",
+      "fiscalYear": 2024,
+      "stage": "adopted",
+      "stageLabel": "Adopted Budget (the Mayor's proposal as amended and adopted by City Council)",
+      "role": "budget_year",
+      "columnLabel": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds",
+          "basis": "The operating funds the budget appropriates, as the All Funds Summary prints them: the General Fund, special revenue funds (street construction, development services, health, recreation and parks and others), internal service funds (technology, fleet, print and mail, construction inspection, employee benefits) and enterprise funds (water, sewer, storm water, electricity, mobility). Grant funds and the capital improvements budget (appropriated separately) are not included. Transfers between funds (the General Fund's subsidies to the Health and Recreation and Parks special revenue funds) and internal service charges count in both the paying and the receiving fund",
+          "value": {
+            "amount": 2435009221,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 4,
+              "pageLabel": "page 4",
+              "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund",
+          "basis": "The General Fund (General Operating Fund) appropriation, including its transfers out: the subsidies to the Health and Recreation and Parks special revenue funds appear under those departments, and the Finance City-wide account holds transfers to other funds and reserves",
+          "value": {
+            "amount": 1211579657,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 6,
+              "pageLabel": "page 6",
+              "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+              "row": "Total General Operating Fund",
+              "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted full-time positions paid by the General Fund (the General Fund Personnel Summary counts full-time positions only; part-time positions are not counted)",
+          "value": {
+            "amount": 5943,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 7,
+              "pageLabel": "page 7",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted positions in every operating fund, as the All Funds Personnel Summary (FTE's) totals them; its General Fund line equals the General Fund Personnel Summary's full-time count",
+          "value": {
+            "amount": 9274,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 5,
+              "pageLabel": "page 5",
+              "table": "ALL FUNDS PERSONNEL SUMMARY (FTE'S) (CONT.)",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds",
+          "precision": 1,
+          "title": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+          "total": {
+            "amount": 2435009221,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 4,
+              "pageLabel": "page 4",
+              "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+              "row": "Grand Total All Funds",
+              "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 1211579657,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "GENERAL FUND",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer Fund",
+              "amount": 1412269,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Municipal Court Computer Fund: Total Court Computer",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 84688749,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Street Construction, Main. & Repair: Total SCMR",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 32523181,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Development Services Fund: Total Development Services",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 5423630,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Private Inspection Fund: Total Private Inspection",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue",
+              "original": "Health Special Revenue",
+              "amount": 44303336,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Health Special Revenue: Department of Public Health",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension",
+              "original": "Rec. and Parks Oper. & Extension",
+              "amount": 75029777,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Rec. and Parks Oper. & Extension: Department of Recreation & Parks",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund",
+              "original": "Broad Street Operations Fund",
+              "amount": 1518730,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Broad Street Operations Fund: Division of Facilities Management",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1566228,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "E-911 Fund: Support Services",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 3235000,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 3,
+                "pageLabel": "page 3",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Emergency Human Services Fund: Development Administration",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mailroom Services Fund",
+              "amount": 2168515,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Print and Mailroom Services Fund: Financial Management",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1324522,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Land Acquisition: Real Estate",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "technology-services",
+              "name": "Technology Services",
+              "original": "Technology Services",
+              "amount": 57015917,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Technology Services: Total Technology Services",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 46641381,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Fleet Management Services: Total Fleet Management Services",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 13450800,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Construction Inspection Fund: Total Construction Inspection Fund",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 7701250,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Employee Benefits: Total Employee Benefits",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "various-enterprise-funds",
+              "name": "Various Enterprise Funds",
+              "original": "Various Enterprise Funds",
+              "amount": 45320118,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Various Enterprise Funds: Public Utilities Director's Office",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 245648066,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Water System Enterprise: Division of Water",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 372497269,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Sewerage System Enterprise: Division of Sewers and Drains",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 46146543,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Storm System Enterprise: Division of Sewers and Drains",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 109919877,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Electricity Enterprise: Division of Electricity",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            },
+            {
+              "key": "mobility-enterprise",
+              "name": "Mobility Enterprise",
+              "original": "Mobility Enterprise",
+              "amount": 25894406,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 4,
+                "pageLabel": "page 4",
+                "table": "2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE",
+                "row": "Mobility Enterprise: Total Mobility Enterprise",
+                "column": "City of Columbus 2024 Adopted Budget: AMENDED TOTAL"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-general-fund",
+          "precision": 1,
+          "title": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+          "total": {
+            "amount": 1211579657,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 6,
+              "pageLabel": "page 6",
+              "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+              "row": "Total General Operating Fund",
+              "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 7081941,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "City Council",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 20586755,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "City Auditor: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 1904640,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "City Treasurer",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 17158113,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "City Attorney: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 27666596,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Municipal Court Judges",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 17830605,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Municipal Court Clerk",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 6712802,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Civil Service",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 753682952,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Public Safety: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 27222652,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Office of the Mayor: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 2376972,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Inspector General",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "building-and-zoning-services",
+              "name": "Building and Zoning Services",
+              "original": "Building and Zoning Services",
+              "amount": 8215738,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Building and Zoning Services: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 34474448,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Development: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 34740933,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Finance and Management: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "finance-city-wide",
+              "name": "Finance City-wide",
+              "original": "Finance City-wide",
+              "amount": 49400332,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Finance City-wide",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "citywide-technology",
+              "name": "Citywide Technology",
+              "original": "Finance Technology (pays gf agency bills)",
+              "amount": 27750280,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Finance Technology (pays gf agency bills)",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 3658238,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Human Resources",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 13470428,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Neighborhoods",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 33617527,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Health",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 56325377,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Recreation and Parks",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 67702328,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 6,
+                "pageLabel": "page 6",
+                "table": "GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE",
+                "row": "Public Service: Total",
+                "column": "City of Columbus 2024 Adopted Budget: Amended Totals"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-full-time-positions",
+          "precision": 0.01,
+          "title": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+          "total": {
+            "amount": 5943,
+            "receipt": {
+              "doc": "fy2024-adopted",
+              "page": 7,
+              "pageLabel": "page 7",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 54,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Council",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 120,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Auditor: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 8,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Treasurer",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 135,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Attorney: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 238,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Judges",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 186,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Clerk",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 41,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Civil Service",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 4394,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Safety: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 64,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Office of the Mayor: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 18,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Inspector General",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "building-and-zoning-services",
+              "name": "Building and Zoning Services",
+              "original": "Building and Zoning Services",
+              "amount": 69,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Building and Zoning Services: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 114,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Development: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 173,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Finance and Management: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Human Resources",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 67,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Neighborhoods",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 247,
+              "receipt": {
+                "doc": "fy2024-adopted",
+                "page": 7,
+                "pageLabel": "page 7",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Service: Total",
+                "column": "City of Columbus 2024 Adopted Budget: 2024 Amended"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Read from the Department of Finance and Management's \"City of Columbus 2024 Adopted Budget\" summary, which prints each appropriation twice, as proposed and as amended by City Council; only the amended columns are read. Its narrative says the amended General Fund budget of $1,211,579,657 \"was adopted by City Council\", and the place file requires that figure to equal the table's amended General Fund total.",
+        "The column headers say \"Amended\", which the shared stage words read as a later amendment; here it is Council's amendment of the proposal at adoption, and the stage comes from the edition (\"Adopted Budget\") through the place's alias, which awaits the budgets lead's review (docs/budgets-requests.md).",
+        "No revenue is recorded: the summary prints no revenue table (its narrative gives only the City Auditor's estimate of available resources)."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2024-adopted-all-funds-by-fund",
+      "description": "fy2024-adopted: the 22 lines of \"2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE\" add up to its stated total of 2,435,009,221 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-all-funds-by-fund",
+      "description": "fy2024-adopted: the total of \"2024 PROPOSED APPROPRIATIONS - ALL FUNDS SUMMARY BY OBJECT OF EXPENSE\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the 20 lines of \"GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE\" add up to its stated total of 1,211,579,657 (within the book's rounding, 10.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-by-department",
+      "description": "fy2024-adopted: the total of \"GENERAL FUND 2024 AMENDED BUDGET SUMMARY BY AREA OF EXPENSE\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2024-adopted-general-fund-positions-by-department",
+      "description": "fy2024-adopted: the 16 lines of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" add up to its stated total of 5,943 (within the book's rounding, 0.09)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2024-adopted-general-fund-positions-by-department",
+      "description": "fy2024-adopted: the total of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-spending",
+      "description": "fy2024-adopted: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2024-adopted-positions",
+      "description": "fy2024-adopted: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2024-adopted",
+      "description": "fy2024-adopted: every figure comes from a column or book labeled adopted",
+      "passed": true
+    },
+    {
+      "id": "units-fy2024-adopted",
+      "description": "fy2024-adopted: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "23a9a47b3b6a0dda2284adc43fa68a9f5d3c0ab2e1912a5542f2a2eac0f16a6e"
+    }
+  ],
+  "notes": [
+    "Adopted only: the Mayor's 2024 proposal is not read. Its complete-book link (v/7/finance/archive/budget-proposals/fy2024-city-of-columbus-proposed-operating-budget.pdf) and the 2024 Operating Budget page's General Fund and All Funds section files (2024-budget-pdfs/006-2024.pdf and 007-2024.pdf) answered 404 on 2026-12-14. The Adopted Budget summary's proposed (\"TOTAL\") columns are not used as the proposal."
+  ]
+}

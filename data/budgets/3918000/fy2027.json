@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3918000",
+  "placeName": "Columbus",
+  "cycle": "fy2027",
+  "cycleLabel": "Fiscal year 2027 (January 1 to December 31, 2027)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2027-proposed",
+      "title": "City of Columbus, Ohio, 2027 Proposed Operating Budget (the Mayor's budget proposal)",
+      "publisher": "City of Columbus, Ohio (Department of Finance and Management)",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/2/finance/budget/2027/fy2027-proposed-operating-budget.pdf",
+      "format": "pdf",
+      "sha256": "dd66b6fa952fa6c47bdb07ed244fa00ae2c70fd936d6fc3ed5a0f54d242fb70c",
+      "bytes": 45983091,
+      "retrieved": "2026-12-14",
+      "pages": 422,
+      "sourceId": "budgets-3918000-fy2027-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2026-11-12",
+      "label": "Mayor presents the 2027 proposed operating budget to City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2027-proposed",
+        "page": 5,
+        "pageLabel": "title page",
+        "table": "CITY OF COLUMBUS PROPOSED 2027 BUDGET (title page)",
+        "row": null,
+        "column": null,
+        "quote": "Presented to Columbus City Council November 12, 2026"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2027-proposed",
+      "fiscalYear": 2027,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "2027 Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds",
+          "basis": "The operating funds the budget appropriates, as the All Funds Summary prints them: the General Fund, special revenue funds (street construction, development services, health, recreation and parks and others), internal service funds (technology, fleet, print and mail, construction inspection, employee benefits) and enterprise funds (water, sewer, storm water, electricity, mobility). Grant funds and the capital improvements budget (appropriated separately) are not included. Transfers between funds (the General Fund's subsidies to the Health and Recreation and Parks special revenue funds) and internal service charges count in both the paying and the receiving fund",
+          "value": {
+            "amount": 2803015982,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 42,
+              "pageLabel": "printed page 42",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund",
+          "basis": "The General Fund (General Operating Fund) appropriation, including its transfers out: the subsidies to the Health and Recreation and Parks special revenue funds appear under those departments, and the Finance City-wide account holds transfers to other funds and reserves",
+          "value": {
+            "amount": 1304750000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 25,
+              "pageLabel": "printed page 25",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted full-time positions paid by the General Fund (the General Fund Personnel Summary counts full-time positions only; part-time positions are not counted)",
+          "value": {
+            "amount": 5507,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted positions in every operating fund, as the All Funds Personnel Summary (FTE's) totals them; its General Fund line equals the General Fund Personnel Summary's full-time count",
+          "value": {
+            "amount": 9001,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 44,
+              "pageLabel": "printed page 44",
+              "table": "ALL FUNDS PERSONNEL SUMMARY (FTE'S) (CONT.)",
+              "row": "Grand Total All Funds",
+              "column": "2027 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "revenue",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund-revenue",
+          "basis": "Budgeted revenue estimate of the General Operating Fund: the City Auditor's official estimate of revenue, by source, on which the Charter requires the Mayor's proposal to be based. Revenue only: transfers in, encumbrance cancellations and the carried-over fund balance are not included. An estimate, not actual collections",
+          "value": {
+            "amount": 1277503857,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 28,
+              "pageLabel": "printed page 28",
+              "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+              "row": "TOTAL ESTIMATED RESOURCES FROM REVENUE",
+              "column": null
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds",
+          "precision": 1,
+          "title": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+          "total": {
+            "amount": 2803015982,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 42,
+              "pageLabel": "printed page 42",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 1304750000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "GENERAL FUND",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer",
+              "amount": 3751383,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Municipal Court Computer: Total Municipal Court Computer",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 93814743,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Street Construction, Main. & Repair: Total SCMR",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 48045895,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Development Services Fund: Total Development Services",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 8874501,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Private Inspection Fund: Total Private Inspection",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue",
+              "original": "Health Special Revenue",
+              "amount": 45334605,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Health Special Revenue: Department of Public Health",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension",
+              "original": "Rec. and Parks Oper. & Extension",
+              "amount": 84190541,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Rec. and Parks Oper. & Extension: Department of Recreation & Parks",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund",
+              "original": "Broad Street Operations Fund",
+              "amount": 1685630,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Broad Street Operations Fund: Division of Facilities Management",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1800000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "E-911 Fund: Support Services",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 3884000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Emergency Human Services Fund: Total Emergency Human Services Fund",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "cannabis-host-community",
+              "name": "Cannabis Host Community",
+              "original": "Cannabis Host Community",
+              "amount": 7298699,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 41,
+                "pageLabel": "printed page 41",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Cannabis Host Community: Housing Stability",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mail Services Fund",
+              "amount": 2384231,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Print and Mail Services Fund: Financial Management",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1531678,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Land Acquisition: Real Estate",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "information-services",
+              "name": "Information Services",
+              "original": "Information Services",
+              "amount": 73827268,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Information Services: Total Technology Services",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 46778339,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Fleet Management Services: Total Fleet Management Services",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 13340293,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Construction Inspection Fund: Total Construction Inspection Fund",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 13899863,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Employee Benefits: Total Employee Benefits",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "various-enterprise-funds",
+              "name": "Various Enterprise Funds",
+              "original": "Various Enterprise Funds",
+              "amount": 72261475,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Various Enterprise Funds: Public Utilities Director's Office",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 346288750,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Water System Enterprise: Division of Water",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 400259551,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Sewerage System Enterprise: Division of Sewers and Drains",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 44690307,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Storm System Enterprise: Division of Sewers and Drains",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 147714327,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Electricity Enterprise: Division of Electricity",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "mobility-enterprise",
+              "name": "Mobility Enterprise",
+              "original": "Mobility Enterprise",
+              "amount": 36609903,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 42,
+                "pageLabel": "printed page 42",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Mobility Enterprise: Total Mobility Enterprise",
+                "column": "2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-general-fund",
+          "precision": 1,
+          "title": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+          "total": {
+            "amount": 1304750000,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 25,
+              "pageLabel": "printed page 25",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 7780735,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Council",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 20291589,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Auditor: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 1969370,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Treasurer",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 19831220,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Attorney: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 31371453,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Judges",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 19219036,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Clerk",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 6515563,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Civil Service",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 892784250,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Safety: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 22254314,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Office of the Mayor: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 2248089,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Inspector General",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 17643750,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Development: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 35533514,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance and Management: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "citywide-technology",
+              "name": "Citywide Technology",
+              "original": "Citywide Technology",
+              "amount": 36396661,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Citywide Technology",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "finance-city-wide",
+              "name": "Finance City-wide",
+              "original": "Finance City-wide",
+              "amount": 32850000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance City-wide",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resounrces",
+              "amount": 4365176,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Human Resounrces: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 8456532,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Neighborhoods",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 31883223,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Health",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 63440541,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Recreation and Parks",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 49914984,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 25,
+                "pageLabel": "printed page 25",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Service: Total",
+                "column": "2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-full-time-positions",
+          "precision": 0.01,
+          "title": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+          "total": {
+            "amount": 5507,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2027 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 54,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Council",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 102,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Auditor: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 7,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Treasurer",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 137,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Attorney: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 250,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Judges",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 172,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Clerk",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 42,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Civil Service",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 4152,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Safety: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 62,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Office of the Mayor: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 16,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Inspector General",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 104,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Development: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 146,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Finance and Management: Total",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 13,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Human Resources",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 63,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Neighborhoods",
+                "column": "2027 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 187,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Service: Total",
+                "column": "2027 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-revenue-by-source",
+          "measure": "revenue",
+          "scope": "general_fund",
+          "dimension": "source",
+          "basisKey": "columbus-general-fund-revenue",
+          "precision": 1,
+          "title": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+          "total": {
+            "amount": 1277503857,
+            "receipt": {
+              "doc": "fy2027-proposed",
+              "page": 28,
+              "pageLabel": "printed page 28",
+              "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+              "row": "TOTAL ESTIMATED RESOURCES FROM REVENUE",
+              "column": null
+            }
+          },
+          "lines": [
+            {
+              "key": "income-taxes",
+              "name": "Income taxes",
+              "original": "Income taxes",
+              "amount": 981425000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Income taxes",
+                "column": null
+              }
+            },
+            {
+              "key": "property-taxes",
+              "name": "Property taxes",
+              "original": "Property taxes",
+              "amount": 93065000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Property taxes",
+                "column": null
+              }
+            },
+            {
+              "key": "investment-earnings",
+              "name": "Investment earnings",
+              "original": "Investment earnings",
+              "amount": 42900000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Investment earnings",
+                "column": null
+              }
+            },
+            {
+              "key": "licenses-and-permits-fees",
+              "name": "Licenses and permits fees",
+              "original": "Licenses and permits fees",
+              "amount": 4450000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Licenses and permits fees",
+                "column": null
+              }
+            },
+            {
+              "key": "shared-revenue",
+              "name": "Shared revenue",
+              "original": "Shared revenue",
+              "amount": 39731000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Shared revenue",
+                "column": null
+              }
+            },
+            {
+              "key": "charges-for-services",
+              "name": "Charges for services",
+              "original": "Charges for services",
+              "amount": 97431000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Charges for services",
+                "column": null
+              }
+            },
+            {
+              "key": "fines-forfeitures-and-penalties",
+              "name": "Fines, forfeitures and penalties",
+              "original": "Fines, forfeitures and penalties",
+              "amount": 10920000,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Fines, forfeitures and penalties",
+                "column": null
+              }
+            },
+            {
+              "key": "miscellaneous-revenue",
+              "name": "Miscellaneous revenue",
+              "original": "Miscellaneous revenue",
+              "amount": 7581857,
+              "receipt": {
+                "doc": "fy2027-proposed",
+                "page": 28,
+                "pageLabel": "printed page 28",
+                "table": "Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)",
+                "row": "Miscellaneous revenue",
+                "column": null
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Revenue is the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), printed in the proposal with no column header; the stage comes from the book. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.",
+        "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2027-proposed-all-funds-by-fund",
+      "description": "fy2027-proposed: the 23 lines of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" add up to its stated total of 2,803,015,982 (within the book's rounding, 12)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-all-funds-by-fund",
+      "description": "fy2027-proposed: the total of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-by-department",
+      "description": "fy2027-proposed: the 19 lines of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" add up to its stated total of 1,304,750,000 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-by-department",
+      "description": "fy2027-proposed: the total of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-positions-by-department",
+      "description": "fy2027-proposed: the 15 lines of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" add up to its stated total of 5,507 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-positions-by-department",
+      "description": "fy2027-proposed: the total of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2027-proposed-general-fund-revenue-by-source",
+      "description": "fy2027-proposed: the 8 lines of \"Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)\" add up to its stated total of 1,277,503,857 (within the book's rounding, 4.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2027-proposed-general-fund-revenue-by-source",
+      "description": "fy2027-proposed: the total of \"Budgeted revenue estimate (City Auditor's Statement of Available Resources for Fiscal Year 2027: ESTIMATED GENERAL OPERATING FUND REVENUE)\" equals the snapshot's revenue general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-spending",
+      "description": "fy2027-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2027-proposed-positions",
+      "description": "fy2027-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2027-proposed",
+      "description": "fy2027-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2027-proposed",
+      "description": "fy2027-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "e76d68cfa4774fc9e5e481e34e1c808e09023ac571d7663b4068cf578cd8306b"
+    }
+  ],
+  "notes": ["Proposal only: City Council adopts the 2027 budget in early 2027."]
+}

@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3918000",
+  "placeName": "Columbus",
+  "cycle": "fy2023",
+  "cycleLabel": "Fiscal year 2023 (January 1 to December 31, 2023)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2023-proposed",
+      "title": "City of Columbus, Ohio, 2023 Proposed Operating Budget (the Mayor's budget proposal)",
+      "publisher": "City of Columbus, Ohio (Department of Finance and Management)",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/1/finance/archive/budget-proposals/city-of-columbus-2023-budget-proposal.pdf",
+      "format": "pdf",
+      "sha256": "633543563e0bae6d1359e77b5b0a5542931f42ec1c831ddd619984121dd70b8f",
+      "bytes": 68500508,
+      "retrieved": "2026-12-14",
+      "pages": 414,
+      "sourceId": "budgets-3918000-fy2023-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2022-11-10",
+      "label": "Mayor presents the 2023 proposed operating budget to City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2023-proposed",
+        "page": 5,
+        "pageLabel": "title page",
+        "table": "CITY OF COLUMBUS PROPOSED 2023 BUDGET (title page)",
+        "row": null,
+        "column": null,
+        "quote": "Presented to Columbus City Council November 10, 2022"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2023-proposed",
+      "fiscalYear": 2023,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "2023 Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds",
+          "basis": "The operating funds the budget appropriates, as the All Funds Summary prints them: the General Fund, special revenue funds (street construction, development services, health, recreation and parks and others), internal service funds (technology, fleet, print and mail, construction inspection, employee benefits) and enterprise funds (water, sewer, storm water, electricity, mobility). Grant funds and the capital improvements budget (appropriated separately) are not included. Transfers between funds (the General Fund's subsidies to the Health and Recreation and Parks special revenue funds) and internal service charges count in both the paying and the receiving fund",
+          "value": {
+            "amount": 2267326630,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 44,
+              "pageLabel": "printed page 44",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2023 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund",
+          "basis": "The General Fund (General Operating Fund) appropriation, including its transfers out: the subsidies to the Health and Recreation and Parks special revenue funds appear under those departments, and the Finance City-wide account holds transfers to other funds and reserves",
+          "value": {
+            "amount": 1144000000,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2023 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted full-time positions paid by the General Fund (the General Fund Personnel Summary counts full-time positions only; part-time positions are not counted)",
+          "value": {
+            "amount": 5797,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2023 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted positions in every operating fund, as the All Funds Personnel Summary (FTE's) totals them; its General Fund line equals the General Fund Personnel Summary's full-time count",
+          "value": {
+            "amount": 8961,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 46,
+              "pageLabel": "printed page 46",
+              "table": "ALL FUNDS PERSONNEL SUMMARY (FTE'S) (CONT.)",
+              "row": "Grand Total All Funds",
+              "column": "2023 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds",
+          "precision": 1,
+          "title": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+          "total": {
+            "amount": 2267326630,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 44,
+              "pageLabel": "printed page 44",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2023 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 1144000000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "GENERAL FUND",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer",
+              "amount": 2192639,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Municipal Court Computer: Total Municipal Court Computer",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 79989389,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Street Construction, Main. & Repair: Total SCMR",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 28416657,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Development Services Fund: Total Development Services",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 5257881,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Private Inspection Fund: Total Private Inspection",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue",
+              "original": "Health Special Revenue",
+              "amount": 42261618,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Health Special Revenue: Department of Public Health",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension",
+              "original": "Rec. and Parks Oper. & Extension",
+              "amount": 65215636,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Rec. and Parks Oper. & Extension: Department of Recreation & Parks",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund",
+              "original": "Broad Street Operations Fund",
+              "amount": 1646849,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Broad Street Operations Fund: Division of Facilities Management",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1566228,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "E-911 Fund: Total E-911",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 2919000,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 43,
+                "pageLabel": "printed page 43",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Emergency Human Services Fund: Development Administration",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mail Services Fund",
+              "amount": 2123205,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Print and Mail Services Fund: Financial Management",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1290975,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Land Acquisition: Real Estate",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "technology-services",
+              "name": "Technology Services",
+              "original": "Technology Services",
+              "amount": 52999453,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Technology Services: Total Technology Services",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 45443885,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Fleet Management Services: Total Fleet Management Services",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 12916579,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Construction Inspection Fund: Total Construction Inspection Fund",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 6723081,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Employee Benefits: Total Employee Benefits",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "various-enterprise-funds",
+              "name": "Various Enterprise Funds",
+              "original": "Various Enterprise Funds",
+              "amount": 37871500,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Various Enterprise Funds: Public Utilities Director's Office",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 230237114,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Water System Enterprise: Division of Water",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 332787603,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Sewerage System Enterprise: Division of Sewers and Drains",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 43259390,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Storm System Enterprise: Division of Sewers and Drains",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 106920022,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Electricity Enterprise: Division of Electricity",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "mobility-enterprise",
+              "name": "Mobility Enterprise",
+              "original": "Mobility Enterprise",
+              "amount": 21287926,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 44,
+                "pageLabel": "printed page 44",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Mobility Enterprise: Total Mobility Enterprise",
+                "column": "2023 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-general-fund",
+          "precision": 1,
+          "title": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+          "total": {
+            "amount": 1144000000,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2023 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 6076086,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Council",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 15945916,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Auditor: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 1574731,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Treasurer",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 16581478,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Attorney: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 26258601,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Judges",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 15310157,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Clerk",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 5793667,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Civil Service",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 707271574,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Safety: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 25652536,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Office of the Mayor: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 1945050,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Inspector General",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "building-and-zoning-services",
+              "name": "Building and Zoning Services",
+              "original": "Building and Zoning Services",
+              "amount": 8042525,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Building and Zoning Services: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 29898937,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Development: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 31573303,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance and Management: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "citywide-technology",
+              "name": "Citywide Technology",
+              "original": "Citywide Technology",
+              "amount": 26870460,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Citywide Technology",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "finance-city-wide",
+              "name": "Finance City-wide",
+              "original": "Finance City-wide",
+              "amount": 60276963,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance City-wide",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 3406307,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Human Resources",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 10039511,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Neighborhoods",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 32742198,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Health",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 50449636,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Recreation and Parks",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 68290364,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Service: Total",
+                "column": "2023 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-full-time-positions",
+          "precision": 0.01,
+          "title": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+          "total": {
+            "amount": 5797,
+            "receipt": {
+              "doc": "fy2023-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2023 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 46,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Council",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 121,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Auditor: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Treasurer",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 131,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Attorney: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 232,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Judges",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 172,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Clerk",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 40,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Civil Service",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 4331,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Safety: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 56,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Office of the Mayor: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "inspector-general",
+              "name": "Inspector General",
+              "original": "Inspector General",
+              "amount": 7,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Inspector General",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "building-and-zoning-services",
+              "name": "Building and Zoning Services",
+              "original": "Building and Zoning Services",
+              "amount": 68,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Building and Zoning Services: Total",
+                "column": "2023 Proposed",
+                "derived": {
+                  "method": "proposed figure: the sum of the department's division rows, because the book's total row misprints it",
+                  "inputs": [
+                    {
+                      "doc": "fy2023-proposed",
+                      "page": 27,
+                      "pageLabel": "printed page 27",
+                      "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                      "row": "Building and Zoning Services: Building & Zoning",
+                      "column": "2023 Proposed"
+                    },
+                    {
+                      "doc": "fy2023-proposed",
+                      "page": 27,
+                      "pageLabel": "printed page 27",
+                      "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                      "row": "Building and Zoning Services: Code Enforcement",
+                      "column": "2023 Proposed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 93,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Development: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 166,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Finance and Management: Total",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 14,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Human Resources",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 65,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Neighborhoods",
+                "column": "2023 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 246,
+              "receipt": {
+                "doc": "fy2023-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Service: Total",
+                "column": "2023 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME, 2023 Proposed: the book's Building and Zoning Services \"Total\" row prints 69, but its division rows add up to 68, which is what the table's own grand total adds; the line is the sum of the division rows (a derived figure citing each).",
+        "No revenue is recorded: the City Auditor's Statement of Available Resources (PDF page 29) heads its only column \"Original Estimate\", which the shared stage check refuses without an approved alias (requested in docs/budgets-requests.md).",
+        "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2023-proposed-all-funds-by-fund",
+      "description": "fy2023-proposed: the 22 lines of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" add up to its stated total of 2,267,326,630 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-all-funds-by-fund",
+      "description": "fy2023-proposed: the total of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-fund-by-department",
+      "description": "fy2023-proposed: the 20 lines of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" add up to its stated total of 1,144,000,000 (within the book's rounding, 10.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-fund-by-department",
+      "description": "fy2023-proposed: the total of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2023-proposed-general-fund-positions-by-department",
+      "description": "fy2023-proposed: the 16 lines of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" add up to its stated total of 5,797 (within the book's rounding, 0.09)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2023-proposed-general-fund-positions-by-department",
+      "description": "fy2023-proposed: the total of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-spending",
+      "description": "fy2023-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2023-proposed-positions",
+      "description": "fy2023-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2023-proposed",
+      "description": "fy2023-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2023-proposed",
+      "description": "fy2023-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "d15145dbee812a2badf23ddeeb1613d4e33a94d1f28430e2c3722d460a02ccc1"
+    }
+  ],
+  "notes": [
+    "Proposal only: no 2023 Adopted Budget summary is posted on columbus.gov, and the 2024 proposal (which would restate it) is not available (see the 2024 cycle). Council's ordinances are on columbus.legistar.com (Akamai 403)."
+  ]
+}

@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "placeId": "3918000",
+  "placeName": "Columbus",
+  "cycle": "fy2021",
+  "cycleLabel": "Fiscal year 2021 (January 1 to December 31, 2021)",
+  "fiscalYearStartMonth": 1,
+  "cadence": "annual",
+  "documents": [
+    {
+      "id": "fy2021-proposed",
+      "title": "City of Columbus, Ohio, 2021 Proposed Operating Budget (the Mayor's budget proposal)",
+      "publisher": "City of Columbus, Ohio (Department of Finance and Management)",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/1/finance/archive/budget-proposals/city-of-columbus-2021-proposed-budget.pdf",
+      "format": "pdf",
+      "sha256": "841a2c205e2d8dd0fcb2293ed77a664d529e8f48ed6fee0d2ff978d4144f676c",
+      "bytes": 80843655,
+      "retrieved": "2026-12-14",
+      "pages": 426,
+      "sourceId": "budgets-3918000-fy2021-proposed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "proposed_filed",
+      "date": "2020-11-12",
+      "label": "Mayor presents the 2021 proposed operating budget to City Council",
+      "status": "held",
+      "receipt": {
+        "doc": "fy2021-proposed",
+        "page": 5,
+        "pageLabel": "title page",
+        "table": "CITY OF COLUMBUS PROPOSED 2021 BUDGET (title page)",
+        "row": null,
+        "column": null,
+        "quote": "Presented to Columbus City Council November 12, 2020"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "fy2021-proposed",
+      "fiscalYear": 2021,
+      "stage": "proposed",
+      "stageLabel": "Mayor's Proposed Operating Budget",
+      "role": "budget_year",
+      "columnLabel": "2021 Proposed",
+      "totals": [
+        {
+          "measure": "spending",
+          "scope": "all_funds",
+          "basisKey": "columbus-operating-funds",
+          "basis": "The operating funds the budget appropriates, as the All Funds Summary prints them: the General Fund, special revenue funds (street construction, development services, health, recreation and parks and others), internal service funds (technology, fleet, print and mail, construction inspection, employee benefits) and enterprise funds (water, sewer, storm water, electricity, mobility). Grant funds and the capital improvements budget (appropriated separately) are not included. Transfers between funds (the General Fund's subsidies to the Health and Recreation and Parks special revenue funds) and internal service charges count in both the paying and the receiving fund",
+          "value": {
+            "amount": 1978776338,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2021 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "spending",
+          "scope": "general_fund",
+          "basisKey": "columbus-general-fund",
+          "basis": "The General Fund (General Operating Fund) appropriation, including its transfers out: the subsidies to the Health and Recreation and Parks special revenue funds appear under those departments, and the Finance City-wide account holds transfers to other funds and reserves",
+          "value": {
+            "amount": 964000000,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2021 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "general_fund",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted full-time positions paid by the General Fund (the General Fund Personnel Summary counts full-time positions only; part-time positions are not counted)",
+          "value": {
+            "amount": 5476,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2021 Proposed"
+            }
+          }
+        },
+        {
+          "measure": "positions",
+          "scope": "all_funds",
+          "basisKey": "columbus-full-time-positions",
+          "basis": "Budgeted positions in every operating fund, as the All Funds Personnel Summary (FTE's) totals them; its General Fund line equals the General Fund Personnel Summary's full-time count",
+          "value": {
+            "amount": 8554,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 42,
+              "pageLabel": "printed page 42",
+              "table": "ALL FUNDS PERSONNEL SUMMARY (FTE'S) (CONT.)",
+              "row": "Grand Total All Funds",
+              "column": "2021 Proposed"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "all-funds-by-fund",
+          "measure": "spending",
+          "scope": "all_funds",
+          "dimension": "fund",
+          "basisKey": "columbus-operating-funds",
+          "precision": 1,
+          "title": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+          "total": {
+            "amount": 1978776338,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 40,
+              "pageLabel": "printed page 40",
+              "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+              "row": "Grand Total All Funds",
+              "column": "2021 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "general-fund",
+              "name": "General Fund",
+              "original": "GENERAL FUND",
+              "amount": 964000000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "GENERAL FUND",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-computer",
+              "name": "Municipal Court Computer",
+              "original": "Municipal Court Computer",
+              "amount": 2210118,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Municipal Court Computer: Total Municipal Court Computer",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "street-construction-main-and-repair",
+              "name": "Street Construction, Main. and Repair",
+              "original": "Street Construction, Main. & Repair",
+              "amount": 78053795,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Street Construction, Main. & Repair: Total SCMR",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "development-services-fund",
+              "name": "Development Services Fund",
+              "original": "Development Services Fund",
+              "amount": 23008744,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Development Services Fund: Building & Zoning",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "private-inspection-fund",
+              "name": "Private Inspection Fund",
+              "original": "Private Inspection Fund",
+              "amount": 5270307,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Private Inspection Fund: Total Private Inspection",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "health-special-revenue",
+              "name": "Health Special Revenue",
+              "original": "Health Special Revenue",
+              "amount": 41729513,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Health Special Revenue: Department of Public Health",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "rec-and-parks-oper-and-extension",
+              "name": "Rec. and Parks Oper. and Extension",
+              "original": "Rec. and Parks Oper. & Extension",
+              "amount": 53456642,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Rec. and Parks Oper. & Extension: Department of Recreation & Parks",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "broad-street-operations-fund",
+              "name": "Broad Street Operations Fund",
+              "original": "Broad Street Operations Fund",
+              "amount": 1571033,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Broad Street Operations Fund: Division of Facilities Management",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "e-911-fund",
+              "name": "E-911 Fund",
+              "original": "E-911 Fund",
+              "amount": 1566227,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "E-911 Fund: Total E-911",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "emergency-human-services-fund",
+              "name": "Emergency Human Services Fund",
+              "original": "Emergency Human Services Fund",
+              "amount": 1362000,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Emergency Human Services Fund: Development Administration",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "parking-meter-program-fund",
+              "name": "Parking Meter Program Fund",
+              "original": "Parking Meter Program Fund",
+              "amount": 6163272,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 39,
+                "pageLabel": "printed page 39",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Parking Meter Program Fund: Total Parking Meter Program",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "print-and-mail-services-fund",
+              "name": "Print and Mail Services Fund",
+              "original": "Print and Mail Services Fund",
+              "amount": 1923245,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Print and Mail Services Fund: Financial Management",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "land-acquisition",
+              "name": "Land Acquisition",
+              "original": "Land Acquisition",
+              "amount": 1190281,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Land Acquisition: Real Estate",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "technology-services",
+              "name": "Technology Services",
+              "original": "Technology Services",
+              "amount": 52694299,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Technology Services: Total Technology Services",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "fleet-management-services",
+              "name": "Fleet Management Services",
+              "original": "Fleet Management Services",
+              "amount": 39165438,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Fleet Management Services: Total Fleet Management Services",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "construction-inspection-fund",
+              "name": "Construction Inspection Fund",
+              "original": "Construction Inspection Fund",
+              "amount": 12891642,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Construction Inspection Fund: Total Construction Inspection Fund",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "employee-benefits",
+              "name": "Employee Benefits",
+              "original": "Employee Benefits",
+              "amount": 5989579,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Employee Benefits: Total Employee Benefits",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "various-enterprise-funds",
+              "name": "Various Enterprise Funds",
+              "original": "Various Enterprise Funds",
+              "amount": 34422738,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Various Enterprise Funds: Public Utilities Director's Office",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "water-system-enterprise",
+              "name": "Water System Enterprise",
+              "original": "Water System Enterprise",
+              "amount": 211099657,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Water System Enterprise: Division of Water",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "sewerage-system-enterprise",
+              "name": "Sewerage System Enterprise",
+              "original": "Sewerage System Enterprise",
+              "amount": 305282076,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Sewerage System Enterprise: Division of Sewers and Drains",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "storm-system-enterprise",
+              "name": "Storm System Enterprise",
+              "original": "Storm System Enterprise",
+              "amount": 41651718,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Storm System Enterprise: Division of Sewers and Drains",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "electricity-enterprise",
+              "name": "Electricity Enterprise",
+              "original": "Electricity Enterprise",
+              "amount": 94074014,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 40,
+                "pageLabel": "printed page 40",
+                "table": "EXPENDITURE AND BUDGET SUMMARY ALL FUNDS",
+                "row": "Electricity Enterprise: Division of Electricity",
+                "column": "2021 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-by-department",
+          "measure": "spending",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-general-fund",
+          "precision": 1,
+          "title": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+          "total": {
+            "amount": 964000000,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 26,
+              "pageLabel": "printed page 26",
+              "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+              "row": "Total General Operating Fund",
+              "column": "2021 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 4983081,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Council",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 14604414,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Auditor: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 1459566,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Treasurer",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 13607962,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "City Attorney: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 20429897,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Judges",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 12467435,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Municipal Court Clerk",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 4557037,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Civil Service",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 635458521,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Safety: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 6655372,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Office of the Mayor: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 6594143,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Education",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 31348379,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Development: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 27773044,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance and Management: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "citywide-technology",
+              "name": "Citywide Technology",
+              "original": "Citywide Technology",
+              "amount": 27826987,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Citywide Technology",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "finance-city-wide",
+              "name": "Finance City-wide",
+              "original": "Finance City-wide",
+              "amount": 34630070,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Finance City-wide",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 3082605,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Human Resources",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 8377689,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Neighborhoods",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "health",
+              "name": "Health",
+              "original": "Health",
+              "amount": 32953181,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Health",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "recreation-and-parks",
+              "name": "Recreation and Parks",
+              "original": "Recreation and Parks",
+              "amount": 42562142,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Recreation and Parks",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 34628475,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 26,
+                "pageLabel": "printed page 26",
+                "table": "GENERAL FUND EXPENDITURE AND BUDGET SUMMARY",
+                "row": "Public Service: Total",
+                "column": "2021 Proposed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "general-fund-positions-by-department",
+          "measure": "positions",
+          "scope": "general_fund",
+          "dimension": "department",
+          "basisKey": "columbus-full-time-positions",
+          "precision": 0.01,
+          "title": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+          "total": {
+            "amount": 5476,
+            "receipt": {
+              "doc": "fy2021-proposed",
+              "page": 27,
+              "pageLabel": "printed page 27",
+              "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+              "row": "Total General Fund",
+              "column": "2021 Proposed"
+            }
+          },
+          "lines": [
+            {
+              "key": "city-council",
+              "name": "City Council",
+              "original": "City Council",
+              "amount": 43,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Council",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-auditor",
+              "name": "City Auditor",
+              "original": "City Auditor",
+              "amount": 116,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Auditor: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-treasurer",
+              "name": "City Treasurer",
+              "original": "City Treasurer",
+              "amount": 9,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Treasurer",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "city-attorney",
+              "name": "City Attorney",
+              "original": "City Attorney",
+              "amount": 129,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "City Attorney: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-judges",
+              "name": "Municipal Court Judges",
+              "original": "Municipal Court Judges",
+              "amount": 216,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Judges",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "municipal-court-clerk",
+              "name": "Municipal Court Clerk",
+              "original": "Municipal Court Clerk",
+              "amount": 165,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Municipal Court Clerk",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "civil-service",
+              "name": "Civil Service",
+              "original": "Civil Service",
+              "amount": 36,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Civil Service",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "public-safety",
+              "name": "Public Safety",
+              "original": "Public Safety",
+              "amount": 4098,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Safety: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "office-of-the-mayor",
+              "name": "Office of the Mayor",
+              "original": "Office of the Mayor",
+              "amount": 45,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Office of the Mayor: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "education",
+              "name": "Education",
+              "original": "Education",
+              "amount": 4,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Education",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "development",
+              "name": "Development",
+              "original": "Development",
+              "amount": 169,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Development: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "finance-and-management",
+              "name": "Finance and Management",
+              "original": "Finance and Management",
+              "amount": 151,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Finance and Management: Total",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "human-resources",
+              "name": "Human Resources",
+              "original": "Human Resources",
+              "amount": 15,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Human Resources",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "neighborhoods",
+              "name": "Neighborhoods",
+              "original": "Neighborhoods",
+              "amount": 48,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Neighborhoods",
+                "column": "2021 Proposed"
+              }
+            },
+            {
+              "key": "public-service",
+              "name": "Public Service",
+              "original": "Public Service",
+              "amount": 232,
+              "receipt": {
+                "doc": "fy2021-proposed",
+                "page": 27,
+                "pageLabel": "printed page 27",
+                "table": "GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME",
+                "row": "Public Service: Total",
+                "column": "2021 Proposed"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "No revenue is recorded: the 2021 book prints the City Auditor's Statement of Available Resources as an image with no text layer, and its revenue summaries head the budget year \"2021 Projected\" (refused by the stage check).",
+        "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sum-fy2021-proposed-all-funds-by-fund",
+      "description": "fy2021-proposed: the 22 lines of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" add up to its stated total of 1,978,776,338 (within the book's rounding, 11.5)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-all-funds-by-fund",
+      "description": "fy2021-proposed: the total of \"EXPENDITURE AND BUDGET SUMMARY ALL FUNDS\" equals the snapshot's spending all funds total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-general-fund-by-department",
+      "description": "fy2021-proposed: the 19 lines of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" add up to its stated total of 964,000,000 (within the book's rounding, 10)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-general-fund-by-department",
+      "description": "fy2021-proposed: the total of \"GENERAL FUND EXPENDITURE AND BUDGET SUMMARY\" equals the snapshot's spending general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "sum-fy2021-proposed-general-fund-positions-by-department",
+      "description": "fy2021-proposed: the 15 lines of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" add up to its stated total of 5,476 (within the book's rounding, 0.08)",
+      "passed": true
+    },
+    {
+      "id": "total-fy2021-proposed-general-fund-positions-by-department",
+      "description": "fy2021-proposed: the total of \"GENERAL FUND PERSONNEL SUMMARY -- FULL-TIME\" equals the snapshot's positions general fund total on the same basis",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-proposed-spending",
+      "description": "fy2021-proposed: general fund spending is no more than all-funds spending",
+      "passed": true
+    },
+    {
+      "id": "general-within-all-fy2021-proposed-positions",
+      "description": "fy2021-proposed: general fund positions is no more than all-funds positions",
+      "passed": true
+    },
+    {
+      "id": "stage-fy2021-proposed",
+      "description": "fy2021-proposed: every figure comes from a column or book labeled proposed",
+      "passed": true
+    },
+    {
+      "id": "units-fy2021-proposed",
+      "description": "fy2021-proposed: money is whole dollars and no two lines of a table share a normalized name",
+      "passed": true
+    },
+    {
+      "id": "proposed-adopted-distinct",
+      "description": "No printed figure is used as both a proposed and an adopted figure",
+      "passed": true
+    },
+    {
+      "id": "timeline-order",
+      "description": "The budget's dates run in order: proposal, notice, hearings, adoption",
+      "passed": true
+    },
+    {
+      "id": "second-reading",
+      "description": "Every figure read from a PDF page with pdftotext -layout is also among the numbers pdfplumber reads on that page",
+      "passed": true,
+      "fingerprint": "4e5cd6be803a263ba6ba1c0e633e645cd942fe99201bbb2bf3ddd79b189f5640"
+    }
+  ],
+  "notes": [
+    "Proposal only: no 2021 Adopted Budget summary is posted on columbus.gov; the 2022 proposal's \"2021 Budgeted\" column is not used (its header does not say adopted). Council's ordinances are on columbus.legistar.com (Akamai 403)."
+  ]
+}
