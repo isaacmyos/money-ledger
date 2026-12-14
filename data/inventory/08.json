@@ -9,11 +9,13 @@
       "url": "https://data.colorado.gov/stories/s/TOPS-Expenses/pqw4-6m8r",
       "format": "Socrata story with embedded filtered search and Export Data button",
       "machine_readable": "partial",
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "July 2014 - December 2026 (about 12 years)",
       "update_frequency": "every five business days",
       "notes": "Transparency Online Project (TOPS). The story's underlying dataset (table id f5d2-2476, not public via /api/views or /resource) is not exposed as an API dataset; a related story is https://data.colorado.gov/stories/s/fjyf-bdat . Large queries may time out; page advises filtering. Vendor missing where confidential. Needs browser to script exports. Separate CDOT Expenses (n5ku-eixc, updated 2026-12-11) is a public Socrata dataset.",
-      "dataset_ids": ["pqw4-6m8r (story)", "fjyf-bdat (story)", "n5ku-eixc (CDOT)"]
+      "dataset_ids": ["pqw4-6m8r (story)", "fjyf-bdat (story)", "n5ku-eixc (CDOT)"],
+      "blocked": true,
+      "blockedReason": "TOPS payments are only in a Tableau dashboard that exports one filtered search at a time; no Socrata dataset; the ACFR host (osc.colorado.gov) answers with a CloudFront 403 (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
