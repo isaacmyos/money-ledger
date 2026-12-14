@@ -241,3 +241,103 @@ describe("geographic words mark an entity (Denver)", () => {
     (name) => expect(isPersonLike(name), name).toBe(true),
   );
 });
+
+describe("legal forms spelled with dots or spaces are suffixes, not initials (Dallas, Baltimore, North Carolina)", () => {
+  it.each([
+    "DELL MARKETING, L.P.",
+    "AUSTIN BRIDGE & ROAD, L.P.",
+    "LANDMARK STRUCTURES I, L.P.",
+    "Wheelabrator Baltimore, L.P.",
+    "ACME BUILDERS L L C",
+    "ACME BUILDERS L.L.C.",
+    "Acme Co., L.L.C.",
+    "ACME PARTNERS L.L.L.P.",
+    "TRUIST BANK, N.A.",
+    "CITIBANK, N.A.",
+  ])("%s is an organization", (name) => {
+    expect(classifyName(name).kind, name).toBe("organization");
+    expect(isPersonLike(name), name).toBe(false);
+  });
+  it("reads a spelled form as the joined one", () => {
+    expect(classifyName("DELL MARKETING, L.P.").rule).toBe("legal_form");
+    // "P.C." is the professional-practice form, so a practice named for its people stays held.
+    expect(classifyName("Hazen and Sawyer, P.C.").rule).toBe("practice_of_person");
+    expect(classifyName("JOHN SMITH, P.A.").kind).toBe("person");
+  });
+  it.each([
+    "JOHN L P SMITH", // initials in the middle of a name
+    "SMITH JOHN L P", // last, first, two middle initials
+    "SMITH JOHN L.P.",
+    "SMITH, JOHN P.C.",
+    "NGUYEN THANH L P", // a two-letter form written with spaces alone may be initials
+    "DELL MARKETING L.P.", // a given name before, and no comma
+    "LANDMARK STRUCTURES I L.P.", // a lone letter before
+    "JOHN L WORTHAM & SON L P",
+    "R.E. Harrington",
+  ])("%s stays withheld", (name) => {
+    expect(classifyName(name).kind, name).not.toBe("organization");
+    expect(looksGovernmental(name), name).toBe(false);
+  });
+});
+
+describe("organization words and abbreviations (North Carolina, San Francisco)", () => {
+  it.each([
+    "REGION M COG",
+    "CENTRALINA COUNCIL OF GOVERNMENTS",
+    "UNC CHARLOTTE",
+    "UNC GREENSBORO",
+    "UNC-CHAPEL HILL",
+    "MINN UNIV OF MPLS",
+    "BAYVIEW HUNTERS PT FNDTN FOR COMM IMPROV",
+  ])("%s is an organization", (name) => expect(classifyName(name).kind, name).toBe("organization"));
+  it("a council of governments is a public body", () => {
+    expect(looksGovernmental("REGION M COG")).toBe(true);
+    expect(classifyName("REGION M COG").rule).toBe("entity_word");
+  });
+  it.each(["JOHN SMITH", "SMITH JOHN SR", "MARY L JONES", "SMITH JOHN COG", "MARY SMITH COG"])(
+    "%s stays a person",
+    (name) => expect(isPersonLike(name), name).toBe(true),
+  );
+  it.each([
+    "JAMES A COGGINS AND TRACIE SCHAEFFER-COG", // a cut-off surname, not a council
+    "COG",
+    "SMITH COGG",
+    "SMITH UNC",
+    "CASPER BOEHM JR TRUST ACCT", // a person's account
+    "JENNIFER KURTZ TRUST ACCT",
+    "SMITH FRED LAWN SVC",
+  ])("%s is never shown as an organization", (name) =>
+    expect(classifyName(name).kind, name).not.toBe("organization"),
+  );
+});
+
+describe("state names that are never first names (Baltimore)", () => {
+  it.each(["CASH CAMPAIGN OF MARYLAND", "MES/MARYLAND", "MARYLAND", "HEALTHY KIDS MARYLAND"])(
+    "%s is not read as a person",
+    (name) => expect(isPersonLike(name), name).toBe(false),
+  );
+  it.each([
+    "MARY LAND", // a person, not the state
+    "LAND MARY",
+    "MARYLAND JOHN SMITH", // a later given name still counts
+    "VIRGINIA L SMITH",
+    "SMITH CAROLINA M",
+  ])("%s stays a person", (name) => expect(isPersonLike(name), name).toBe(true));
+  it.each(["VIRGINIA SMITH", "SMITH VIRGINIA", "CAROLINA JONES", "GEORGIA BROWN"])(
+    "%s is never shown as an organization",
+    (name) => expect(classifyName(name).kind, name).not.toBe("organization"),
+  );
+  it.each(["VIRGINIA SMITH LLC", "CAROLINA HEALTH SERVICES", "MARYLAND ART PLACE INC"])(
+    "%s is an organization: a suffix or organization word is present",
+    (name) => expect(classifyName(name).kind, name).toBe("organization"),
+  );
+});
+
+describe("a comma in a LAST,FIRST name is not a legal form's comma", () => {
+  it.each(["SMITH,JOHN,L.P.", "SMITH,JOHN,P.C.", "DOE,JANE L.L.C"])("%s stays withheld", (name) =>
+    expect(classifyName(name).kind, name).not.toBe("organization"),
+  );
+  it.each(["CASHTIME,L.L.C", "Allison, Bass & Magee, L.L.P."])("%s is an organization", (name) =>
+    expect(classifyName(name).kind, name).toBe("organization"),
+  );
+});

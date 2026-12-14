@@ -111,13 +111,21 @@ function placePrefixLength(plain: string[]): number {
   return 0;
 }
 
+/**
+ * State names on the Census given-name list that are not ordinary first names ("CASH CAMPAIGN OF
+ * MARYLAND", "MES/MARYLAND"): never a given name, in any position. State names that are also
+ * common first names (VIRGINIA, GEORGIA, CAROLINA...) are handled by `NOT_GIVEN` above and by
+ * `PLACE_FIRST_WORDS`, and are not listed here.
+ */
+const STATES_NEVER_GIVEN = new Set(["MARYLAND"]);
+
 /** Census 1990 given names (built by given-names-build.ts), less the common words above. */
 const GIVEN: ReadonlySet<string> = new Set(
   (
     JSON.parse(readFileSync(join(import.meta.dirname, "given-names.json"), "utf8")) as {
       names: string[];
     }
-  ).names.filter((n) => !NOT_GIVEN.has(n)),
+  ).names.filter((n) => !NOT_GIVEN.has(n) && !STATES_NEVER_GIVEN.has(n)),
 );
 
 /** Legal forms of a business entity: an organization, whatever else the name says. */
@@ -169,7 +177,7 @@ const ORG_WORDS = new Set(
   RETIREMENT PENSION SOCIAL HUMAN LAW LEGAL ATTORNEYS FARMS RANCH DAIRY ORCHARD NURSERY LANDSCAPING
   PLUMBING HEATING ROOFING PAVING EXCAVATING TOWING CLEANING JANITORIAL MAINTENANCE REPAIR
   ENVIRONMENTAL WATER SANITARY SEWER WASTE RECYCLING DISPOSAL TESTING LAB OUTREACH SHELTER
-  TEAM WATERWORKS JV OPERATING VENTURE JOINT SWCD PUD RFPD RFD YMCA YWCA`
+  TEAM WATERWORKS JV OPERATING VENTURE JOINT SWCD PUD RFPD RFD YMCA YWCA FNDTN`
     .split(/\s+/)
     .filter((w) => w !== ""),
 );
@@ -194,8 +202,28 @@ const GEO_WORDS = new Set(
   `MOUNTAIN MOUNTAINS VALLEY RIVER LAKE COAST COASTAL BAY PACIFIC ATLANTIC NORTHERN SOUTHERN WESTERN
   EASTERN CENTRAL NORTHWEST NORTHEAST SOUTHWEST SOUTHEAST NATIONAL AMERICAN UNITED`.split(/\s+/),
 );
+/**
+ * "REGION M COG", "CENTRALINA COG": a council of governments. COG is also the start of surnames
+ * (a cut-off "SCHAEFFER-COG...", "SMITH JOHN COG..."), so it counts only as a word of its own,
+ * not joined by a hyphen, in a name of two words or more with no given name.
+ */
+function isCouncilOfGovernments(name: string, ws: string[]): boolean {
+  return (
+    ws.length >= 2 &&
+    ws.includes("COG") &&
+    /(?:^|[^A-Z0-9-])COG(?:[^A-Z0-9-]|$)/.test(name.toUpperCase()) &&
+    !ws.some((w) => GIVEN.has(w))
+  );
+}
+
+/** "UNC CHARLOTTE", "UNC-CHAPEL HILL": a campus of the University of North Carolina. */
+function isUncCampus(ws: string[]): boolean {
+  return ws.length >= 2 && ws[0] === "UNC";
+}
+
 function isEntityName(ws: string[]): boolean {
   if (ws.some((w) => ENTITY_WORDS.has(w))) return true;
+  if (isUncCampus(ws)) return true;
   if (ws.length >= 3 && ws.every((w) => w.length > 1) && ws.some((w) => GEO_WORDS.has(w)))
     return true;
   const lead = ws[0] === "THE" ? 1 : 0;
@@ -269,6 +297,38 @@ function bankOrCardProgram(ws: string[]): string | null {
   return hasCard ? "card_program" : "bank_name";
 }
 
+/** Legal forms that states write letter by letter ("L.P.", "L L C", "P.C.", "N.A."). */
+const SPELLED_FORMS = ["LLLP", "PLLC", "LLC", "LLP", "PLC", "LP", "PC", "PA", "NA"];
+const SPELLED_FORM_AT_END = new RegExp(
+  `^(.*?[^\\s,])(\\s*,\\s*|\\s+)(${SPELLED_FORMS.map((f) => [...f].join("(?:\\.\\s*|\\s+)")).join("|")})\\.?\\s*$`,
+);
+
+/**
+ * "DELL MARKETING, L.P.", "LANDMARK STRUCTURES I, L.P.", "ACME BUILDERS L L C": a legal form
+ * spelled letter by letter at the end of a name is the form, not a person's initials, so it is
+ * joined ("LP"). Only where nothing says it could be initials: after a comma (not one inside a
+ * "LAST,FIRST" name), or (for a dotted form or one of three letters or more) after words that do
+ * not read as a person's. A two-letter form written with spaces alone ("SMITH JOHN L P", "NGUYEN
+ * THANH L P") may be two middle initials, so it stays as written.
+ */
+function joinSpelledLegalForm(name: string): string {
+  const upper = name.toUpperCase().trim();
+  const m = SPELLED_FORM_AT_END.exec(upper);
+  if (!m) return name;
+  const [, before, sep, form] = m as unknown as [string, string, string, string];
+  const letters = form.replace(/[^A-Z]/g, "");
+  // "SMITH,JOHN,L.P." (LAST,FIRST,MIDDLE with no spaces): that comma separates a person's names.
+  const comma = sep.includes(",") && !/,\S/.test(before);
+  if (!comma) {
+    const dotted = form.includes(".");
+    if (!dotted && letters.length < 3) return name;
+    const ws = words(before);
+    if (ws.length === 0 || ws.at(-1)!.length === 1) return name;
+    if (personLike(ws) || embedsPersonName(ws)) return name;
+  }
+  return `${before} ${letters}`;
+}
+
 function words(name: string): string[] {
   return name
     .toUpperCase()
@@ -306,12 +366,14 @@ function embedsPersonName(ws: string[]): boolean {
 
 /** Classify one payee name. */
 export function classifyName(name: string): NameVerdict {
+  name = joinSpelledLegalForm(name);
   const ws = words(name);
   if (ws.length === 0) return { kind: "unknown", rule: "empty" };
   const text = ` ${ws.join(" ")} `;
 
   // A district, county, board, "CITY OF ..." and the like is never a person.
-  if (isEntityName(ws)) return { kind: "organization", rule: "entity_word" };
+  if (isEntityName(ws) || isCouncilOfGovernments(name, ws))
+    return { kind: "organization", rule: "entity_word" };
 
   // Signals that a person is named, whatever else the name holds.
   if (/ (ESTATE|EST) OF /.test(text) || ws[0] === "ESTATE" || / (DECEASED|DECD|HEIRS) /.test(text))
@@ -382,7 +444,10 @@ export function classifyName(name: string): NameVerdict {
   if (ws.includes("TRUST") && ws.length >= 2) return { kind: "organization", rule: "trust_word" };
   if (ws.some((w) => PLACE_ABBREVIATIONS.has(w)) && ws.length >= 2)
     return { kind: "unknown", rule: "place_abbreviation" };
-  return { kind: "unknown", rule: ws.length === 1 ? "single_word" : "no_signal" };
+  return {
+    kind: "unknown",
+    rule: ws.length === 1 ? "single_word" : "no_signal",
+  };
 }
 
 /** True if the name reads as a person's: the one question most callers need. */
@@ -418,7 +483,8 @@ const PRIVATE_WORDS = new Set(
  * a legal form or a private-sector word vetoes them, unless the name leads with "COUNTY OF" and the like.
  */
 export function looksGovernmental(name: string): boolean {
-  const ws = words(name);
+  const ws = words(joinSpelledLegalForm(name));
+  if (isCouncilOfGovernments(name, ws)) return true;
   if (ws.some((w) => LEGAL_FORMS.has(w))) return false;
   const lead = ws[0] === "THE" ? 1 : 0;
   if (GOVERNMENT_LEADS.has(ws[lead] ?? "") && ws[lead + 1] === "OF") return true;
