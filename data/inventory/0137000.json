@@ -5,14 +5,17 @@
   "checked": "2026-12-12",
   "items": {
     "checkbook": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
+      "exists": "no",
+      "url": "https://www.huntsvilleal.gov/government/finances-budget/",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": null,
+      "years": "",
       "update_frequency": null,
-      "notes": "No checkbook or transparency portal found on huntsvilleal.gov; the open data hub (data-huntsvilleal.opendata.arcgis.com) loads only a generic shell; data.huntsvilleal.gov does not resolve."
+      "notes": "Triage on December 14, 2026: the Finances & Budget page links only the ACFRs, budgets, taxes and TIF districts; the site search for \"checkbook\" returned 0 results and \"vendor payments\" found only news items. data-huntsvilleal.opendata.arcgis.com answers \"Site does not exist\", and an ArcGIS Online search for Huntsville checkbook, vendor payments or check register found nothing.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: Huntsville's website and ArcGIS Online have no checkbook, check register or vendor payment list (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "yes",

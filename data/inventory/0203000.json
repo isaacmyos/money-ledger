@@ -5,14 +5,19 @@
   "checked": "2026-12-12",
   "items": {
     "checkbook": {
-      "exists": "unknown",
-      "url": null,
-      "format": null,
-      "machine_readable": false,
+      "exists": "yes",
+      "url": "https://experience.arcgis.com/experience/42e4cb81516840549d521b0665385bb1/",
+      "format": "ArcGIS Feature Service tables (query API, JSON; 2,000 rows a page)",
+      "machine_readable": true,
       "reachable_from_workspace": true,
-      "years": null,
-      "update_frequency": null,
-      "notes": "No checkbook found from the reachable front pages; muni.org subpages (operating budgets, open data, ACFR) returned 403 to the workspace."
+      "years": "FY2018 to FY2026 (calendar years; FY2026 published through December 9, 2026)",
+      "update_frequency": "refreshed regularly (data last edited December 2026)",
+      "notes": "Anchorage Open Checkbook (ArcGIS Experience). Table 0 OC_UnauditedExpenditure_NonPayroll at https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0 has Fund, Business_Area (department), G_L_Account, Fiscal_Year, Month_Fiscal_Period, Vendor_Name and Amount. Rows are unaudited general-ledger expenditure summed by vendor, month, account and fund, not single checks (no check number or payment date). Use Duplicate = 'No' only. Rows without a vendor are internal postings such as benefits. Source files changed from full-year to year-to-date exports in FY2023, when vendor-named spending fell from about $553 million (FY2022) to $237 million, and FY2026 has more than twice the rows of FY2025; check both before publishing. services2.arcgis.com has no robots.txt (HTTP 403 \"Invalid URL\"), and no license is attached. www.muni.org and data.muni.org disallow Claude's agents, so the city's own pages were not read. Triage on December 14, 2026.",
+      "dataset_ids": [
+        "42e4cb81516840549d521b0665385bb1 (Anchorage Open Checkbook, ArcGIS Experience)",
+        "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0 (OC_UnauditedExpenditure_NonPayroll)",
+        "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/3 (OC_UnauditedProcurement)"
+      ]
     },
     "budget_enacted": {
       "exists": "yes",

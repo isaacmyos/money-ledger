@@ -5,15 +5,17 @@
   "checked": "2026-12-12",
   "items": {
     "checkbook": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://newarknj.opengov.com/transparency",
-      "format": "OpenGov Transparency Portal (interactive charts of budget and actuals)",
+      "format": "OpenGov Transparency (JavaScript app; budget and actuals only)",
       "machine_readable": false,
       "reachable_from_workspace": true,
-      "years": "not verified (the page loads as a JavaScript app)",
+      "years": "",
       "update_frequency": "unknown",
-      "notes": "The portal page loads but its data is behind a JavaScript app with no public API found (a guessed API path returned 404). Whether it shows payee-level payments is unconfirmed; builders should open it in a browser.",
-      "dataset_ids": []
+      "notes": "Triage on December 14, 2026: newarknj.opengov.com's robots.txt has no rules. The page's embedded data lists one report, \"Annual\" (id 6273, budget and actuals); there is no checkbook or vendor report (the \"Checkbook\" image is a template icon). www.newarknj.gov answers robots.txt with a Cloudflare 403, and Socrata and ArcGIS Online searches found nothing for Newark.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Not published: Newark's OpenGov portal shows only annual budget and actual totals, with no payments to named vendors, and the city website blocks our requests (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",

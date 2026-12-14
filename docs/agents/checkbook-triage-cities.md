@@ -1,10 +1,12 @@
-# Checkbook triage: 32 cities
+# Checkbook triage: 41 cities
 
 Checked December 14, 2026, from the workspace with curl and the honest User-Agent
 (`EveryTaxDollarBot/1.0 (+https://github.com/isaacmyos/money-ledger)`). This was a triage, so nothing was built.
 Each city got about 6 requests at most: robots.txt, then a catalog search or a page or two. Every robots.txt group
 that applies was read (`*`, EveryTaxDollarBot and any group naming Claude's agents), and crawl delays were kept.
-Minneapolis was skipped.
+Minneapolis was skipped. Nine more cities (Huntsville, Anchorage, San Jose, Wilmington DE, Atlanta, Wichita, Omaha,
+Newark and San Antonio) were added the same day; their budget routes were already blocked, so their open-data
+catalogs (Socrata discovery API, ArcGIS Online search, CKAN search pages) were searched as well.
 
 BUILDABLE means all of these hold: actual payments (not purchase orders, contracts or totals) with payee names; a
 bulk route (a file download or a documented API); robots.txt allows it; and there is no bot block, login, form or
@@ -16,21 +18,29 @@ Detroit and Louisville treat them the same way.
 
 | placeId | City | Source URL | Payee names | Bulk route | Robots | Verdict | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0137000 | Huntsville | none found (www.huntsvilleal.gov/government/finances-budget/) | no | none | ok (only `*.pdf$` and /wp-admin/ disallowed) | BLOCKED | Not published: the Finances & Budget page links only ACFRs, budgets and taxes, the site search for "checkbook" returned 0 results, the ArcGIS Hub "does not exist", and an ArcGIS Online search found nothing. |
+| 0203000 | Anchorage | https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/MOA_OpenCheckbook_Hosted/FeatureServer/0 (Anchorage Open Checkbook, ArcGIS Experience 42e4cb81516840549d521b0665385bb1) | yes (Vendor_Name) | ArcGIS query API (FY2018 to FY2026, about 300,000 vendor-named rows) | ok (services2 has no robots.txt; www.muni.org and data.muni.org disallow ClaudeBot, anthropic-ai and Claude-Web, so no muni.org page was read) | BUILDABLE | Unaudited non-payroll expenditure by vendor, month, department, fund and GL account. Rows are monthly vendor-by-account postings, not single checks; filter Duplicate = 'No'. The export changed to year-to-date files in FY2023, when vendor-named spending fell by more than half, and FY2026 has twice the rows of FY2025, so both need checking (Nevada ruling). |
 | 0477000 | Tucson | none found (gisdata.tucsonaz.gov, www.tucsonaz.gov) | no | none | ok (Hub crawl-delay 60; www has page-level Disallows only) | BLOCKED | Not published: the Hub search for "payments" and an ArcGIS Online search found nothing, and the city's "Vendor Payment Information" page is only about how vendors get paid. |
 | 0541000 | Little Rock | none found (littlerock.gov) | no | none | ok | BLOCKED | Not published: site searches for checkbook, check register and transparency returned nothing relevant. |
 | 0627000 | Fresno | none found (www.fresno.gov/transparency/) | no | none | ok (crawl-delay 10) | BLOCKED | Not published: the "Transparency Portal" is a GovQA records search, and there is no checkbook or check register on the site. |
 | 0664000 | Sacramento | https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer/0 | yes (Payee_Name) | ArcGIS query API (paged; about 212,000 checks, December 2021 onward) | ok (services5 has no robots.txt; data.cityofsacramento.org crawl-delay 60, /sites/ etc. only) | BUILDABLE | Accounts-payable checks: date, check number, payee and amount. No department or fund columns. |
+| 0668000 | San Jose | none found (data.sanjoseca.gov) | no | none | CKAN /api/ disallowed (search pages used, crawl-delay 10); www.sanjoseca.gov answers robots.txt with an Akamai 403 | BLOCKED | Not published on the portal: searches for vendor and expenditures found nothing and "payments" found only parking data. The city site is bot-blocked, so nothing there could be checked. |
 | 0908000 | Bridgeport | none found (www.bridgeportct.gov) | no | none | ok | BLOCKED | Not published: the sitemap (1,732 pages) has no checkbook, check register or vendor payment page. |
+| 1077580 | Wilmington DE | none found (www.wilmingtonde.gov, data.delaware.gov) | no | none | www.wilmingtonde.gov answers robots.txt with an Akamai 403 | BLOCKED | The city site is bot-blocked. data.delaware.gov has only the State checkbook (5s6n-7hpx); its search for "Wilmington" found council district maps and state supplier lists. |
 | 1235000 | Jacksonville | none found (www.jacksonville.gov/departments/finance) | no | none | ok | BLOCKED | Not published: the finance pages in the sitemap cover only the budget, the ACFR, ARPA and single audits. |
+| 1304000 | Atlanta | none found (www.atlantaga.gov) | no | none | www.atlantaga.gov answers robots.txt with an Akamai 403 | BLOCKED | The city site is bot-blocked, opendata.atlantaga.gov's TLS certificate doesn't match its host, and Socrata and ArcGIS Online searches found no city checkbook. |
 | 1517000 | Honolulu | none found (data.honolulu.gov) | no | none | ok (Socrata defaults, crawl-delay 1) | BLOCKED | Not published: the Socrata catalog returns nothing for vendor, payments or checkbook. |
 | 1608830 | Boise | https://cityofboise.openbook.questica.com/ (summaries only) | no | none | ok | BLOCKED | Only monthly and quarterly summaries (Questica OpenBook, PDF reports). The Hub search for "payments" returned nothing. |
 | 1836000 | Indianapolis | data.indy.gov item c1c78ca5722c487ab8ad7c90ba633ac4 (contracts) | no | none for payments | ok (Hub crawl-delay 60) | BLOCKED | The Hub has only a contracts link. Searches for "payments" and "vendor" found no payment register. |
 | 1921000 | Des Moines | none found (www.dsm.city) | no | none | ok (Allow /) | BLOCKED | Not published: the sitemap's finance pages (accounting, procurement, treasury, budget) have no payment register. |
+| 2079000 | Wichita | none found (www.wichita.gov, data-cityofwichita.hub.arcgis.com) | no | none | www.wichita.gov answers robots.txt with a Cloudflare 403 | BLOCKED | The city site is bot-blocked, the Hub has only GIS layers, and Socrata and ArcGIS Online searches found no checkbook. |
 | 2255000 | New Orleans | none found (data.nola.gov) | no | none | ok (Socrata defaults) | BLOCKED | Not published: the Socrata catalog searches for vendor, payments and checkbook found only unrelated datasets. |
 | 2360545 | Portland ME | none found (www.portlandmaine.gov) | no | none | ok (crawl-delay 20; the missing Network Solutions intermediate was added from its AIA URL and checked by fingerprint, and verification stayed on) | BLOCKED | Not published: the sitemap's finance pages are the budget, the ACFR and campaign finance. The "Transparency" page belongs to the police. |
 | 2836000 | Jackson MS | none found (jacksonms.gov) | no | none | ok | BLOCKED | Not published: site searches for checkbook and claims docket returned nothing. Vendor Self Service needs a login. |
 | 3006550 | Billings | none found (www.billingsmt.gov) | no | none | ok (crawl-delay 10; the Claude group blocks only search, calendar and similar pages) | BLOCKED | Not published: the sitemap's only "Warrants" page lists court arrest warrants, not payment warrants. |
+| 3137000 | Omaha | none found (www.cityofomaha.org) | no | none | www.cityofomaha.org answers robots.txt with an Akamai 403 | BLOCKED | The city site is bot-blocked, no open-data portal exists, and Socrata and ArcGIS Online searches found no checkbook. |
 | 3240000 | Las Vegas | https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Processed_Checkbook_Table_View/FeatureServer/0 | yes (VENDOR) | ArcGIS query API (paged; about 27.8 million rows, FY2019 to FY2026) | ok (services1 has no robots.txt) | BUILDABLE | Checkbook transactions with department, vendor, activity type, fund, date and amount. |
+| 3451000 | Newark | https://newarknj.opengov.com/transparency (budget and actuals only) | no | none (OpenGov JavaScript app) | ok on newarknj.opengov.com (no rules); www.newarknj.gov answers robots.txt with a Cloudflare 403 | BLOCKED | Not published: the OpenGov page's embedded data lists one report, "Annual" (budget and actuals), and no checkbook or vendor report. |
 | 3502000 | Albuquerque | https://data.cabq.gov/government/vendorcheckbook/VendorCheckBookCABQ-en-us.csv | yes | CSV file | blocked: data.cabq.gov has `User-agent: *` and `Disallow: /` | BLOCKED | robots.txt disallows the whole host, so the vendor checkbook file can't be fetched. |
 | 3712000 | Charlotte | none found (data.charlottenc.gov, www.charlottenc.gov) | no | none | ok (Hub crawl-delay 60) | BLOCKED | Not published: the Hub search for "payments" found only grant and housing layers. The finance pages and sitemap have no checkbook. |
 | 3825700 | Fargo | none found (fargo-nd.civilspace.io redirects to engage.zencity.io) | no | none | ok (fargond.gov has no robots.txt) | BLOCKED | Not published: the "civic transparency" site is a Zencity engagement page about street projects, not spending. |
@@ -43,6 +53,7 @@ Detroit and Louisville treat them the same way.
 | 4748000 | Memphis | none found (data.memphistn.gov) | no | none | ok (Hub crawl-delay 60) | BLOCKED | Not published: Hub searches for "payments" and "vendor" returned 0 results. |
 | 4824000 | El Paso | none found (www.elpasotexas.gov/office-of-the-comptroller) | no | none | ok (no robots.txt; 404) | BLOCKED | Not published: the Comptroller page has only ARPA project and expenditure PDFs. An ArcGIS Online search found nothing. |
 | 4827000 | Fort Worth | https://www.fortworthtexas.gov/departments/finance/check-register | yes (Supplier Name) | XLSX files under /files/assets/public/v/1/finance/documents/accounts-payable/ (yearly FY2021 to FY2026, monthly for FY2027) | ok (no Disallow for /departments/finance/check-register or /files/) | BUILDABLE | Accounts-payable payment register: payment ID, date, status, amount, method, voucher, supplier, invoice, fund and account. The November 2026 file has 16,561 rows. |
+| 4865000 | San Antonio | none found (data.sanantonio.gov) | no | none | blocked: www.sanantonio.gov has `User-agent: *` and `Disallow: /`; data.sanantonio.gov's search answered with a Cloudflare Turnstile 403 | BLOCKED | Both city hosts refuse us, and Socrata and ArcGIS Online searches found no city checkbook. |
 | 4967000 | Salt Lake City | https://transparent.utah.gov (state auditor app) | yes | none (JavaScript app export) | blocked: www.slc.gov has `Disallow: /` for ClaudeBot, anthropic-ai and Claude-Web | BLOCKED | The city site disallows Claude's agents, and Transparent Utah has no documented bulk route (see inventory 49). |
 | 5010675 | Burlington VT | https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/Threshold_Purchases/FeatureServer/0 | yes, but for purchases | ArcGIS query API | ok (Hub crawl-delay 60) | BLOCKED | Only Threshold Purchases (23 contract-level rows with yearly amounts), not payments. The Hub search for "payments" found nothing else. |
 | 5182000 | Virginia Beach | none found (data.virginiabeach.gov, finance.virginiabeach.gov) | no | none | ok (Hub crawl-delay 60) | BLOCKED | Not published: the Hub search for "payments" returned 0 results, and the Finance pages have no ledger (inventory). |
@@ -51,6 +62,7 @@ Detroit and Louisville treat them the same way.
 
 ## BUILDABLE
 
+- 0203000 Anchorage: ArcGIS query on `MOA_OpenCheckbook_Hosted` table 0 (Vendor_Name; monthly vendor-by-account rows)
 - 0664000 Sacramento: ArcGIS query on the `issuedchecks` FeatureServer (Payee_Name)
 - 3240000 Las Vegas: ArcGIS query on `Processed_Checkbook_Table_View` (VENDOR)
 - 4459000 Providence: Socrata `/resource/u4ks-kiwa` (vendor_name)

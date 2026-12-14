@@ -7,12 +7,15 @@
     "checkbook": {
       "exists": "unknown",
       "url": null,
-      "format": null,
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": null,
+      "years": "",
       "update_frequency": null,
-      "notes": "www.atlantaga.gov returns 403 to the workspace and opendata.atlantaga.gov, dashboard.atlantaga.gov, data.atlantaga.gov and opencheckbook.atlantaga.gov do not connect. Guessed OpenGov and Questica subdomains do not exist. Builders should try a browser for any city checkbook or open data portal."
+      "notes": "Triage on December 14, 2026: www.atlantaga.gov answers even robots.txt with an Akamai 403, and opendata.atlantaga.gov's TLS certificate doesn't match its host (not worked around). Socrata and ArcGIS Online searches for Atlanta checkbook, vendor payments, check register or accounts payable found nothing.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Atlanta's website blocks our requests and no open-data catalog lists a city checkbook, so no payment data could be found (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",

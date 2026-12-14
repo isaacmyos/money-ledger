@@ -7,12 +7,15 @@
     "checkbook": {
       "exists": "unknown",
       "url": null,
-      "format": null,
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": null,
+      "years": "",
       "update_frequency": null,
-      "notes": "www.wichita.gov returns 403 to the workspace, including robots.txt. Open data hub (data-cityofwichita.hub.arcgis.com, redirect from opendata.wichita.gov) has no finance datasets (searches for checkbook, payments, budget, salary, contract, grant returned nothing). Guessed OpenGov and Questica subdomains do not exist."
+      "notes": "Triage on December 14, 2026: www.wichita.gov answers even robots.txt with a Cloudflare 403. The ArcGIS Hub holds only GIS layers (inventory), and Socrata and ArcGIS Online searches for Wichita checkbook, vendor payments, check register or accounts payable found nothing.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Wichita's website blocks our requests and its open data hub has only map layers, so no payment data could be found (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",

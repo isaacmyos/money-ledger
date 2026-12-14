@@ -7,12 +7,15 @@
     "checkbook": {
       "exists": "unknown",
       "url": "https://www.wilmingtonde.gov/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": "n/a",
+      "years": "",
       "update_frequency": "n/a",
-      "notes": "wilmingtonde.gov returns 403 to the workspace for every page tried (home, finance, transparency, budget). Not worked around. Builders should check in a browser. The state portal data.delaware.gov (Socrata) is reachable and has a state checkbook (5s6n-7hpx) but that is State of Delaware, not the city."
+      "notes": "Triage on December 14, 2026: www.wilmingtonde.gov answers even robots.txt with an Akamai 403. data.delaware.gov (Socrata) has only the State of Delaware checkbook (5s6n-7hpx), not the City's; its catalog search for \"Wilmington\" found only council district maps and state supplier lists. An ArcGIS Online search found nothing.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "Wilmington's website blocks our requests, and no open-data portal publishes the City's payments; the state checkbook covers only state agencies (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",

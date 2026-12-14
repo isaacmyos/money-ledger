@@ -12,8 +12,10 @@
       "reachable_from_workspace": false,
       "years": "",
       "update_frequency": "",
-      "notes": "The open data portal (CKAN, 166 packages) has no checkbook, vendor payment, financial or spending package (searched checkbook, vendor payments, payroll, budget, debt, revenue; package names matching budget/finance/vendor/contract/payroll/debt/revenue/grant: none). The main site www.sanantonio.gov returns 403 to the workspace, so any finance-department payment or contract disclosure pages could not be checked.",
-      "dataset_ids": []
+      "notes": "Triage on December 14, 2026: www.sanantonio.gov's robots.txt disallows / for every agent but SiteimproveBot-Crawler. data.sanantonio.gov's robots.txt allows /dataset/ (crawl-delay 10, /api/ disallowed), but the dataset search answered with a Cloudflare Turnstile 403. Socrata and ArcGIS Online searches for San Antonio checkbook or vendor payments found nothing.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "San Antonio's website disallows our crawler in robots.txt and its open data portal answers with a Cloudflare bot check, so no payment data could be found (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",

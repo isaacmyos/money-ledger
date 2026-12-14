@@ -5,14 +5,17 @@
   "checked": "2026-12-12",
   "items": {
     "checkbook": {
-      "exists": "unknown",
+      "exists": "no",
       "url": "https://data.sanjoseca.gov/",
-      "format": "n/a",
+      "format": "none found",
       "machine_readable": false,
       "reachable_from_workspace": false,
-      "years": "n/a",
+      "years": "",
       "update_frequency": "n/a",
-      "notes": "No payment or vendor dataset among the 182 packages in the CKAN portal (checked package_list and searches). www.sanjoseca.gov returned 403 to the workspace for every page, so any checkbook on the city site could not be checked. Builders should use a browser."
+      "notes": "Triage on December 14, 2026: the CKAN portal's dataset searches found nothing for \"vendor\" or \"expenditures\", and \"payments\" found only parking datasets (its robots.txt disallows /api/, so only the search pages were used). An ArcGIS Online search found only parking layers. www.sanjoseca.gov answers even robots.txt with an Akamai 403, so any checkbook on the city site can't be checked.",
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "San Jose's open data portal has no vendor payment data, and the city website blocks our requests, so no checkbook could be found (checked December 14, 2026)."
     },
     "budget_enacted": {
       "exists": "unknown",
