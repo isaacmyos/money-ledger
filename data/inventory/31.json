@@ -9,11 +9,13 @@
       "url": "https://statespending.nebraska.gov/FiscalYearExpenditures.aspx",
       "format": "HTML search (ASP.NET) with Download CSV of each search; no bulk file or API seen",
       "machine_readable": false,
-      "reachable_from_workspace": true,
+      "reachable_from_workspace": false,
       "years": "FY2006-07 to FY2026-27; data through 2026-11-30",
       "update_frequency": "monthly",
       "notes": "Fields include fiscal year, payee, agency, account, amount, date, purchase order. Excludes aid and retirement payments to individuals and certain law enforcement payments. Historical totals at https://statespending.nebraska.gov/HistoricalExpenditures.aspx. Builders must script the form per year and agency.",
-      "dataset_ids": []
+      "dataset_ids": [],
+      "blocked": true,
+      "blockedReason": "NebraskaSpending.gov exports and pages only through form postbacks (not allowed); plain links show 25 rows; no bulk file or API (checked 2026-12-14)."
     },
     "budget_enacted": {
       "exists": "yes",
