@@ -6,8 +6,13 @@
 //
 // Stage comes from each book's edition (its title, the Budget Overview's column and the City's own
 // listing), never from a column heading alone. The financial system's reports head the budget-year
-// column "ADOPTED" in every book, the proposed one included, so the FY 2024-25 Proposed Budget's
-// report columns are recorded with the projection's name in front (see ./aliases.ts).
+// column "ADOPTED" in every book, the proposed one included.
+//
+// FY 2024-25 is not recorded (the lead's ruling, December 14, 2026): the posted "FY 2024-25
+// Proposed Budget" has a cover saying "Proposed" but no date or transmittal; its only dates are the
+// report pages' October 9 and 21, 2024, after the fiscal year began, and its figures equal the
+// adopted original budget the FY 2025-26 book restates. It does not prove it is the proposal, so
+// the cycle is dropped. The book stays in ./documents.ts, unread.
 //
 // What each snapshot reads:
 // - Spending: the Budget Overview, the budget by fund (all funds: TOTAL FINANCIAL BUDGET, the
@@ -122,26 +127,6 @@ const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 const LAYOUTS: Record<number, YearLayout> = {
-  2025: {
-    stage: "proposed",
-    overview: {
-      doc: "fy2025-proposed",
-      page: 5,
-      year: "2024-25",
-      columnLabel: "Proposed Budget 2024-25",
-      restated: false,
-    },
-    revenue: {
-      report: nycy(
-        "fy2025-proposed",
-        2025,
-        "Fiscal Year 2024-2025 Proposed Budget: 2025 ADOPTED",
-        "Fiscal Year 2024-2025 Proposed Budget",
-      ),
-      generalFundPages: range(7, 11),
-      grandTotalPage: 137,
-    },
-  },
   2024: {
     stage: "adopted",
     overview: {
@@ -248,10 +233,6 @@ const bookFor = (id: string): Book => {
 };
 
 const SNAPSHOT_NOTES: Record<string, string[]> = {
-  "fy2025-proposed": [
-    "Every fund this proposal shares with the FY 2025-26 Adopted Budget's revenue report has the same figure there in the \"2025 ORIG BUD\" (original budget) column, the General Fund's $132,988,134 included; the two GRAND TOTALs differ ($341,159,630 here, $340,180,711 there) only because the later report leaves out the NCSC Senior Aides ($545,359) and NLC-Municipal Reimagining ($444,353) funds and restates a bond fund ($10,793). So, as printed, the City Council adopted the revenue estimates of this proposal unchanged. The book's report pages were printed on October 9 and 21, 2024, after the fiscal year began; it is recorded as the proposal because its title, its Budget Overview column and the City's listing all call it the proposed budget.",
-    'The revenue report heads its budget-year column "2025 ADOPTED", the financial system\'s fixed name for that column in every book; the stage is the edition\'s (the report\'s projection is named "Fiscal Year 2024-2025 Proposed Budget"), and the column is recorded with that name in front.',
-  ],
   "fy2023-adopted": [
     "The FY 2022-23 Adopted Budget's Budget Overview and expenditure pages are scanned images, which this pipeline does not read, so the spending figures are the FY 2023-24 Adopted Budget's Budget Overview, \"Adopted Budget 2022-23\" column: a restatement in the next year's book (role prior_year_restated). The revenue figures are read from the FY 2022-23 book itself, whose revenue report is text.",
     "Both match: the FY 2022-23 book's General Fund revenue ($122,095,358) is the FY 2023-24 book's \"2023 ORIG BUD\" figure.",
@@ -351,9 +332,6 @@ const COMMON_NOTES = [
 ];
 
 const CYCLE_NOTES: Record<number, string[]> = {
-  2025: [
-    "Only the Mayor's proposal is posted for FY 2024-25; the City's listing says \"The FY 2024-25 file is the proposed budget book.\" Its expenditure section has report pages missing (report pages 103 to 124, 128, 129 and 170) and prints no grand total, so spending by department is not recorded.",
-  ],
   2024: [
     "The expenditure report's department totals are not recorded: report page 165 (the rest of Human Resources) is missing from the posted book, so the departments do not add up to the report's GRAND TOTAL ($560,855,089).",
   ],

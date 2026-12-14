@@ -1,9 +1,8 @@
-// Jackson, Mississippi's readers (pipeline/budgets/jacksonms/books.ts), documents and stage alias.
+// Jackson, Mississippi's readers (pipeline/budgets/jacksonms/books.ts) and documents.
 // Page text copied from the books and shortened: the FY 2024-25 Proposed Budget's Budget Overview
 // (a label holding " - ", a fund with a dash, the unlabeled special revenue subtotal), the FY
 // 2021-22 report's percent-change column, and the FY 2020-21 "BUDGET BOOK" template.
 import { describe, expect, it } from "vitest";
-import { ALIASES } from "../../pipeline/budgets/jacksonms/aliases.ts";
 import {
   checkOverview,
   readOverview,
@@ -141,15 +140,9 @@ describe("rowAliases", () => {
   });
 });
 
-describe("stage alias", () => {
-  it("reads the FY 2024-25 proposed report's column, with its projection name, as proposed", () => {
-    expect(ALIASES).toHaveLength(1);
-    expect(aliasStage("Fiscal Year 2024-2025 Proposed Budget: 2025 ADOPTED")).toBe("proposed");
-  });
-
-  it("does not match the bare header or another year's", () => {
-    expect(aliasStage("2025 ADOPTED")).toBeNull();
-    expect(aliasStage("Fiscal Year 2025-2026 Proposed Budget: 2026 ADOPTED")).toBeNull();
+describe("stage", () => {
+  it('declares no stage alias: the report\'s bare "ADOPTED" header stays adopted', () => {
+    expect(aliasStage("Fiscal Year 2024-2025 Proposed Budget: 2025 ADOPTED")).toBeNull();
   });
 });
 
